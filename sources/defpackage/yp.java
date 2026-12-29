@@ -7,22 +7,22 @@ import android.graphics.drawable.Drawable;
 import android.text.InputFilter;
 import android.util.AttributeSet;
 import android.widget.CheckBox;
-public final class yp extends CheckBox implements foe {
+public final class yp extends CheckBox implements gre {
     public final aq a;
-    public final sz4 b;
+    public final tz4 b;
     public final bs c;
     public uq d;
 
     public yp(Context context, AttributeSet attributeSet) {
         super(context, attributeSet, 2130968716);
-        doe.a(context);
-        dme.a(getContext(), this);
+        ere.a(context);
+        bpe.a(getContext(), this);
         aq aqVar = new aq(this);
         this.a = aqVar;
         aqVar.e(attributeSet, 2130968716);
-        sz4 sz4Var = new sz4(this);
-        this.b = sz4Var;
-        sz4Var.h(attributeSet, 2130968716);
+        tz4 tz4Var = new tz4(this);
+        this.b = tz4Var;
+        tz4Var.h(attributeSet, 2130968716);
         bs bsVar = new bs(this);
         this.c = bsVar;
         bsVar.f(attributeSet, 2130968716);
@@ -42,9 +42,9 @@ public final class yp extends CheckBox implements foe {
     @Override
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        sz4 sz4Var = this.b;
-        if (sz4Var != null) {
-            sz4Var.b();
+        tz4 tz4Var = this.b;
+        if (tz4Var != null) {
+            tz4Var.b();
         }
         bs bsVar = this.c;
         if (bsVar != null) {
@@ -63,17 +63,17 @@ public final class yp extends CheckBox implements foe {
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        sz4 sz4Var = this.b;
-        if (sz4Var != null) {
-            return sz4Var.f();
+        tz4 tz4Var = this.b;
+        if (tz4Var != null) {
+            return tz4Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        sz4 sz4Var = this.b;
-        if (sz4Var != null) {
-            return sz4Var.g();
+        tz4 tz4Var = this.b;
+        if (tz4Var != null) {
+            return tz4Var.g();
         }
         return null;
     }
@@ -111,18 +111,18 @@ public final class yp extends CheckBox implements foe {
     @Override
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        sz4 sz4Var = this.b;
-        if (sz4Var != null) {
-            sz4Var.i();
+        tz4 tz4Var = this.b;
+        if (tz4Var != null) {
+            tz4Var.i();
         }
     }
 
     @Override
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        sz4 sz4Var = this.b;
-        if (sz4Var != null) {
-            sz4Var.j(i);
+        tz4 tz4Var = this.b;
+        if (tz4Var != null) {
+            tz4Var.j(i);
         }
     }
 
@@ -164,20 +164,20 @@ public final class yp extends CheckBox implements foe {
 
     @Override
     public void setFilters(InputFilter[] inputFilterArr) {
-        super.setFilters(((djh) getEmojiTextViewHelper().b.b).a(inputFilterArr));
+        super.setFilters(((rmh) getEmojiTextViewHelper().b.b).a(inputFilterArr));
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        sz4 sz4Var = this.b;
-        if (sz4Var != null) {
-            sz4Var.p(colorStateList);
+        tz4 tz4Var = this.b;
+        if (tz4Var != null) {
+            tz4Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        sz4 sz4Var = this.b;
-        if (sz4Var != null) {
-            sz4Var.q(mode);
+        tz4 tz4Var = this.b;
+        if (tz4Var != null) {
+            tz4Var.q(mode);
         }
     }
 
@@ -215,6 +215,6 @@ public final class yp extends CheckBox implements foe {
 
     @Override
     public void setButtonDrawable(int i) {
-        setButtonDrawable(ypg.a(getContext(), i));
+        setButtonDrawable(wsg.a(getContext(), i));
     }
 }

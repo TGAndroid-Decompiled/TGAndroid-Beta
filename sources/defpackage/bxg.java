@@ -1,17 +1,18 @@
 package defpackage;
-public final class bxg implements mz7 {
-    public static final bxg a = new Object();
 
-    static {
-        fhg.l(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, new ilg(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
+import android.content.Intent;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Parcelable;
+public abstract class bxg {
+    public static Object a(Bundle bundle) {
+        if (Build.VERSION.SDK_INT >= 34) {
+            return t4.h(bundle);
         }
-        throw new ClassCastException();
+        Parcelable parcelable = bundle.getParcelable("RESULT_DATA");
+        if (Intent.class.isInstance(parcelable)) {
+            return parcelable;
+        }
+        return null;
     }
 }

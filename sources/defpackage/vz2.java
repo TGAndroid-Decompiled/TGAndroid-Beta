@@ -1,4 +1,3 @@
 package defpackage;
-public interface vz2 {
-    void l(long j);
+public final class vz2 extends Error {
 }

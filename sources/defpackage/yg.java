@@ -33,7 +33,7 @@ public final class yg implements DialogInterface.OnDismissListener {
         e lastFragment;
         HashMap hashMap;
         HashMap hashMap2;
-        nrf nrfVar;
+        gvf gvfVar;
         byte b = this.a;
         Object obj = this.c;
         Object obj2 = this.b;
@@ -43,9 +43,9 @@ public final class yg implements DialogInterface.OnDismissListener {
                 nm.x1((EditText) obj);
                 return;
             case 1:
-                ov2 ov2Var = (ov2) obj;
+                pv2 pv2Var = (pv2) obj;
                 if (!((AtomicBoolean) obj2).get()) {
-                    ov2Var.accept(Boolean.FALSE);
+                    pv2Var.accept(Boolean.FALSE);
                     return;
                 }
                 return;
@@ -72,9 +72,9 @@ public final class yg implements DialogInterface.OnDismissListener {
                 }
                 return;
             case 4:
-                vx9 vx9Var = (vx9) obj;
+                xy9 xy9Var = (xy9) obj;
                 if (!((AtomicBoolean) obj2).get()) {
-                    vx9Var.run();
+                    xy9Var.run();
                     return;
                 }
                 return;
@@ -127,70 +127,70 @@ public final class yg implements DialogInterface.OnDismissListener {
                         lastFragment = actionBarLayout.getLastFragment();
                     }
                     try {
-                        String str2 = ki6.D0().B.c;
+                        String str2 = fj6.D0().B.c;
                         if (lastFragment != null) {
-                            u41 b0 = u41.b0(lastFragment);
+                            v41 b0 = v41.b0(lastFragment);
                             if (str2.equals("en")) {
                                 hashMap2 = launchActivity.M0;
                             } else {
                                 hashMap2 = launchActivity.L0;
                             }
-                            n41 Q = b0.Q(2131624122, 36, LaunchActivity.U(2131752488, "ChangeLanguageLater", hashMap2));
+                            o41 Q = b0.Q(2131624122, 36, LaunchActivity.U(2131752488, "ChangeLanguageLater", hashMap2));
                             Q.j = 5000;
                             Q.j();
                         } else {
-                            u41 u41Var = new u41(h31.a(launchActivity), null);
+                            v41 v41Var = new v41(i31.a(launchActivity), null);
                             if (str2.equals("en")) {
                                 hashMap = launchActivity.M0;
                             } else {
                                 hashMap = launchActivity.L0;
                             }
-                            n41 Q2 = u41Var.Q(2131624122, 36, LaunchActivity.U(2131752488, "ChangeLanguageLater", hashMap));
+                            o41 Q2 = v41Var.Q(2131624122, 36, LaunchActivity.U(2131752488, "ChangeLanguageLater", hashMap));
                             Q2.j = 5000;
                             Q2.j();
                         }
                     } catch (Exception e) {
-                        tg4.g(e, true);
+                        ug4.g(e, true);
                     }
                     launchActivity.J0 = null;
                 } else if (zeVar == launchActivity.H0) {
-                    gj7.g1();
-                    SharedPreferences.Editor edit = gj7.g1().edit();
+                    mk7.g1();
+                    SharedPreferences.Editor edit = mk7.g1().edit();
                     edit.putBoolean("proxy_enabled", false);
                     edit.commit();
                     ConnectionsManager.setProxySettings(false, null);
-                    yv7.e().k(287, new Object[0]);
+                    ex7.e().k(287, new Object[0]);
                     launchActivity.H0 = null;
                 }
                 launchActivity.G0.remove(zeVar);
                 return;
             case 11:
-                x77 x77Var = (x77) obj2;
+                d97 d97Var = (d97) obj2;
                 if (!((boolean[]) obj)[0]) {
-                    x77Var.Q();
+                    d97Var.Q();
                     return;
                 }
                 return;
             case 12:
-                gn1 gn1Var = (gn1) obj;
+                hn1 hn1Var = (hn1) obj;
                 if (!((boolean[]) obj2)[0]) {
-                    gn1Var.run();
+                    hn1Var.run();
                     return;
                 }
                 return;
             case 13:
-                qb8 qb8Var = (qb8) obj;
+                kd8 kd8Var = (kd8) obj;
                 if (!((boolean[]) obj2)[0]) {
-                    qb8Var.a(Boolean.FALSE);
+                    kd8Var.a(Boolean.FALSE);
                     return;
                 }
                 return;
             case 14:
-                l8a l8aVar = (l8a) obj2;
+                gaa gaaVar = (gaa) obj2;
                 if (!((boolean[]) obj)[0]) {
-                    l8aVar.a(true);
+                    gaaVar.a(true);
                 }
-                l8aVar.x = null;
+                gaaVar.x = null;
                 return;
             case 15:
                 ((boolean[]) obj2)[0] = true;
@@ -201,31 +201,31 @@ public final class yg implements DialogInterface.OnDismissListener {
                 }
                 return;
             case 16:
-                sca scaVar = (sca) obj2;
+                mea meaVar = (mea) obj2;
                 if (!((boolean[]) obj)[0]) {
-                    scaVar.a(Boolean.FALSE, null);
+                    meaVar.a(Boolean.FALSE, null);
                     return;
                 }
                 return;
             case 17:
-                lhf lhfVar = (lhf) obj2;
+                jlf jlfVar = (jlf) obj2;
                 if (!((boolean[]) obj)[0]) {
-                    lhfVar.x0.b();
+                    jlfVar.x0.b();
                     return;
                 }
                 return;
             default:
-                qzc qzcVar = (qzc) obj2;
+                k2d k2dVar = (k2d) obj2;
                 TL_wallet.walletTransactionPeerUser wallettransactionpeeruser = (TL_wallet.walletTransactionPeerUser) obj;
                 e T = LaunchActivity.T();
                 if (T != null) {
-                    if (qzcVar != null) {
-                        nrfVar = new nrf(qzcVar);
+                    if (k2dVar != null) {
+                        gvfVar = new gvf(k2dVar);
                     } else {
-                        nrfVar = new nrf(wallettransactionpeeruser.address);
-                        nrfVar.I0(wallettransactionpeeruser.domain);
+                        gvfVar = new gvf(wallettransactionpeeruser.address);
+                        gvfVar.I0(wallettransactionpeeruser.domain);
                     }
-                    T.presentFragment(nrfVar);
+                    T.presentFragment(gvfVar);
                     return;
                 }
                 return;

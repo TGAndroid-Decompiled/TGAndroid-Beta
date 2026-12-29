@@ -5,21 +5,21 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class avd extends TLMethod {
-    public int hash;
+    public String slug;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return g9d.a(inputSerializedData, i, z);
+        return n9d.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "help.getPeerProfileColors";
+        return "chatlists.checkChatlistInvite";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1412453891);
-        outputSerializedData.writeInt32(this.hash);
+        outputSerializedData.writeInt32(1103171583);
+        outputSerializedData.writeString(this.slug);
     }
 }

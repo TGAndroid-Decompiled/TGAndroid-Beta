@@ -1,12 +1,17 @@
 package defpackage;
-public final class e6h {
-    public final Object a;
-    public final Object b;
-    public final Object c;
+public final class e6h implements s08 {
+    public static final e6h a = new Object();
 
-    public e6h(Object obj, Object obj2, Object obj3) {
-        this.a = obj;
-        this.b = obj2;
-        this.c = obj3;
+    static {
+        zkg.l(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, new edg(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

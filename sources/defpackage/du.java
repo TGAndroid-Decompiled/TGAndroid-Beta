@@ -12,8 +12,8 @@ public final class du implements Collection, Set {
     public int c;
 
     public du(int i) {
-        this.a = uy5.a;
-        this.b = uy5.c;
+        this.a = vy5.a;
+        this.b = vy5.c;
         if (i > 0) {
             this.a = new int[i];
             this.b = new Object[i];
@@ -26,12 +26,12 @@ public final class du implements Collection, Set {
         int a;
         int i2 = this.c;
         if (obj == null) {
-            a = eqg.a(this, null, 0);
+            a = utg.a(this, null, 0);
             i = 0;
         } else {
             int hashCode = obj.hashCode();
             i = hashCode;
-            a = eqg.a(this, obj, hashCode);
+            a = utg.a(this, obj, hashCode);
         }
         if (a >= 0) {
             return false;
@@ -154,8 +154,8 @@ public final class du implements Collection, Set {
     public final void clear() {
         int i = this.c;
         if (i != 0) {
-            this.a = uy5.a;
-            this.b = uy5.c;
+            this.a = vy5.a;
+            this.b = vy5.c;
             i = 0;
             this.c = 0;
         }
@@ -169,9 +169,9 @@ public final class du implements Collection, Set {
     public final boolean contains(Object obj) {
         int a;
         if (obj == null) {
-            a = eqg.a(this, null, 0);
+            a = utg.a(this, null, 0);
         } else {
-            a = eqg.a(this, obj, obj.hashCode());
+            a = utg.a(this, obj, obj.hashCode());
         }
         if (a < 0) {
             return false;
@@ -239,9 +239,9 @@ public final class du implements Collection, Set {
     public final boolean remove(Object obj) {
         int a;
         if (obj == null) {
-            a = eqg.a(this, null, 0);
+            a = utg.a(this, null, 0);
         } else {
-            a = eqg.a(this, obj, obj.hashCode());
+            a = utg.a(this, obj, obj.hashCode());
         }
         if (a < 0) {
             return false;
@@ -285,7 +285,7 @@ public final class du implements Collection, Set {
                             }
                             Object next = it.next();
                             if (i3 >= 0) {
-                                if (uy5.a(obj, next)) {
+                                if (vy5.a(obj, next)) {
                                     i2 = i3;
                                     break;
                                 }

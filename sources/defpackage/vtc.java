@@ -1,23 +1,14 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class vtc extends zsc {
-    public long chat_id;
-
+public final class vtc extends ntc {
     @Override
     public final String getName() {
-        return "updateChat";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.chat_id = inputSerializedData.readInt64(z);
+        return "starsTransactionPeerUnsupported";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-124097970);
-        outputSerializedData.writeInt64(this.chat_id);
+        outputSerializedData.writeInt32(-1779253276);
     }
 }

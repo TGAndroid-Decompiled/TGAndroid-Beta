@@ -15,8 +15,8 @@ public final class xu implements RequestDelegate {
     public final Object f;
     public final Object g;
 
-    public xu(d21 d21Var, ze[] zeVarArr, int i, Uri uri, Context context, boolean z) {
-        this.d = d21Var;
+    public xu(e21 e21Var, ze[] zeVarArr, int i, Uri uri, Context context, boolean z) {
+        this.d = e21Var;
         this.e = zeVarArr;
         this.b = i;
         this.f = uri;
@@ -33,19 +33,19 @@ public final class xu implements RequestDelegate {
         Object obj4 = this.d;
         switch (b) {
             case 0:
-                nm.h3(new ru((l) obj4, tLObject, this.b, (j2d) obj3, (xa7) obj2, this.c, (String) obj));
+                nm.h3(new ru((l) obj4, tLObject, this.b, (d5d) obj3, (dc7) obj2, this.c, (String) obj));
                 return;
             default:
-                nm.h3(new ru((d21) obj4, (ze[]) obj3, tLObject, this.b, (Uri) obj2, (Context) obj, this.c));
+                nm.h3(new ru((e21) obj4, (ze[]) obj3, tLObject, this.b, (Uri) obj2, (Context) obj, this.c));
                 return;
         }
     }
 
-    public xu(l lVar, int i, j2d j2dVar, xa7 xa7Var, boolean z, String str) {
+    public xu(l lVar, int i, d5d d5dVar, dc7 dc7Var, boolean z, String str) {
         this.d = lVar;
         this.b = i;
-        this.e = j2dVar;
-        this.f = xa7Var;
+        this.e = d5dVar;
+        this.f = dc7Var;
         this.c = z;
         this.g = str;
     }

@@ -1,99 +1,115 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.HashSet;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public abstract class g4a extends FrameLayout implements tie {
-    public final View a;
-    public final ImageView b;
-    public final d7 c;
-    public final wc d;
-    public final wie e;
+import android.database.sqlite.SQLiteDatabase;
+import android.database.sqlite.SQLiteOpenHelper;
+import java.util.Arrays;
+import java.util.List;
+public final class g4a extends SQLiteOpenHelper {
+    public static final String c = "INSERT INTO global_log_event_state VALUES (" + System.currentTimeMillis() + ")";
+    public static final byte d = 7;
+    public static final List e = Arrays.asList(new f4a((byte) 0), new f4a((byte) 1), new f4a((byte) 2), new f4a((byte) 3), new f4a((byte) 4), new f4a((byte) 5), new f4a((byte) 6));
+    public final int a;
+    public boolean b;
 
-    public g4a(Context context, float f, wie wieVar) {
-        super(context);
-        this.e = wieVar;
-        View view = new View(context);
-        this.a = view;
-        view.setBackgroundDrawable(aje.Z(nm.M(18.0f), aje.u0(aje.I5, wieVar)));
-        addView(view, nqh.i(-1.0f, 36.0f, 8388659, f, 11.0f, f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
-        imageView.setScaleType(scaleType);
-        imageView.setImageResource(2131232769);
-        cke.s(imageView, aje.K5, wieVar, PorterDuff.Mode.MULTIPLY);
-        addView(imageView, nqh.i(36.0f, 36.0f, 8388659, f + 2.0f, 11.0f, 0.0f, 0.0f));
-        ImageView imageView2 = new ImageView(context);
-        this.b = imageView2;
-        imageView2.setScaleType(scaleType);
-        d7 d7Var = new d7(this, (byte) 4);
-        this.c = d7Var;
-        imageView2.setImageDrawable(d7Var);
-        d7Var.f = nm.M(7.0f);
-        imageView2.setScaleX(0.1f);
-        imageView2.setScaleY(0.1f);
-        imageView2.setAlpha(0.0f);
-        addView(imageView2, nqh.i(36.0f, 36.0f, 8388661, f, 11.0f, f, 0.0f));
-        imageView2.setOnClickListener(new fr8(this, (byte) 22));
-        wc wcVar = new wc(this, context);
-        this.d = wcVar;
-        wcVar.setTextSize(1, 16.0f);
-        cke.D(wcVar, aje.J5, wieVar);
-        cke.X(wcVar, aje.L5, wieVar);
-        wcVar.setBackgroundDrawable(null);
-        wcVar.setPadding(0, 0, 0, 0);
-        wcVar.setMaxLines(1);
-        wcVar.setLines(1);
-        wcVar.setSingleLine(true);
-        wcVar.setGravity(nqh.y() | 16);
-        wcVar.setImeOptions(268435459);
-        cke.l(wcVar, 30, aje.vi, wieVar);
-        wcVar.setCursorSize(nm.M(20.0f));
-        wcVar.setCursorWidth(1.5f);
-        float f2 = f + 2.0f;
-        addView(wcVar, nqh.i(-1.0f, 40.0f, 8388659, f2 + 38.0f, 9.0f, f2 + 30.0f, 0.0f));
-        wcVar.addTextChangedListener(new h25(this, (byte) 17));
-        wcVar.setOnEditorActionListener(new s6(this, (byte) 24));
+    public g4a(int i, Context context, String str) {
+        super(context, str, (SQLiteDatabase.CursorFactory) null, i);
+        this.b = false;
+        this.a = i;
     }
 
-    public abstract void a(String str);
-
-    public ll2 getProgressDrawable() {
-        return this.c;
-    }
-
-    public View getSearchBackground() {
-        return this.a;
-    }
-
-    public EditTextBoldCursor getSearchEditText() {
-        return this.d;
-    }
-
-    public void setHint(String str) {
-        this.d.setHint(str);
-    }
-
-    @Override
-    public final void updateColors() {
-        View view = this.a;
-        if (view != null) {
-            try {
-                aje.B1(aje.u0(aje.I5, this.e), view.getBackground());
-                view.invalidate();
-            } catch (Exception e) {
-                tg4.g(e, true);
-                return;
+    public static void a(SQLiteDatabase sQLiteDatabase, int i, int i2) {
+        List list = e;
+        if (i2 <= list.size()) {
+            while (i < i2) {
+                switch (((f4a) list.get(i)).a) {
+                    case 0:
+                        sQLiteDatabase.execSQL("CREATE TABLE events (_id INTEGER PRIMARY KEY, context_id INTEGER NOT NULL, transport_name TEXT NOT NULL, timestamp_ms INTEGER NOT NULL, uptime_ms INTEGER NOT NULL, payload BLOB NOT NULL, code INTEGER, num_attempts INTEGER NOT NULL,FOREIGN KEY (context_id) REFERENCES transport_contexts(_id) ON DELETE CASCADE)");
+                        sQLiteDatabase.execSQL("CREATE TABLE event_metadata (_id INTEGER PRIMARY KEY, event_id INTEGER NOT NULL, name TEXT NOT NULL, value TEXT NOT NULL,FOREIGN KEY (event_id) REFERENCES events(_id) ON DELETE CASCADE)");
+                        sQLiteDatabase.execSQL("CREATE TABLE transport_contexts (_id INTEGER PRIMARY KEY, backend_name TEXT NOT NULL, priority INTEGER NOT NULL, next_request_ms INTEGER NOT NULL)");
+                        sQLiteDatabase.execSQL("CREATE INDEX events_backend_id on events(context_id)");
+                        sQLiteDatabase.execSQL("CREATE UNIQUE INDEX contexts_backend_priority on transport_contexts(backend_name, priority)");
+                        break;
+                    case 1:
+                        sQLiteDatabase.execSQL("ALTER TABLE transport_contexts ADD COLUMN extras BLOB");
+                        sQLiteDatabase.execSQL("CREATE UNIQUE INDEX contexts_backend_priority_extras on transport_contexts(backend_name, priority, extras)");
+                        sQLiteDatabase.execSQL("DROP INDEX contexts_backend_priority");
+                        break;
+                    case 2:
+                        sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN payload_encoding TEXT");
+                        break;
+                    case 3:
+                        sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN inline BOOLEAN NOT NULL DEFAULT 1");
+                        sQLiteDatabase.execSQL("DROP TABLE IF EXISTS event_payloads");
+                        sQLiteDatabase.execSQL("CREATE TABLE event_payloads (sequence_num INTEGER NOT NULL, event_id INTEGER NOT NULL, bytes BLOB NOT NULL,FOREIGN KEY (event_id) REFERENCES events(_id) ON DELETE CASCADE,PRIMARY KEY (sequence_num, event_id))");
+                        break;
+                    case 4:
+                        sQLiteDatabase.execSQL("DROP TABLE IF EXISTS log_event_dropped");
+                        sQLiteDatabase.execSQL("DROP TABLE IF EXISTS global_log_event_state");
+                        sQLiteDatabase.execSQL("CREATE TABLE log_event_dropped (log_source VARCHAR(45) NOT NULL,reason INTEGER NOT NULL,events_dropped_count BIGINT NOT NULL,PRIMARY KEY(log_source, reason))");
+                        sQLiteDatabase.execSQL("CREATE TABLE global_log_event_state (last_metrics_upload_ms BIGINT PRIMARY KEY)");
+                        sQLiteDatabase.execSQL(c);
+                        break;
+                    case 5:
+                        sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN product_id INTEGER");
+                        break;
+                    default:
+                        sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN pseudonymous_id TEXT");
+                        sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN experiment_ids_clear_blob BLOB");
+                        sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN experiment_ids_encrypted_blob BLOB");
+                        break;
+                }
+                i++;
             }
+            return;
         }
-        invalidate();
+        StringBuilder p = eu2.p("Migration from ", i, " to ", i2, " was requested, but cannot be performed. Only ");
+        p.append(list.size());
+        p.append(" migrations are provided");
+        throw new IllegalArgumentException(p.toString());
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void onConfigure(SQLiteDatabase sQLiteDatabase) {
+        this.b = true;
+        sQLiteDatabase.rawQuery("PRAGMA busy_timeout=0;", new String[0]).close();
+        sQLiteDatabase.setForeignKeyConstraintsEnabled(true);
+    }
+
+    @Override
+    public final void onCreate(SQLiteDatabase sQLiteDatabase) {
+        if (!this.b) {
+            onConfigure(sQLiteDatabase);
+        }
+        a(sQLiteDatabase, 0, this.a);
+    }
+
+    @Override
+    public final void onDowngrade(SQLiteDatabase sQLiteDatabase, int i, int i2) {
+        sQLiteDatabase.execSQL("DROP TABLE events");
+        sQLiteDatabase.execSQL("DROP TABLE event_metadata");
+        sQLiteDatabase.execSQL("DROP TABLE transport_contexts");
+        sQLiteDatabase.execSQL("DROP TABLE IF EXISTS event_payloads");
+        sQLiteDatabase.execSQL("DROP TABLE IF EXISTS log_event_dropped");
+        sQLiteDatabase.execSQL("DROP TABLE IF EXISTS global_log_event_state");
+        if (!this.b) {
+            onConfigure(sQLiteDatabase);
+        }
+        a(sQLiteDatabase, 0, i2);
+    }
+
+    @Override
+    public final void onOpen(SQLiteDatabase sQLiteDatabase) {
+        if (!this.b) {
+            onConfigure(sQLiteDatabase);
+        }
+    }
+
+    @Override
+    public final void onUpgrade(SQLiteDatabase sQLiteDatabase, int i, int i2) {
+        if (!this.b) {
+            onConfigure(sQLiteDatabase);
+        }
+        a(sQLiteDatabase, i, i2);
     }
 }

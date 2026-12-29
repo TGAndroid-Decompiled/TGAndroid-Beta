@@ -1,41 +1,32 @@
 package defpackage;
-
-import org.telegram.tgnet.TLRPC;
-public final class zu1 implements ql7 {
+public final class zu1 implements Runnable {
     public final byte a;
-    public final Object b;
-    public final Object c;
+    public final kv1 b;
+    public final bxb c;
 
-    public zu1(Object obj, Object obj2, byte b) {
+    public zu1(kv1 kv1Var, bxb bxbVar, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
+        this.b = kv1Var;
+        this.c = bxbVar;
     }
 
     @Override
-    public final void a(int i) {
-        t41 t41Var;
+    public final void run() {
         byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
+        bxb bxbVar = this.c;
+        kv1 kv1Var = this.b;
         switch (b) {
             case 0:
-                TLRPC.Document document = (TLRPC.Document) obj;
-                yv1 yv1Var = ((kv1) obj2).a;
-                if (i > 0 && yv1Var.getParentActivity() != null && yv1Var.fragmentView != null) {
-                    u41 b0 = u41.b0(yv1Var);
-                    if (xa7.W3(document)) {
-                        t41Var = t41.K;
-                    } else {
-                        t41Var = t41.M;
-                    }
-                    b0.m(t41Var, i, 0, 0, yv1Var.Na).j();
-                    return;
-                }
+                v41.b0(kv1Var.a).Q(2131623990, 36, fj6.a0(null, null, 2131742147, bxbVar.title)).k(true);
+                return;
+            case 1:
+                kv1Var.i(bxbVar);
+                return;
+            case 2:
+                kv1Var.a(bxbVar);
                 return;
             default:
-                ((int[]) obj2)[0] = i;
-                ((be2) obj).run();
+                kv1Var.a.La(bxbVar);
                 return;
         }
     }

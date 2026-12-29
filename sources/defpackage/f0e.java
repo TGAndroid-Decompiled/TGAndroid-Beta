@@ -1,25 +1,34 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class f0e extends TLMethod {
-    public int hash;
+    public sbc bot;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return roc.a(inputSerializedData, i, z);
+        TLObject tLObject;
+        if (-1816172929 != i) {
+            tLObject = null;
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.users = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (dsb) TLObject.TLdeserialize("attachMenuBotsBot", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.getShareThemeBackdrops";
+        return "messages.getAttachMenuBot";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-195453198);
-        outputSerializedData.writeInt32(this.hash);
+        outputSerializedData.writeInt32(1998676370);
+        this.bot.serializeToStream(outputSerializedData);
     }
 }

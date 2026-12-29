@@ -1,19 +1,17 @@
 package defpackage;
+public final class sph implements s08 {
+    public static final sph a = new Object();
 
-import java.io.Serializable;
-import java.util.Arrays;
-public abstract class sph {
-    public static final Object a(iq7 iq7Var, ms8 ms8Var, Serializable serializable) {
-        iq7Var.getClass();
-        ms8Var.getClass();
-        Object obj = iq7Var.a.get(ms8Var);
-        if (obj instanceof byte[]) {
-            byte[] bArr = (byte[]) obj;
-            obj = Arrays.copyOf(bArr, bArr.length);
-        }
+    static {
+        zkg.l(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, new cpg(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            return serializable;
+            t08 t08Var = (t08) obj2;
+            throw null;
         }
-        return obj;
+        throw new ClassCastException();
     }
 }

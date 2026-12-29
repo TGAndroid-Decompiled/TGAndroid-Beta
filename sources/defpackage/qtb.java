@@ -2,22 +2,59 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class qtb extends esb {
-    public d1c participant;
+import org.telegram.tgnet.TLObject;
+public final class qtb extends ntb {
+    private int flags;
 
     @Override
     public final String getName() {
-        return "channelAdminLogEventActionParticipantUnmute";
+        return "botInlineResult";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.participant = d1c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.flags = inputSerializedData.readInt32(z);
+        this.id = inputSerializedData.readString(z);
+        this.type = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.title = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.description = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.url = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.thumb = z4d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.content = z4d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        this.send_message = btb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-431740480);
-        this.participant.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(295067450);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeString(this.id);
+        outputSerializedData.writeString(this.type);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.title);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeString(this.description);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeString(this.url);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.thumb.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.content.serializeToStream(outputSerializedData);
+        }
+        this.send_message.serializeToStream(outputSerializedData);
     }
 }

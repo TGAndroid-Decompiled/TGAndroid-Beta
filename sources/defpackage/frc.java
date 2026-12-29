@@ -2,26 +2,23 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class frc extends TLObject {
-    public int max_date;
-    public int min_date;
+public class frc extends lqc {
+    public static final int constructor = -378127636;
+    public int progress;
 
     @Override
-    public final String getName() {
-        return "statsDateRangeDays";
+    public String getName() {
+        return "sendMessageUploadVideoAction";
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.min_date = inputSerializedData.readInt32(z);
-        this.max_date = inputSerializedData.readInt32(z);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.progress = inputSerializedData.readInt32(z);
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1237848657);
-        outputSerializedData.writeInt32(this.min_date);
-        outputSerializedData.writeInt32(this.max_date);
+    public void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-378127636);
+        outputSerializedData.writeInt32(this.progress);
     }
 }

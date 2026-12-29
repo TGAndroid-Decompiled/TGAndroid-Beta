@@ -1,38 +1,23 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-public final class bld extends TLMethod {
-    public long hash;
-
+public final class bld extends zkd {
     @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -1041683259) {
-            if (i != -67704655) {
-                tLObject = null;
-            } else {
-                tLObject = new TLObject();
-            }
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.ringtones = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (g4d) TLObject.TLdeserialize("account.SavedRingtones", tLObject, inputSerializedData, i, z);
+    public final String getName() {
+        return "updates.differenceEmpty";
     }
 
     @Override
-    public final String getName() {
-        return "account.getSavedRingtones";
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.date = inputSerializedData.readInt32(z);
+        this.seq = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-510647672);
-        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt32(1567990072);
+        outputSerializedData.writeInt32(this.date);
+        outputSerializedData.writeInt32(this.seq);
     }
 }

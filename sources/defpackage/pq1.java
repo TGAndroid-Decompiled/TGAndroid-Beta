@@ -2,46 +2,93 @@ package defpackage;
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
-import android.widget.ImageView;
-import org.telegram.ui.Components.RadialProgressView;
+import org.telegram.ui.Components.s;
 public final class pq1 extends AnimatorListenerAdapter {
-    public final boolean a;
-    public final boolean b;
-    public final boolean c;
-    public final yv1 d;
+    public final byte a;
+    public final yv1 b;
 
-    public pq1(yv1 yv1Var, boolean z, boolean z2, boolean z3) {
-        this.d = yv1Var;
-        this.a = z;
-        this.b = z2;
-        this.c = z3;
+    public pq1(yv1 yv1Var, byte b) {
+        this.a = b;
+        this.b = yv1Var;
     }
 
     @Override
     public final void onAnimationEnd(Animator animator) {
-        int i;
-        int i2;
-        yv1 yv1Var = this.d;
-        yv1Var.f3 = null;
-        ImageView imageView = yv1Var.c3;
-        int i3 = 4;
-        if (this.a) {
-            i = 0;
-        } else {
-            i = 4;
+        es1 es1Var;
+        byte b = this.a;
+        yv1 yv1Var = this.b;
+        switch (b) {
+            case 0:
+                yv1Var.nb = 0.0f;
+                yv1Var.W7();
+                return;
+            case 1:
+                s sVar = yv1Var.u3;
+                if (sVar != null) {
+                    sVar.setIsMessageTransition(false);
+                    yv1Var.u3.v();
+                    yv1Var.u3.setVisibility(4);
+                    return;
+                }
+                return;
+            case 2:
+                yv1Var.ja = nm.M(30.0f);
+                yv1Var.W7();
+                return;
+            case 3:
+                if (yv1Var.fragmentView != null && (es1Var = yv1Var.E0) != null) {
+                    es1Var.invalidate();
+                    yv1Var.fragmentView.invalidate();
+                    return;
+                }
+                return;
+            case 4:
+                yv1Var.V.setVisibility(4);
+                return;
+            case 5:
+                if (animator.equals(yv1Var.z3)) {
+                    yv1Var.z3 = null;
+                    return;
+                }
+                return;
+            case 6:
+                if (animator.equals(yv1Var.z3)) {
+                    yv1Var.z3 = null;
+                    return;
+                }
+                return;
+            case 7:
+                if (animator.equals(yv1Var.A3)) {
+                    yv1Var.B3 = 1.0f;
+                    yv1Var.od();
+                    yv1Var.A3 = null;
+                    return;
+                }
+                return;
+            case 8:
+                if (animator.equals(yv1Var.A3)) {
+                    yv1Var.B3 = 0.0f;
+                    yv1Var.od();
+                    yv1Var.A3 = null;
+                    return;
+                }
+                return;
+            case 9:
+                yv1Var.fa = false;
+                if (animator.equals(yv1Var.z3)) {
+                    yv1Var.z3 = null;
+                    return;
+                }
+                return;
+            case 10:
+                yv1Var.m5 = null;
+                return;
+            default:
+                yv1Var.nb = 1.0f;
+                yv1Var.e0.setVisibility(4);
+                yv1Var.h1.setVisibility(4);
+                yv1Var.W7();
+                return;
         }
-        imageView.setVisibility(i);
-        ImageView imageView2 = yv1Var.e3;
-        if (this.b) {
-            i2 = 0;
-        } else {
-            i2 = 4;
-        }
-        imageView2.setVisibility(i2);
-        RadialProgressView radialProgressView = yv1Var.d3;
-        if (this.c) {
-            i3 = 0;
-        }
-        radialProgressView.setVisibility(i3);
     }
 }

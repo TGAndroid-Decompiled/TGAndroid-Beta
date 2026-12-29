@@ -4,30 +4,33 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 public final class qnd extends TLMethod {
-    public p3c file;
-    public String file_name;
     private int flags;
-    public String mime_type;
-    public p3c thumb;
+    public g8c parent_peer;
+    public sbc user_id;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Document.TLdeserialize(inputSerializedData, i, z);
+        TLObject tLObject;
+        if (504403720 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (g6d) TLObject.TLdeserialize("account.paidMessagesRevenue", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "account.uploadTheme";
+        return "account.getPaidMessagesRevenue";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
         boolean z;
-        outputSerializedData.writeInt32(473805619);
+        outputSerializedData.writeInt32(431639143);
         int i = this.flags;
-        if (this.thumb != null) {
+        if (this.parent_peer != null) {
             z = true;
         } else {
             z = false;
@@ -35,11 +38,9 @@ public final class qnd extends TLMethod {
         int flag = TLObject.setFlag(i, 1, z);
         this.flags = flag;
         outputSerializedData.writeInt32(flag);
-        this.file.serializeToStream(outputSerializedData);
         if (TLObject.hasFlag(this.flags, 1)) {
-            this.thumb.serializeToStream(outputSerializedData);
+            this.parent_peer.serializeToStream(outputSerializedData);
         }
-        outputSerializedData.writeString(this.file_name);
-        outputSerializedData.writeString(this.mime_type);
+        this.user_id.serializeToStream(outputSerializedData);
     }
 }

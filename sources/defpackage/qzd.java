@@ -4,26 +4,25 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 public final class qzd extends TLMethod {
-    public long hash;
-    public int limit;
-    public p5c peer;
+    public TLRPC.TL_chatBannedRights banned_rights;
+    public g8c peer;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return pcd.TLdeserialize(inputSerializedData, i, z);
+        return y1d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.getRecentLocations";
+        return "messages.editChatDefaultBannedRights";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1881817312);
+        outputSerializedData.writeInt32(-1517917375);
         this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.limit);
-        outputSerializedData.writeInt64(this.hash);
+        this.banned_rights.serializeToStream(outputSerializedData);
     }
 }

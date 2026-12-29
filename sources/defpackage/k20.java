@@ -280,9 +280,9 @@ public abstract class k20 {
             }
             Looper myLooper = Looper.myLooper();
             if (myLooper != null && myLooper != Looper.getMainLooper()) {
-                qt2 qt2Var = new qt2();
-                pf0.a().execute(new j20(applicationContext, qt2Var, (byte) 0));
-                qt2Var.b();
+                rt2 rt2Var = new rt2();
+                pf0.a().execute(new j20(applicationContext, rt2Var, (byte) 0));
+                rt2Var.b();
                 AudioManager audioManager2 = a;
                 audioManager2.getClass();
                 return audioManager2;

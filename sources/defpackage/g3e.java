@@ -4,34 +4,20 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 public final class g3e extends TLMethod {
-    public qwb available_reactions;
-    public int flags;
-    public boolean paid_enabled;
-    public p5c peer;
-    public int reactions_limit;
-
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
+        return Vector.TLDeserialize(inputSerializedData, i, z, new akd((byte) 19));
     }
 
     @Override
     public final String getName() {
-        return "messages.setChatAvailableReactions";
+        return "messages.getSuggestedDialogFilters";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2041895551);
-        outputSerializedData.writeInt32(this.flags);
-        this.peer.serializeToStream(outputSerializedData);
-        this.available_reactions.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.reactions_limit);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeBool(this.paid_enabled);
-        }
+        outputSerializedData.writeInt32(-1566780372);
     }
 }

@@ -1,61 +1,23 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class hxe {
-    public static final String f;
-    public static final String g;
-    public static final String h;
-    public static final String i;
-    public final int a;
-    public final wwe b;
-    public final boolean c;
-    public final int[] d;
-    public final boolean[] e;
+import android.content.Context;
+import org.telegram.ui.ActionBar.e;
+public final class hxe extends l06 {
+    public final long t2;
+    public final jxe u2;
 
-    static {
-        String str = t7f.a;
-        f = "0";
-        g = "1";
-        h = "3";
-        i = "4";
+    public hxe(jxe jxeVar, Context context, int i, sp6 sp6Var, long j, e eVar, long j2) {
+        super(context, i, sp6Var, j, eVar, null);
+        this.u2 = jxeVar;
+        this.t2 = j2;
     }
 
-    public hxe(wwe wweVar, boolean z, int[] iArr, boolean[] zArr) {
-        boolean z2;
-        int i2 = wweVar.a;
-        this.a = i2;
-        boolean z3 = false;
-        if (i2 == iArr.length && i2 == zArr.length) {
-            z2 = true;
-        } else {
-            z2 = false;
+    @Override
+    public final boolean I0() {
+        bxb O0 = this.u2.b.getMessagesController().O0(Long.valueOf(this.t2));
+        if (O0 != null && qe2.y(3, O0)) {
+            return true;
         }
-        evh.f(z2);
-        this.b = wweVar;
-        if (z && i2 > 1) {
-            z3 = true;
-        }
-        this.c = z3;
-        this.d = (int[]) iArr.clone();
-        this.e = (boolean[]) zArr.clone();
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && hxe.class == obj.getClass()) {
-                hxe hxeVar = (hxe) obj;
-                if (this.c == hxeVar.c && this.b.equals(hxeVar.b) && Arrays.equals(this.d, hxeVar.d) && Arrays.equals(this.e, hxeVar.e)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        int hashCode = Arrays.hashCode(this.d);
-        return Arrays.hashCode(this.e) + ((hashCode + (((this.b.hashCode() * 31) + (this.c ? 1 : 0)) * 31)) * 31);
+        return false;
     }
 }

@@ -30,23 +30,23 @@ public final class nr implements PopupWindow.OnDismissListener {
                 }
                 return;
             default:
-                g16 g16Var = (g16) obj2;
-                g16Var.m = null;
-                g16Var.w((ViewGroup) obj);
-                View view2 = g16Var.L0;
+                h16 h16Var = (h16) obj2;
+                h16Var.m = null;
+                h16Var.w((ViewGroup) obj);
+                View view2 = h16Var.L0;
                 if (view2 != null) {
                     view2.setPressed(false);
-                    g16Var.L0 = null;
+                    h16Var.L0 = null;
                 }
-                if (g16Var.K0 != null && (view = g16Var.f) != null) {
+                if (h16Var.K0 != null && (view = h16Var.f) != null) {
                     view.setOnTouchListener(null);
                 }
-                g16Var.K0 = null;
-                g16Var.Q();
-                Runnable runnable = g16Var.p;
+                h16Var.K0 = null;
+                h16Var.Q();
+                Runnable runnable = h16Var.p;
                 if (runnable != null) {
                     runnable.run();
-                    g16Var.p = null;
+                    h16Var.p = null;
                     return;
                 }
                 return;

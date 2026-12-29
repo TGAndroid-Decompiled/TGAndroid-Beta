@@ -3,30 +3,22 @@ package defpackage;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class jvc extends zsc {
-    private int flags;
-    public vxb params;
-    public boolean presentation;
+public final class jvc extends TLObject {
+    public long event_id;
 
     @Override
     public final String getName() {
-        return "updateGroupCallConnection";
+        return "tonConnectNextEventId";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.presentation = TLObject.hasFlag(readInt32, 1);
-        this.params = vxb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.event_id = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(192428418);
-        int flag = TLObject.setFlag(this.flags, 1, this.presentation);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.params.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(1478780131);
+        outputSerializedData.writeInt64(this.event_id);
     }
 }

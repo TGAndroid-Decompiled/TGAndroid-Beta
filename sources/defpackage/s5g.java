@@ -1,39 +1,36 @@
 package defpackage;
 
-import android.os.Bundle;
-public final class s5g implements w75, x75 {
-    public final mp a;
-    public final boolean b;
-    public b4g c;
+import j$.util.Objects;
+public final class s5g extends r5g {
+    public static final s5g s = new s5g(new Object[0]);
+    public final transient Object[] r;
 
-    public s5g(mp mpVar, boolean z) {
-        this.a = mpVar;
-        this.b = z;
+    public s5g(Object[] objArr) {
+        super((byte) 0);
+        this.r = objArr;
     }
 
     @Override
-    public final void onConnected(Bundle bundle) {
-        dvh.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
-        this.c.onConnected(bundle);
+    public final int c(Object[] objArr) {
+        System.arraycopy(this.r, 0, objArr, 0, 0);
+        return 0;
     }
 
     @Override
-    public final void onConnectionFailed(vu2 vu2Var) {
-        mp mpVar = this.a;
-        boolean z = this.b;
-        dvh.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
-        b4g b4gVar = this.c;
-        b4gVar.a.lock();
-        try {
-            b4gVar.m.p0(vu2Var, mpVar, z);
-        } finally {
-            b4gVar.a.unlock();
-        }
+    public final Object get(int i) {
+        p6i.a(i, 0);
+        Object obj = this.r[i];
+        Objects.requireNonNull(obj);
+        return obj;
     }
 
     @Override
-    public final void onConnectionSuspended(int i) {
-        dvh.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
-        this.c.onConnectionSuspended(i);
+    public final Object[] k() {
+        return this.r;
+    }
+
+    @Override
+    public final int size() {
+        return 0;
     }
 }

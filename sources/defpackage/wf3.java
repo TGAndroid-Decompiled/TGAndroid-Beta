@@ -1,13 +1,15 @@
 package defpackage;
-public final class wf3 implements dg3 {
-    public final bg3 a;
+public final class wf3 implements ut8 {
+    public final hg3 a;
+    public final cg3 b;
+
+    public wf3(hg3 hg3Var, cg3 cg3Var) {
+        this.a = hg3Var;
+        this.b = cg3Var;
+    }
 
     @Override
-    public final oh9 g(int i, wwe wweVar, int[] iArr) {
-        bv5 p = dv5.p();
-        for (int i2 = 0; i2 < wweVar.a; i2++) {
-            p.c(new yf3(i, wweVar, i2, this.a, iArr[i2]));
-        }
-        return p.g();
+    public final boolean apply(java.lang.Object r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wf3.apply(java.lang.Object):boolean");
     }
 }

@@ -1,51 +1,77 @@
 package defpackage;
 
-import org.telegram.messenger.support.LongSparseIntArray;
+import java.util.ArrayList;
 public final class s5a implements Runnable {
-    public final byte a;
-    public final y5a b;
-    public final long c;
+    public final byte a = 1;
+    public final z5a b;
+    public final String c;
+    public final ArrayList d;
+    public final ArrayList e;
 
-    public s5a(y5a y5aVar, long j, byte b) {
-        this.a = b;
-        this.b = y5aVar;
-        this.c = j;
+    public s5a(z5a z5aVar, String str, ArrayList arrayList, ArrayList arrayList2) {
+        this.b = z5aVar;
+        this.c = str;
+        this.d = arrayList;
+        this.e = arrayList2;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        long j = this.c;
-        y5a y5aVar = this.b;
+        ArrayList arrayList = this.e;
+        ArrayList arrayList2 = this.d;
+        String str = this.c;
+        z5a z5aVar = this.b;
         switch (b) {
             case 0:
-                xo6 xo6Var = y5aVar.getMessagesController().W;
-                long j2 = this.c;
-                yxb yxbVar = (yxb) xo6Var.f(j2);
-                if (yxbVar != null) {
-                    yxbVar.unread_count = 0;
-                    y5aVar.getMessagesController().X.l(yxbVar.id);
+                int i = z5aVar.d;
+                ArrayList arrayList3 = new ArrayList();
+                ArrayList arrayList4 = new ArrayList();
+                for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+                    String D = pg4.D(((dc7) arrayList2.get(i2)).I0());
+                    if (D != null && D.toLowerCase().contains(str)) {
+                        dc7 dc7Var = new dc7(i, ((dc7) arrayList2.get(i2)).k, false, false);
+                        dc7Var.z0 = ((dc7) arrayList2.get(i2)).z0;
+                        dc7Var.a6(z5aVar.O, true);
+                        arrayList3.add(dc7Var);
+                    }
                 }
-                y5aVar.getMessagesStorage().a.b(new s5a(y5aVar, j2, (byte) 1));
-                xl7 messagesStorage = y5aVar.getMessagesStorage();
-                messagesStorage.a.b(new wj7(messagesStorage, 1, j2, (byte) 0));
-                y5aVar.getNotificationCenter().k(3, new Object[0]);
-                y5aVar.getNotificationCenter().k(44, Long.valueOf(j2), Boolean.FALSE, null);
-                return;
-            case 1:
-                nm.h3(new s5a(y5aVar, j, (byte) 2));
-                return;
-            case 2:
-                xx7 notificationsController = y5aVar.getNotificationsController();
-                long j3 = this.c;
-                notificationsController.L(null, j3, 0, Integer.MAX_VALUE, false);
-                LongSparseIntArray longSparseIntArray = new LongSparseIntArray(1);
-                longSparseIntArray.put(j3, 0);
-                y5aVar.getNotificationsController().J(longSparseIntArray);
+                for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                    String D2 = pg4.D(((dc7) arrayList.get(i3)).I0());
+                    if (D2 != null && D2.toLowerCase().contains(str)) {
+                        dc7 dc7Var2 = new dc7(i, ((dc7) arrayList.get(i3)).k, false, false);
+                        dc7Var2.z0 = ((dc7) arrayList.get(i3)).z0;
+                        dc7Var2.a6(z5aVar.O, true);
+                        arrayList4.add(dc7Var2);
+                    }
+                }
+                nm.h3(new s5a(z5aVar, str, arrayList3, arrayList4));
                 return;
             default:
-                y5aVar.getMessagesController().V(0, j, false);
+                scb scbVar = z5aVar.a;
+                if (str.equals(z5aVar.P)) {
+                    if (z5aVar.r == 0) {
+                        z5aVar.R.b(0);
+                    }
+                    z5aVar.e(arrayList2, arrayList, true);
+                    if (z5aVar.r == 0) {
+                        scbVar.e(false, true);
+                        od6 od6Var = scbVar.e;
+                        scbVar.d.setText(fj6.M0(2131745329, null));
+                        od6Var.setVisibility(0);
+                        od6Var.setText(fj6.M0(2131745336, null));
+                        return;
+                    }
+                    return;
+                }
                 return;
         }
+    }
+
+    public s5a(z5a z5aVar, ArrayList arrayList, String str, ArrayList arrayList2) {
+        this.b = z5aVar;
+        this.d = arrayList;
+        this.c = str;
+        this.e = arrayList2;
     }
 }

@@ -1,11 +1,30 @@
 package defpackage;
 
-import android.view.KeyboardShortcutGroup;
-import android.view.Menu;
-import android.view.Window;
-import java.util.List;
-public abstract class gzf {
-    public static void a(Window.Callback callback, List<KeyboardShortcutGroup> list, Menu menu, int i) {
-        callback.onProvideKeyboardShortcuts(list, menu, i);
+import org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface;
+public final class gzf implements WebMessagePayloadBoundaryInterface {
+    public final byte[] a;
+
+    public gzf(byte[] bArr) {
+        this.a = bArr;
+    }
+
+    @Override
+    public final byte[] getAsArrayBuffer() {
+        return this.a;
+    }
+
+    @Override
+    public final String getAsString() {
+        throw new IllegalStateException("Expected 0, but type is 1");
+    }
+
+    @Override
+    public final String[] getSupportedFeatures() {
+        return new String[0];
+    }
+
+    @Override
+    public final int getType() {
+        return 1;
     }
 }

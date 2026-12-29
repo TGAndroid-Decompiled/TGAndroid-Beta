@@ -1,5 +1,5 @@
 package defpackage;
-public final class mc0 extends xu9 {
+public final class mc0 extends rw9 {
     public final String b;
     public final String c;
     public final String d;
@@ -17,20 +17,20 @@ public final class mc0 extends xu9 {
                     this.f = j;
                     return;
                 }
-                i1g.h("Null variantId");
+                i3g.j("Null variantId");
                 throw null;
             }
-            i1g.h("Null parameterKey");
+            i3g.j("Null parameterKey");
             throw null;
         }
-        i1g.h("Null rolloutId");
+        i3g.j("Null rolloutId");
         throw null;
     }
 
     public final boolean equals(Object obj) {
         if (obj != this) {
-            if (obj instanceof xu9) {
-                mc0 mc0Var = (mc0) ((xu9) obj);
+            if (obj instanceof rw9) {
+                mc0 mc0Var = (mc0) ((rw9) obj);
                 if (this.b.equals(mc0Var.b) && this.c.equals(mc0Var.c) && this.d.equals(mc0Var.d) && this.e.equals(mc0Var.e) && this.f == mc0Var.f) {
                     return true;
                 }
@@ -56,6 +56,6 @@ public final class mc0 extends xu9 {
         sb.append(", variantId=");
         sb.append(this.e);
         sb.append(", templateVersion=");
-        return ss6.r(sb, this.f, "}");
+        return zt6.r(sb, this.f, "}");
     }
 }

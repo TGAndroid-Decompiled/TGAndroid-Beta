@@ -1,5 +1,5 @@
 package defpackage;
-public abstract class c4 implements t0a {
+public abstract class c4 implements m2a {
     @Override
     public final int describeContents() {
         return 0;

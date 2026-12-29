@@ -1,30 +1,36 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class uod extends TLMethod {
-    public String mnc;
-    public String phone_code_hash;
-    public String phone_number;
+    public String slug;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+        TLObject tLObject;
+        if (-1708937439 != i) {
+            tLObject = null;
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.entities = new ArrayList<>();
+            tLObject2.chats = new ArrayList<>();
+            tLObject2.users = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (t6d) TLObject.TLdeserialize("account.resolvedBusinessChatLinks", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "auth.reportMissingCode";
+        return "account.resolveBusinessChatLink";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-878841866);
-        outputSerializedData.writeString(this.phone_number);
-        outputSerializedData.writeString(this.phone_code_hash);
-        outputSerializedData.writeString(this.mnc);
+        outputSerializedData.writeInt32(1418913262);
+        outputSerializedData.writeString(this.slug);
     }
 }

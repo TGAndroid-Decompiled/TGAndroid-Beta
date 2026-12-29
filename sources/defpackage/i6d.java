@@ -6,24 +6,21 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
 public final class i6d extends TLObject {
-    public ArrayList<String> lang_codes;
-    public ArrayList<mrb> media;
+    public ArrayList<mkc> passkeys;
 
     @Override
     public final String getName() {
-        return "bots.previewInfo";
+        return "account.passkeys";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.media = Vector.deserialize(inputSerializedData, new vsc((byte) 25), z);
-        this.lang_codes = Vector.deserializeString(inputSerializedData, z);
+        this.passkeys = Vector.deserialize(inputSerializedData, new wxc((byte) 15), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(212278628);
-        Vector.serialize(outputSerializedData, this.media);
-        Vector.serializeString(outputSerializedData, this.lang_codes);
+        outputSerializedData.writeInt32(-119494116);
+        Vector.serialize(outputSerializedData, this.passkeys);
     }
 }

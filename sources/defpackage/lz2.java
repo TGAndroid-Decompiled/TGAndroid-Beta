@@ -1,19 +1,11 @@
 package defpackage;
+public final class lz2 implements iz2 {
+    public final xw4 a;
+    public final iz2 b;
 
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.ServiceConfigurationError;
-public abstract class lz2 {
-    public static final Collection a;
-
-    static {
-        try {
-            Iterator it = Arrays.asList(new kl()).iterator();
-            it.getClass();
-            a = qga.a(new kv2(new rga(it, (byte) 1)));
-        } catch (Throwable th) {
-            throw new ServiceConfigurationError(th.getMessage(), th);
-        }
+    public lz2(iz2 iz2Var, xw4 xw4Var) {
+        iz2Var.getClass();
+        this.a = xw4Var;
+        this.b = iz2Var instanceof lz2 ? ((lz2) iz2Var).b : iz2Var;
     }
 }

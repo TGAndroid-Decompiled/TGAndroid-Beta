@@ -1,18 +1,17 @@
 package defpackage;
-public enum n3h implements cqh {
-    LANDMARK_UNKNOWN(0),
-    LANDMARK_NONE(1),
-    LANDMARK_ALL(2),
-    LANDMARK_CONTOUR(3);
-    
-    public final byte a;
+public final class n3h implements s08 {
+    public static final n3h a = new Object();
 
-    n3h(int i) {
-        this.a = i;
+    static {
+        zkg.l(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, new icg(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final String toString() {
-        return "<" + n3h.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

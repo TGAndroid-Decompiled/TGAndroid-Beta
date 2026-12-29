@@ -14,7 +14,7 @@ public abstract class vn extends LinearLayout {
     public static final Comparator r = Comparator$EL.thenComparingInt(Comparator$CC.comparingInt(new tn((byte) 0)), new tn((byte) 1));
     public final HashMap a;
     public final ArrayList b;
-    public final wd6 c;
+    public final ae6 c;
     public boolean d;
     public int e;
     public int f;
@@ -25,7 +25,7 @@ public abstract class vn extends LinearLayout {
         super(context);
         this.a = new HashMap();
         this.b = new ArrayList();
-        this.c = new wd6(new l0(this, (byte) 20), h63.h, 420L);
+        this.c = new ae6(new l0(this, (byte) 20), i63.h, 420L);
     }
 
     public final void a() {
@@ -49,15 +49,15 @@ public abstract class vn extends LinearLayout {
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            td6 td6Var = (td6) obj;
-            View view = ((un) td6Var.a).a;
-            RectF b = td6Var.b();
+            xd6 xd6Var = (xd6) obj;
+            View view = ((un) xd6Var.a).a;
+            RectF b = xd6Var.b();
             if (getOrientation() == 1) {
                 view.setTranslationY((getPaddingTop() + b.top) - view.getTop());
             } else {
                 view.setTranslationX((getPaddingLeft() + b.left) - view.getLeft());
             }
-            g(view, td6Var.c());
+            g(view, xd6Var.c());
         }
         float f = getMetadata().g.a;
         if (this.n != f) {
@@ -98,7 +98,7 @@ public abstract class vn extends LinearLayout {
         return this.c.b.size();
     }
 
-    public vd6 getMetadata() {
+    public zd6 getMetadata() {
         return this.c.d;
     }
 

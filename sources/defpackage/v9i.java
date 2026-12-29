@@ -1,54 +1,69 @@
 package defpackage;
-public abstract class v9i {
-    public static void a(int i, int i2) {
-        String a;
-        if (i >= 0 && i < i2) {
-            return;
-        }
-        if (i >= 0) {
-            if (i2 < 0) {
-                ji6.l(emb.j(i2, "negative size: "));
-                return;
-            }
-            a = y9i.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+
+import android.content.Context;
+import com.google.android.gms.tasks.Task;
+import java.util.ArrayList;
+import java.util.HashMap;
+public final class v9i {
+    public static hlg k;
+    public static final gmg l;
+    public final String a;
+    public final String b;
+    public final j9i c;
+    public final ssa d;
+    public final Task e;
+    public final Task f;
+    public final String g;
+    public final int h;
+    public final HashMap i = new HashMap();
+    public final HashMap j = new HashMap();
+
+    static {
+        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
+        objArr[0].getClass();
+        objArr[1].getClass();
+        l = new gmg(objArr);
+    }
+
+    public v9i(Context context, ssa ssaVar, j9i j9iVar) {
+        int i;
+        this.a = context.getPackageName();
+        this.b = ep2.a(context);
+        this.d = ssaVar;
+        this.c = j9iVar;
+        jbi.I1();
+        this.g = "play-services-mlkit-image-labeling";
+        kq6.w();
+        this.e = kq6.F(new mo7(this, (byte) 7));
+        kq6.w();
+        ssaVar.getClass();
+        this.f = kq6.F(new d3i(ssaVar, (byte) 2));
+        gmg gmgVar = l;
+        if (gmgVar.containsKey("play-services-mlkit-image-labeling")) {
+            i = lw3.d(context, (String) gmgVar.get("play-services-mlkit-image-labeling"), false);
         } else {
-            a = y9i.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            i = -1;
         }
-        throw new IndexOutOfBoundsException(a);
+        this.h = i;
     }
 
-    public static void b(int i, int i2) {
-        if (i >= 0 && i <= i2) {
-            return;
-        }
-        as3.f(d(i, i2, "index"));
+    public static long a(ArrayList arrayList, double d) {
+        return ((Long) arrayList.get(Math.max(((int) Math.ceil((d / 100.0d) * arrayList.size())) - 1, 0))).longValue();
     }
 
-    public static void c(int i, int i2, int i3) {
-        String d;
-        if (i >= 0 && i2 >= i && i2 <= i3) {
-            return;
+    public final String b() {
+        Task task = this.e;
+        if (task.isSuccessful()) {
+            return (String) task.getResult();
         }
-        if (i >= 0 && i <= i3) {
-            if (i2 >= 0 && i2 <= i3) {
-                d = y9i.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
-            } else {
-                d = d(i2, i3, "end index");
-            }
-        } else {
-            d = d(i, i3, "start index");
-        }
-        throw new IndexOutOfBoundsException(d);
+        return u96.c.a(this.g);
     }
 
-    public static String d(int i, int i2, String str) {
-        if (i < 0) {
-            return y9i.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+    public final boolean c(yyh yyhVar, long j) {
+        HashMap hashMap = this.i;
+        if (hashMap.get(yyhVar) == null || j - ((Long) hashMap.get(yyhVar)).longValue() > 30000) {
+            return true;
         }
-        if (i2 >= 0) {
-            return y9i.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        ji6.l(emb.j(i2, "negative size: "));
-        return null;
+        return false;
     }
 }

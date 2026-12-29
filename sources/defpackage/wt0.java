@@ -16,14 +16,14 @@ public final class wt0 implements Runnable {
     public final Object r;
     public final Object s;
 
-    public wt0(ze zeVar, Context context, int i, long j, xcd xcdVar, File[] fileArr, wie wieVar, sv0 sv0Var, p pVar) {
+    public wt0(ze zeVar, Context context, int i, long j, qfd qfdVar, File[] fileArr, ule uleVar, sv0 sv0Var, p pVar) {
         this.d = zeVar;
         this.e = context;
         this.c = i;
         this.b = j;
-        this.f = xcdVar;
+        this.f = qfdVar;
         this.h = fileArr;
-        this.n = wieVar;
+        this.n = uleVar;
         this.r = sv0Var;
         this.s = pVar;
     }
@@ -33,39 +33,39 @@ public final class wt0 implements Runnable {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.wt0.run():void");
     }
 
-    public wt0(ze zeVar, TLObject tLObject, j5 j5Var, x26 x26Var, long j, Context context, e eVar, int i, cic cicVar) {
+    public wt0(ze zeVar, TLObject tLObject, j5 j5Var, y26 y26Var, long j, Context context, e eVar, int i, ukc ukcVar) {
         this.d = zeVar;
         this.f = tLObject;
         this.h = j5Var;
-        this.n = x26Var;
+        this.n = y26Var;
         this.b = j;
         this.e = context;
         this.r = eVar;
         this.c = i;
-        this.s = cicVar;
+        this.s = ukcVar;
     }
 
-    public wt0(sc5 sc5Var, jjd jjdVar, rsc rscVar, oa5 oa5Var, String str, byte[] bArr, jg2 jg2Var, long j, int i) {
-        this.d = sc5Var;
-        this.e = jjdVar;
-        this.f = rscVar;
-        this.h = oa5Var;
+    public wt0(uc5 uc5Var, dmd dmdVar, kvc kvcVar, pa5 pa5Var, String str, byte[] bArr, kg2 kg2Var, long j, int i) {
+        this.d = uc5Var;
+        this.e = dmdVar;
+        this.f = kvcVar;
+        this.h = pa5Var;
         this.n = str;
         this.r = bArr;
-        this.s = jg2Var;
+        this.s = kg2Var;
         this.b = j;
         this.c = i;
     }
 
-    public wt0(d8f d8fVar, TLObject tLObject, int i, Context context, wie wieVar, u41 u41Var, Boolean bool, long j, v18 v18Var) {
-        this.d = d8fVar;
+    public wt0(ubf ubfVar, TLObject tLObject, int i, Context context, ule uleVar, v41 v41Var, Boolean bool, long j, n38 n38Var) {
+        this.d = ubfVar;
         this.f = tLObject;
         this.c = i;
         this.e = context;
-        this.n = wieVar;
-        this.h = u41Var;
+        this.n = uleVar;
+        this.h = v41Var;
         this.r = bool;
         this.b = j;
-        this.s = v18Var;
+        this.s = n38Var;
     }
 }

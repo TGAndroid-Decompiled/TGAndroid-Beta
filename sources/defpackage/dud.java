@@ -3,95 +3,30 @@ package defpackage;
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 public final class dud extends TLMethod {
-    public int add_offset;
-    public int filter_id;
-    private int flags;
-    public long hash;
-    public int limit;
-    public l0c max_position;
-    public l0c min_position;
-    public l0c offset_position;
-    public boolean offset_to_max_read;
-    public n0c settings;
+    public y4c channel;
+    public ArrayList<Integer> id;
+    public g8c participant;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -1250931436) {
-            if (i != -945711390) {
-                tLObject = null;
-            } else {
-                tLObject = new TLObject();
-            }
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.messages = new ArrayList<>();
-            tLObject2.chats = new ArrayList<>();
-            tLObject2.users = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (w7d) TLObject.TLdeserialize("feed.FeedMessages", tLObject, inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override
     public final String getName() {
-        return "feed.getFeed";
+        return "channels.reportSpam";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        outputSerializedData.writeInt32(-1679650959);
-        int flag = TLObject.setFlag(this.flags, 8, this.offset_to_max_read);
-        this.flags = flag;
-        boolean z4 = false;
-        if (this.settings != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag2 = TLObject.setFlag(flag, 16, z);
-        this.flags = flag2;
-        if (this.offset_position != null) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        int flag3 = TLObject.setFlag(flag2, 1, z2);
-        this.flags = flag3;
-        if (this.max_position != null) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        int flag4 = TLObject.setFlag(flag3, 2, z3);
-        this.flags = flag4;
-        if (this.min_position != null) {
-            z4 = true;
-        }
-        int flag5 = TLObject.setFlag(flag4, 4, z4);
-        this.flags = flag5;
-        outputSerializedData.writeInt32(flag5);
-        outputSerializedData.writeInt32(this.filter_id);
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.settings.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.offset_position.serializeToStream(outputSerializedData);
-        }
-        outputSerializedData.writeInt32(this.add_offset);
-        outputSerializedData.writeInt32(this.limit);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.max_position.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.min_position.serializeToStream(outputSerializedData);
-        }
-        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt32(-196443371);
+        this.channel.serializeToStream(outputSerializedData);
+        this.participant.serializeToStream(outputSerializedData);
+        Vector.serializeInt(outputSerializedData, this.id);
     }
 }

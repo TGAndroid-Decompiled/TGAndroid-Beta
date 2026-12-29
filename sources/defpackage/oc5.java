@@ -1,17 +1,26 @@
 package defpackage;
-public final class oc5 {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public ssc e;
-    public boolean f;
+public final class oc5 extends fwg {
+    public final byte a;
+    public final w61 b;
 
-    public oc5(ssc sscVar, String str, String str2, String str3, String str4) {
-        this.e = sscVar;
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = str4;
+    public oc5(w61 w61Var, byte b) {
+        this.a = b;
+        this.b = w61Var;
+    }
+
+    @Override
+    public final boolean b() {
+        boolean z;
+        byte b = this.a;
+        w61 w61Var = this.b;
+        switch (b) {
+            case 0:
+                z = w61Var.U;
+                break;
+            default:
+                z = w61Var.U;
+                break;
+        }
+        return !z;
     }
 }

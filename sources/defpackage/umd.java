@@ -2,25 +2,26 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class umd extends TLMethod {
-    public boolean enabled;
+    public String nonce;
+    public jac status;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+        return y1d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "account.toggleSponsoredMessages";
+        return "account.confirmSimBindNative";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1176919155);
-        outputSerializedData.writeBool(this.enabled);
+        outputSerializedData.writeInt32(2061849453);
+        outputSerializedData.writeString(this.nonce);
+        this.status.serializeToStream(outputSerializedData);
     }
 }

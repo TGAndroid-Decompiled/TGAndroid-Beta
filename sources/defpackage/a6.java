@@ -14,32 +14,32 @@ import org.telegram.messenger.voip.VoIPService;
 public final class a6 extends FrameLayout {
     public final byte a;
 
-    public a6(Context context, int i, String str, CharSequence charSequence, wie wieVar) {
+    public a6(Context context, int i, String str, CharSequence charSequence, ule uleVar) {
         super(context);
         this.a = (byte) 5;
         ImageView imageView = new ImageView(context);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        int i2 = aje.A6;
-        cke.s(imageView, i2, wieVar, PorterDuff.Mode.SRC_IN);
+        int i2 = yle.A6;
+        ane.s(imageView, i2, uleVar, PorterDuff.Mode.SRC_IN);
         imageView.setImageResource(i);
-        addView(imageView, nqh.d(24, 24.0f, 51, 0.0f, 5.0f, 18.0f, 0.0f));
+        addView(imageView, euh.d(24, 24.0f, 51, 0.0f, 5.0f, 18.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
-        addView(linearLayout, nqh.d(-1, -2.0f, 55, 42.0f, 0.0f, 0.0f, 0.0f));
-        kd6 kd6Var = new kd6(context, null);
-        kd6Var.setTypeface(nm.o());
-        kd6Var.setTextSize(1, 14.0f);
-        cke.X(kd6Var, i2, wieVar);
-        int i3 = aje.Rc;
-        cke.G(kd6Var, i3, wieVar);
-        kd6Var.setText(str);
-        linearLayout.addView(kd6Var, nqh.t(-1, -2, 55, 0, 0, 0, 2));
-        kd6 kd6Var2 = new kd6(context, null);
-        kd6Var2.setTextSize(1, 14.0f);
-        cke.X(kd6Var2, aje.s6, wieVar);
-        cke.G(kd6Var2, i3, wieVar);
-        kd6Var2.setText(charSequence);
-        linearLayout.addView(kd6Var2, nqh.t(-1, -2, 55, 0, 0, 0, 0));
+        addView(linearLayout, euh.d(-1, -2.0f, 55, 42.0f, 0.0f, 0.0f, 0.0f));
+        od6 od6Var = new od6(context, null);
+        od6Var.setTypeface(nm.o());
+        od6Var.setTextSize(1, 14.0f);
+        ane.X(od6Var, i2, uleVar);
+        int i3 = yle.Rc;
+        ane.G(od6Var, i3, uleVar);
+        od6Var.setText(str);
+        linearLayout.addView(od6Var, euh.t(-1, -2, 55, 0, 0, 0, 2));
+        od6 od6Var2 = new od6(context, null);
+        od6Var2.setTextSize(1, 14.0f);
+        ane.X(od6Var2, yle.s6, uleVar);
+        ane.G(od6Var2, i3, uleVar);
+        od6Var2.setText(charSequence);
+        linearLayout.addView(od6Var2, euh.t(-1, -2, 55, 0, 0, 0, 0));
     }
 
     @Override
@@ -73,10 +73,10 @@ public final class a6 extends FrameLayout {
     public final void onDraw(Canvas canvas) {
         switch (this.a) {
             case 1:
-                int intrinsicHeight = aje.c3.getIntrinsicHeight();
-                aje.c3.setBounds(0, 0, getMeasuredWidth(), intrinsicHeight);
-                aje.c3.draw(canvas);
-                canvas.drawRect(0.0f, intrinsicHeight, getMeasuredWidth(), getMeasuredHeight(), aje.d2);
+                int intrinsicHeight = yle.c3.getIntrinsicHeight();
+                yle.c3.setBounds(0, 0, getMeasuredWidth(), intrinsicHeight);
+                yle.c3.draw(canvas);
+                canvas.drawRect(0.0f, intrinsicHeight, getMeasuredWidth(), getMeasuredHeight(), yle.d2);
                 return;
             default:
                 super.onDraw(canvas);
@@ -90,11 +90,11 @@ public final class a6 extends FrameLayout {
             case 20:
                 super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
                 VoIPService sharedInstance = VoIPService.getSharedInstance();
-                if (sharedInstance != null && pe2.W(sharedInstance.getChat())) {
-                    accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, ki6.M0(2131742912, null)));
+                if (sharedInstance != null && qe2.W(sharedInstance.getChat())) {
+                    accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, fj6.M0(2131742877, null)));
                     return;
                 } else {
-                    accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, ki6.M0(2131742795, null)));
+                    accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, fj6.M0(2131742760, null)));
                     return;
                 }
             default:
@@ -223,19 +223,19 @@ public final class a6 extends FrameLayout {
         super(context);
         this.a = (byte) 25;
         setPadding(0, nm.M(7.0f), 0, nm.M(7.0f));
-        ImageView l = rh4.l(context, i);
+        ImageView l = sh4.l(context, i);
         l.setScaleType(ImageView.ScaleType.CENTER);
-        int i2 = aje.d5;
-        cke.s(l, i2, null, PorterDuff.Mode.MULTIPLY);
-        boolean z = ki6.a0;
-        addView(l, nqh.d(24, 24.0f, (z ? 5 : 3) | 16, z ? 0.0f : 22.0f, 0.0f, z ? 22.0f : 0.0f, 0.0f));
+        int i2 = yle.d5;
+        ane.s(l, i2, null, PorterDuff.Mode.MULTIPLY);
+        boolean z = fj6.a0;
+        addView(l, euh.d(24, 24.0f, (z ? 5 : 3) | 16, z ? 0.0f : 22.0f, 0.0f, z ? 22.0f : 0.0f, 0.0f));
         TextView textView = new TextView(context);
-        cke.X(textView, i2, null);
+        ane.X(textView, i2, null);
         textView.setTextSize(1, 14.0f);
-        textView.setGravity(ki6.a0 ? 5 : 3);
+        textView.setGravity(fj6.a0 ? 5 : 3);
         textView.setText(str);
-        boolean z2 = ki6.a0;
-        addView(textView, nqh.d(-1, -2.0f, 23, z2 ? 0.0f : 61.0f, 0.0f, z2 ? 61.0f : 0.0f, 0.0f));
+        boolean z2 = fj6.a0;
+        addView(textView, euh.d(-1, -2.0f, 23, z2 ? 0.0f : 61.0f, 0.0f, z2 ? 61.0f : 0.0f, 0.0f));
     }
 
     public a6(Context context, byte b) {

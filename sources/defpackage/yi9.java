@@ -1,12 +1,27 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class yi9 implements Comparable {
-    public long b = -9223372036854775807L;
-    public final ArrayList a = new ArrayList();
+import android.os.Handler;
+import android.os.Looper;
+public class yi9 extends Handler {
+    public yi9(Looper looper, byte b) {
+        super(looper);
+        switch (b) {
+            case 3:
+                super(looper);
+                Looper.getMainLooper();
+                return;
+            case 4:
+                super(looper);
+                Looper.getMainLooper();
+                return;
+            default:
+                Looper.getMainLooper();
+                return;
+        }
+    }
 
-    @Override
-    public final int compareTo(Object obj) {
-        return Long.compare(this.b, ((yi9) obj).b);
+    public yi9(Looper looper, Handler.Callback callback) {
+        super(looper, callback);
+        Looper.getMainLooper();
     }
 }

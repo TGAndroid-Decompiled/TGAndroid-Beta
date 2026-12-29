@@ -1,26 +1,53 @@
 package defpackage;
-public final class l5b implements Runnable {
-    public final byte a;
-    public final m5b b;
-    public final long c;
+public final class l5b implements nbf {
+    public final byte a = 0;
+    public final boolean[] b;
+    public final nbf c;
+    public final ubf d;
 
-    public l5b(m5b m5bVar, long j, byte b) {
-        this.a = b;
-        this.b = m5bVar;
-        this.c = j;
+    public l5b(ubf ubfVar, boolean[] zArr, nbf nbfVar) {
+        this.d = ubfVar;
+        this.b = zArr;
+        this.c = nbfVar;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        m5b m5bVar = this.b;
+        String str = "failed";
+        ubf ubfVar = this.d;
+        nbf nbfVar = this.c;
+        boolean[] zArr = this.b;
+        Long l = (Long) obj;
+        Boolean bool = (Boolean) obj2;
         switch (b) {
             case 0:
-                m5bVar.q.c0(m5bVar.b, m5bVar.c, this.c, true, true, m5bVar.n);
+                if (ubfVar != null) {
+                    ubfVar.a(Boolean.TRUE);
+                }
+                zArr[0] = true;
+                if (bool.booleanValue()) {
+                    str = "paid";
+                }
+                nbfVar.a(str, l);
                 return;
             default:
-                m5bVar.q.c0(m5bVar.b, m5bVar.c, this.c, true, true, m5bVar.n);
+                zArr[0] = true;
+                if (bool.booleanValue()) {
+                    str = "paid";
+                }
+                nbfVar.a(str, l);
+                if (ubfVar != null) {
+                    ubfVar.a(Boolean.TRUE);
+                    return;
+                }
                 return;
         }
+    }
+
+    public l5b(boolean[] zArr, nbf nbfVar, ubf ubfVar) {
+        this.b = zArr;
+        this.c = nbfVar;
+        this.d = ubfVar;
     }
 }

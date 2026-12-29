@@ -1,13 +1,16 @@
 package defpackage;
-public final class hr4 extends vy2 {
-    public Throwable a;
-    public Object b;
-    public int c;
+public final class hr4 extends xy2 {
+    public gr4 a;
+    public vy8 b;
+    public s21 c;
+    public boolean d;
+    public Object e;
+    public int f;
 
     @Override
     public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.c |= Integer.MIN_VALUE;
-        return llh.a(null, null, null, this);
+        this.e = obj;
+        this.f |= Integer.MIN_VALUE;
+        return xoh.a(null, null, false, this);
     }
 }

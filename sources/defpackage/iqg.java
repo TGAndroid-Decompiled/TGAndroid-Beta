@@ -1,68 +1,17 @@
 package defpackage;
-public abstract class iqg {
-    public static boolean a(String str, String str2) {
-        char charAt;
-        char charAt2;
-        char c;
-        int length = str.length();
-        if (str != str2) {
-            if (length == str2.length()) {
-                for (int i = 0; i < length; i++) {
-                    if (str.charAt(i) == str2.charAt(i) || ((c = (char) ((charAt | ' ') - 97)) < 26 && c == ((char) ((charAt2 | ' ') - 97)))) {
-                    }
-                }
-                return true;
-            }
-            return false;
-        }
-        return true;
+public final class iqg implements s08 {
+    public static final iqg a = new Object();
+
+    static {
+        zkg.l(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, new edg(1)), 2)), 3)));
     }
 
-    public static boolean b(char c) {
-        if (c >= 'A' && c <= 'Z') {
-            return true;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    public static String c(String str) {
-        int length = str.length();
-        int i = 0;
-        while (i < length) {
-            if (b(str.charAt(i))) {
-                char[] charArray = str.toCharArray();
-                while (i < length) {
-                    char c = charArray[i];
-                    if (b(c)) {
-                        charArray[i] = (char) (c ^ ' ');
-                    }
-                    i++;
-                }
-                return String.valueOf(charArray);
-            }
-            i++;
-        }
-        return str;
-    }
-
-    public static String d(String str) {
-        int length = str.length();
-        int i = 0;
-        while (i < length) {
-            char charAt = str.charAt(i);
-            if (charAt >= 'a' && charAt <= 'z') {
-                char[] charArray = str.toCharArray();
-                while (i < length) {
-                    char c = charArray[i];
-                    if (c >= 'a' && c <= 'z') {
-                        charArray[i] = (char) (c ^ ' ');
-                    }
-                    i++;
-                }
-                return String.valueOf(charArray);
-            }
-            i++;
-        }
-        return str;
+        throw new ClassCastException();
     }
 }

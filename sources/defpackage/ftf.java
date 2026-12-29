@@ -1,19 +1,31 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-public final class ftf {
-    public final q8f a;
-    public int b;
-    public Bitmap c;
+import org.telegram.ui.Wallet.WalletEngine2;
+public final class ftf implements Runnable {
+    public final byte a;
+    public final WalletEngine2 b;
+    public final nbf c;
 
-    public ftf(byte b) {
+    public ftf(WalletEngine2 walletEngine2, nbf nbfVar, byte b) {
+        this.a = b;
+        this.b = walletEngine2;
+        this.c = nbfVar;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        nbf nbfVar = this.c;
+        WalletEngine2 walletEngine2 = this.b;
         switch (b) {
+            case 0:
+                walletEngine2.lambda$emulateRotateKey$33(nbfVar);
+                return;
             case 1:
-                this.a = new Object();
+                walletEngine2.lambda$prepareSendNFT$27(nbfVar);
                 return;
             default:
-                this.a = new Object();
-                this.b = -1;
+                walletEngine2.lambda$balance$17(nbfVar);
                 return;
         }
     }

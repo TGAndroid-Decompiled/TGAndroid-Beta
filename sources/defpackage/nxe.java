@@ -1,53 +1,32 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-public final class nxe {
-    public final HashSet a = new HashSet();
-    public final HashMap b = new HashMap();
+import android.os.Build;
+import androidx.recyclerview.widget.RecyclerView;
+public final class nxe extends sh9 {
+    public final byte a;
+    public final xxe b;
 
-    public static String c(int i, String str) {
-        if (str.length() <= (i << 1) + 1) {
-            return str;
-        }
-        return str.substring(0, i) + "…" + str.substring(str.length() - i);
+    public nxe(xxe xxeVar, byte b) {
+        this.a = b;
+        this.b = xxeVar;
     }
 
-    public final String a(String str) {
-        if (str == null) {
-            return null;
-        }
-        String str2 = (String) this.b.get(str);
-        if (str2 == null) {
-            return str;
-        }
-        return str2;
-    }
-
-    public final void b(int i, ArrayList arrayList) {
-        HashMap hashMap = new HashMap();
-        int size = arrayList.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            String str = (String) obj;
-            String c = c(i, str);
-            ArrayList arrayList2 = (ArrayList) hashMap.get(c);
-            if (arrayList2 == null) {
-                arrayList2 = new ArrayList();
-                hashMap.put(c, arrayList2);
-            }
-            arrayList2.add(str);
-        }
-        for (ArrayList arrayList3 : hashMap.values()) {
-            if (arrayList3.size() == 1) {
-                String str2 = (String) arrayList3.get(0);
-                this.b.put(str2, c(i, str2));
-            } else {
-                b(i + 1, arrayList3);
-            }
+    @Override
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        ju3 ju3Var;
+        byte b = this.a;
+        xxe xxeVar = this.b;
+        switch (b) {
+            case 0:
+                xxeVar.H0();
+                return;
+            default:
+                if (Build.VERSION.SDK_INT >= 31 && (ju3Var = xxeVar.l1) != null) {
+                    ju3Var.f(i, i2);
+                    xxeVar.G0();
+                    return;
+                }
+                return;
         }
     }
 }

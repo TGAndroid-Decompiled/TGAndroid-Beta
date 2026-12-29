@@ -1,25 +1,41 @@
 package defpackage;
 
-import android.content.Context;
-public final class b7f extends y5f {
-    public final wie f0;
-    public vo2 g0;
-    public boolean h0;
+import android.net.Uri;
+import android.text.TextPaint;
+import android.text.style.URLSpan;
+import android.view.View;
+import org.telegram.ui.LaunchActivity;
+public final class b7f extends URLSpan {
+    public final oke a;
+    public boolean b;
 
-    public b7f(Context context, wie wieVar) {
-        super(6, 0, wieVar, context, false, false);
-        this.f0 = wieVar;
-        this.c.setTextSize(14);
-        this.b.setTranslationY(-nm.O(0.33f));
-        this.c.setTranslationY(-nm.O(0.67f));
+    public b7f(String str, oke okeVar) {
+        super(str != null ? str.replace((char) 8238, ' ') : str);
+        this.a = okeVar;
     }
 
     @Override
-    public final void i(int i) {
-        vo2 vo2Var;
-        super.i(i);
-        if (this.h0 && (vo2Var = this.g0) != null) {
-            this.a.setImageDrawable(vo2Var);
+    public final void onClick(View view) {
+        if (this.b && (view.getContext() instanceof LaunchActivity)) {
+            ((LaunchActivity) view.getContext()).a1 = true;
+        }
+        f21.r(view.getContext(), Uri.parse(getURL()), true, true);
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        boolean z;
+        int color = textPaint.getColor();
+        super.updateDrawState(textPaint);
+        oke okeVar = this.a;
+        if (okeVar != null) {
+            okeVar.a(textPaint);
+            if (textPaint.linkColor == color) {
+                z = true;
+            } else {
+                z = false;
+            }
+            textPaint.setUnderlineText(z);
         }
     }
 }

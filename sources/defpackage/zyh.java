@@ -1,20 +1,17 @@
 package defpackage;
-public interface zyh {
-    boolean a(Object obj);
+public final class zyh implements s08 {
+    public static final zyh a = new Object();
 
-    void b(Object obj);
+    static {
+        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)), 3)), 4)), 5)), 6)));
+    }
 
-    void c(Object obj, byte[] bArr, int i, int i2, bdg bdgVar);
-
-    void d(Object obj, afe afeVar);
-
-    void e(oph ophVar, oph ophVar2);
-
-    boolean f(oph ophVar, oph ophVar2);
-
-    int g(oph ophVar);
-
-    Object zza();
-
-    int zzb(Object obj);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

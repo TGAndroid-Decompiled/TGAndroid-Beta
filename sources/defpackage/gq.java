@@ -22,11 +22,11 @@ public final class gq implements OnBackInvokedCallback {
                 ((nq) obj).t();
                 return;
             case 1:
-                ((uw4) obj).invoke();
+                ((vw4) obj).invoke();
                 return;
             case 2:
                 PhotoViewer photoViewer = (PhotoViewer) obj;
-                Drawable[] drawableArr = PhotoViewer.i9;
+                Drawable[] drawableArr = PhotoViewer.m9;
                 Activity activity = photoViewer.H;
                 if (activity instanceof LaunchActivity) {
                     ((LaunchActivity) activity).onBackPressed();
@@ -38,23 +38,23 @@ public final class gq implements OnBackInvokedCallback {
                     return;
                 }
             case 3:
-                ((xjb) obj).L();
+                ((rlb) obj).L();
                 return;
             case 4:
-                qkb qkbVar = (qkb) obj;
+                lmb lmbVar = (lmb) obj;
                 LaunchActivity launchActivity = LaunchActivity.N1;
                 if (launchActivity != null) {
                     launchActivity.onBackPressed();
                     return;
                 } else {
-                    qkbVar.p();
+                    lmbVar.p();
                     return;
                 }
             case 5:
                 ((Runnable) obj).run();
                 return;
             default:
-                ((xgf) obj).run();
+                ((vkf) obj).run();
                 return;
         }
     }

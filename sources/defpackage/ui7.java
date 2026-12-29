@@ -1,45 +1,45 @@
 package defpackage;
 
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.SerializedData;
-public final class ui7 {
-    public final String a;
-    public final String[] b;
-    public final String c;
-    public int d;
+import java.util.ArrayList;
+public final class ui7 implements Runnable {
+    public final int H;
+    public final int I;
+    public final int J;
+    public final mk7 a;
+    public final long b;
+    public final int c;
+    public final ArrayList d;
+    public final boolean e;
+    public final int f;
+    public final int h;
+    public final int n;
+    public final int r;
+    public final int s;
+    public final boolean w;
+    public final int x;
+    public final int y;
 
-    public ui7(String str, String[] strArr, String str2) {
-        this.a = str;
-        this.b = strArr;
-        this.c = str2;
+    public ui7(mk7 mk7Var, long j, int i, ArrayList arrayList, boolean z, int i2, int i3, int i4, int i5, int i6, boolean z2, int i7, int i8, int i9, int i10, int i11) {
+        this.a = mk7Var;
+        this.b = j;
+        this.c = i;
+        this.d = arrayList;
+        this.e = z;
+        this.f = i2;
+        this.h = i3;
+        this.n = i4;
+        this.r = i5;
+        this.s = i6;
+        this.w = z2;
+        this.x = i7;
+        this.y = i8;
+        this.H = i9;
+        this.I = i10;
+        this.J = i11;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof ui7)) {
-            return false;
-        }
-        return this.a.equals(((ui7) obj).a);
-    }
-
-    public final String toString() {
-        int i;
-        SerializedData serializedData = new SerializedData();
-        serializedData.writeInt32(this.d);
-        serializedData.writeInt32(0);
-        serializedData.writeString(this.a);
-        String[] strArr = this.b;
-        if (strArr != null) {
-            i = strArr.length;
-        } else {
-            i = 0;
-        }
-        serializedData.writeInt32(i);
-        if (strArr != null) {
-            for (String str : strArr) {
-                serializedData.writeString(str);
-            }
-        }
-        serializedData.writeString(this.c);
-        return Utilities.f(serializedData.toByteArray());
+    @Override
+    public final void run() {
+        this.a.getNotificationCenter().k(ex7.C, Long.valueOf(this.b), Integer.valueOf(this.c), this.d, Boolean.valueOf(this.e), Integer.valueOf(this.f), Integer.valueOf(this.h), Integer.valueOf(this.n), Integer.valueOf(this.r), Integer.valueOf(this.s), Boolean.valueOf(this.w), Integer.valueOf(this.x), Integer.valueOf(this.y), Integer.valueOf(this.H), Integer.valueOf(this.I), Integer.valueOf(this.J));
     }
 }

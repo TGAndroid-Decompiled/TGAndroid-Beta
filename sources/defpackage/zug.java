@@ -1,15 +1,17 @@
 package defpackage;
-public abstract class zug {
-    public static final sug a;
-    public static final sug b;
+public final class zug implements s08 {
+    public static final zug a = new Object();
 
     static {
-        sug sugVar = null;
-        try {
-            sugVar = (sug) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+        zkg.l(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, new icg(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
         }
-        a = sugVar;
-        b = new Object();
+        throw new ClassCastException();
     }
 }

@@ -1,15 +1,24 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLRPC;
-public final class owb extends nwb {
+public final class owb extends mub {
+    public TLRPC.Message message;
+
+    @Override
+    public final String getName() {
+        return "channelAdminLogEventActionUpdatePinned";
+    }
+
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.chat_id = inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.self_participant = TLRPC.ChatParticipant.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
+        this.message = TLRPC.Message.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-370660328);
+        this.message.serializeToStream(outputSerializedData);
     }
 }

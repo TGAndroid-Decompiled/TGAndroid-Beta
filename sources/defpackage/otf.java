@@ -1,52 +1,198 @@
 package defpackage;
 
-import android.util.LongSparseArray;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.WallpapersListActivity;
-public final class otf extends c6 {
-    public final WallpapersListActivity a;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.View;
+import android.view.animation.OvershootInterpolator;
+import android.widget.FrameLayout;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.tl.TL_wallet;
+public final class otf extends q45 {
+    public TL_wallet.nftItem B0;
+    public auf C0;
+    public float D0;
+    public boolean E0;
+    public ValueAnimator F0;
 
-    public otf(WallpapersListActivity wallpapersListActivity) {
-        this.a = wallpapersListActivity;
+    @Override
+    public final void b(d16 d16Var, Canvas canvas, float f, float f2, float f3) {
+        if (this.D0 == 1.0f) {
+            super.b(d16Var, canvas, f, f2, f3);
+            return;
+        }
+        canvas.save();
+        float f4 = this.D0;
+        canvas.scale(f4, f4, f / 2.0f, f2 / 2.0f);
+        super.b(d16Var, canvas, f, f2, f3);
+        canvas.restore();
     }
 
     @Override
-    public final void b(int i) {
-        mta mtaVar;
-        mta mtaVar2;
-        WallpapersListActivity wallpapersListActivity = this.a;
-        LongSparseArray longSparseArray = wallpapersListActivity.i0;
-        if (i == -1) {
-            mtaVar = ((e) wallpapersListActivity).simpleActionBar;
-            if (mtaVar.N()) {
-                longSparseArray.clear();
-                mtaVar2 = ((e) wallpapersListActivity).simpleActionBar;
-                mtaVar2.M();
-                wallpapersListActivity.Q0();
-                return;
-            }
-            wallpapersListActivity.finishFragment();
-        } else if (i == 4) {
-            if (wallpapersListActivity.getParentActivity() != null) {
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(wallpapersListActivity.getParentActivity());
-                String G = ki6.G(longSparseArray.size(), "DeleteBackground", new Object[0]);
-                ze zeVar = alertDialog$Builder.a;
-                zeVar.V = G;
-                zeVar.X = ki6.a0("DeleteChatBackgroundsAlert", null, 2131751477, new Object[0]);
-                alertDialog$Builder.j(ki6.M0(2131751521, null), new ntf(this));
-                alertDialog$Builder.g(ki6.M0(2131752532, null), null);
-                wallpapersListActivity.showDialog(zeVar);
-                TextView textView = (TextView) zeVar.d(-1);
-                if (textView != null) {
-                    cke.X(textView, aje.k7, null);
-                }
-            }
-        } else if (i == 3) {
-            zm3 zm3Var = new zm3(rh4.k(3, "onlySelect", "dialogsType", true));
-            zm3Var.H2 = new ntf(this);
-            wallpapersListActivity.presentFragment(zm3Var);
+    public final void draw(Canvas canvas) {
+        if (this.D0 == 1.0f) {
+            super.draw(canvas);
+            return;
         }
+        canvas.save();
+        float f = this.D0;
+        canvas.scale(f, f, getWidth() / 2.0f, getHeight() / 2.0f);
+        super.draw(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        auf aufVar;
+        float f;
+        float l;
+        float f2;
+        int i;
+        float f3;
+        float f4;
+        boolean drawChild = super.drawChild(canvas, view, j);
+        FrameLayout frameLayout = this.d;
+        if (view == frameLayout && (aufVar = this.C0) != null) {
+            RectF rectF = aufVar.L;
+            Paint paint = aufVar.y;
+            ztf ztfVar = aufVar.o1;
+            if (this == aufVar.p1 && ztfVar != null && ztfVar.v != null) {
+                paint.setShader(null);
+                paint.setColorFilter(null);
+                float l2 = Utilities.l(aufVar.t1.a);
+                float[] E = aufVar.E(aufVar.r1 % 2.0f);
+                float f5 = E[0] * l2;
+                float f6 = E[1] * l2;
+                float f7 = E[2] * l2;
+                int left = frameLayout.getLeft();
+                cg0 cg0Var = this.H;
+                float left2 = cg0Var.getLeft() + left + (cg0Var.getWidth() / 2.0f);
+                float height = (cg0Var.getHeight() / 2.0f) + cg0Var.getTop() + frameLayout.getTop();
+                float B = mob.B(f7, 0.025f, (0.07f * f6) + 1.0f, (cg0Var.getWidth() * 288) / 268.0f);
+                if (f6 > 0.01f && ztfVar.w != null) {
+                    float f8 = ((176.0f * B) / 128.0f) / 2.0f;
+                    float M = (nm.M(2.0f) * f6) + height;
+                    f = 0.01f;
+                    rectF.set(left2 - f8, M - f8, left2 + f8, M + f8);
+                    paint.setColor(-16777216);
+                    paint.setAlpha((int) (60.0f * f6));
+                    canvas.drawBitmap(ztfVar.w, (Rect) null, rectF, paint);
+                    paint.setColor(-1);
+                } else {
+                    f = 0.01f;
+                }
+                if (ztfVar.u == null) {
+                    l = 0.0f;
+                } else {
+                    l = Utilities.l(1.4f * f6);
+                }
+                float M2 = height - (nm.M(5.0f) * f6);
+                float f9 = f6 * (-5.0f);
+                if (l < 0.99f) {
+                    paint.setAlpha(255);
+                    f3 = M2;
+                    f4 = f9;
+                    f2 = B;
+                    i = 255;
+                    aufVar.r(canvas, ztfVar.v, left2, f3, f2, f5, 1.0f, f4, 0.24f, 0.97f);
+                } else {
+                    f2 = B;
+                    i = 255;
+                    f3 = M2;
+                    f4 = f9;
+                }
+                if (l > f) {
+                    paint.setAlpha((int) (l * 255.0f));
+                    aufVar.r(canvas, ztfVar.u, left2, f3, f2, f5, 1.0f, f4, 0.24f, 0.97f);
+                }
+                paint.setAlpha(i);
+            }
+        }
+        return drawChild;
+    }
+
+    @Override
+    public final void drawableStateChanged() {
+        OvershootInterpolator overshootInterpolator;
+        float f;
+        long j;
+        super.drawableStateChanged();
+        if (isPressed() == this.E0) {
+            return;
+        }
+        boolean isPressed = isPressed();
+        this.E0 = isPressed;
+        if (isPressed) {
+            f = 0.96f;
+            j = 80;
+            overshootInterpolator = null;
+        } else {
+            overshootInterpolator = new OvershootInterpolator(1.5f);
+            f = 1.0f;
+            j = 350;
+        }
+        m(f, j, overshootInterpolator);
+    }
+
+    public final void m(float f, long j, OvershootInterpolator overshootInterpolator) {
+        ValueAnimator valueAnimator = this.F0;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.D0, f);
+        this.F0 = ofFloat;
+        ofFloat.addUpdateListener(new mtf(this, (byte) 0));
+        if (overshootInterpolator != null) {
+            this.F0.setInterpolator(overshootInterpolator);
+        }
+        this.F0.setDuration(j);
+        this.F0.start();
+    }
+
+    public final void n(float f) {
+        this.D0 = f;
+        invalidate();
+        if (getParent() instanceof View) {
+            ((View) getParent()).invalidate();
+        }
+    }
+
+    public final void o() {
+        ValueAnimator valueAnimator = this.F0;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        if (this.D0 == 1.0f) {
+            return;
+        }
+        setScaleX(getScaleX() * this.D0);
+        setScaleY(getScaleY() * this.D0);
+        n(1.0f);
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        auf aufVar = this.C0;
+        if (aufVar != null) {
+            aufVar.i(this);
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        auf aufVar = this.C0;
+        if (aufVar != null) {
+            aufVar.h.remove(this);
+        }
+        super.onDetachedFromWindow();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        mn2.c0 = getMeasuredHeight();
     }
 }

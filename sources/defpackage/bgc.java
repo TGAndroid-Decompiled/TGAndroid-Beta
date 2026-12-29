@@ -1,62 +1,40 @@
 package defpackage;
 
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class bgc extends agc {
-    public final byte a;
-
-    public bgc(byte b) {
-        this.a = b;
-    }
+import org.telegram.tgnet.TLObject;
+public final class bgc extends aec {
+    public qkc charge;
+    public byte[] payload;
+    public ukc peer;
 
     @Override
     public final String getName() {
-        switch (this.a) {
-            case 0:
-                return "inputMessagesFilterChatPhotos";
-            case 1:
-                return "inputMessagesFilterContacts";
-            case 2:
-                return "inputMessagesFilterEmpty";
-            case 3:
-                return "inputMessagesFilterGeo";
-            case 4:
-                return "inputMessagesFilterMyMentions";
-            case 5:
-                return "inputMessagesFilterPinned";
-            case 6:
-                return "inputMessagesFilterRoundVideo";
-            default:
-                return "inputMessagesFilterVoice";
+        return "messageActionPaymentRefunded";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.peer = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.currency = inputSerializedData.readString(z);
+        this.total_amount = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.payload = inputSerializedData.readByteArray(z);
         }
+        this.charge = qkc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        switch (this.a) {
-            case 0:
-                outputSerializedData.writeInt32(975236280);
-                return;
-            case 1:
-                outputSerializedData.writeInt32(-530392189);
-                return;
-            case 2:
-                outputSerializedData.writeInt32(1474492012);
-                return;
-            case 3:
-                outputSerializedData.writeInt32(-419271411);
-                return;
-            case 4:
-                outputSerializedData.writeInt32(-1040652646);
-                return;
-            case 5:
-                outputSerializedData.writeInt32(464520273);
-                return;
-            case 6:
-                outputSerializedData.writeInt32(-1253451181);
-                return;
-            default:
-                outputSerializedData.writeInt32(1358283666);
-                return;
+        outputSerializedData.writeInt32(1102307842);
+        outputSerializedData.writeInt32(this.flags);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.currency);
+        outputSerializedData.writeInt64(this.total_amount);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeByteArray(this.payload);
         }
+        this.charge.serializeToStream(outputSerializedData);
     }
 }

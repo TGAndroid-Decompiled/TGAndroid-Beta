@@ -2,18 +2,49 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class l5d extends j5d {
+import org.telegram.tgnet.TLRPC;
+public final class l5d extends e5d {
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z) & (-5);
-        this.flags = readInt32;
-        this.setup_password_required = TLObject.hasFlag(readInt32, 2);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.otherwise_relogin_days = inputSerializedData.readInt32(z);
-        }
+        this.flags = inputSerializedData.readInt32(z) & (-28673);
+        this.id = inputSerializedData.readInt64(z);
+        this.url = inputSerializedData.readString(z);
+        this.display_url = inputSerializedData.readString(z);
+        this.hash = inputSerializedData.readInt32(z);
         if (TLObject.hasFlag(this.flags, 1)) {
-            this.tmp_sessions = inputSerializedData.readInt32(z);
+            this.type = inputSerializedData.readString(z);
         }
-        this.user = qzc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.site_name = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.title = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.description = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.embed_url = inputSerializedData.readString(z);
+            this.embed_type = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 64)) {
+            this.embed_width = inputSerializedData.readInt32(z);
+            this.embed_height = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 128)) {
+            this.duration = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 256)) {
+            this.author = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 512)) {
+            this.document = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 1024)) {
+            this.cached_page = xjc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
     }
 }

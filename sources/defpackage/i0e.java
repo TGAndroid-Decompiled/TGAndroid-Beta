@@ -1,40 +1,25 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class i0e extends TLMethod {
-    public String emoticon;
-    public long hash;
+    public int hash;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -244016606) {
-            if (i != 816245886) {
-                tLObject = null;
-            } else {
-                ?? tLObject2 = new TLObject();
-                tLObject2.stickers = new ArrayList<>();
-                tLObject = tLObject2;
-            }
-        } else {
-            tLObject = new TLObject();
-        }
-        return (ded) TLObject.TLdeserialize("messages.Stickers", tLObject, inputSerializedData, i, z);
+        return wcd.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.getStickers";
+        return "messages.getAvailableEffects";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-710552671);
-        outputSerializedData.writeString(this.emoticon);
-        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt32(-559805895);
+        outputSerializedData.writeInt32(this.hash);
     }
 }

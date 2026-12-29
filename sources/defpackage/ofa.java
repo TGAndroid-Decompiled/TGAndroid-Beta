@@ -1,25 +1,41 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class ofa {
-    public String a;
-    public String b;
-    public boolean c;
-    public String d;
-    public boolean e;
-    public TLRPC.TL_inputStickerSetItem f;
-    public daf g;
+public final class ofa implements Runnable {
+    public final byte a;
+    public final oha b;
+    public final TLRPC.Message c;
+    public final int d;
 
-    public final void a(int i, p3c p3cVar, Runnable runnable) {
-        ?? tLMethod = new TLMethod();
-        tLMethod.peer = new TLObject();
-        TLRPC.TL_inputMediaUploadedDocument tL_inputMediaUploadedDocument = new TLRPC.TL_inputMediaUploadedDocument();
-        tLMethod.media = tL_inputMediaUploadedDocument;
-        tL_inputMediaUploadedDocument.file = p3cVar;
-        tL_inputMediaUploadedDocument.mime_type = this.d;
-        ConnectionsManager.getInstance(i).sendRequest(tLMethod, new nfa(this, runnable), 2);
+    public ofa(oha ohaVar, TLRPC.Message message, int i, byte b) {
+        this.a = b;
+        this.b = ohaVar;
+        this.c = message;
+        this.d = i;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        int i = this.d;
+        TLRPC.Message message = this.c;
+        oha ohaVar = this.b;
+        boolean z = true;
+        switch (b) {
+            case 0:
+                message.send_state = 2;
+                ohaVar.getNotificationCenter().k(23, Integer.valueOf(message.id));
+                ohaVar.c0(message.id);
+                int i2 = message.id;
+                if (i == 0) {
+                    z = false;
+                }
+                ohaVar.h0(i2, z);
+                return;
+            default:
+                message.send_state = 0;
+                ohaVar.getNotificationCenter().k(20, Integer.valueOf(i));
+                return;
+        }
     }
 }

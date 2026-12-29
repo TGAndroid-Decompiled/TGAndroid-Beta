@@ -1,37 +1,63 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class tja extends c3f {
-    public static final int b = 0;
+import android.os.Bundle;
+import j$.util.Objects;
+public final class tja {
+    public static final String d;
+    public static final String e;
+    public static final String f;
+    public final int a;
+    public final String b;
+    public final Bundle c;
 
     static {
-        c3f.h(new c3f());
+        String str = lbf.a;
+        d = "0";
+        e = "1";
+        f = "2";
     }
 
-    @Override
-    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
-        ((uja) view).set(d3fVar.A);
+    public tja(String str, int i, Bundle bundle) {
+        boolean z = true;
+        if (i >= 0 && i != 1) {
+            z = false;
+        }
+        wyh.f(z);
+        this.a = i;
+        this.b = str;
+        this.c = bundle;
     }
 
-    @Override
-    public final boolean c(d3f d3fVar, d3f d3fVar2) {
-        if (d3fVar.A == d3fVar2.A) {
+    public final Bundle a() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(d, this.a);
+        bundle.putString(e, this.b);
+        Bundle bundle2 = this.c;
+        if (!bundle2.isEmpty()) {
+            bundle.putBundle(f, bundle2);
+        }
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof tja)) {
+            return false;
+        }
+        tja tjaVar = (tja) obj;
+        if (this.a == tjaVar.a && Objects.equals(this.b, tjaVar.b)) {
             return true;
         }
         return false;
     }
 
-    @Override
-    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
-        return new uja(context, wieVar);
+    public final int hashCode() {
+        return Objects.hash(Integer.valueOf(this.a), this.b);
     }
 
-    @Override
-    public final boolean e(d3f d3fVar, d3f d3fVar2) {
-        if (d3fVar.d == d3fVar2.d) {
-            return true;
-        }
-        return false;
+    public tja(int i) {
+        this("no error message provided", i, Bundle.EMPTY);
     }
 }

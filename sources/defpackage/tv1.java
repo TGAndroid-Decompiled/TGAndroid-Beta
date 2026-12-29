@@ -13,8 +13,8 @@ public final class tv1 implements Runnable {
 
     @Override
     public final void run() {
-        jr5 jr5Var;
-        jr5 jr5Var2;
+        lr5 lr5Var;
+        lr5 lr5Var2;
         byte b = this.a;
         wv1 wv1Var = this.b;
         switch (b) {
@@ -26,17 +26,17 @@ public final class tv1 implements Runnable {
                     wv1Var.n();
                     wv1Var.o();
                 }
-                x97 x97Var = (x97) yv1Var.getThemedDrawable("drawableMsgOut");
-                wv1Var.o = x97Var;
-                jr5Var = ((e) yv1Var).parentLayout;
-                x97Var.J = jr5Var.getMessageDrawableOutStart();
-                x97 x97Var2 = (x97) yv1Var.getThemedDrawable("drawableMsgOutMedia");
-                wv1Var.p = x97Var2;
-                jr5Var2 = ((e) yv1Var).parentLayout;
-                x97Var2.J = jr5Var2.getMessageDrawableOutMediaStart();
+                db7 db7Var = (db7) yv1Var.getThemedDrawable("drawableMsgOut");
+                wv1Var.o = db7Var;
+                lr5Var = ((e) yv1Var).parentLayout;
+                db7Var.J = lr5Var.getMessageDrawableOutStart();
+                db7 db7Var2 = (db7) yv1Var.getThemedDrawable("drawableMsgOutMedia");
+                wv1Var.p = db7Var2;
+                lr5Var2 = ((e) yv1Var).parentLayout;
+                db7Var2.J = lr5Var2.getMessageDrawableOutMediaStart();
                 wv1Var.o.K = 0.0f;
                 wv1Var.p.K = 0.0f;
-                yv1Var.vd();
+                yv1Var.xd();
                 wv1Var.v(0.0f);
                 return;
             default:

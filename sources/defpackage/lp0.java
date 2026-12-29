@@ -20,13 +20,13 @@ public final class lp0 implements Runnable {
     public final Object n;
     public final Object r;
 
-    public lp0(UserInfoActivity userInfoActivity, TLRPC.TL_error tL_error, TLMethod tLMethod, gqb gqbVar, rzc rzcVar, TLObject tLObject, int[] iArr, ArrayList arrayList) {
+    public lp0(UserInfoActivity userInfoActivity, TLRPC.TL_error tL_error, TLMethod tLMethod, osb osbVar, l2d l2dVar, TLObject tLObject, int[] iArr, ArrayList arrayList) {
         this.a = (byte) 12;
         this.h = userInfoActivity;
         this.b = tL_error;
         this.n = tLMethod;
-        this.d = gqbVar;
-        this.e = rzcVar;
+        this.d = osbVar;
+        this.e = l2dVar;
         this.c = tLObject;
         this.f = iArr;
         this.r = arrayList;
@@ -49,28 +49,28 @@ public final class lp0 implements Runnable {
         this.r = obj6;
     }
 
-    public lp0(TLObject tLObject, ix8 ix8Var, fk0 fk0Var, w7f w7fVar, Activity activity, m8c m8cVar, List list, TLRPC.TL_error tL_error, byte b) {
+    public lp0(TLObject tLObject, zy8 zy8Var, fk0 fk0Var, nbf nbfVar, Activity activity, dbc dbcVar, List list, TLRPC.TL_error tL_error, byte b) {
         this.a = b;
         this.c = tLObject;
-        this.h = ix8Var;
+        this.h = zy8Var;
         this.e = fk0Var;
-        this.n = w7fVar;
+        this.n = nbfVar;
         this.f = activity;
-        this.r = m8cVar;
+        this.r = dbcVar;
         this.d = list;
         this.b = tL_error;
     }
 
-    public lp0(TLRPC.TL_error tL_error, d8f d8fVar, TLObject tLObject, List list, fk0 fk0Var, d8f d8fVar2, e eVar, m8c m8cVar, byte b) {
+    public lp0(TLRPC.TL_error tL_error, ubf ubfVar, TLObject tLObject, List list, fk0 fk0Var, ubf ubfVar2, e eVar, dbc dbcVar, byte b) {
         this.a = b;
         this.b = tL_error;
-        this.h = d8fVar;
+        this.h = ubfVar;
         this.c = tLObject;
         this.d = list;
         this.e = fk0Var;
-        this.n = d8fVar2;
+        this.n = ubfVar2;
         this.f = eVar;
-        this.r = m8cVar;
+        this.r = dbcVar;
     }
 
     public lp0(Object obj, Object obj2, Object obj3, Serializable serializable, Object obj4, Object obj5, Object obj6, Object obj7, byte b) {

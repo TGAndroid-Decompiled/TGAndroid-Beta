@@ -2,24 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class ood extends TLMethod {
-    public String google_token;
-
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return i5d.a(inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override
     public final String getName() {
-        return "auth.finishFirebasePnvLogin";
+        return "account.resendPasswordEmail";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(746916172);
-        outputSerializedData.writeString(this.google_token);
+        outputSerializedData.writeInt32(2055154197);
     }
 }

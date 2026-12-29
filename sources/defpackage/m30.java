@@ -23,7 +23,7 @@ public final class m30 extends FrameLayout {
         switch (b) {
             case 0:
                 View[] viewArr = j40Var.f2;
-                int E = vs8.E(248.0f, i3 - i, 4);
+                int E = nu8.E(248.0f, i3 - i, 4);
                 for (int i5 = 0; i5 < 5; i5++) {
                     int M = (E * i5) + nm.M((i5 * 48) + 4);
                     int M2 = nm.M(9.0f);

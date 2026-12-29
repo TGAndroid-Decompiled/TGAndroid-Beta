@@ -35,7 +35,7 @@ import org.webrtc.NativeLifecycleLock;
 import org.webrtc.PeerConnection;
 import org.webrtc.PeerConnectionFactory;
 import org.webrtc.SSLCertificateVerifier;
-public final class yu implements re, tm3, ok, OnFailureListener, dg3, uy7, py6, NativeLifecycleLock.NativeCallable, NativeLifecycleLock.NativePointerCallable, rl7, x7f, bk0, c08 {
+public final class yu implements re, um3, ok, OnFailureListener, eg3, a08, wz6, NativeLifecycleLock.NativeCallable, NativeLifecycleLock.NativePointerCallable, wm7, obf, bk0, t18 {
     public final byte a;
     public final Object b;
     public final Object c;
@@ -52,7 +52,7 @@ public final class yu implements re, tm3, ok, OnFailureListener, dg3, uy7, py6, 
 
     @Override
     public final void C(int i, int i2, boolean z) {
-        frb frbVar;
+        ntb ntbVar;
         byte b = this.a;
         Object obj = this.c;
         Object obj2 = this.d;
@@ -64,23 +64,23 @@ public final class yu implements re, tm3, ok, OnFailureListener, dg3, uy7, py6, 
             case 4:
             case 5:
             default:
-                ((ky2) obj3).x((TLRPC.Document) obj2, (String) obj, this.e, z, i, i2);
+                ((my2) obj3).x((TLRPC.Document) obj2, (String) obj, this.e, z, i, i2);
                 return;
             case 6:
-                o82 o82Var = (o82) obj3;
-                o82Var.y0.a((TLRPC.TL_messageMediaPoll) obj, o82Var.g0, o82Var.C1, (ArrayList) obj2, z, i, ((Long) this.e).longValue());
-                o82Var.d.V(true);
+                p82 p82Var = (p82) obj3;
+                p82Var.y0.a((TLRPC.TL_messageMediaPoll) obj, p82Var.g0, p82Var.C1, (ArrayList) obj2, z, i, ((Long) this.e).longValue());
+                p82Var.d.W(true);
                 return;
             case 7:
-                ky2 ky2Var = (ky2) obj3;
+                my2 my2Var = (my2) obj3;
                 TLRPC.Document document = (TLRPC.Document) obj;
-                frb frbVar2 = (frb) obj2;
+                ntb ntbVar2 = (ntb) obj2;
                 if (document != null) {
-                    frbVar = document;
+                    ntbVar = document;
                 } else {
-                    frbVar = frbVar2;
+                    ntbVar = ntbVar2;
                 }
-                ky2Var.q0(frbVar, this.e, z, i, i2);
+                my2Var.p0(ntbVar, this.e, z, i, i2);
                 return;
         }
     }
@@ -102,41 +102,41 @@ public final class yu implements re, tm3, ok, OnFailureListener, dg3, uy7, py6, 
         Object obj4 = this.b;
         switch (b) {
             case 15:
-                sy6 sy6Var = (sy6) obj4;
-                qy6 qy6Var = (qy6) obj3;
-                ry6 ry6Var = (ry6) obj2;
-                d8f d8fVar = (d8f) obj;
-                HashMap hashMap = sy6Var.V1;
-                if (hashMap.containsKey(qy6Var)) {
+                zz6 zz6Var = (zz6) obj4;
+                xz6 xz6Var = (xz6) obj3;
+                yz6 yz6Var = (yz6) obj2;
+                ubf ubfVar = (ubf) obj;
+                HashMap hashMap = zz6Var.V1;
+                if (hashMap.containsKey(xz6Var)) {
                     StringBuilder sb = new StringBuilder();
                     int size = arrayList.size();
                     int i = 0;
                     while (i < size) {
                         Object obj5 = arrayList.get(i);
                         i++;
-                        oy6 oy6Var = (oy6) obj5;
-                        if (!TextUtils.isEmpty(oy6Var.a) && !oy6Var.a.startsWith("animated_")) {
-                            sb.append(oy6Var.a);
+                        vz6 vz6Var = (vz6) obj5;
+                        if (!TextUtils.isEmpty(vz6Var.a) && !vz6Var.a.startsWith("animated_")) {
+                            sb.append(vz6Var.a);
                         }
                     }
                     ?? tLMethod = new TLMethod();
                     tLMethod.lang_code = new ArrayList<>();
-                    boolean z = qy6Var.a;
-                    String str2 = qy6Var.b;
+                    boolean z = xz6Var.a;
+                    String str2 = xz6Var.b;
                     tLMethod.emojis = z;
                     if (!TextUtils.isEmpty(str2)) {
                         tLMethod.lang_code.add(str2);
                     }
                     tLMethod.emoticon = sb.toString();
-                    tLMethod.q = qy6Var.c;
+                    tLMethod.q = xz6Var.c;
                     tLMethod.limit = 100;
-                    if (ry6Var == null) {
+                    if (yz6Var == null) {
                         intValue = 0;
                     } else {
-                        intValue = ry6Var.b.intValue();
+                        intValue = yz6Var.b.intValue();
                     }
                     tLMethod.offset = intValue;
-                    hashMap.put(qy6Var, Integer.valueOf(sy6Var.getConnectionsManager().sendRequestTyped(tLMethod, new lc((byte) 0), new ew0(sy6Var, qy6Var, ry6Var, d8fVar, (byte) 11))));
+                    hashMap.put(xz6Var, Integer.valueOf(zz6Var.getConnectionsManager().sendRequestTyped(tLMethod, new lc((byte) 0), new ew0(zz6Var, xz6Var, yz6Var, ubfVar, (byte) 11))));
                     return;
                 }
                 return;
@@ -144,23 +144,23 @@ public final class yu implements re, tm3, ok, OnFailureListener, dg3, uy7, py6, 
                 ArrayList arrayList3 = (ArrayList) obj3;
                 ArrayList arrayList4 = (ArrayList) obj2;
                 Runnable runnable = (Runnable) obj;
-                cad G0 = gj7.w1(((v9a) obj4).c0).G0();
+                wcd G0 = mk7.w1(((qba) obj4).c0).G0();
                 HashSet hashSet = new HashSet();
                 if (G0 != null) {
                     for (int i2 = 0; i2 < arrayList.size(); i2++) {
                         try {
-                            if (!((oy6) arrayList.get(i2)).a.startsWith("animated_")) {
-                                String c = nz3.c(((oy6) arrayList.get(i2)).a);
+                            if (!((vz6) arrayList.get(i2)).a.startsWith("animated_")) {
+                                String c = oz3.c(((vz6) arrayList.get(i2)).a);
                                 for (int i3 = 0; i3 < G0.effects.size(); i3++) {
-                                    cqb cqbVar = G0.effects.get(i3);
-                                    if (!hashSet.contains(Long.valueOf(cqbVar.id)) && (cqbVar.emoticon.contains(c) || c.contains(cqbVar.emoticon))) {
-                                        if (cqbVar.effect_animation_id == 0) {
+                                    ksb ksbVar = G0.effects.get(i3);
+                                    if (!hashSet.contains(Long.valueOf(ksbVar.id)) && (ksbVar.emoticon.contains(c) || c.contains(ksbVar.emoticon))) {
+                                        if (ksbVar.effect_animation_id == 0) {
                                             arrayList2 = arrayList3;
                                         } else {
                                             arrayList2 = arrayList4;
                                         }
-                                        arrayList2.add(id9.d(cqbVar));
-                                        hashSet.add(Long.valueOf(cqbVar.id));
+                                        arrayList2.add(af9.d(ksbVar));
+                                        hashSet.add(Long.valueOf(ksbVar.id));
                                     }
                                 }
                             }
@@ -177,7 +177,7 @@ public final class yu implements re, tm3, ok, OnFailureListener, dg3, uy7, py6, 
                 Runnable runnable2 = (Runnable) obj;
                 int size2 = arrayList.size();
                 for (int i4 = 0; i4 < size2; i4++) {
-                    String str3 = ((oy6) arrayList.get(i4)).a;
+                    String str3 = ((vz6) arrayList.get(i4)).a;
                     ArrayList arrayList6 = (ArrayList) hashMap2.get(str3);
                     if (arrayList6 != null && !arrayList6.isEmpty() && !hashMap3.containsKey(arrayList6)) {
                         hashMap3.put(arrayList6, str3);
@@ -205,57 +205,57 @@ public final class yu implements re, tm3, ok, OnFailureListener, dg3, uy7, py6, 
         Object obj4 = this.b;
         switch (b) {
             case 24:
-                nm.h3(new p1a((o5b) obj4, list, (jg2) obj3, (t8c) obj2, fk0Var, (Activity) obj, (byte) 10));
+                nm.h3(new i3a((h7b) obj4, list, (kg2) obj3, (kbc) obj2, fk0Var, (Activity) obj, (byte) 10));
                 return;
             default:
-                nm.h3(new n4b(list, (w7f) obj4, (u8c) obj3, (uqc) obj2, (Activity) obj));
+                nm.h3(new g6b(list, (nbf) obj4, (lbc) obj3, (mtc) obj2, (Activity) obj));
                 return;
         }
     }
 
     @Override
-    public final void f(wy7 wy7Var, int i) {
-        mg5 mg5Var = (mg5) this.b;
-        wy7 wy7Var2 = (wy7) this.c;
-        ff5 ff5Var = (ff5) this.d;
-        gf5 gf5Var = (gf5) this.e;
+    public final void f(c08 c08Var, int i) {
+        og5 og5Var = (og5) this.b;
+        c08 c08Var2 = (c08) this.c;
+        hf5 hf5Var = (hf5) this.d;
+        if5 if5Var = (if5) this.e;
         try {
-            mg5Var.c.performHapticFeedback(3, 2);
+            og5Var.c.performHapticFeedback(3, 2);
         } catch (Exception unused) {
         }
-        qk.g(mg5Var.L1, mg5Var.K1, 0L, 604800L, 2, wy7Var2, ff5Var, gf5Var);
+        qk.g(og5Var.L1, og5Var.K1, 0L, 604800L, 2, c08Var2, hf5Var, if5Var);
     }
 
     @Override
-    public final defpackage.oh9 g(int r17, defpackage.wwe r18, int[] r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yu.g(int, wwe, int[]):oh9");
+    public final defpackage.gj9 g(int r17, defpackage.a0f r18, int[] r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yu.g(int, a0f, int[]):gj9");
     }
 
     @Override
     public final Object h(Integer num, Object obj) {
         Context context = (Context) this.b;
         int[] iArr = (int[]) this.c;
-        wie wieVar = (wie) this.d;
-        nee neeVar = (nee) this.e;
+        ule uleVar = (ule) this.d;
+        jhe jheVar = (jhe) this.e;
         Float f = (Float) obj;
-        LinearLayout j = g59.j(context, 1);
+        LinearLayout j = y69.j(context, 1);
         LinearLayout linearLayout = new LinearLayout(context);
-        j.addView(linearLayout, nqh.t(-2, -2, 1, 0, 0, 0, 0));
+        j.addView(linearLayout, euh.t(-2, -2, 1, 0, 0, 0, 0));
         ImageView imageView = new ImageView(context);
         imageView.setImageResource(iArr[num.intValue() - 1]);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        linearLayout.addView(imageView, nqh.o(24, 24));
+        linearLayout.addView(imageView, euh.o(24, 24));
         if (num.intValue() == 7) {
             for (int i = 0; i < 2; i++) {
                 ImageView imageView2 = new ImageView(context);
                 imageView2.setImageResource(iArr[num.intValue() - 1]);
                 imageView2.setScaleType(ImageView.ScaleType.CENTER);
-                linearLayout.addView(imageView2, nqh.o(24, 24));
+                linearLayout.addView(imageView2, euh.o(24, 24));
             }
         }
         TextView textView = new TextView(context);
         textView.setTypeface(nm.r1("fonts/num.otf"));
-        cke.X(textView, aje.d5, wieVar);
+        ane.X(textView, yle.d5, uleVar);
         StringBuilder sb = new StringBuilder("x");
         int i2 = (f.floatValue() > 0.0f ? 1 : (f.floatValue() == 0.0f ? 0 : -1));
         Object obj2 = f;
@@ -266,8 +266,8 @@ public final class yu implements re, tm3, ok, OnFailureListener, dg3, uy7, py6, 
         textView.setText(sb.toString());
         textView.setTextSize(1, 13.0f);
         textView.setGravity(17);
-        j.addView(textView, nqh.k(0.0f, 3.0f, 0.0f, 0.0f, -1, -2));
-        return new kee(neeVar, j, false);
+        j.addView(textView, euh.k(0.0f, 3.0f, 0.0f, 0.0f, -1, -2));
+        return new ghe(jheVar, j, false);
     }
 
     @Override
@@ -279,77 +279,57 @@ public final class yu implements re, tm3, ok, OnFailureListener, dg3, uy7, py6, 
         Object obj4 = this.b;
         switch (b) {
             case 9:
-                final m33 m33Var = (m33) obj3;
+                final n33 n33Var = (n33) obj3;
                 final Executor executor = (Executor) obj2;
-                final c43 c43Var = (c43) obj;
+                final d43 d43Var = (d43) obj;
                 exc.getClass();
-                uw4 uw4Var = new uw4(m33Var, exc, executor, c43Var) {
+                vw4 vw4Var = new vw4(n33Var, exc, executor, d43Var) {
                     public final Exception a;
                     public final Executor b;
-                    public final c43 c;
+                    public final d43 c;
 
                     {
                         this.a = exc;
                         this.b = executor;
-                        this.c = c43Var;
+                        this.c = d43Var;
                     }
 
                     @Override
                     public final Object invoke() {
-                        Object r23Var;
+                        Object s23Var;
                         Exception exc2 = this.a;
                         if (exc2 instanceof np) {
                             int statusCode = ((np) exc2).getStatusCode();
                             if (statusCode == 16) {
-                                r23Var = new q23(exc2.getMessage());
+                                s23Var = new r23(exc2.getMessage());
                             } else if (statusCode == 17) {
-                                r23Var = new r23("API is not supported: " + exc2.getMessage(), (byte) 3);
+                                s23Var = new s23("API is not supported: " + exc2.getMessage(), (byte) 3);
                             } else if (statusCode == 8) {
-                                r23Var = new v23(exc2.getMessage());
-                            } else if (m43.b.contains(Integer.valueOf(statusCode))) {
-                                r23Var = new u23(exc2.getMessage());
+                                s23Var = new w23(exc2.getMessage());
+                            } else if (n43.b.contains(Integer.valueOf(statusCode))) {
+                                s23Var = new v23(exc2.getMessage());
                             } else {
-                                r23Var = new r23("Conditional create failed, failure: " + exc2.getMessage(), (byte) 2);
+                                s23Var = new s23("Conditional create failed, failure: " + exc2.getMessage(), (byte) 2);
                             }
-                        } else if (exc2 instanceof k5f) {
-                            r23Var = new r23("API is unsupported", (byte) 3);
+                        } else if (exc2 instanceof b9f) {
+                            s23Var = new s23("API is unsupported", (byte) 3);
                         } else {
-                            r23Var = new r23("Conditional create failed, failure: " + exc2, (byte) 2);
+                            s23Var = new s23("Conditional create failed, failure: " + exc2, (byte) 2);
                         }
-                        this.b.execute(new yw2(this.c, r23Var, (byte) 13));
-                        return j4f.a;
+                        this.b.execute(new zw2(this.c, s23Var, (byte) 13));
+                        return a8f.a;
                     }
                 };
                 CredentialProviderPlayServicesImpl.Companion.getClass();
-                if (!a53.a((CancellationSignal) obj4)) {
-                    uw4Var.invoke();
+                if (!b53.a((CancellationSignal) obj4)) {
+                    vw4Var.invoke();
                     return;
                 }
                 return;
             default:
-                CredentialProviderPlayServicesImpl.runFallbackClearCredFlow$lambda$27((CredentialProviderPlayServicesImpl) obj4, (CancellationSignal) obj3, (Executor) obj2, (c43) obj, exc);
+                CredentialProviderPlayServicesImpl.runFallbackClearCredFlow$lambda$27((CredentialProviderPlayServicesImpl) obj4, (CancellationSignal) obj3, (Executor) obj2, (d43) obj, exc);
                 return;
         }
-    }
-
-    @Override
-    public final g0g q1(View view, g0g g0gVar) {
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.d;
-        dx5 J0 = nm.J0(g0gVar, false);
-        int M = nm.M(80.0f);
-        int i = J0.d;
-        int i2 = M + i;
-        ScrollView scrollView = ((nfe) this.b).d;
-        int M2 = nm.M(24.0f);
-        int i3 = J0.a;
-        int i4 = J0.b;
-        int M3 = nm.M(24.0f);
-        int i5 = J0.c;
-        scrollView.setPadding(M2 + i3, i4, M3 + i5, i2);
-        ((LinearLayout) this.c).setPadding(nm.M(16.0f) + i3, nm.M(16.0f), nm.M(16.0f) + i5, nm.M(16.0f) + i);
-        layoutParams.bottomMargin = i2;
-        ((View) this.e).setLayoutParams(layoutParams);
-        return g0g.b;
     }
 
     @Override
@@ -361,33 +341,33 @@ public final class yu implements re, tm3, ok, OnFailureListener, dg3, uy7, py6, 
         Object obj4 = this.b;
         switch (b) {
             case 21:
-                daa daaVar = (daa) obj4;
-                qzc qzcVar = (qzc) obj3;
-                y2c y2cVar = (y2c) obj2;
+                yba ybaVar = (yba) obj4;
+                k2d k2dVar = (k2d) obj3;
+                p5c p5cVar = (p5c) obj2;
                 TwoStepVerificationActivity twoStepVerificationActivity = (TwoStepVerificationActivity) obj;
                 if (j != 0) {
-                    daaVar.R1 = gj7.w1(daaVar.a).O0(Long.valueOf(j));
-                    daaVar.U0(qzcVar, y2cVar, twoStepVerificationActivity);
+                    ybaVar.R1 = mk7.w1(ybaVar.a).O0(Long.valueOf(j));
+                    ybaVar.U0(k2dVar, p5cVar, twoStepVerificationActivity);
                     return;
                 }
                 return;
             default:
-                vfa vfaVar = (vfa) obj4;
+                oha ohaVar = (oha) obj4;
                 Uri uri = (Uri) obj3;
                 ArrayList arrayList = (ArrayList) obj2;
-                b86 b86Var = (b86) obj;
+                e86 e86Var = (e86) obj;
                 if (j != 0) {
-                    vfaVar.P(-j, uri, arrayList, b86Var);
+                    ohaVar.P(-j, uri, arrayList, e86Var);
                     return;
                 } else {
-                    b86Var.run(0L);
+                    e86Var.run(0L);
                     return;
                 }
         }
     }
 
     @Override
-    public final boolean t(zm3 zm3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, uue uueVar) {
+    public final boolean t(an3 an3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, xxe xxeVar) {
         long j;
         String H;
         long j2;
@@ -402,31 +382,31 @@ public final class yu implements re, tm3, ok, OnFailureListener, dg3, uy7, py6, 
                 j40 j40Var = (j40) obj4;
                 ArrayList arrayList2 = (ArrayList) obj2;
                 TLRPC.TL_document tL_document2 = (TLRPC.TL_document) obj3;
-                xa7 xa7Var = (xa7) obj;
+                dc7 dc7Var = (dc7) obj;
                 if (arrayList.size() <= 1) {
                     j = 0;
-                    if (((wl7) arrayList.get(0)).a != b6f.h(j40Var.a).e() && charSequence == null && arrayList2 != null) {
-                        wl7 wl7Var = (wl7) arrayList.get(0);
-                        long j3 = wl7Var.a;
-                        Bundle m = du2.m("scrollToTopOnResume", true);
-                        if (fj3.B(j3)) {
+                    if (((bn7) arrayList.get(0)).a != t9f.h(j40Var.a).e() && charSequence == null && arrayList2 != null) {
+                        bn7 bn7Var = (bn7) arrayList.get(0);
+                        long j3 = bn7Var.a;
+                        Bundle m = eu2.m("scrollToTopOnResume", true);
+                        if (gj3.B(j3)) {
                             m.putInt("enc_id", (int) (j3 & 4294967295L));
-                        } else if (fj3.D(j3)) {
+                        } else if (gj3.D(j3)) {
                             m.putLong("user_id", j3);
                         } else {
                             m.putLong("chat_id", -j3);
                         }
                         yv1 yv1Var = new yv1(m);
-                        if (wl7Var.b != 0) {
-                            kt4.a(yv1Var, wl7Var);
+                        if (bn7Var.b != 0) {
+                            lt4.a(yv1Var, bn7Var);
                         }
                         if (j40Var.y2.v0(yv1Var, true, false)) {
-                            yv1Var.rc(arrayList2);
-                            if (wl7Var.b != 0) {
-                                zm3Var.removeSelfFromStack();
+                            yv1Var.tc(arrayList2);
+                            if (bn7Var.b != 0) {
+                                an3Var.removeSelfFromStack();
                             }
                         } else {
-                            zm3Var.finishFragment();
+                            an3Var.finishFragment();
                         }
                         return true;
                     }
@@ -435,98 +415,98 @@ public final class yu implements re, tm3, ok, OnFailureListener, dg3, uy7, py6, 
                 }
                 int i3 = 0;
                 while (i3 < arrayList.size()) {
-                    long j4 = ((wl7) arrayList.get(i3)).a;
+                    long j4 = ((bn7) arrayList.get(i3)).a;
                     if (charSequence != null) {
                         j2 = j4;
-                        vfa.B(j40Var.a).q0(tfa.c(charSequence.toString(), j2, null, null, null, true, null, null, null, true, 0, 0, null, false));
+                        oha.B(j40Var.a).q0(mha.c(charSequence.toString(), j2, null, null, null, true, null, null, null, true, 0, 0, null, false));
                     } else {
                         j2 = j4;
                     }
                     int i4 = j40Var.a;
                     if (arrayList2 != null) {
-                        vfa.B(i4).p0(arrayList2, j2, false, false, true, 0, 0, null, -1, 0L, 0L, null);
+                        oha.B(i4).p0(arrayList2, j2, false, false, true, 0, 0, null, -1, 0L, 0L, null);
                         tL_document = tL_document2;
                     } else {
                         tL_document = tL_document2;
-                        vfa.B(i4).q0(tfa.f(tL_document, null, xa7Var.k.attachPath, j2, null, null, null, null, null, z2, i, 0, 0, j40Var.o2, false));
+                        oha.B(i4).q0(mha.f(tL_document, null, dc7Var.k.attachPath, j2, null, null, null, null, null, z2, i, 0, 0, j40Var.o2, false));
                     }
                     i3++;
                     tL_document2 = tL_document;
                 }
-                zm3Var.finishFragment();
+                an3Var.finishFragment();
                 e R = LaunchActivity.R();
                 if (R != null) {
-                    u41 b0 = u41.b0(R);
-                    if (arrayList.size() == 1 && ((wl7) arrayList.get(0)).a == b6f.h(j40Var.a).e()) {
-                        H = ki6.M0(2131750378, null);
-                    } else if (arrayList.size() == 1 && ((wl7) arrayList.get(0)).a > j) {
-                        H = ki6.a0(null, null, 2131750377, fj3.s(((wl7) arrayList.get(0)).a));
-                    } else if (arrayList.size() == 1 && ((wl7) arrayList.get(0)).a < j) {
-                        H = ki6.a0(null, null, 2131750382, fj3.s(((wl7) arrayList.get(0)).a));
+                    v41 b0 = v41.b0(R);
+                    if (arrayList.size() == 1 && ((bn7) arrayList.get(0)).a == t9f.h(j40Var.a).e()) {
+                        H = fj6.M0(2131750378, null);
+                    } else if (arrayList.size() == 1 && ((bn7) arrayList.get(0)).a > j) {
+                        H = fj6.a0(null, null, 2131750377, gj3.s(((bn7) arrayList.get(0)).a));
+                    } else if (arrayList.size() == 1 && ((bn7) arrayList.get(0)).a < j) {
+                        H = fj6.a0(null, null, 2131750382, gj3.s(((bn7) arrayList.get(0)).a));
                     } else {
-                        H = ki6.H(',', "FwdMessageToManyChats", arrayList.size());
+                        H = fj6.H(',', "FwdMessageToManyChats", arrayList.size());
                     }
                     b0.Q(2131624029, 36, H).j();
                 }
                 return true;
             case 2:
-                qzc qzcVar = (qzc) obj3;
+                k2d k2dVar = (k2d) obj3;
                 String str = (String) obj2;
-                g38 g38Var = (g38) obj;
+                x48 x48Var = (x48) obj;
                 ny0 ny0Var = ((iy0) obj4).d;
-                long j5 = ((wl7) arrayList.get(0)).a;
-                Bundle m2 = du2.m("scrollToTopOnResume", true);
-                if (fj3.B(j5)) {
+                long j5 = ((bn7) arrayList.get(0)).a;
+                Bundle m2 = eu2.m("scrollToTopOnResume", true);
+                if (gj3.B(j5)) {
                     m2.putInt("enc_id", (int) (j5 & 4294967295L));
-                } else if (fj3.D(j5)) {
+                } else if (gj3.D(j5)) {
                     m2.putLong("user_id", j5);
                 } else {
                     m2.putLong("chat_id", -j5);
                 }
-                m2.putString("start_text", "@" + n6f.p(qzcVar) + " " + str);
+                m2.putString("start_text", "@" + faf.p(k2dVar) + " " + str);
                 Activity activity = ny0Var.p0;
                 if (activity instanceof LaunchActivity) {
                     e lastFragment = ((LaunchActivity) activity).O().getLastFragment();
-                    if (gj7.w1(ny0Var.L).C(m2, lastFragment, null, null)) {
-                        g38Var.dismiss();
+                    if (mk7.w1(ny0Var.L).C(m2, lastFragment, null, null)) {
+                        x48Var.dismiss();
                         ny0Var.h0 = true;
                         nm.r(ny0Var.y0);
                         ny0Var.H.f();
-                        yv7.f(ny0Var.L).n(ny0Var, 117);
-                        yv7.e().n(ny0Var, 274);
-                        yv7.f(ny0Var.L).n(ny0Var, 242);
+                        ex7.f(ny0Var.L).n(ny0Var, 117);
+                        ex7.e().n(ny0Var, 274);
+                        ex7.f(ny0Var.L).n(ny0Var, 242);
                         if (!ny0Var.U0) {
                             super/*android.app.Dialog*/.dismiss();
                             ny0Var.U0 = true;
                         }
-                        gr5 gr5Var = new gr5(new yv1(m2));
-                        gr5Var.b = true;
-                        lastFragment.presentFragment(gr5Var);
+                        ir5 ir5Var = new ir5(new yv1(m2));
+                        ir5Var.b = true;
+                        lastFragment.presentFragment(ir5Var);
                     }
                 }
                 return true;
             default:
-                qzc qzcVar2 = (qzc) obj3;
+                k2d k2dVar2 = (k2d) obj3;
                 String str2 = (String) obj2;
-                g38 g38Var2 = (g38) obj;
-                v22 v22Var = (v22) ((c90) obj4).e;
-                long j6 = ((wl7) arrayList.get(0)).a;
-                Bundle m3 = du2.m("scrollToTopOnResume", true);
-                if (fj3.B(j6)) {
+                x48 x48Var2 = (x48) obj;
+                w22 w22Var = (w22) ((c90) obj4).e;
+                long j6 = ((bn7) arrayList.get(0)).a;
+                Bundle m3 = eu2.m("scrollToTopOnResume", true);
+                if (gj3.B(j6)) {
                     m3.putInt("enc_id", (int) (j6 & 4294967295L));
-                } else if (fj3.D(j6)) {
+                } else if (gj3.D(j6)) {
                     m3.putLong("user_id", j6);
                 } else {
                     m3.putLong("chat_id", -j6);
                 }
-                m3.putString("start_text", "@" + n6f.p(qzcVar2) + " " + str2);
-                e eVar = v22Var.n1;
-                if (gj7.w1(v22Var.Q2).C(m3, eVar, null, null)) {
-                    g38Var2.dismiss();
-                    v22Var.V(true);
-                    gr5 gr5Var2 = new gr5(new yv1(m3));
-                    gr5Var2.b = true;
-                    eVar.presentFragment(gr5Var2);
+                m3.putString("start_text", "@" + faf.p(k2dVar2) + " " + str2);
+                e eVar = w22Var.n1;
+                if (mk7.w1(w22Var.Q2).C(m3, eVar, null, null)) {
+                    x48Var2.dismiss();
+                    w22Var.W(true);
+                    ir5 ir5Var2 = new ir5(new yv1(m3));
+                    ir5Var2.b = true;
+                    eVar.presentFragment(ir5Var2);
                 }
                 return true;
         }
@@ -545,36 +525,36 @@ public final class yu implements re, tm3, ok, OnFailureListener, dg3, uy7, py6, 
                 ((l) obj4).P((String) obj3, (String) obj2, (ev) obj);
                 return;
             case 4:
-                ((yv1) obj4).w9((qzc) obj3, (AtomicBoolean) obj2, (ppb) obj);
+                ((yv1) obj4).w9((k2d) obj3, (AtomicBoolean) obj2, (wrb) obj);
                 return;
             case 13:
                 String str2 = (String) obj2;
                 String str3 = LaunchActivity.I1;
-                ls7 ls7Var = new ls7((e) obj, (LaunchActivity) obj4);
-                ls7Var.D0((String) obj3, false);
+                qt7 qt7Var = new qt7((e) obj, (LaunchActivity) obj4);
+                qt7Var.D0((String) obj3, false);
                 if (str2 != null) {
                     String[] split = str2.split(" ", 2);
                     String str4 = split[0];
                     if (split.length > 1) {
                         str = split[1];
                     }
-                    e38 e38Var = ls7Var.l1;
-                    if (e38Var != null) {
-                        e38Var.getEditText().setText(str4);
+                    v48 v48Var = qt7Var.l1;
+                    if (v48Var != null) {
+                        v48Var.getEditText().setText(str4);
                     } else {
-                        ls7Var.C1 = str4;
+                        qt7Var.C1 = str4;
                     }
-                    e38 e38Var2 = ls7Var.m1;
-                    if (e38Var2 != null) {
-                        e38Var2.getEditText().setText(str);
+                    v48 v48Var2 = qt7Var.m1;
+                    if (v48Var2 != null) {
+                        v48Var2.getEditText().setText(str);
                     } else {
-                        ls7Var.D1 = str;
+                        qt7Var.D1 = str;
                     }
                 }
-                ls7Var.show();
+                qt7Var.show();
                 return;
             case 14:
-                ((po6) obj4).M1((String) obj3, (String) obj2, (String) obj);
+                ((kp6) obj4).M1((String) obj3, (String) obj2, (String) obj);
                 return;
             case 16:
                 NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = (NotificationsCustomSettingsActivity) obj4;
@@ -586,43 +566,43 @@ public final class yu implements re, tm3, ok, OnFailureListener, dg3, uy7, py6, 
                 notificationsCustomSettingsActivity.getNotificationsController().b0(notificationsCustomSettingsActivity.s);
                 return;
             case 27:
-                uue uueVar = (uue) obj4;
+                xxe xxeVar = (xxe) obj4;
                 HashSet hashSet = (HashSet) obj3;
                 HashSet hashSet2 = new HashSet();
-                uueVar.E0 = hashSet2;
+                xxeVar.E0 = hashSet2;
                 hashSet2.addAll(hashSet);
-                uueVar.h1(true, false);
-                u41.b0(uueVar).U(ki6.J0(hashSet.size(), "TopicsDeleted"), false, new it4(uueVar, (byte) 4), new pdb(uueVar, (ArrayList) obj2, (Runnable) obj, (byte) 17)).j();
-                uueVar.L0();
+                xxeVar.h1(true, false);
+                v41.b0(xxeVar).U(fj6.J0(hashSet.size(), "TopicsDeleted"), false, new jt4(xxeVar, (byte) 4), new bfb(xxeVar, (ArrayList) obj2, (Runnable) obj, (byte) 19)).j();
+                xxeVar.L0();
                 zeVar.dismiss();
                 return;
             default:
-                sqf sqfVar = (sqf) obj4;
-                ni2 ni2Var = (ni2) obj3;
+                luf lufVar = (luf) obj4;
+                oi2 oi2Var = (oi2) obj3;
                 c cVar = (c) obj2;
                 Long l = (Long) obj;
-                if (ni2Var.isEnabled()) {
-                    boolean b2 = ni2Var.b();
-                    ni2Var.setEnabled(false);
-                    d21 h = zeVar.h(i, true, true);
+                if (oi2Var.isEnabled()) {
+                    boolean b2 = oi2Var.b();
+                    oi2Var.setEnabled(false);
+                    e21 h = zeVar.h(i, true, true);
                     h.d();
                     if (!b2) {
-                        cVar.H(false, true, false, new nqf(sqfVar, h, cVar, (byte) 0));
+                        cVar.H(false, true, false, new guf(lufVar, h, cVar, (byte) 0));
                         return;
                     } else if (cVar.C() < l.longValue()) {
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, sqfVar.getResourceProvider(), sqfVar.getParentActivity());
-                        String M0 = ki6.M0(2131742508, null);
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, lufVar.getResourceProvider(), lufVar.getParentActivity());
+                        String M0 = fj6.M0(2131742473, null);
                         ze zeVar2 = alertDialog$Builder.a;
                         zeVar2.V = M0;
-                        zeVar2.X = ki6.V(null, null, 2131742312, c.t(l.longValue(), false), cVar.s(l.longValue(), true));
-                        alertDialog$Builder.g(ki6.M0(2131742506, null), new t6a((byte) 8));
-                        alertDialog$Builder.j(ki6.M0(2131742350, null), new fqf(sqfVar, (byte) 1));
+                        zeVar2.X = fj6.V(null, null, 2131742277, c.t(l.longValue(), false), cVar.s(l.longValue(), true));
+                        alertDialog$Builder.g(fj6.M0(2131742471, null), new xha((byte) 7));
+                        alertDialog$Builder.j(fj6.M0(2131742315, null), new nhf(lufVar, (byte) 6));
                         alertDialog$Builder.o();
                         return;
                     } else {
-                        nqf nqfVar = new nqf(sqfVar, h, cVar, (byte) 1);
+                        guf gufVar = new guf(lufVar, h, cVar, (byte) 1);
                         c.V("prepare disable backup");
-                        cVar.H(true, false, false, new jg2(cVar, nqfVar, (byte) 19));
+                        cVar.H(true, false, false, new kg2(cVar, gufVar, (byte) 19));
                         return;
                     }
                 }
@@ -631,9 +611,29 @@ public final class yu implements re, tm3, ok, OnFailureListener, dg3, uy7, py6, 
     }
 
     @Override
-    public final boolean w(zm3 zm3Var) {
+    public final boolean w(an3 an3Var) {
         byte b = this.a;
         return false;
+    }
+
+    @Override
+    public final b4g w1(View view, b4g b4gVar) {
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.d;
+        ex5 J0 = nm.J0(b4gVar, false);
+        int M = nm.M(80.0f);
+        int i = J0.d;
+        int i2 = M + i;
+        ScrollView scrollView = ((jie) this.b).d;
+        int M2 = nm.M(24.0f);
+        int i3 = J0.a;
+        int i4 = J0.b;
+        int M3 = nm.M(24.0f);
+        int i5 = J0.c;
+        scrollView.setPadding(M2 + i3, i4, M3 + i5, i2);
+        ((LinearLayout) this.c).setPadding(nm.M(16.0f) + i3, nm.M(16.0f), nm.M(16.0f) + i5, nm.M(16.0f) + i);
+        layoutParams.bottomMargin = i2;
+        ((View) this.e).setLayoutParams(layoutParams);
+        return b4g.b;
     }
 
     public yu(Object obj, Object obj2, Object obj3, String str, byte b) {

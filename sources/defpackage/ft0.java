@@ -15,20 +15,20 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public abstract class ft0 extends FrameLayout implements tie, uv7 {
+public abstract class ft0 extends FrameLayout implements rle, ax7 {
     public static LongSparseArray I;
     public static LongSparseArray J;
     public static final int[] K = {2, 3, 4, 5, 6};
     public int H;
     public final e a;
     public final int b;
-    public final wie c;
+    public final ule c;
     public final long d;
-    public final qdb e;
+    public final jfb e;
     public final ArrayList f;
     public final ArrayList h;
     public final qs0 n;
-    public final sff r;
+    public final pjf r;
     public Boolean s;
     public int w;
     public float x;
@@ -40,14 +40,14 @@ public abstract class ft0 extends FrameLayout implements tie, uv7 {
         this.h = new ArrayList();
         this.s = null;
         this.w = nm.q.y;
-        this.H = Utilities.j(fna.q1, 6, 2);
+        this.H = Utilities.j(apa.q1, 6, 2);
         this.a = eVar;
         int currentAccount = eVar.getCurrentAccount();
         this.b = currentAccount;
-        wie resourceProvider = eVar.getResourceProvider();
+        ule resourceProvider = eVar.getResourceProvider();
         this.c = resourceProvider;
         this.d = j;
-        setBackgroundColor(aje.s(aje.u0(aje.X5, resourceProvider), aje.q1(0.04f, aje.u0(aje.A6, resourceProvider))));
+        setBackgroundColor(yle.s(yle.u0(yle.X5, resourceProvider), yle.q1(0.04f, yle.u0(yle.A6, resourceProvider))));
         LongSparseArray longSparseArray = J;
         if (longSparseArray == null) {
             longSparseArray = new LongSparseArray();
@@ -61,45 +61,45 @@ public abstract class ft0 extends FrameLayout implements tie, uv7 {
             longSparseArray3.put(j2, longSparseArray4);
             longSparseArray2 = longSparseArray4;
         }
-        qdb qdbVar = (qdb) longSparseArray2.get(j);
-        if (qdbVar == null) {
-            qdb qdbVar2 = new qdb(currentAccount, j, "", null);
-            longSparseArray2.put(j, qdbVar2);
-            qdbVar = qdbVar2;
+        jfb jfbVar = (jfb) longSparseArray2.get(j);
+        if (jfbVar == null) {
+            jfb jfbVar2 = new jfb(currentAccount, j, "", null);
+            longSparseArray2.put(j, jfbVar2);
+            jfbVar = jfbVar2;
         }
-        this.e = qdbVar;
-        koa koaVar = (koa) this;
-        qs0 qs0Var = new qs0(koaVar, context);
+        this.e = jfbVar;
+        dqa dqaVar = (dqa) this;
+        qs0 qs0Var = new qs0(dqaVar, context);
         this.n = qs0Var;
         qs0Var.setAllowDisallowInterceptTouch(true);
-        qs0Var.setAdapter(new ap0((byte) 1, context, koaVar));
-        addView(qs0Var, nqh.e(-1, -1, 119));
-        sff l = qs0Var.l(9, true);
+        qs0Var.setAdapter(new ap0((byte) 1, context, dqaVar));
+        addView(qs0Var, euh.e(-1, -1, 119));
+        pjf l = qs0Var.l(9, true);
         this.r = l;
         l.r = 12;
-        l.setPreTabClick(new ag0(koaVar, (byte) 12));
-        addView(l, nqh.e(-1, 42, 48));
+        l.setPreTabClick(new ag0(dqaVar, (byte) 12));
+        addView(l, euh.e(-1, 42, 48));
         i(false);
     }
 
     public final void a(String str) {
         e eVar = this.a;
         if (eVar != null && eVar.getParentActivity() != null) {
-            v22 v22Var = new v22(eVar.getParentActivity(), eVar, false, false, false, this.c);
-            v22Var.X0(1, false);
-            v22Var.f2 = true;
-            v22Var.e2 = false;
-            v22Var.y2.setText(ki6.M0(2131752044, null));
-            v22Var.s1.getClass();
+            w22 w22Var = new w22(eVar.getParentActivity(), eVar, false, false, false, this.c);
+            w22Var.X0(1, false);
+            w22Var.f2 = true;
+            w22Var.e2 = false;
+            w22Var.y2.setText(fj6.M0(2131752044, null));
+            w22Var.s1.getClass();
             ChatAttachAlertPhotoLayout.D0();
-            v22Var.g3 = new w37(this, v22Var, str, (byte) 11);
-            v22Var.v0();
-            v22Var.show();
+            w22Var.g3 = new d57(this, w22Var, str, (byte) 11);
+            w22Var.v0();
+            w22Var.show();
         }
     }
 
     public final void b(String str) {
-        qdb qdbVar;
+        jfb jfbVar;
         TLRPC.MessageMedia messageMedia;
         if (TextUtils.isEmpty(str)) {
             return;
@@ -110,43 +110,43 @@ public abstract class ft0 extends FrameLayout implements tie, uv7 {
         while (true) {
             ArrayList arrayList = this.f;
             if (i < arrayList.size()) {
-                qdbVar = (qdb) arrayList.get(i);
-                if (qdbVar != null && TextUtils.equals(qdbVar.E, str)) {
+                jfbVar = (jfb) arrayList.get(i);
+                if (jfbVar != null && TextUtils.equals(jfbVar.E, str)) {
                     break;
                 }
                 i++;
             } else {
-                qdbVar = null;
+                jfbVar = null;
                 break;
             }
         }
-        if (qdbVar != null) {
-            ArrayList arrayList2 = qdbVar.i;
-            ipd ipdVar = new ipd();
+        if (jfbVar != null) {
+            ArrayList arrayList2 = jfbVar.i;
+            dsd dsdVar = new dsd();
             int i2 = this.b;
-            ipdVar.bot = gj7.w1(i2).s1(this.d);
-            ipdVar.lang_code = str;
+            dsdVar.bot = mk7.w1(i2).s1(this.d);
+            dsdVar.lang_code = str;
             for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-                TL_stories.StoryItem storyItem = ((xa7) arrayList2.get(i3)).l;
+                TL_stories.StoryItem storyItem = ((dc7) arrayList2.get(i3)).l;
                 if (storyItem != null && (messageMedia = storyItem.media) != null) {
-                    ipdVar.media.add(gj7.u5(messageMedia));
+                    dsdVar.media.add(mk7.s5(messageMedia));
                 }
             }
-            ConnectionsManager.getInstance(i2).sendRequest(ipdVar, null);
+            ConnectionsManager.getInstance(i2).sendRequest(dsdVar, null);
         }
         i(true);
         this.r.f(-1, 0);
     }
 
-    public abstract boolean c(xa7 xa7Var);
+    public abstract boolean c(dc7 dc7Var);
 
     public final boolean d() {
-        qdb qdbVar;
+        jfb jfbVar;
         View currentView = this.n.getCurrentView();
-        if ((currentView instanceof bt0) && (qdbVar = ((bt0) currentView).a) != null) {
-            ArrayList arrayList = qdbVar.i;
+        if ((currentView instanceof bt0) && (jfbVar = ((bt0) currentView).a) != null) {
+            ArrayList arrayList = jfbVar.i;
             for (int i = 0; i < arrayList.size(); i++) {
-                if (!c((xa7) arrayList.get(i))) {
+                if (!c((dc7) arrayList.get(i))) {
                     return false;
                 }
             }
@@ -158,13 +158,13 @@ public abstract class ft0 extends FrameLayout implements tie, uv7 {
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         View[] viewPages;
-        int i3 = yv7.G5;
+        int i3 = ex7.G5;
         qs0 qs0Var = this.n;
         int i4 = 0;
         if (i == i3) {
             Object obj = objArr[0];
-            qdb qdbVar = this.e;
-            if (obj == qdbVar) {
+            jfb jfbVar = this.e;
+            if (obj == jfbVar) {
                 i(true);
                 View[] viewPages2 = qs0Var.getViewPages();
                 int length = viewPages2.length;
@@ -172,7 +172,7 @@ public abstract class ft0 extends FrameLayout implements tie, uv7 {
                     View view = viewPages2[i4];
                     if (view instanceof bt0) {
                         bt0 bt0Var = (bt0) view;
-                        if (bt0Var.a == qdbVar) {
+                        if (bt0Var.a == jfbVar) {
                             bt0Var.n.f();
                         }
                     }
@@ -188,7 +188,7 @@ public abstract class ft0 extends FrameLayout implements tie, uv7 {
                     }
                 }
             }
-        } else if (i == yv7.E5) {
+        } else if (i == ex7.E5) {
             i(true);
             View[] viewPages3 = qs0Var.getViewPages();
             int length2 = viewPages3.length;
@@ -202,22 +202,22 @@ public abstract class ft0 extends FrameLayout implements tie, uv7 {
         }
     }
 
-    public abstract boolean e(xa7 xa7Var);
+    public abstract boolean e(dc7 dc7Var);
 
     public final void f() {
-        qdb qdbVar;
+        jfb jfbVar;
         View currentView = this.n.getCurrentView();
-        if ((currentView instanceof bt0) && (qdbVar = ((bt0) currentView).a) != null) {
-            ArrayList arrayList = qdbVar.i;
+        if ((currentView instanceof bt0) && (jfbVar = ((bt0) currentView).a) != null) {
+            ArrayList arrayList = jfbVar.i;
             for (int i = 0; i < arrayList.size(); i++) {
-                if (!c((xa7) arrayList.get(i))) {
-                    e((xa7) arrayList.get(i));
+                if (!c((dc7) arrayList.get(i))) {
+                    e((dc7) arrayList.get(i));
                 }
             }
         }
     }
 
-    public abstract boolean g(xa7 xa7Var);
+    public abstract boolean g(dc7 dc7Var);
 
     public String getBotPreviewsSubtitle() {
         int i;
@@ -226,18 +226,18 @@ public abstract class ft0 extends FrameLayout implements tie, uv7 {
         StringBuilder sb = new StringBuilder();
         View currentView = this.n.getCurrentView();
         if (currentView instanceof bt0) {
-            qdb qdbVar = ((bt0) currentView).a;
-            if (qdbVar != null) {
-                ArrayList arrayList = qdbVar.i;
+            jfb jfbVar = ((bt0) currentView).a;
+            if (jfbVar != null) {
+                ArrayList arrayList = jfbVar.i;
                 i = 0;
                 i2 = 0;
                 for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                    xa7 xa7Var = (xa7) arrayList.get(i3);
-                    TL_stories.StoryItem storyItem = xa7Var.l;
+                    dc7 dc7Var = (dc7) arrayList.get(i3);
+                    TL_stories.StoryItem storyItem = dc7Var.l;
                     if (storyItem != null && (messageMedia = storyItem.media) != null) {
-                        if (xa7.X4(messageMedia.document)) {
+                        if (dc7.Y4(messageMedia.document)) {
                             i2++;
-                        } else if (xa7Var.l.media.photo != null) {
+                        } else if (dc7Var.l.media.photo != null) {
                             i++;
                         }
                     }
@@ -247,16 +247,16 @@ public abstract class ft0 extends FrameLayout implements tie, uv7 {
                 i2 = 0;
             }
             if (i == 0 && i2 == 0) {
-                return ki6.M0(2131752960, null);
+                return fj6.M0(2131752960, null);
             }
             if (i > 0) {
-                sb.append(ki6.G(i, "Images", new Object[0]));
+                sb.append(fj6.G(i, "Images", new Object[0]));
             }
             if (i2 > 0) {
                 if (sb.length() > 0) {
                     sb.append(", ");
                 }
-                sb.append(ki6.G(i2, "Videos", new Object[0]));
+                sb.append(fj6.G(i2, "Videos", new Object[0]));
             }
         }
         return sb.toString();
@@ -264,28 +264,28 @@ public abstract class ft0 extends FrameLayout implements tie, uv7 {
 
     public String getCurrentLang() {
         View view;
-        qdb qdbVar;
+        jfb jfbVar;
         qs0 qs0Var = this.n;
         View[] viewPages = qs0Var.getViewPages();
         if (Math.abs(qs0Var.getCurrentPosition() - qs0Var.getPositionAnimated()) >= 0.5f || (view = viewPages[1]) == null) {
             view = viewPages[0];
         }
-        if ((view instanceof bt0) && (qdbVar = ((bt0) view).a) != null) {
-            return qdbVar.E;
+        if ((view instanceof bt0) && (jfbVar = ((bt0) view).a) != null) {
+            return jfbVar.E;
         }
         return null;
     }
 
-    public qdb getCurrentList() {
-        qdb qdbVar;
+    public jfb getCurrentList() {
+        jfb jfbVar;
         View currentView = this.n.getCurrentView();
-        if ((currentView instanceof bt0) && (qdbVar = ((bt0) currentView).a) != null) {
-            return qdbVar;
+        if ((currentView instanceof bt0) && (jfbVar = ((bt0) currentView).a) != null) {
+            return jfbVar;
         }
         return null;
     }
 
-    public kf9 getCurrentListView() {
+    public ch9 getCurrentListView() {
         View currentView = this.n.getCurrentView();
         if (currentView instanceof bt0) {
             return ((bt0) currentView).c;
@@ -294,10 +294,10 @@ public abstract class ft0 extends FrameLayout implements tie, uv7 {
     }
 
     public int getItemsCount() {
-        qdb qdbVar;
+        jfb jfbVar;
         View currentView = this.n.getCurrentView();
-        if ((currentView instanceof bt0) && (qdbVar = ((bt0) currentView).a) != null) {
-            return qdbVar.i.size();
+        if ((currentView instanceof bt0) && (jfbVar = ((bt0) currentView).a) != null) {
+            return jfbVar.i.size();
         }
         return 0;
     }
@@ -307,13 +307,13 @@ public abstract class ft0 extends FrameLayout implements tie, uv7 {
     }
 
     public final void h() {
-        qdb qdbVar;
+        jfb jfbVar;
         View currentView = this.n.getCurrentView();
-        if ((currentView instanceof bt0) && (qdbVar = ((bt0) currentView).a) != null) {
-            ArrayList arrayList = qdbVar.i;
+        if ((currentView instanceof bt0) && (jfbVar = ((bt0) currentView).a) != null) {
+            ArrayList arrayList = jfbVar.i;
             for (int i = 0; i < arrayList.size(); i++) {
-                if (c((xa7) arrayList.get(i))) {
-                    g((xa7) arrayList.get(i));
+                if (c((dc7) arrayList.get(i))) {
+                    g((dc7) arrayList.get(i));
                 }
             }
         }
@@ -322,8 +322,8 @@ public abstract class ft0 extends FrameLayout implements tie, uv7 {
     public final void i(boolean z) {
         boolean z2;
         float f;
-        qdb qdbVar;
-        kgb kgbVar;
+        jfb jfbVar;
+        fib fibVar;
         ArrayList arrayList = new ArrayList(this.e.G);
         ArrayList arrayList2 = this.h;
         int size = arrayList2.size();
@@ -336,7 +336,7 @@ public abstract class ft0 extends FrameLayout implements tie, uv7 {
                 arrayList.add(str);
             }
         }
-        deb S1 = gj7.w1(this.b).S1();
+        xfb S1 = mk7.w1(this.b).S1();
         long j = this.d;
         ArrayList E = S1.E(j);
         if (E != null) {
@@ -345,9 +345,9 @@ public abstract class ft0 extends FrameLayout implements tie, uv7 {
             while (i2 < size2) {
                 Object obj2 = E.get(i2);
                 i2++;
-                ceb cebVar = (ceb) obj2;
-                if (cebVar != null && (kgbVar = cebVar.c) != null && kgbVar.J0 == j && !TextUtils.isEmpty(kgbVar.K0) && !arrayList.contains(kgbVar.K0)) {
-                    arrayList.add(kgbVar.K0);
+                wfb wfbVar = (wfb) obj2;
+                if (wfbVar != null && (fibVar = wfbVar.c) != null && fibVar.J0 == j && !TextUtils.isEmpty(fibVar.K0) && !arrayList.contains(fibVar.K0)) {
+                    arrayList.add(fibVar.K0);
                 }
             }
         }
@@ -363,34 +363,34 @@ public abstract class ft0 extends FrameLayout implements tie, uv7 {
             int i4 = 0;
             while (true) {
                 if (i4 < arrayList4.size()) {
-                    if (TextUtils.equals(((qdb) arrayList4.get(i4)).E, str2)) {
-                        qdbVar = (qdb) arrayList4.get(i4);
+                    if (TextUtils.equals(((jfb) arrayList4.get(i4)).E, str2)) {
+                        jfbVar = (jfb) arrayList4.get(i4);
                         break;
                     }
                     i4++;
                 } else {
-                    qdbVar = null;
+                    jfbVar = null;
                     break;
                 }
             }
-            if (qdbVar == null) {
-                qdb qdbVar2 = new qdb(this.b, this.d, str2, null);
-                qdbVar2.H(null);
-                qdbVar = qdbVar2;
+            if (jfbVar == null) {
+                jfb jfbVar2 = new jfb(this.b, this.d, str2, null);
+                jfbVar2.H(null);
+                jfbVar = jfbVar2;
             }
-            arrayList3.add(qdbVar);
+            arrayList3.add(jfbVar);
         }
         qs0 qs0Var = this.n;
         qs0Var.n(true);
-        SpannableString spannableString = new SpannableString("+ ".concat(ki6.M0(2131746275, null)));
-        so2 so2Var = new so2(2131232165, 0);
-        so2Var.L = 0.9f;
-        so2Var.M = 0.9f;
-        so2Var.K = 0.85f;
-        spannableString.setSpan(so2Var, 0, 1, 33);
-        sff sffVar = this.r;
-        sffVar.a(-1, spannableString);
-        sffVar.b();
+        SpannableString spannableString = new SpannableString("+ ".concat(fj6.M0(2131746242, null)));
+        to2 to2Var = new to2(2131232165, 0);
+        to2Var.L = 0.9f;
+        to2Var.M = 0.9f;
+        to2Var.K = 0.85f;
+        spannableString.setSpan(to2Var, 0, 1, 33);
+        pjf pjfVar = this.r;
+        pjfVar.a(-1, spannableString);
+        pjfVar.b();
         if (arrayList3.size() + 1 > 1) {
             z2 = true;
         } else {
@@ -417,7 +417,7 @@ public abstract class ft0 extends FrameLayout implements tie, uv7 {
             } else {
                 f = -42.0f;
             }
-            sffVar.setTranslationY(nm.M(f));
+            pjfVar.setTranslationY(nm.M(f));
             if (z2) {
                 f3 = 42.0f;
             }
@@ -433,7 +433,7 @@ public abstract class ft0 extends FrameLayout implements tie, uv7 {
         ofFloat.addUpdateListener(new f0(this, (byte) 19));
         this.y.addListener(new y7(this, z2, (byte) 6));
         this.y.setDuration(320L);
-        this.y.setInterpolator(h63.h);
+        this.y.setInterpolator(i63.h);
         this.y.start();
     }
 
@@ -444,9 +444,9 @@ public abstract class ft0 extends FrameLayout implements tie, uv7 {
             us0 us0Var = bt0Var.c;
             for (int i = 0; i < us0Var.getChildCount(); i++) {
                 View childAt = us0Var.getChildAt(i);
-                if (childAt instanceof xqa) {
-                    xqa xqaVar = (xqa) childAt;
-                    xqaVar.j(bt0Var.J.c(xqaVar.getMessageObject()), true);
+                if (childAt instanceof qsa) {
+                    qsa qsaVar = (qsa) childAt;
+                    qsaVar.j(bt0Var.J.c(qsaVar.getMessageObject()), true);
                 }
             }
         }
@@ -470,8 +470,8 @@ public abstract class ft0 extends FrameLayout implements tie, uv7 {
             longSparseArray2 = longSparseArray4;
         }
         longSparseArray2.put(this.d, this);
-        yv7.f(i).b(this, yv7.G5);
-        yv7.f(i).b(this, yv7.E5);
+        ex7.f(i).b(this, ex7.G5);
+        ex7.f(i).b(this, ex7.E5);
     }
 
     @Override
@@ -487,8 +487,8 @@ public abstract class ft0 extends FrameLayout implements tie, uv7 {
         if (longSparseArray2 != null) {
             longSparseArray2.remove(this.d);
         }
-        yv7.f(i).n(this, yv7.G5);
-        yv7.f(i).n(this, yv7.E5);
+        ex7.f(i).n(this, ex7.G5);
+        ex7.f(i).n(this, ex7.E5);
     }
 
     public void setVisibleHeight(int i) {
@@ -505,12 +505,12 @@ public abstract class ft0 extends FrameLayout implements tie, uv7 {
 
     @Override
     public final void updateColors() {
-        wie wieVar = this.c;
+        ule uleVar = this.c;
         try {
-            setBackgroundColor(aje.s(aje.u0(aje.X5, wieVar), aje.q1(0.04f, aje.u0(aje.A6, wieVar))));
+            setBackgroundColor(yle.s(yle.u0(yle.X5, uleVar), yle.q1(0.04f, yle.u0(yle.A6, uleVar))));
             invalidate();
         } catch (Exception e) {
-            tg4.g(e, true);
+            ug4.g(e, true);
         }
     }
 

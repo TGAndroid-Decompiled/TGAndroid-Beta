@@ -22,12 +22,12 @@ public final class am0 implements Runnable {
     public final Object n;
     public final Object r;
 
-    public am0(fm0 fm0Var, AtomicBoolean atomicBoolean, Bitmap bitmap, vu5 vu5Var, int i, RandomAccessFile randomAccessFile, ArrayList arrayList, CountDownLatch countDownLatch) {
+    public am0(fm0 fm0Var, AtomicBoolean atomicBoolean, Bitmap bitmap, xu5 xu5Var, int i, RandomAccessFile randomAccessFile, ArrayList arrayList, CountDownLatch countDownLatch) {
         this.a = (byte) 0;
         this.c = fm0Var;
         this.d = atomicBoolean;
         this.e = bitmap;
-        this.f = vu5Var;
+        this.f = xu5Var;
         this.b = i;
         this.h = randomAccessFile;
         this.n = arrayList;
@@ -63,24 +63,24 @@ public final class am0 implements Runnable {
         this.r = obj7;
     }
 
-    public am0(ExternalActionActivity externalActionActivity, ze zeVar, TLObject tLObject, int i, x2d x2dVar, lkd lkdVar, String str, String str2) {
+    public am0(ExternalActionActivity externalActionActivity, ze zeVar, TLObject tLObject, int i, r5d r5dVar, gnd gndVar, String str, String str2) {
         this.a = (byte) 1;
         this.c = externalActionActivity;
         this.d = zeVar;
         this.e = tLObject;
         this.b = i;
-        this.f = x2dVar;
-        this.h = lkdVar;
+        this.f = r5dVar;
+        this.h = gndVar;
         this.n = str;
         this.r = str2;
     }
 
-    public am0(Runnable[] runnableArr, TextView[] textViewArr, int i, wie wieVar, TL_wallet.walletTransaction wallettransaction, String[] strArr, boolean[] zArr, byte[] bArr) {
+    public am0(Runnable[] runnableArr, TextView[] textViewArr, int i, ule uleVar, TL_wallet.walletTransaction wallettransaction, String[] strArr, boolean[] zArr, byte[] bArr) {
         this.a = (byte) 6;
         this.c = runnableArr;
         this.d = textViewArr;
         this.b = i;
-        this.e = wieVar;
+        this.e = uleVar;
         this.f = wallettransaction;
         this.h = strArr;
         this.n = zArr;

@@ -1,38 +1,19 @@
 package defpackage;
 
-import android.database.Observable;
-public final class pf9 extends Observable {
-    public final boolean a() {
-        return !((Observable) this).mObservers.isEmpty();
+import android.content.Context;
+import android.view.View;
+public final class pf9 extends u6f {
+    public static final int b = 0;
+
+    static {
+        u6f.h(new u6f());
     }
 
-    public final void b() {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((qf9) ((Observable) this).mObservers.get(size)).a();
-        }
-    }
-
-    public final void c(int i, int i2) {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((qf9) ((Observable) this).mObservers.get(size)).e(i, i2);
-        }
-    }
-
-    public final void d(int i, int i2, Object obj) {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((qf9) ((Observable) this).mObservers.get(size)).c(i, i2, obj);
-        }
-    }
-
-    public final void e(int i, int i2) {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((qf9) ((Observable) this).mObservers.get(size)).d(i, i2);
-        }
-    }
-
-    public final void f(int i, int i2) {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((qf9) ((Observable) this).mObservers.get(size)).f(i, i2);
-        }
+    @Override
+    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
+        lp4 lp4Var = new lp4(context, null);
+        lp4Var.setViewType(16);
+        lp4Var.setMinimumHeight(nm.M(48.0f));
+        return lp4Var;
     }
 }

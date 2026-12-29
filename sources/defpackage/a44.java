@@ -1,59 +1,39 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.ColorFilter;
-import android.view.View;
-import java.util.ArrayList;
-public final class a44 extends q24 {
-    public final t54 j0;
+import androidx.recyclerview.widget.RecyclerView;
+import j$.util.Objects;
+public final class a44 extends t54 {
+    public final u54 d;
 
-    public a44(t54 t54Var, Context context, wie wieVar, boolean z, a34 a34Var, boolean z2) {
-        super(context, wieVar, true, false, true, z, 0, a34Var, aje.u0(aje.p6, wieVar), z2);
-        this.j0 = t54Var;
+    public a44(u54 u54Var) {
+        super(u54Var, 1);
+        this.d = u54Var;
     }
 
     @Override
-    public final boolean d() {
-        return this.j0.Y0;
-    }
-
-    @Override
-    public final void e() {
-        t54 t54Var = this.j0;
-        ArrayList arrayList = t54Var.r1;
-        if (arrayList.size() > 0 && ((rrc) arrayList.get(0)).set != null && gj7.w1(t54Var.g1).e4.getLong("emoji_featured_hidden", 0L) != ((rrc) arrayList.get(0)).set.id) {
-            b6f.h(b6f.w0);
+    public final void a(RecyclerView recyclerView, int i) {
+        if (i == 0) {
+            this.d.j0 = false;
         }
+        super.a(recyclerView, i);
     }
 
     @Override
-    public final boolean g(i44 i44Var) {
-        if (!i44Var.f && !this.j0.t1.contains(Long.valueOf(i44Var.b.id))) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final ColorFilter getEmojiColorFilter() {
-        return this.j0.h2;
-    }
-
-    @Override
-    public final boolean h(int r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.a44.h(int):boolean");
-    }
-
-    @Override
-    public final void setTranslationY(float f) {
-        if (getTranslationY() != f) {
-            super.setTranslationY(f);
-            t54 t54Var = this.j0;
-            View view = t54Var.S;
-            if (view != null) {
-                view.setTranslationY(f);
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        u54 u54Var = this.d;
+        n34 n34Var = u54Var.U;
+        u54Var.U(n34Var.H0());
+        super.b(recyclerView, i, i2);
+        v44 v44Var = u54Var.W;
+        if (v44Var != null && u54Var.T.getAdapter() == v44Var) {
+            v44 v44Var2 = v44Var.y.a;
+            if (!v44Var2.J.c0.J && !v44Var2.I) {
+                if (n34Var.M0() + 20 > v44Var.b()) {
+                    u44 u44Var = v44Var.y;
+                    Objects.requireNonNull(u44Var);
+                    nm.h3(new xy3(u44Var, (byte) 11));
+                }
             }
-            t54Var.N.invalidate();
         }
     }
 }

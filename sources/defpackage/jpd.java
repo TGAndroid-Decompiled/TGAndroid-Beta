@@ -4,29 +4,22 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 public final class jpd extends TLMethod {
-    public b9c bot;
-    public String lang_code;
-    public TLRPC.InputMedia media;
-    public TLRPC.InputMedia new_media;
+    public o3c settings;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return mrb.a(inputSerializedData, i, z);
+        return o3c.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "bots.editPreviewMedia";
+        return "account.setGlobalPrivacySettings";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2061148049);
-        this.bot.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.lang_code);
-        this.media.serializeToStream(outputSerializedData);
-        this.new_media.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(517647042);
+        this.settings.serializeToStream(outputSerializedData);
     }
 }

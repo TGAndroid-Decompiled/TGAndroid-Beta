@@ -1,39 +1,65 @@
 package defpackage;
-
-import org.telegram.ui.ActionBar.e;
-public final class hp1 implements d8f {
+public final class hp1 implements Runnable {
     public final byte a;
-    public final long b;
-    public final long c;
-    public final Long d;
-    public final Object e;
+    public final h16 b;
 
-    public hp1(Object obj, long j, long j2, Long l, byte b) {
+    public hp1(h16 h16Var, byte b) {
         this.a = b;
-        this.e = obj;
-        this.b = j;
-        this.c = j2;
-        this.d = l;
+        this.b = h16Var;
     }
 
     @Override
-    public final void a(Object obj) {
-        int i;
+    public final void run() {
         byte b = this.a;
-        Object obj2 = this.e;
+        h16 h16Var = this.b;
         switch (b) {
             case 0:
-                ((yv1) obj2).da(this.b, this.c, this.d, (Boolean) obj);
+                h16Var.s();
+                return;
+            case 1:
+                h16Var.s();
+                return;
+            case 2:
+                h16Var.I0 = false;
+                Runnable runnable = h16Var.p;
+                if (runnable != null) {
+                    h16Var.p = null;
+                    runnable.run();
+                    return;
+                }
+                return;
+            case 3:
+                h16Var.s();
+                return;
+            case 4:
+                a16 a16Var = h16Var.m;
+                if (a16Var != null) {
+                    nm.x1(a16Var.getContentView());
+                    return;
+                }
+                return;
+            case 5:
+                a16 a16Var2 = h16Var.m;
+                if (a16Var2 != null) {
+                    nm.x1(a16Var2.getContentView());
+                    return;
+                }
+                return;
+            case 6:
+                a16 a16Var3 = h16Var.m;
+                if (a16Var3 != null) {
+                    nm.x1(a16Var3.getContentView());
+                    return;
+                }
+                return;
+            case 7:
+                h16Var.s();
+                return;
+            case 8:
+                h16Var.s();
                 return;
             default:
-                Boolean bool = (Boolean) obj;
-                i = ((e) ((vr1) obj2).b).currentAccount;
-                boolean z = false;
-                o5b v = o5b.v(i, false);
-                if (this.d.longValue() > 0 && bool.booleanValue()) {
-                    z = true;
-                }
-                v.h0(this.b, this.c, z, true);
+                h16Var.v();
                 return;
         }
     }

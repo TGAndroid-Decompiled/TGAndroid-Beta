@@ -7,7 +7,7 @@ import org.telegram.tgnet.TLObject;
 public final class gk0 extends TLObject {
     public int a;
     public long b;
-    public m8c c;
+    public dbc c;
 
     public static gk0 a(int i, SerializedData serializedData) {
         TLObject tLObject;
@@ -24,7 +24,7 @@ public final class gk0 extends TLObject {
         this.a = inputSerializedData.readInt32(z);
         this.b = inputSerializedData.readInt64(z);
         if ((this.a & 1) != 0) {
-            this.c = m8c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.c = dbc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
     }
 

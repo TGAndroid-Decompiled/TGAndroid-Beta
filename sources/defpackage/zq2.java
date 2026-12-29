@@ -1,113 +1,68 @@
 package defpackage;
 
-import java.util.HashSet;
-import org.telegram.tgnet.TLMethod;
-public final class zq2 implements Runnable {
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLRPC;
+public final class zq2 implements nbf {
     public final byte a;
-    public final long b;
-    public final boolean c;
-    public final Object d;
+    public final cr2 b;
 
-    public zq2(uv7 uv7Var, boolean z, long j, byte b) {
+    public zq2(cr2 cr2Var, byte b) {
         this.a = b;
-        this.d = uv7Var;
-        this.c = z;
-        this.b = j;
+        this.b = cr2Var;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        boolean z = this.c;
-        long j = this.b;
-        Object obj = this.d;
+        boolean z = false;
+        cr2 cr2Var = this.b;
         switch (b) {
             case 0:
-                br2 br2Var = (br2) obj;
-                br2Var.i = null;
-                br2Var.g.l(j);
-                for (int size = br2Var.j.size() - 1; size >= 0; size--) {
-                    if (fj3.n(((nxb) br2Var.j.get(size)).peer) == j) {
-                        br2Var.j.remove(size);
-                    }
+                TLEnumObject tLEnumObject = (TLEnumObject) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                cr2Var.q.dismiss();
+                cr2Var.q = null;
+                cr2Var.r = 0;
+                if (tL_error != null) {
+                    cr2Var.c.g0(tL_error, false);
+                    return;
                 }
-                br2Var.a();
-                ar2 ar2Var = br2Var.h;
-                if (ar2Var != null) {
-                    ar2Var.O();
+                br2 br2Var = cr2Var.h;
+                if (br2Var != null) {
+                    br2Var.close();
+                    return;
                 }
-                gj7 w1 = gj7.w1(br2Var.d);
-                long j2 = br2Var.e;
-                yq2 yq2Var = new yq2(br2Var, (byte) 2);
-                ?? tLMethod = new TLMethod();
-                tLMethod.community = w1.j1(j2);
-                tLMethod.peer = w1.n1(j);
-                tLMethod.reject = !z;
-                w1.getConnectionsManager().sendRequestTyped(tLMethod, new lc((byte) 0), new a15(w1, j2, yq2Var, (byte) 3));
                 return;
             case 1:
-                ((xp7) ((mk4) obj).a).d.h(j, z);
-                return;
-            case 2:
-                HashSet hashSet = ((xx7) obj).y;
-                if (z) {
-                    hashSet.add(Long.valueOf(j));
-                    return;
-                } else {
-                    hashSet.remove(Long.valueOf(j));
-                    return;
-                }
-            case 3:
-                ((jua) ((ti2) obj).c).d.h(j, z);
-                return;
-            case 4:
-                j8b j8bVar = (j8b) obj;
-                j8bVar.y1 = j;
-                j8bVar.x1 = j;
-                if (z) {
-                    ig6 ig6Var = j8bVar.z1;
-                    ig6Var.c = j;
-                    j8bVar.A1.set(ig6Var);
-                }
-                j8bVar.D0();
-                j8bVar.C1.a(true, true);
-                i8b i8bVar = j8bVar.w1;
-                if (i8bVar != null) {
-                    i8bVar.setMyPrivacy(j8bVar.x1);
+                v9d v9dVar = (v9d) obj;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                cr2Var.m = false;
+                if (v9dVar != null) {
+                    cr2Var.j.addAll(v9dVar.requests);
+                    String str = v9dVar.next_offset;
+                    cr2Var.k = str;
+                    cr2Var.l = v9dVar.total_count;
+                    if (str == null) {
+                        z = true;
+                    }
+                    cr2Var.n = z;
+                    cr2Var.a();
+                    br2 br2Var2 = cr2Var.h;
+                    if (br2Var2 != null) {
+                        br2Var2.O();
+                        return;
+                    }
                     return;
                 }
-                return;
-            case 5:
-                xhb xhbVar = (xhb) obj;
-                cib cibVar = xhbVar.d0;
-                if (z) {
-                    int i = cib.W1;
-                    gj7.w1(cibVar.a).g3(Long.valueOf(j), new v24(xhbVar, j, (byte) 2), 200);
-                    return;
-                }
-                int i2 = cib.W1;
-                gj7.w1(cibVar.a).j3(0, j, true);
                 return;
             default:
-                tte tteVar = (tte) obj;
-                tteVar.getUserConfig().j().edit().remove("topics_end_reached_" + j).apply();
-                tteVar.a.l(j);
-                tteVar.b.l(j);
-                tteVar.d.delete(j);
-                tteVar.b(j);
-                tub O0 = tteVar.getMessagesController().O0(Long.valueOf(j));
-                if (O0 != null && (O0.forum || O0.monoforum)) {
-                    tteVar.o(0, j, z);
+                TLEnumObject tLEnumObject2 = (TLEnumObject) obj;
+                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
+                if (tL_error3 != null) {
+                    cr2Var.c.g0(tL_error3, false);
+                    return;
                 }
-                tteVar.z(j, true);
                 return;
         }
-    }
-
-    public zq2(Object obj, long j, boolean z, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = j;
-        this.c = z;
     }
 }

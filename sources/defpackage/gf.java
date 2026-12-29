@@ -7,7 +7,7 @@ import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LanguageSelectActivity;
 import org.telegram.ui.LaunchActivity;
-public final class gf implements re, y78 {
+public final class gf implements re, p98 {
     public final byte a;
     public final LaunchActivity b;
 
@@ -17,9 +17,9 @@ public final class gf implements re, y78 {
     }
 
     @Override
-    public final void b(a88 a88Var) {
+    public final void b(r98 r98Var) {
         String str = LaunchActivity.I1;
-        fna.A = false;
+        apa.A = false;
         LaunchActivity launchActivity = this.b;
         Intent intent = launchActivity.N0;
         if (intent != null) {
@@ -47,11 +47,11 @@ public final class gf implements re, y78 {
                 launchActivity.u0.getView().setVisibility(0);
             }
         }
-        yv7.e().k(yv7.q0, a88Var);
+        ex7.e().k(ex7.q0, r98Var);
         try {
-            xx7.n(b6f.w0).Y();
+            dz7.n(t9f.w0).Y();
         } catch (Exception e) {
-            tg4.g(e, true);
+            ug4.g(e, true);
         }
     }
 
@@ -67,18 +67,18 @@ public final class gf implements re, y78 {
                     launchActivity.startActivity(intent);
                     return;
                 } catch (Exception e) {
-                    tg4.g(e, true);
+                    ug4.g(e, true);
                     return;
                 }
             case 1:
-                launchActivity.u0(new s81());
+                launchActivity.u0(new t81());
                 return;
             case 2:
                 launchActivity.u0(new LanguageSelectActivity());
                 return;
             default:
                 String str = LaunchActivity.I1;
-                gj7.w1(launchActivity.S).Q3(2);
+                mk7.w1(launchActivity.S).O3(2);
                 return;
         }
     }

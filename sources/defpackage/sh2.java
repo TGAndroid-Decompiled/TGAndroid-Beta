@@ -1,66 +1,58 @@
 package defpackage;
 
 import java.util.ArrayList;
-public final class sh2 implements Runnable {
-    public final byte a;
-    public final th2 b;
-    public final String c;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class sh2 implements er6, p5a {
+    public final uh2 a;
 
-    public sh2(th2 th2Var, String str, byte b) {
-        this.a = b;
-        this.b = th2Var;
-        this.c = str;
+    public sh2(uh2 uh2Var) {
+        this.a = uh2Var;
     }
 
     @Override
-    public final void run() {
-        ArrayList arrayList;
-        ArrayList arrayList2;
-        mp1 mp1Var;
-        boolean z;
-        long j;
-        switch (this.a) {
-            case 0:
-                th2 th2Var = this.b;
-                th2Var.getClass();
-                nm.h3(new sh2(th2Var, this.c, (byte) 1));
-                return;
-            default:
-                th2 th2Var2 = this.b;
-                th2Var2.n = null;
-                uh2 uh2Var = th2Var2.H;
-                tub tubVar = uh2Var.n;
-                int i = uh2Var.h1;
-                if (!pe2.T(tubVar) && uh2Var.r != null) {
-                    arrayList = new ArrayList(uh2Var.r.participants.participants);
-                } else {
-                    arrayList = null;
-                }
-                if (i == 1) {
-                    arrayList2 = new ArrayList(uh2Var.getContactsController().i0);
-                } else {
-                    arrayList2 = null;
-                }
-                String str = this.c;
-                if (arrayList == null && arrayList2 == null) {
-                    th2Var2.s = false;
-                    mp1Var = null;
-                } else {
-                    mp1Var = new mp1(th2Var2, str, arrayList, arrayList2, (byte) 11);
-                }
-                v3a v3aVar = th2Var2.h;
-                if (i != 0) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (pe2.T(uh2Var.n)) {
-                    j = uh2Var.Q;
-                } else {
-                    j = 0;
-                }
-                v3aVar.h(str, z, false, true, false, false, j, false, uh2Var.R, 1, 0L, mp1Var);
-                return;
+    public final sp6 X0() {
+        return null;
+    }
+
+    @Override
+    public final boolean b(fr6 fr6Var, boolean z) {
+        int intValue = ((Integer) fr6Var.getTag()).intValue();
+        uh2 uh2Var = this.a;
+        TLObject E = uh2Var.E(intValue);
+        if (E instanceof TLRPC.ChannelParticipant) {
+            return uh2Var.H.q0((TLRPC.ChannelParticipant) E, !z, fr6Var);
         }
+        return false;
+    }
+
+    @Override
+    public final void q(int i) {
+        uh2 uh2Var = this.a;
+        vh2 vh2Var = uh2Var.H;
+        if (!uh2Var.h.e()) {
+            int i2 = uh2Var.r;
+            uh2Var.f();
+            if (uh2Var.r > i2) {
+                vh2Var.K0(i2);
+            }
+            if (!uh2Var.s && uh2Var.r == 0 && i != 0) {
+                vh2Var.b.e(false, true);
+            }
+        }
+    }
+
+    @Override
+    public final boolean q1(int i) {
+        return true;
+    }
+
+    @Override
+    public final sp6 t0() {
+        return null;
+    }
+
+    @Override
+    public final void H1(ArrayList arrayList) {
     }
 }

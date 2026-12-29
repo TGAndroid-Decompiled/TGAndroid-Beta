@@ -1,44 +1,33 @@
 package defpackage;
-
-import android.text.TextUtils;
-import org.telegram.tgnet.tl.TL_keyboard;
-public final class wq9 implements mx3, yq9 {
+public final class wq9 implements Runnable {
     public final byte a;
-    public final lq9 b;
+    public final fs9 b;
+    public final int c;
 
-    public wq9(lq9 lq9Var, byte b) {
+    public wq9(fs9 fs9Var, int i, byte b) {
         this.a = b;
-        this.b = lq9Var;
+        this.b = fs9Var;
+        this.c = i;
     }
 
     @Override
-    public final void a(String str) {
+    public final void run() {
         byte b = this.a;
-        lq9 lq9Var = this.b;
+        int i = this.c;
+        fs9 fs9Var = this.b;
         switch (b) {
             case 0:
-                if (!TextUtils.isEmpty(str)) {
-                    TL_keyboard.TL_inlineButtonTypeUrl tL_inlineButtonTypeUrl = new TL_keyboard.TL_inlineButtonTypeUrl();
-                    tL_inlineButtonTypeUrl.url = str;
-                    lq9Var.a(tL_inlineButtonTypeUrl);
-                    return;
-                }
+                fs9Var.n4(i);
+                return;
+            case 1:
+                fs9Var.m4(i);
+                return;
+            case 2:
+                fs9Var.o4(i);
                 return;
             default:
-                if (!TextUtils.isEmpty(str)) {
-                    TL_keyboard.TL_inlineButtonTypeCopy tL_inlineButtonTypeCopy = new TL_keyboard.TL_inlineButtonTypeCopy();
-                    tL_inlineButtonTypeCopy.copy_text = str;
-                    lq9Var.a(tL_inlineButtonTypeCopy);
-                    return;
-                }
+                fs9Var.scrollBy(0, i);
                 return;
         }
-    }
-
-    @Override
-    public final void run(long j) {
-        TL_keyboard.TL_inlineButtonTypeUserProfile tL_inlineButtonTypeUserProfile = new TL_keyboard.TL_inlineButtonTypeUserProfile();
-        tL_inlineButtonTypeUserProfile.user_id = j;
-        this.b.a(tL_inlineButtonTypeUserProfile);
     }
 }

@@ -2,22 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class m4c extends l4c {
-    public String hash;
+public final class m4c extends i4c {
+    public String slug;
 
     @Override
     public final String getName() {
-        return "inputInvoiceChatInviteSubscription";
+        return "inputAiComposeToneSlug";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.hash = inputSerializedData.readString(z);
+        this.slug = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(887591921);
-        outputSerializedData.writeString(this.hash);
+        outputSerializedData.writeInt32(530584407);
+        outputSerializedData.writeString(this.slug);
     }
 }

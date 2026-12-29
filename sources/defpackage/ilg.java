@@ -1,48 +1,17 @@
 package defpackage;
-public final class ilg implements qmg {
-    public final byte a;
+public final class ilg {
+    public final Object a;
+    public final Object b;
+    public final Object c;
 
-    public ilg(int i) {
-        this.a = i;
+    public ilg(Object obj, Object obj2, Object obj3) {
+        this.a = obj;
+        this.b = obj2;
+        this.c = obj3;
     }
 
-    @Override
-    public final Class annotationType() {
-        return qmg.class;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof qmg) {
-                qmg qmgVar = (qmg) obj;
-                if (this.a == qmgVar.zza() && kmg.a.equals(qmgVar.zzb())) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (kmg.a.hashCode() ^ 2041407134);
-    }
-
-    @Override
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + kmg.a + ')';
-    }
-
-    @Override
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override
-    public final kmg zzb() {
-        return kmg.a;
+    public final IllegalArgumentException a() {
+        Object obj = this.a;
+        return new IllegalArgumentException(zt6.q(String.valueOf(obj), "=", String.valueOf(this.c), mob.n("Multiple entries with same key: ", String.valueOf(obj), "=", String.valueOf(this.b), " and ")));
     }
 }

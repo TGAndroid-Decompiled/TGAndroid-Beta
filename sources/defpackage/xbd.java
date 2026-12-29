@@ -6,18 +6,21 @@ import org.telegram.tgnet.TLObject;
 public abstract class xbd extends TLObject {
     public static xbd a(InputSerializedData inputSerializedData, int i, boolean z) {
         TLObject tLObject;
-        if (i != -1103615738) {
-            if (i != -958657434) {
+        if (i != 639736408) {
+            if (i != 1987928555) {
                 tLObject = null;
             } else {
-                tLObject = new TLObject();
+                ?? tLObject2 = new TLObject();
+                tLObject2.palette_colors = new ArrayList<>();
+                tLObject2.bg_colors = new ArrayList<>();
+                tLObject2.story_colors = new ArrayList<>();
+                tLObject = tLObject2;
             }
         } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.sets = new ArrayList<>();
-            tLObject2.unread = new ArrayList<>();
-            tLObject = tLObject2;
+            ?? tLObject3 = new TLObject();
+            tLObject3.colors = new ArrayList<>();
+            tLObject = tLObject3;
         }
-        return (xbd) TLObject.TLdeserialize("messages.FeaturedStickers", tLObject, inputSerializedData, i, z);
+        return (xbd) TLObject.TLdeserialize("help.PeerColorSet", tLObject, inputSerializedData, i, z);
     }
 }

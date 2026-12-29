@@ -1,29 +1,31 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class nyd extends TLMethod {
-    public ArrayList<Integer> msg_id;
-    public p5c peer;
+    public g8c peer;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserialize(inputSerializedData, i, z, new dhd((byte) 17));
+        TLObject tLObject;
+        if (-1571952873 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (rdd) TLObject.TLdeserialize("messages.checkedHistoryImportPeer", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.getFactCheck";
+        return "messages.checkHistoryImportPeer";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1177696786);
+        outputSerializedData.writeInt32(1573261059);
         this.peer.serializeToStream(outputSerializedData);
-        Vector.serializeInt(outputSerializedData, this.msg_id);
     }
 }

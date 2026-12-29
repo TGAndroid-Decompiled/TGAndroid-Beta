@@ -1,149 +1,161 @@
 package defpackage;
 
-import java.nio.charset.Charset;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.Set;
-public final class br6 extends LinkedHashMap {
-    public static final br6 b;
-    public boolean a = true;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+public class br6 extends FrameLayout {
+    public final bwa a;
+    public final bwa b;
+    public final ImageView c;
+    public boolean d;
+    public int e;
+    public int f;
+    public final ule h;
 
-    static {
-        br6 br6Var = new br6();
-        b = br6Var;
-        br6Var.a = false;
+    public br6(Context context, ule uleVar) {
+        super(context);
+        int i;
+        this.e = 0;
+        this.f = 71;
+        this.h = uleVar;
+        bwa bwaVar = new bwa(context);
+        this.a = bwaVar;
+        ane.W(bwaVar, yle.A6, uleVar);
+        bwaVar.setTextSize(16);
+        if (fj6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        bwaVar.setGravity(i);
+        addView(bwaVar);
+        bwa bwaVar2 = new bwa(context);
+        this.b = bwaVar2;
+        ane.W(bwaVar2, yle.C6, uleVar);
+        bwaVar2.setTextSize(16);
+        bwaVar2.setGravity(fj6.a0 ? 3 : 5);
+        addView(bwaVar2);
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        ane.s(imageView, yle.g6, uleVar, PorterDuff.Mode.MULTIPLY);
+        addView(imageView);
     }
 
-    public final void b() {
-        if (this.a) {
-            return;
-        }
-        i1g.a();
+    public final void a(int i, int i2) {
+        bwa bwaVar = this.a;
+        ule uleVar = this.h;
+        ane.W(bwaVar, i2, uleVar);
+        bwaVar.setTag(Integer.valueOf(i2));
+        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+        ImageView imageView = this.c;
+        ane.s(imageView, i, uleVar, mode);
+        imageView.setTag(Integer.valueOf(i));
     }
 
-    public final br6 c() {
-        if (isEmpty()) {
-            return new br6();
-        }
-        ?? linkedHashMap = new LinkedHashMap(this);
-        linkedHashMap.a = true;
-        return linkedHashMap;
+    public final void b(int i, int i2, String str, boolean z) {
+        this.a.l(str, false);
+        this.b.setVisibility(4);
+        int M = nm.M(i2);
+        ImageView imageView = this.c;
+        imageView.setPadding(0, M, 0, 0);
+        imageView.setImageResource(i);
+        this.d = z;
+        setWillNotDraw(!z);
+    }
+
+    public int getFullHeight() {
+        return nm.M(56.0f);
+    }
+
+    public bwa getTextView() {
+        return this.a;
+    }
+
+    public bwa getValueTextView() {
+        return this.b;
     }
 
     @Override
-    public final void clear() {
-        b();
-        super.clear();
-    }
-
-    @Override
-    public final Set entrySet() {
-        if (isEmpty()) {
-            return Collections.EMPTY_SET;
-        }
-        return super.entrySet();
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        boolean equals;
-        if (obj instanceof Map) {
-            Map map = (Map) obj;
-            if (this != map) {
-                if (size() == map.size()) {
-                    for (Map.Entry entry : entrySet()) {
-                        if (map.containsKey(entry.getKey())) {
-                            Object value = entry.getValue();
-                            Object obj2 = map.get(entry.getKey());
-                            if ((value instanceof byte[]) && (obj2 instanceof byte[])) {
-                                equals = Arrays.equals((byte[]) value, (byte[]) obj2);
-                                continue;
-                            } else {
-                                equals = value.equals(obj2);
-                                continue;
-                            }
-                            if (!equals) {
-                                return false;
-                            }
-                        } else {
-                            return false;
-                        }
-                    }
-                    return true;
-                }
-                return false;
+    public final void onDraw(Canvas canvas) {
+        Paint V0;
+        if (this.d) {
+            int i = this.e;
+            ule uleVar = this.h;
+            if (i != 0) {
+                yle.i0.setColor(yle.u0(i, uleVar));
             }
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final int hashCode() {
-        int hashCode;
-        int i = 0;
-        for (Map.Entry entry : entrySet()) {
-            Object key = entry.getKey();
-            int i2 = 1;
-            if (key instanceof byte[]) {
-                byte[] bArr = (byte[]) key;
-                int length = bArr.length;
-                Charset charset = py5.a;
-                hashCode = length;
-                for (byte b2 : bArr) {
-                    hashCode = (hashCode * 31) + b2;
-                }
-                if (hashCode == 0) {
-                    hashCode = 1;
-                }
+            float M = nm.M(this.f);
+            float measuredHeight = getMeasuredHeight() - 1;
+            float measuredWidth = getMeasuredWidth();
+            float measuredHeight2 = getMeasuredHeight() - 1;
+            if (this.e != 0) {
+                V0 = yle.i0;
             } else {
-                hashCode = key.hashCode();
+                V0 = yle.V0(uleVar);
             }
-            Object value = entry.getValue();
-            if (value instanceof byte[]) {
-                byte[] bArr2 = (byte[]) value;
-                int length2 = bArr2.length;
-                Charset charset2 = py5.a;
-                int i3 = length2;
-                for (byte b3 : bArr2) {
-                    i3 = (i3 * 31) + b3;
-                }
-                if (i3 != 0) {
-                    i2 = i3;
-                }
-            } else {
-                i2 = value.hashCode();
-            }
-            i += hashCode ^ i2;
+            canvas.drawLine(M, measuredHeight, measuredWidth, measuredHeight2, V0);
         }
-        return i;
     }
 
     @Override
-    public final Object put(Object obj, Object obj2) {
-        b();
-        Charset charset = py5.a;
-        obj.getClass();
-        obj2.getClass();
-        return super.put(obj, obj2);
-    }
-
-    @Override
-    public final void putAll(Map map) {
-        b();
-        for (Object obj : map.keySet()) {
-            Charset charset = py5.a;
-            obj.getClass();
-            map.get(obj).getClass();
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        int M;
+        int measuredWidth;
+        int i6 = i4 - i2;
+        int i7 = i3 - i;
+        bwa bwaVar = this.b;
+        int textHeight = (i6 - bwaVar.getTextHeight()) / 2;
+        if (fj6.a0) {
+            i5 = nm.M(24.0f);
+        } else {
+            i5 = 0;
         }
-        super.putAll(map);
+        bwaVar.layout(i5, textHeight, bwaVar.getMeasuredWidth() + i5, bwaVar.getMeasuredHeight() + textHeight);
+        bwa bwaVar2 = this.a;
+        int textHeight2 = (i6 - bwaVar2.getTextHeight()) / 2;
+        if (!fj6.a0) {
+            M = nm.M(this.f);
+        } else {
+            M = nm.M(24.0f);
+        }
+        bwaVar2.layout(M, textHeight2, bwaVar2.getMeasuredWidth() + M, bwaVar2.getMeasuredHeight() + textHeight2);
+        int M2 = nm.M(9.0f);
+        boolean z2 = fj6.a0;
+        ImageView imageView = this.c;
+        if (!z2) {
+            measuredWidth = nm.M(21.0f);
+        } else {
+            measuredWidth = (i7 - imageView.getMeasuredWidth()) - nm.M(21.0f);
+        }
+        imageView.layout(measuredWidth, M2, imageView.getMeasuredWidth() + measuredWidth, imageView.getMeasuredHeight() + M2);
     }
 
     @Override
-    public final Object remove(Object obj) {
-        b();
-        return super.remove(obj);
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int M = nm.M(48.0f);
+        this.b.measure(nu8.g(24.0f, size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(nm.M(20.0f), 1073741824));
+        this.a.measure(nu8.g(this.f + 24, size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(nm.M(20.0f), 1073741824));
+        this.c.measure(View.MeasureSpec.makeMeasureSpec(size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(M, Integer.MIN_VALUE));
+        setMeasuredDimension(size, getFullHeight() + (this.d ? 1 : 0));
+    }
+
+    public void setDividerColor(int i) {
+        this.e = i;
+    }
+
+    public void setTextColor(int i) {
+        this.a.setTextColor(i);
+    }
+
+    public void setTextLeft(int i) {
+        this.f = i;
+        requestLayout();
     }
 }

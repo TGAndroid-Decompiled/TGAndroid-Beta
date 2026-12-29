@@ -146,7 +146,7 @@ public final class yb extends TextView {
                 return;
             case 27:
                 if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-                    i = vs8.g(52.0f, View.MeasureSpec.getSize(i), Integer.MIN_VALUE);
+                    i = nu8.g(52.0f, View.MeasureSpec.getSize(i), Integer.MIN_VALUE);
                 }
                 super.onMeasure(i, i2);
                 return;
@@ -163,22 +163,22 @@ public final class yb extends TextView {
     public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
         switch (this.a) {
             case 1:
-                super.setText(nz3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                super.setText(oz3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
                 return;
             case 2:
-                super.setText(nz3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                super.setText(oz3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
                 return;
             case 3:
-                super.setText(nz3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                super.setText(oz3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
                 return;
             case 14:
-                super.setText(nz3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                super.setText(oz3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
                 return;
             case 17:
-                super.setText(nz3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                super.setText(oz3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
                 return;
             case 25:
-                super.setText(nz3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                super.setText(oz3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
                 return;
             default:
                 super.setText(charSequence, bufferType);

@@ -21,13 +21,13 @@ public final class au implements Iterator, Map.Entry {
                 Object key = entry.getKey();
                 int i = this.b;
                 bu buVar = this.d;
-                if (uy5.a(key, buVar.f(i)) && uy5.a(entry.getValue(), buVar.i(this.b))) {
+                if (vy5.a(key, buVar.f(i)) && vy5.a(entry.getValue(), buVar.i(this.b))) {
                     return true;
                 }
             }
             return false;
         }
-        vce.b("This container does not support retaining Map.Entry objects");
+        rfe.b("This container does not support retaining Map.Entry objects");
         return false;
     }
 
@@ -36,7 +36,7 @@ public final class au implements Iterator, Map.Entry {
         if (this.c) {
             return this.d.f(this.b);
         }
-        vce.b("This container does not support retaining Map.Entry objects");
+        rfe.b("This container does not support retaining Map.Entry objects");
         return null;
     }
 
@@ -45,7 +45,7 @@ public final class au implements Iterator, Map.Entry {
         if (this.c) {
             return this.d.i(this.b);
         }
-        vce.b("This container does not support retaining Map.Entry objects");
+        rfe.b("This container does not support retaining Map.Entry objects");
         return null;
     }
 
@@ -76,7 +76,7 @@ public final class au implements Iterator, Map.Entry {
             }
             return hashCode ^ i;
         }
-        vce.b("This container does not support retaining Map.Entry objects");
+        rfe.b("This container does not support retaining Map.Entry objects");
         return 0;
     }
 
@@ -87,7 +87,7 @@ public final class au implements Iterator, Map.Entry {
             this.c = true;
             return this;
         }
-        ua5.n();
+        wa5.o();
         return null;
     }
 
@@ -100,7 +100,7 @@ public final class au implements Iterator, Map.Entry {
             this.c = false;
             return;
         }
-        vce.a();
+        rfe.a();
     }
 
     @Override
@@ -108,7 +108,7 @@ public final class au implements Iterator, Map.Entry {
         if (this.c) {
             return this.d.h(this.b, obj);
         }
-        vce.b("This container does not support retaining Map.Entry objects");
+        rfe.b("This container does not support retaining Map.Entry objects");
         return null;
     }
 

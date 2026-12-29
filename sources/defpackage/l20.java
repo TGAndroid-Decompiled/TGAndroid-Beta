@@ -12,7 +12,7 @@ public final class l20 {
 
     public final m20 a() {
         if (!this.a && (this.b || this.c)) {
-            vce.b("Secondary offload attribute fields are true but primary isFormatSupported is false");
+            rfe.b("Secondary offload attribute fields are true but primary isFormatSupported is false");
             return null;
         }
         return new m20(this);

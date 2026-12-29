@@ -5,23 +5,38 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class rrd extends TLMethod {
-    public h2c channel;
-    public boolean enabled;
+    private int flags;
+    public String phone_code_hash;
+    public String phone_number;
+    public String reason;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
+        return l8d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "channels.toggleAutotranslation";
+        return "auth.resendCode";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(377471137);
-        this.channel.serializeToStream(outputSerializedData);
-        outputSerializedData.writeBool(this.enabled);
+        boolean z;
+        outputSerializedData.writeInt32(-890997469);
+        int i = this.flags;
+        if (this.reason != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeString(this.phone_number);
+        outputSerializedData.writeString(this.phone_code_hash);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.reason);
+        }
     }
 }

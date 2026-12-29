@@ -1,67 +1,69 @@
 package defpackage;
 
-import android.text.TextUtils;
-public final class jo5 {
-    public final int a;
-    public final int b;
-    public final String c;
-    public final String d;
-    public final String e;
-    public final String f;
+import java.util.Map;
+public final class jo5 extends w2a {
+    public final Map K;
+    public xu3 L;
 
-    public jo5(int i, String str, int i2, String str2, String str3, String str4) {
-        this.a = i;
-        this.b = i2;
-        this.c = str;
-        this.d = str2;
-        this.e = str3;
-        this.f = str4;
+    public jo5(cl2 cl2Var, fv3 fv3Var, cv3 cv3Var, Map map) {
+        super(cl2Var, fv3Var, cv3Var);
+        this.K = map;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final et4 q(et4 et4Var) {
+        xu3 xu3Var;
+        xu3 xu3Var2 = this.L;
+        if (xu3Var2 == null) {
+            xu3Var2 = et4Var.x;
         }
-        if (obj != null && jo5.class == obj.getClass()) {
-            jo5 jo5Var = (jo5) obj;
-            if (this.a == jo5Var.a && this.b == jo5Var.b && TextUtils.equals(this.c, jo5Var.c) && TextUtils.equals(this.d, jo5Var.d) && TextUtils.equals(this.e, jo5Var.e) && TextUtils.equals(this.f, jo5Var.f)) {
-                return true;
+        if (xu3Var2 != null && (xu3Var = (xu3) this.K.get(xu3Var2.c)) != null) {
+            xu3Var2 = xu3Var;
+        }
+        on7 on7Var = et4Var.m;
+        on7 on7Var2 = null;
+        if (on7Var != null) {
+            mn7[] mn7VarArr = on7Var.a;
+            int length = mn7VarArr.length;
+            int i = 0;
+            while (true) {
+                if (i < length) {
+                    mn7 mn7Var = mn7VarArr[i];
+                    if ((mn7Var instanceof gx8) && "com.apple.streaming.transportStreamTimestamp".equals(((gx8) mn7Var).b)) {
+                        break;
+                    }
+                    i++;
+                } else {
+                    i = -1;
+                    break;
+                }
             }
+            if (i != -1) {
+                if (length != 1) {
+                    mn7[] mn7VarArr2 = new mn7[length - 1];
+                    for (int i2 = 0; i2 < length; i2++) {
+                        if (i2 != i) {
+                            mn7VarArr2[i2 < i ? i2 : i2 - 1] = mn7VarArr[i2];
+                        }
+                    }
+                    on7Var2 = new on7(mn7VarArr2);
+                }
+            }
+            if (xu3Var2 == et4Var.x || on7Var != et4Var.m) {
+                dt4 a = et4Var.a();
+                a.w = xu3Var2;
+                a.l = on7Var;
+                et4Var = new et4(a);
+            }
+            return super.q(et4Var);
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i;
-        int i2;
-        int i3;
-        int i4 = ((this.a * 31) + this.b) * 31;
-        int i5 = 0;
-        String str = this.c;
-        if (str != null) {
-            i = str.hashCode();
-        } else {
-            i = 0;
+        on7Var = on7Var2;
+        if (xu3Var2 == et4Var.x) {
         }
-        int i6 = (i4 + i) * 31;
-        String str2 = this.d;
-        if (str2 != null) {
-            i2 = str2.hashCode();
-        } else {
-            i2 = 0;
-        }
-        int i7 = (i6 + i2) * 31;
-        String str3 = this.e;
-        if (str3 != null) {
-            i3 = str3.hashCode();
-        } else {
-            i3 = 0;
-        }
-        int i8 = (i7 + i3) * 31;
-        String str4 = this.f;
-        if (str4 != null) {
-            i5 = str4.hashCode();
-        }
-        return i8 + i5;
+        dt4 a2 = et4Var.a();
+        a2.w = xu3Var2;
+        a2.l = on7Var;
+        et4Var = new et4(a2);
+        return super.q(et4Var);
     }
 }

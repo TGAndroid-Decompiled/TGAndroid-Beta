@@ -1,35 +1,19 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.location.LocationRequest;
-public final class nqg extends c4 {
-    public static final Parcelable.Creator<nqg> CREATOR = new oig((byte) 28);
-    public final LocationRequest a;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class nqg extends vsh {
+    public final TaskCompletionSource b;
 
-    public nqg(com.google.android.gms.location.LocationRequest r26, java.util.ArrayList r27, boolean r28, boolean r29, java.lang.String r30, boolean r31, boolean r32, java.lang.String r33, long r34) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nqg.<init>(com.google.android.gms.location.LocationRequest, java.util.ArrayList, boolean, boolean, java.lang.String, boolean, boolean, java.lang.String, long):void");
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof nqg) {
-            return tth.a(this.a, ((nqg) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString();
+    public nqg(TaskCompletionSource taskCompletionSource) {
+        this.b = taskCompletionSource;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = wwh.r(parcel, 20293);
-        wwh.k(parcel, 1, this.a, i);
-        wwh.s(parcel, r);
+    public final void t(ubh ubhVar) {
+        o3i.a(ubhVar.a, Boolean.TRUE, this.b);
+    }
+
+    @Override
+    public final void zze() {
     }
 }

@@ -2,27 +2,24 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class vmd extends TLMethod {
-    public boolean active;
-    public String username;
+    public u4c link;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+        return eub.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "account.toggleUsername";
+        return "account.createBusinessChatLink";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1490465654);
-        outputSerializedData.writeString(this.username);
-        outputSerializedData.writeBool(this.active);
+        outputSerializedData.writeInt32(-2007898482);
+        this.link.serializeToStream(outputSerializedData);
     }
 }

@@ -1,56 +1,32 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public abstract class zxb extends TLObject {
-    public boolean bots;
-    public boolean broadcasts;
-    public int color;
-    public boolean contacts;
-    public boolean exclude_archived;
-    public boolean exclude_muted;
-    public boolean exclude_read;
-    public int flags;
-    public boolean groups;
-    public boolean has_my_invites;
-    public int id;
-    public boolean non_contacts;
-    public boolean title_noanimate;
-    public TLRPC.TL_textWithEntities title = new TLRPC.TL_textWithEntities();
-    public ArrayList<p5c> pinned_peers = new ArrayList<>();
-    public ArrayList<p5c> include_peers = new ArrayList<>();
-    public ArrayList<p5c> exclude_peers = new ArrayList<>();
-
-    public static zxb TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject zxbVar;
-        switch (i) {
-            case -1772913705:
-                zxbVar = new zxb();
-                break;
-            case -1612542300:
-                zxbVar = new TLRPC.TL_dialogFilterChatlist_layer195();
-                break;
-            case -1438177711:
-                zxbVar = new zxb();
-                break;
-            case -699792216:
-                zxbVar = new TLRPC.TL_dialogFilterChatlist_layer175();
-                break;
-            case 909284270:
-                zxbVar = new zxb();
-                break;
-            case 1605718587:
-                zxbVar = new TLRPC.TL_dialogFilter_layer195();
-                break;
-            case 1949890536:
-                zxbVar = new TLRPC.TL_dialogFilter_layer175();
-                break;
-            default:
-                zxbVar = null;
-                break;
+import org.telegram.tgnet.Vector;
+public final class zxb extends yxb {
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = (inputSerializedData.readInt32(z) & (-4182017)) | 8192;
+        this.flags = readInt32;
+        this.can_set_username = TLObject.hasFlag(readInt32, 128);
+        this.has_scheduled = TLObject.hasFlag(this.flags, 256);
+        this.id = inputSerializedData.readInt32(z);
+        this.about = inputSerializedData.readString(z);
+        this.participants = tyb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.chat_photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        return (zxb) TLObject.TLdeserialize("DialogFilter", zxbVar, inputSerializedData, i, z);
+        this.notify_settings = zkc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.exported_invite = o2c.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.bot_info = Vector.deserialize(inputSerializedData, new nfe((byte) 2), z);
+        }
+        if (TLObject.hasFlag(this.flags, 64)) {
+            this.pinned_msg_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 2048)) {
+            this.folder_id = inputSerializedData.readInt32(z);
+        }
     }
 }

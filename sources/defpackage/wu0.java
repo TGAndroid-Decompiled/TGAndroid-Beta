@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 import org.telegram.ui.ActionBar.e;
 public final class wu0 implements RequestDelegate {
     public final byte a;
@@ -12,73 +13,84 @@ public final class wu0 implements RequestDelegate {
     public final Object d;
     public final Object e;
 
-    public wu0(ze zeVar, long j, j5 j5Var, ol7 ol7Var) {
+    public wu0(ze zeVar, long j, j5 j5Var, tm7 tm7Var) {
         this.a = (byte) 2;
         this.d = zeVar;
         this.b = j;
         this.c = j5Var;
-        this.e = ol7Var;
+        this.e = tm7Var;
     }
 
     @Override
     public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.e;
-        Object obj2 = this.d;
-        Object obj3 = this.c;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                nm.h3(new mg7((bv0) obj3, (ze) obj2, tLObject, this.b, (d8f) obj));
+                nm.h3(new sh7((bv0) this.c, (ze) this.d, tLObject, this.b, (ubf) this.e));
                 return;
             case 1:
-                nm.h3(new xn1((e) obj3, tLObject, (ni7) obj2, tL_error, (zk4) obj, this.b, (byte) 2));
+                nm.h3(new yn1((e) this.c, tLObject, (sj7) this.d, tL_error, (al4) this.e, this.b, (byte) 2));
                 return;
             case 2:
-                nm.h3(new mg7((ze) obj2, tLObject, this.b, (j5) obj3, (ol7) obj, (byte) 8));
+                nm.h3(new sh7((ze) this.d, tLObject, this.b, (j5) this.c, (tm7) this.e, (byte) 8));
                 return;
             case 3:
-                nm.h3(new mg7((gj7) obj3, tLObject, this.b, (odd) obj2, (zzd) obj, (byte) 11));
+                ds6 ds6Var = (ds6) this.c;
+                long j = this.b;
+                bs6 bs6Var = (bs6) this.d;
+                byte[] bArr = (byte[]) this.e;
+                synchronized (ds6Var) {
+                    if (tLObject instanceof Vector) {
+                        ds6Var.a(((Vector) tLObject).objects);
+                    }
+                    if (ds6Var.p.containsKey(Long.valueOf(j))) {
+                        ds6.q.postRunnable(new as6(ds6Var, bs6Var, bArr, (byte) 0));
+                    } else {
+                        ds6Var.k = false;
+                        ds6Var.d(bs6Var, "RETRY_NO_CDN_HASH");
+                    }
+                }
                 return;
             case 4:
-                gj7 gj7Var = (gj7) obj3;
-                int[] iArr = (int[]) obj2;
-                p5c p5cVar = (p5c) obj;
+                nm.h3(new sh7((mk7) this.c, tLObject, this.b, (igd) this.d, (w2e) this.e, (byte) 11));
+                return;
+            case 5:
+                mk7 mk7Var = (mk7) this.c;
+                long j2 = this.b;
+                int[] iArr = (int[]) this.d;
+                g8c g8cVar = (g8c) this.e;
                 if (tL_error == null) {
-                    w9d w9dVar = (w9d) tLObject;
-                    int i = w9dVar.offset;
-                    long j = this.b;
-                    if (i > 0) {
-                        gj7Var.h0(j, iArr[0], p5cVar);
+                    qcd qcdVar = (qcd) tLObject;
+                    if (qcdVar.offset > 0) {
+                        mk7Var.h0(j2, iArr[0], g8cVar);
                     }
-                    gj7Var.d4(w9dVar.pts, -1, w9dVar.pts_count);
-                    xl7 messagesStorage = gj7Var.getMessagesStorage();
-                    messagesStorage.a.b(new wk7(messagesStorage, j, (byte) 4));
+                    mk7Var.b4(qcdVar.pts, -1, qcdVar.pts_count);
+                    cn7 messagesStorage = mk7Var.getMessagesStorage();
+                    messagesStorage.a.b(new cm7(messagesStorage, j2, (byte) 4));
                     return;
                 }
                 return;
-            case 5:
-                nm.h3(new xn1((c3b) obj3, tLObject, (String) obj2, (f7c) obj, tL_error, this.b, (byte) 4));
-                return;
             case 6:
-                nm.h3(new mg7((o5b) obj3, tLObject, (xa7) obj2, this.b, (Runnable) obj, (byte) 17));
+                nm.h3(new yn1((v4b) this.c, tLObject, (String) this.d, (w9c) this.e, tL_error, this.b, (byte) 4));
+                return;
+            case 7:
+                nm.h3(new sh7((h7b) this.c, tLObject, (dc7) this.d, this.b, (Runnable) this.e, (byte) 17));
                 return;
             default:
-                tte tteVar = (tte) obj3;
-                e eVar = (e) obj2;
-                ArrayList arrayList = (ArrayList) obj;
-                tteVar.getClass();
+                wwe wweVar = (wwe) this.c;
+                e eVar = (e) this.d;
+                long j3 = this.b;
+                ArrayList arrayList = (ArrayList) this.e;
+                wweVar.getClass();
                 if (tL_error != null) {
-                    boolean equals = "PINNED_TOO_MUCH".equals(tL_error.text);
-                    long j2 = this.b;
-                    if (equals) {
+                    if ("PINNED_TOO_MUCH".equals(tL_error.text)) {
                         if (eVar != null) {
-                            tteVar.a(j2, arrayList, true);
-                            nm.h3(new og2(tteVar, eVar, (byte) 14));
+                            wweVar.a(j3, arrayList, true);
+                            nm.h3(new pg2(wweVar, eVar, (byte) 14));
                             return;
                         }
                         return;
                     } else if ("PINNED_TOPIC_NOT_MODIFIED".equals(tL_error.text)) {
-                        nm.h3(new zq2((Object) tteVar, j2, false, (byte) 6));
+                        nm.h3(new ar2((Object) wweVar, j3, false, (byte) 6));
                         return;
                     } else {
                         return;
@@ -88,12 +100,12 @@ public final class wu0 implements RequestDelegate {
         }
     }
 
-    public wu0(gj7 gj7Var, long j, Object obj, TLObject tLObject, byte b) {
+    public wu0(Object obj, long j, Object obj2, Object obj3, byte b) {
         this.a = b;
-        this.c = gj7Var;
+        this.c = obj;
         this.b = j;
-        this.d = obj;
-        this.e = tLObject;
+        this.d = obj2;
+        this.e = obj3;
     }
 
     public wu0(Object obj, Object obj2, long j, Object obj3, byte b) {

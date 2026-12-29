@@ -7,7 +7,7 @@ public final class uh0 extends vh0 {
     @Override
     public final void b(StringBuilder sb, byte[] bArr, int i) {
         int i2 = 0;
-        evh.n(0, i, bArr.length);
+        wyh.n(0, i, bArr.length);
         for (int i3 = i; i3 >= 3; i3 -= 3) {
             int i4 = i2 + 2;
             i2 += 3;

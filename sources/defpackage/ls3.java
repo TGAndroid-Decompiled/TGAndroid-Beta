@@ -1,31 +1,38 @@
 package defpackage;
 
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.PriorityBlockingQueue;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-public final class ls3 extends ThreadPoolExecutor implements AutoCloseable {
-    public final ny2 a;
+import android.util.SparseIntArray;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
+public final class ls3 {
+    public static ArrayList j;
+    public static ls3 k;
+    public static final ArrayList l = new ArrayList();
+    public static final bx m = new bx((byte) 6);
+    public ArrayList a;
+    public SparseIntArray b;
+    public ArrayList c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public boolean h;
+    public o1 i;
 
-    public ls3(ny2 ny2Var, PriorityBlockingQueue priorityBlockingQueue) {
-        super(1, 1, 60L, TimeUnit.SECONDS, priorityBlockingQueue);
-        this.a = ny2Var;
-    }
-
-    @Override
-    public final void beforeExecute(Thread thread, Runnable runnable) {
-        CountDownLatch countDownLatch = (CountDownLatch) this.a.c;
-        if (countDownLatch != null) {
-            try {
-                countDownLatch.await();
-            } catch (InterruptedException e) {
-                tg4.g(e, true);
-            }
+    public static void a(Runnable runnable) {
+        if (Thread.currentThread() != a.d.getLooper().getThread()) {
+            boolean z = z21.a;
+            ug4.g(new RuntimeException("wrong thread"), true);
+            return;
         }
-    }
-
-    @Override
-    public final void close() {
-        a3.d(this);
+        if (j == null) {
+            ArrayList arrayList = l;
+            if (!arrayList.isEmpty()) {
+                j = (ArrayList) sh4.n(1, arrayList);
+            } else {
+                j = new ArrayList(100);
+            }
+            nm.h3(m);
+        }
+        j.add(runnable);
     }
 }

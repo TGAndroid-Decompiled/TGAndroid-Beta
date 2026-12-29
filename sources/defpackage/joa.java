@@ -1,67 +1,71 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import org.telegram.tgnet.ConnectionsManager;
-public final class joa implements Runnable {
-    public final byte a;
-    public final ze[] b;
-    public final int c;
-    public final int d;
+import android.content.Context;
+public final class joa extends to3 {
+    public final koa n;
 
-    public joa(ze[] zeVarArr, int i, int i2, byte b) {
-        this.a = b;
-        this.b = zeVarArr;
-        this.c = i;
-        this.d = i2;
+    public joa(koa koaVar, Context context, int i, ule uleVar) {
+        super(i, uleVar, context, true, true);
+        this.n = koaVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        final int i = this.d;
-        final int i2 = this.c;
-        ze[] zeVarArr = this.b;
-        switch (b) {
-            case 0:
-                ze zeVar = zeVarArr[0];
-                if (zeVar != null) {
-                    zeVar.setOnCancelListener(new DialogInterface.OnCancelListener() {
-                        @Override
-                        public final void onCancel(DialogInterface dialogInterface) {
-                            switch (r3) {
-                                case 0:
-                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                                    return;
-                                default:
-                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                                    return;
-                            }
-                        }
-                    });
-                    zeVarArr[0].show();
-                    return;
+    public final void t(ci9 ci9Var, int i) {
+        bxb bxbVar;
+        boolean z;
+        String str;
+        um5 um5Var = (um5) ci9Var.a;
+        noa noaVar = this.n.O;
+        k2d k2dVar = null;
+        if (noaVar.b2 || noaVar.c2) {
+            int i2 = yle.Wg;
+            int i3 = yle.Og;
+            ane.X(um5Var.b, i2, null);
+            um5Var.L = i3;
+            um5Var.w.b(yle.v5, i3, yle.w5);
+        }
+        mvc mvcVar = (mvc) zz6.e0(noaVar.a).m1.get(i);
+        ukc ukcVar = mvcVar.peer;
+        long j = ukcVar.user_id;
+        if (j != 0) {
+            k2dVar = mk7.w1(noaVar.a).b2(Long.valueOf(mvcVar.peer.user_id));
+            bxbVar = null;
+        } else {
+            long j2 = ukcVar.channel_id;
+            if (j2 != 0) {
+                j = -j2;
+                bxbVar = mk7.w1(noaVar.a).O0(Long.valueOf(mvcVar.peer.channel_id));
+            } else {
+                long j3 = ukcVar.chat_id;
+                if (j3 != 0) {
+                    j = -j3;
+                    bxbVar = mk7.w1(noaVar.a).O0(Long.valueOf(mvcVar.peer.chat_id));
+                } else {
+                    bxbVar = null;
+                    j = 0;
                 }
-                return;
-            default:
-                ze zeVar2 = zeVarArr[0];
-                if (zeVar2 != null) {
-                    zeVar2.setOnCancelListener(new DialogInterface.OnCancelListener() {
-                        @Override
-                        public final void onCancel(DialogInterface dialogInterface) {
-                            switch (r3) {
-                                case 0:
-                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                                    return;
-                                default:
-                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                                    return;
-                            }
-                        }
-                    });
-                    zeVarArr[0].show();
-                    return;
-                }
-                return;
+            }
+        }
+        boolean z2 = false;
+        if (j == um5Var.getDialogId()) {
+            z = true;
+        } else {
+            z = false;
+        }
+        um5Var.setTag(Long.valueOf(j));
+        if (k2dVar != null) {
+            str = faf.k(k2dVar, true);
+        } else if (bxbVar != null) {
+            str = bxbVar.title;
+        } else {
+            str = "";
+        }
+        um5Var.a(j, true, str);
+        if (noaVar.O1.h(j) >= 0) {
+            z2 = true;
+        }
+        if (um5Var.x) {
+            um5Var.w.a(z2, z);
         }
     }
 }

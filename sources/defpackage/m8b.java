@@ -1,125 +1,30 @@
 package defpackage;
-public final class m8b {
-    public static final m8b f = new m8b(bpe.b, 0, 0, 0);
-    public final int a;
-    public final bpe b;
-    public final int c;
-    public final int d;
-    public final byte e;
 
-    public m8b(bpe bpeVar, int i, int i2, int i3) {
-        byte b;
-        this.b = bpeVar;
-        this.a = i;
-        this.c = i2;
-        this.d = i3;
-        if (i2 > 62) {
-            b = 21;
-        } else if (i2 > 31) {
-            b = 20;
-        } else if (i2 > 0) {
-            b = 10;
-        } else {
-            b = 0;
-        }
-        this.e = b;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class m8b extends ClickableSpan {
+    public final dz0[] a;
+    public final long b;
+
+    public m8b(dz0[] dz0VarArr, long j) {
+        this.a = dz0VarArr;
+        this.b = j;
     }
 
-    public final m8b a(int i) {
-        int i2;
-        bpe bpeVar = this.b;
-        int i3 = this.a;
-        int i4 = this.d;
-        if (i3 == 4 || i3 == 2) {
-            int[] iArr = om5.b[i3];
-            i3 = 0;
-            int i5 = iArr[0];
-            int i6 = 65535 & i5;
-            int i7 = i5 >> 16;
-            bpeVar.getClass();
-            i4 += i7;
-            bpeVar = new iua(bpeVar, i6, i7);
+    @Override
+    public final void onClick(View view) {
+        this.a[0].dismiss();
+        e T = LaunchActivity.T();
+        if (T != null) {
+            T.presentFragment(yv1.ra(this.b));
         }
-        int i8 = this.c;
-        if (i8 != 0 && i8 != 31) {
-            if (i8 == 62) {
-                i2 = 9;
-            } else {
-                i2 = 8;
-            }
-        } else {
-            i2 = 18;
-        }
-        int i9 = i8 + 1;
-        m8b m8bVar = new m8b(bpeVar, i3, i9, i4 + i2);
-        if (i9 == 2078) {
-            return m8bVar.b(i + 1);
-        }
-        return m8bVar;
     }
 
-    public final m8b b(int i) {
-        int i2 = this.c;
-        if (i2 == 0) {
-            return this;
-        }
-        bpe bpeVar = this.b;
-        bpeVar.getClass();
-        return new m8b(new nk0(bpeVar, i - i2, i2), this.a, 0, this.d);
-    }
-
-    public final boolean c(m8b m8bVar) {
-        int i = this.d + (om5.b[this.a][m8bVar.a] >> 16);
-        int i2 = m8bVar.c;
-        int i3 = this.c;
-        if (i3 < i2) {
-            i += m8bVar.e - this.e;
-        } else if (i3 > i2 && i2 > 0) {
-            i += 10;
-        }
-        if (i <= m8bVar.d) {
-            return true;
-        }
-        return false;
-    }
-
-    public final m8b d(int i, int i2) {
-        int i3;
-        int i4 = this.d;
-        bpe bpeVar = this.b;
-        int i5 = this.a;
-        if (i != i5) {
-            int i6 = om5.b[i5][i];
-            int i7 = 65535 & i6;
-            int i8 = i6 >> 16;
-            bpeVar.getClass();
-            i4 += i8;
-            bpeVar = new iua(bpeVar, i7, i8);
-        }
-        if (i == 2) {
-            i3 = 4;
-        } else {
-            i3 = 5;
-        }
-        bpeVar.getClass();
-        return new m8b(new iua(bpeVar, i2, i3), i, 0, i4 + i3);
-    }
-
-    public final m8b e(int i, int i2) {
-        int i3;
-        int i4 = this.a;
-        if (i4 == 2) {
-            i3 = 4;
-        } else {
-            i3 = 5;
-        }
-        int i5 = om5.d[i4][i];
-        bpe bpeVar = this.b;
-        bpeVar.getClass();
-        return new m8b(new iua(new iua(bpeVar, i5, i3), i2, 5), i4, 0, this.d + i3 + 5);
-    }
-
-    public final String toString() {
-        return String.format("%s bits=%d bytes=%d", om5.a[this.a], Integer.valueOf(this.d), Integer.valueOf(this.c));
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(false);
     }
 }

@@ -1,24 +1,13 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-public abstract class lp8 {
-    public final ImageReceiver a = new ImageReceiver(null);
+import android.media.MediaRouter;
+public final class lp8 {
+    public final MediaRouter.RouteInfo a;
+    public final String b;
+    public q27 c;
 
-    public void a(View view) {
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.n0(view);
-        imageReceiver.H();
-    }
-
-    public void b() {
-        this.a.J();
-    }
-
-    public void c(Canvas canvas, int i, int i2) {
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.g0(0.0f, 0.0f, i, i2);
-        imageReceiver.g(canvas);
+    public lp8(MediaRouter.RouteInfo routeInfo, String str) {
+        this.a = routeInfo;
+        this.b = str;
     }
 }

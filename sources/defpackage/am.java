@@ -26,17 +26,17 @@ public final class am extends ClickableSpan {
                 if (wj0Var != null) {
                     wj0Var.run();
                 }
-                e21.u(a.b, (String) this.c);
+                f21.u(a.b, (String) this.c);
                 return;
             case 1:
-                ((kp5) this.b).a((my) this.c, (qge) this.d);
+                ((mp5) this.b).a((my) this.c, (mje) this.d);
                 return;
             default:
                 ze zeVar = ((ze[]) this.b)[0];
                 if (zeVar != null) {
                     zeVar.dismiss();
                 }
-                e21.u((Context) this.d, "https://t.me/" + ((String) this.c));
+                f21.u((Context) this.d, "https://t.me/" + ((String) this.c));
                 return;
         }
     }
@@ -45,7 +45,7 @@ public final class am extends ClickableSpan {
     public final void updateDrawState(TextPaint textPaint) {
         switch (this.a) {
             case 0:
-                textPaint.setColor(aje.u0(aje.Rc, (wie) this.d));
+                textPaint.setColor(yle.u0(yle.Rc, (ule) this.d));
                 textPaint.setUnderlineText(false);
                 return;
             case 1:

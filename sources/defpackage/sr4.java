@@ -1,20 +1,19 @@
 package defpackage;
-public final class sr4 extends vy2 {
-    public or4 a;
-    public Object b;
-    public int c;
-    public final or4 d;
-    public Object e;
+public final class sr4 extends xy2 {
+    public Object a;
+    public int b;
+    public final kf4 c;
+    public pr4 d;
 
-    public sr4(or4 or4Var, uy2 uy2Var) {
-        super(uy2Var);
-        this.d = or4Var;
+    public sr4(kf4 kf4Var, wy2 wy2Var) {
+        super(wy2Var);
+        this.c = kf4Var;
     }
 
     @Override
     public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.c |= Integer.MIN_VALUE;
-        return this.d.c(null, this);
+        this.a = obj;
+        this.b |= Integer.MIN_VALUE;
+        return this.c.f(null, this);
     }
 }

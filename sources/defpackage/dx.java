@@ -12,12 +12,12 @@ import android.widget.FrameLayout;
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.l;
-public final class dx extends FrameLayout implements fee, bhe {
-    public final kp5 a;
+public final class dx extends FrameLayout implements bhe, xje {
+    public final mp5 a;
     public final my b;
     public final cx c;
     public kx d;
-    public final gee e;
+    public final che e;
     public int f;
     public int h;
     public int n;
@@ -25,21 +25,21 @@ public final class dx extends FrameLayout implements fee, bhe {
     public TL_iv.pageBlockTable s;
     public final bx w;
 
-    public dx(Activity activity, kp5 kp5Var, my myVar) {
+    public dx(Activity activity, mp5 mp5Var, my myVar) {
         super(activity);
         this.w = new bx(this, (byte) 0);
-        this.a = kp5Var;
+        this.a = mp5Var;
         this.b = myVar;
-        cx cxVar = new cx(this, activity, kp5Var);
+        cx cxVar = new cx(this, activity, mp5Var);
         this.c = cxVar;
         cxVar.setPadding(nm.M(18.0f), 0, nm.M(18.0f), 0);
         cxVar.setClipToPadding(false);
-        addView(cxVar, nqh.c(-2.0f, -1));
-        gee geeVar = new gee(activity, this, ((l) kp5Var).T0);
-        this.e = geeVar;
-        geeVar.setOrientation(0);
-        geeVar.setRowOrderPreserved(true);
-        cxVar.addView(geeVar, new FrameLayout.LayoutParams(-2, -2));
+        addView(cxVar, euh.c(-2.0f, -1));
+        che cheVar = new che(activity, this, ((l) mp5Var).T0);
+        this.e = cheVar;
+        cheVar.setOrientation(0);
+        cheVar.setRowOrderPreserved(true);
+        cxVar.addView(cheVar, new FrameLayout.LayoutParams(-2, -2));
         setWillNotDraw(false);
     }
 
@@ -50,13 +50,13 @@ public final class dx extends FrameLayout implements fee, bhe {
         } else {
             i = 1;
         }
-        gee geeVar = this.e;
-        int childCount = geeVar.getChildCount();
+        che cheVar = this.e;
+        int childCount = cheVar.getChildCount();
         for (int i2 = 0; i2 < childCount; i2++) {
-            aee e = geeVar.e(i2);
-            zde zdeVar = e.b;
-            if (zdeVar != null) {
-                zdeVar.l((nm.M(18.0f) + (e.b() + this.f)) - this.c.getScrollX());
+            wge e = cheVar.e(i2);
+            vge vgeVar = e.b;
+            if (vgeVar != null) {
+                vgeVar.l((nm.M(18.0f) + (e.b() + this.f)) - this.c.getScrollX());
                 e.b.j(e.c() + this.h);
                 e.b.i(e.j + 10);
                 e.r = i;
@@ -101,31 +101,31 @@ public final class dx extends FrameLayout implements fee, bhe {
         if (kxVar != null) {
             arrayList.add(kxVar);
         }
-        gee geeVar = this.e;
-        int childCount = geeVar.getChildCount();
+        che cheVar = this.e;
+        int childCount = cheVar.getChildCount();
         for (int i = 0; i < childCount; i++) {
-            zde zdeVar = geeVar.e(i).b;
-            if (zdeVar != null) {
-                arrayList.add(zdeVar);
+            vge vgeVar = cheVar.e(i).b;
+            if (vgeVar != null) {
+                arrayList.add(vgeVar);
             }
         }
     }
 
     @Override
-    public final void i(zde zdeVar, int i) {
-        if (zdeVar instanceof kx) {
-            kp5 kp5Var = this.a;
-            if (!kp5Var.I.isEmpty() && kp5Var.J != null) {
-                kx kxVar = (kx) zdeVar;
+    public final void i(vge vgeVar, int i) {
+        if (vgeVar instanceof kx) {
+            mp5 mp5Var = this.a;
+            if (!mp5Var.I.isEmpty() && mp5Var.J != null) {
+                kx kxVar = (kx) vgeVar;
                 String lowerCase = kxVar.d.getText().toString().toLowerCase();
                 int i2 = 0;
                 while (true) {
-                    int indexOf = lowerCase.indexOf(kp5Var.J, i2);
+                    int indexOf = lowerCase.indexOf(mp5Var.J, i2);
                     if (indexOf >= 0) {
-                        int length = kp5Var.J.length() + indexOf;
+                        int length = mp5Var.J.length() + indexOf;
                         if (indexOf == 0 || nm.M1(lowerCase.charAt(indexOf - 1))) {
                             StaticLayout staticLayout = kxVar.d;
-                            this.b.H.put(kp5Var.J + this.s + kxVar.r + indexOf, Integer.valueOf(staticLayout.getLineTop(staticLayout.getLineForOffset(indexOf)) + i));
+                            this.b.H.put(mp5Var.J + this.s + kxVar.r + indexOf, Integer.valueOf(staticLayout.getLineTop(staticLayout.getLineForOffset(indexOf)) + i));
                         }
                         i2 = length;
                     } else {
@@ -143,20 +143,20 @@ public final class dx extends FrameLayout implements fee, bhe {
     }
 
     @Override
-    public final zde k(qhc qhcVar, int i) {
+    public final vge k(ikc ikcVar, int i) {
         Layout.Alignment alignment;
-        if (qhcVar == null) {
+        if (ikcVar == null) {
             return null;
         }
-        if (qhcVar.align_right) {
+        if (ikcVar.align_right) {
             alignment = Layout.Alignment.ALIGN_OPPOSITE;
-        } else if (qhcVar.align_center) {
+        } else if (ikcVar.align_center) {
             alignment = Layout.Alignment.ALIGN_CENTER;
         } else {
             alignment = Layout.Alignment.ALIGN_NORMAL;
         }
         Layout.Alignment alignment2 = alignment;
-        return l.n(this.a, this, null, qhcVar.text, i, -1, this.s, alignment2, 0, this.b);
+        return l.n(this.a, this, null, ikcVar.text, i, -1, this.s, alignment2, 0, this.b);
     }
 
     @Override
@@ -166,12 +166,12 @@ public final class dx extends FrameLayout implements fee, bhe {
         if (kxVar != null) {
             kxVar.k(this);
         }
-        gee geeVar = this.e;
-        int childCount = geeVar.getChildCount();
+        che cheVar = this.e;
+        int childCount = cheVar.getChildCount();
         for (int i = 0; i < childCount; i++) {
-            zde zdeVar = geeVar.e(i).b;
-            if (zdeVar != null) {
-                zdeVar.k(this);
+            vge vgeVar = cheVar.e(i).b;
+            if (vgeVar != null) {
+                vgeVar.k(this);
             }
         }
     }
@@ -183,12 +183,12 @@ public final class dx extends FrameLayout implements fee, bhe {
         if (kxVar != null) {
             kxVar.h(this);
         }
-        gee geeVar = this.e;
-        int childCount = geeVar.getChildCount();
+        che cheVar = this.e;
+        int childCount = cheVar.getChildCount();
         for (int i = 0; i < childCount; i++) {
-            zde zdeVar = geeVar.e(i).b;
-            if (zdeVar != null) {
-                zdeVar.h(this);
+            vge vgeVar = cheVar.e(i).b;
+            if (vgeVar != null) {
+                vgeVar.h(this);
             }
         }
     }
@@ -199,22 +199,22 @@ public final class dx extends FrameLayout implements fee, bhe {
             return;
         }
         kx kxVar = this.d;
-        kp5 kp5Var = this.a;
+        mp5 mp5Var = this.a;
         if (kxVar != null) {
             canvas.save();
             canvas.translate(this.n, 0.0f);
-            l.s(kp5Var, canvas, this, 0);
+            l.s(mp5Var, canvas, this, 0);
             this.d.d(canvas, this);
             canvas.restore();
         }
-        l.r(canvas, kp5Var, this.s, getMeasuredHeight());
+        l.r(canvas, mp5Var, this.s, getMeasuredHeight());
     }
 
     @Override
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(ki6.M0(2131754850, null));
+        StringBuilder sb = new StringBuilder(fj6.M0(2131754850, null));
         if (this.d != null) {
             sb.append(", ");
             sb.append(this.d.d.getText());
@@ -249,15 +249,15 @@ public final class dx extends FrameLayout implements fee, bhe {
         TL_iv.pageBlockTable pageblocktable = this.s;
         if (pageblocktable != null) {
             int i5 = pageblocktable.level;
-            kp5 kp5Var = this.a;
+            mp5 mp5Var = this.a;
             if (i5 > 0) {
                 int M2 = nm.M(i5 * 14);
                 this.f = M2;
-                M = vs8.D(kp5Var, 18.0f, M2);
+                M = nu8.D(mp5Var, 18.0f, M2);
                 this.n = M;
             } else {
                 this.f = 0;
-                kp5Var.getClass();
+                mp5Var.getClass();
                 this.n = nm.M(18.0f);
                 M = nm.M(36.0f);
             }
@@ -279,7 +279,7 @@ public final class dx extends FrameLayout implements fee, bhe {
             int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size - dxVar.f, 1073741824);
             cx cxVar = dxVar.c;
             cxVar.measure(makeMeasureSpec, 0);
-            i3 = g59.v(8.0f, cxVar.getMeasuredHeight(), i4);
+            i3 = y69.v(8.0f, cxVar.getMeasuredHeight(), i4);
             TL_iv.pageBlockTable pageblocktable3 = dxVar.s;
             if (pageblocktable3.level > 0 && !pageblocktable3.bottom) {
                 i3 += nm.M(8.0f);
@@ -296,14 +296,14 @@ public final class dx extends FrameLayout implements fee, bhe {
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         dx dxVar;
         MotionEvent motionEvent2;
-        gee geeVar = this.e;
-        int childCount = geeVar.getChildCount();
+        che cheVar = this.e;
+        int childCount = cheVar.getChildCount();
         int i = 0;
         while (i < childCount) {
-            aee e = geeVar.e(i);
-            zde zdeVar = e.b;
-            if (zdeVar instanceof kx) {
-                kx kxVar = (kx) zdeVar;
+            wge e = cheVar.e(i);
+            vge vgeVar = e.b;
+            if (vgeVar instanceof kx) {
+                kx kxVar = (kx) vgeVar;
                 cx cxVar = this.c;
                 dx dxVar2 = this;
                 MotionEvent motionEvent3 = motionEvent;
@@ -332,28 +332,28 @@ public final class dx extends FrameLayout implements fee, bhe {
         boolean z;
         int i;
         this.s = pageblocktable;
-        int i2 = aje.X5;
+        int i2 = yle.X5;
         ((l) this.a).getClass();
-        nm.y3(this.c, aje.v0(null, i2, false));
-        gee geeVar = this.e;
-        geeVar.U.clear();
-        geeVar.O.clear();
-        geeVar.i();
-        geeVar.setDrawLines(this.s.bordered);
-        geeVar.setStriped(this.s.striped);
+        nm.y3(this.c, yle.v0(null, i2, false));
+        che cheVar = this.e;
+        cheVar.U.clear();
+        cheVar.O.clear();
+        cheVar.i();
+        cheVar.setDrawLines(this.s.bordered);
+        cheVar.setStriped(this.s.striped);
         my myVar = this.b;
         if (myVar != null && myVar.K) {
             z = true;
         } else {
             z = false;
         }
-        geeVar.setRtl(z);
+        cheVar.setRtl(z);
         if (!this.s.rows.isEmpty()) {
-            rhc rhcVar = this.s.rows.get(0);
-            int size = rhcVar.cells.size();
+            jkc jkcVar = this.s.rows.get(0);
+            int size = jkcVar.cells.size();
             i = 0;
             for (int i3 = 0; i3 < size; i3++) {
-                int i4 = rhcVar.cells.get(i3).colspan;
+                int i4 = jkcVar.cells.get(i3).colspan;
                 if (i4 == 0) {
                     i4 = 1;
                 }
@@ -364,28 +364,28 @@ public final class dx extends FrameLayout implements fee, bhe {
         }
         int size2 = this.s.rows.size();
         for (int i5 = 0; i5 < size2; i5++) {
-            rhc rhcVar2 = this.s.rows.get(i5);
-            int size3 = rhcVar2.cells.size();
+            jkc jkcVar2 = this.s.rows.get(i5);
+            int size3 = jkcVar2.cells.size();
             int i6 = 0;
             for (int i7 = 0; i7 < size3; i7++) {
-                qhc qhcVar = rhcVar2.cells.get(i7);
-                int i8 = qhcVar.colspan;
+                ikc ikcVar = jkcVar2.cells.get(i7);
+                int i8 = ikcVar.colspan;
                 if (i8 == 0) {
                     i8 = 1;
                 }
-                int i9 = qhcVar.rowspan;
+                int i9 = ikcVar.rowspan;
                 if (i9 == 0) {
                     i9 = 1;
                 }
-                if (qhcVar.text != null) {
-                    geeVar.c(qhcVar, i6, i5, i8);
+                if (ikcVar.text != null) {
+                    cheVar.c(ikcVar, i6, i5, i8);
                 } else {
-                    geeVar.b(i6, i5, i8, i9);
+                    cheVar.b(i6, i5, i8, i9);
                 }
                 i6 += i8;
             }
         }
-        geeVar.setColumnCount(i);
+        cheVar.setColumnCount(i);
         this.r = true;
         requestLayout();
     }

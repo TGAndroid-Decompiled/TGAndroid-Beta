@@ -1,17 +1,10 @@
 package defpackage;
-public final class vwg implements mz7 {
-    public static final vwg a = new Object();
-
-    static {
-        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
+public abstract class vwg {
+    public static final e46 a(e46 e46Var) {
+        e46Var.getClass();
+        if (e46Var.d().c()) {
+            return e46Var;
         }
-        throw new ClassCastException();
+        return new wz7(e46Var);
     }
 }

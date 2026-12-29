@@ -1,29 +1,28 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class brd extends TLMethod {
-    public h2c channel;
-    public ArrayList<b9c> users = new ArrayList<>();
+    public i4c tone;
+    public boolean unsave;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return kcd.a(inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override
     public final String getName() {
-        return "channels.inviteToChannel";
+        return "aicompose.saveTone";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-907854508);
-        this.channel.serializeToStream(outputSerializedData);
-        Vector.serialize(outputSerializedData, this.users);
+        outputSerializedData.writeInt32(394447793);
+        this.tone.serializeToStream(outputSerializedData);
+        outputSerializedData.writeBool(this.unsave);
     }
 }

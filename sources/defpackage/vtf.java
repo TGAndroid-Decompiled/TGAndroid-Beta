@@ -1,8 +1,13 @@
 package defpackage;
-public interface vtf {
-    boolean a(sd3 sd3Var, long j);
+public final class vtf implements Runnable {
+    public final auf a;
 
-    void b(long j);
+    public vtf(auf aufVar) {
+        this.a = aufVar;
+    }
 
-    void c(int i, long j);
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vtf.run():void");
+    }
 }

@@ -1,42 +1,35 @@
 package defpackage;
+public final class xo7 {
+    public final float[] a;
+    public final float[] b;
+    public final float c;
+    public final float d;
+    public final float e;
+    public final boolean f;
+    public final float[] g;
+    public final float[] h;
+    public final float[] i;
+    public final float[] j = new float[3];
 
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashSet;
-public final class xo7 implements View.OnClickListener {
-    public final byte a;
-    public final cp7 b;
-
-    public xo7(cp7 cp7Var, byte b) {
-        this.a = b;
-        this.b = cp7Var;
+    public xo7(float f, float f2, float f3, float[] fArr, float[] fArr2) {
+        boolean z;
+        this.a = fArr;
+        this.b = fArr2;
+        this.c = f;
+        this.d = f2;
+        this.e = f3;
+        if (f2 > f) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.f = z;
+        this.g = new float[fArr.length];
+        this.h = new float[fArr.length];
+        this.i = new float[fArr.length];
     }
 
-    @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        cp7 cp7Var = this.b;
-        switch (b) {
-            case 0:
-                bp7 bp7Var = cp7Var.k2;
-                HashSet hashSet = cp7Var.X1;
-                if (hashSet.size() != 0 && bp7Var != null) {
-                    ArrayList arrayList = new ArrayList();
-                    for (qzc qzcVar : cp7Var.c2.values()) {
-                        if (hashSet.contains(Long.valueOf(qzcVar.id))) {
-                            arrayList.add(Long.valueOf(qzcVar.id));
-                        }
-                    }
-                    bp7Var.a(arrayList);
-                    cp7Var.dismiss();
-                    return;
-                }
-                return;
-            default:
-                cp7Var.X1.clear();
-                cp7Var.S1.d.b(true);
-                cp7Var.X0(true, false);
-                return;
-        }
+    public final void a(int[] r43, int[] r44, float r45, defpackage.yo7 r46, boolean r47) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xo7.a(int[], int[], float, yo7, boolean):void");
     }
 }

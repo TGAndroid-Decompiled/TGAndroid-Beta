@@ -2,24 +2,27 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class zud extends TLMethod {
-    public int hash;
+    public y4c channel;
+    public String username;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return g9d.a(inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override
     public final String getName() {
-        return "help.getPeerColors";
+        return "channels.updateUsername";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-629083089);
-        outputSerializedData.writeInt32(this.hash);
+        outputSerializedData.writeInt32(890549214);
+        this.channel.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.username);
     }
 }

@@ -1,17 +1,10 @@
 package defpackage;
-public final class qzh implements mz7 {
-    public static final qzh a = new Object();
-
-    static {
-        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
+public abstract class qzh {
+    public static jy5 a(int i, int i2) {
+        if (i2 <= Integer.MIN_VALUE) {
+            jy5 jy5Var = jy5.d;
+            return jy5.d;
         }
-        throw new ClassCastException();
+        return new jy5(i, i2 - 1, 1);
     }
 }

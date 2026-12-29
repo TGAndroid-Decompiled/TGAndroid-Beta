@@ -1,29 +1,38 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class n4d extends m4d {
-    public long hash;
-    public ArrayList<TLRPC.TL_theme> themes;
+import org.telegram.tgnet.TLObject;
+public abstract class n4d extends TLObject {
+    public int background_color;
+    public boolean blur;
+    public String emoticon;
+    public int flags;
+    public int fourth_background_color;
+    public int intensity;
+    public boolean motion;
+    public int rotation;
+    public int second_background_color;
+    public int third_background_color;
 
-    @Override
-    public final String getName() {
-        return "account.themes";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.hash = inputSerializedData.readInt64(z);
-        this.themes = Vector.deserialize(inputSerializedData, new vsc((byte) 17), z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1707242387);
-        outputSerializedData.writeInt64(this.hash);
-        Vector.serialize(outputSerializedData, this.themes);
+    public static n4d a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject p4dVar;
+        switch (i) {
+            case -1590738760:
+                p4dVar = new p4d((byte) 0);
+                break;
+            case 84438264:
+                p4dVar = new p4d((byte) 1);
+                break;
+            case 499236004:
+                p4dVar = new p4d((byte) 2);
+                break;
+            case 925826256:
+                p4dVar = new TLObject();
+                break;
+            default:
+                p4dVar = null;
+                break;
+        }
+        return (n4d) TLObject.TLdeserialize("WallPaperSettings", p4dVar, inputSerializedData, i, z);
     }
 }

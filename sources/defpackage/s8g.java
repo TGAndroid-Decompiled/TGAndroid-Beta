@@ -1,46 +1,62 @@
 package defpackage;
-public final class s8g extends a9g {
-    public final transient int r;
-    public final transient int s;
-    public final a9g w;
 
-    public s8g(a9g a9gVar, int i, int i2) {
-        super((byte) 2);
-        this.w = a9gVar;
-        this.r = i;
-        this.s = i2;
+import android.os.DeadObjectException;
+import android.os.RemoteException;
+import android.util.Log;
+import com.google.android.gms.common.api.Status;
+import java.util.Map;
+public final class s8g extends b9g {
+    public final ji0 b;
+
+    public s8g(int i, ji0 ji0Var) {
+        super(i);
+        this.b = ji0Var;
     }
 
     @Override
-    public final Object get(int i) {
-        v9i.a(i, this.s);
-        return this.w.get(i + this.r);
+    public final void a(Status status) {
+        try {
+            this.b.o(status);
+        } catch (IllegalStateException e) {
+            Log.w("ApiCallRunner", "Exception reporting failure", e);
+        }
     }
 
     @Override
-    public final int q() {
-        return this.w.s() + this.r + this.s;
+    public final void b(RuntimeException runtimeException) {
+        String simpleName = runtimeException.getClass().getSimpleName();
+        String localizedMessage = runtimeException.getLocalizedMessage();
+        try {
+            this.b.o(new Status(10, zt6.q(simpleName, ": ", localizedMessage, new StringBuilder(simpleName.length() + 2 + String.valueOf(localizedMessage).length())), null, null));
+        } catch (IllegalStateException e) {
+            Log.w("ApiCallRunner", "Exception reporting failure", e);
+        }
     }
 
     @Override
-    public final int s() {
-        return this.w.s() + this.r;
+    public final void c(uk9 uk9Var, boolean z) {
+        Boolean valueOf = Boolean.valueOf(z);
+        ji0 ji0Var = this.b;
+        ((Map) uk9Var.b).put(ji0Var, valueOf);
+        ji0Var.b(new s9g(uk9Var, ji0Var));
     }
 
     @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final Object[] v() {
-        return this.w.v();
-    }
-
-    @Override
-    public final a9g subList(int i, int i2) {
-        v9i.c(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public final void d(y7g y7gVar) {
+        try {
+            ji0 ji0Var = this.b;
+            try {
+                try {
+                    ji0Var.n(y7gVar.b);
+                } catch (DeadObjectException e) {
+                    ji0Var.o(new Status(8, e.getLocalizedMessage(), null, null));
+                    throw e;
+                }
+            } catch (RemoteException e2) {
+                ji0Var.o(new Status(8, e2.getLocalizedMessage(), null, null));
+            }
+        } catch (RuntimeException e3) {
+            b(e3);
+        }
     }
 }

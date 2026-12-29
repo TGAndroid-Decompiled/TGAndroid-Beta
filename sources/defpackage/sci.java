@@ -1,26 +1,32 @@
 package defpackage;
-public final class sci extends vgi {
+public final class sci extends pki {
     private static final sci zzb;
     private int zzd;
     private int zze;
-    private dhi zzf;
-    private dhi zzg;
-    private int zzh;
+    private int zzf;
+    private ski zzg;
+    private ski zzh;
+    private xki zzi;
+    private xki zzj;
+    private int zzk;
 
     static {
         sci sciVar = new sci();
         zzb = sciVar;
-        vgi.e(sci.class, sciVar);
+        pki.e(sci.class, sciVar);
     }
 
     public sci() {
-        rii riiVar = rii.d;
-        this.zzf = riiVar;
-        this.zzg = riiVar;
+        qki qkiVar = qki.d;
+        this.zzg = qkiVar;
+        this.zzh = qkiVar;
+        lmi lmiVar = lmi.d;
+        this.zzi = lmiVar;
+        this.zzj = lmiVar;
     }
 
     @Override
-    public final Object h(int i, vgi vgiVar) {
+    public final Object h(int i, pki pkiVar) {
         int i2 = i - 1;
         if (i2 != 0) {
             if (i2 != 2) {
@@ -31,11 +37,11 @@ public final class sci extends vgi {
                         }
                         return zzb;
                     }
-                    return new ugi(zzb);
+                    return new oki(zzb);
                 }
                 return new sci();
             }
-            return new sii(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0002\u0000\u0001᠌\u0000\u0002\u001b\u0003\u001b\u0004င\u0001", new Object[]{"zzd", "zze", kl2.y, "zzf", yai.class, "zzg", yai.class, "zzh"});
+            return new mmi(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0004\u0000\u0001င\u0000\u0002᠌\u0001\u0003\u0016\u0004\u0016\u0005\u001a\u0006\u001a\u0007᠌\u0002", new Object[]{"zzd", "zze", "zzf", yji.s, "zzg", "zzh", "zzi", "zzj", "zzk", lo7.n});
         }
         return (byte) 1;
     }

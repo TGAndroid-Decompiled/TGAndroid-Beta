@@ -42,7 +42,7 @@ public final class cx1 implements InputFilter {
                 if (max >= 0 && (sb3.length() - max) - 1 > 9) {
                     return spanned.subSequence(i3, i4);
                 }
-                if (dsf.u0(sb3).compareTo(BigDecimal.valueOf(4611686018427387903L, 9)) > 0) {
+                if (xvf.u0(sb3).compareTo(BigDecimal.valueOf(4611686018427387903L, 9)) > 0) {
                     return spanned.subSequence(i3, i4);
                 }
                 if (i == i2) {

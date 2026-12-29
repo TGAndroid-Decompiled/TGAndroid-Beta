@@ -2,61 +2,36 @@ package defpackage;
 
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class wrb extends TLObject {
-    public ArrayList<TLRPC.MessageEntity> entities;
-    private int flags;
-    public String link;
-    public String message;
-    public String title;
-    public int views;
+public abstract class wrb extends TLObject {
+    public long bot_id;
+    public int flags;
+    public boolean has_settings;
+    public boolean inactive;
+    public boolean request_write_access;
+    public String short_name;
+    public boolean show_in_attach_menu;
+    public boolean show_in_side_menu;
+    public boolean side_menu_disclaimer_needed;
+    public ArrayList<gsb> peer_types = new ArrayList<>();
+    public ArrayList<yrb> icons = new ArrayList<>();
 
-    public static wrb a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (-1263638929 != i) {
-            tLObject = null;
+    public static wrb TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tL_attachMenuBot_layer162;
+        if (i != -928371502) {
+            if (i != -653423106) {
+                if (i != -381896846) {
+                    tL_attachMenuBot_layer162 = null;
+                } else {
+                    tL_attachMenuBot_layer162 = new wrb();
+                }
+            } else {
+                tL_attachMenuBot_layer162 = new wrb();
+            }
         } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.entities = new ArrayList<>();
-            tLObject = tLObject2;
+            tL_attachMenuBot_layer162 = new TLRPC.TL_attachMenuBot_layer162();
         }
-        return (wrb) TLObject.TLdeserialize("businessChatLink", tLObject, inputSerializedData, i, z);
-    }
-
-    @Override
-    public final String getName() {
-        return "businessChatLink";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.link = inputSerializedData.readString(z);
-        this.message = inputSerializedData.readString(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.entities = Vector.deserialize(inputSerializedData, new j57((byte) 28), z);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.title = inputSerializedData.readString(z);
-        }
-        this.views = inputSerializedData.readInt32(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1263638929);
-        outputSerializedData.writeInt32(this.flags);
-        outputSerializedData.writeString(this.link);
-        outputSerializedData.writeString(this.message);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            Vector.serialize(outputSerializedData, this.entities);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeString(this.title);
-        }
-        outputSerializedData.writeInt32(this.views);
+        return (wrb) TLObject.TLdeserialize("AttachMenuBot", tL_attachMenuBot_layer162, inputSerializedData, i, z);
     }
 }

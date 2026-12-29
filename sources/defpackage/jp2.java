@@ -1,85 +1,23 @@
 package defpackage;
 
 import android.view.View;
-import com.google.firebase.components.ComponentRegistrar;
-import java.nio.charset.Charset;
-import java.util.List;
-import org.webrtc.JniCommon;
-import org.webrtc.NativeLifecycleLock;
-public final class jp2 implements c8f, qs2, re, NativeLifecycleLock.NativeDisposer, dye, i55, we6 {
-    public final byte a;
+import java.io.Serializable;
+public final class jp2 implements sbf, an7 {
+    public final np2 a;
 
     @Override
-    public final Object apply(Object obj) {
-        pa3.b.getClass();
-        return z13.a.t0((x13) obj).getBytes(Charset.forName("UTF-8"));
+    public final void a(String str) {
+        np2 np2Var = this.a;
+        np2Var.getMessagesController().O0(Long.valueOf(-np2Var.b));
+        np2Var.showDialog(new gp2(np2Var.getParentActivity(), null, np2Var.b, new ox1(np2Var, str, (byte) 10)));
     }
 
     @Override
-    public final List b(ComponentRegistrar componentRegistrar) {
-        return componentRegistrar.getComponents();
-    }
-
-    @Override
-    public final void d(laf lafVar) {
-        cdg.e("DebugViewShaderProgram", "Exception caught by errorListener.", lafVar);
-    }
-
-    @Override
-    public final void dispose(long j) {
-        JniCommon.nativeReleaseRef(j);
-    }
-
-    @Override
-    public final Boolean f(d3f d3fVar, View view, Integer num, Float f, Float f2) {
-        byte b = this.a;
-        return Boolean.FALSE;
-    }
-
-    @Override
-    public final void invoke(Object obj) {
-        bl blVar = (bl) obj;
-        switch (this.a) {
-            case 21:
-                blVar.getClass();
-                return;
-            case 22:
-                blVar.getClass();
-                return;
-            case 23:
-                blVar.getClass();
-                return;
-            case 24:
-                blVar.getClass();
-                return;
-            case 25:
-                blVar.getClass();
-                return;
-            case 26:
-                blVar.getClass();
-                return;
-            case 27:
-                blVar.getClass();
-                return;
-            case 28:
-                blVar.getClass();
-                return;
-            default:
-                blVar.getClass();
-                return;
-        }
-    }
-
-    @Override
-    public final void u(ze zeVar, int i) {
-        zeVar.dismiss();
-    }
-
-    public jp2(byte b) {
-        this.a = b;
-    }
-
-    public jp2(al alVar, String str, long j, long j2) {
-        this.a = (byte) 27;
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        View view = (View) obj2;
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        this.a.j0((v6f) obj);
     }
 }

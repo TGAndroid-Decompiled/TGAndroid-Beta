@@ -1,79 +1,109 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-public final class pf4 implements Runnable {
-    public final byte a;
-    public final zf4 b;
+import android.net.Uri;
+import android.system.ErrnoException;
+import android.system.OsConstants;
+import android.text.TextUtils;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.RandomAccessFile;
+public final class pf4 extends qh0 {
+    public RandomAccessFile a;
+    public Uri b;
+    public long c;
+    public boolean d;
 
-    public pf4(zf4 zf4Var, byte b) {
-        this.a = b;
-        this.b = zf4Var;
+    @Override
+    public final void close() {
+        this.b = null;
+        try {
+            try {
+                RandomAccessFile randomAccessFile = this.a;
+                if (randomAccessFile != null) {
+                    randomAccessFile.close();
+                }
+            } catch (IOException e) {
+                throw new l93(e, 2000);
+            }
+        } finally {
+            this.a = null;
+            if (this.d) {
+                this.d = false;
+                transferEnded();
+            }
+        }
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        zf4 zf4Var = this.b;
-        switch (b) {
-            case 0:
-                if (zf4Var.X == 1 && !zf4Var.Y) {
-                    zf4Var.s(-1);
-                    return;
+    public final Uri getUri() {
+        return this.b;
+    }
+
+    @Override
+    public final long open(o93 o93Var) {
+        Uri uri = o93Var.a;
+        long j = o93Var.e;
+        this.b = uri;
+        transferInitializing(o93Var);
+        int i = 2006;
+        try {
+            String path = uri.getPath();
+            path.getClass();
+            RandomAccessFile randomAccessFile = new RandomAccessFile(path, "r");
+            this.a = randomAccessFile;
+            try {
+                randomAccessFile.seek(j);
+                long j2 = o93Var.f;
+                if (j2 == -1) {
+                    j2 = this.a.length() - j;
                 }
-                return;
-            case 1:
-                if (zf4Var.j) {
-                    if (y21.a) {
-                        tg4.b("debug_loading: " + zf4Var.I0.getName() + " pause operation, clear requests");
-                    }
-                    zf4Var.e(null, false, true);
-                    return;
+                this.c = j2;
+                if (j2 >= 0) {
+                    this.d = true;
+                    transferStarted(o93Var);
+                    return this.c;
                 }
-                for (int i = 0; i < zf4Var.D0.size(); i++) {
-                    ConnectionsManager.getInstance(zf4Var.Q).failNotRunningRequest(((yf4) zf4Var.D0.get(i)).a);
-                }
-                return;
-            case 2:
-                if (zf4Var.X == 5) {
-                    zf4Var.j(1, false);
-                    return;
-                }
-                return;
-            case 3:
-                zf4Var.C0.clear();
-                return;
-            case 4:
-                zf4Var.m();
-                og4.I(zf4Var.Q).e(null, null, null, null, null, zf4Var.r);
-                return;
-            case 5:
-                zf4Var.j(0, false);
-                return;
-            case 6:
-                zf4Var.s(-1);
-                return;
-            default:
-                if (zf4Var.X != 3 && zf4Var.X != 2) {
-                    zf4Var.X = (byte) 5;
-                    pf4 pf4Var = new pf4(zf4Var, (byte) 2);
-                    tg4.b("cancelRequests with callback");
-                    if (zf4Var.D0 != null) {
-                        int[] iArr = new int[1];
-                        for (int i2 = 0; i2 < zf4Var.D0.size(); i2++) {
-                            yf4 yf4Var = (yf4) zf4Var.D0.get(i2);
-                            if (yf4Var.a != 0) {
-                                yf4Var.k = true;
-                                yf4Var.m = new u03(yf4Var, iArr, pf4Var, (byte) 24);
-                                iArr[0] = iArr[0] + 1;
-                                tg4.b("cancelRequests cancel " + yf4Var.a + " with callback");
-                                ConnectionsManager.getInstance(zf4Var.Q).cancelRequest(yf4Var.a, true, new tf4(yf4Var, (byte) 1));
-                            }
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
+                throw new l93(null, null, 2008);
+            } catch (IOException e) {
+                throw new l93(e, 2000);
+            }
+        } catch (FileNotFoundException e2) {
+            if (TextUtils.isEmpty(uri.getQuery()) && TextUtils.isEmpty(uri.getFragment())) {
+                throw new l93(e2, ((e2.getCause() instanceof ErrnoException) && ((ErrnoException) e2.getCause()).errno == OsConstants.EACCES) ? 2005 : 2005);
+            }
+            String path2 = uri.getPath();
+            String query = uri.getQuery();
+            String fragment = uri.getFragment();
+            StringBuilder n = mob.n("uri has query and/or fragment, which are not supported. Did you call Uri.parse() on a string containing '?' or '#'? Use Uri.fromFile(new File(path)) to avoid this. path=", path2, ",query=", query, ",fragment=");
+            n.append(fragment);
+            throw new l93(n.toString(), e2, 1004);
+        } catch (SecurityException e3) {
+            throw new l93(e3, 2006);
+        } catch (RuntimeException e4) {
+            throw new l93(e4, 2000);
+        }
+    }
+
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        if (i2 == 0) {
+            return 0;
+        }
+        long j = this.c;
+        if (j == 0) {
+            return -1;
+        }
+        try {
+            RandomAccessFile randomAccessFile = this.a;
+            String str = lbf.a;
+            int read = randomAccessFile.read(bArr, i, (int) Math.min(j, i2));
+            if (read > 0) {
+                this.c -= read;
+                bytesTransferred(read);
+            }
+            return read;
+        } catch (IOException e) {
+            throw new l93(e, 2000);
         }
     }
 }

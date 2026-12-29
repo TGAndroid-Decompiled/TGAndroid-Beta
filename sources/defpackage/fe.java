@@ -9,7 +9,7 @@ public final class fe implements mn0, re {
     }
 
     @Override
-    public final int e(wie wieVar, boolean z) {
+    public final int e(ule uleVar, boolean z) {
         float f;
         ze zeVar = this.a;
         ye yeVar = zeVar.j1;
@@ -18,7 +18,7 @@ public final class fe implements mn0, re {
         } else {
             f = zeVar.R0;
         }
-        return ro2.l(aje.q1(zeVar.E0, zeVar.V0), ro2.p(-16777216, (int) (f * 255.0f)));
+        return so2.l(yle.q1(zeVar.E0, zeVar.V0), so2.p(-16777216, (int) (f * 255.0f)));
     }
 
     @Override

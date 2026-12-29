@@ -8,7 +8,7 @@ import android.graphics.Rect;
 import android.graphics.RectF;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
-public final class vl0 extends uf9 implements lp5 {
+public final class vl0 extends mh9 implements np5 {
     public final Rect H;
     public final RectF I;
     public Bitmap J;
@@ -17,7 +17,7 @@ public final class vl0 extends uf9 implements lp5 {
     public int M;
     public float N;
     public boolean O;
-    public if9 P;
+    public ah9 P;
     public float[] Q;
     public int[] R;
     public short[] S;
@@ -28,13 +28,13 @@ public final class vl0 extends uf9 implements lp5 {
     public boolean X;
     public boolean Y;
     public boolean Z;
-    public final kf9 a;
+    public final ch9 a;
     public float a0;
-    public final e8f b;
+    public final vbf b;
     public float b0;
-    public final e8f c;
+    public final vbf c;
     public float[] c0;
-    public final tb9 d;
+    public final o79 d;
     public float[] d0;
     public final int e;
     public short[] e0;
@@ -54,7 +54,7 @@ public final class vl0 extends uf9 implements lp5 {
     public final Paint x;
     public final RectF y;
 
-    public vl0(kf9 kf9Var, e8f e8fVar, e8f e8fVar2, int i, float f, tb9 tb9Var, boolean z, boolean z2, if9 if9Var) {
+    public vl0(ch9 ch9Var, vbf vbfVar, vbf vbfVar2, int i, float f, o79 o79Var, boolean z, boolean z2, ah9 ah9Var) {
         Paint paint = new Paint();
         this.x = paint;
         this.y = new RectF();
@@ -70,33 +70,33 @@ public final class vl0 extends uf9 implements lp5 {
         this.e0 = new short[96];
         this.i0 = new float[48];
         this.k0 = new float[32];
-        this.a = kf9Var;
-        this.b = e8fVar;
-        this.c = e8fVar2;
+        this.a = ch9Var;
+        this.b = vbfVar;
+        this.c = vbfVar2;
         this.e = i;
         this.f = f;
-        this.d = tb9Var;
+        this.d = o79Var;
         this.h = z;
         this.O = z2;
-        this.P = if9Var;
+        this.P = ah9Var;
         paint.setColor(-1);
     }
 
     @Override
-    public final void a(wmb wmbVar, RectF rectF) {
-        wmbVar.b = true;
+    public final void a(epb epbVar, RectF rectF) {
+        epbVar.b = true;
     }
 
     @Override
-    public final void d(Rect rect, View view, RecyclerView recyclerView, hg9 hg9Var) {
+    public final void d(Rect rect, View view, RecyclerView recyclerView, zh9 zh9Var) {
         int b;
         int M;
         if (t(view)) {
             int i = this.e;
             rect.right = i;
             rect.left = i;
-            kg9 W = recyclerView.W(view);
-            of9 adapter = recyclerView.getAdapter();
+            ci9 W = recyclerView.W(view);
+            gh9 adapter = recyclerView.getAdapter();
             if (W != null && adapter != null && (b = W.b()) != -1) {
                 if (b == 0) {
                     if (this.h) {
@@ -128,9 +128,9 @@ public final class vl0 extends uf9 implements lp5 {
 
     @Override
     public final void f(Canvas canvas, RecyclerView recyclerView) {
-        kf9 kf9Var = this.a;
-        if (recyclerView == kf9Var) {
-            int sectionsBackgroundColorForDecoration = kf9Var.getSectionsBackgroundColorForDecoration();
+        ch9 ch9Var = this.a;
+        if (recyclerView == ch9Var) {
+            int sectionsBackgroundColorForDecoration = ch9Var.getSectionsBackgroundColorForDecoration();
             Paint paint = this.s;
             if (paint.getColor() != sectionsBackgroundColorForDecoration) {
                 paint.setColor(sectionsBackgroundColorForDecoration);
@@ -166,14 +166,14 @@ public final class vl0 extends uf9 implements lp5 {
                 int q = q(1.0f);
                 Paint paint2 = this.w;
                 paint2.setColor(q);
-                canvas.drawRect(0.0f, 0.0f, kf9Var.getWidth(), kf9Var.getHeight(), paint2);
+                canvas.drawRect(0.0f, 0.0f, ch9Var.getWidth(), ch9Var.getHeight(), paint2);
                 l(canvas, 0.0f);
                 this.X = true;
                 o(canvas);
                 this.X = false;
                 return;
             }
-            canvas.drawRect(0.0f, 0.0f, kf9Var.getWidth(), kf9Var.getHeight(), paint);
+            canvas.drawRect(0.0f, 0.0f, ch9Var.getWidth(), ch9Var.getHeight(), paint);
             o(canvas);
         }
     }
@@ -404,13 +404,13 @@ public final class vl0 extends uf9 implements lp5 {
         vl0 vl0Var;
         float f4;
         float f5;
-        kf9 kf9Var = this.a;
-        float width = kf9Var.getWidth();
-        float height = kf9Var.getHeight();
-        int paddingLeft = kf9Var.getPaddingLeft();
+        ch9 ch9Var = this.a;
+        float width = ch9Var.getWidth();
+        float height = ch9Var.getHeight();
+        int paddingLeft = ch9Var.getPaddingLeft();
         int i = this.e;
         float max = Math.max(0.0f, Math.min(width, paddingLeft + i));
-        float z = emb.z(width - kf9Var.getPaddingRight(), i, width, max);
+        float z = mob.z(width - ch9Var.getPaddingRight(), i, width, max);
         if (max >= z) {
             i(0.0f, 0.0f, width, height, canvas);
             return;
@@ -523,16 +523,16 @@ public final class vl0 extends uf9 implements lp5 {
         float f2;
         if (view != null && view2 != null) {
             float f3 = 0.0f;
-            if (view2 instanceof k36) {
-                f = ((k36) view2).getBottomInfoMargin();
+            if (view2 instanceof l36) {
+                f = ((l36) view2).getBottomInfoMargin();
             } else {
                 f = 0.0f;
             }
             float left = view.getLeft();
             float f4 = this.f;
-            kf9 kf9Var = this.a;
-            float sectionsOverscanTop = (-f4) - kf9Var.getSectionsOverscanTop();
-            float D1 = kf9.D1(view);
+            ch9 ch9Var = this.a;
+            float sectionsOverscanTop = (-f4) - ch9Var.getSectionsOverscanTop();
+            float D1 = ch9.D1(view);
             if (z) {
                 f2 = f4;
             } else {
@@ -540,8 +540,8 @@ public final class vl0 extends uf9 implements lp5 {
             }
             float max = Math.max(sectionsOverscanTop, D1 - f2);
             float right = view.getRight();
-            float height = kf9Var.getHeight() - (-f4);
-            float N0 = kf9.N0(view2);
+            float height = ch9Var.getHeight() - (-f4);
+            float N0 = ch9.N0(view2);
             if (z2) {
                 f3 = f4;
             }
@@ -586,7 +586,7 @@ public final class vl0 extends uf9 implements lp5 {
         Paint paint = this.w;
         if (z) {
             int sectionColorForDecoration = this.a.getSectionColorForDecoration();
-            paint.setColor(ro2.p(sectionColorForDecoration, Math.round(Math.max(0.0f, Math.min(1.0f, f)) * Color.alpha(sectionColorForDecoration))));
+            paint.setColor(so2.p(sectionColorForDecoration, Math.round(Math.max(0.0f, Math.min(1.0f, f)) * Color.alpha(sectionColorForDecoration))));
             float f4 = this.f;
             canvas.drawRoundRect(rectF, f4, f4, paint);
         } else if (this.O) {
@@ -620,12 +620,12 @@ public final class vl0 extends uf9 implements lp5 {
 
     public final int q(float f) {
         int sectionColorForDecoration = this.a.getSectionColorForDecoration();
-        return ro2.l(ro2.p(sectionColorForDecoration, Math.round(Math.max(0.0f, Math.min(1.0f, f)) * Color.alpha(sectionColorForDecoration))), this.s.getColor());
+        return so2.l(so2.p(sectionColorForDecoration, Math.round(Math.max(0.0f, Math.min(1.0f, f)) * Color.alpha(sectionColorForDecoration))), this.s.getColor());
     }
 
     public final boolean r(int i, View view) {
         if (view != null && i <= 0) {
-            of9 adapter = this.a.getAdapter();
+            gh9 adapter = this.a.getAdapter();
             int U = RecyclerView.U(view);
             if (adapter != null && U > 0) {
                 if (((Boolean) this.c.a(Integer.valueOf(adapter.d(U - 1)))).booleanValue()) {
@@ -640,9 +640,9 @@ public final class vl0 extends uf9 implements lp5 {
 
     public final boolean s(int i, View view) {
         if (view != null) {
-            kf9 kf9Var = this.a;
-            if (i >= kf9Var.getChildCount() - 1) {
-                of9 adapter = kf9Var.getAdapter();
+            ch9 ch9Var = this.a;
+            if (i >= ch9Var.getChildCount() - 1) {
+                gh9 adapter = ch9Var.getAdapter();
                 int U = RecyclerView.U(view);
                 if (adapter != null && U >= 0 && U < adapter.b() - 1) {
                     if (((Boolean) this.c.a(Integer.valueOf(adapter.d(U + 1)))).booleanValue()) {
@@ -662,17 +662,17 @@ public final class vl0 extends uf9 implements lp5 {
     }
 
     public final boolean u(int i) {
-        kf9 kf9Var = this.a;
-        of9 adapter = kf9Var.getAdapter();
+        ch9 ch9Var = this.a;
+        gh9 adapter = ch9Var.getAdapter();
         if (i >= 0 && adapter != null && i < adapter.b()) {
-            View b1 = kf9Var.b1(i);
+            View b1 = ch9Var.b1(i);
             if (b1 != null) {
-                if (t(b1) && !kf9Var.o1(i)) {
+                if (t(b1) && !ch9Var.o1(i)) {
                     return true;
                 }
                 return false;
             }
-            if (((Boolean) this.c.a(Integer.valueOf(adapter.d(i)))).booleanValue() && !kf9Var.o1(i)) {
+            if (((Boolean) this.c.a(Integer.valueOf(adapter.d(i)))).booleanValue() && !ch9Var.o1(i)) {
                 return true;
             }
             return false;

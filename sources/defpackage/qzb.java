@@ -1,24 +1,10 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-public abstract class qzb extends TLObject {
-    public byte[] bytes;
-    public int chat_id;
-    public int date;
-    public mzb file;
-
-    public static qzb a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -317144808) {
-            if (i != 594758406) {
-                tLObject = null;
-            } else {
-                tLObject = new TLObject();
-            }
-        } else {
-            tLObject = new TLObject();
-        }
-        return (qzb) TLObject.TLdeserialize("EncryptedMessage", tLObject, inputSerializedData, i, z);
+public final class qzb extends pzb {
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.id = inputSerializedData.readInt32(z);
+        this.title = inputSerializedData.readString(z);
     }
 }

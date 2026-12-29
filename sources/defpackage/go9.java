@@ -1,60 +1,46 @@
 package defpackage;
-public final class go9 implements Runnable {
-    public final byte a;
-    public final xo9 b;
 
-    public go9(xo9 xo9Var, byte b) {
-        this.a = b;
-        this.b = xo9Var;
+import android.os.Binder;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class go9 extends Binder implements rr5 {
+    public static final int b = 0;
+    public final ho9 a;
+
+    public go9(ho9 ho9Var) {
+        this.a = ho9Var;
+        attachInterface(this, rr5.h);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        xo9 xo9Var = this.b;
-        switch (b) {
-            case 0:
-                xo9Var.O0();
-                return;
-            case 1:
-                if (xo9Var.O0 != 0) {
-                    xo9Var.e0.setVisibility(8);
-                    return;
-                }
-                return;
-            case 2:
-                if (xo9Var.O0 != 1) {
-                    xo9Var.l0.setVisibility(8);
-                    return;
-                }
-                return;
-            case 3:
-                if (xo9Var.O0 != 2) {
-                    xo9Var.z0.setVisibility(8);
-                    return;
-                }
-                return;
-            case 4:
-                xo9Var.v0();
-                return;
-            case 5:
-                xo9Var.E0(2147483646, 0, true);
-                vc7 vc7Var = xo9Var.S0;
-                if (vc7Var != null) {
-                    vc7Var.f(false);
-                    xo9Var.S0 = null;
-                    return;
-                }
-                return;
-            default:
-                xo9Var.E0(0, 0, false);
-                vc7 vc7Var2 = xo9Var.S0;
-                if (vc7Var2 != null) {
-                    vc7Var2.f(true);
-                    xo9Var.S0 = null;
-                    return;
-                }
-                return;
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        Object obj;
+        String str = rr5.h;
+        if (i >= 1 && i <= 16777215) {
+            parcel.enforceInterface(str);
         }
+        if (i == 1598968902) {
+            parcel2.writeString(str);
+            return true;
+        } else if (i != 1) {
+            return super.onTransact(i, parcel, parcel2, i2);
+        } else {
+            int readInt = parcel.readInt();
+            Parcelable.Creator creator = Bundle.CREATOR;
+            if (parcel.readInt() != 0) {
+                obj = creator.createFromParcel(parcel);
+            } else {
+                obj = null;
+            }
+            this.a.a(readInt, (Bundle) obj);
+            return true;
+        }
+    }
+
+    @Override
+    public final IBinder asBinder() {
+        return this;
     }
 }

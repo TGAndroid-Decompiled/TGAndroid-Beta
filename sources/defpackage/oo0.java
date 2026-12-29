@@ -16,14 +16,14 @@ public final class oo0 implements Runnable {
         SpannableStringBuilder spannableStringBuilder = this.b;
         switch (b) {
             case 0:
-                u41 Y = u41.Y();
+                v41 Y = v41.Y();
                 if (Y != null) {
                     Y.Q(2131624029, 30, spannableStringBuilder).j();
                     return;
                 }
                 return;
             default:
-                n41 I = l18.h().I(2131623990, ki6.M0(2131749427, null), spannableStringBuilder);
+                o41 I = d38.h().I(2131623990, fj6.M0(2131749427, null), spannableStringBuilder);
                 I.u = true;
                 I.j();
                 return;

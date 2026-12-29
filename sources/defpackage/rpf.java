@@ -1,31 +1,37 @@
 package defpackage;
 
-import java.util.concurrent.FutureTask;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.ui.Wallet.WalletEngine2;
-public final class rpf implements Runnable {
-    public final byte a;
-    public final AtomicBoolean b;
-    public final FutureTask c;
+import android.os.Bundle;
+import android.util.Log;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.SuccessContinuation;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import java.util.Arrays;
+public final class rpf implements jl2, SuccessContinuation, jnh, OnFailureListener {
+    public static final rpf a = new Object();
 
-    public rpf(AtomicBoolean atomicBoolean, FutureTask futureTask, byte b) {
-        this.a = b;
-        this.b = atomicBoolean;
-        this.c = futureTask;
+    @Override
+    public final byte[] a(int i, int i2, byte[] bArr) {
+        return Arrays.copyOfRange(bArr, i, i2 + i);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        FutureTask futureTask = this.c;
-        AtomicBoolean atomicBoolean = this.b;
-        switch (b) {
-            case 0:
-                WalletEngine2.W(atomicBoolean, futureTask);
-                return;
-            default:
-                WalletEngine2.G(atomicBoolean, futureTask);
-                return;
+    public final long f() {
+        return System.currentTimeMillis();
+    }
+
+    @Override
+    public final void onFailure(Exception exc) {
+        Log.e("OptionalModuleUtils", "Failed to check feature availability", exc);
+    }
+
+    @Override
+    public final Task then(Object obj) {
+        Bundle bundle = (Bundle) obj;
+        int i = zz9.h;
+        if (bundle != null && bundle.containsKey("google.messenger")) {
+            return Tasks.forResult(null);
         }
+        return Tasks.forResult(bundle);
     }
 }

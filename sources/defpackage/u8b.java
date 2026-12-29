@@ -1,28 +1,61 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class u8b implements RequestDelegate {
-    public final byte a;
-    public final z9b b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+public final class u8b extends FrameLayout {
+    public final vo a;
+    public final ImageView b;
+    public int c;
+    public boolean d;
 
-    public u8b(z9b z9bVar, byte b) {
-        this.a = b;
-        this.b = z9bVar;
+    public u8b(Context context) {
+        super(context);
+        vo voVar = new vo(context, false, false, false);
+        this.a = voVar;
+        voVar.getDrawable().r(true, true);
+        voVar.setTextSize(nm.M(15.0f));
+        addView(voVar, euh.i(-1.0f, -1.0f, 8388627, 22.0f, 0.0f, 58.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(2131230875);
+        addView(imageView, euh.i(24.0f, 24.0f, 8388629, 0.0f, 0.0f, 17.0f, 0.0f));
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        z9b z9bVar = this.b;
-        switch (b) {
-            case 0:
-                z9bVar.q0(tLObject);
-                return;
-            default:
-                z9bVar.r0(tLObject);
-                return;
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.c = Integer.MAX_VALUE;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        super.onDraw(canvas);
+        if (this.d) {
+            if (fj6.a0) {
+                M = 0.0f;
+            } else {
+                M = nm.M(22.0f);
+            }
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (fj6.a0) {
+                i = nm.M(22.0f);
+            } else {
+                i = 0;
+            }
+            canvas.drawRect(f, measuredHeight, measuredWidth - i, getMeasuredHeight(), yle.h0);
         }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(48.0f), 1073741824));
     }
 }

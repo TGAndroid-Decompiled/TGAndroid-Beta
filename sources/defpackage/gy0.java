@@ -22,7 +22,7 @@ public final class gy0 implements Runnable {
             case 0:
                 ?? tLMethod = new TLMethod();
                 ny0 ny0Var = iy0Var.d;
-                tLMethod.bot = gj7.w1(ny0Var.L).s1(ny0Var.M);
+                tLMethod.bot = mk7.w1(ny0Var.L).s1(ny0Var.M);
                 tLMethod.enabled = false;
                 ConnectionsManager.getInstance(ny0Var.L).sendRequest(tLMethod, new hy0(iy0Var, (byte) 1));
                 return;
@@ -34,7 +34,7 @@ public final class gy0 implements Runnable {
                 ny0 ny0Var3 = iy0Var.d;
                 e T = LaunchActivity.T();
                 if (T != null && T.getParentLayout() != null) {
-                    jr5 parentLayout = T.getParentLayout();
+                    lr5 parentLayout = T.getParentLayout();
                     T.presentFragment(ProfileActivity.m3(ny0Var3.M));
                     nm.k3(parentLayout, "botPermissionLocation");
                     ny0Var3.m(true);

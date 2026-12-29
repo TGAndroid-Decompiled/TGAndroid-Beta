@@ -1,47 +1,92 @@
 package defpackage;
 
-import org.xmlpull.v1.XmlPullParser;
-public abstract class ggg {
-    public static final String[] a = {"Camera:MotionPhoto", "GCamera:MotionPhoto", "Camera:MicroVideo", "GCamera:MicroVideo"};
-    public static final String[] b = {"Camera:MotionPhotoPresentationTimestampUs", "GCamera:MotionPhotoPresentationTimestampUs", "Camera:MicroVideoPresentationTimestampUs", "GCamera:MicroVideoPresentationTimestampUs"};
-    public static final String[] c = {"Camera:MicroVideoOffset", "GCamera:MicroVideoOffset"};
+import java.util.AbstractList;
+import java.util.Collection;
+import java.util.List;
+import java.util.RandomAccess;
+public abstract class ggg extends AbstractList implements mqg {
+    public boolean a = true;
 
-    public static defpackage.ti2 a(java.lang.String r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ggg.a(java.lang.String):ti2");
+    @Override
+    public final boolean add(Object obj) {
+        c();
+        return super.add(obj);
     }
 
-    public static oh9 b(XmlPullParser xmlPullParser, String str, String str2) {
-        long j;
-        bv5 p = dv5.p();
-        String concat = str.concat(":Item");
-        String concat2 = str.concat(":Directory");
-        do {
-            xmlPullParser.next();
-            if (w2i.c(xmlPullParser, concat)) {
-                String concat3 = str2.concat(":Mime");
-                String concat4 = str2.concat(":Semantic");
-                String concat5 = str2.concat(":Length");
-                String concat6 = str2.concat(":Padding");
-                String a2 = w2i.a(xmlPullParser, concat3);
-                String a3 = w2i.a(xmlPullParser, concat4);
-                String a4 = w2i.a(xmlPullParser, concat5);
-                String a5 = w2i.a(xmlPullParser, concat6);
-                if (a2 != null && a3 != null) {
-                    long j2 = 0;
-                    if (a4 != null) {
-                        j = Long.parseLong(a4);
-                    } else {
-                        j = 0;
-                    }
-                    if (a5 != null) {
-                        j2 = Long.parseLong(a5);
-                    }
-                    p.c(new xn7(a2, a3, j, j2));
-                } else {
-                    return oh9.e;
-                }
+    @Override
+    public boolean addAll(int i, Collection collection) {
+        c();
+        return super.addAll(i, collection);
+    }
+
+    public final void c() {
+        if (this.a) {
+            return;
+        }
+        i3g.b();
+    }
+
+    @Override
+    public void clear() {
+        c();
+        super.clear();
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof List)) {
+            return false;
+        }
+        if (!(obj instanceof RandomAccess)) {
+            return super.equals(obj);
+        }
+        List list = (List) obj;
+        int size = size();
+        if (size != list.size()) {
+            return false;
+        }
+        for (int i = 0; i < size; i++) {
+            if (!get(i).equals(list.get(i))) {
+                return false;
             }
-        } while (!w2i.b(xmlPullParser, concat2));
-        return p.g();
+        }
+        return true;
+    }
+
+    @Override
+    public final int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
+        }
+        return i;
+    }
+
+    @Override
+    public final boolean remove(Object obj) {
+        c();
+        return super.remove(obj);
+    }
+
+    @Override
+    public final boolean removeAll(Collection collection) {
+        c();
+        return super.removeAll(collection);
+    }
+
+    @Override
+    public final boolean retainAll(Collection collection) {
+        c();
+        return super.retainAll(collection);
+    }
+
+    @Override
+    public boolean addAll(Collection collection) {
+        c();
+        return super.addAll(collection);
     }
 }

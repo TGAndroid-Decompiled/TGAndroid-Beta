@@ -34,7 +34,7 @@ public final class xm implements Runnable {
                 HashSet hashSet = new HashSet(arrayList);
                 if (tLObject instanceof Vector) {
                     ArrayList arrayList2 = ((Vector) tLObject).objects;
-                    xl7.b0(i).a.b(new um(ymVar, arrayList2, (byte) 1));
+                    cn7.c0(i).a.b(new um(ymVar, arrayList2, (byte) 1));
                     ymVar.d(arrayList2);
                     for (int i2 = 0; i2 < arrayList2.size(); i2++) {
                         if (arrayList2.get(i2) instanceof TLRPC.Document) {
@@ -43,9 +43,9 @@ public final class xm implements Runnable {
                     }
                     if (!hashSet.isEmpty()) {
                         ArrayList<Long> arrayList3 = new ArrayList<>(hashSet);
-                        vxd vxdVar = new vxd();
-                        vxdVar.document_id = arrayList3;
-                        ConnectionsManager.getInstance(i).sendRequest(vxdVar, new wm(ymVar, arrayList3, (byte) 0));
+                        q0e q0eVar = new q0e();
+                        q0eVar.document_id = arrayList3;
+                        ConnectionsManager.getInstance(i).sendRequest(q0eVar, new wm(ymVar, arrayList3, (byte) 0));
                         return;
                     }
                     return;

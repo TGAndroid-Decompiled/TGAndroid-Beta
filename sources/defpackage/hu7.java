@@ -1,102 +1,32 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class hu7 implements RequestDelegate {
+import org.telegram.tgnet.TLMethod;
+public final class hu7 implements Runnable {
     public final byte a;
-    public final int b;
-    public final d8f c;
+    public final xu7 b;
+    public final tu7 c;
 
-    public hu7(int i, d8f d8fVar, byte b) {
+    public hu7(xu7 xu7Var, tu7 tu7Var, byte b) {
         this.a = b;
-        this.b = i;
-        this.c = d8fVar;
+        this.b = xu7Var;
+        this.c = tu7Var;
     }
 
     @Override
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void run() {
         byte b = this.a;
-        final d8f d8fVar = this.c;
-        final int i = this.b;
+        tu7 tu7Var = this.c;
+        xu7 xu7Var = this.b;
         switch (b) {
             case 0:
-                nm.h3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        m0c m0cVar;
-                        boolean z;
-                        byte b2 = r4;
-                        d8f d8fVar2 = d8fVar;
-                        int i2 = i;
-                        TLObject tLObject2 = tLObject;
-                        switch (b2) {
-                            case 0:
-                                if (tLObject2 instanceof w7d) {
-                                    m0cVar = ju7.p((w7d) tLObject2);
-                                } else {
-                                    m0cVar = null;
-                                }
-                                ju7.a(i2, m0cVar);
-                                if (m0cVar != null) {
-                                    z = true;
-                                } else {
-                                    z = false;
-                                }
-                                d8fVar2.a(Boolean.valueOf(z));
-                                return;
-                            default:
-                                boolean z2 = tLObject2 instanceof m0c;
-                                if (z2) {
-                                    ju7.a(i2, (m0c) tLObject2);
-                                }
-                                if (d8fVar2 != null) {
-                                    d8fVar2.a(Boolean.valueOf(z2));
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                });
+                xu7Var.z1(tu7Var);
                 return;
             default:
-                nm.h3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        m0c m0cVar;
-                        boolean z;
-                        byte b2 = r4;
-                        d8f d8fVar2 = d8fVar;
-                        int i2 = i;
-                        TLObject tLObject2 = tLObject;
-                        switch (b2) {
-                            case 0:
-                                if (tLObject2 instanceof w7d) {
-                                    m0cVar = ju7.p((w7d) tLObject2);
-                                } else {
-                                    m0cVar = null;
-                                }
-                                ju7.a(i2, m0cVar);
-                                if (m0cVar != null) {
-                                    z = true;
-                                } else {
-                                    z = false;
-                                }
-                                d8fVar2.a(Boolean.valueOf(z));
-                                return;
-                            default:
-                                boolean z2 = tLObject2 instanceof m0c;
-                                if (z2) {
-                                    ju7.a(i2, (m0c) tLObject2);
-                                }
-                                if (d8fVar2 != null) {
-                                    d8fVar2.a(Boolean.valueOf(z2));
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                });
+                xu7Var.getClass();
+                tu7Var.K = null;
+                ?? tLMethod = new TLMethod();
+                tLMethod.max_position = tu7Var.J;
+                xu7Var.getConnectionsManager().sendRequest(tLMethod, new bu7(xu7Var, (byte) 1));
                 return;
         }
     }

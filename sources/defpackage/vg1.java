@@ -1,28 +1,30 @@
 package defpackage;
-
-import android.view.View;
-import java.util.ArrayList;
 public final class vg1 implements Runnable {
-    public final jh1 a;
-    public final ArrayList b;
-    public final ArrayList c;
-    public final ArrayList d;
-    public final View e;
-    public final float f;
-    public final float h;
+    public final byte a;
+    public final kh1 b;
 
-    public vg1(jh1 jh1Var, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, View view, float f, float f2) {
-        this.a = jh1Var;
-        this.b = arrayList;
-        this.c = arrayList2;
-        this.d = arrayList3;
-        this.e = view;
-        this.f = f;
-        this.h = f2;
+    public vg1(kh1 kh1Var, byte b) {
+        this.a = b;
+        this.b = kh1Var;
     }
 
     @Override
     public final void run() {
-        this.a.b1(this.b, this.c, this.d, this.e, this.f, this.h);
+        byte b = this.a;
+        kh1 kh1Var = this.b;
+        switch (b) {
+            case 0:
+                kh1Var.i1(false);
+                kh1Var.I.f();
+                return;
+            case 1:
+                kh1Var.L0 = Integer.MAX_VALUE;
+                kh1Var.q1();
+                kh1Var.M0 = null;
+                return;
+            default:
+                kh1Var.h1();
+                return;
+        }
     }
 }

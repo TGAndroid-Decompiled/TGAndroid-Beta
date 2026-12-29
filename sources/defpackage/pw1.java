@@ -14,7 +14,7 @@ public final class pw1 implements ValueAnimator.AnimatorUpdateListener {
 
     @Override
     public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        tb2 I0;
+        ub2 I0;
         byte b = this.a;
         float f = 1.0f;
         ChatActivityEnterView chatActivityEnterView = this.b;
@@ -73,21 +73,21 @@ public final class pw1 implements ValueAnimator.AnimatorUpdateListener {
                 float f9 = ChatActivityEnterView.s9;
                 float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 chatActivityEnterView.R1 = floatValue;
-                tb2 I02 = chatActivityEnterView.I0();
+                ub2 I02 = chatActivityEnterView.I0();
                 if (I02 != null) {
                     I02.setInputBubbleExtraAlpha(1.0f - floatValue);
                 }
-                sx1 sx1Var = chatActivityEnterView.i1;
-                if (sx1Var != null) {
-                    sx1Var.invalidate();
+                tx1 tx1Var = chatActivityEnterView.i1;
+                if (tx1Var != null) {
+                    tx1Var.invalidate();
                     return;
                 }
                 return;
             case 8:
                 float f10 = ChatActivityEnterView.s9;
-                dy1 dy1Var = chatActivityEnterView.B2;
-                if (dy1Var != null) {
-                    dy1Var.setTranslationX(dy1Var.a);
+                ey1 ey1Var = chatActivityEnterView.B2;
+                if (ey1Var != null) {
+                    ey1Var.setTranslationX(ey1Var.a);
                     return;
                 }
                 return;
@@ -102,9 +102,9 @@ public final class pw1 implements ValueAnimator.AnimatorUpdateListener {
             case 11:
                 float f13 = ChatActivityEnterView.s9;
                 chatActivityEnterView.A0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                oz1 oz1Var = chatActivityEnterView.Y0;
-                if (oz1Var != null) {
-                    oz1Var.Y();
+                pz1 pz1Var = chatActivityEnterView.Y0;
+                if (pz1Var != null) {
+                    pz1Var.Z();
                     return;
                 }
                 return;
@@ -114,9 +114,9 @@ public final class pw1 implements ValueAnimator.AnimatorUpdateListener {
                 return;
             case 13:
                 float f15 = ChatActivityEnterView.s9;
-                dy1 dy1Var2 = chatActivityEnterView.B2;
-                if (dy1Var2 != null) {
-                    dy1Var2.setTranslationX(dy1Var2.a);
+                ey1 ey1Var2 = chatActivityEnterView.B2;
+                if (ey1Var2 != null) {
+                    ey1Var2.setTranslationX(ey1Var2.a);
                     return;
                 }
                 return;
@@ -137,11 +137,11 @@ public final class pw1 implements ValueAnimator.AnimatorUpdateListener {
                 float f17 = ChatActivityEnterView.s9;
                 chatActivityEnterView.F2.setTransformToSeekbar(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 if (!chatActivityEnterView.g1) {
-                    fe9 fe9Var = chatActivityEnterView.l1;
+                    xf9 xf9Var = chatActivityEnterView.l1;
                     if (!chatActivityEnterView.M1) {
                         f = chatActivityEnterView.F2.getTransformToSeekbarProgressStep3();
                     }
-                    fe9Var.setAlpha(f);
+                    xf9Var.setAlpha(f);
                     chatActivityEnterView.l1.invalidate();
                 }
                 chatActivityEnterView.d1();

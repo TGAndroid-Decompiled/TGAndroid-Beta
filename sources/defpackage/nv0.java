@@ -4,31 +4,31 @@ import java.util.ArrayList;
 import org.telegram.messenger.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-public abstract class nv0 implements uv7, zh0, uz0 {
+public abstract class nv0 implements ax7, zh0, uz0 {
     public static void l(int i, long j) {
-        oqb oqbVar;
-        rzc c2 = gj7.w1(i).c2(j);
-        if (c2 != null && (oqbVar = c2.bot_info) != null) {
-            String str = oqbVar.privacy_policy_url;
+        wsb wsbVar;
+        l2d c2 = mk7.w1(i).c2(j);
+        if (c2 != null && (wsbVar = c2.bot_info) != null) {
+            String str = wsbVar.privacy_policy_url;
             if (str == null && str == null) {
-                ArrayList<lqb> arrayList = oqbVar.commands;
+                ArrayList<tsb> arrayList = wsbVar.commands;
                 int size = arrayList.size();
                 int i2 = 0;
                 while (true) {
                     if (i2 < size) {
-                        lqb lqbVar = arrayList.get(i2);
+                        tsb tsbVar = arrayList.get(i2);
                         i2++;
-                        if ("privacy".equals(lqbVar.command)) {
+                        if ("privacy".equals(tsbVar.command)) {
                             break;
                         }
                     } else {
-                        str = ki6.M0(2131753053, null);
+                        str = fj6.M0(2131753053, null);
                         break;
                     }
                 }
             }
             if (str != null) {
-                e21.u(a.b, str);
+                f21.u(a.b, str);
                 return;
             }
             e T = LaunchActivity.T();

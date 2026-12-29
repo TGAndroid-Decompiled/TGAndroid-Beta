@@ -1,33 +1,28 @@
 package defpackage;
-public final class nye implements Runnable {
-    public final byte a;
-    public final w7f b;
-    public final String c;
 
-    public nye(w7f w7fVar, String str, byte b) {
-        this.a = b;
-        this.b = w7fVar;
-        this.c = str;
+import org.telegram.tgnet.TLRPC;
+public final class nye {
+    public TLRPC.TL_forumTopic a;
+    public m3a b;
+    public final rye c;
+
+    public nye(rye ryeVar) {
+        this.c = ryeVar;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        String str = this.c;
-        w7f w7fVar = this.b;
-        switch (b) {
-            case 0:
-                w7fVar.a(str, Boolean.FALSE);
-                return;
-            case 1:
-                w7fVar.a(null, str);
-                return;
-            case 2:
-                w7fVar.a(null, str);
-                return;
-            default:
-                w7fVar.a(null, str);
-                return;
+    public final long a() {
+        m3a m3aVar = this.b;
+        if (m3aVar != null) {
+            return m3aVar.a;
         }
+        TLRPC.TL_forumTopic tL_forumTopic = this.a;
+        if (tL_forumTopic == null) {
+            return 0L;
+        }
+        int i = rye.u0;
+        if (this.c.c) {
+            return gj3.n(tL_forumTopic.from_id);
+        }
+        return tL_forumTopic.id;
     }
 }

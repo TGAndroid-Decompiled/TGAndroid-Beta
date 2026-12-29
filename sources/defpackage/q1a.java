@@ -1,42 +1,47 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class q1a implements Runnable {
-    public final byte a;
-    public final s1a b;
+import android.view.Surface;
+import java.util.concurrent.CopyOnWriteArrayList;
+import org.telegram.messenger.voip.VideoCapturerDevice;
+import org.webrtc.EglBase;
+import org.webrtc.SurfaceTextureHelper;
+public final class q1a implements o1a {
+    public final CopyOnWriteArrayList a = new CopyOnWriteArrayList();
+    public SurfaceTextureHelper b;
+    public Surface c;
 
-    public q1a(s1a s1aVar, byte b) {
-        this.a = b;
-        this.b = s1aVar;
+    public q1a() {
+        EglBase.Context context;
+        EglBase eglBase = VideoCapturerDevice.getEglBase();
+        if (eglBase != null) {
+            context = eglBase.getEglBaseContext();
+        } else {
+            context = null;
+        }
+        SurfaceTextureHelper create = SurfaceTextureHelper.create("RtmpStreamTexture", context);
+        this.b = create;
+        if (create != null) {
+            this.c = new Surface(this.b.getSurfaceTexture());
+            this.b.startListening(new u11(this, (byte) 1));
+        }
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        s1a s1aVar = this.b;
-        switch (b) {
-            case 0:
-                s1aVar.o = false;
-                s1aVar.l = false;
-                return;
-            case 1:
-                s1aVar.o = false;
-                return;
-            case 2:
-                s1aVar.k();
-                return;
-            case 3:
-                s1aVar.g(false);
-                return;
-            default:
-                if (!s1aVar.o) {
-                    s1aVar.o = true;
-                    ArrayList arrayList = new ArrayList(s1aVar.j);
-                    xl7 b0 = xl7.b0(s1aVar.a);
-                    b0.a.b(new d89(s1aVar, b0, arrayList, (byte) 18));
-                    return;
-                }
-                return;
+    public final void a(int i, int i2) {
+        SurfaceTextureHelper surfaceTextureHelper = this.b;
+        if (surfaceTextureHelper != null) {
+            surfaceTextureHelper.setTextureSize(i, i2);
+            this.b.setFrameRotation(0);
         }
+    }
+
+    @Override
+    public final boolean b() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.q1a.b():boolean");
+    }
+
+    @Override
+    public final Surface getSurface() {
+        return this.c;
     }
 }

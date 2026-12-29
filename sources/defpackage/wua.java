@@ -1,49 +1,55 @@
 package defpackage;
+public final class wua implements ubf {
+    public final yua a;
+    public final ubf b;
+    public final long c;
+    public final boolean d;
 
-import android.content.Context;
-import android.view.View;
-public final class wua extends View {
-    public final byte a;
-    public final zua b;
-
-    public wua(zua zuaVar, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = zuaVar;
+    public wua(yua yuaVar, ubf ubfVar, long j, boolean z) {
+        this.a = yuaVar;
+        this.b = ubfVar;
+        this.c = j;
+        this.d = z;
     }
 
     @Override
-    public final void invalidate() {
-        switch (this.a) {
-            case 0:
-                super.invalidate();
-                this.b.L();
-                return;
-            default:
-                super.invalidate();
-                return;
+    public final void a(Object obj) {
+        long j;
+        rrc rrcVar;
+        yua yuaVar = this.a;
+        ubf ubfVar = this.b;
+        long j2 = this.c;
+        boolean z = this.d;
+        int i = 2;
+        if (!((Boolean) obj).booleanValue()) {
+            yuaVar.l(2, ubfVar);
+            return;
         }
-    }
-
-    @Override
-    public final void onDraw(android.graphics.Canvas r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wua.onDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void setVisibility(int i) {
-        switch (this.a) {
-            case 0:
-                super.setVisibility(i);
-                xua xuaVar = this.b.Q;
-                if (xuaVar != null) {
-                    xuaVar.b();
-                    return;
-                }
-                return;
-            default:
-                super.setVisibility(i);
-                return;
+        f7d f7dVar = yuaVar.c;
+        if (!yuaVar.a && !yuaVar.p() && (f7dVar == null || ((rrcVar = f7dVar.prompt) != rrc.simBindPromptBind && rrcVar != rrc.simBindPromptPermission))) {
+            yuaVar.l(0, ubfVar);
+            return;
         }
+        if (f7dVar != null && f7dVar.last_seq >= j2) {
+            i = 1;
+        } else if (!z) {
+            StringBuilder o = nu8.o(j2, "verify: report ", " not taken, last_seq ");
+            if (f7dVar != null) {
+                j = f7dVar.last_seq;
+            } else {
+                j = 0;
+            }
+            o.append(j);
+            yuaVar.v(o.toString());
+            long d = yuaVar.d("recovery", true);
+            if (d == 0) {
+                yuaVar.l(2, ubfVar);
+                return;
+            }
+            yuaVar.K = d;
+            yuaVar.L = new wua(yuaVar, ubfVar, d, true);
+            return;
+        }
+        yuaVar.l(i, ubfVar);
     }
 }

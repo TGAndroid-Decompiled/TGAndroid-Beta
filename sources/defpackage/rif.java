@@ -1,37 +1,8 @@
 package defpackage;
 
 import java.util.ArrayList;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class rif implements RequestDelegate {
-    public final byte a;
-    public final ArrayList b;
-    public final ArrayList c;
-    public final Runnable d;
-
-    public rif(ArrayList arrayList, ArrayList arrayList2, Runnable runnable, byte b) {
-        this.a = b;
-        this.b = arrayList;
-        this.c = arrayList2;
-        this.d = runnable;
-    }
-
-    @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Runnable runnable = this.d;
-        ArrayList arrayList = this.c;
-        ArrayList arrayList2 = this.b;
-        qif qifVar = (qif) runnable;
-        switch (b) {
-            case 0:
-                VoIPService.lambda$startConferenceGroupCall$52(arrayList2, arrayList, qifVar, tLObject, tL_error);
-                return;
-            default:
-                VoIPService.lambda$startConferenceGroupCall$44(arrayList2, arrayList, qifVar, tLObject, tL_error);
-                return;
-        }
-    }
+public final class rif {
+    public pif b;
+    public final ArrayList a = new ArrayList();
+    public final qif c = new Object();
 }

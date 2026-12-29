@@ -1,6 +1,4 @@
 package defpackage;
-
-import java.util.List;
-public interface g96 extends List {
-    Object a();
+public interface g96 {
+    Object getValue();
 }

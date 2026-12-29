@@ -1,31 +1,29 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class i1c extends TLObject {
-    public static final int a = 0;
-    public int channel;
-    public long last_timestamp_ms;
-    public int scale;
-
-    @Override
-    public final String getName() {
-        return "groupCallStreamChannel";
-    }
-
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class i1c extends e1c {
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.channel = inputSerializedData.readInt32(z);
-        this.scale = inputSerializedData.readInt32(z);
-        this.last_timestamp_ms = inputSerializedData.readInt64(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2132064081);
-        outputSerializedData.writeInt32(this.channel);
-        outputSerializedData.writeInt32(this.scale);
-        outputSerializedData.writeInt64(this.last_timestamp_ms);
+        int readInt32 = inputSerializedData.readInt32(z) & (-1793);
+        this.flags = readInt32;
+        this.no_webpage = TLObject.hasFlag(readInt32, 2);
+        this.invert_media = TLObject.hasFlag(this.flags, 64);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.reply_to = k9c.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        this.message = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.entities = Vector.deserialize(inputSerializedData, new r67((byte) 28), z);
+        }
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.media = TLRPC.InputMedia.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        this.date = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 128)) {
+            this.effect = inputSerializedData.readInt64(z);
+        }
     }
 }

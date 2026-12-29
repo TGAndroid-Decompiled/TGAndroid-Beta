@@ -3,25 +3,55 @@ package defpackage;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class rgd extends TLObject {
-    public String key;
-    public String url;
+import org.telegram.tgnet.Vector;
+public class rgd extends qgd {
+    public int between_delay;
+    public int start_delay;
 
     @Override
     public final String getName() {
-        return "phone.groupCallStreamRtmpUrl";
+        return "messages.sponsoredMessages";
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.url = inputSerializedData.readString(z);
-        this.key = inputSerializedData.readString(z);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        if (TLObject.hasFlag(readInt32, 1)) {
+            this.posts_between = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.start_delay = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.between_delay = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.first_after_posts = inputSerializedData.readInt32(z);
+        }
+        this.messages = Vector.deserialize(inputSerializedData, new bgd((byte) 4), z);
+        this.chats = Vector.deserialize(inputSerializedData, new nfe((byte) 12), z);
+        this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(767505458);
-        outputSerializedData.writeString(this.url);
-        outputSerializedData.writeString(this.key);
+        outputSerializedData.writeInt32(-1700475233);
+        outputSerializedData.writeInt32(this.flags);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.posts_between);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt32(this.start_delay);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeInt32(this.between_delay);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeInt32(this.first_after_posts);
+        }
+        Vector.serialize(outputSerializedData, this.messages);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

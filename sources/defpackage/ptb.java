@@ -1,27 +1,26 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class ptb extends esb {
-    public TLRPC.ChannelParticipant new_participant;
-    public TLRPC.ChannelParticipant prev_participant;
-
-    @Override
-    public final String getName() {
-        return "channelAdminLogEventActionParticipantToggleBan";
-    }
-
+public final class ptb extends otb {
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.prev_participant = TLRPC.ChannelParticipant.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.new_participant = TLRPC.ChannelParticipant.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-422036098);
-        this.prev_participant.serializeToStream(outputSerializedData);
-        this.new_participant.serializeToStream(outputSerializedData);
+        this.flags = inputSerializedData.readInt32(z) & (-49);
+        this.id = inputSerializedData.readString(z);
+        this.type = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.document = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.title = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.description = inputSerializedData.readString(z);
+        }
+        this.send_message = btb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 }

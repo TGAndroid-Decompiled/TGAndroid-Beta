@@ -1,19 +1,15 @@
 package defpackage;
 
-import java.io.Serializable;
+import java.util.ArrayList;
 public final class xw2 implements Runnable {
     public final byte a;
-    public final byte b;
-    public final Object c;
-    public final Object d;
-    public final Serializable e;
+    public final jx2 b;
+    public final ArrayList c;
 
-    public xw2(Object obj, Object obj2, int i, Serializable serializable, byte b) {
+    public xw2(jx2 jx2Var, ArrayList arrayList, byte b) {
         this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = i;
-        this.e = serializable;
+        this.b = jx2Var;
+        this.c = arrayList;
     }
 
     @Override

@@ -1,26 +1,15 @@
 package defpackage;
+public final class xpf extends u45 {
+    public final xh2 H;
 
-import android.view.animation.OvershootInterpolator;
-public final class xpf implements Runnable {
-    public final byte a;
-    public final upf b;
-
-    public xpf(upf upfVar, byte b) {
-        this.a = b;
-        this.b = upfVar;
+    public xpf(xh2 xh2Var, xh2 xh2Var2) {
+        super(xh2Var, 1.0f);
+        this.H = xh2Var2;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        upf upfVar = this.b;
-        switch (b) {
-            case 0:
-                upfVar.animate().rotation(0.0f).setDuration(120L).start();
-                return;
-            default:
-                upfVar.animate().scaleX(1.0f).scaleY(1.0f).setDuration(260L).setInterpolator(new OvershootInterpolator(2.0f)).start();
-                return;
-        }
+    public final void invalidateSelf() {
+        super.invalidateSelf();
+        this.H.invalidate();
     }
 }

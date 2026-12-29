@@ -1,3 +1,6 @@
 package defpackage;
-public interface hx4 extends lx4 {
+public interface hx4 {
+    Object apply(Object obj);
+
+    boolean equals(Object obj);
 }

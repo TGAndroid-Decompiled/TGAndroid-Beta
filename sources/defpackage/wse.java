@@ -1,18 +1,38 @@
 package defpackage;
-public final class wse extends zua {
-    public boolean a0;
+public enum wse extends wue {
+    public wse() {
+        super("ScriptDataEscapedDashDash", 23);
+    }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        J();
-        if (getKeyboardHeight() == 0 && !this.a0) {
-            int i3 = gj7.f1().getInt("kbd_height", nm.M(200.0f));
-            this.f = i3;
-            setPadding(0, 0, 0, i3);
-        } else {
-            this.a0 = true;
-            setPadding(0, 0, 0, 0);
+    public final void c(gse gseVar, yl1 yl1Var) {
+        if (yl1Var.j()) {
+            gseVar.l(this);
+            gseVar.c = wue.a;
+            return;
         }
-        super.onMeasure(i, i2);
+        char d = yl1Var.d();
+        use useVar = wue.O;
+        if (d != 0) {
+            if (d != '-') {
+                if (d != '<') {
+                    if (d != '>') {
+                        gseVar.f(d);
+                        gseVar.c = useVar;
+                        return;
+                    }
+                    gseVar.f(d);
+                    gseVar.c = wue.f;
+                    return;
+                }
+                gseVar.c = wue.R;
+                return;
+            }
+            gseVar.f(d);
+            return;
+        }
+        gseVar.m(this);
+        gseVar.f((char) 65533);
+        gseVar.c = useVar;
     }
 }

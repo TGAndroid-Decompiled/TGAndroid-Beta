@@ -1,24 +1,22 @@
 package defpackage;
-
-import android.media.AudioAttributes;
-public abstract class kw7 {
-    public static AudioAttributes a(AudioAttributes.Builder builder) {
-        return builder.build();
+public final class kw7 extends ml6 implements zv5 {
+    @Override
+    public final boolean i() {
+        return false;
     }
 
-    public static AudioAttributes.Builder b() {
-        return new AudioAttributes.Builder();
+    @Override
+    public final boolean isActive() {
+        return true;
     }
 
-    public static AudioAttributes.Builder c(AudioAttributes.Builder builder, int i) {
-        return builder.setContentType(i);
+    @Override
+    public final String toString() {
+        return super.toString();
     }
 
-    public static AudioAttributes.Builder d(AudioAttributes.Builder builder, int i) {
-        return builder.setLegacyStreamType(i);
-    }
-
-    public static AudioAttributes.Builder e(AudioAttributes.Builder builder, int i) {
-        return builder.setUsage(i);
+    @Override
+    public final kw7 b() {
+        return this;
     }
 }

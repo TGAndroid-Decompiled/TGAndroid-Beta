@@ -20,7 +20,7 @@ public final class md {
     public float[] F;
     public int G;
     public long I;
-    public final cy1 a;
+    public final dy1 a;
     public boolean b;
     public boolean c;
     public boolean d;
@@ -59,19 +59,19 @@ public final class md {
     public final float[] P = new float[5];
     public final ArrayList Q = new ArrayList();
 
-    public md(cy1 cy1Var) {
-        this.a = cy1Var;
+    public md(dy1 dy1Var) {
+        this.a = dy1Var;
         Random random = new Random(31249L);
         float[] fArr = {-1.0f, 1.0f, -0.6f, 0.7f, -0.85f};
         for (int i = 0; i < 5; i++) {
             this.L[i] = random.nextFloat() * 2.0f;
-            this.M[i] = vs8.f(random, 0.55f, 0.75f);
+            this.M[i] = nu8.f(random, 0.55f, 0.75f);
             this.N[i] = fArr[i] * nm.M(random.nextInt(5) + 9);
             this.O[i] = nm.M((random.nextFloat() * 1.4f) + 1.6f);
             this.P[i] = nm.M(random.nextInt(6) + 6);
         }
-        this.e = new sn(cy1Var, 0L, 420L, h63.h);
-        this.f = new sn(cy1Var, 0L, 360L, h63.g);
+        this.e = new sn(dy1Var, 0L, 420L, i63.h);
+        this.f = new sn(dy1Var, 0L, 360L, i63.g);
         this.i.moveTo(0.0f, -1.0f);
         this.i.quadTo(0.2f, -0.2f, 1.0f, 0.0f);
         this.i.quadTo(0.2f, 0.2f, 0.0f, 1.0f);
@@ -100,7 +100,7 @@ public final class md {
         SweepGradient sweepGradient = new SweepGradient(0.0f, 0.0f, new int[]{9497855, 9497855, -1935871745, -421988097, -1}, new float[]{0.0f, 0.55f, 0.8f, 0.95f, 1.0f});
         this.s = sweepGradient;
         this.k.setShader(sweepGradient);
-        int f2 = ro2.f(0.55f, i, -6297345) & 16777215;
+        int f2 = so2.f(0.55f, i, -6297345) & 16777215;
         this.n.setShader(new RadialGradient(0.0f, 0.0f, f + nm.M(4.0f), new int[]{f2, Integer.MIN_VALUE | f2, f2}, new float[]{(f - nm.M(1.0f)) / (nm.M(4.0f) + f), (nm.M(0.5f) + f) / (f + nm.M(4.0f)), 1.0f}, Shader.TileMode.CLAMP));
     }
 
@@ -151,7 +151,7 @@ public final class md {
                 f2 = f6;
                 f3 = f7;
             } else {
-                float A = emb.A(f10, 0.3f, f6, this.O[i2]);
+                float A = mob.A(f10, 0.3f, f6, this.O[i2]);
                 float f13 = this.P[i2];
                 int i3 = 0;
                 while (i3 < 4) {

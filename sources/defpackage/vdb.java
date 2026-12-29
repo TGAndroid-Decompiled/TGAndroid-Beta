@@ -1,22 +1,28 @@
 package defpackage;
 
-import java.util.List;
-public final class vdb implements e8f {
-    public final wdb a;
-    public final boolean b;
-    public final int c;
-    public final List d;
+import android.view.View;
+import java.io.Serializable;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.StickersActivity;
+public final class vdb implements sbf, tbf {
+    public final StickersActivity a;
 
-    public vdb(wdb wdbVar, boolean z, int i, List list) {
-        this.a = wdbVar;
-        this.b = z;
-        this.c = i;
-        this.d = list;
+    @Override
+    public final Boolean f(v6f v6fVar, View view, Integer num, Float f, Float f2) {
+        StickersActivity stickersActivity = this.a;
+        boolean z = false;
+        if (stickersActivity.x.isEmpty() && (v6fVar.H instanceof TLRPC.TL_messages_stickerSet)) {
+            stickersActivity.z0((kdb) view);
+            z = true;
+        }
+        return Boolean.valueOf(z);
     }
 
     @Override
-    public final Object a(Object obj) {
-        Integer num = (Integer) obj;
-        return Boolean.valueOf(this.a.q(this.c, this.d, this.b));
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        this.a.t0((v6f) obj, (View) obj2);
     }
 }

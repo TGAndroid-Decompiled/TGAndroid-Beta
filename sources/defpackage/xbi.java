@@ -1,23 +1,19 @@
 package defpackage;
-public final class xbi extends vgi {
+public final class xbi extends pki {
     private static final xbi zzb;
     private int zzd;
-    private j8i zze;
+    private int zze;
     private int zzf;
-    private int zzg;
-    private int zzh;
-    private int zzi;
-    private long zzj;
-    private dhi zzk = rii.d;
+    private w8i zzg;
 
     static {
-        xbi xbiVar = new xbi();
-        zzb = xbiVar;
-        vgi.e(xbi.class, xbiVar);
+        ?? pkiVar = new pki();
+        zzb = pkiVar;
+        pki.e(xbi.class, pkiVar);
     }
 
     @Override
-    public final Object h(int i, vgi vgiVar) {
+    public final Object h(int i, pki pkiVar) {
         int i2 = i - 1;
         if (i2 != 0) {
             if (i2 != 2) {
@@ -28,11 +24,11 @@ public final class xbi extends vgi {
                         }
                         return zzb;
                     }
-                    return new ugi(zzb);
+                    return new oki(zzb);
                 }
-                return new xbi();
+                return new pki();
             }
-            return new sii(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0001\u0000\u0001ဉ\u0000\u0002᠌\u0001\u0003᠌\u0002\u0004᠌\u0003\u0005᠌\u0004\u0006ဂ\u0005\u0007\u001b", new Object[]{"zzd", "zze", "zzf", k4i.x, "zzg", k1i.x, "zzh", gn7.n, "zzi", kl2.n, "zzj", "zzk", j8i.class});
+            return new mmi(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002ဋ\u0001\u0003ဉ\u0002", new Object[]{"zzd", "zze", ll2.r, "zzf", "zzg"});
         }
         return (byte) 1;
     }

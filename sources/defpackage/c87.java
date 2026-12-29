@@ -1,23 +1,42 @@
 package defpackage;
-public final class c87 extends hl8 {
-    public final f87 a;
 
-    public c87(f87 f87Var) {
-        this.a = f87Var;
+import org.telegram.tgnet.TLRPC;
+public final class c87 {
+    public byte a = 0;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public String e;
+    public float f;
+    public TLRPC.Photo g;
+    public TLRPC.Document h;
+    public TLRPC.Document i;
+    public int j;
+    public int k;
+    public int l;
+    public int m;
+    public boolean n;
+
+    public final boolean a() {
+        if (this.a == 1) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final void L(int i, daf dafVar, boolean z, int i2, int i3, boolean z2) {
-        if (i >= 0) {
-            f87 f87Var = this.a;
-            if (i < f87Var.U.size()) {
-                f87Var.y.r0((frb) f87Var.U.get(i), z, i2);
+    public final boolean b() {
+        if (this.a == 2) {
+            if (!this.b && !this.c && !this.d) {
+                if (this.g != null) {
+                    return true;
+                }
+                return false;
+            } else if (this.h != null) {
+                return true;
+            } else {
+                return false;
             }
         }
-    }
-
-    @Override
-    public final defpackage.ol8 M(defpackage.xa7 r4, org.telegram.tgnet.TLRPC.FileLocation r5, int r6, boolean r7, boolean r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.c87.M(xa7, org.telegram.tgnet.TLRPC$FileLocation, int, boolean, boolean):ol8");
+        return false;
     }
 }

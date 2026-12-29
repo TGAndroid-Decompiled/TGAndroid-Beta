@@ -1,4 +1,3 @@
 package defpackage;
-public interface qgi {
-    cz zza();
+public abstract class qgi {
 }

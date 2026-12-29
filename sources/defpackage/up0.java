@@ -2,19 +2,19 @@ package defpackage;
 
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-public final class up0 implements d8f {
+public final class up0 implements ubf {
     public final yp0 a;
-    public final ikc b;
+    public final anc b;
     public final long c;
     public final long d;
-    public final gkc e;
+    public final ymc e;
 
-    public up0(yp0 yp0Var, ikc ikcVar, long j, long j2, gkc gkcVar) {
+    public up0(yp0 yp0Var, anc ancVar, long j, long j2, ymc ymcVar) {
         this.a = yp0Var;
-        this.b = ikcVar;
+        this.b = ancVar;
         this.c = j;
         this.d = j2;
-        this.e = gkcVar;
+        this.e = ymcVar;
     }
 
     @Override

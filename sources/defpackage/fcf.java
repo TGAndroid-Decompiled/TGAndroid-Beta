@@ -1,38 +1,43 @@
 package defpackage;
+public final class fcf {
+    public float a;
+    public float b;
+    public float c;
 
-import org.telegram.messenger.video.VideoPlayerHolderBase;
-public final class fcf implements Runnable {
-    public final byte a;
-    public final VideoPlayerHolderBase b;
-
-    public fcf(VideoPlayerHolderBase videoPlayerHolderBase, byte b) {
-        this.a = b;
-        this.b = videoPlayerHolderBase;
+    public fcf(float f) {
+        d(f);
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        VideoPlayerHolderBase videoPlayerHolderBase = this.b;
-        switch (b) {
-            case 0:
-                VideoPlayerHolderBase.k(videoPlayerHolderBase);
-                return;
-            case 1:
-                VideoPlayerHolderBase.j(videoPlayerHolderBase);
-                return;
-            case 2:
-                VideoPlayerHolderBase.h(videoPlayerHolderBase);
-                return;
-            case 3:
-                VideoPlayerHolderBase.g(videoPlayerHolderBase);
-                return;
-            case 4:
-                VideoPlayerHolderBase.a(videoPlayerHolderBase);
-                return;
-            default:
-                VideoPlayerHolderBase.f(videoPlayerHolderBase);
-                return;
+    public final boolean a(float f) {
+        float f2 = this.b;
+        float z = sh4.z(this.c, f2, f, f2);
+        if (this.a != z) {
+            this.a = z;
+            return true;
         }
+        return false;
+    }
+
+    public final boolean b(float f) {
+        if (this.c != f) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void c(boolean z) {
+        if (z) {
+            float f = this.c;
+            this.a = f;
+            this.b = f;
+            return;
+        }
+        this.b = this.a;
+    }
+
+    public final void d(float f) {
+        this.b = f;
+        this.c = f;
+        this.a = f;
     }
 }

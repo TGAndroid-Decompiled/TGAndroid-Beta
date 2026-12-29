@@ -1,17 +1,28 @@
 package defpackage;
-public final class i6h implements mz7 {
-    public static final i6h a = new Object();
 
-    static {
-        fhg.l(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, new ilg(1)), 2)), 3)));
+import java.lang.ref.WeakReference;
+public final class i6h extends WeakReference {
+    public final int a;
+
+    public i6h(Exception exc) {
+        super(exc, null);
+        this.a = System.identityHashCode(exc);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
+    public final boolean equals(Object obj) {
+        if (obj != null && obj.getClass() == i6h.class) {
+            if (this == obj) {
+                return true;
+            }
+            i6h i6hVar = (i6h) obj;
+            if (this.a == i6hVar.a && get() == i6hVar.get()) {
+                return true;
+            }
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a;
     }
 }

@@ -2,23 +2,25 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-public final class nyc extends zsc {
-    public TLRPC.TL_theme theme;
+public final class nyc extends rvc {
+    public int id;
+    public long random_id;
 
     @Override
     public final String getName() {
-        return "updateTheme";
+        return "updateMessageID";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.theme = TLRPC.Theme.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.id = inputSerializedData.readInt32(z);
+        this.random_id = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2112423005);
-        this.theme.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(1318109142);
+        outputSerializedData.writeInt32(this.id);
+        outputSerializedData.writeInt64(this.random_id);
     }
 }

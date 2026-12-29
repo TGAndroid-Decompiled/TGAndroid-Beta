@@ -1,18 +1,18 @@
 package defpackage;
 
-import org.telegram.messenger.voip.OrientationHelper;
-public final class bie extends OrientationHelper {
-    public final die a;
+import java.io.File;
+public final class bie {
+    public final File a;
+    public long b;
+    public long c;
+    public boolean d;
+    public boolean e;
+    public g6c f;
+    public b6c g;
+    public byte[] h;
+    public byte[] i;
 
-    public bie(die dieVar) {
-        this.a = dieVar;
-    }
-
-    @Override
-    public final void onOrientationUpdate(int i) {
-        die dieVar = this.a;
-        if (!dieVar.x) {
-            dieVar.f();
-        }
+    public bie(File file) {
+        this.a = file;
     }
 }

@@ -1,117 +1,167 @@
 package defpackage;
 
+import android.content.res.Resources;
+import android.graphics.Bitmap;
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.IBinder;
-import android.os.Message;
-import android.support.v4.media.MediaDescriptionCompat;
 import android.support.v4.media.MediaMetadataCompat;
-import android.support.v4.media.session.PlaybackStateCompat;
-public final class d17 implements IBinder.DeathRecipient {
-    public final ev6 a = new ev6(this);
-    public ad3 b;
-    public fv6 c;
-    public final byte d;
-    public final pq e;
+import android.text.TextUtils;
+import android.util.Log;
+import java.util.Arrays;
+import java.util.MissingFormatArgumentException;
+import org.json.JSONArray;
+import org.json.JSONException;
+public final class d17 {
+    public final Bundle a;
 
-    public d17(pq pqVar, byte b) {
-        this.d = b;
-        this.e = pqVar;
+    public d17(MediaMetadataCompat mediaMetadataCompat) {
+        Bundle bundle = new Bundle(mediaMetadataCompat.a);
+        this.a = bundle;
+        d57.D(bundle);
     }
 
-    public final void a(MediaMetadataCompat mediaMetadataCompat) {
-        byte b = this.d;
-        MediaDescriptionCompat mediaDescriptionCompat = null;
-        pq pqVar = this.e;
-        switch (b) {
-            case 0:
-                g17 g17Var = (g17) pqVar;
-                if (mediaMetadataCompat != null) {
-                    mediaDescriptionCompat = mediaMetadataCompat.a();
-                }
-                g17Var.p0 = mediaDescriptionCompat;
-                g17Var.r();
-                g17Var.q(false);
-                return;
-            default:
-                b27 b27Var = (b27) pqVar;
-                if (mediaMetadataCompat != null) {
-                    mediaDescriptionCompat = mediaMetadataCompat.a();
-                }
-                b27Var.f0 = mediaDescriptionCompat;
-                b27Var.f();
-                b27Var.k();
-                return;
+    public static boolean f(Bundle bundle) {
+        if (!"1".equals(bundle.getString("gcm.n.e")) && !"1".equals(bundle.getString("gcm.n.e".replace("gcm.n.", "gcm.notification.")))) {
+            return false;
         }
+        return true;
     }
 
-    public final void b(PlaybackStateCompat playbackStateCompat) {
-        switch (this.d) {
-            case 0:
-                g17 g17Var = (g17) this.e;
-                g17Var.o0 = playbackStateCompat;
-                g17Var.q(false);
-                return;
-            default:
-                return;
+    public static String k(String str) {
+        if (str.startsWith("gcm.n.")) {
+            return str.substring(6);
         }
+        return str;
     }
 
-    @Override
-    public final void binderDied() {
-        e(8, null, null);
-    }
-
-    public final void d() {
-        byte b = this.d;
-        pq pqVar = this.e;
-        switch (b) {
-            case 0:
-                g17 g17Var = (g17) pqVar;
-                jf4 jf4Var = g17Var.m0;
-                if (jf4Var != null) {
-                    jf4Var.V(g17Var.n0);
-                    g17Var.m0 = null;
-                    return;
-                }
-                return;
-            default:
-                b27 b27Var = (b27) pqVar;
-                jf4 jf4Var2 = b27Var.d0;
-                if (jf4Var2 != null) {
-                    jf4Var2.V(b27Var.e0);
-                    b27Var.d0 = null;
-                    return;
-                }
-                return;
+    public final boolean a(String str) {
+        String e = e(str);
+        if (!"1".equals(e) && !Boolean.parseBoolean(e)) {
+            return false;
         }
+        return true;
     }
 
-    public final void e(int i, Object obj, Bundle bundle) {
-        ad3 ad3Var = this.b;
-        if (ad3Var != null) {
-            Message obtainMessage = ad3Var.obtainMessage(i, obj);
-            obtainMessage.setData(bundle);
-            obtainMessage.sendToTarget();
-        }
-    }
-
-    public final void f(Handler handler) {
-        if (handler == null) {
-            ad3 ad3Var = this.b;
-            if (ad3Var != null) {
-                ad3Var.b = false;
-                ad3Var.removeCallbacksAndMessages(null);
-                this.b = null;
-                return;
+    public final Integer b(String str) {
+        String e = e(str);
+        if (!TextUtils.isEmpty(e)) {
+            try {
+                return Integer.valueOf(Integer.parseInt(e));
+            } catch (NumberFormatException unused) {
+                Log.w("NotificationParams", "Couldn't parse value of " + k(str) + "(" + e + ") into an int");
+                return null;
             }
-            return;
         }
-        ad3 ad3Var2 = new ad3(this, handler.getLooper());
-        this.b = ad3Var2;
-        ad3Var2.b = true;
+        return null;
     }
 
-    public final void c(PlaybackStateCompat playbackStateCompat) {
+    public final JSONArray c(String str) {
+        String e = e(str);
+        if (!TextUtils.isEmpty(e)) {
+            try {
+                return new JSONArray(e);
+            } catch (JSONException unused) {
+                Log.w("NotificationParams", "Malformed JSON for key " + k(str) + ": " + e + ", falling back to default");
+                return null;
+            }
+        }
+        return null;
+    }
+
+    public final String d(Resources resources, String str, String str2) {
+        String[] strArr;
+        String e = e(str2);
+        if (!TextUtils.isEmpty(e)) {
+            return e;
+        }
+        String e2 = e(str2.concat("_loc_key"));
+        if (TextUtils.isEmpty(e2)) {
+            return null;
+        }
+        int identifier = resources.getIdentifier(e2, "string", str);
+        if (identifier == 0) {
+            Log.w("NotificationParams", k(str2.concat("_loc_key")) + " resource not found: " + str2 + " Default value will be used.");
+            return null;
+        }
+        JSONArray c = c(str2.concat("_loc_args"));
+        if (c == null) {
+            strArr = null;
+        } else {
+            int length = c.length();
+            strArr = new String[length];
+            for (int i = 0; i < length; i++) {
+                strArr[i] = c.optString(i);
+            }
+        }
+        if (strArr == null) {
+            return resources.getString(identifier);
+        }
+        try {
+            return resources.getString(identifier, strArr);
+        } catch (MissingFormatArgumentException e3) {
+            Log.w("NotificationParams", "Missing format argument for " + k(str2) + ": " + Arrays.toString(strArr) + " Default value will be used.", e3);
+            return null;
+        }
+    }
+
+    public final String e(String str) {
+        String replace;
+        Bundle bundle = this.a;
+        if (!bundle.containsKey(str) && str.startsWith("gcm.n.")) {
+            if (!str.startsWith("gcm.n.")) {
+                replace = str;
+            } else {
+                replace = str.replace("gcm.n.", "gcm.notification.");
+            }
+            if (bundle.containsKey(replace)) {
+                str = replace;
+            }
+        }
+        return bundle.getString(str);
+    }
+
+    public final Bundle g() {
+        Bundle bundle = this.a;
+        Bundle bundle2 = new Bundle(bundle);
+        for (String str : bundle.keySet()) {
+            if (!str.startsWith("google.c.a.") && !str.equals("from")) {
+                bundle2.remove(str);
+            }
+        }
+        return bundle2;
+    }
+
+    public final void h(String str, Bitmap bitmap) {
+        bu buVar = MediaMetadataCompat.d;
+        if (buVar.containsKey(str) && ((Integer) buVar.get(str)).intValue() != 2) {
+            ej6.j(zt6.o("The ", str, " key cannot be used to put a Bitmap"));
+        } else {
+            this.a.putParcelable(str, bitmap);
+        }
+    }
+
+    public final void i(long j) {
+        bu buVar = MediaMetadataCompat.d;
+        if (buVar.containsKey("android.media.metadata.DURATION") && ((Integer) buVar.get("android.media.metadata.DURATION")).intValue() != 0) {
+            ej6.j("The android.media.metadata.DURATION key cannot be used to put a long");
+        } else {
+            this.a.putLong("android.media.metadata.DURATION", j);
+        }
+    }
+
+    public final void j(String str, String str2) {
+        bu buVar = MediaMetadataCompat.d;
+        if (buVar.containsKey(str) && ((Integer) buVar.get(str)).intValue() != 1) {
+            ej6.j(zt6.o("The ", str, " key cannot be used to put a String"));
+        } else {
+            this.a.putCharSequence(str, str2);
+        }
+    }
+
+    public d17() {
+        this.a = new Bundle();
+    }
+
+    public d17(Bundle bundle) {
+        this.a = new Bundle(bundle);
     }
 }

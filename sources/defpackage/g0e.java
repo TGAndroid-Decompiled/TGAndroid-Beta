@@ -5,27 +5,21 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class g0e extends TLMethod {
-    public int flags;
-    public int msg_id;
-    public p5c peer;
+    public long hash;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return wdd.a(inputSerializedData, i, z);
+        return csb.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.getSponsoredMessages";
+        return "messages.getAttachMenuBots";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1030547536);
-        outputSerializedData.writeInt32(this.flags);
-        this.peer.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.msg_id);
-        }
+        outputSerializedData.writeInt32(385663691);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

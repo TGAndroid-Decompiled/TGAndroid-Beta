@@ -1,14 +1,4 @@
 package defpackage;
-
-import java.util.LinkedHashMap;
-public final class qef {
-    public final LinkedHashMap a = new LinkedHashMap();
-
-    public final void a() {
-        LinkedHashMap linkedHashMap = this.a;
-        for (kef kefVar : linkedHashMap.values()) {
-            kefVar.a();
-        }
-        linkedHashMap.clear();
-    }
+public interface qef {
+    public static final gj9 a = fv5.u(new Object());
 }

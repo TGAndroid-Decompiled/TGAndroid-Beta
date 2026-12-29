@@ -1,133 +1,65 @@
 package defpackage;
 
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class qie extends Drawable {
-    public final byte a = 1;
-    public final int b;
-    public final int c;
-    public Object d;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.ui.Components.CheckBoxSquare;
+public final class qie extends FrameLayout {
+    public TextView a;
+    public CheckBoxSquare b;
+    public boolean c;
 
-    public qie(int i, int i2, int i3) {
-        this.b = i;
-        this.c = i3;
-        Paint paint = new Paint(1);
-        this.d = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(i);
-        paint.setColor(i2);
+    public final void a(String str, boolean z, boolean z2) {
+        this.a.setText(str);
+        this.b.a(z, false);
+        this.c = z2;
+        setWillNotDraw(!z2);
     }
 
     @Override
-    public final void draw(Canvas canvas) {
+    public final void invalidate() {
+        super.invalidate();
+        this.b.invalidate();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float M;
         int i;
-        float f;
-        byte b = this.a;
-        int i2 = this.c;
-        switch (b) {
-            case 0:
-                Rect bounds = getBounds();
-                canvas.drawCircle(bounds.centerX(), bounds.centerY(), i2 / 2.0f, (Paint) this.d);
-                return;
-            default:
-                Rect bounds2 = getBounds();
-                int i3 = this.b;
-                if (i3 == 7) {
-                    RectF rectF = (RectF) this.d;
-                    if (rectF == null) {
-                        rectF = new RectF();
-                        this.d = rectF;
-                    }
-                    rectF.set(bounds2);
-                    if (i2 <= 0) {
-                        f = nm.M(6.0f);
-                    } else {
-                        f = i2;
-                    }
-                    canvas.drawRoundRect((RectF) this.d, f, f, aje.z);
-                    return;
-                }
-                if (i3 != 1 && i3 != 6) {
-                    if (i3 == 3) {
-                        i = Math.max(bounds2.width(), bounds2.height()) / 2;
-                    } else {
-                        i = (int) Math.ceil(Math.sqrt(((bounds2.top - bounds2.centerY()) * (bounds2.top - bounds2.centerY())) + ((bounds2.left - bounds2.centerX()) * (bounds2.left - bounds2.centerX()))));
-                    }
-                } else {
-                    if (i2 <= 0) {
-                        i2 = nm.M(20.0f);
-                    }
-                    i = i2;
-                }
-                canvas.drawCircle(bounds2.centerX(), bounds2.centerY(), i, aje.z);
-                return;
+        if (this.c) {
+            if (fj6.a0) {
+                M = 0.0f;
+            } else {
+                M = nm.M(20.0f);
+            }
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (fj6.a0) {
+                i = nm.M(20.0f);
+            } else {
+                i = 0;
+            }
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, yle.h0);
         }
     }
 
     @Override
-    public final int getIntrinsicHeight() {
-        switch (this.a) {
-            case 0:
-                return this.c + this.b;
-            default:
-                return super.getIntrinsicHeight();
-        }
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.CheckBox");
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setChecked(this.b.h);
     }
 
     @Override
-    public final int getIntrinsicWidth() {
-        switch (this.a) {
-            case 0:
-                return this.c + this.b;
-            default:
-                return super.getIntrinsicWidth();
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(50.0f) + (this.c ? 1 : 0), 1073741824));
     }
 
-    @Override
-    public final int getOpacity() {
-        switch (this.a) {
-            case 0:
-                return -2;
-            default:
-                return 0;
-        }
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        switch (this.a) {
-            case 0:
-                ((Paint) this.d).setAlpha(i);
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        switch (this.a) {
-            case 0:
-                ((Paint) this.d).setColorFilter(colorFilter);
-                return;
-            default:
-                return;
-        }
-    }
-
-    private final void a(int i) {
-    }
-
-    private final void b(ColorFilter colorFilter) {
-    }
-
-    public qie(int i, int i2) {
-        this.b = i;
-        this.c = i2;
+    public void setChecked(boolean z) {
+        this.b.a(z, true);
     }
 }

@@ -1,22 +1,46 @@
 package defpackage;
+public final class sfe implements bua, lc4 {
+    public final byte a;
+    public final wfe b;
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class sfe extends FrameLayout {
-    public TextView a;
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
-    }
-
-    public void setTextColor(int i) {
-        this.a.setTextColor(i);
+    public sfe(wfe wfeVar, byte b) {
+        this.a = b;
+        this.b = wfeVar;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
+    public final void G(int i, float f, float f2, mc4 mc4Var) {
+        byte b = this.a;
+        wfe wfeVar = this.b;
+        switch (b) {
+            case 1:
+                wfeVar.P0();
+                return;
+            case 2:
+                wfeVar.P0();
+                return;
+            default:
+                wfeVar.a0.setAlpha(f);
+                return;
+        }
+    }
+
+    @Override
+    public final void V(float f, int i) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final int b() {
+        return this.b.e0;
+    }
+
+    private final void a(float f, int i) {
+    }
+
+    private final void c(float f, int i) {
+    }
+
+    private final void d(float f, int i) {
     }
 }

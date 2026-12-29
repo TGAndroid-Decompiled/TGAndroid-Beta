@@ -5,21 +5,21 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class p7e extends TLMethod {
-    public int msg_id;
+    public int offer_msg_id;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
+        return mid.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "phone.declineConferenceCallInvite";
+        return "payments.cancelStarGiftOnchainOffer";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1011325297);
-        outputSerializedData.writeInt32(this.msg_id);
+        outputSerializedData.writeInt32(470989500);
+        outputSerializedData.writeInt32(this.offer_msg_id);
     }
 }

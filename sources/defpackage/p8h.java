@@ -1,5 +1,17 @@
 package defpackage;
+public final class p8h implements s08 {
+    public static final p8h a = new Object();
 
-import java.util.RandomAccess;
-public abstract class p8h extends fug implements RandomAccess {
+    static {
+        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

@@ -1,43 +1,38 @@
 package defpackage;
-public final class ot3 implements Runnable {
-    public final byte a;
-    public final ut3 b;
 
-    public ot3(ut3 ut3Var, byte b) {
-        this.a = b;
-        this.b = ut3Var;
+import android.content.Context;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.ui.Components.Premium.LimitPreviewView;
+public final class ot3 extends LinearLayout {
+    public final TextView a;
+    public final TextView b;
+    public final LimitPreviewView c;
+
+    public ot3(Context context, ule uleVar) {
+        super(context);
+        setOrientation(1);
+        setPadding(nm.M(6.0f), 0, nm.M(6.0f), 0);
+        TextView textView = new TextView(context);
+        this.a = textView;
+        eu2.t(textView, 1, 15.0f);
+        ane.X(textView, yle.A6, uleVar);
+        addView(textView, euh.q(-1, -2, 0.0f, 0, 16, 0, 16, 0));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        ane.X(textView2, yle.s6, uleVar);
+        textView2.setTextSize(1, 14.0f);
+        addView(textView2, euh.q(-1, -2, 0.0f, 0, 16, 1, 16, 0));
+        LimitPreviewView limitPreviewView = new LimitPreviewView(context, 0, 10, 20, uleVar);
+        this.c = limitPreviewView;
+        addView(limitPreviewView, euh.q(-1, -2, 0.0f, 0, 0, 8, 0, 21));
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        ut3 ut3Var = this.b;
-        switch (b) {
-            case 0:
-                ut3Var.b();
-                return;
-            case 1:
-                ut3Var.e = false;
-                rt3 rt3Var = ut3Var.s;
-                if (rt3Var != null) {
-                    rt3Var.a(true);
-                    ut3Var.s = null;
-                }
-                tt3 tt3Var = ut3Var.n;
-                if (tt3Var != null) {
-                    tt3Var.a();
-                }
-                ut3Var.c = false;
-                ut3Var.d();
-                return;
-            default:
-                if (ut3Var.c && ut3Var.r != null) {
-                    ut3Var.n.b(2131624012, 3500, ki6.N0("VideoConvertFail"));
-                    ut3Var.c = false;
-                    ut3Var.d();
-                    return;
-                }
-                return;
-        }
+    public final void a(nt3 nt3Var) {
+        this.a.setText(nt3Var.a);
+        this.b.setText(nt3Var.b);
+        LimitPreviewView limitPreviewView = this.c;
+        limitPreviewView.w.setText(String.format("%d", Integer.valueOf(nt3Var.d)));
+        limitPreviewView.x.setText(String.format("%d", Integer.valueOf(nt3Var.c)));
     }
 }

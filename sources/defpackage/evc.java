@@ -1,31 +1,24 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
-public final class evc extends zsc {
-    public ArrayList<q0c> folder_peers;
-    public int pts;
-    public int pts_count;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public abstract class evc extends TLObject {
+    public ukc completed_by;
+    public int date;
+    public int id;
 
-    @Override
-    public final String getName() {
-        return "updateFolderPeers";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.folder_peers = Vector.deserialize(inputSerializedData, new vsc((byte) 1), z);
-        this.pts = inputSerializedData.readInt32(z);
-        this.pts_count = inputSerializedData.readInt32(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(422972864);
-        Vector.serialize(outputSerializedData, this.folder_peers);
-        outputSerializedData.writeInt32(this.pts);
-        outputSerializedData.writeInt32(this.pts_count);
+    public static evc TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != 572241380) {
+            if (i != 1287725239) {
+                tLObject = null;
+            } else {
+                tLObject = new TLRPC.TL_todoCompletion_layer216();
+            }
+        } else {
+            tLObject = new TLObject();
+        }
+        return (evc) TLObject.TLdeserialize("TodoCompletion", tLObject, inputSerializedData, i, z);
     }
 }

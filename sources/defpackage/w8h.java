@@ -1,26 +1,17 @@
 package defpackage;
-public final class w8h extends y5h {
-    public final transient Object[] r;
-    public final transient boolean s;
-    public final transient int w;
+public final class w8h implements s08 {
+    public static final w8h a = new Object();
 
-    public w8h(int i, int i2, Object[] objArr) {
-        super((byte) 5);
-        this.r = objArr;
-        this.s = i;
-        this.w = i2;
+    static {
+        zkg.l(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, new cpg(1)), 2)));
     }
 
     @Override
-    public final Object get(int i) {
-        t5i.a(i, this.w);
-        Object obj = this.r[(i << 1) + (this.s ? 1 : 0)];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override
-    public final int size() {
-        return this.w;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

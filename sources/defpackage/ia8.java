@@ -1,57 +1,37 @@
 package defpackage;
 
-import android.graphics.Path;
-import java.util.ArrayList;
-public final class ia8 {
-    private Path a = new Path();
-    public float b = -1.0f;
-    public final ArrayList c = new ArrayList();
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class ia8 implements RequestDelegate {
+    public final byte a;
+    public final mb8 b;
 
-    public final void a(String str, float f) {
-        try {
-            ?? obj = new Object();
-            obj.a = new ArrayList();
-            obj.b = f * 1.0f;
-            String[] split = str.split(" ");
-            int i = 0;
-            while (i < split.length) {
-                char charAt = split[i].charAt(0);
-                if (charAt != 'C') {
-                    if (charAt != 'L') {
-                        if (charAt == 'M') {
-                            ?? obj2 = new Object();
-                            obj2.a = (Float.parseFloat(split[i + 1]) - 26.0f) * 0.293f;
-                            i += 2;
-                            obj2.b = (Float.parseFloat(split[i]) - 28.0f) * 0.293f;
-                            obj.a.add(obj2);
-                        }
-                    } else {
-                        ?? obj3 = new Object();
-                        obj3.a = (Float.parseFloat(split[i + 1]) - 26.0f) * 0.293f;
-                        i += 2;
-                        obj3.b = (Float.parseFloat(split[i]) - 28.0f) * 0.293f;
-                        obj.a.add(obj3);
-                    }
-                } else {
-                    ?? obj4 = new Object();
-                    obj4.c = (Float.parseFloat(split[i + 1]) - 26.0f) * 0.293f;
-                    obj4.d = (Float.parseFloat(split[i + 2]) - 28.0f) * 0.293f;
-                    obj4.e = (Float.parseFloat(split[i + 3]) - 26.0f) * 0.293f;
-                    obj4.f = (Float.parseFloat(split[i + 4]) - 28.0f) * 0.293f;
-                    obj4.a = (Float.parseFloat(split[i + 5]) - 26.0f) * 0.293f;
-                    i += 6;
-                    obj4.b = (Float.parseFloat(split[i]) - 28.0f) * 0.293f;
-                    obj.a.add(obj4);
-                }
-                i++;
-            }
-            this.c.add(obj);
-        } catch (Exception e) {
-            tg4.g(e, true);
-        }
+    public ia8(mb8 mb8Var, byte b) {
+        this.a = b;
+        this.b = mb8Var;
     }
 
-    public final void b(android.graphics.Canvas r20, android.graphics.Paint r21, float r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ia8.b(android.graphics.Canvas, android.graphics.Paint, float):void");
+    @Override
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        mb8 mb8Var = this.b;
+        switch (b) {
+            case 0:
+                mb8Var.getClass();
+                nm.h3(new s28(mb8Var, tL_error, tLObject, (byte) 4));
+                return;
+            case 1:
+                mb8Var.getClass();
+                nm.h3(new lv7(mb8Var, tL_error, (byte) 27));
+                return;
+            case 2:
+                mb8Var.getClass();
+                nm.h3(new ea8(mb8Var, (byte) 4));
+                return;
+            default:
+                nm.h3(new lv7(mb8Var, tLObject, (byte) 26));
+                return;
+        }
     }
 }

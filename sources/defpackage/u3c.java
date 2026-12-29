@@ -1,43 +1,55 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class u3c extends q3c {
-    public h4c call;
+public abstract class u3c extends TLObject {
+    public String about;
+    public int active_date;
+    public float amplitude;
+    public boolean can_self_unmute;
+    public int date;
     public int flags;
-    public int scale;
-    public long time_ms;
-    public int video_channel;
-    public int video_quality;
+    public int hasCameraFrame;
+    public int hasPresentationFrame;
+    public boolean hasVoice;
+    public boolean hasVoiceDelayed;
+    public boolean just_joined;
+    public long lastActiveDate;
+    public long lastRaiseHandDate;
+    public long lastSpeakTime;
+    public int lastTypingDate;
+    public long lastVisibleDate;
+    public long lastVoiceUpdateTime;
+    public boolean left;
+    public boolean min;
+    public boolean muted;
+    public boolean muted_by_you;
+    public long paid_stars_total;
+    public ukc peer;
+    public v3c presentation;
+    public String presentationEndpoint;
+    public long raise_hand_rating;
+    public boolean self;
+    public int source;
+    public boolean versioned;
+    public v3c video;
+    public String videoEndpoint;
+    public int videoIndex;
+    public boolean video_joined;
+    public int volume;
+    public boolean volume_by_admin;
 
-    @Override
-    public final String getName() {
-        return "inputGroupCallStream";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.call = h4c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.time_ms = inputSerializedData.readInt64(z);
-        this.scale = inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.video_channel = inputSerializedData.readInt32(z);
-            this.video_quality = inputSerializedData.readInt32(z);
+    public static u3c a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -341428482) {
+            if (i != 708691884) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            tLObject = new TLObject();
         }
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(93890858);
-        outputSerializedData.writeInt32(this.flags);
-        this.call.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt64(this.time_ms);
-        outputSerializedData.writeInt32(this.scale);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.video_channel);
-            outputSerializedData.writeInt32(this.video_quality);
-        }
+        return (u3c) TLObject.TLdeserialize("GroupCallParticipant", tLObject, inputSerializedData, i, z);
     }
 }

@@ -1,14 +1,24 @@
 package defpackage;
 
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class brc extends vqc {
+public class brc extends lqc {
+    public static final int constructor = -212740181;
+    public int progress;
+
     @Override
-    public final String getName() {
-        return "starsTransactionPeerPlayMarket";
+    public String getName() {
+        return "sendMessageUploadAudioAction";
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2069236235);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.progress = inputSerializedData.readInt32(z);
+    }
+
+    @Override
+    public void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-212740181);
+        outputSerializedData.writeInt32(this.progress);
     }
 }

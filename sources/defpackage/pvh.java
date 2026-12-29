@@ -1,13 +1,17 @@
 package defpackage;
+public final class pvh implements s08 {
+    public static final pvh a = new Object();
 
-import android.content.Context;
-import android.content.SharedPreferences;
-public abstract class pvh {
-    public static SharedPreferences a(Context context) {
-        Context applicationContext = context.getApplicationContext();
-        if (applicationContext != null) {
-            context = applicationContext;
+    static {
+        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)), 4)), 5)), 6)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
         }
-        return context.getSharedPreferences("com.google.firebase.messaging", 0);
+        throw new ClassCastException();
     }
 }

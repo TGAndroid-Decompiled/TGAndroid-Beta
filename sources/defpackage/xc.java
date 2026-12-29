@@ -13,7 +13,7 @@ import android.widget.TextView;
 import java.util.ArrayList;
 public final class xc extends LinearLayout {
     public final wc a;
-    public final kf9 b;
+    public final ch9 b;
     public final vc c;
     public final View d;
     public final View e;
@@ -35,26 +35,26 @@ public final class xc extends LinearLayout {
         this.w = bdVar;
         this.r = -1;
         setOrientation(1);
-        int i6 = aje.y8;
-        wie wieVar = bdVar.d;
-        int u0 = aje.u0(i6, wieVar);
-        int q1 = aje.q1(0.5f, u0);
+        int i6 = yle.y8;
+        ule uleVar = bdVar.d;
+        int u0 = yle.u0(i6, uleVar);
+        int q1 = yle.q1(0.5f, u0);
         FrameLayout frameLayout = new FrameLayout(context);
-        ImageView l = rh4.l(context, 2131232769);
+        ImageView l = sh4.l(context, 2131232769);
         l.setScaleType(ImageView.ScaleType.CENTER);
         l.setColorFilter(new PorterDuffColorFilter(q1, PorterDuff.Mode.SRC_IN));
-        if (ki6.a0) {
+        if (fj6.a0) {
             i = 5;
         } else {
             i = 3;
         }
-        frameLayout.addView(l, nqh.d(24, 24.0f, i | 16, 14.0f, 0.0f, 14.0f, 0.0f));
+        frameLayout.addView(l, euh.d(24, 24.0f, i | 16, 14.0f, 0.0f, 14.0f, 0.0f));
         wc wcVar = new wc(context, (byte) 0);
         this.a = wcVar;
         wcVar.setTextSize(1, 16.0f);
         wcVar.setTextColor(u0);
         wcVar.setHintTextColor(q1);
-        wcVar.setCursorColor(aje.u0(aje.xi, wieVar));
+        wcVar.setCursorColor(yle.u0(yle.xi, uleVar));
         wcVar.setCursorSize(nm.M(18.0f));
         wcVar.setCursorWidth(1.5f);
         wcVar.setBackground(null);
@@ -62,8 +62,8 @@ public final class xc extends LinearLayout {
         wcVar.setSingleLine();
         wcVar.setInputType(524289);
         wcVar.setImeOptions(268435459);
-        wcVar.setHint(ki6.M0(2131754272, null));
-        if (ki6.a0) {
+        wcVar.setHint(fj6.M0(2131754272, null));
+        if (fj6.a0) {
             i2 = 5;
         } else {
             i2 = 3;
@@ -71,33 +71,33 @@ public final class xc extends LinearLayout {
         wcVar.setGravity(i2 | 16);
         wcVar.setOnEditorActionListener(new s6(this, (byte) 1));
         wcVar.addTextChangedListener(new u(this, (byte) 3));
-        frameLayout.addView(wcVar, nqh.d(-1, -1.0f, 119, 52.0f, 0.0f, 16.0f, 0.0f));
-        addView(frameLayout, nqh.o(-1, 48));
+        frameLayout.addView(wcVar, euh.d(-1, -1.0f, 119, 52.0f, 0.0f, 16.0f, 0.0f));
+        addView(frameLayout, euh.o(-1, 48));
         View view = new View(context);
         this.d = view;
-        view.setBackgroundColor(aje.q1(0.1f, u0));
+        view.setBackgroundColor(yle.q1(0.1f, u0));
         addView(view, new LinearLayout.LayoutParams(-1, Math.max(1, nm.M(0.5f))));
-        kf9 kf9Var = new kf9(context, wieVar);
-        this.b = kf9Var;
-        kf9Var.setLayoutManager(new tb6());
+        ch9 ch9Var = new ch9(context, uleVar);
+        this.b = ch9Var;
+        ch9Var.setLayoutManager(new xb6());
         vc vcVar = new vc(bdVar, (byte) 0);
         this.c = vcVar;
-        kf9Var.setAdapter(vcVar);
-        kf9Var.setVerticalScrollBarEnabled(false);
-        kf9Var.setOverScrollMode(2);
-        kf9Var.setItemAnimator(null);
-        kf9Var.setClipToPadding(false);
-        kf9Var.setPadding(0, nm.M(2.0f), 0, nm.M(2.0f));
-        kf9Var.setSelectorDrawableColor(aje.q1(0.06f, u0));
-        kf9Var.setOnItemClickListener(new t(this, (byte) 3));
-        kf9Var.l(new x(this, (byte) 2));
-        addView(kf9Var, nqh.o(-1, 0));
+        ch9Var.setAdapter(vcVar);
+        ch9Var.setVerticalScrollBarEnabled(false);
+        ch9Var.setOverScrollMode(2);
+        ch9Var.setItemAnimator(null);
+        ch9Var.setClipToPadding(false);
+        ch9Var.setPadding(0, nm.M(2.0f), 0, nm.M(2.0f));
+        ch9Var.setSelectorDrawableColor(yle.q1(0.06f, u0));
+        ch9Var.setOnItemClickListener(new t(this, (byte) 3));
+        ch9Var.l(new x(this, (byte) 2));
+        addView(ch9Var, euh.o(-1, 0));
         View view2 = new View(context);
         this.e = view2;
-        if (wieVar != null) {
-            o = wieVar.a();
+        if (uleVar != null) {
+            o = uleVar.a();
         } else {
-            o = aje.I.o();
+            o = yle.I.o();
         }
         if (o) {
             i3 = 1023410176;
@@ -105,7 +105,7 @@ public final class xc extends LinearLayout {
             i3 = 251658240;
         }
         view2.setBackgroundColor(i3);
-        addView(view2, nqh.k(0.0f, 4.0f, 0.0f, 0.0f, -1, 8));
+        addView(view2, euh.k(0.0f, 4.0f, 0.0f, 0.0f, -1, 8));
         LinearLayout linearLayout = new LinearLayout(context);
         this.f = linearLayout;
         linearLayout.setOrientation(1);
@@ -114,39 +114,39 @@ public final class xc extends LinearLayout {
         TextView textView = new TextView(context);
         textView.setTextSize(1, 15.0f);
         textView.setTextColor(u0);
-        textView.setText(ki6.M0(2131754280, null));
-        if (ki6.a0) {
+        textView.setText(fj6.M0(2131754280, null));
+        if (fj6.a0) {
             i4 = 5;
         } else {
             i4 = 3;
         }
-        frameLayout2.addView(textView, nqh.e(-2, -2, i4 | 16));
+        frameLayout2.addView(textView, euh.e(-2, -2, i4 | 16));
         vo voVar = new vo(context, false, true, true);
         this.h = voVar;
         voVar.setTextSize(nm.M(15.0f));
         voVar.setTextColor(u0);
-        if (ki6.a0) {
+        if (fj6.a0) {
             i5 = 3;
         } else {
             i5 = 5;
         }
         voVar.setGravity(i5);
-        voVar.b(0.6f, 240L, h63.h);
-        frameLayout2.addView(voVar, nqh.e(120, 20, (ki6.a0 ? 3 : 5) | 16));
-        linearLayout.addView(frameLayout2, nqh.o(-1, 20));
-        sc scVar = new sc(context, wieVar);
+        voVar.b(0.6f, 240L, i63.h);
+        frameLayout2.addView(voVar, euh.e(120, 20, (fj6.a0 ? 3 : 5) | 16));
+        linearLayout.addView(frameLayout2, euh.o(-1, 20));
+        sc scVar = new sc(context, uleVar);
         this.n = scVar;
         scVar.setListener(new l0(this, (byte) 9));
-        linearLayout.addView(scVar, nqh.k(-14.0f, -4.0f, -14.0f, -14.0f, -1, 56));
+        linearLayout.addView(scVar, euh.k(-14.0f, -4.0f, -14.0f, -14.0f, -1, 56));
         linearLayout.setClipChildren(false);
         linearLayout.setClipToPadding(false);
-        addView(linearLayout, nqh.o(-1, 84));
+        addView(linearLayout, euh.o(-1, 84));
     }
 
     public final void a() {
-        tb6 tb6Var;
+        xb6 xb6Var;
         bd bdVar = this.w;
-        if (!bdVar.N && !bdVar.M && (tb6Var = (tb6) this.b.getLayoutManager()) != null && tb6Var.M0() >= this.c.b() - 4) {
+        if (!bdVar.N && !bdVar.M && (xb6Var = (xb6) this.b.getLayoutManager()) != null && xb6Var.M0() >= this.c.b() - 4) {
             bdVar.o(false);
         }
     }
@@ -190,16 +190,16 @@ public final class xc extends LinearLayout {
         }
         switch (c) {
             case 0:
-                M0 = ki6.M0(2131754279, null);
+                M0 = fj6.M0(2131754279, null);
                 break;
             case 1:
-                M0 = ki6.M0(2131754278, null);
+                M0 = fj6.M0(2131754278, null);
                 break;
             case 2:
-                M0 = ki6.M0(2131754275, null);
+                M0 = fj6.M0(2131754275, null);
                 break;
             default:
-                M0 = ki6.M0(2131754277, null);
+                M0 = fj6.M0(2131754277, null);
                 break;
         }
         if (z && isAttachedToWindow()) {
@@ -220,20 +220,20 @@ public final class xc extends LinearLayout {
             z = false;
         }
         if (z) {
-            arrayList2.add(new yc(3, null, ki6.M0(2131754269, null)));
+            arrayList2.add(new yc(3, null, fj6.M0(2131754269, null)));
             int size = arrayList.size();
             int i = 0;
             while (i < size) {
                 Object obj = arrayList.get(i);
                 i++;
-                x4d x4dVar = (x4d) obj;
-                x4d e = bd.e(x4dVar.id, bdVar.Q);
+                r7d r7dVar = (r7d) obj;
+                r7d e = bd.e(r7dVar.id, bdVar.Q);
                 if (e != null) {
-                    x4dVar = e;
+                    r7dVar = e;
                 }
-                arrayList2.add(new yc(0, x4dVar, null));
+                arrayList2.add(new yc(0, r7dVar, null));
             }
-            arrayList2.add(new yc(3, null, ki6.M0(2131754271, null)));
+            arrayList2.add(new yc(3, null, fj6.M0(2131754271, null)));
         }
         ArrayList arrayList3 = bdVar.J;
         int size2 = arrayList3.size();
@@ -242,9 +242,9 @@ public final class xc extends LinearLayout {
         while (i3 < size2) {
             Object obj2 = arrayList3.get(i3);
             i3++;
-            x4d x4dVar2 = (x4d) obj2;
-            if (!z || bd.e(x4dVar2.id, arrayList) == null) {
-                arrayList2.add(new yc(0, x4dVar2, null));
+            r7d r7dVar2 = (r7d) obj2;
+            if (!z || bd.e(r7dVar2.id, arrayList) == null) {
+                arrayList2.add(new yc(0, r7dVar2, null));
                 i2++;
             }
         }
@@ -263,9 +263,9 @@ public final class xc extends LinearLayout {
         int i;
         float f;
         bd bdVar = this.w;
-        e5d e5dVar = bdVar.y.d;
+        y7d y7dVar = bdVar.y.d;
         boolean z2 = false;
-        if (e5dVar != null && e5dVar.effort_supported) {
+        if (y7dVar != null && y7dVar.effort_supported) {
             i = 0;
         } else {
             i = 8;
@@ -326,8 +326,8 @@ public final class xc extends LinearLayout {
         float f3 = 48.0f;
         int max = Math.max(1, nm.M(0.5f)) + nm.M(48.0f);
         bd bdVar = this.w;
-        e5d e5dVar = bdVar.y.d;
-        if (e5dVar != null && e5dVar.effort_supported) {
+        y7d y7dVar = bdVar.y.d;
+        if (y7dVar != null && y7dVar.effort_supported) {
             max += nm.M(96.0f);
         }
         if (View.MeasureSpec.getMode(i2) == 0) {
@@ -344,8 +344,8 @@ public final class xc extends LinearLayout {
                 Object obj = arrayList.get(i3);
                 i3++;
                 yc ycVar = (yc) obj;
-                x4d x4dVar = ycVar.b;
-                if (x4dVar != null) {
+                r7d r7dVar = ycVar.b;
+                if (r7dVar != null) {
                     int size3 = View.MeasureSpec.getSize(i);
                     ad adVar = this.s;
                     if (adVar == null) {
@@ -357,15 +357,15 @@ public final class xc extends LinearLayout {
                     }
                     String str = bdVar.P;
                     if (str == null) {
-                        e5d e5dVar2 = bdVar.y.d;
-                        if (e5dVar2 != null) {
-                            str = e5dVar2.model;
+                        y7d y7dVar2 = bdVar.y.d;
+                        if (y7dVar2 != null) {
+                            str = y7dVar2.model;
                         } else {
                             str = null;
                         }
                     }
                     f = 55.0f;
-                    adVar.a(x4dVar, TextUtils.equals(x4dVar.id, str));
+                    adVar.a(r7dVar, TextUtils.equals(r7dVar.id, str));
                     this.s.measure(View.MeasureSpec.makeMeasureSpec(size3, 1073741824), 0);
                     M = this.s.getMeasuredHeight();
                 } else {

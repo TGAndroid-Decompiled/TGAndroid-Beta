@@ -1,117 +1,96 @@
 package defpackage;
 
-import android.net.Uri;
-import java.io.IOException;
-import java.net.DatagramPacket;
-import java.net.DatagramSocket;
-import java.net.InetAddress;
-import java.net.InetSocketAddress;
-import java.net.MulticastSocket;
-import java.net.SocketTimeoutException;
-public final class m3f extends qh0 {
-    public final byte[] a;
-    public final DatagramPacket b;
-    public Uri c;
-    public DatagramSocket d;
-    public MulticastSocket e;
-    public InetAddress f;
-    public boolean h;
-    public int n;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+public final class m3f implements gi6 {
+    public final boolean[] a;
+    public final boolean b;
+    public final dc7 c;
+    public final String d;
+    public final int[] e;
+    public final String f;
+    public final boolean g;
+    public final xma h;
+    public final qz6 i;
+    public final boolean j;
+    public final x3f k;
 
-    public m3f() {
-        super(true);
-        byte[] bArr = new byte[2000];
-        this.a = bArr;
-        this.b = new DatagramPacket(bArr, 0, 2000);
+    public m3f(x3f x3fVar, boolean[] zArr, boolean z, dc7 dc7Var, String str, int[] iArr, String str2, boolean z2, xma xmaVar, qz6 qz6Var, boolean z3) {
+        this.k = x3fVar;
+        this.a = zArr;
+        this.b = z;
+        this.c = dc7Var;
+        this.d = str;
+        this.e = iArr;
+        this.f = str2;
+        this.g = z2;
+        this.h = xmaVar;
+        this.i = qz6Var;
+        this.j = z3;
     }
 
     @Override
-    public final void close() {
-        this.c = null;
-        MulticastSocket multicastSocket = this.e;
-        if (multicastSocket != null) {
+    public final void a(ii6 ii6Var) {
+        li6 li6Var;
+        int i;
+        TLRPC.TL_textWithEntities tL_textWithEntities;
+        int i2;
+        dc7 dc7Var = this.c;
+        if (!this.a[0] && this.b) {
             try {
-                InetAddress inetAddress = this.f;
-                inetAddress.getClass();
-                multicastSocket.leaveGroup(inetAddress);
-            } catch (IOException unused) {
+                li6Var = mi6.k(ii6Var, yle.i2, dc7Var.q1());
+            } catch (Exception e) {
+                ug4.g(e, true);
+                li6Var = null;
             }
-            this.e = null;
-        }
-        DatagramSocket datagramSocket = this.d;
-        if (datagramSocket != null) {
-            datagramSocket.close();
-            this.d = null;
-        }
-        this.f = null;
-        this.n = 0;
-        if (this.h) {
-            this.h = false;
-            transferEnded();
-        }
-    }
-
-    @Override
-    public final Uri getUri() {
-        return this.c;
-    }
-
-    @Override
-    public final long open(n93 n93Var) {
-        Uri uri = n93Var.a;
-        this.c = uri;
-        String host = uri.getHost();
-        host.getClass();
-        int port = this.c.getPort();
-        transferInitializing(n93Var);
-        try {
-            this.f = InetAddress.getByName(host);
-            InetSocketAddress inetSocketAddress = new InetSocketAddress(this.f, port);
-            if (this.f.isMulticastAddress()) {
-                MulticastSocket multicastSocket = new MulticastSocket(inetSocketAddress);
-                this.e = multicastSocket;
-                multicastSocket.joinGroup(this.f);
-                this.d = this.e;
+            x3f x3fVar = this.k;
+            x3fVar.N.put(this.d, ii6Var);
+            int[] iArr = this.e;
+            if (li6Var != null && iArr[0] == li6Var.c && li6Var.d <= iArr[1] && dc7Var.k.translatedUntranslatedStart >= 0) {
+                ex7.f(x3fVar.currentAccount).k(ex7.P1, dc7Var);
+                return;
+            }
+            int i3 = -1;
+            if (li6Var == null) {
+                i = -1;
             } else {
-                this.d = new DatagramSocket(inetSocketAddress);
+                i = li6Var.c;
             }
-            this.d.setSoTimeout(8000);
-            this.h = true;
-            transferStarted(n93Var);
-            return -1L;
-        } catch (IOException e) {
-            throw new k93(e, 2001);
-        } catch (SecurityException e2) {
-            throw new k93(e2, 2006);
+            iArr[0] = i;
+            if (li6Var != null) {
+                i3 = li6Var.d;
+            }
+            iArr[1] = i3;
+            if (li6Var == null) {
+                TLRPC.TL_textWithEntities tL_textWithEntities2 = ii6Var.a;
+                i2 = ii6Var.b;
+                tL_textWithEntities = tL_textWithEntities2;
+            } else {
+                tL_textWithEntities = li6Var.a;
+                i2 = li6Var.b;
+            }
+            x3fVar.a(this.c, false, tL_textWithEntities, Math.max(0, i2), this.f, this.g, false);
         }
     }
 
     @Override
-    public final int read(byte[] bArr, int i, int i2) {
-        if (i2 == 0) {
-            return 0;
+    public final void b(TLRPC.TL_textWithEntities tL_textWithEntities) {
+        if (this.a[0]) {
+            return;
         }
-        int i3 = this.n;
-        DatagramPacket datagramPacket = this.b;
-        if (i3 == 0) {
-            try {
-                DatagramSocket datagramSocket = this.d;
-                datagramSocket.getClass();
-                datagramSocket.receive(datagramPacket);
-                int length = datagramPacket.getLength();
-                this.n = length;
-                bytesTransferred(length);
-            } catch (SocketTimeoutException e) {
-                throw new k93(e, 2002);
-            } catch (IOException e2) {
-                throw new k93(e2, 2001);
-            }
+        this.h.run();
+        x3f x3fVar = this.k;
+        HashMap hashMap = x3fVar.N;
+        String str = this.d;
+        hashMap.remove(str);
+        if (tL_textWithEntities != null && this.b) {
+            x3fVar.O.add(str);
         }
-        int length2 = datagramPacket.getLength();
-        int i4 = this.n;
-        int min = Math.min(i4, i2);
-        System.arraycopy(this.a, length2 - i4, bArr, i, min);
-        this.n -= min;
-        return min;
+        if (tL_textWithEntities == null) {
+            this.i.run();
+            ex7.e().k(ex7.Y4, 1, fj6.M0(2131743361, null));
+            return;
+        }
+        x3fVar.a(this.c, this.j, tL_textWithEntities, -1, this.f, this.g, true);
     }
 }

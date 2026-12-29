@@ -1,25 +1,22 @@
 package defpackage;
+public final class cz9 {
+    public static final cz9 a;
+    public static final cz9 b;
+    public static final cz9[] c;
 
-import android.view.Surface;
-public final class cz9 implements vz9 {
-    public final kz9 a;
-
-    public cz9(kz9 kz9Var) {
-        this.a = kz9Var;
+    static {
+        ?? r0 = new Enum("FRONT", 0);
+        a = r0;
+        ?? r1 = new Enum("BACK", 1);
+        b = r1;
+        c = new cz9[]{r0, r1};
     }
 
-    @Override
-    public final void a(int i, int i2) {
-        nm.h3(new su(this, i / i2, (byte) 5));
+    public static cz9 valueOf(String str) {
+        return (cz9) Enum.valueOf(cz9.class, str);
     }
 
-    @Override
-    public final boolean b() {
-        return true;
-    }
-
-    @Override
-    public final Surface getSurface() {
-        return this.a.u0;
+    public static cz9[] values() {
+        return (cz9[]) c.clone();
     }
 }

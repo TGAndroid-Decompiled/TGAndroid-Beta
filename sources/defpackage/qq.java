@@ -38,7 +38,7 @@ import java.util.List;
 import java.util.concurrent.ExecutionException;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.a;
-public class qq implements kc4 {
+public class qq implements lc4 {
     public Object a;
     public Object b;
     public Object c;
@@ -69,7 +69,7 @@ public class qq implements kc4 {
                 this.d = new RectF();
                 return;
             case 5:
-                this.a = new mk4((byte) 3);
+                this.a = new nk4((byte) 3);
                 this.c = new IdentityHashMap();
                 this.d = new ArrayList();
                 this.e = new ArrayList();
@@ -103,45 +103,45 @@ public class qq implements kc4 {
     }
 
     public static ColorStateList d(Context context, int i) {
-        int c = dme.c(context, 2130968728);
-        return new ColorStateList(new int[][]{dme.b, dme.d, dme.c, dme.f}, new int[]{dme.b(context, 2130968726), ro2.l(c, i), ro2.l(c, i), i});
+        int c = bpe.c(context, 2130968728);
+        return new ColorStateList(new int[][]{bpe.b, bpe.d, bpe.c, bpe.f}, new int[]{bpe.b(context, 2130968726), so2.l(c, i), so2.l(c, i), i});
     }
 
-    public static a67 g(ea4 ea4Var, dv5 dv5Var, a67 a67Var, zme zmeVar) {
+    public static h77 g(fa4 fa4Var, fv5 fv5Var, h77 h77Var, aqe aqeVar) {
         Object l;
         int i;
-        cne y0 = ea4Var.y0();
-        int A = ea4Var.A();
+        dqe y0 = fa4Var.y0();
+        int A = fa4Var.A();
         if (y0.p()) {
             l = null;
         } else {
             l = y0.l(A);
         }
-        if (!ea4Var.m() && !y0.p()) {
-            i = y0.f(A, zmeVar, false).b(t7f.X(ea4Var.k()) - zmeVar.e);
+        if (!fa4Var.m() && !y0.p()) {
+            i = y0.f(A, aqeVar, false).b(lbf.X(fa4Var.k()) - aqeVar.e);
         } else {
             i = -1;
         }
         int i2 = i;
-        for (int i3 = 0; i3 < dv5Var.size(); i3++) {
-            a67 a67Var2 = (a67) dv5Var.get(i3);
-            if (k(a67Var2, l, ea4Var.m(), ea4Var.k0(), ea4Var.L(), i2)) {
-                return a67Var2;
+        for (int i3 = 0; i3 < fv5Var.size(); i3++) {
+            h77 h77Var2 = (h77) fv5Var.get(i3);
+            if (k(h77Var2, l, fa4Var.m(), fa4Var.k0(), fa4Var.L(), i2)) {
+                return h77Var2;
             }
         }
-        if (!dv5Var.isEmpty() || a67Var == null || !k(a67Var, l, ea4Var.m(), ea4Var.k0(), ea4Var.L(), i2)) {
+        if (!fv5Var.isEmpty() || h77Var == null || !k(h77Var, l, fa4Var.m(), fa4Var.k0(), fa4Var.L(), i2)) {
             return null;
         }
-        return a67Var;
+        return h77Var;
     }
 
-    public static LayerDrawable i(wl9 wl9Var, Context context, int i) {
+    public static LayerDrawable i(pn9 pn9Var, Context context, int i) {
         BitmapDrawable bitmapDrawable;
         BitmapDrawable bitmapDrawable2;
         BitmapDrawable bitmapDrawable3;
         int dimensionPixelSize = context.getResources().getDimensionPixelSize(i);
-        Drawable g = wl9Var.g(context, 2131230846);
-        Drawable g2 = wl9Var.g(context, 2131230847);
+        Drawable g = pn9Var.g(context, 2131230846);
+        Drawable g2 = pn9Var.g(context, 2131230847);
         if ((g instanceof BitmapDrawable) && g.getIntrinsicWidth() == dimensionPixelSize && g.getIntrinsicHeight() == dimensionPixelSize) {
             bitmapDrawable = (BitmapDrawable) g;
             bitmapDrawable2 = new BitmapDrawable(bitmapDrawable.getBitmap());
@@ -170,14 +170,14 @@ public class qq implements kc4 {
         return layerDrawable;
     }
 
-    public static boolean k(a67 a67Var, Object obj, boolean z, int i, int i2, int i3) {
-        Object obj2 = a67Var.a;
-        int i4 = a67Var.b;
+    public static boolean k(h77 h77Var, Object obj, boolean z, int i, int i2, int i3) {
+        Object obj2 = h77Var.a;
+        int i4 = h77Var.b;
         if (!obj2.equals(obj)) {
             return false;
         }
-        if (!z || i4 != i || a67Var.c != i2) {
-            if (z || i4 != -1 || a67Var.e != i3) {
+        if (!z || i4 != i || h77Var.c != i2) {
+            if (z || i4 != -1 || h77Var.e != i3) {
                 return false;
             }
             return true;
@@ -187,40 +187,40 @@ public class qq implements kc4 {
 
     public static void o(Drawable drawable, int i, PorterDuff.Mode mode) {
         PorterDuffColorFilter h;
-        int[] iArr = su3.a;
+        int[] iArr = tu3.a;
         Drawable mutate = drawable.mutate();
         if (mode == null) {
             mode = rq.b;
         }
         PorterDuff.Mode mode2 = rq.b;
         synchronized (rq.class) {
-            h = wl9.h(i, mode);
+            h = pn9.h(i, mode);
         }
         mutate.setColorFilter(h);
     }
 
     @Override
-    public final void G(int i, float f, float f2, lc4 lc4Var) {
+    public final void G(int i, float f, float f2, mc4 mc4Var) {
         ((TextView) this.b).setAlpha(nm.V1(0.5f, 1.0f, ((fo0) this.e).e));
         ((zv1) this.f).c(this);
     }
 
-    public final void a(wq wqVar, a67 a67Var, cne cneVar) {
-        if (a67Var != null) {
-            if (cneVar.b(a67Var.a) != -1) {
-                wqVar.x(a67Var, cneVar);
+    public final void a(wq wqVar, h77 h77Var, dqe dqeVar) {
+        if (h77Var != null) {
+            if (dqeVar.b(h77Var.a) != -1) {
+                wqVar.x(h77Var, dqeVar);
                 return;
             }
-            cne cneVar2 = (cne) ((th9) this.c).get(a67Var);
-            if (cneVar2 != null) {
-                wqVar.x(a67Var, cneVar2);
+            dqe dqeVar2 = (dqe) ((lj9) this.c).get(h77Var);
+            if (dqeVar2 != null) {
+                wqVar.x(h77Var, dqeVar2);
             }
         }
     }
 
     public final void c() {
-        ((LocationManager) this.b).removeUpdates((ck6) this.c);
-        ((LocationManager) this.b).removeUpdates((ck6) this.d);
+        ((LocationManager) this.b).removeUpdates((xk6) this.c);
+        ((LocationManager) this.b).removeUpdates((xk6) this.d);
         this.f = null;
         this.e = null;
     }
@@ -238,46 +238,46 @@ public class qq implements kc4 {
         Paint paint = (Paint) this.b;
         Paint paint2 = (Paint) this.c;
         Paint paint3 = (Paint) this.a;
-        bme bmeVar = (bme) this.f;
-        ImageReceiver imageReceiver = bmeVar.T;
-        float f9 = bmeVar.e;
-        x97 x97Var = bmeVar.W;
-        x97 x97Var2 = bmeVar.V;
-        float f10 = bmeVar.d;
-        float f11 = bmeVar.c;
-        byte b2 = bmeVar.O;
-        RectF rectF = bmeVar.w;
-        if (!bmeVar.d0 && bmeVar.H == null) {
+        zoe zoeVar = (zoe) this.f;
+        ImageReceiver imageReceiver = zoeVar.T;
+        float f9 = zoeVar.e;
+        db7 db7Var = zoeVar.W;
+        db7 db7Var2 = zoeVar.V;
+        float f10 = zoeVar.d;
+        float f11 = zoeVar.c;
+        byte b2 = zoeVar.O;
+        RectF rectF = zoeVar.w;
+        if (!zoeVar.d0 && zoeVar.H == null) {
             f2 = f9;
             f3 = f10;
         } else {
-            gg2 gg2Var = bmeVar.K;
-            w24 w24Var = (w24) gg2Var.a.f.get(gg2Var.c);
-            if (bmeVar.K.a.m()) {
-                i = aje.u0(aje.xi, bmeVar.y);
+            hg2 hg2Var = zoeVar.K;
+            x24 x24Var = (x24) hg2Var.a.f.get(hg2Var.c);
+            if (zoeVar.K.a.m()) {
+                i = yle.u0(yle.xi, zoeVar.y);
             } else {
-                i = w24Var.j;
+                i = x24Var.j;
             }
             paint3.setColor(i);
-            paint3.setAlpha((int) (bmeVar.Q * f * 255.0f));
+            paint3.setAlpha((int) (zoeVar.Q * f * 255.0f));
             f2 = f9;
             f3 = f10;
-            float z = rh4.z(1.0f, bmeVar.Q, nm.M(4.0f), paint3.getStrokeWidth() * 0.5f);
-            rectF.set(z, z, bmeVar.getWidth() - z, bmeVar.getHeight() - z);
-            float f12 = bmeVar.a;
+            float z = sh4.z(1.0f, zoeVar.Q, nm.M(4.0f), paint3.getStrokeWidth() * 0.5f);
+            rectF.set(z, z, zoeVar.getWidth() - z, zoeVar.getHeight() - z);
+            float f12 = zoeVar.a;
             canvas.drawRoundRect(rectF, f12, f12, paint3);
         }
         int i2 = (int) (f * 255.0f);
         paint.setAlpha(i2);
         paint2.setAlpha(i2);
-        rectF.set(f11, f11, bmeVar.getWidth() - f11, bmeVar.getHeight() - f11);
-        x24 x24Var = bmeVar.K.a;
-        if (x24Var != null) {
-            if (x24Var.m()) {
-                bmeVar.K.a.getClass();
+        rectF.set(f11, f11, zoeVar.getWidth() - f11, zoeVar.getHeight() - f11);
+        y24 y24Var = zoeVar.K.a;
+        if (y24Var != null) {
+            if (y24Var.m()) {
+                zoeVar.K.a.getClass();
             } else if (b2 != 4) {
                 if (b2 == 2) {
-                    bmeVar.K.getClass();
+                    zoeVar.K.getClass();
                     return;
                 }
                 float M = nm.M(8.0f) + f11;
@@ -288,9 +288,9 @@ public class qq implements kc4 {
                 }
                 float M2 = nm.M(f4) + f11;
                 if (b2 != 0 && b2 != 3) {
-                    M = 0.12f * bmeVar.getMeasuredHeight();
+                    M = 0.12f * zoeVar.getMeasuredHeight();
                     f5 = 5.0f;
-                    rectF.set(bmeVar.getMeasuredWidth() - (bmeVar.getMeasuredWidth() * 0.65f), M, bmeVar.getMeasuredWidth() - (bmeVar.getMeasuredWidth() * 0.1f), bmeVar.getMeasuredHeight() * 0.32f);
+                    rectF.set(zoeVar.getMeasuredWidth() - (zoeVar.getMeasuredWidth() * 0.65f), M, zoeVar.getMeasuredWidth() - (zoeVar.getMeasuredWidth() * 0.1f), zoeVar.getMeasuredHeight() * 0.32f);
                 } else {
                     f5 = 5.0f;
                     if (b2 == 3) {
@@ -305,15 +305,15 @@ public class qq implements kc4 {
                 }
                 if (b2 != 0 && b2 != 3) {
                     f7 = 2.0f;
-                    x97Var2.setBounds((int) rectF.left, ((int) rectF.top) - nm.M(2.0f), nm.M(4.0f) + ((int) rectF.right), nm.M(2.0f) + ((int) rectF.bottom));
-                    x97Var2.Q = (int) (rectF.height() * 0.5f);
-                    x97Var2.c(canvas, paint);
+                    db7Var2.setBounds((int) rectF.left, ((int) rectF.top) - nm.M(2.0f), nm.M(4.0f) + ((int) rectF.right), nm.M(2.0f) + ((int) rectF.bottom));
+                    db7Var2.Q = (int) (rectF.height() * 0.5f);
+                    db7Var2.c(canvas, paint);
                 } else {
                     f7 = 2.0f;
                     canvas.drawRoundRect(rectF, rectF.height() * 0.5f, rectF.height() * 0.5f, paint);
                 }
                 if (b2 != 0 && b2 != 3) {
-                    rectF.set(bmeVar.getMeasuredWidth() * 0.1f, bmeVar.getMeasuredHeight() * 0.35f, bmeVar.getMeasuredWidth() * 0.65f, bmeVar.getMeasuredHeight() * 0.55f);
+                    rectF.set(zoeVar.getMeasuredWidth() * 0.1f, zoeVar.getMeasuredHeight() * 0.35f, zoeVar.getMeasuredWidth() * 0.65f, zoeVar.getMeasuredHeight() * 0.55f);
                     b = 3;
                 } else {
                     float M3 = f11 + nm.M(f5);
@@ -327,13 +327,13 @@ public class qq implements kc4 {
                     rectF.set(M3, M4, (f2 * f8) + M3, M4 + f3);
                 }
                 if (b2 != 0 && b2 != b) {
-                    x97Var.setBounds(((int) rectF.left) - nm.M(4.0f), ((int) rectF.top) - nm.M(f7), (int) rectF.right, nm.M(f7) + ((int) rectF.bottom));
-                    x97Var.Q = (int) (rectF.height() * 0.5f);
-                    x97Var.c(canvas, paint2);
+                    db7Var.setBounds(((int) rectF.left) - nm.M(4.0f), ((int) rectF.top) - nm.M(f7), (int) rectF.right, nm.M(f7) + ((int) rectF.bottom));
+                    db7Var.Q = (int) (rectF.height() * 0.5f);
+                    db7Var.c(canvas, paint2);
                     return;
                 }
                 canvas.drawRoundRect(rectF, rectF.height() * 0.5f, rectF.height() * 0.5f, paint2);
-                if (bmeVar.b0 != 0) {
+                if (zoeVar.b0 != 0) {
                     float centerY = rectF.centerY();
                     float height = (rectF.height() / f7) + rectF.left;
                     float height2 = rectF.right - (rectF.height() / f7);
@@ -342,7 +342,7 @@ public class qq implements kc4 {
                     imageReceiver.g(canvas);
                     Drawable drawable = (Drawable) this.e;
                     if (drawable == null) {
-                        drawable = bmeVar.getContext().getDrawable(2131231982).mutate();
+                        drawable = zoeVar.getContext().getDrawable(2131231982).mutate();
                         this.e = drawable;
                     }
                     int i3 = (int) height2;
@@ -356,72 +356,72 @@ public class qq implements kc4 {
                 return;
             }
         }
-        if (bmeVar.a0 == null) {
-            float f13 = bmeVar.b;
-            canvas.drawRoundRect(rectF, f13, f13, bmeVar.s);
+        if (zoeVar.a0 == null) {
+            float f13 = zoeVar.b;
+            canvas.drawRoundRect(rectF, f13, f13, zoeVar.s);
             canvas.save();
-            StaticLayout b3 = bme.b(bmeVar);
-            canvas.translate((bmeVar.getWidth() - b3.getWidth()) * 0.5f, nm.M(18.0f));
+            StaticLayout b3 = zoe.b(zoeVar);
+            canvas.translate((zoeVar.getWidth() - b3.getWidth()) * 0.5f, nm.M(18.0f));
             b3.draw(canvas);
             canvas.restore();
         }
     }
 
     public final void f(Canvas canvas, float f) {
-        x24 x24Var;
+        y24 y24Var;
         int[] iArr;
         int i;
-        bme bmeVar = (bme) this.f;
-        float f2 = bmeVar.b;
-        Paint paint = bmeVar.r;
+        zoe zoeVar = (zoe) this.f;
+        float f2 = zoeVar.b;
+        Paint paint = zoeVar.r;
         if (((Drawable) this.d) != null) {
             canvas.save();
-            canvas.clipPath(bme.a(bmeVar));
+            canvas.clipPath(zoe.a(zoeVar));
             Drawable drawable = (Drawable) this.d;
             if (drawable instanceof BitmapDrawable) {
                 float intrinsicWidth = drawable.getIntrinsicWidth();
                 float intrinsicHeight = ((Drawable) this.d).getIntrinsicHeight();
-                if (intrinsicWidth / intrinsicHeight > bmeVar.getWidth() / bmeVar.getHeight()) {
-                    int width = (int) ((bmeVar.getWidth() * intrinsicHeight) / intrinsicWidth);
-                    int width2 = (width - bmeVar.getWidth()) / 2;
-                    ((Drawable) this.d).setBounds(width2, 0, width + width2, bmeVar.getHeight());
+                if (intrinsicWidth / intrinsicHeight > zoeVar.getWidth() / zoeVar.getHeight()) {
+                    int width = (int) ((zoeVar.getWidth() * intrinsicHeight) / intrinsicWidth);
+                    int width2 = (width - zoeVar.getWidth()) / 2;
+                    ((Drawable) this.d).setBounds(width2, 0, width + width2, zoeVar.getHeight());
                 } else {
-                    int height = (int) ((bmeVar.getHeight() * intrinsicHeight) / intrinsicWidth);
-                    int height2 = (bmeVar.getHeight() - height) / 2;
-                    ((Drawable) this.d).setBounds(0, height2, bmeVar.getWidth(), height + height2);
+                    int height = (int) ((zoeVar.getHeight() * intrinsicHeight) / intrinsicWidth);
+                    int height2 = (zoeVar.getHeight() - height) / 2;
+                    ((Drawable) this.d).setBounds(0, height2, zoeVar.getWidth(), height + height2);
                 }
             } else {
-                drawable.setBounds(0, 0, bmeVar.getWidth(), bmeVar.getHeight());
+                drawable.setBounds(0, 0, zoeVar.getWidth(), zoeVar.getHeight());
             }
             ((Drawable) this.d).setAlpha((int) (255.0f * f));
             ((Drawable) this.d).draw(canvas);
             Drawable drawable2 = (Drawable) this.d;
-            if ((drawable2 instanceof ColorDrawable) || ((drawable2 instanceof wn7) && (i = (iArr = ((wn7) drawable2).a)[0]) == iArr[1] && i == iArr[2] && i == iArr[3])) {
+            if ((drawable2 instanceof ColorDrawable) || ((drawable2 instanceof bp7) && (i = (iArr = ((bp7) drawable2).a)[0]) == iArr[1] && i == iArr[2] && i == iArr[3])) {
                 int alpha = paint.getAlpha();
                 paint.setAlpha((int) (alpha * f));
-                float f3 = bmeVar.c;
+                float f3 = zoeVar.c;
                 RectF rectF = nm.P;
-                rectF.set(f3, f3, bmeVar.getWidth() - f3, bmeVar.getHeight() - f3);
+                rectF.set(f3, f3, zoeVar.getWidth() - f3, zoeVar.getHeight() - f3);
                 canvas.drawRoundRect(rectF, f2, f2, paint);
                 paint.setAlpha(alpha);
             }
             canvas.restore();
             return;
         }
-        gg2 gg2Var = bmeVar.K;
-        if (gg2Var != null && (x24Var = gg2Var.a) != null && x24Var.m() && bmeVar.R != null) {
+        hg2 hg2Var = zoeVar.K;
+        if (hg2Var != null && (y24Var = hg2Var.a) != null && y24Var.m() && zoeVar.R != null) {
             return;
         }
-        canvas.drawRoundRect(bmeVar.w, f2, f2, bmeVar.s);
+        canvas.drawRoundRect(zoeVar.w, f2, f2, zoeVar.s);
     }
 
-    public final lu6 h(lu6 lu6Var) {
+    public final rv6 h(rv6 rv6Var) {
         ArrayList arrayList = (ArrayList) this.d;
-        if (lu6Var != null) {
+        if (rv6Var != null) {
             for (int i = 0; i < arrayList.size(); i++) {
-                lu6 lu6Var2 = (lu6) arrayList.get(i);
-                if (lu6Var2 == lu6Var || (lu6Var2.a == lu6Var.a && lu6Var2.b == lu6Var.b)) {
-                    return lu6Var2;
+                rv6 rv6Var2 = (rv6) arrayList.get(i);
+                if (rv6Var2 == rv6Var || (rv6Var2.a == rv6Var.a && rv6Var2.b == rv6Var.b)) {
+                    return rv6Var2;
                 }
             }
             return null;
@@ -439,36 +439,36 @@ public class qq implements kc4 {
         if (i == 2131230848) {
             int[][] iArr = new int[3];
             int[] iArr2 = new int[3];
-            ColorStateList d = dme.d(context, 2130968734);
+            ColorStateList d = bpe.d(context, 2130968734);
             if (d != null && d.isStateful()) {
-                int[] iArr3 = dme.b;
+                int[] iArr3 = bpe.b;
                 iArr[0] = iArr3;
                 iArr2[0] = d.getColorForState(iArr3, 0);
-                iArr[1] = dme.e;
-                iArr2[1] = dme.c(context, 2130968727);
-                iArr[2] = dme.f;
+                iArr[1] = bpe.e;
+                iArr2[1] = bpe.c(context, 2130968727);
+                iArr[2] = bpe.f;
                 iArr2[2] = d.getDefaultColor();
             } else {
-                iArr[0] = dme.b;
-                iArr2[0] = dme.b(context, 2130968734);
-                iArr[1] = dme.e;
-                iArr2[1] = dme.c(context, 2130968727);
-                iArr[2] = dme.f;
-                iArr2[2] = dme.c(context, 2130968734);
+                iArr[0] = bpe.b;
+                iArr2[0] = bpe.b(context, 2130968734);
+                iArr[1] = bpe.e;
+                iArr2[1] = bpe.c(context, 2130968727);
+                iArr[2] = bpe.f;
+                iArr2[2] = bpe.c(context, 2130968734);
             }
             return new ColorStateList(iArr, iArr2);
         } else if (i == 2131230791) {
-            return d(context, dme.c(context, 2130968726));
+            return d(context, bpe.c(context, 2130968726));
         } else {
             if (i == 2131230785) {
                 return d(context, 0);
             }
             if (i == 2131230790) {
-                return d(context, dme.c(context, 2130968724));
+                return d(context, bpe.c(context, 2130968724));
             }
             if (i != 2131230844 && i != 2131230845) {
                 if (b((int[]) this.b, i)) {
-                    return dme.d(context, 2130968729);
+                    return bpe.d(context, 2130968729);
                 }
                 if (b((int[]) this.e, i)) {
                     return pe.g(context, 2131099668);
@@ -502,35 +502,35 @@ public class qq implements kc4 {
         bundle.putString("scope", "*");
         bundle.putString("sender", str);
         bundle.putString("subtype", str);
-        dn4 dn4Var = (dn4) this.a;
-        dn4Var.a();
-        bundle.putString("gmp_app_id", dn4Var.c.b);
-        bundle.putString("gmsv", Integer.toString(((im7) this.b).c()));
+        en4 en4Var = (en4) this.a;
+        en4Var.a();
+        bundle.putString("gmp_app_id", en4Var.c.b);
+        bundle.putString("gmsv", Integer.toString(((nn7) this.b).c()));
         bundle.putString("osv", Integer.toString(Build.VERSION.SDK_INT));
-        bundle.putString("app_ver", ((im7) this.b).a());
-        im7 im7Var = (im7) this.b;
-        synchronized (im7Var) {
-            if (((String) im7Var.e) == null) {
-                im7Var.f();
+        bundle.putString("app_ver", ((nn7) this.b).a());
+        nn7 nn7Var = (nn7) this.b;
+        synchronized (nn7Var) {
+            if (((String) nn7Var.e) == null) {
+                nn7Var.f();
             }
-            str2 = (String) im7Var.e;
+            str2 = (String) nn7Var.e;
         }
         bundle.putString("app_ver_name", str2);
-        dn4 dn4Var2 = (dn4) this.a;
-        dn4Var2.a();
+        en4 en4Var2 = (en4) this.a;
+        en4Var2.a();
         try {
-            str3 = Base64.encodeToString(MessageDigest.getInstance("SHA-1").digest(dn4Var2.b.getBytes()), 11);
+            str3 = Base64.encodeToString(MessageDigest.getInstance("SHA-1").digest(en4Var2.b.getBytes()), 11);
         } catch (NoSuchAlgorithmException unused) {
             str3 = "[HASH-ERROR]";
         }
         bundle.putString("firebase-app-name-hash", str3);
         if (z) {
-            dn4 dn4Var3 = (dn4) this.a;
-            dn4Var3.a();
-            bundle.putString("Goog-Api-Key", dn4Var3.c.a);
+            en4 en4Var3 = (en4) this.a;
+            en4Var3.a();
+            bundle.putString("Goog-Api-Key", en4Var3.c.a);
         }
         try {
-            String str4 = ((bc0) Tasks.await(((ln4) ((mn4) this.f)).f())).a;
+            String str4 = ((bc0) Tasks.await(((mn4) ((nn4) this.f)).f())).a;
             if (!TextUtils.isEmpty(str4)) {
                 bundle.putString("Goog-Firebase-Installations-Auth", str4);
             } else {
@@ -539,12 +539,12 @@ public class qq implements kc4 {
         } catch (InterruptedException | ExecutionException e) {
             Log.e("FirebaseMessaging", "Failed to get FIS auth token", e);
         }
-        bundle.putString("appid", (String) Tasks.await(((ln4) ((mn4) this.f)).e()));
+        bundle.putString("appid", (String) Tasks.await(((mn4) ((nn4) this.f)).e()));
         bundle.putString("cliv", "fcm-25.1.3");
-        fm5 fm5Var = (fm5) ((n59) this.e).get();
-        hg3 hg3Var = (hg3) ((n59) this.d).get();
-        if (fm5Var != null && hg3Var != null) {
-            int a = ((xd3) fm5Var).a();
+        hm5 hm5Var = (hm5) ((f79) this.e).get();
+        ig3 ig3Var = (ig3) ((f79) this.d).get();
+        if (hm5Var != null && ig3Var != null) {
+            int a = ((yd3) hm5Var).a();
             int i = 1;
             if (a != 1) {
                 if (a != 1) {
@@ -562,7 +562,7 @@ public class qq implements kc4 {
                     i = 0;
                 }
                 bundle.putString("Firebase-Client-Log-Type", Integer.toString(i));
-                bundle.putString("Firebase-Client", hg3Var.a());
+                bundle.putString("Firebase-Client", ig3Var.a());
             }
         }
     }
@@ -584,14 +584,14 @@ public class qq implements kc4 {
             this.b = locationManager;
         }
         try {
-            locationManager.requestLocationUpdates("gps", 1L, 0.0f, (ck6) this.c);
+            locationManager.requestLocationUpdates("gps", 1L, 0.0f, (xk6) this.c);
         } catch (Exception e) {
-            tg4.g(e, true);
+            ug4.g(e, true);
         }
         try {
-            ((LocationManager) this.b).requestLocationUpdates("network", 1L, 0.0f, (ck6) this.d);
+            ((LocationManager) this.b).requestLocationUpdates("network", 1L, 0.0f, (xk6) this.d);
         } catch (Exception e2) {
-            tg4.g(e2, true);
+            ug4.g(e2, true);
         }
         try {
             Location lastKnownLocation = ((LocationManager) this.b).getLastKnownLocation("gps");
@@ -600,24 +600,24 @@ public class qq implements kc4 {
                 this.f = ((LocationManager) this.b).getLastKnownLocation("network");
             }
         } catch (Exception e3) {
-            tg4.g(e3, true);
+            ug4.g(e3, true);
         }
-        i7a i7aVar = (i7a) this.e;
-        if (i7aVar != null) {
-            nm.r(i7aVar);
+        l8a l8aVar = (l8a) this.e;
+        if (l8aVar != null) {
+            nm.r(l8aVar);
         }
-        i7a i7aVar2 = new i7a(this, (byte) 11);
-        this.e = i7aVar2;
-        nm.i3(i7aVar2, 5000L);
+        l8a l8aVar2 = new l8a(this, (byte) 13);
+        this.e = l8aVar2;
+        nm.i3(l8aVar2, 5000L);
     }
 
     public void q() {
         if (((LocationManager) this.b) == null) {
             return;
         }
-        i7a i7aVar = (i7a) this.e;
-        if (i7aVar != null) {
-            nm.r(i7aVar);
+        l8a l8aVar = (l8a) this.e;
+        if (l8aVar != null) {
+            nm.r(l8aVar);
         }
         c();
     }
@@ -630,7 +630,7 @@ public class qq implements kc4 {
             ((ValueAnimator) arrayList3.get(i)).cancel();
             if (z) {
                 ValueAnimator ofFloat = ValueAnimator.ofFloat(((Float) ((ArrayList) this.d).get(i)).floatValue(), 0.0f);
-                ofFloat.addUpdateListener(new scb(this, i, (byte) 0));
+                ofFloat.addUpdateListener(new leb(this, i, (byte) 0));
                 ofFloat.setDuration(100L);
                 ofFloat.start();
             }
@@ -639,7 +639,7 @@ public class qq implements kc4 {
             ((ValueAnimator) arrayList2.get(i2)).cancel();
             if (z) {
                 ValueAnimator ofFloat2 = ValueAnimator.ofFloat(((Float) ((ArrayList) this.e).get(i2)).floatValue(), 0.0f);
-                ofFloat2.addUpdateListener(new scb(this, i2, (byte) 1));
+                ofFloat2.addUpdateListener(new leb(this, i2, (byte) 1));
                 ofFloat2.setDuration(100L);
                 ofFloat2.start();
             }
@@ -648,7 +648,7 @@ public class qq implements kc4 {
             ((ValueAnimator) arrayList.get(i3)).cancel();
             if (z) {
                 ValueAnimator ofFloat3 = ValueAnimator.ofFloat(((Float) ((ArrayList) this.f).get(i3)).floatValue(), 0.0f);
-                ofFloat3.addUpdateListener(new scb(this, i3, (byte) 2));
+                ofFloat3.addUpdateListener(new leb(this, i3, (byte) 2));
                 ofFloat3.setDuration(100L);
                 ofFloat3.start();
             }
@@ -658,29 +658,29 @@ public class qq implements kc4 {
         arrayList3.clear();
     }
 
-    public final boolean s(nz4 nz4Var, fz4 fz4Var) {
-        lu6 lu6Var;
-        if (nz4Var != null && nz4Var != ((nz4) this.b)) {
-            this.b = nz4Var;
-            ((mk4) this.a).q2(nz4Var, fz4Var);
+    public final boolean s(oz4 oz4Var, gz4 gz4Var) {
+        rv6 rv6Var;
+        if (oz4Var != null && oz4Var != ((oz4) this.b)) {
+            this.b = oz4Var;
+            ((nk4) this.a).q2(oz4Var, gz4Var);
             IdentityHashMap identityHashMap = new IdentityHashMap();
-            this.d = v(nz4Var.h, identityHashMap);
-            this.e = v(nz4Var.i, identityHashMap);
+            this.d = v(oz4Var.h, identityHashMap);
+            this.e = v(oz4Var.i, identityHashMap);
             this.c = identityHashMap;
-            ly4 ly4Var = nz4Var.e;
-            if (ly4Var != null) {
-                lu6Var = (lu6) identityHashMap.get(ly4Var);
+            my4 my4Var = oz4Var.e;
+            if (my4Var != null) {
+                rv6Var = (rv6) identityHashMap.get(my4Var);
             } else {
-                lu6Var = null;
+                rv6Var = null;
             }
-            this.f = lu6Var;
-            ly4 ly4Var2 = nz4Var.f;
-            if (ly4Var2 != null) {
-                lu6 lu6Var2 = (lu6) identityHashMap.get(ly4Var2);
+            this.f = rv6Var;
+            my4 my4Var2 = oz4Var.f;
+            if (my4Var2 != null) {
+                rv6 rv6Var2 = (rv6) identityHashMap.get(my4Var2);
             }
-            ly4 ly4Var3 = nz4Var.g;
-            if (ly4Var3 != null) {
-                lu6 lu6Var3 = (lu6) identityHashMap.get(ly4Var3);
+            my4 my4Var3 = oz4Var.g;
+            if (my4Var3 != null) {
+                rv6 rv6Var3 = (rv6) identityHashMap.get(my4Var3);
                 return true;
             }
             return true;
@@ -704,30 +704,30 @@ public class qq implements kc4 {
         bitmapShader.setLocalMatrix(matrix);
     }
 
-    public final void u(cne cneVar) {
-        dv5 dv5Var;
+    public final void u(dqe dqeVar) {
+        fv5 fv5Var;
         wq wqVar = new wq(4);
-        if (((dv5) this.b).isEmpty()) {
-            a(wqVar, (a67) this.e, cneVar);
-            if (!Objects.equals((a67) this.f, (a67) this.e)) {
-                a(wqVar, (a67) this.f, cneVar);
+        if (((fv5) this.b).isEmpty()) {
+            a(wqVar, (h77) this.e, dqeVar);
+            if (!Objects.equals((h77) this.f, (h77) this.e)) {
+                a(wqVar, (h77) this.f, dqeVar);
             }
-            if (!Objects.equals((a67) this.d, (a67) this.e) && !Objects.equals((a67) this.d, (a67) this.f)) {
-                a(wqVar, (a67) this.d, cneVar);
+            if (!Objects.equals((h77) this.d, (h77) this.e) && !Objects.equals((h77) this.d, (h77) this.f)) {
+                a(wqVar, (h77) this.d, dqeVar);
             }
         } else {
             int i = 0;
             while (true) {
-                int size = ((dv5) this.b).size();
-                dv5Var = (dv5) this.b;
+                int size = ((fv5) this.b).size();
+                fv5Var = (fv5) this.b;
                 if (i >= size) {
                     break;
                 }
-                a(wqVar, (a67) dv5Var.get(i), cneVar);
+                a(wqVar, (h77) fv5Var.get(i), dqeVar);
                 i++;
             }
-            if (!dv5Var.contains((a67) this.d)) {
-                a(wqVar, (a67) this.d, cneVar);
+            if (!fv5Var.contains((h77) this.d)) {
+                a(wqVar, (h77) this.d, dqeVar);
             }
         }
         this.c = wqVar.d(true);
@@ -736,19 +736,19 @@ public class qq implements kc4 {
     public final ArrayList v(List list, IdentityHashMap identityHashMap) {
         ArrayList arrayList = new ArrayList(list.size());
         for (int i = 0; i < list.size(); i++) {
-            ly4 ly4Var = (ly4) list.get(i);
-            lu6 lu6Var = (lu6) ((IdentityHashMap) this.c).get(ly4Var);
-            if (lu6Var == null) {
-                lu6Var = new lu6(ly4Var, (mk4) this.a);
+            my4 my4Var = (my4) list.get(i);
+            rv6 rv6Var = (rv6) ((IdentityHashMap) this.c).get(my4Var);
+            if (rv6Var == null) {
+                rv6Var = new rv6(my4Var, (nk4) this.a);
             }
-            identityHashMap.put(ly4Var, lu6Var);
-            arrayList.add(lu6Var);
+            identityHashMap.put(my4Var, rv6Var);
+            arrayList.add(rv6Var);
         }
         return arrayList;
     }
 
     @Override
-    public final void a0(float f, int i) {
+    public final void V(float f, int i) {
     }
 
     public qq(int i, int i2) {
@@ -766,24 +766,24 @@ public class qq implements kc4 {
         t();
     }
 
-    public qq(it6 it6Var, MediaFormat mediaFormat, dt4 dt4Var, Surface surface, MediaCrypto mediaCrypto, dp6 dp6Var) {
-        this.a = it6Var;
+    public qq(pu6 pu6Var, MediaFormat mediaFormat, et4 et4Var, Surface surface, MediaCrypto mediaCrypto, yp6 yp6Var) {
+        this.a = pu6Var;
         this.b = mediaFormat;
-        this.c = dt4Var;
+        this.c = et4Var;
         this.d = surface;
         this.e = mediaCrypto;
-        this.f = dp6Var;
+        this.f = yp6Var;
     }
 
     public qq(zv1 zv1Var) {
         this.f = zv1Var;
-        h63 h63Var = h63.h;
-        this.d = new fo0(0, this, h63Var, 320L, true);
-        this.e = new fo0(1, this, h63Var, 320L, true);
+        i63 i63Var = i63.h;
+        this.d = new fo0(0, this, i63Var, 320L, true);
+        this.e = new fo0(1, this, i63Var, 320L, true);
     }
 
-    public qq(bme bmeVar) {
-        this.f = bmeVar;
+    public qq(zoe zoeVar) {
+        this.f = zoeVar;
         Paint paint = new Paint(1);
         this.a = paint;
         this.b = new Paint(1);
@@ -792,9 +792,9 @@ public class qq implements kc4 {
         paint.setStrokeWidth(nm.M(2.0f));
     }
 
-    public qq(rfa rfaVar) {
-        this.c = new ck6(this, (byte) 1);
-        this.d = new ck6(this, (byte) 1);
-        this.a = rfaVar;
+    public qq(kha khaVar) {
+        this.c = new xk6(this, (byte) 1);
+        this.d = new xk6(this, (byte) 1);
+        this.a = khaVar;
     }
 }

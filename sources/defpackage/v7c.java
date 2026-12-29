@@ -2,22 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class v7c extends u7c {
-    public long gift_id;
+public final class v7c extends t7c {
+    public y4c community;
 
     @Override
     public final String getName() {
-        return "inputStarGiftAuction";
+        return "inputNotifyCommunity";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.gift_id = inputSerializedData.readInt64(z);
+        this.community = y4c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(48327832);
-        outputSerializedData.writeInt64(this.gift_id);
+        outputSerializedData.writeInt32(666573532);
+        this.community.serializeToStream(outputSerializedData);
     }
 }

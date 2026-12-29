@@ -1,40 +1,109 @@
 package defpackage;
-
-import android.view.View;
-public final class fc3 implements we6, af9, ve9 {
+public final class fc3 implements af6 {
     public final byte a;
-    public final Object b;
 
-    public fc3(al alVar, int i, oo8 oo8Var, oo8 oo8Var2) {
-        this.b = alVar;
-        this.a = i;
-    }
-
-    @Override
-    public final boolean f(int i, View view) {
-        uc9 uc9Var;
-        vc9 vc9Var = (vc9) this.b;
-        if (this.a == 5 || (uc9Var = vc9Var.k0) == null || !(view instanceof tc9)) {
-            return false;
-        }
-        uc9Var.B(vc9Var, ((tc9) view).e, true, false);
-        return true;
+    public fc3(al alVar) {
+        this.a = (byte) 13;
     }
 
     @Override
     public final void invoke(Object obj) {
         bl blVar = (bl) obj;
-        blVar.getClass();
-        blVar.w((al) this.b, this.a);
+        switch (this.a) {
+            case 0:
+                blVar.getClass();
+                return;
+            case 1:
+                blVar.getClass();
+                return;
+            case 2:
+                blVar.getClass();
+                return;
+            case 3:
+                blVar.getClass();
+                return;
+            case 4:
+                blVar.getClass();
+                return;
+            case 5:
+                blVar.getClass();
+                return;
+            case 6:
+                blVar.getClass();
+                return;
+            case 7:
+                blVar.getClass();
+                return;
+            case 8:
+                blVar.getClass();
+                return;
+            case 9:
+                blVar.getClass();
+                return;
+            case 10:
+                blVar.getClass();
+                return;
+            case 11:
+                blVar.getClass();
+                return;
+            case 12:
+                blVar.getClass();
+                return;
+            case 13:
+                blVar.getClass();
+                return;
+            case 14:
+                blVar.getClass();
+                return;
+            case 15:
+                blVar.getClass();
+                return;
+            case 16:
+                blVar.getClass();
+                return;
+            case 17:
+                blVar.getClass();
+                return;
+            case 18:
+                blVar.getClass();
+                return;
+            case 19:
+                blVar.getClass();
+                return;
+            case 20:
+                blVar.getClass();
+                return;
+            case 21:
+                blVar.getClass();
+                return;
+            case 22:
+                blVar.getClass();
+                return;
+            case 23:
+                blVar.getClass();
+                return;
+            case 24:
+                blVar.getClass();
+                return;
+            case 25:
+                blVar.getClass();
+                return;
+            case 26:
+                blVar.getClass();
+                return;
+            case 27:
+                blVar.getClass();
+                return;
+            case 28:
+                blVar.getClass();
+                return;
+            default:
+                blVar.getClass();
+                return;
+        }
     }
 
-    @Override
-    public final int run() {
-        return ((xwa) this.b).a.J1(this.a);
-    }
-
-    public fc3(Object obj, int i) {
-        this.b = obj;
-        this.a = i;
+    public fc3(al alVar, int i, byte b) {
+        this.a = b;
     }
 }

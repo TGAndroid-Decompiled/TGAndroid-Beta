@@ -1,51 +1,64 @@
 package defpackage;
 
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.nio.charset.Charset;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-public final class so5 extends x1 {
-    public static final Pattern[][] e = {new Pattern[]{null, null}, new Pattern[]{Pattern.compile("^<(?:script|pre|style)(?:\\s|>|$)", 2), Pattern.compile("</(?:script|pre|style)>", 2)}, new Pattern[]{Pattern.compile("^<!--"), Pattern.compile("-->")}, new Pattern[]{Pattern.compile("^<[?]"), Pattern.compile("\\?>")}, new Pattern[]{Pattern.compile("^<![A-Z]"), Pattern.compile(">")}, new Pattern[]{Pattern.compile("^<!\\[CDATA\\["), Pattern.compile("\\]\\]>")}, new Pattern[]{Pattern.compile("^</?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|section|source|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?:\\s|[/]?[>]|$)", 2), null}, new Pattern[]{Pattern.compile("^(?:<[A-Za-z][A-Za-z0-9-]*(?:\\s+[a-zA-Z_:][a-zA-Z0-9:._-]*(?:\\s*=\\s*(?:[^\"'=<>`\\x00-\\x20]+|'[^']*'|\"[^\"]*\"))?)*\\s*/?>|</[A-Za-z][A-Za-z0-9-]*\\s*[>])\\s*$", 2), null}};
-    public final Pattern b;
-    public final ro5 a = new wp6();
-    public boolean c = false;
-    public ne d = new ne((byte) 1);
+public abstract class so5 {
+    public static final Map a;
+    public static final Pattern b;
 
-    public so5(Pattern pattern) {
-        this.b = pattern;
-    }
-
-    @Override
-    public final void a(CharSequence charSequence) {
-        ne neVar = this.d;
-        StringBuilder sb = (StringBuilder) neVar.c;
-        if (neVar.b != 0) {
-            sb.append('\n');
-        }
-        sb.append(charSequence);
-        neVar.b++;
-        Pattern pattern = this.b;
-        if (pattern != null && pattern.matcher(charSequence).find()) {
-            this.c = true;
-        }
-    }
-
-    @Override
-    public final void d() {
-        this.a.g = ((StringBuilder) this.d.c).toString();
-        this.d = null;
-    }
-
-    @Override
-    public final im0 e() {
-        return this.a;
-    }
-
-    @Override
-    public final km2 h(bt3 bt3Var) {
-        if (!this.c) {
-            if (bt3Var.h && this.b == null) {
-                return null;
+    static {
+        HashMap hashMap = new HashMap();
+        try {
+            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(so5.class.getResourceAsStream("/org/commonmark/internal/util/entities.properties"), Charset.forName("UTF-8")));
+            while (true) {
+                String readLine = bufferedReader.readLine();
+                if (readLine != null) {
+                    if (readLine.length() != 0) {
+                        int indexOf = readLine.indexOf("=");
+                        hashMap.put(readLine.substring(0, indexOf), readLine.substring(indexOf + 1));
+                    }
+                } else {
+                    bufferedReader.close();
+                    hashMap.put("NewLine", "\n");
+                    a = hashMap;
+                    b = Pattern.compile("^&#[Xx]?");
+                    return;
+                }
             }
-            return km2.a(bt3Var.b);
+        } catch (IOException e) {
+            bs3.e("Failed reading data for HTML named character references", e);
         }
-        return null;
+    }
+
+    public static String a(String str) {
+        int i;
+        Matcher matcher = b.matcher(str);
+        if (matcher.find()) {
+            if (matcher.end() == 2) {
+                i = 10;
+            } else {
+                i = 16;
+            }
+            try {
+                int parseInt = Integer.parseInt(str.substring(matcher.end(), str.length() - 1), i);
+                if (parseInt == 0) {
+                    return "�";
+                }
+                return new String(Character.toChars(parseInt));
+            } catch (IllegalArgumentException unused) {
+                return "�";
+            }
+        }
+        String str2 = (String) a.get(eu2.n(1, 1, str));
+        if (str2 != null) {
+            return str2;
+        }
+        return str;
     }
 }

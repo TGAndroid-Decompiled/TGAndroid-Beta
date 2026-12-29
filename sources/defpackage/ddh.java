@@ -1,12 +1,14 @@
 package defpackage;
+public enum ddh {
+    DEFAULT(0),
+    UNMETERED_ONLY(1),
+    UNMETERED_OR_DAILY(2),
+    FAST_IF_RADIO_AWAKE(3),
+    NEVER(4);
+    
+    public final byte a;
 
-import android.content.res.Configuration;
-import android.os.Build;
-public abstract class ddh {
-    public static mi6 a(Configuration configuration) {
-        if (Build.VERSION.SDK_INT >= 24) {
-            return new mi6(new pi6(kj0.j(configuration)));
-        }
-        return mi6.a(configuration.locale);
+    ddh(int i) {
+        this.a = i;
     }
 }

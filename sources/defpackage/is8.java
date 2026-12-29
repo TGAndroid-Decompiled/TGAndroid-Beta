@@ -1,55 +1,28 @@
 package defpackage;
-public abstract class is8 implements cs8 {
-    public static final es8 a;
-    public static final is8[] b;
 
-    static {
-        es8 es8Var = new es8();
-        a = es8Var;
-        b = new is8[]{es8Var, new is8() {
-            @Override
-            public final boolean apply(Object obj) {
-                return false;
-            }
+import android.view.View;
+public final class is8 implements View.OnClickListener {
+    public final byte a;
+    public final h16 b;
 
-            @Override
-            public final String toString() {
-                return "Predicates.alwaysFalse()";
-            }
-        }, new is8() {
-            @Override
-            public final boolean apply(Object obj) {
-                if (obj == null) {
-                    return true;
-                }
-                return false;
-            }
-
-            @Override
-            public final String toString() {
-                return "Predicates.isNull()";
-            }
-        }, new is8() {
-            @Override
-            public final boolean apply(Object obj) {
-                if (obj != null) {
-                    return true;
-                }
-                return false;
-            }
-
-            @Override
-            public final String toString() {
-                return "Predicates.notNull()";
-            }
-        }};
+    public is8(h16 h16Var, byte b) {
+        this.a = b;
+        this.b = h16Var;
     }
 
-    public static is8 valueOf(String str) {
-        return (is8) Enum.valueOf(is8.class, str);
-    }
-
-    public static is8[] values() {
-        return (is8[]) b.clone();
+    @Override
+    public final void onClick(View view) {
+        byte b = this.a;
+        h16 h16Var = this.b;
+        switch (b) {
+            case 0:
+                o41.e();
+                h16Var.s();
+                return;
+            default:
+                o41.e();
+                h16Var.s();
+                return;
+        }
     }
 }

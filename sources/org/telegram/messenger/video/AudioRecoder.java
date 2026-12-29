@@ -87,7 +87,7 @@ public class AudioRecoder {
                 this.audioInputs.get(i).d();
             }
         } catch (Exception e) {
-            tg4.g(e, true);
+            ug4.g(e, true);
         }
     }
 

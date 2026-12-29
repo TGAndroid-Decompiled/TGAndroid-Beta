@@ -1,10 +1,17 @@
 package defpackage;
-
-import java.util.logging.Logger;
-public abstract class geh {
-    public static final int a = 0;
+public final class geh implements s08 {
+    public static final geh a = new Object();
 
     static {
-        Logger.getLogger(geh.class.getName());
+        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

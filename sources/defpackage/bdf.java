@@ -1,6 +1,8 @@
 package defpackage;
-public interface bdf {
-    void a(long j);
 
-    void b();
+import j$.util.DesugarCollections;
+import java.util.Map;
+import java.util.WeakHashMap;
+public abstract class bdf {
+    public static final Map a = DesugarCollections.synchronizedMap(new WeakHashMap());
 }

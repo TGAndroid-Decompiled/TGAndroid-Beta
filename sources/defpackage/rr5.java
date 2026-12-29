@@ -1,7 +1,6 @@
 package defpackage;
 
-import android.os.Binder;
 import android.os.IInterface;
-public abstract class rr5 extends Binder implements sr5, IInterface {
-    public static final int a = 0;
+public interface rr5 extends IInterface {
+    public static final String h = "android$support$v4$os$IResultReceiver".replace('$', '.');
 }

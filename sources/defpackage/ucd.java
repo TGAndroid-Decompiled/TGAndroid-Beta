@@ -1,29 +1,14 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-public final class ucd extends TLObject {
-    public int count;
-    public ArrayList<rrc> sets;
-
+public final class ucd extends scd {
     @Override
     public final String getName() {
-        return "messages.myStickers";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.count = inputSerializedData.readInt32(z);
-        this.sets = Vector.deserialize(inputSerializedData, new y6d((byte) 18), z);
+        return "messages.allStickersNotModified";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-83926371);
-        outputSerializedData.writeInt32(this.count);
-        Vector.serialize(outputSerializedData, this.sets);
+        outputSerializedData.writeInt32(-395967805);
     }
 }

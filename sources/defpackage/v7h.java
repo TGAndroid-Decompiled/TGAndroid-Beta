@@ -1,18 +1,64 @@
 package defpackage;
-public final class v7h implements mz7 {
-    public static final v7h a = new Object();
-    public static final kf4 b = new kf4("imageFormat", h50.o(fhg.i(qmg.class, new ilg(1))));
-    public static final kf4 c = new kf4("originalImageSize", h50.o(fhg.i(qmg.class, new ilg(2))));
-    public static final kf4 d = new kf4("compressedImageSize", h50.o(fhg.i(qmg.class, new ilg(3))));
-    public static final kf4 e = new kf4("isOdmlImage", h50.o(fhg.i(qmg.class, new ilg(4))));
+public final class v7h extends ith {
+    private static final v7h zzi;
+    private static volatile x1i zzj;
+    private int zzc;
+    private c7h zzd;
+    private q7h zze;
+    private m7h zzf;
+    private int zzg;
+    private boolean zzh;
+
+    static {
+        ?? ithVar = new ith();
+        zzi = ithVar;
+        ith.g(v7h.class, ithVar);
+    }
+
+    public static u7h k() {
+        return (u7h) ((eth) zzi.d(5));
+    }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        ush ushVar = (ush) obj;
-        nz7 nz7Var = (nz7) obj2;
-        nz7Var.a(b, ushVar.a);
-        nz7Var.a(c, ushVar.b);
-        nz7Var.a(d, null);
-        nz7Var.a(e, null);
+    public final Object d(int i) {
+        x1i x1iVar;
+        switch (j8h.a[i - 1]) {
+            case 1:
+                return new ith();
+            case 2:
+                return new eth(zzi);
+            case 3:
+                return new n2i(zzi, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003ဉ\u0002\u0004င\u0003\u0005ဇ\u0004", new Object[]{"zzc", "zzd", "zze", "zzf", "zzg", "zzh"});
+            case 4:
+                return zzi;
+            case 5:
+                x1i x1iVar2 = zzj;
+                if (x1iVar2 == null) {
+                    synchronized (v7h.class) {
+                        x1i x1iVar3 = zzj;
+                        x1iVar = x1iVar3;
+                        if (x1iVar3 == null) {
+                            ?? obj = new Object();
+                            zzj = obj;
+                            x1iVar = obj;
+                        }
+                    }
+                    return x1iVar;
+                }
+                return x1iVar2;
+            case 6:
+                return (byte) 1;
+            case 7:
+                break;
+            default:
+                i3g.b();
+                break;
+        }
+        return null;
+    }
+
+    public final void j(m7h m7hVar) {
+        this.zzf = m7hVar;
+        this.zzc |= 4;
     }
 }

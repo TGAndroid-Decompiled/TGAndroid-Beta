@@ -73,7 +73,7 @@ public final class oe extends ye {
         try {
             window.setAttributes(layoutParams);
         } catch (Throwable th) {
-            tg4.g(th, true);
+            ug4.g(th, true);
         }
     }
 
@@ -155,10 +155,10 @@ public final class oe extends ye {
                 valueAnimator.cancel();
             }
             float f2 = window.getAttributes().dimAmount;
-            sh7 sh7Var = new sh7(this, r2, window, (byte) 1);
+            xi7 xi7Var = new xi7(this, r2, window, (byte) 1);
             ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-            ofFloat.addUpdateListener(new f0(sh7Var, (byte) 6));
-            ofFloat.setDuration(220L).setInterpolator(h63.g);
+            ofFloat.addUpdateListener(new f0(xi7Var, (byte) 6));
+            ofFloat.setDuration(220L).setInterpolator(i63.g);
             this.l = ofFloat;
             ValueAnimator[] valueAnimatorArr = {ofFloat};
             return ofFloat;

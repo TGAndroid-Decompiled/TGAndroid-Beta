@@ -4,27 +4,22 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 public final class pnd extends TLMethod {
-    public p3c file;
-    public String file_name;
-    public String mime_type;
+    public t7c peer;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Document.TLdeserialize(inputSerializedData, i, z);
+        return zkc.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "account.uploadRingtone";
+        return "account.getNotifySettings";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2095414366);
-        this.file.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.file_name);
-        outputSerializedData.writeString(this.mime_type);
+        outputSerializedData.writeInt32(313765169);
+        this.peer.serializeToStream(outputSerializedData);
     }
 }

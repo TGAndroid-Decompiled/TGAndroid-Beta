@@ -1,36 +1,45 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_phone;
-public final class pgd extends TLObject {
-    public ArrayList<tub> chats;
-    public ArrayList<TL_phone.groupCallDonor> top_donors;
-    public long total_stars;
-    public ArrayList<qzc> users;
+public final class pgd extends ogd {
+    public final byte a;
 
     @Override
     public final String getName() {
-        return "phone.groupCallStars";
+        switch (this.a) {
+            case 0:
+                return "messages.sentEncryptedFile";
+            default:
+                return "messages.sentEncryptedMessage";
+        }
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.total_stars = inputSerializedData.readInt64(z);
-        this.top_donors = Vector.deserialize(inputSerializedData, new ncd((byte) 22), z);
-        this.chats = Vector.deserialize(inputSerializedData, new wbe((byte) 13), z);
-        this.users = Vector.deserialize(inputSerializedData, new wbe((byte) 6), z);
+        switch (this.a) {
+            case 0:
+                this.date = inputSerializedData.readInt32(z);
+                this.file = d2c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                return;
+            default:
+                this.date = inputSerializedData.readInt32(z);
+                return;
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1658995418);
-        outputSerializedData.writeInt64(this.total_stars);
-        Vector.serialize(outputSerializedData, this.top_donors);
-        Vector.serialize(outputSerializedData, this.chats);
-        Vector.serialize(outputSerializedData, this.users);
+        switch (this.a) {
+            case 0:
+                outputSerializedData.writeInt32(-1802240206);
+                outputSerializedData.writeInt32(this.date);
+                this.file.serializeToStream(outputSerializedData);
+                return;
+            default:
+                outputSerializedData.writeInt32(1443858741);
+                outputSerializedData.writeInt32(this.date);
+                return;
+        }
     }
 }

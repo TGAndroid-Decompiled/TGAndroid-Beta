@@ -14,7 +14,7 @@ public final class ml0 {
     public static final Object[] g = new Object[4];
     public final int a;
     public long b;
-    public ewf c;
+    public zzf c;
     public final Set d;
     public boolean e;
 
@@ -29,7 +29,7 @@ public final class ml0 {
         Exception exc;
         ll0 ll0Var;
         this.a = i;
-        SharedPreferences sharedPreferences = gj7.w1(i).d4;
+        SharedPreferences sharedPreferences = mk7.w1(i).d4;
         this.b = sharedPreferences.getLong("bday_check", 0L);
         ll0 ll0Var2 = null;
         String string = sharedPreferences.getString("bday_contacts", null);
@@ -43,7 +43,7 @@ public final class ml0 {
                     } catch (Exception e) {
                         exc = e;
                         ml0Var = this;
-                        tg4.g(exc, true);
+                        ug4.g(exc, true);
                         ml0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
                     }
                 } else {
@@ -52,7 +52,7 @@ public final class ml0 {
                     } catch (Exception e2) {
                         ml0Var = this;
                         exc = e2;
-                        tg4.g(exc, true);
+                        ug4.g(exc, true);
                         ml0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
                     }
                 }
@@ -64,15 +64,15 @@ public final class ml0 {
             if (ll0Var != null && !ll0Var.a.isEmpty()) {
                 ArrayList arrayList = new ArrayList();
                 for (int i3 = 0; i3 < ll0Var.a.size(); i3++) {
-                    arrayList.add(Long.valueOf(((sxb) ll0Var.a.get(i3)).contact_id));
+                    arrayList.add(Long.valueOf(((a0c) ll0Var.a.get(i3)).contact_id));
                 }
                 ml0Var = this;
                 try {
-                    xl7.b0(i).a.b(new qv6(ml0Var, i, arrayList, ll0Var, (byte) 6));
+                    cn7.c0(i).a.b(new ww6(ml0Var, i, arrayList, ll0Var, (byte) 6));
                 } catch (Exception e4) {
                     e = e4;
                     exc = e;
-                    tg4.g(exc, true);
+                    ug4.g(exc, true);
                     ml0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
                 }
                 ml0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
@@ -100,30 +100,30 @@ public final class ml0 {
         return ml0Var2;
     }
 
-    public static boolean d(gqb gqbVar) {
-        if (gqbVar == null) {
+    public static boolean d(osb osbVar) {
+        if (osbVar == null) {
             return false;
         }
         Calendar calendar = Calendar.getInstance();
         int i = calendar.get(5);
         int i2 = calendar.get(2) + 1;
-        if (gqbVar.day != i || gqbVar.month != i2) {
+        if (osbVar.day != i || osbVar.month != i2) {
             return false;
         }
         return true;
     }
 
-    public static boolean e(rzc rzcVar) {
-        if (rzcVar == null || !d(rzcVar.birthday) || n6f.c(rzcVar)) {
+    public static boolean e(l2d l2dVar) {
+        if (l2dVar == null || !d(l2dVar.birthday) || faf.c(l2dVar)) {
             return false;
         }
         return true;
     }
 
-    public final ewf b() {
-        ewf ewfVar = this.c;
-        if (ewfVar != null) {
-            if (this.d.contains((String) ewfVar.b)) {
+    public final zzf b() {
+        zzf zzfVar = this.c;
+        if (zzfVar != null) {
+            if (this.d.contains((String) zzfVar.b)) {
                 return null;
             }
             return this.c;
@@ -132,12 +132,12 @@ public final class ml0 {
     }
 
     public final boolean c(long j) {
-        ewf ewfVar = this.c;
-        if (ewfVar != null && ewfVar.e(j)) {
+        zzf zzfVar = this.c;
+        if (zzfVar != null && zzfVar.e(j)) {
             return true;
         }
-        rzc c2 = gj7.w1(this.a).c2(j);
-        if (c2 != null && d(c2.birthday) && !n6f.c(c2)) {
+        l2d c2 = mk7.w1(this.a).c2(j);
+        if (c2 != null && d(c2.birthday) && !faf.c(c2)) {
             return true;
         }
         return false;

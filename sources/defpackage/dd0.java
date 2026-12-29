@@ -72,7 +72,7 @@ public final class dd0 extends dz0 {
 
     public final void z0() {
         boolean z;
-        Activity parentActivity = ((zm3) this.l1).getParentActivity();
+        Activity parentActivity = ((an3) this.l1).getParentActivity();
         boolean z2 = false;
         if (parentActivity.checkSelfPermission("android.permission.WRITE_EXTERNAL_STORAGE") == 0) {
             z = true;

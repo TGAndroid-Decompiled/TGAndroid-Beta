@@ -1,26 +1,17 @@
 package defpackage;
-public final class iyh {
-    public final String a;
+public final class iyh implements s08 {
+    public static final iyh a = new Object();
 
-    public iyh(String str) {
-        this.a = str;
+    static {
+        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)));
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
         }
-        if ((obj instanceof iyh) && this.a.equals(((iyh) obj).a)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ 1231) * 1000003) ^ 1;
-    }
-
-    public final String toString() {
-        return ss6.o("MLKitLoggingOptions{libraryName=", this.a, ", enableFirelog=true, firelogEventType=1}");
+        throw new ClassCastException();
     }
 }

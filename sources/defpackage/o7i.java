@@ -1,68 +1,60 @@
 package defpackage;
-public enum o7i implements zjg {
-    NO_ERROR(0),
-    NATIVE_LIBRARY_LOAD_ERROR(1),
-    INCOMPATIBLE_OUTPUT(2),
-    INCOMPATIBLE_TFLITE_VERSION(3),
-    MISSING_OP(4),
-    DATA_TYPE_ERROR(6),
-    TFLITE_INTERNAL_ERROR(7),
-    TFLITE_UNKNOWN_ERROR(8),
-    REMOTE_MODEL_INVALID(9),
-    TIME_OUT_FETCHING_MODEL_METADATA(5),
-    MODEL_NOT_DOWNLOADED(100),
-    URI_EXPIRED(101),
-    NO_NETWORK_CONNECTION(102),
-    METERED_NETWORK(103),
-    DOWNLOAD_FAILED(104),
-    OPTIONAL_TFLITE_MODULE_INIT_ERROR(105),
-    NATIVE_LIBRARY_LOAD_ERROR(106),
-    REMOTE_MODEL_INVALID(107),
-    OPTIONAL_TFLITE_MODULE_INIT_ERROR(108),
-    NATIVE_LIBRARY_LOAD_ERROR(109),
-    REMOTE_MODEL_INVALID(110),
-    OPTIONAL_TFLITE_MODULE_INIT_ERROR(111),
-    NATIVE_LIBRARY_LOAD_ERROR(112),
-    OPTIONAL_TFLITE_MODULE_INIT_ERROR(113),
-    NATIVE_LIBRARY_LOAD_ERROR(114),
-    OPTIONAL_TFLITE_MODULE_INIT_ERROR(115),
-    NATIVE_LIBRARY_LOAD_ERROR(116),
-    OPTIONAL_MODULE_NOT_AVAILABLE(201),
-    OPTIONAL_MODULE_INIT_ERROR(202),
-    OPTIONAL_MODULE_INFERENCE_ERROR(203),
-    NATIVE_LIBRARY_LOAD_ERROR(204),
-    OPTIONAL_TFLITE_MODULE_INIT_ERROR(205),
-    NATIVE_LIBRARY_LOAD_ERROR(206),
-    OPTIONAL_MODULE_CREATE_ERROR(207),
-    CAMERAX_SOURCE_ERROR(301),
-    CAMERA1_SOURCE_CANT_START_ERROR(302),
-    CAMERA1_SOURCE_NO_SUITABLE_SIZE_ERROR(303),
-    CAMERA1_SOURCE_NO_SUITABLE_FPS_ERROR(304),
-    CAMERA1_SOURCE_NO_BYTE_SOURCE_FOUND_ERROR(305),
-    CODE_SCANNER_UNAVAILABLE(400),
-    CODE_SCANNER_CANCELLED(401),
-    CODE_SCANNER_CAMERA_PERMISSION_NOT_GRANTED(402),
-    CODE_SCANNER_APP_NAME_UNAVAILABLE(403),
-    CODE_SCANNER_TASK_IN_PROGRESS(404),
-    CODE_SCANNER_PIPELINE_INITIALIZATION_ERROR(405),
-    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(406),
-    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(407),
-    LOW_LIGHT_AUTO_EXPOSURE_COMPUTATION_FAILURE(500),
-    LOW_LIGHT_IMAGE_CAPTURE_PROCESSING_FAILURE(501),
-    PERMISSION_DENIED(600),
-    CANCELLED(601),
-    GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(602),
-    LOW_MEMORY(603),
-    UNKNOWN_ERROR(9999);
-    
-    public final short a;
 
-    o7i(int i) {
-        this.a = i;
+import android.content.Context;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.UnsupportedEncodingException;
+import java.util.HashMap;
+public final class o7i implements j6i {
+    public final h96 a;
+    public final e6i b;
+
+    public o7i(Context context, e6i e6iVar) {
+        this.b = e6iVar;
+        k71 k71Var = k71.e;
+        h4f.b(context);
+        f4f c = h4f.a().c(k71Var);
+        if (k71.d.contains(new w64("json"))) {
+            new h96(new e4i(c, (byte) 2));
+        }
+        this.a = new h96(new e4i(c, (byte) 3));
     }
 
     @Override
-    public final int zza() {
-        return this.a;
+    public final void a(ul9 ul9Var) {
+        beg begVar;
+        s08 s08Var;
+        e6i e6iVar = this.b;
+        e6iVar.getClass();
+        g4f g4fVar = (g4f) this.a.get();
+        e6iVar.getClass();
+        yji yjiVar = yji.n;
+        sbg sbgVar = (sbg) ul9Var.b;
+        ((odf) ul9Var.c).i = false;
+        odf odfVar = (odf) ul9Var.c;
+        odfVar.g = Boolean.FALSE;
+        sbgVar.b = new k2i(odfVar);
+        try {
+            d8i.k();
+            ash ashVar = new ash(sbgVar);
+            b79 b79Var = new b79();
+            yjiVar.y(b79Var);
+            HashMap hashMap = new HashMap(b79Var.a);
+            HashMap hashMap2 = new HashMap(b79Var.b);
+            ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+            try {
+                begVar = new beg(byteArrayOutputStream, hashMap, hashMap2);
+                s08Var = (s08) hashMap.get(ash.class);
+            } catch (IOException unused) {
+            }
+            if (s08Var != null) {
+                s08Var.a(ashVar, begVar);
+                g4fVar.a(new rb0(null, byteArrayOutputStream.toByteArray(), ww8.b, null), new cze((byte) 10));
+                return;
+            }
+            throw new RuntimeException("No encoder for ".concat(String.valueOf(ash.class)));
+        } catch (UnsupportedEncodingException e) {
+            throw new UnsupportedOperationException("Failed to covert logging to UTF-8 byte array", e);
+        }
     }
 }

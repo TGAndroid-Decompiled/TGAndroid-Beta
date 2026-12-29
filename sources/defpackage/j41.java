@@ -2,38 +2,41 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Typeface;
-import android.text.method.LinkMovementMethod;
 import android.widget.LinearLayout;
-import android.widget.TextView;
-public class j41 extends j31 {
+public final class j41 extends k31 {
     public final cg0 a;
-    public final TextView b;
-    public final TextView c;
+    public final od6 b;
+    public final od6 c;
 
-    public j41(Context context, wie wieVar) {
-        super(context, wieVar);
-        int i = aje.qj;
+    public j41(Context context, ule uleVar) {
+        super(context, uleVar);
+        int i = yle.qj;
         getThemedColor(i);
+        setBackground(getThemedColor(yle.oj));
         cg0 cg0Var = new cg0(context);
         this.a = cg0Var;
-        addView(cg0Var, nqh.i(29.0f, 29.0f, 8388627, 12.0f, 12.0f, 12.0f, 12.0f));
+        addView(cg0Var, euh.i(32.0f, 32.0f, 8388627, 12.0f, 0.0f, 12.0f, 0.0f));
+        getThemedColor(i);
+        int i2 = yle.pj;
+        getThemedColor(i2);
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
-        addView(linearLayout, nqh.i(-2.0f, -2.0f, 8388627, 54.0f, 8.0f, 12.0f, 8.0f));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setSingleLine();
-        rh4.w(textView, i, wieVar, 1, 14.0f);
-        linearLayout.addView(textView);
-        TextView textView2 = new TextView(context);
-        this.c = textView2;
-        textView2.setMaxLines(2);
-        cke.X(textView2, i, wieVar);
-        cke.G(textView2, aje.pj, wieVar);
-        textView2.setMovementMethod(new LinkMovementMethod());
-        textView2.setTypeface(Typeface.SANS_SERIF);
-        textView2.setTextSize(1, 13.0f);
-        linearLayout.addView(textView2);
+        addView(linearLayout, euh.i(-2.0f, -2.0f, 8388627, 52.0f, 8.0f, 8.0f, 8.0f));
+        od6 od6Var = new od6(context, null);
+        this.b = od6Var;
+        od6Var.setPadding(nm.M(4.0f), 0, nm.M(4.0f), 0);
+        ane.X(od6Var, i, uleVar);
+        od6Var.setTextSize(1, 14.0f);
+        od6Var.setTypeface(nm.o());
+        linearLayout.addView(od6Var);
+        od6 od6Var2 = new od6(context, null);
+        this.c = od6Var2;
+        od6Var2.setPadding(nm.M(4.0f), 0, nm.M(4.0f), 0);
+        ane.X(od6Var2, i, uleVar);
+        ane.G(od6Var2, i2, uleVar);
+        od6Var2.setTypeface(Typeface.SANS_SERIF);
+        od6Var2.setTextSize(1, 13.0f);
+        linearLayout.addView(od6Var2);
     }
 
     @Override

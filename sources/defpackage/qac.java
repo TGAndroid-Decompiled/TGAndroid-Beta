@@ -2,22 +2,23 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class qac extends pac {
+public class qac extends oac {
+    public static final int constructor = -427863538;
+    public String emoticon;
+
     @Override
-    public final String getName() {
-        return "langPackString";
+    public String getName() {
+        return "inputStickerSetDice";
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.key = inputSerializedData.readString(z);
-        this.value = inputSerializedData.readString(z);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.emoticon = inputSerializedData.readString(z);
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-892239370);
-        outputSerializedData.writeString(this.key);
-        outputSerializedData.writeString(this.value);
+    public void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-427863538);
+        outputSerializedData.writeString(this.emoticon);
     }
 }

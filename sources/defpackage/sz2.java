@@ -1,16 +1,12 @@
 package defpackage;
 public final class sz2 {
     public static final sz2 a;
-    public static final sz2 b;
-    public static final sz2[] c;
+    public static final sz2[] b;
 
     static {
-        ?? r0 = new Enum("DEFAULT", 0);
+        ?? r0 = new Enum("COROUTINE_SUSPENDED", 0);
         a = r0;
-        Enum r1 = new Enum("LAZY", 1);
-        ?? r3 = new Enum("ATOMIC", 2);
-        b = r3;
-        c = new sz2[]{r0, r1, r3, new Enum("UNDISPATCHED", 3)};
+        b = new sz2[]{r0, new Enum("UNDECIDED", 1), new Enum("RESUMED", 2)};
     }
 
     public static sz2 valueOf(String str) {
@@ -18,6 +14,6 @@ public final class sz2 {
     }
 
     public static sz2[] values() {
-        return (sz2[]) c.clone();
+        return (sz2[]) b.clone();
     }
 }

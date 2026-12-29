@@ -1,69 +1,104 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import android.graphics.Canvas;
+import android.graphics.drawable.ShapeDrawable;
 import android.text.TextUtils;
-import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
 import android.widget.TextView;
 import java.util.HashSet;
-public final class ut4 extends FrameLayout implements tie {
-    public final wie a;
-    public final ImageView b;
-    public final TextView c;
-    public int d;
-    public boolean e;
+import org.telegram.tgnet.TLRPC;
+public final class ut4 extends FrameLayout implements lc4, rle {
+    public ShapeDrawable a;
+    public final ule b;
+    public final qcb c;
+    public final TextView d;
+    public final fo0 e;
 
-    public ut4(Context context, wie wieVar) {
+    public ut4(Context context, ule uleVar) {
         super(context);
-        this.a = wieVar;
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(2131232072);
-        addView(imageView, nqh.d(48, 48.0f, 8388627, 6.0f, 0.0f, 0.0f, 0.0f));
+        this.e = new fo0(0, this, i63.h, 380L, false);
+        this.b = uleVar;
+        qcb qcbVar = new qcb(uleVar, context, false);
+        this.c = qcbVar;
+        addView(qcbVar, euh.d(45, 45.0f, 49, 0.0f, 8.0f, 0.0f, 0.0f));
         TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setText(ki6.M0(2131751089, null));
-        textView.setTextSize(1, 15.0f);
-        textView.setTypeface(nm.o());
-        textView.setSingleLine(true);
+        this.d = textView;
+        textView.setTextSize(1, 10.0f);
+        textView.setGravity(17);
         textView.setEllipsize(TextUtils.TruncateAt.END);
-        addView(textView, nqh.d(-2, -2.0f, 8388627, 50.0f, 0.0f, 16.0f, 0.0f));
+        textView.setSingleLine();
+        addView(textView, euh.d(-1, -2.0f, 80, 6.0f, 0.0f, 6.0f, 5.0f));
         updateColors();
     }
 
-    public final int a(float f) {
-        return ro2.p(aje.u0(aje.Fl, this.a), (int) (f * 255.0f));
+    @Override
+    public final void G(int i, float f, float f2, mc4 mc4Var) {
+        ShapeDrawable shapeDrawable = this.a;
+        if (shapeDrawable != null) {
+            shapeDrawable.setAlpha((int) (f * 255.0f));
+        }
+        invalidate();
+    }
+
+    public final void a(boolean z, boolean z2) {
+        if (z && this.a == null) {
+            this.a = yle.Z(nm.M(10.0f), so2.p(yle.u0(yle.Fl, this.b), 25));
+        }
+        fo0 fo0Var = this.e;
+        if (fo0Var.f == z && !z2) {
+            return;
+        }
+        fo0Var.a(z, z2);
     }
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(aje.Fl));
+        hashSet.add(Integer.valueOf(yle.Fl));
     }
 
-    public void setOnBackClickListener(View.OnClickListener onClickListener) {
-        this.b.setOnClickListener(onClickListener);
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        ShapeDrawable shapeDrawable = this.a;
+        if (shapeDrawable != null) {
+            fo0 fo0Var = this.e;
+            if (fo0Var.e > 0.0f) {
+                shapeDrawable.setBounds(0, 0, getWidth(), getHeight());
+                su3.b(canvas, this.a, nm.V1(0.9f, 1.0f, fo0Var.e));
+            }
+        }
+        super.dispatchDraw(canvas);
+    }
+
+    @Override
+    public final boolean isSelected() {
+        return this.e.f;
+    }
+
+    public void setPack(TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
+        TLRPC.Document document;
+        this.d.setText(tL_messages_stickerSet.set.short_name);
+        if (!tL_messages_stickerSet.documents.isEmpty()) {
+            document = tL_messages_stickerSet.documents.get(0);
+        } else {
+            document = null;
+        }
+        this.c.d(document, null, null, null, false, false);
     }
 
     @Override
     public final void updateColors() {
-        this.c.setTextColor(a(0.6f));
-        int a = a(1.0f);
-        if (this.e && a == this.d) {
-            return;
+        ShapeDrawable shapeDrawable = this.a;
+        ule uleVar = this.b;
+        if (shapeDrawable != null) {
+            yle.B1(so2.p(yle.u0(yle.Fl, uleVar), 25), shapeDrawable);
+            this.a.setAlpha((int) (this.e.e * 255.0f));
+            invalidate();
         }
-        this.e = true;
-        this.d = a;
-        PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(a(0.6f), PorterDuff.Mode.MULTIPLY);
-        ImageView imageView = this.b;
-        imageView.setColorFilter(porterDuffColorFilter);
-        if (imageView.getBackground() != null) {
-            aje.G1(imageView.getBackground(), a(0.1f), true);
-        } else {
-            imageView.setBackground(aje.d0(a(0.1f), 1, -1));
-        }
+        this.d.setTextColor(so2.p(yle.u0(yle.Fl, uleVar), 229));
+    }
+
+    @Override
+    public final void V(float f, int i) {
     }
 }

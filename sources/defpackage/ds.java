@@ -1,5 +1,5 @@
 package defpackage;
-public final class ds extends pp6 {
+public final class ds extends kq6 {
     public final es f;
 
     public ds(es esVar) {

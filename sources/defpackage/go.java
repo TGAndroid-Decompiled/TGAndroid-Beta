@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.graphics.drawable.Animatable;
-public final class go extends rog {
+public final class go extends hsg {
     public final byte a;
     public final Animatable b;
 

@@ -1,34 +1,31 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class o1e extends TLMethod {
-    private int flags;
-    public boolean force;
-    public ArrayList<Integer> order;
-    public p5c peer;
+    public long chat_id;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
+        jdd jddVar;
+        if (-438840932 != i) {
+            jddVar = null;
+        } else {
+            jddVar = new jdd();
+        }
+        return (jdd) TLObject.TLdeserialize("messages.chatFull", jddVar, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.reorderPinnedForumTopics";
+        return "messages.getFullChat";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(242762224);
-        int flag = TLObject.setFlag(this.flags, 1, this.force);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.peer.serializeToStream(outputSerializedData);
-        Vector.serializeInt(outputSerializedData, this.order);
+        outputSerializedData.writeInt32(-1364194508);
+        outputSerializedData.writeInt64(this.chat_id);
     }
 }

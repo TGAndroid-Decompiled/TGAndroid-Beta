@@ -4,39 +4,27 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 public final class ftd extends TLMethod {
-    private int flags;
-    public int limit;
-    public boolean my_stories_from;
-    public int offset;
+    public TLRPC.TL_chatBannedRights banned_rights;
+    public y4c channel;
+    public g8c participant;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        c7d c7dVar;
-        if (i != -513392236) {
-            if (i != 182326673) {
-                c7dVar = null;
-            } else {
-                c7dVar = new c7d();
-            }
-        } else {
-            c7dVar = new c7d();
-        }
-        return (c7d) TLObject.TLdeserialize("contacts.Blocked", c7dVar, inputSerializedData, i, z);
+        return y1d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "contacts.getBlocked";
+        return "channels.editBanned";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1702457472);
-        int flag = TLObject.setFlag(this.flags, 1, this.my_stories_from);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt32(this.offset);
-        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(-1763259007);
+        this.channel.serializeToStream(outputSerializedData);
+        this.participant.serializeToStream(outputSerializedData);
+        this.banned_rights.serializeToStream(outputSerializedData);
     }
 }

@@ -2,33 +2,35 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class wvd extends TLMethod {
+    public boolean delete_history;
+    public boolean delete_message;
     private int flags;
-    public boolean fullscreen;
-    public boolean media;
-    public byte[] random_id;
+    public int msg_id;
+    public boolean report_spam;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+        return y1d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.clickSponsoredMessage";
+        return "contacts.blockFromReplies";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2110454402);
-        int flag = TLObject.setFlag(this.flags, 1, this.media);
+        outputSerializedData.writeInt32(698914348);
+        int flag = TLObject.setFlag(this.flags, 1, this.delete_message);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.fullscreen);
+        int flag2 = TLObject.setFlag(flag, 2, this.delete_history);
         this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        outputSerializedData.writeByteArray(this.random_id);
+        int flag3 = TLObject.setFlag(flag2, 4, this.report_spam);
+        this.flags = flag3;
+        outputSerializedData.writeInt32(flag3);
+        outputSerializedData.writeInt32(this.msg_id);
     }
 }

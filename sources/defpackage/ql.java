@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.view.View;
-public final class ql implements ew3 {
+public final class ql implements fw3 {
     public final byte a = 0;
     public final float b;
     public final Object c;
@@ -14,7 +14,7 @@ public final class ql implements ew3 {
     }
 
     @Override
-    public final void a(xxa xxaVar, boolean z, float f, float f2) {
+    public final void a(sza szaVar, boolean z, float f, float f2) {
         byte b = this.a;
         Object obj = this.d;
         float f3 = this.b;
@@ -31,16 +31,16 @@ public final class ql implements ew3 {
                 view.setTag(2131296666, null);
                 return;
             default:
-                kz4 kz4Var = (kz4) obj2;
-                hz4 hz4Var = (hz4) obj;
-                jz4 jz4Var = kz4Var.k1;
+                lz4 lz4Var = (lz4) obj2;
+                iz4 iz4Var = (iz4) obj;
+                kz4 kz4Var = lz4Var.k1;
                 if (!z) {
-                    jz4Var.setTranslationY(f3);
-                    jz4Var.O = false;
-                    kz4Var.m1 = null;
-                    kz4Var.n1 = null;
-                    if (hz4Var != null) {
-                        hz4Var.run();
+                    kz4Var.setTranslationY(f3);
+                    kz4Var.O = false;
+                    lz4Var.m1 = null;
+                    lz4Var.n1 = null;
+                    if (iz4Var != null) {
+                        iz4Var.run();
                         return;
                     }
                     return;
@@ -49,9 +49,9 @@ public final class ql implements ew3 {
         }
     }
 
-    public ql(kz4 kz4Var, float f, hz4 hz4Var) {
-        this.c = kz4Var;
+    public ql(lz4 lz4Var, float f, iz4 iz4Var) {
+        this.c = lz4Var;
         this.b = f;
-        this.d = hz4Var;
+        this.d = iz4Var;
     }
 }

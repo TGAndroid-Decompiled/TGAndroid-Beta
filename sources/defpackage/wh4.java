@@ -1,21 +1,16 @@
 package defpackage;
-public final class wh4 extends vy2 {
-    public yh4 a;
-    public eh4 b;
-    public boolean c;
-    public Object d;
-    public final yh4 e;
-    public int f;
 
-    public wh4(yh4 yh4Var, vy2 vy2Var) {
-        super(vy2Var);
-        this.e = yh4Var;
-    }
+import java.util.LinkedHashSet;
+public final class wh4 {
+    public static final LinkedHashSet d = new LinkedHashSet();
+    public static final Object e = new Object();
+    public final sia a;
+    public final xw4 b;
+    public final vw4 c;
 
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        this.d = obj;
-        this.f |= Integer.MIN_VALUE;
-        return this.e.a(null, this);
+    public wh4(sia siaVar, xw4 xw4Var, vw4 vw4Var) {
+        this.a = siaVar;
+        this.b = xw4Var;
+        this.c = vw4Var;
     }
 }

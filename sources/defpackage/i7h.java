@@ -1,17 +1,18 @@
 package defpackage;
-public final class i7h implements mz7 {
-    public static final i7h a = new Object();
+public enum i7h implements wth {
+    MODE_UNKNOWN(0),
+    MODE_ACCURATE(1),
+    MODE_FAST(2),
+    MODE_SELFIE(3);
+    
+    public final byte a;
 
-    static {
-        fhg.l(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, new ilg(1)), 2)), 3)), 4)), 5)), 6)));
+    i7h(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final String toString() {
+        return "<" + i7h.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
     }
 }

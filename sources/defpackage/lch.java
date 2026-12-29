@@ -1,23 +1,97 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class lch extends c4 {
-    public static final Parcelable.Creator<lch> CREATOR = new u0h((byte) 16);
-    public final int a;
-    public final String b;
+import java.math.RoundingMode;
+import java.util.Arrays;
+public final class lch {
+    public final String a;
+    public final char[] b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final byte[] g;
+    public final boolean h;
 
-    public lch(int i, String str) {
-        this.a = i;
-        this.b = str;
+    public lch(String str, char[] cArr, byte[] bArr, boolean z) {
+        int numberOfLeadingZeros;
+        this.a = str;
+        cArr.getClass();
+        this.b = cArr;
+        try {
+            int length = cArr.length;
+            RoundingMode roundingMode = RoundingMode.UNNECESSARY;
+            if (length > 0) {
+                switch (pdh.a[roundingMode.ordinal()]) {
+                    case 1:
+                        if (((length - 1) & length) != 0) {
+                            throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
+                        }
+                    case 2:
+                    case 3:
+                        numberOfLeadingZeros = 31 - Integer.numberOfLeadingZeros(length);
+                        break;
+                    case 4:
+                    case 5:
+                        numberOfLeadingZeros = 32 - Integer.numberOfLeadingZeros(length - 1);
+                        break;
+                    case 6:
+                    case 7:
+                    case 8:
+                        int numberOfLeadingZeros2 = Integer.numberOfLeadingZeros(length);
+                        numberOfLeadingZeros = (31 - numberOfLeadingZeros2) + ((((-1257966797) >>> numberOfLeadingZeros2) - length) >>> 31);
+                        break;
+                    default:
+                        throw new AssertionError();
+                }
+                this.d = numberOfLeadingZeros;
+                int numberOfTrailingZeros = Integer.numberOfTrailingZeros(numberOfLeadingZeros);
+                int i = 1 << (3 - numberOfTrailingZeros);
+                this.e = i;
+                this.f = numberOfLeadingZeros >> numberOfTrailingZeros;
+                this.c = length - 1;
+                this.g = bArr;
+                boolean[] zArr = new boolean[i];
+                for (int i2 = 0; i2 < this.f; i2++) {
+                    int i3 = this.d;
+                    RoundingMode roundingMode2 = RoundingMode.CEILING;
+                    zArr[oai.a(i2 << 3, i3)] = true;
+                }
+                this.h = z;
+                return;
+            }
+            throw new IllegalArgumentException("x (0) must be > 0");
+        } catch (ArithmeticException e) {
+            throw new IllegalArgumentException(mob.j(cArr.length, "Illegal alphabet length "), e);
+        }
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = wwh.r(parcel, 20293);
-        wwh.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        wwh.l(parcel, 3, this.b);
-        wwh.s(parcel, r);
+    public final boolean equals(Object obj) {
+        if (obj instanceof lch) {
+            lch lchVar = (lch) obj;
+            if (this.h == lchVar.h && Arrays.equals(this.b, lchVar.b)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int i;
+        int hashCode = Arrays.hashCode(this.b);
+        if (true != this.h) {
+            i = 1237;
+        } else {
+            i = 1231;
+        }
+        return hashCode + i;
+    }
+
+    public final String toString() {
+        return this.a;
+    }
+
+    public lch(java.lang.String r10, char[] r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lch.<init>(java.lang.String, char[]):void");
     }
 }

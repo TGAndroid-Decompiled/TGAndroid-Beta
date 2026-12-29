@@ -1,134 +1,134 @@
 package defpackage;
 
+import android.content.SharedPreferences;
+import android.os.Bundle;
+import android.os.SystemClock;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.io.Serializable;
 import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Locale;
-public final class ni6 implements oi6 {
-    public static final Locale[] c = new Locale[0];
-    public final Locale[] a;
-    public final String b;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProfileActivity;
+import org.webrtc.JniCommon;
+public final class ni6 implements Runnable {
+    public final byte a;
+    public final long b;
 
-    static {
-        new Locale("en", "XA");
-        new Locale("ar", "XB");
-        mi6 mi6Var = mi6.b;
-        String[] split = "en-Latn".split("-", -1);
-        if (split.length > 2) {
-            new Locale(split[0], split[1], split[2]);
-        } else if (split.length > 1) {
-            new Locale(split[0], split[1]);
-        } else if (split.length == 1) {
-            new Locale(split[0]);
-        } else {
-            ji6.l("Can not parse language tag: [en-Latn]");
-        }
+    public ni6(byte b, long j) {
+        this.a = b;
+        this.b = j;
     }
 
-    public ni6(Locale... localeArr) {
-        if (localeArr.length == 0) {
-            this.a = c;
-            this.b = "";
-            return;
-        }
-        ArrayList arrayList = new ArrayList();
-        HashSet hashSet = new HashSet();
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < localeArr.length; i++) {
-            Locale locale = localeArr[i];
-            if (locale != null) {
-                if (!hashSet.contains(locale)) {
-                    Locale locale2 = (Locale) locale.clone();
-                    arrayList.add(locale2);
-                    sb.append(locale2.getLanguage());
-                    String country = locale2.getCountry();
-                    if (country != null && !country.isEmpty()) {
-                        sb.append('-');
-                        sb.append(locale2.getCountry());
+    @Override
+    public final void run() {
+        long elapsedRealtime;
+        switch (this.a) {
+            case 0:
+                long j = this.b;
+                ConcurrentHashMap concurrentHashMap = new ConcurrentHashMap();
+                ConcurrentHashMap concurrentHashMap2 = new ConcurrentHashMap();
+                boolean[] zArr = {true};
+                try {
+                    ArrayList arrayList = new ArrayList();
+                    arrayList.add("core");
+                    String[] strArr = qi6.a;
+                    for (int i = 0; i < 82; i++) {
+                        String str = strArr[i];
+                        String[] strArr2 = {str, str + "_in", str + "_out"};
+                        for (int i2 = 0; i2 < 3; i2++) {
+                            String str2 = strArr2[i2];
+                            if (qi6.i(str2)) {
+                                arrayList.add(str2);
+                            }
+                        }
                     }
-                    if (i < localeArr.length - 1) {
-                        sb.append(',');
+                    ExecutorService newFixedThreadPool = Executors.newFixedThreadPool(4);
+                    int size = arrayList.size();
+                    for (int i3 = 0; i3 < size; i3++) {
+                        newFixedThreadPool.execute(new me5((String) arrayList.get(i3), (Serializable) concurrentHashMap, (Serializable) concurrentHashMap2, (Object) zArr, (byte) 13));
                     }
-                    hashSet.add(locale2);
+                    newFixedThreadPool.shutdown();
+                    if (!newFixedThreadPool.awaitTermination(1L, TimeUnit.MINUTES)) {
+                        newFixedThreadPool.shutdownNow();
+                        zArr[0] = false;
+                    }
+                    SharedPreferences.Editor edit = mk7.g1().edit();
+                    for (Map.Entry entry : concurrentHashMap.entrySet()) {
+                        edit.putLong("ltr_size_" + ((String) entry.getKey()), ((Long) entry.getValue()).longValue());
+                    }
+                    if (zArr[0]) {
+                        edit.putLong("ltr_sizes_checked", j);
+                    }
+                    edit.apply();
+                    if (zArr[0]) {
+                        elapsedRealtime = 0;
+                    } else {
+                        elapsedRealtime = SystemClock.elapsedRealtime();
+                    }
+                    qi6.h = elapsedRealtime;
+                    synchronized (qi6.class) {
+                        qi6.g = false;
+                    }
+                } catch (Throwable th) {
+                    try {
+                        ug4.g(th, true);
+                        synchronized (qi6.class) {
+                            qi6.g = false;
+                        }
+                    } catch (Throwable th2) {
+                        synchronized (qi6.class) {
+                            qi6.g = false;
+                            throw th2;
+                        }
+                    }
                 }
-            } else {
-                i1g.h(rh4.p(i, "list[", "] is null"));
-                throw null;
-            }
-        }
-        this.a = (Locale[]) arrayList.toArray(new Locale[0]);
-        this.b = sb.toString();
-    }
-
-    @Override
-    public final String a() {
-        return this.b;
-    }
-
-    @Override
-    public final Object b() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof ni6)) {
-            return false;
-        }
-        Locale[] localeArr = ((ni6) obj).a;
-        Locale[] localeArr2 = this.a;
-        if (localeArr2.length != localeArr.length) {
-            return false;
-        }
-        for (int i = 0; i < localeArr2.length; i++) {
-            if (!localeArr2[i].equals(localeArr[i])) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    @Override
-    public final Locale get(int i) {
-        if (i >= 0) {
-            Locale[] localeArr = this.a;
-            if (i < localeArr.length) {
-                return localeArr[i];
-            }
-            return null;
-        }
-        return null;
-    }
-
-    public final int hashCode() {
-        int i = 1;
-        for (Locale locale : this.a) {
-            i = (i * 31) + locale.hashCode();
-        }
-        return i;
-    }
-
-    @Override
-    public final int size() {
-        return this.a.length;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("[");
-        int i = 0;
-        while (true) {
-            Locale[] localeArr = this.a;
-            if (i < localeArr.length) {
-                sb.append(localeArr[i]);
-                if (i < localeArr.length - 1) {
-                    sb.append(',');
+                nm.h3(new yy5(new HashMap(concurrentHashMap2), (byte) 17));
+                qi6.n();
+                return;
+            case 1:
+                JniCommon.nativeReleaseRef(this.b);
+                return;
+            case 2:
+                long j2 = this.b;
+                e T = LaunchActivity.T();
+                if (T != null) {
+                    T.presentFragment(yv1.ra(j2));
+                    return;
                 }
-                i++;
-            } else {
-                sb.append("]");
-                return sb.toString();
-            }
+                return;
+            case 3:
+                long j3 = this.b;
+                e T2 = LaunchActivity.T();
+                if (T2 != null) {
+                    T2.presentFragment(yv1.ra(j3));
+                    return;
+                }
+                return;
+            case 4:
+                long j4 = this.b;
+                e T3 = LaunchActivity.T();
+                if (T3 != null) {
+                    Bundle bundle = new Bundle();
+                    bundle.putLong("user_id", j4);
+                    bundle.putBoolean("my_profile", true);
+                    bundle.putBoolean("open_gifts", true);
+                    T3.presentFragment(new ProfileActivity(bundle, null));
+                    return;
+                }
+                return;
+            default:
+                long j5 = this.b;
+                e T4 = LaunchActivity.T();
+                if (T4 != null) {
+                    T4.presentFragment(yv1.ra(j5));
+                    return;
+                }
+                return;
         }
     }
 }

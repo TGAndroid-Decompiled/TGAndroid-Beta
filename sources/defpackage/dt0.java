@@ -18,27 +18,27 @@ public final class dt0 extends LinearLayout {
         TextView textView = new TextView(context);
         this.a = textView;
         textView.setTextSize(1, 16.0f);
-        cke.X(textView, aje.d5, null);
-        if (ki6.a0) {
+        ane.X(textView, yle.d5, null);
+        if (fj6.a0) {
             i = 5;
         } else {
             i = 3;
         }
         textView.setGravity(i);
-        addView(textView, nqh.t(-1, -2, 51, 0, 7, 0, 0));
+        addView(textView, euh.t(-1, -2, 51, 0, 7, 0, 0));
         TextView textView2 = new TextView(context);
         this.b = textView2;
         textView2.setTextSize(1, 13.0f);
-        cke.X(textView2, aje.k5, null);
-        textView2.setGravity(ki6.a0 ? 5 : 3);
-        addView(textView2, nqh.t(-1, -2, 51, 0, 4, 0, 0));
+        ane.X(textView2, yle.k5, null);
+        textView2.setGravity(fj6.a0 ? 5 : 3);
+        addView(textView2, euh.t(-1, -2, 51, 0, 4, 0, 0));
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
         super.onDraw(canvas);
         if (this.c) {
-            canvas.drawRect(getPaddingLeft(), getHeight() - 1, getWidth(), getHeight(), aje.h0);
+            canvas.drawRect(getPaddingLeft(), getHeight() - 1, getWidth(), getHeight(), yle.h0);
         }
     }
 

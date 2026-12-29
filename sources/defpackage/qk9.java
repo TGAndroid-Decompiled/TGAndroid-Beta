@@ -1,13 +1,12 @@
 package defpackage;
 
-import android.view.View;
-public final class qk9 extends a8 {
+import java.util.ArrayList;
+public final class qk9 implements Comparable {
+    public long b = -9223372036854775807L;
+    public final ArrayList a = new ArrayList();
+
     @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-            size = nm.M(250.0f);
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), i2);
+    public final int compareTo(Object obj) {
+        return Long.compare(this.b, ((qk9) obj).b);
     }
 }

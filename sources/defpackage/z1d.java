@@ -1,26 +1,23 @@
 package defpackage;
 
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnum;
-import org.telegram.tgnet.TLObject;
-public enum z1d implements TLEnum {
-    walletStakingActionDeposit(1438248251),
-    walletStakingActionWithdraw(253279603),
-    walletStakingActionWithdrawPending(887385256);
-    
-    private final int constructor;
-
-    z1d(int i) {
-        this.constructor = i;
+public final class z1d extends y1d {
+    @Override
+    public final String getName() {
+        return "updateShort";
     }
 
     @Override
-    public final boolean is(TLObject tLObject) {
-        return emb.d(this, tLObject);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.update = rvc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.date = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(this.constructor);
+        outputSerializedData.writeInt32(2027216577);
+        this.update.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.date);
     }
 }

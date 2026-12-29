@@ -1,17 +1,14 @@
 package defpackage;
-public final class coh implements mz7 {
-    public static final coh a = new Object();
+public final class coh {
+    public final vyh a;
+    public final enh b;
+    public final qmh c;
+    public final cuh d;
 
-    static {
-        fhg.l(fhg.h(mkg.class, new hig(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public coh(zzf zzfVar) {
+        this.a = (vyh) zzfVar.b;
+        this.b = (enh) zzfVar.c;
+        this.c = (qmh) zzfVar.d;
+        this.d = (cuh) zzfVar.e;
     }
 }

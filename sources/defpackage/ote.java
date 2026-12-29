@@ -1,33 +1,63 @@
 package defpackage;
-
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class ote implements RequestDelegate {
-    public final long a;
-    public final int b;
-    public final tte c;
-
-    public ote(tte tteVar, long j, int i) {
-        this.c = tteVar;
-        this.a = j;
-        this.b = i;
+public enum ote extends wue {
+    public ote() {
+        super("AttributeValue_unquoted", 39);
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        if (tL_error == null) {
-            w9d w9dVar = (w9d) tLObject;
-            tte tteVar = this.c;
-            gj7 messagesController = tteVar.getMessagesController();
-            int i = w9dVar.pts;
-            int i2 = w9dVar.pts_count;
-            long j = this.a;
-            messagesController.c4(i, i2, j);
-            int i3 = w9dVar.offset;
-            if (i3 > 0) {
-                tteVar.d(this.b, i3, j);
-            }
+    public final void c(gse gseVar, yl1 yl1Var) {
+        String h = yl1Var.h(wue.L0);
+        if (h.length() > 0) {
+            gseVar.i.w(h);
         }
+        char d = yl1Var.d();
+        if (d != 0) {
+            if (d != ' ') {
+                if (d != '\"' && d != '`') {
+                    rse rseVar = wue.a;
+                    if (d != 65535) {
+                        if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
+                            if (d != '&') {
+                                if (d != '\'') {
+                                    switch (d) {
+                                        case '<':
+                                        case '=':
+                                            break;
+                                        case '>':
+                                            gseVar.k();
+                                            gseVar.c = rseVar;
+                                            return;
+                                        default:
+                                            gseVar.i.v(d);
+                                            return;
+                                    }
+                                }
+                            } else {
+                                int[] c = gseVar.c('>', true);
+                                bse bseVar = gseVar.i;
+                                if (c != null) {
+                                    bseVar.x(c);
+                                    return;
+                                } else {
+                                    bseVar.v('&');
+                                    return;
+                                }
+                            }
+                        }
+                    } else {
+                        gseVar.l(this);
+                        gseVar.c = rseVar;
+                        return;
+                    }
+                }
+                gseVar.m(this);
+                gseVar.i.v(d);
+                return;
+            }
+            gseVar.c = wue.a0;
+            return;
+        }
+        gseVar.m(this);
+        gseVar.i.v((char) 65533);
     }
 }

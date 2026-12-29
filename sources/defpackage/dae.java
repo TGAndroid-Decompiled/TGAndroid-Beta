@@ -1,29 +1,30 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class dae extends TLMethod {
-    public ArrayList<Integer> id = new ArrayList<>();
-    public p5c peer;
+    private int flags;
+    public boolean keep_original_details;
+    public w9c stargift;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserializeInt(inputSerializedData, i, z);
+        return y1d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "stories.deleteStories";
+        return "payments.upgradeStarGift";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1369842849);
-        this.peer.serializeToStream(outputSerializedData);
-        Vector.serializeInt(outputSerializedData, this.id);
+        outputSerializedData.writeInt32(-1361648395);
+        int flag = TLObject.setFlag(this.flags, 1, this.keep_original_details);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.stargift.serializeToStream(outputSerializedData);
     }
 }

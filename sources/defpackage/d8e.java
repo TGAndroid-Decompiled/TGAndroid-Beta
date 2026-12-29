@@ -6,33 +6,33 @@ import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class d8e extends TLMethod {
     private int flags;
-    public boolean live_story;
-    public p5c peer;
-    public boolean revoke;
+    public boolean hide_sender;
+    public g8c peer;
+    public String slug;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
         TLObject tLObject;
-        if (767505458 != i) {
+        if (1918612715 != i) {
             tLObject = null;
         } else {
             tLObject = new TLObject();
         }
-        return (rgd) TLObject.TLdeserialize("phone.groupCallStreamRtmpUrl", tLObject, inputSerializedData, i, z);
+        return (lid) TLObject.TLdeserialize("payments.starGiftDepositPayload", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "phone.getGroupCallStreamRtmpUrl";
+        return "payments.depositStarGift";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1525991226);
-        int flag = TLObject.setFlag(this.flags, 1, this.live_story);
+        outputSerializedData.writeInt32(-1063064929);
+        int flag = TLObject.setFlag(this.flags, 1, this.hide_sender);
         this.flags = flag;
         outputSerializedData.writeInt32(flag);
         this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeBool(this.revoke);
+        outputSerializedData.writeString(this.slug);
     }
 }

@@ -1,3 +1,6 @@
 package defpackage;
-public interface jse {
+public enum jse extends wue {
+    public jse() {
+        super("RCDATAEndTagOpen", 11);
+    }
 }

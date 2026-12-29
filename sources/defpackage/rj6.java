@@ -1,713 +1,86 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.drawable.ColorDrawable;
-import android.location.Location;
 import android.text.TextUtils;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.Locale;
+import java.io.Serializable;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public class rj6 extends oi0 {
-    public int H;
-    public eda I;
-    public Location J;
-    public Location K;
-    public String L;
-    public String M;
-    public Location N;
-    public final byte O;
-    public final long P;
-    public int Q;
-    public xa7 R;
-    public jub S;
-    public ArrayList T;
-    public boolean U;
-    public final boolean V;
-    public final wie W;
-    public boolean X;
-    public TLRPC.TL_messageMediaVenue Y;
-    public TLRPC.TL_messageMediaVenue Z;
-    public boolean a0;
-    public final boolean b0;
-    public jj6 c0;
-    public boolean d0;
-    public boolean e0;
-    public boolean f0;
-    public FrameLayout g0;
-    public final int x;
-    public final Context y;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class rj6 implements sbf, re {
+    public final byte a;
+    public final kk6 b;
 
-    public rj6(Context context, int i, long j, boolean z, wie wieVar, boolean z2, boolean z3, boolean z4) {
-        super(z2, z4);
-        this.x = b6f.w0;
-        this.Q = -1;
-        this.T = new ArrayList();
-        this.X = true;
-        this.e0 = false;
-        this.f0 = false;
-        this.b0 = z3;
-        this.y = context;
-        this.O = i;
-        this.P = j;
-        this.V = z;
-        this.W = wieVar;
+    public rj6(kk6 kk6Var, byte b) {
+        this.a = b;
+        this.b = kk6Var;
     }
 
     @Override
-    public final boolean D(kg9 kg9Var) {
-        int i = kg9Var.f;
-        if (i == 6) {
-            if (ek6.f(this.x).h(this.P) == null && this.J == null) {
-                return false;
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        kk6 kk6Var = this.b;
+        v6f v6fVar = (v6f) obj;
+        View view = (View) obj2;
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        int i = v6fVar.d;
+        if (i != 1 && v6fVar.c != kk6Var.f) {
+            if (i == 2) {
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(kk6Var.getParentActivity());
+                alertDialog$Builder.a.V = fj6.M0(2131752637, null);
+                alertDialog$Builder.a.X = fj6.M0(2131752638, null);
+                alertDialog$Builder.j(fj6.M0(2131745852, null), new rj6(kk6Var, (byte) 3));
+                alertDialog$Builder.g(fj6.M0(2131752532, null), null);
+                kk6Var.showDialog(alertDialog$Builder.a);
             }
-        } else if (i != 1 && i != 8 && i != 12 && i != 7) {
-            return false;
-        }
-        return true;
-    }
-
-    public final void H() {
-        Location location = this.K;
-        byte b = this.O;
-        if (b == 8) {
-            if (location != null || (location = this.J) != null) {
-                this.U = true;
-                Q();
-                ek6.d(location, this.e ? 1 : 0, this);
-                return;
-            }
-            return;
-        }
-        int i = 0;
-        if (b == 4) {
-            if (location != null || (location = this.J) != null) {
-                Location location2 = this.N;
-                if (location2 == null || location2.distanceTo(location) > 100.0f) {
-                    this.M = null;
-                }
-                this.U = true;
-                Q();
-                ek6.d(location, 0, this);
-            }
-        } else if (location != null) {
-            Location location3 = this.N;
-            if (location3 == null || location3.distanceTo(location) > 20.0f) {
-                this.M = null;
-            }
-            this.U = true;
-            Q();
-            if (this.d) {
-                i = 2;
-            }
-            ek6.d(location, i, this);
-        }
-    }
-
-    public final Object I(int i) {
-        byte b = this.O;
-        if (b == 4) {
-            if (this.M != null) {
-                TLRPC.TL_messageMediaVenue tL_messageMediaVenue = new TLRPC.TL_messageMediaVenue();
-                tL_messageMediaVenue.address = this.M;
+        } else if (kk6Var.x != null && v6fVar.c != kk6Var.f) {
+            kk6Var.x = null;
+            kk6Var.a.j3.O(true);
+        } else {
+            lk6 lk6Var = new lk6(8);
+            k3c k3cVar = kk6Var.x;
+            if (k3cVar != null) {
                 ?? tLObject = new TLObject();
-                tL_messageMediaVenue.geo = tLObject;
-                Location location = this.K;
-                if (location != null) {
-                    tLObject.lat = location.getLatitude();
-                    tL_messageMediaVenue.geo._long = this.K.getLongitude();
-                    return tL_messageMediaVenue;
-                }
-                Location location2 = this.J;
-                if (location2 != null) {
-                    tLObject.lat = location2.getLatitude();
-                    tL_messageMediaVenue.geo._long = this.J.getLongitude();
-                }
-                return tL_messageMediaVenue;
+                tLObject.address = kk6Var.y;
+                k3c k3cVar2 = kk6Var.x;
+                tLObject.geo_point = k3cVar2;
+                lk6Var.L0 = tLObject;
+                k3cVar = k3cVar2;
             }
-            return null;
-        }
-        xa7 xa7Var = this.R;
-        if (xa7Var != null) {
-            if (i == 1) {
-                return xa7Var;
-            }
-            if (i > 4 && i < this.T.size() + 5) {
-                return this.T.get(i - 5);
-            }
-            return null;
-        }
-        int i2 = 2;
-        if (b == 2) {
-            dk6 h = ek6.f(this.x).h(this.P);
-            if (h != null && h.d != Integer.MAX_VALUE) {
-                i2 = 3;
-            }
-            if (i >= i2) {
-                return this.T.get(i - i2);
-            }
-            return null;
-        }
-        return null;
-    }
-
-    public final void K(String str, String str2, TLRPC.TL_messageMediaVenue tL_messageMediaVenue, TLRPC.TL_messageMediaVenue tL_messageMediaVenue2, Location location) {
-        boolean z;
-        boolean z2 = false;
-        this.U = false;
-        this.N = location;
-        byte b = this.O;
-        if (b == 8) {
-            this.M = str2;
-        } else {
-            this.M = str;
-        }
-        if (b == 7 && this.f0) {
-            this.Y = null;
-            this.Z = null;
-        }
-        if (this.Z != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (b == 7) {
-            this.Y = tL_messageMediaVenue;
-            this.Z = tL_messageMediaVenue2;
-            if (tL_messageMediaVenue2 == null) {
-                z2 = true;
-            }
-            if (z == z2) {
-                g(1);
-                if (this.Z == null) {
-                    s(2);
-                    return;
-                } else {
-                    i(2);
-                    return;
-                }
-            }
-            m(1, 2);
-            return;
-        }
-        Q();
-    }
-
-    public final void L(Location location) {
-        this.K = location;
-        H();
-        Q();
-    }
-
-    public final void M(Location location) {
-        boolean z;
-        int i;
-        if (this.J == null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.J = location;
-        if (this.K == null) {
-            H();
-        }
-        if (z && (i = this.Q) > 0) {
-            g(i);
-        }
-        if (this.R != null) {
-            h(1, new Object());
-            if (!this.T.isEmpty()) {
-                n(2, this.T.size(), new Object());
-            }
-        } else if (this.O != 2) {
-            Q();
-        } else if (!this.T.isEmpty()) {
-            n(2, this.T.size(), new Object());
-        }
-    }
-
-    public void N(ArrayList arrayList) {
-        this.T = new ArrayList(arrayList);
-        long e = b6f.h(this.x).e();
-        for (int i = 0; i < this.T.size(); i++) {
-            if (((lj6) this.T.get(i)).a == e || ((lj6) this.T.get(i)).b.out) {
-                this.T.remove(i);
-                break;
-            }
-        }
-        f();
-    }
-
-    public final void O(boolean z, boolean z2) {
-        if (this.e0 == z && this.f0 == z2) {
-            return;
-        }
-        this.e0 = z;
-        this.f0 = z2;
-        if (z2) {
-            this.Y = null;
-            this.Z = null;
-        }
-        f();
-    }
-
-    public final void P(int i) {
-        this.H = i;
-        FrameLayout frameLayout = this.g0;
-        if (frameLayout != null) {
-            wf9 wf9Var = (wf9) frameLayout.getLayoutParams();
-            if (wf9Var == null) {
-                wf9Var = new wf9(-1, this.H);
-            } else {
-                ((ViewGroup.MarginLayoutParams) wf9Var).height = this.H;
-            }
-            this.g0.setLayoutParams(wf9Var);
-            this.g0.forceLayout();
-        }
-    }
-
-    public final void Q() {
-        R(this.I);
-    }
-
-    public final void R(eda edaVar) {
-        String M0;
-        if (edaVar != null) {
-            byte b = this.O;
-            if (b == 8) {
-                if (!TextUtils.isEmpty(this.L)) {
-                    M0 = this.L;
-                } else if (!TextUtils.isEmpty(this.M)) {
-                    M0 = this.M;
-                } else if (this.U) {
-                    M0 = ki6.M0(2131748418, null);
-                } else {
-                    M0 = ki6.M0(2131743326, null);
-                }
-                edaVar.b(ki6.M0(2131745067, null), M0);
-                edaVar.setHasLocation(true);
+            lk6Var.P0 = new jx3(kk6Var, lk6Var, (byte) 26);
+            if (k3cVar == null && !TextUtils.isEmpty(kk6Var.y)) {
+                ze zeVar = new ze(3, null, kk6Var.getParentActivity());
+                zeVar.m0 = false;
+                zeVar.r(200L);
+                Utilities.g.b(new pj6(kk6Var, lk6Var, zeVar));
                 return;
             }
-            String str = "";
-            if (b != 4 && this.K == null) {
-                if (this.J != null) {
-                    edaVar.b(ki6.M0(2131745167, null), ki6.a0(null, null, 2131754688, ki6.G((int) this.J.getAccuracy(), "Meters", new Object[0])));
-                    edaVar.setHasLocation(true);
-                    return;
-                }
-                String M02 = ki6.M0(2131745167, null);
-                if (!this.e0) {
-                    str = ki6.M0(2131748418, null);
-                }
-                edaVar.b(M02, str);
-                edaVar.setHasLocation(!this.e0);
+            kk6Var.presentFragment(lk6Var);
+        }
+    }
+
+    @Override
+    public final void u(ze zeVar, int i) {
+        byte b = this.a;
+        kk6 kk6Var = this.b;
+        switch (b) {
+            case 1:
+                kk6Var.j0();
                 return;
-            }
-            if (!TextUtils.isEmpty(this.L)) {
-                str = this.L;
-            } else if (!TextUtils.isEmpty(this.M)) {
-                str = this.M;
-            } else {
-                Location location = this.K;
-                if ((location == null && this.J == null) || this.U) {
-                    str = ki6.M0(2131748418, null);
-                } else if (location != null) {
-                    str = String.format(Locale.US, "(%f,%f)", Double.valueOf(location.getLatitude()), Double.valueOf(this.K.getLongitude()));
-                } else {
-                    Location location2 = this.J;
-                    if (location2 != null) {
-                        str = String.format(Locale.US, "(%f,%f)", Double.valueOf(location2.getLatitude()), Double.valueOf(this.J.getLongitude()));
-                    } else if (!this.e0) {
-                        str = ki6.M0(2131748418, null);
-                    }
-                }
-            }
-            if (this.a0) {
-                edaVar.b(ki6.M0(2131753890, null), str);
-            } else if (b == 4) {
-                edaVar.b(ki6.M0(2131752135, null), str);
-            } else {
-                edaVar.b(ki6.M0(2131745146, null), str);
-            }
-            edaVar.setHasLocation(true);
-        }
-    }
-
-    @Override
-    public final int b() {
-        int i = 2;
-        byte b = this.O;
-        if (b != 6 && b != 5 && b != 4 && !this.e) {
-            boolean z = this.V;
-            int i2 = 0;
-            if (b == 7) {
-                if (this.Z != null) {
-                    i2 = 1;
-                }
-                i = i2 + 2 + (z ? 1 : 0);
-            } else if (this.R != null) {
-                if (this.T.isEmpty()) {
-                    if (!this.b0) {
-                        i2 = 1;
-                    }
-                } else {
-                    i2 = this.T.size() + 3;
-                }
-                i = 2 + i2;
-            } else if (b == 2) {
-                dk6 h = ek6.f(this.x).h(this.P);
-                int size = this.T.size() + 2;
-                if (h != null && h.d != Integer.MAX_VALUE) {
-                    i2 = 1;
-                }
-                i = size + i2;
-            } else {
-                if (b == 1) {
-                    i = 3;
-                }
-                i += z ? 1 : 0;
-            }
-        }
-        if (this.c0 != null && this.d0) {
-            return i + 1;
-        }
-        return i;
-    }
-
-    @Override
-    public final int d(int i) {
-        dk6 h;
-        if (i == b() - 1 && this.c0 != null && this.d0) {
-            return 13;
-        }
-        if (i == 0) {
-            return 0;
-        }
-        byte b = this.O;
-        if (b != 6) {
-            if (this.V && i == b() - 1) {
-                return 11;
-            }
-            if (b != 5) {
-                if (b != 4) {
-                    if (b != 2 && b != 1) {
-                        h = null;
-                    } else {
-                        h = ek6.f(this.x).h(this.P);
-                    }
-                    if (this.R != null) {
-                        if (this.T.isEmpty()) {
-                            if (i == 2) {
-                                return 9;
-                            }
-                            return 8;
-                        } else if (i == 2) {
-                            return 10;
-                        } else {
-                            if (i == 3) {
-                                return 2;
-                            }
-                            if (i == 4) {
-                                this.Q = i;
-                                return 6;
-                            }
-                            return 8;
-                        }
-                    } else if (b == 2) {
-                        if (i != 2 || h == null || h.d == Integer.MAX_VALUE) {
-                            if (i == 1) {
-                                if (h == null || h.d != Integer.MAX_VALUE) {
-                                    this.Q = i;
-                                    return 6;
-                                }
-                            } else {
-                                return 8;
-                            }
-                        }
-                        return 7;
-                    } else if (b == 1 && i == 2) {
-                        if (h != null) {
-                            this.Q = -1;
-                            return 7;
-                        }
-                        this.Q = i;
-                        return 6;
-                    } else if (b == 7) {
-                        return 12;
-                    }
-                }
-                return 1;
-            }
-            return 8;
-        }
-        return 8;
-    }
-
-    @Override
-    public final void t(kg9 kg9Var, int i) {
-        boolean z;
-        long j;
-        int i2 = kg9Var.f;
-        View view = kg9Var.a;
-        if (i2 != 0) {
-            boolean z2 = true;
-            if (i2 != 1) {
-                int i3 = 2;
-                if (i2 != 2) {
-                    if (i2 != 6) {
-                        if (i2 != 7) {
-                            if (i2 != 8) {
-                                if (i2 == 12) {
-                                    uj6 uj6Var = (uj6) view;
-                                    if (this.f0) {
-                                        if (i != 1 || this.Z == null) {
-                                            z2 = false;
-                                        }
-                                        uj6Var.a(null, 2, z2, false);
-                                        return;
-                                    } else if (i == 1) {
-                                        TLRPC.TL_messageMediaVenue tL_messageMediaVenue = this.Y;
-                                        if (this.Z == null) {
-                                            z2 = false;
-                                        }
-                                        uj6Var.a(tL_messageMediaVenue, 2, z2, this.X);
-                                        return;
-                                    } else {
-                                        uj6Var.a(this.Z, 2, false, this.X);
-                                        return;
-                                    }
-                                }
-                                return;
-                            }
-                            ora oraVar = (ora) view;
-                            if (this.O == 6) {
-                                oraVar.b(this.R, this.J, this.e0);
-                                return;
-                            }
-                            jub jubVar = this.S;
-                            long j2 = this.P;
-                            if (jubVar != null) {
-                                TextView textView = oraVar.f;
-                                Location location = oraVar.y;
-                                cg0 cg0Var = oraVar.c;
-                                oraVar.I = b6f.w0;
-                                String str = jubVar.address;
-                                oraVar.n = null;
-                                boolean D = fj3.D(j2);
-                                int i4 = oraVar.I;
-                                String str2 = "";
-                                if (D) {
-                                    qzc b2 = gj7.w1(i4).b2(Long.valueOf(j2));
-                                    if (b2 != null) {
-                                        oraVar.n = new sd0(0, b2);
-                                        str2 = n6f.r(b2);
-                                        cg0Var.g(b2, oraVar.n);
-                                    }
-                                } else {
-                                    tub O0 = gj7.w1(i4).O0(Long.valueOf(-j2));
-                                    if (O0 != null) {
-                                        sd0 sd0Var = new sd0(O0);
-                                        oraVar.n = sd0Var;
-                                        str2 = O0.title;
-                                        cg0Var.g(O0, sd0Var);
-                                    }
-                                }
-                                oraVar.d.l(str2, false);
-                                location.setLatitude(jubVar.geo_point.lat);
-                                location.setLongitude(jubVar.geo_point._long);
-                                oraVar.h = true;
-                                textView.setSingleLine(true);
-                                textView.setText(str);
-                                return;
-                            }
-                            xa7 xa7Var = this.R;
-                            if (xa7Var != null) {
-                                if (i == 1) {
-                                    oraVar.b(xa7Var, this.J, this.e0);
-                                    return;
-                                }
-                                i3 = 5;
-                            }
-                            int i5 = i - i3;
-                            dk6 h = ek6.f(this.x).h(j2);
-                            if (h != null && h.d != Integer.MAX_VALUE) {
-                                i5--;
-                            }
-                            if (i5 >= 0 && i5 < this.T.size()) {
-                                lj6 lj6Var = (lj6) this.T.get(i5);
-                                Location location2 = this.J;
-                                cg0 cg0Var2 = oraVar.c;
-                                hua huaVar = oraVar.d;
-                                Location location3 = oraVar.y;
-                                oraVar.x = lj6Var;
-                                boolean D2 = fj3.D(lj6Var.a);
-                                int i6 = oraVar.I;
-                                if (D2) {
-                                    qzc b22 = gj7.w1(i6).b2(Long.valueOf(lj6Var.a));
-                                    if (b22 != null) {
-                                        oraVar.n.p(b22);
-                                        huaVar.l(hx2.m(0, b22.first_name, b22.last_name), false);
-                                        cg0Var2.g(b22, oraVar.n);
-                                    }
-                                } else {
-                                    tub O02 = gj7.w1(i6).O0(Long.valueOf(-lj6Var.a));
-                                    if (O02 != null) {
-                                        oraVar.n.o(O02);
-                                        huaVar.l(O02.title, false);
-                                        cg0Var2.g(O02, oraVar.n);
-                                    }
-                                }
-                                nq5 a = lj6Var.e.a();
-                                location3.setLatitude(a.a);
-                                location3.setLongitude(a.b);
-                                TLRPC.Message message = lj6Var.b;
-                                int i7 = message.edit_date;
-                                if (i7 != 0) {
-                                    j = i7;
-                                } else {
-                                    j = message.date;
-                                }
-                                String D3 = ki6.D(j);
-                                TextView textView2 = oraVar.f;
-                                if (location2 != null) {
-                                    textView2.setText(D3 + " - " + ki6.y(location3.distanceTo(location2), 0, null));
-                                    return;
-                                }
-                                textView2.setText(D3);
-                                return;
-                            }
-                            return;
-                        }
-                        eda edaVar = (eda) view;
-                        if (this.J == null) {
-                            z2 = false;
-                        }
-                        edaVar.setHasLocation(z2);
-                        return;
-                    }
-                    eda edaVar2 = (eda) view;
-                    if (this.J != null) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    edaVar2.setHasLocation(z);
-                    int i8 = i + 1;
-                    if (i8 >= b() || d(i8) != 7) {
-                        z2 = false;
-                    }
-                    edaVar2.y = z2;
-                    edaVar2.invalidate();
-                    return;
-                }
-                ((zl5) view).setText(ki6.M0(2131748476, null));
+            case 2:
+                kk6Var.finishFragment();
                 return;
-            }
-            eda edaVar3 = (eda) view;
-            eda edaVar4 = this.I;
-            if (edaVar4 == null || !edaVar4.isAttachedToWindow()) {
-                this.I = edaVar3;
-            }
-            R(edaVar3);
-            return;
-        }
-        wf9 wf9Var = (wf9) view.getLayoutParams();
-        if (wf9Var == null) {
-            wf9Var = new wf9(-1, this.H);
-        } else {
-            ((ViewGroup.MarginLayoutParams) wf9Var).height = this.H;
-        }
-        view.setLayoutParams(wf9Var);
-    }
-
-    @Override
-    public final kg9 x(ViewGroup viewGroup, int i) {
-        View view;
-        int i2;
-        fk6 fk6Var;
-        Context context = this.y;
-        if (i != 0) {
-            wie wieVar = this.W;
-            if (i != 1) {
-                if (i != 2) {
-                    long j = this.P;
-                    switch (i) {
-                        case 6:
-                            eda edaVar = new eda(wieVar, context, true, false);
-                            edaVar.setDialogId(j);
-                            view = edaVar;
-                            break;
-                        case 7:
-                            eda edaVar2 = new eda(wieVar, context, true, true);
-                            edaVar2.setDialogId(j);
-                            view = edaVar2;
-                            break;
-                        case 8:
-                            byte b = this.O;
-                            if (b != 4 && b != 5 && b != 3) {
-                                i2 = 54;
-                            } else {
-                                i2 = 16;
-                            }
-                            fk6Var = new ora(i2, wieVar, context, true);
-                            view = fk6Var;
-                            break;
-                        case 9:
-                            fk6 fk6Var2 = new fk6(context, wieVar);
-                            fk6Var2.setOnButtonClick(new s35(this, (byte) 26));
-                            fk6Var = fk6Var2;
-                            view = fk6Var;
-                            break;
-                        case 10:
-                            View ykaVar = new yka(context, (g59) null);
-                            new vo2(new ColorDrawable(aje.u0(aje.U6, wieVar)), aje.Y0(context, 2131231239, aje.V6)).x = true;
-                            view = ykaVar;
-                            break;
-                        case 11:
-                            View view2 = new View(context);
-                            view2.setTag(-33024);
-                            view = view2;
-                            break;
-                        case 12:
-                            uj6 uj6Var = new uj6(context, wieVar);
-                            uj6Var.setAllowTextAnimation(true);
-                            view = uj6Var;
-                            break;
-                        case 13:
-                            view = this.c0;
-                            break;
-                        default:
-                            view = new View(context);
-                            break;
-                    }
-                } else {
-                    view = new zl5(context, wieVar);
+            default:
+                kk6Var.b.b(true);
+                l2d c2 = kk6Var.getMessagesController().c2(kk6Var.getUserConfig().e());
+                TLMethod<?> tLMethod = new TLMethod<>();
+                if (c2 != null) {
+                    c2.business_location = null;
+                    c2.flags2 &= -3;
                 }
-            } else {
-                view = new eda(wieVar, context, false, false);
-            }
-        } else {
-            FrameLayout frameLayout = new FrameLayout(context);
-            this.g0 = frameLayout;
-            frameLayout.setTag(-33024);
-            this.g0.setLayoutParams(new wf9(-1, this.H));
-            view = frameLayout;
+                kk6Var.getConnectionsManager().sendRequest(tLMethod, new yj6(kk6Var, (byte) 1));
+                return;
         }
-        return new kg9(view);
-    }
-
-    @Override
-    public final void y(kg9 kg9Var) {
-        if (kg9Var.f == 1) {
-            this.I = (eda) kg9Var.a;
-            Q();
-        }
-    }
-
-    public void J() {
     }
 }

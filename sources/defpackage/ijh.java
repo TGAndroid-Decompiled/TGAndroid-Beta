@@ -1,17 +1,6 @@
 package defpackage;
-public final class ijh implements mz7 {
-    public static final ijh a = new Object();
-
-    static {
-        fhg.l(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, new ilg(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public abstract class ijh {
+    public static String a(int i) {
+        return sh4.p(i, "activity with result code: ", " indicating not RESULT_OK");
     }
 }

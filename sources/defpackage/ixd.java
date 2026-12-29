@@ -5,21 +5,21 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class ixd extends TLMethod {
-    public long hash;
+    public boolean open_added;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return y9d.a(inputSerializedData, i, z);
+        return d3c.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.getAllStickers";
+        return "feed.setSelectedTab";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1197432408);
-        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt32(-64824360);
+        outputSerializedData.writeBool(this.open_added);
     }
 }

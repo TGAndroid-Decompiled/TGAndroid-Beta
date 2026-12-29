@@ -5,12 +5,12 @@ import android.graphics.drawable.Drawable;
 import android.view.View;
 import android.view.ViewTreeObserver;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public abstract class fc implements s87 {
+public abstract class fc implements y97 {
     public final int a;
     public final View b;
-    public final vta c;
-    public final wie d;
-    public final un2 e;
+    public final pva c;
+    public final ule d;
+    public final vn2 e;
     public final ActionBarPopupWindow$ActionBarPopupWindowLayout f;
     public boolean h;
     public Drawable n;
@@ -19,13 +19,13 @@ public abstract class fc implements s87 {
     public final ec w = new ec(this, (byte) 0);
     public ViewTreeObserver x;
 
-    public fc(int i, View view, un2 un2Var, wie wieVar) {
+    public fc(int i, View view, vn2 vn2Var, ule uleVar) {
         this.a = i;
         this.b = view;
-        this.e = un2Var;
-        this.c = (vta) un2Var.b;
-        this.d = wieVar;
-        this.f = new ActionBarPopupWindow$ActionBarPopupWindowLayout(0, 4, wieVar, view.getContext());
+        this.e = vn2Var;
+        this.c = (pva) vn2Var.b;
+        this.d = uleVar;
+        this.f = new ActionBarPopupWindow$ActionBarPopupWindowLayout(0, 4, uleVar, view.getContext());
     }
 
     @Override
@@ -34,12 +34,12 @@ public abstract class fc implements s87 {
     }
 
     @Override
-    public final void b(vta vtaVar, r7 r7Var) {
+    public final void b(pva pvaVar, r7 r7Var) {
         boolean z;
         float f;
         boolean z2;
         boolean z3 = this.h;
-        if (vtaVar != null) {
+        if (pvaVar != null) {
             z = true;
         } else {
             z = false;
@@ -54,7 +54,7 @@ public abstract class fc implements s87 {
         view.setAlpha(f);
         bd bdVar = (bd) this;
         int i = uc.h;
-        if (aje.q1(0.06f, aje.u0(aje.Fe, bdVar.d)) != 0 && (z2 = this.h) != z3) {
+        if (yle.q1(0.06f, yle.u0(yle.Fe, bdVar.d)) != 0 && (z2 = this.h) != z3) {
             if (z2) {
                 this.n = view.getBackground();
                 view.setBackground(null);
@@ -115,12 +115,12 @@ public abstract class fc implements s87 {
 
     @Override
     public final int getButtonsGlassBackgroundColor() {
-        return ((sr1) this.e.f).l();
+        return ((ur1) this.e.f).l();
     }
 
     @Override
     public final an0 getButtonsGlassColorProvider() {
-        return (sr1) this.e.f;
+        return (ur1) this.e.f;
     }
 
     @Override
@@ -154,7 +154,7 @@ public abstract class fc implements s87 {
     }
 
     @Override
-    public final wie getMenuResourcesProvider() {
+    public final ule getMenuResourcesProvider() {
         return this.d;
     }
 
@@ -179,7 +179,7 @@ public abstract class fc implements s87 {
     }
 
     @Override
-    public final vta getOpenMenuOverlay() {
+    public final pva getOpenMenuOverlay() {
         if (this.h) {
             return this.c;
         }
@@ -198,7 +198,7 @@ public abstract class fc implements s87 {
 
     @Override
     public final float j(RectF rectF) {
-        ss6.a(this, rectF);
+        zt6.a(this, rectF);
         return 0.0f;
     }
 
@@ -213,11 +213,11 @@ public abstract class fc implements s87 {
     }
 
     @Override
-    public final in0 m(vta vtaVar) {
-        un2 un2Var = this.e;
-        in0 c = ((kn0) un2Var.c).c(vtaVar, null, false);
-        c.q((an0) un2Var.e);
-        vs8.s(c, nm.M(22.0f), 6.0f);
+    public final in0 m(pva pvaVar) {
+        vn2 vn2Var = this.e;
+        in0 c = ((kn0) vn2Var.c).c(pvaVar, null, false);
+        c.q((an0) vn2Var.e);
+        nu8.s(c, nm.M(22.0f), 6.0f);
         return c;
     }
 
@@ -228,9 +228,9 @@ public abstract class fc implements s87 {
 
     @Override
     public final void setMenuGlassFrostedProgress(float f) {
-        a75 a75Var = (a75) this.e.d;
-        if (a75Var != null) {
-            a75Var.k(f);
+        b75 b75Var = (b75) this.e.d;
+        if (b75Var != null) {
+            b75Var.k(f);
         }
     }
 }

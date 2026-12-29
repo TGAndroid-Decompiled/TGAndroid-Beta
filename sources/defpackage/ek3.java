@@ -1,28 +1,36 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class ek3 implements ValueAnimator.AnimatorUpdateListener {
+import android.content.DialogInterface;
+public final class ek3 implements DialogInterface.OnDismissListener {
     public final byte a;
-    public final zm3 b;
+    public final an3 b;
 
-    public ek3(zm3 zm3Var, byte b) {
+    public ek3(an3 an3Var, byte b) {
         this.a = b;
-        this.b = zm3Var;
+        this.b = an3Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        zm3 zm3Var = this.b;
+        an3 an3Var = this.b;
         switch (b) {
             case 0:
-                zm3Var.b5(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                an3Var.f4();
                 return;
             case 1:
-                zm3Var.h5(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                if (an3Var.b4 != null) {
+                    an3Var.getMessagesController().A4(0L, an3Var.b4);
+                    an3Var.b4 = null;
+                    an3Var.o5();
+                    return;
+                }
+                return;
+            case 2:
+                an3Var.H3(true);
                 return;
             default:
-                zm3Var.f5(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                an3Var.H3(true);
                 return;
         }
     }

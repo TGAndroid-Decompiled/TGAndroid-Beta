@@ -1,8 +1,13 @@
 package defpackage;
-public class tmb extends wb3 {
-    public long r;
+public final class tmb implements oe0 {
+    public final String a;
 
-    public tmb() {
-        super(1, 0);
+    public tmb(String str) {
+        this.a = str;
+    }
+
+    @Override
+    public final int getType() {
+        return 1852994675;
     }
 }

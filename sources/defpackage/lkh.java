@@ -1,17 +1,20 @@
 package defpackage;
-public final class lkh implements mz7 {
-    public static final lkh a = new Object();
 
-    static {
-        fhg.l(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, new ilg(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)), 11)), 12)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.KeyEvent;
+public abstract class lkh {
+    public static KeyEvent a(Intent intent) {
+        Bundle extras = intent.getExtras();
+        if (extras != null) {
+            try {
+                if (extras.containsKey("android.intent.extra.KEY_EVENT")) {
+                    return (KeyEvent) extras.getParcelable("android.intent.extra.KEY_EVENT");
+                }
+            } catch (RuntimeException e) {
+                tgg.h("DefaultActionFactory", "Failed to get parcelable key event", e);
+            }
         }
-        throw new ClassCastException();
+        return null;
     }
 }

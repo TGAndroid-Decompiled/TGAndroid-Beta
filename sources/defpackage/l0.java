@@ -11,7 +11,7 @@ import org.telegram.messenger.MediaController;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.ui.k;
-public final class l0 implements re, c08, k8, vz2, ze9, b8f, pc, ty7, uy7, sd6, w6a, n32, du5, m7f, ok {
+public final class l0 implements re, t18, k8, xz2, rg9, sbf, pc, zz7, a08, wd6, r8a, o32, fu5, ebf, ok {
     public final byte a;
     public final Object b;
 
@@ -41,7 +41,7 @@ public final class l0 implements re, c08, k8, vz2, ze9, b8f, pc, ty7, uy7, sd6, 
     }
 
     @Override
-    public final void J0() {
+    public final void K0() {
         vn vnVar = (vn) this.b;
         vnVar.b();
         vnVar.f();
@@ -76,13 +76,13 @@ public final class l0 implements re, c08, k8, vz2, ze9, b8f, pc, ty7, uy7, sd6, 
     }
 
     @Override
-    public final void f(wy7 wy7Var, int i) {
+    public final void f(c08 c08Var, int i) {
         ck ckVar = (ck) this.b;
         try {
             if (i == 0) {
-                ckVar.setText(ki6.M0(2131751357, null));
+                ckVar.setText(fj6.M0(2131751357, null));
             } else {
-                ckVar.setText(ki6.M0(2131745096, null));
+                ckVar.setText(fj6.M0(2131745063, null));
             }
         } catch (Exception unused) {
         }
@@ -91,30 +91,30 @@ public final class l0 implements re, c08, k8, vz2, ze9, b8f, pc, ty7, uy7, sd6, 
     @Override
     public final void g(float f) {
         kv kvVar = (kv) this.b;
-        xa7 xa7Var = kvVar.Q;
-        if (xa7Var == null) {
+        dc7 dc7Var = kvVar.Q;
+        if (dc7Var == null) {
             return;
         }
-        xa7Var.b0 = f;
+        dc7Var.b0 = f;
         MediaController.x().f0(kvVar.Q, f);
     }
 
     @Override
     public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
         kc kcVar = (kc) this.b;
-        d3f d3fVar = (d3f) obj;
+        v6f v6fVar = (v6f) obj;
         View view = (View) obj2;
         Integer num = (Integer) number;
         Float f = (Float) serializable;
         Float f2 = (Float) serializable2;
-        if (!kcVar.k2 && d3fVar.d == 1) {
-            Object obj3 = d3fVar.H;
-            if (obj3 instanceof z4d) {
-                z4d z4dVar = (z4d) obj3;
-                kcVar.j2 = z4dVar;
+        if (!kcVar.k2 && v6fVar.d == 1) {
+            Object obj3 = v6fVar.H;
+            if (obj3 instanceof t7d) {
+                t7d t7dVar = (t7d) obj3;
+                kcVar.j2 = t7dVar;
                 kcVar.f2.setText("");
                 kcVar.Y0(false);
-                kcVar.i2.i(ki6.a0(null, null, 2131754282, z4dVar.title), false, true);
+                kcVar.i2.i(fj6.a0(null, null, 2131754282, t7dVar.title), false, true);
                 kcVar.Z0();
                 kcVar.a2.j3.O(false);
                 kcVar.Y1.b(1, true);
@@ -124,7 +124,7 @@ public final class l0 implements re, c08, k8, vz2, ze9, b8f, pc, ty7, uy7, sd6, 
     }
 
     @Override
-    public final void l(long j) {
+    public final void m(long j) {
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
@@ -147,11 +147,6 @@ public final class l0 implements re, c08, k8, vz2, ze9, b8f, pc, ty7, uy7, sd6, 
     }
 
     @Override
-    public final defpackage.g0g q1(android.view.View r22, defpackage.g0g r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.l0.q1(android.view.View, g0g):g0g");
-    }
-
-    @Override
     public final boolean s() {
         return false;
     }
@@ -163,10 +158,10 @@ public final class l0 implements re, c08, k8, vz2, ze9, b8f, pc, ty7, uy7, sd6, 
         switch (b) {
             case 0:
                 r0 r0Var = (r0) obj;
-                d21 h = zeVar.h(-1, true, true);
+                e21 h = zeVar.h(-1, true, true);
                 h.d();
                 ?? tLMethod = new TLMethod();
-                tLMethod.tone = ozh.b(r0Var.d2);
+                tLMethod.tone = e3i.b(r0Var.d2);
                 ConnectionsManager.getInstance(r0Var.a).sendRequestTyped(tLMethod, new lc((byte) 0), new p(r0Var, h, zeVar, (byte) 2));
                 return;
             case 6:
@@ -192,22 +187,27 @@ public final class l0 implements re, c08, k8, vz2, ze9, b8f, pc, ty7, uy7, sd6, 
                 ((tu) obj).run();
                 return;
             case 15:
-                ((qh3) obj).run();
+                ((rh3) obj).run();
                 return;
             case 16:
-                ((r72) obj).run();
+                ((s72) obj).run();
                 zeVar.dismiss();
                 return;
             case 18:
-                ((kg2) obj).run();
+                ((lg2) obj).run();
                 return;
             case 19:
-                ((cf7) obj).run();
+                ((jg7) obj).run();
                 return;
             default:
                 ((v00) obj).run();
                 return;
         }
+    }
+
+    @Override
+    public final defpackage.b4g w1(android.view.View r22, defpackage.b4g r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.l0.w1(android.view.View, b4g):b4g");
     }
 
     @Override

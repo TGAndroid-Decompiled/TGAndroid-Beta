@@ -1,14 +1,40 @@
 package defpackage;
 
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class ooc extends tnc {
+import org.telegram.tgnet.TLObject;
+public final class ooc extends TLObject {
+    public String platform;
+    public String reason;
+    public String text;
+
+    public static ooc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (-797791052 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (ooc) TLObject.TLdeserialize("restrictionReason", tLObject, inputSerializedData, i, z);
+    }
+
     @Override
     public final String getName() {
-        return "speakingInGroupCallAction";
+        return "restrictionReason";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.platform = inputSerializedData.readString(z);
+        this.reason = inputSerializedData.readString(z);
+        this.text = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-651419003);
+        outputSerializedData.writeInt32(-797791052);
+        outputSerializedData.writeString(this.platform);
+        outputSerializedData.writeString(this.reason);
+        outputSerializedData.writeString(this.text);
     }
 }

@@ -1,52 +1,23 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.SurfaceTexture;
-import android.view.MotionEvent;
-public final class fpf extends ky4 {
-    public final hpf m0;
+import android.media.VolumeProvider;
+public final class fpf extends VolumeProvider {
+    public final i24 a;
 
-    public fpf(hpf hpfVar, Context context) {
-        super(context, 1, 4);
-        this.m0 = hpfVar;
+    public fpf(i24 i24Var, int i, int i2, int i3, String str) {
+        super(i, i2, i3, str);
+        this.a = i24Var;
     }
 
     @Override
-    public final void h() {
-        hpf hpfVar = this.m0;
-        if (hpfVar.e == this) {
-            hpfVar.h();
-        }
+    public final void onAdjustVolume(int i) {
+        i24 i24Var = this.a;
+        ((n75) ((cl2) i24Var.f).d).a.post(new l75(i24Var, i, (byte) 1));
     }
 
     @Override
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        int round = Math.round(Math.min(i, i2) * 3.5f);
-        surfaceTexture.setDefaultBufferSize(round, round);
-        super.onSurfaceTextureAvailable(surfaceTexture, round, round);
-    }
-
-    @Override
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        int round = Math.round(Math.min(i, i2) * 3.5f);
-        surfaceTexture.setDefaultBufferSize(round, round);
-        this.H = round;
-        this.y = round;
-    }
-
-    @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        int round = Math.round(Math.min(getWidth(), getHeight()) * 3.5f);
-        if (round > 0) {
-            surfaceTexture.setDefaultBufferSize(round, round);
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!this.m0.y && super.onTouchEvent(motionEvent)) {
-            return true;
-        }
-        return false;
+    public final void onSetVolumeTo(int i) {
+        i24 i24Var = this.a;
+        ((n75) ((cl2) i24Var.f).d).a.post(new l75(i24Var, i, (byte) 0));
     }
 }

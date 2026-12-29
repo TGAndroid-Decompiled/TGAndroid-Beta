@@ -1,23 +1,23 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
 public abstract class c8d extends TLObject {
     public static c8d a(InputSerializedData inputSerializedData, int i, boolean z) {
         TLObject tLObject;
-        if (i != -323604576) {
-            if (i != 2043617685) {
-                tLObject = null;
+        if (i != 782418132) {
+            if (i != 872119224) {
+                if (i != 1148485274) {
+                    tLObject = null;
+                } else {
+                    tLObject = new TLObject();
+                }
             } else {
                 tLObject = new TLObject();
             }
         } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.categories = new ArrayList<>();
-            tLObject2.selected = new ArrayList<>();
-            tLObject = tLObject2;
+            tLObject = new TLObject();
         }
-        return (c8d) TLObject.TLdeserialize("feed.InterestCategories", tLObject, inputSerializedData, i, z);
+        return (c8d) TLObject.TLdeserialize("auth.Authorization", tLObject, inputSerializedData, i, z);
     }
 }

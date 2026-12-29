@@ -1,17 +1,30 @@
 package defpackage;
-public final class t6h implements mz7 {
-    public static final t6h a = new Object();
 
-    static {
-        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)), 3)), 4)));
-    }
+import j$.util.concurrent.ConcurrentHashMap;
+import java.lang.ref.Reference;
+import java.lang.ref.ReferenceQueue;
+import java.util.List;
+public final class t6h extends y9i {
+    public final ul9 a = new ul9((byte) 24);
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
+    public final void a(Exception exc) {
+        exc.printStackTrace();
+        ul9 ul9Var = this.a;
+        ConcurrentHashMap concurrentHashMap = (ConcurrentHashMap) ul9Var.b;
+        ReferenceQueue referenceQueue = (ReferenceQueue) ul9Var.c;
+        for (Reference poll = referenceQueue.poll(); poll != null; poll = referenceQueue.poll()) {
+            concurrentHashMap.remove(poll);
         }
-        throw new ClassCastException();
+        List<Throwable> list = (List) concurrentHashMap.get(new i6h(exc));
+        if (list == null) {
+            return;
+        }
+        synchronized (list) {
+            for (Throwable th : list) {
+                System.err.print("Suppressed: ");
+                th.printStackTrace();
+            }
+        }
     }
 }

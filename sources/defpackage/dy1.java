@@ -1,55 +1,98 @@
 package defpackage;
 
+import android.app.Activity;
 import android.content.Context;
-import android.widget.ImageView;
+import android.graphics.Canvas;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class dy1 extends ImageView {
-    public float a;
-    public final ChatActivityEnterView b;
+public final class dy1 extends f02 {
+    public final byte C0 = 0;
+    public final ChatActivityEnterView D0;
 
-    public dy1(ChatActivityEnterView chatActivityEnterView, Context context) {
-        super(context);
-        this.b = chatActivityEnterView;
+    public dy1(ChatActivityEnterView chatActivityEnterView, Context context, ule uleVar) {
+        super(2131231511, uleVar, context, true);
+        this.D0 = chatActivityEnterView;
     }
 
     @Override
-    public final float getTranslationX() {
-        return this.a;
+    public final boolean b() {
+        switch (this.C0) {
+            case 0:
+                return this.D0.e();
+            default:
+                return super.b();
+        }
     }
 
     @Override
-    public final void setTranslationX(float f) {
-        float f2;
-        float alpha;
-        this.a = f;
-        float f3 = -44.0f;
-        float M = nm.M(-44.0f) + this.a;
-        ChatActivityEnterView chatActivityEnterView = this.b;
-        float f4 = M + chatActivityEnterView.H + chatActivityEnterView.y;
-        vx1 vx1Var = chatActivityEnterView.C2;
-        float f5 = 0.0f;
-        if (vx1Var != null && vx1Var.getVisibility() == 0) {
-            f2 = -44.0f;
-        } else {
-            f2 = 0.0f;
+    public final boolean c() {
+        byte b = this.C0;
+        ChatActivityEnterView chatActivityEnterView = this.D0;
+        switch (b) {
+            case 0:
+                if (!chatActivityEnterView.e() && chatActivityEnterView.K0 == Integer.MAX_VALUE) {
+                    return true;
+                }
+                return false;
+            default:
+                return !chatActivityEnterView.i4;
         }
-        float M2 = nm.M(f2);
-        vx1 vx1Var2 = chatActivityEnterView.C2;
-        if (vx1Var2 == null) {
-            alpha = 0.0f;
-        } else {
-            alpha = vx1Var2.getAlpha();
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        switch (this.C0) {
+            case 0:
+                if (!this.D0.G7) {
+                    super.draw(canvas);
+                    return;
+                }
+                return;
+            default:
+                super.draw(canvas);
+                return;
         }
-        float f6 = (M2 * alpha) + f4;
-        vx1 vx1Var3 = chatActivityEnterView.p2;
-        if (vx1Var3 == null || vx1Var3.getVisibility() != 0) {
-            f3 = 0.0f;
+    }
+
+    @Override
+    public final boolean f() {
+        switch (this.C0) {
+            case 0:
+                be7 be7Var = this.D0.P0;
+                if ((be7Var != null && !be7Var.x0) || this.w > 0) {
+                    return true;
+                }
+                return false;
+            default:
+                return true;
         }
-        float M3 = nm.M(f3);
-        vx1 vx1Var4 = chatActivityEnterView.p2;
-        if (vx1Var4 != null) {
-            f5 = vx1Var4.getAlpha();
+    }
+
+    @Override
+    public final boolean j() {
+        switch (this.C0) {
+            case 0:
+                return this.D0.l6;
+            default:
+                return super.j();
         }
-        super.setTranslationX((M3 * f5) + f6);
+    }
+
+    @Override
+    public final void setAlpha(float f) {
+        switch (this.C0) {
+            case 0:
+                super.setAlpha(f);
+                float f2 = ChatActivityEnterView.s9;
+                this.D0.y2();
+                return;
+            default:
+                super.setAlpha(f);
+                return;
+        }
+    }
+
+    public dy1(ChatActivityEnterView chatActivityEnterView, Activity activity, int i, ule uleVar) {
+        super(i, uleVar, activity, true);
+        this.D0 = chatActivityEnterView;
     }
 }

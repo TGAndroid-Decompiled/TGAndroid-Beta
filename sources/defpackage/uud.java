@@ -2,24 +2,29 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class uud extends TLMethod {
-    public int hash;
+    public boolean active;
+    public y4c channel;
+    public String username;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return k8d.a(inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override
     public final String getName() {
-        return "help.getAppConfig";
+        return "channels.toggleUsername";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1642330196);
-        outputSerializedData.writeInt32(this.hash);
+        outputSerializedData.writeInt32(1358053637);
+        this.channel.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.username);
+        outputSerializedData.writeBool(this.active);
     }
 }

@@ -1,17 +1,39 @@
 package defpackage;
-public final class uei extends a7i {
-    public final igi n;
+public final class uei extends pki {
+    private static final uei zzb;
+    private int zzd;
+    private boolean zze;
+    private boolean zzf;
+    private int zzg;
+    private int zzi;
+    private int zzj;
+    private String zzh = "";
+    private String zzk = "";
 
-    public uei(igi igiVar) {
-        this.n = igiVar;
+    static {
+        uei ueiVar = new uei();
+        zzb = ueiVar;
+        pki.e(uei.class, ueiVar);
     }
 
     @Override
-    public final String a() {
-        i9i i9iVar = (i9i) this.n.a.get();
-        if (i9iVar == null) {
-            return "Completer object has been garbage collected, future will fail soon";
+    public final Object h(int i, pki pkiVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new oki(zzb);
+                }
+                return new uei();
+            }
+            return new mmi(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0000\u0000\u0001ဇ\u0000\u0002ဇ\u0001\u0003င\u0002\u0004ဈ\u0003\u0005င\u0004\u0006င\u0005\u0007ဈ\u0006", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi", "zzj", "zzk"});
         }
-        return ss6.o("tag=[", String.valueOf(i9iVar.a), "]");
+        return (byte) 1;
     }
 }

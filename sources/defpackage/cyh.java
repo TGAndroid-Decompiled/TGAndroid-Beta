@@ -1,32 +1,79 @@
 package defpackage;
-
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
 public abstract class cyh {
-    public static HashMap a(pe1 pe1Var) {
-        HashMap hashMap = new HashMap();
-        HashMap hashMap2 = new HashMap();
-        hashMap2.put("number", xyh.e((String) pe1Var.a));
-        hashMap2.put("cvc", xyh.e((String) pe1Var.b));
-        hashMap2.put("exp_month", (Integer) pe1Var.m);
-        hashMap2.put("exp_year", (Integer) pe1Var.n);
-        hashMap2.put("name", xyh.e((String) pe1Var.c));
-        hashMap2.put("currency", xyh.e((String) pe1Var.l));
-        hashMap2.put("address_line1", xyh.e((String) pe1Var.d));
-        hashMap2.put("address_line2", xyh.e((String) pe1Var.e));
-        hashMap2.put("address_city", xyh.e((String) pe1Var.f));
-        hashMap2.put("address_zip", xyh.e((String) pe1Var.h));
-        hashMap2.put("address_state", xyh.e((String) pe1Var.g));
-        hashMap2.put("address_country", xyh.e((String) pe1Var.i));
-        Iterator it = new HashSet(hashMap2.keySet()).iterator();
-        while (it.hasNext()) {
-            String str = (String) it.next();
-            if (hashMap2.get(str) == null) {
-                hashMap2.remove(str);
+    public static boolean a(int i, CharSequence charSequence) {
+        if (i < charSequence.length()) {
+            char charAt = charSequence.charAt(i);
+            switch (charAt) {
+                case '!':
+                case '\"':
+                case '#':
+                case '$':
+                case '%':
+                case '&':
+                case '\'':
+                case '(':
+                case ')':
+                case '*':
+                case '+':
+                case ',':
+                case '-':
+                case '.':
+                case '/':
+                    return true;
+                default:
+                    switch (charAt) {
+                        case ':':
+                        case ';':
+                        case '<':
+                        case '=':
+                        case '>':
+                        case '?':
+                        case '@':
+                            return true;
+                        default:
+                            switch (charAt) {
+                                case '[':
+                                case '\\':
+                                case ']':
+                                case '^':
+                                case '_':
+                                case '`':
+                                    return true;
+                                default:
+                                    switch (charAt) {
+                                        case '{':
+                                        case '|':
+                                        case '}':
+                                        case '~':
+                                            return true;
+                                        default:
+                                            return false;
+                                    }
+                            }
+                    }
             }
         }
-        hashMap.put("card", hashMap2);
-        return hashMap;
+        return false;
+    }
+
+    public static int b(char c, String str, int i, int i2) {
+        while (i < i2) {
+            if (str.charAt(i) != c) {
+                return i;
+            }
+            i++;
+        }
+        return i2;
+    }
+
+    public static int c(int i, int i2, CharSequence charSequence) {
+        while (i < i2) {
+            char charAt = charSequence.charAt(i);
+            if (charAt != '\t' && charAt != ' ') {
+                return i;
+            }
+            i++;
+        }
+        return i2;
     }
 }

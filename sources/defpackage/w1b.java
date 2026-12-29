@@ -1,50 +1,35 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-public final class w1b extends View {
-    public final Paint a;
-    public final sn b;
-    public final sn c;
-    public float d;
-    public float e;
+import org.telegram.tgnet.tl.TL_stars;
+public final class w1b implements Runnable {
+    public final byte a;
+    public final z6b b;
+    public final TL_stars.TL_starGiftUnique c;
 
-    public w1b(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        zya zyaVar = new zya(this, (byte) 6);
-        h63 h63Var = h63.h;
-        this.b = new sn(zyaVar, 420L, h63Var, 0);
-        this.c = new sn(new zya(this, (byte) 6), 420L, h63Var, 0);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
+    public w1b(z6b z6bVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
+        this.a = b;
+        this.b = z6bVar;
+        this.c = tL_starGiftUnique;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        boolean z = false;
-        float f = this.b.f(false, this.d);
-        if (this.d > 0.0f) {
-            z = true;
-        }
-        float e = this.c.e(z);
-        float width = getWidth() / 2.0f;
-        float height = getHeight() / 2.0f;
-        float f2 = this.e;
-        RectF rectF = nm.P;
-        rectF.set(width - f2, height - f2, width + f2, height + f2);
-        int q1 = aje.q1(0.25f, -1);
-        Paint paint = this.a;
-        paint.setColor(q1);
-        canvas.drawArc(rectF, 135.0f, 270.0f, false, paint);
-        if (e > 0.0f) {
-            paint.setColor(aje.q1(e, -1));
-            canvas.drawArc(rectF, 135.0f, f * 270.0f, false, paint);
+    public final void run() {
+        byte b = this.a;
+        TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
+        z6b z6bVar = this.b;
+        switch (b) {
+            case 0:
+                if (z6bVar instanceof xm9) {
+                    ((xm9) z6bVar).t(tL_starGiftUnique);
+                    return;
+                }
+                return;
+            default:
+                if (z6bVar instanceof xm9) {
+                    ((xm9) z6bVar).t(tL_starGiftUnique);
+                    return;
+                }
+                return;
         }
     }
 }

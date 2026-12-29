@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.Iterator;
-public final class ze0 extends vy2 {
+public final class ze0 extends xy2 {
     public Iterator a;
     public Object b;
     public int c;
@@ -10,6 +10,6 @@ public final class ze0 extends vy2 {
     public final Object invokeSuspend(Object obj) {
         this.b = obj;
         this.c |= Integer.MIN_VALUE;
-        return zqg.b(null, this);
+        return qug.b(null, this);
     }
 }

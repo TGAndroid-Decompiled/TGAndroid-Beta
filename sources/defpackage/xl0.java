@@ -1,5 +1,5 @@
 package defpackage;
-public final class xl0 implements paf {
+public final class xl0 implements lef {
     public final byte a;
     public final zl0 b;
 
@@ -15,10 +15,10 @@ public final class xl0 implements paf {
         switch (b) {
             case 0:
                 if (zl0Var.d.isEmpty()) {
-                    mf3 mf3Var = zl0Var.h;
-                    mf3Var.getClass();
-                    mf3Var.b();
-                    mb3.c();
+                    nf3 nf3Var = zl0Var.h;
+                    nf3Var.getClass();
+                    nf3Var.b();
+                    nb3.c();
                     return;
                 }
                 zl0Var.s = true;
@@ -28,9 +28,9 @@ public final class xl0 implements paf {
                 zl0Var.u();
                 return;
             default:
-                m55 m55Var = zl0Var.n;
-                if (m55Var != null) {
-                    m55Var.a();
+                n55 n55Var = zl0Var.n;
+                if (n55Var != null) {
+                    n55Var.a();
                 }
                 zl0Var.d.clear();
                 return;

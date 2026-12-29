@@ -1,106 +1,158 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.animation.PathInterpolator;
-public final class cp3 extends GestureDetector.SimpleOnGestureListener {
-    public final byte a;
-    public final View b;
+import android.opengl.GLES20;
+import android.opengl.GLSurfaceView;
+import javax.microedition.khronos.egl.EGLConfig;
+import javax.microedition.khronos.opengles.GL10;
+public final class cp3 implements GLSurfaceView.Renderer {
+    public long a;
+    public boolean b;
+    public int c;
+    public final ep3 d;
 
-    public cp3(View view, byte b) {
-        this.a = b;
-        this.b = view;
+    public cp3(ep3 ep3Var) {
+        this.d = ep3Var;
     }
 
     @Override
-    public final boolean onDoubleTap(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 2:
-                rle rleVar = (rle) this.b;
-                int i = rleVar.g6;
-                boolean z = false;
-                if (rleVar.Ne == 2 && sy6.e0(i).T() != null) {
-                    boolean W5 = rleVar.getMessageObject().W5(id9.c(sy6.e0(i).T()), false);
-                    rleVar.N3(rleVar.getMessageObject(), null, false, false, false, false);
-                    rleVar.requestLayout();
-                    ed9.b(false);
-                    z = true;
-                    if (W5) {
-                        ule uleVar = rleVar.Oe;
-                        ed9.d(uleVar.y, null, uleVar.r[1], null, motionEvent.getX(), motionEvent.getY(), id9.c(sy6.e0(i).T()), rleVar.g6, 0);
-                        ed9.f();
+    public final void onDrawFrame(GL10 gl10) {
+        float min;
+        if (this.d.r) {
+            GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+            GLES20.glClear(16384);
+        } else if (!this.d.y) {
+            GLES20.glBindFramebuffer(36160, 0);
+            GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+            GLES20.glClear(16384);
+            if (!this.d.H) {
+                this.d.H = true;
+                final int i = this.d.I;
+                this.d.post(new Runnable(this) {
+                    public final cp3 b;
+
+                    {
+                        this.b = this;
                     }
-                    rleVar.getViewTreeObserver().addOnPreDrawListener(new hb(this, (byte) 10));
+
+                    @Override
+                    public final void run() {
+                        switch (r3) {
+                            case 0:
+                                cp3 cp3Var = this.b;
+                                cp3Var.d.d(i);
+                                return;
+                            default:
+                                cp3 cp3Var2 = this.b;
+                                int i2 = i;
+                                ep3 ep3Var = cp3Var2.d;
+                                if (ep3Var.e && !ep3Var.r && i2 == cp3Var2.d.K) {
+                                    ep3 ep3Var2 = cp3Var2.d;
+                                    ep3Var2.s = true;
+                                    Runnable runnable = ep3Var2.w;
+                                    ep3Var2.w = null;
+                                    if (runnable != null) {
+                                        runnable.run();
+                                        return;
+                                    }
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
+            }
+        } else {
+            try {
+                long nanoTime = System.nanoTime();
+                by4 by4Var = this.d.a;
+                long j = this.a;
+                if (j == 0) {
+                    min = 0.016666668f;
+                } else {
+                    min = Math.min(0.1f, ((float) (nanoTime - j)) / 1.0E9f);
                 }
-                return z;
-            default:
-                return super.onDoubleTap(motionEvent);
+                by4Var.G = min;
+                this.a = nanoTime;
+                ep3 ep3Var = this.d;
+                ep3Var.a.c.A = ep3Var.x;
+                this.d.a.onDrawFrame(gl10);
+                int glGetError = GLES20.glGetError();
+                if (glGetError == 0) {
+                    if (!this.b) {
+                        this.b = true;
+                        final int i2 = this.c;
+                        this.d.post(new Runnable(this) {
+                            public final cp3 b;
+
+                            {
+                                this.b = this;
+                            }
+
+                            @Override
+                            public final void run() {
+                                switch (r3) {
+                                    case 0:
+                                        cp3 cp3Var = this.b;
+                                        cp3Var.d.d(i2);
+                                        return;
+                                    default:
+                                        cp3 cp3Var2 = this.b;
+                                        int i22 = i2;
+                                        ep3 ep3Var2 = cp3Var2.d;
+                                        if (ep3Var2.e && !ep3Var2.r && i22 == cp3Var2.d.K) {
+                                            ep3 ep3Var22 = cp3Var2.d;
+                                            ep3Var22.s = true;
+                                            Runnable runnable = ep3Var22.w;
+                                            ep3Var22.w = null;
+                                            if (runnable != null) {
+                                                runnable.run();
+                                                return;
+                                            }
+                                            return;
+                                        }
+                                        return;
+                                }
+                            }
+                        });
+                        return;
+                    }
+                    return;
+                }
+                throw new IllegalStateException("Diamond GL error: " + glGetError);
+            } catch (RuntimeException e) {
+                ug4.g(e, true);
+                this.d.r = true;
+                this.d.post(new fd3(this, (byte) 19));
+            }
         }
     }
 
     @Override
-    public final boolean onDown(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                dp3 dp3Var = (dp3) this.b;
-                dp3Var.n = true;
-                dp3Var.a();
-                return true;
-            case 1:
-                return true;
-            default:
-                return super.onDown(motionEvent);
+    public final void onSurfaceChanged(GL10 gl10, int i, int i2) {
+        this.b = false;
+        this.c = this.d.K;
+        if (!this.d.r) {
+            this.d.a.onSurfaceChanged(gl10, i, i2);
         }
     }
 
     @Override
-    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        switch (this.a) {
-            case 0:
-                ay4 ay4Var = ((dp3) this.b).a;
-                ay4Var.d -= f * 0.5f;
-                ay4Var.i -= f2 * 0.05f;
-                return true;
-            default:
-                return super.onScroll(motionEvent, motionEvent2, f, f2);
-        }
-    }
-
-    @Override
-    public final boolean onSingleTapUp(MotionEvent motionEvent) {
-        byte b = this.a;
-        View view = this.b;
-        switch (b) {
-            case 0:
-                dp3 dp3Var = (dp3) view;
-                ay4 ay4Var = dp3Var.a;
-                if (Math.abs(ay4Var.d) <= 10.0f) {
-                    float max = Math.max(1.0f, dp3Var.getWidth() / 2.0f);
-                    float x = ((max - motionEvent.getX()) * ((((float) Math.random()) * 30.0f) + 40.0f)) / max;
-                    float y = ((max - motionEvent.getY()) * ((((float) Math.random()) * 30.0f) + 40.0f)) / max;
-                    dp3Var.a();
-                    float f = ay4Var.d;
-                    float f2 = ay4Var.i;
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                    dp3Var.d = ofFloat;
-                    ofFloat.setDuration(220L);
-                    dp3Var.d.setInterpolator(new PathInterpolator(0.23f, 1.0f, 0.32f, 1.0f));
-                    dp3Var.d.addUpdateListener(new gn(this, f, x, f2, y, (byte) 2));
-                    dp3Var.d.addListener(new ch2(this, (byte) 15));
-                    dp3Var.d.start();
-                    return true;
-                }
-                return true;
-            case 1:
-                j77 j77Var = ((i77) view).e;
-                if (!j77Var.c.getBounds().contains((int) motionEvent.getX(), (int) motionEvent.getY()) && (j77Var.f.getLeft() >= motionEvent.getX() || motionEvent.getX() >= j77Var.f.getRight() || j77Var.f.getTop() >= motionEvent.getY() || motionEvent.getY() >= j77Var.f.getBottom())) {
-                    j77Var.e(false);
-                }
-                return super.onSingleTapUp(motionEvent);
-            default:
-                return super.onSingleTapUp(motionEvent);
+    public final void onSurfaceCreated(GL10 gl10, EGLConfig eGLConfig) {
+        ep3 ep3Var = this.d;
+        int i = ep3Var.K + 1;
+        ep3Var.K = i;
+        this.c = i;
+        this.b = false;
+        this.a = 0L;
+        this.d.r = false;
+        by4 by4Var = this.d.a;
+        by4Var.c = null;
+        try {
+            by4Var.onSurfaceCreated(gl10, eGLConfig);
+        } catch (RuntimeException e) {
+            ug4.g(e, true);
+            this.d.r = true;
+            this.d.post(new fd3(this, (byte) 19));
         }
     }
 }

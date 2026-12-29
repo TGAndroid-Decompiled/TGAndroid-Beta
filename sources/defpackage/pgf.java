@@ -1,22 +1,23 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-public final class pgf implements Runnable {
-    public SurfaceTexture a;
-    public final boolean b;
-    public final qgf c;
+import android.graphics.drawable.Drawable;
+public final class pgf extends wo2 {
+    public final qgf H;
 
-    public pgf(qgf qgfVar, boolean z) {
-        this.c = qgfVar;
-        this.b = z;
-    }
-
-    public final synchronized void a(SurfaceTexture surfaceTexture) {
-        this.a = surfaceTexture;
+    public pgf(qgf qgfVar, Drawable drawable, Drawable drawable2) {
+        super(drawable, drawable2);
+        this.H = qgfVar;
     }
 
     @Override
-    public final synchronized void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pgf.run():void");
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        qgf qgfVar = this.H;
+        boolean z = qgfVar.n;
+        float f = qgfVar.U;
+        if (z) {
+            super.setBounds(i, (int) (i2 - f), i3, i4);
+        } else {
+            super.setBounds(i, i2, i3, (int) (i4 + f));
+        }
     }
 }

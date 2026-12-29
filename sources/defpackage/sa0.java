@@ -46,7 +46,7 @@ public final class sa0 {
         if (this.i == null) {
             sb.append(" modelClass");
         }
-        vce.b(du2.o("Missing required properties:", sb));
+        rfe.b(eu2.o("Missing required properties:", sb));
         return null;
     }
 }

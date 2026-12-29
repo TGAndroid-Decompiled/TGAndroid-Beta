@@ -1,67 +1,59 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.e;
-public final class ae9 extends FrameLayout {
-    public final ke0 a;
-    public final TextView b;
-    public vd9 c;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+public final class ae9 implements ubf {
+    public final byte a;
+    public final ne9 b;
 
-    public ae9(int i, wie wieVar, Context context) {
-        super(context);
-        this.a = new ke0(i, this, nm.M(24.0f), nm.M(10.0f), nm.O(1.0f));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        cke.X(textView, aje.y8, wieVar);
-        textView.setLines(1);
-        textView.setSingleLine(true);
-        textView.setGravity(19);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setTextSize(1, 16.0f);
-        setPadding(nm.M(16.0f), 0, nm.M(68.0f), 0);
-        addView(textView, nqh.g());
+    public ae9(ne9 ne9Var, byte b) {
+        this.a = b;
+        this.b = ne9Var;
     }
 
-    public final t4f a(e eVar, long j, int i, byte[] bArr, int i2, d8f d8fVar) {
-        vd9 vd9Var = this.c;
-        if (vd9Var != null) {
-            return vd9Var;
+    @Override
+    public final void a(Object obj) {
+        float f;
+        byte b = this.a;
+        ne9 ne9Var = this.b;
+        View view = (View) obj;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = ne9Var.d;
+                ne9Var.b.getClass();
+                int U = RecyclerView.U(view);
+                if (U >= 0 && U < arrayList.size() && (view instanceof le9)) {
+                    ((le9) view).f(((ee9) arrayList.get(U)).c, true);
+                    return;
+                }
+                return;
+            default:
+                if (view instanceof le9) {
+                    le9 le9Var = (le9) view;
+                    ke9 ke9Var = le9Var.b;
+                    le9Var.R = false;
+                    float f2 = 1.0f;
+                    ke9Var.setAlpha(1.0f);
+                    if (ne9Var.R0) {
+                        float f3 = le9Var.M;
+                        if (le9Var.x) {
+                            f = 0.76f;
+                        } else {
+                            f = 1.0f;
+                        }
+                        ke9Var.setScaleX(f3 * f);
+                        float f4 = le9Var.M;
+                        if (le9Var.x) {
+                            f2 = 0.76f;
+                        }
+                        ke9Var.setScaleY(f4 * f2);
+                        return;
+                    }
+                    le9Var.c();
+                    return;
+                }
+                return;
         }
-        zd9 zd9Var = new zd9(eVar.getCurrentAccount(), eVar.getMessagesController().n1(j), i, bArr, new qy8(this, (byte) 19), d8fVar);
-        nm.i3(new qy8(zd9Var, (byte) 20), 1000L);
-        vd9 vd9Var2 = new vd9(eVar, new ud9(zd9Var, (byte) 0), i2);
-        this.c = vd9Var2;
-        vd9Var2.j3.r = false;
-        vd9Var2.l(new rk1(this, zd9Var, (byte) 11));
-        return this.c;
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        int width = getWidth() - nm.M(11.0f);
-        ke0 ke0Var = this.a;
-        ke0Var.setBounds(width - ((int) ke0Var.c.d.f.a), nm.M(12.0f), getWidth() - nm.M(11.0f), nm.M(24.0f) + nm.M(12.0f));
-        ke0Var.c(canvas);
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.a();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.b();
-    }
-
-    public void setText(String str) {
-        this.b.setText(str);
     }
 }

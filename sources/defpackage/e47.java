@@ -1,24 +1,20 @@
 package defpackage;
-public final class e47 implements Runnable {
-    public final byte a;
-    public final v47 b;
 
-    public e47(v47 v47Var, byte b) {
-        this.a = b;
-        this.b = v47Var;
+import java.util.Arrays;
+public final class e47 {
+    public final long a;
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if ((obj instanceof e47) && this.a == ((e47) obj).a && kxh.a(null, null)) {
+                return true;
+            }
+            return false;
+        }
+        return true;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        v47 v47Var = this.b;
-        switch (b) {
-            case 0:
-                v47Var.m0(new e47(v47Var, (byte) 1));
-                return;
-            default:
-                v47Var.p0();
-                return;
-        }
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Long.valueOf(this.a), 0, Boolean.FALSE, null});
     }
 }

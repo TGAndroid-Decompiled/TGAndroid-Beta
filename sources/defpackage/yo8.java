@@ -1,33 +1,58 @@
 package defpackage;
 
-import android.os.Looper;
-public final class yo8 {
-    public final xo8 a;
-    public final oa4 b;
-    public byte c;
-    public Object d;
-    public final Looper e;
-    public boolean f;
+import android.graphics.Bitmap;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+public abstract class yo8 {
+    public static ks3 a;
+    public static final yy4 b = new yy4(25165824, (byte) 3);
+    public static final uw4 c = new uw4(16, 0.75f, true, (byte) 3);
+    public static final HashMap d = new HashMap();
+    public static final HashSet e = new HashSet();
 
-    public yo8(oa4 oa4Var, xo8 xo8Var, cne cneVar, int i, Looper looper) {
-        this.b = oa4Var;
-        this.a = xo8Var;
-        this.e = looper;
-    }
-
-    public final synchronized void a(boolean z) {
-        notifyAll();
-    }
-
-    public final void b() {
-        evh.q(!this.f);
-        this.f = true;
-        oa4 oa4Var = this.b;
-        if (!oa4Var.d0 && oa4Var.r.getThread().isAlive()) {
-            oa4Var.h.c(14, this).b();
-            return;
+    public static int a(Bitmap bitmap) {
+        if (bitmap == null) {
+            return 0;
         }
-        cdg.g("ExoPlayerImplInternal", "Ignoring messages sent after release.");
-        a(false);
+        return bitmap.getAllocationByteCount();
+    }
+
+    public static void b(final int i, final dc7 dc7Var, Runnable runnable) {
+        TLRPC.Document I0 = dc7Var.I0();
+        if (I0 != null) {
+            final long j = I0.id;
+            if (!mk7.w1(i).r4.M0.f && b.get(Long.valueOf(j)) == null && !c.containsKey(Long.valueOf(j))) {
+                HashMap hashMap = d;
+                ArrayList arrayList = (ArrayList) hashMap.get(Long.valueOf(j));
+                if (arrayList != null) {
+                    if (runnable != null) {
+                        arrayList.add(runnable);
+                    }
+                    e.add(Long.valueOf(j));
+                    return;
+                }
+                ArrayList arrayList2 = new ArrayList();
+                if (runnable != null) {
+                    arrayList2.add(runnable);
+                }
+                hashMap.put(Long.valueOf(j), arrayList2);
+                final TLRPC.Message message = dc7Var.k;
+                final String language = fj6.D0().y.getLanguage();
+                final float f = nm.p;
+                ks3 ks3Var = a;
+                if (ks3Var == null) {
+                    ks3Var = new ks3("pkpass", true);
+                    a = ks3Var;
+                }
+                ks3Var.postRunnable(new Runnable() {
+                    @Override
+                    public final void run() {
+                        throw new UnsupportedOperationException("Method not decompiled: defpackage.xo8.run():void");
+                    }
+                });
+            }
+        }
     }
 }

@@ -1,45 +1,42 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
-import java.util.concurrent.atomic.AtomicLongFieldUpdater;
-import sun.misc.Unsafe;
-public class nca {
-    public static final AtomicLongFieldUpdater b;
-    public static final AtomicLongFieldUpdater c;
-    public static final AtomicIntegerFieldUpdater d;
-    public static final long e;
-    public static final long f;
-    public static final long g;
-    private volatile int _availablePermits$volatile;
-    public final kc1 a;
-    private volatile long deqIdx$volatile;
-    private volatile long enqIdx$volatile;
-    private volatile Object head$volatile;
-    private volatile Object tail$volatile;
+import android.util.Pair;
+import java.util.ArrayList;
+import java.util.List;
+public final class nca implements ubf {
+    public final byte a;
+    public final qca b;
+    public final boolean c;
 
-    static {
-        Unsafe unsafe = ny.a;
-        f = unsafe.objectFieldOffset(nca.class.getDeclaredField("head$volatile"));
-        b = AtomicLongFieldUpdater.newUpdater(nca.class, "deqIdx$volatile");
-        g = unsafe.objectFieldOffset(nca.class.getDeclaredField("tail$volatile"));
-        c = AtomicLongFieldUpdater.newUpdater(nca.class, "enqIdx$volatile");
-        d = AtomicIntegerFieldUpdater.newUpdater(nca.class, "_availablePermits$volatile");
-        e = unsafe.objectFieldOffset(nca.class.getDeclaredField("_availablePermits$volatile"));
+    public nca(qca qcaVar, boolean z, byte b) {
+        this.a = b;
+        this.b = qcaVar;
+        this.c = z;
     }
 
-    public nca() {
-        pca pcaVar = new pca(0L, null, 2);
-        this.head$volatile = pcaVar;
-        this.tail$volatile = pcaVar;
-        this._availablePermits$volatile = 1;
-        this.a = new kc1(this, (byte) 2);
-    }
-
-    public final void a(defpackage.nq7 r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nca.a(nq7):void");
-    }
-
-    public final void b() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nca.b():void");
+    @Override
+    public final void a(Object obj) {
+        byte b = this.a;
+        boolean z = this.c;
+        qca qcaVar = this.b;
+        switch (b) {
+            case 0:
+                List list = (List) obj;
+                ArrayList arrayList = qcaVar.a2;
+                if (z) {
+                    qcaVar.b2.addAll(list);
+                }
+                if (qcaVar.l2 == 1) {
+                    arrayList.clear();
+                    arrayList.addAll(list);
+                    qcaVar.e1(true, true);
+                    qcaVar.a1(true);
+                    return;
+                }
+                return;
+            default:
+                qcaVar.V0(z, (Pair) obj);
+                return;
+        }
     }
 }

@@ -30,9 +30,9 @@ public final class vm implements Runnable {
                 ymVar.d(arrayList);
                 if (!hashSet.isEmpty()) {
                     ArrayList<Long> arrayList2 = new ArrayList<>(hashSet);
-                    vxd vxdVar = new vxd();
-                    vxdVar.document_id = arrayList2;
-                    ConnectionsManager.getInstance(ymVar.e).sendRequest(vxdVar, new wm(ymVar, arrayList2, (byte) 0));
+                    q0e q0eVar = new q0e();
+                    q0eVar.document_id = arrayList2;
+                    ConnectionsManager.getInstance(ymVar.e).sendRequest(q0eVar, new wm(ymVar, arrayList2, (byte) 0));
                     return;
                 }
                 return;

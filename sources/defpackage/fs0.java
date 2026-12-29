@@ -17,10 +17,9 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Wallet.WalletEngine2;
-public final class fs0 implements d8f {
+public final class fs0 implements ubf {
     public final byte a;
     public final int b;
     public final Object c;
@@ -34,65 +33,64 @@ public final class fs0 implements d8f {
     @Override
     public final void a(Object obj) {
         boolean z;
-        int i;
         float f;
         byte b = this.a;
-        qzc qzcVar = null;
+        k2d k2dVar = null;
         String str = null;
-        qzcVar = null;
-        qzcVar = null;
-        int i2 = 0;
+        k2dVar = null;
+        k2dVar = null;
+        int i = 0;
         boolean z2 = false;
-        int i3 = this.b;
+        int i2 = this.b;
         Object obj2 = this.c;
         switch (b) {
             case 0:
-                qzc qzcVar2 = (qzc) obj2;
+                k2d k2dVar2 = (k2d) obj2;
                 ArrayList arrayList = (ArrayList) obj;
                 if (arrayList != null && !arrayList.isEmpty()) {
-                    gj7 w1 = gj7.w1(i3);
+                    mk7 w1 = mk7.w1(i2);
                     ?? tLMethod = new TLMethod();
                     tLMethod.users = new ArrayList<>();
-                    tLMethod.bot = w1.u1(qzcVar2);
+                    tLMethod.bot = w1.u1(k2dVar2);
                     int size = arrayList.size();
-                    while (i2 < size) {
-                        Object obj3 = arrayList.get(i2);
-                        i2++;
-                        tLMethod.users.add(w1.u1((qzc) obj3));
+                    while (i < size) {
+                        Object obj3 = arrayList.get(i);
+                        i++;
+                        tLMethod.users.add(w1.u1((k2d) obj3));
                     }
-                    ConnectionsManager.getInstance(i3).sendRequest(tLMethod, new wm(n6f.r(qzcVar2), arrayList));
+                    ConnectionsManager.getInstance(i2).sendRequest(tLMethod, new wm(faf.r(k2dVar2), arrayList));
                     return;
                 }
                 return;
             case 1:
-                a62 a62Var = (a62) obj2;
-                a62Var.getClass();
+                b62 b62Var = (b62) obj2;
+                b62Var.getClass();
                 TLRPC.TL_messageMediaGeoLive tL_messageMediaGeoLive = new TLRPC.TL_messageMediaGeoLive();
                 ?? tLObject = new TLObject();
                 tL_messageMediaGeoLive.geo = tLObject;
-                tLObject.lat = nm.c0(a62Var.C0.getLatitude());
-                tL_messageMediaGeoLive.geo._long = nm.c0(a62Var.C0.getLongitude());
-                tL_messageMediaGeoLive.period = i3;
-                a62Var.I0.c(tL_messageMediaGeoLive, a62Var.J0, true, 0, ((Long) obj).longValue());
-                a62Var.d.V(true);
+                tLObject.lat = nm.c0(b62Var.C0.getLatitude());
+                tL_messageMediaGeoLive.geo._long = nm.c0(b62Var.C0.getLongitude());
+                tL_messageMediaGeoLive.period = i2;
+                b62Var.I0.c(tL_messageMediaGeoLive, b62Var.J0, true, 0, ((Long) obj).longValue());
+                b62Var.d.W(true);
                 return;
             case 2:
-                dq7 dq7Var = (dq7) obj2;
+                ir7 ir7Var = (ir7) obj2;
                 View view = (View) obj;
-                xa xaVar = dq7Var.b;
-                if (view instanceof cq7) {
+                xa xaVar = ir7Var.b;
+                if (view instanceof hr7) {
                     xaVar.getClass();
                     int U = RecyclerView.U(view);
-                    d3f G = xaVar.j3.G(U);
+                    v6f G = xaVar.j3.G(U);
                     if (G != null) {
-                        cq7 cq7Var = (cq7) view;
-                        cq7Var.setPosition(dq7Var.c(U));
-                        if (i3 == G.d) {
+                        hr7 hr7Var = (hr7) view;
+                        hr7Var.setPosition(ir7Var.c(U));
+                        if (i2 == G.d) {
                             z = true;
                         } else {
                             z = false;
                         }
-                        cq7Var.b(z, true);
+                        hr7Var.b(z, true);
                         view.setPressed(false);
                         return;
                     }
@@ -100,171 +98,170 @@ public final class fs0 implements d8f {
                 }
                 return;
             case 3:
-                av8 av8Var = (av8) obj2;
+                tw8 tw8Var = (tw8) obj2;
                 int[] iArr = (int[]) obj;
-                kgb kgbVar = av8Var.d;
-                int i4 = iArr[0];
-                av8Var.b0 = i4;
-                kgbVar.A0 = i4;
-                int i5 = iArr[1];
-                av8Var.c0 = i5;
-                kgbVar.B0 = i5;
-                av8Var.a0.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, i3, iArr, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
-                av8Var.invalidate();
-                z9f z9fVar = av8Var.n;
-                if (z9fVar != null) {
-                    int i6 = av8Var.b0;
-                    int i7 = av8Var.c0;
-                    lk4 lk4Var = z9fVar.b;
-                    if (lk4Var == null) {
-                        z9fVar.n = i6;
-                        z9fVar.r = i7;
+                fib fibVar = tw8Var.d;
+                int i3 = iArr[0];
+                tw8Var.b0 = i3;
+                fibVar.A0 = i3;
+                int i4 = iArr[1];
+                tw8Var.c0 = i4;
+                fibVar.B0 = i4;
+                tw8Var.a0.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, i2, iArr, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
+                tw8Var.invalidate();
+                udf udfVar = tw8Var.n;
+                if (udfVar != null) {
+                    int i5 = tw8Var.b0;
+                    int i6 = tw8Var.c0;
+                    mk4 mk4Var = udfVar.b;
+                    if (mk4Var == null) {
+                        udfVar.n = i5;
+                        udfVar.r = i6;
                     } else {
-                        lk4Var.f(i6, i7);
+                        mk4Var.f(i5, i6);
                     }
                 }
-                kh8 kh8Var = av8Var.s;
-                if (kh8Var != null) {
-                    int i8 = av8Var.b0;
-                    int i9 = av8Var.c0;
-                    lk4 lk4Var2 = kh8Var.p0;
-                    if (lk4Var2 != null) {
-                        lk4Var2.f(i8, i9);
+                cj8 cj8Var = tw8Var.s;
+                if (cj8Var != null) {
+                    int i7 = tw8Var.b0;
+                    int i8 = tw8Var.c0;
+                    mk4 mk4Var2 = cj8Var.p0;
+                    if (mk4Var2 != null) {
+                        mk4Var2.f(i7, i8);
                         return;
                     }
-                    kh8Var.N0 = i8;
-                    kh8Var.O0 = i9;
+                    cj8Var.N0 = i7;
+                    cj8Var.O0 = i8;
                     return;
                 }
                 return;
             case 4:
-                m99 m99Var = (m99) ((uv8) obj2).b;
-                m99Var.m0();
-                i = ((e) m99Var).currentAccount;
-                q99.f(i).k(i3, (String) obj);
+                fb9 fb9Var = (fb9) ((sv8) obj2).b;
+                fb9Var.m0();
+                jb9.f(fb9.l0(fb9Var)).k(i2, (String) obj);
                 return;
             case 5:
-                z3f z3fVar = (z3f) obj2;
+                q7f q7fVar = (q7f) obj2;
                 ArrayList arrayList2 = (ArrayList) obj;
-                z3fVar.getClass();
+                q7fVar.getClass();
                 if (LaunchActivity.K1) {
                     if (arrayList2 != null && arrayList2.size() != 0) {
-                        LinearLayout linearLayout = new LinearLayout(z3fVar.getContext());
+                        LinearLayout linearLayout = new LinearLayout(q7fVar.getContext());
                         linearLayout.setOrientation(1);
-                        ?? imageView = new ImageView(z3fVar.getContext());
+                        ?? imageView = new ImageView(q7fVar.getContext());
                         imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
                         imageView.f(2131624066, 50, 50, null);
                         imageView.d();
                         imageView.setScaleType(ImageView.ScaleType.CENTER);
                         int M = nm.M(80.0f);
-                        int i10 = aje.C6;
-                        ShapeDrawable I = aje.I(M, aje.v0(null, i10, false));
-                        yje M2 = cke.M(i10);
+                        int i9 = yle.C6;
+                        ShapeDrawable I = yle.I(M, yle.v0(null, i9, false));
+                        wme M2 = ane.M(i9);
                         imageView.setBackground(I);
-                        cke.j(imageView, I, M2, null, null);
-                        linearLayout.addView((View) imageView, nqh.t(80, 80, 17, 0, 14, 0, 0));
-                        TextView textView = new TextView(z3fVar.getContext());
+                        ane.j(imageView, I, M2, null, null);
+                        linearLayout.addView((View) imageView, euh.t(80, 80, 17, 0, 14, 0, 0));
+                        TextView textView = new TextView(q7fVar.getContext());
                         textView.setTypeface(nm.o());
                         textView.setTextSize(1, 20.0f);
                         textView.setGravity(17);
-                        textView.setText(ki6.G(arrayList2.size(), "UnconfirmedAuthDeniedTitle", new Object[0]));
-                        cke.X(textView, aje.d5, null);
-                        linearLayout.addView(textView, nqh.k(28.0f, 14.0f, 28.0f, 0.0f, -1, -2));
-                        TextView textView2 = new TextView(z3fVar.getContext());
+                        textView.setText(fj6.G(arrayList2.size(), "UnconfirmedAuthDeniedTitle", new Object[0]));
+                        ane.X(textView, yle.d5, null);
+                        linearLayout.addView(textView, euh.k(28.0f, 14.0f, 28.0f, 0.0f, -1, -2));
+                        TextView textView2 = new TextView(q7fVar.getContext());
                         textView2.setTextSize(1, 14.0f);
                         textView2.setGravity(17);
                         if (arrayList2.size() == 1) {
-                            textView2.setText(ki6.a0(null, null, 2131743354, z3f.a((v3f) arrayList2.get(0))));
+                            textView2.setText(fj6.a0(null, null, 2131743320, q7f.a((n7f) arrayList2.get(0))));
                         } else {
                             String str2 = "\n";
-                            for (int i11 = 0; i11 < Math.min(arrayList2.size(), 10); i11++) {
+                            for (int i10 = 0; i10 < Math.min(arrayList2.size(), 10); i10++) {
                                 StringBuilder l = h50.l(str2, "• ");
-                                l.append(z3f.a((v3f) arrayList2.get(i11)));
+                                l.append(q7f.a((n7f) arrayList2.get(i10)));
                                 l.append("\n");
                                 str2 = l.toString();
                             }
-                            textView2.setText(ki6.a0(null, null, 2131743355, str2));
+                            textView2.setText(fj6.a0(null, null, 2131743321, str2));
                         }
-                        cke.X(textView2, aje.d5, null);
-                        linearLayout.addView(textView2, nqh.k(40.0f, 9.0f, 40.0f, 0.0f, -1, -2));
-                        FrameLayout frameLayout = new FrameLayout(z3fVar.getContext());
+                        ane.X(textView2, yle.d5, null);
+                        linearLayout.addView(textView2, euh.k(40.0f, 9.0f, 40.0f, 0.0f, -1, -2));
+                        FrameLayout frameLayout = new FrameLayout(q7fVar.getContext());
                         frameLayout.setPadding(nm.M(24.0f), nm.M(10.0f), nm.M(24.0f), nm.M(10.0f));
                         int M3 = nm.M(12.0f);
-                        int i12 = aje.k7;
-                        int v0 = aje.v0(null, i12, false);
+                        int i11 = yle.k7;
+                        int v0 = yle.v0(null, i11, false);
                         float f2 = 0.15f;
-                        if (aje.I.o()) {
+                        if (yle.I.o()) {
                             f = 0.2f;
                         } else {
                             f = 0.15f;
                         }
-                        Drawable Z = aje.Z(M3, aje.q1(f, v0));
-                        if (aje.I.o()) {
+                        Drawable Z = yle.Z(M3, yle.q1(f, v0));
+                        if (yle.I.o()) {
                             f2 = 0.2f;
                         }
-                        yje K = cke.K(f2, i12);
+                        wme K = ane.K(f2, i11);
                         frameLayout.setBackground(Z);
-                        cke.j(frameLayout, Z, K, null, null);
-                        TextView textView3 = new TextView(z3fVar.getContext());
+                        ane.j(frameLayout, Z, K, null, null);
+                        TextView textView3 = new TextView(q7fVar.getContext());
                         textView3.setTypeface(nm.o());
                         textView3.setTextSize(1, 14.0f);
                         textView3.setGravity(17);
-                        vs8.y(textView3, i12, null, null, 2131743350);
-                        frameLayout.addView(textView3, nqh.e(-1, -1, 119));
-                        linearLayout.addView(frameLayout, nqh.k(14.0f, 19.0f, 14.0f, 0.0f, -1, -2));
-                        v61 v61Var = new v61(null, z3fVar.getContext(), true);
-                        v61Var.setRoundRadius(24);
-                        cxh.b(v61Var, 0.02f, 1.5f);
-                        v61Var.i(ki6.M0(2131749190, null), false, true);
-                        linearLayout.addView(v61Var, nqh.k(14.0f, 20.0f, 14.0f, 4.0f, -1, 48));
-                        dz0 h = g59.h(1, null, z3fVar.getContext(), false);
+                        nu8.y(textView3, i11, null, null, 2131743316);
+                        frameLayout.addView(textView3, euh.e(-1, -1, 119));
+                        linearLayout.addView(frameLayout, euh.k(14.0f, 19.0f, 14.0f, 0.0f, -1, -2));
+                        w61 w61Var = new w61(null, q7fVar.getContext(), true);
+                        w61Var.setRoundRadius(24);
+                        u0i.b(w61Var, 0.02f, 1.5f);
+                        w61Var.i(fj6.M0(2131749190, null), false, true);
+                        linearLayout.addView(w61Var, euh.k(14.0f, 20.0f, 14.0f, 4.0f, -1, 48));
+                        dz0 h = y69.h(1, null, q7fVar.getContext(), false);
                         h.Q = linearLayout;
                         h.show();
                         h.e0 = false;
                         h.f0 = false;
                         qy0 qy0Var = new qy0(h, (byte) 5);
-                        nm.r(v61Var.N);
-                        v61Var.setCountFilled(false);
-                        v61Var.M = 5;
-                        v61Var.c(5, false);
-                        v61Var.setShowZero(false);
-                        z11 z11Var = new z11(v61Var, qy0Var, (byte) 5);
-                        v61Var.N = z11Var;
-                        nm.i3(z11Var, 1000L);
-                        v61Var.setOnClickListener(new lde(v61Var, h, (byte) 9));
+                        nm.r(w61Var.N);
+                        w61Var.setCountFilled(false);
+                        w61Var.M = 5;
+                        w61Var.c(5, false);
+                        w61Var.setShowZero(false);
+                        a21 a21Var = new a21(w61Var, qy0Var, (byte) 5);
+                        w61Var.N = a21Var;
+                        nm.i3(a21Var, 1000L);
+                        w61Var.setOnClickListener(new hge(w61Var, h, (byte) 9));
                     } else {
-                        emb.w(null, 2131743328, new u41(h31.a(z3fVar.getContext()), null), null);
+                        mob.w(null, 2131743294, new v41(i31.a(q7fVar.getContext()), null), null);
                     }
                 }
-                z3fVar.e.a(false, true);
-                gj7.w1(i3).V1().a();
+                q7fVar.e.a(false, true);
+                mk7.w1(i2).V1().a();
                 return;
             case 6:
-                d8f d8fVar = (d8f) obj2;
+                ubf ubfVar = (ubf) obj2;
                 Long l2 = (Long) obj;
                 if (l2 != null && l2.longValue() > 0 && l2.longValue() != Long.MAX_VALUE) {
-                    qzcVar = gj7.w1(i3).b2(l2);
+                    k2dVar = mk7.w1(i2).b2(l2);
                 }
-                d8fVar.a(qzcVar);
+                ubfVar.a(k2dVar);
                 return;
             default:
-                wrf wrfVar = (wrf) obj2;
+                pvf pvfVar = (pvf) obj2;
                 String str3 = (String) obj;
-                if (!wrfVar.r && i3 == wrfVar.N) {
-                    wrfVar.I = 0;
-                    wrfVar.P = false;
+                if (!pvfVar.r && i2 == pvfVar.N) {
+                    pvfVar.I = 0;
+                    pvfVar.P = false;
                     if (WalletEngine2.isValidRecipientAddress(str3)) {
                         str = WalletEngine2.toUserFriendlyAddress(str3);
                     }
-                    wrfVar.y = str;
-                    v61 v61Var2 = wrfVar.d0;
-                    if (v61Var2 != null) {
+                    pvfVar.y = str;
+                    w61 w61Var2 = pvfVar.d0;
+                    if (w61Var2 != null) {
                         if (str != null) {
                             z2 = true;
                         }
-                        v61Var2.setEnabled(z2);
+                        w61Var2.setEnabled(z2);
                     }
-                    wrfVar.a.j3.O(true);
+                    pvfVar.a.j3.O(true);
                     return;
                 }
                 return;

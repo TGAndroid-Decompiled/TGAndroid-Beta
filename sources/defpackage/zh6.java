@@ -1,35 +1,45 @@
 package defpackage;
-public final class zh6 implements Runnable {
-    public final byte a;
-    public final ki6 b;
-    public final int c;
 
-    public zh6(ki6 ki6Var, int i, byte b) {
-        this.a = b;
-        this.b = ki6Var;
-        this.c = i;
+import android.content.Context;
+import android.os.Bundle;
+public final class zh6 implements bma {
+    public final Bundle a;
+
+    public zh6(Context context) {
+        context.getClass();
+        Bundle bundle = context.getPackageManager().getApplicationInfo(context.getPackageName(), 128).metaData;
+        this.a = bundle == null ? Bundle.EMPTY : bundle;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        ki6 ki6Var = this.b;
-        switch (b) {
-            case 0:
-                ki6Var.P = false;
-                ki6Var.j(i);
-                return;
-            case 1:
-                ki6Var.P = false;
-                ki6Var.j(i);
-                return;
-            case 2:
-                ki6Var.Z0(i, null, true, null);
-                return;
-            default:
-                ki6Var.Z0(i, null, true, null);
-                return;
+    public final Object a(wy2 wy2Var) {
+        return a8f.a;
+    }
+
+    @Override
+    public final Boolean b() {
+        Bundle bundle = this.a;
+        if (bundle.containsKey("firebase_sessions_enabled")) {
+            return Boolean.valueOf(bundle.getBoolean("firebase_sessions_enabled"));
         }
+        return null;
+    }
+
+    @Override
+    public final rv3 c() {
+        Bundle bundle = this.a;
+        if (bundle.containsKey("firebase_sessions_sessions_restart_timeout")) {
+            return new rv3(imh.c(bundle.getInt("firebase_sessions_sessions_restart_timeout"), vv3.SECONDS));
+        }
+        return null;
+    }
+
+    @Override
+    public final Double d() {
+        Bundle bundle = this.a;
+        if (bundle.containsKey("firebase_sessions_sampling_rate")) {
+            return Double.valueOf(bundle.getDouble("firebase_sessions_sampling_rate"));
+        }
+        return null;
     }
 }

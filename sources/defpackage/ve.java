@@ -5,7 +5,7 @@ import android.graphics.Paint;
 import android.graphics.drawable.Drawable;
 import android.util.SparseIntArray;
 import org.telegram.ui.ActionBar.e;
-public final class ve implements wie {
+public final class ve implements ule {
     public final byte a;
     public final Object b;
 
@@ -23,18 +23,18 @@ public final class ve implements wie {
             case 1:
             case 2:
             default:
-                return aje.I.o();
+                return yle.I.o();
             case 3:
-                return ((uc8) obj).W;
+                return ((ne8) obj).W;
             case 4:
-                return ((mle) obj).f.a.a();
+                return ((loe) obj).f.a.a();
         }
     }
 
     @Override
     public final ColorFilter b() {
         byte b = this.a;
-        return aje.p3;
+        return yle.p3;
     }
 
     @Override
@@ -44,36 +44,36 @@ public final class ve implements wie {
             case 1:
             case 2:
             default:
-                return aje.W0(str);
+                return yle.W0(str);
             case 3:
-                return aje.W0(str);
+                return yle.W0(str);
             case 4:
-                return ((mle) this.b).f.a.c(str);
+                return ((loe) this.b).f.a.c(str);
         }
     }
 
     @Override
-    public final bha d() {
+    public final via d() {
         switch (this.a) {
             case 0:
             case 1:
             case 2:
             case 3:
             default:
-                return aje.X;
+                return yle.X;
             case 4:
-                wke wkeVar = ((mle) this.b).f.a;
-                if (wkeVar != null) {
-                    return wkeVar.c;
+                vne vneVar = ((loe) this.b).f.a;
+                if (vneVar != null) {
+                    return vneVar.c;
                 }
-                return aje.X;
+                return yle.X;
         }
     }
 
     @Override
     public final boolean e() {
         byte b = this.a;
-        return fna.B0;
+        return apa.B0;
     }
 
     @Override
@@ -90,9 +90,9 @@ public final class ve implements wie {
             case 3:
                 return h(i);
             case 4:
-                return ((mle) obj).f.a.h(i);
+                return ((loe) obj).f.a.h(i);
             default:
-                return ((o4f) obj).I(i);
+                return ((f8f) obj).I(i);
         }
     }
 
@@ -105,7 +105,7 @@ public final class ve implements wie {
             case 3:
                 return false;
             case 4:
-                return ((mle) this.b).f.a.g();
+                return ((loe) this.b).f.a.g();
             default:
                 return false;
         }
@@ -121,37 +121,37 @@ public final class ve implements wie {
             case 2:
                 return null;
             case 3:
-                uc8 uc8Var = (uc8) obj;
+                ne8 ne8Var = (ne8) obj;
                 if (str.equals("drawableMsgIn")) {
-                    return uc8Var.x;
+                    return ne8Var.x;
                 }
                 if (str.equals("drawableMsgInSelected")) {
-                    return uc8Var.y;
+                    return ne8Var.y;
                 }
-                wie wieVar = uc8Var.s;
-                if (wieVar != null) {
-                    return wieVar.getDrawable(str);
+                ule uleVar = ne8Var.s;
+                if (uleVar != null) {
+                    return uleVar.getDrawable(str);
                 }
-                return aje.R0(str);
+                return yle.R0(str);
             case 4:
-                ple pleVar = ((mle) obj).f;
+                ooe ooeVar = ((loe) obj).f;
                 if (str.equals("drawableMsgOut")) {
-                    return pleVar.W;
+                    return ooeVar.W;
                 }
                 if (str.equals("drawableMsgOutSelected")) {
-                    return pleVar.X;
+                    return ooeVar.X;
                 }
                 if (str.equals("drawableMsgOutMedia")) {
-                    return pleVar.Y;
+                    return ooeVar.Y;
                 }
                 if (str.equals("drawableMsgOutMediaSelected")) {
-                    return pleVar.Z;
+                    return ooeVar.Z;
                 }
-                wke wkeVar = pleVar.a;
-                if (wkeVar != null) {
-                    return wkeVar.getDrawable(str);
+                vne vneVar = ooeVar.a;
+                if (vneVar != null) {
+                    return vneVar.getDrawable(str);
                 }
-                return aje.R0(str);
+                return yle.R0(str);
             default:
                 return null;
         }
@@ -169,21 +169,21 @@ public final class ve implements wie {
             case 2:
                 return ((yv1) obj).getThemedColor(i);
             case 3:
-                uc8 uc8Var = (uc8) obj;
-                SparseIntArray sparseIntArray = uc8Var.w;
+                ne8 ne8Var = (ne8) obj;
+                SparseIntArray sparseIntArray = ne8Var.w;
                 int indexOfKey = sparseIntArray.indexOfKey(i);
                 if (indexOfKey >= 0) {
                     return sparseIntArray.valueAt(indexOfKey);
                 }
-                wie wieVar = uc8Var.s;
-                if (wieVar != null) {
-                    return wieVar.h(i);
+                ule uleVar = ne8Var.s;
+                if (uleVar != null) {
+                    return uleVar.h(i);
                 }
-                return aje.v0(null, i, false);
+                return yle.v0(null, i, false);
             case 4:
-                return ((mle) obj).f.a.h(i);
+                return ((loe) obj).f.a.h(i);
             default:
-                return ((o4f) obj).I(i);
+                return ((f8f) obj).I(i);
         }
     }
 
@@ -206,9 +206,9 @@ public final class ve implements wie {
             case 3:
                 return h(i);
             case 4:
-                return ((mle) obj).f.a.j(i);
+                return ((loe) obj).f.a.j(i);
             default:
-                return ((o4f) obj).I(i);
+                return ((f8f) obj).I(i);
         }
     }
 

@@ -1,25 +1,25 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
-public final class vdc extends ibc {
-    public ArrayList<rnc> types;
+public final class vdc extends mdc {
+    public String slug;
 
     @Override
     public final String getName() {
-        return "messageActionSecureValuesSent";
+        return "mediaAreaStarGift";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.types = Vector.deserializeEnum(inputSerializedData, new dpb((byte) 18), z);
+        this.coordinates = ndc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.slug = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-648257196);
-        Vector.serializeEnum(outputSerializedData, this.types);
+        outputSerializedData.writeInt32(1468491885);
+        this.coordinates.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.slug);
     }
 }

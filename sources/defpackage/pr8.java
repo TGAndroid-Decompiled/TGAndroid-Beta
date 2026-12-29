@@ -1,45 +1,46 @@
 package defpackage;
 
-import android.view.ViewGroup;
-import android.view.ViewTreeObserver;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.PopupNotificationActivity;
-public final class pr8 implements ViewTreeObserver.OnPreDrawListener {
-    public final byte a;
-    public final PopupNotificationActivity b;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public abstract class pr8 extends Drawable {
+    public final qw9 a;
+    public int b;
+    public int c = 255;
 
-    public pr8(PopupNotificationActivity popupNotificationActivity, byte b) {
-        this.a = b;
-        this.b = popupNotificationActivity;
+    public pr8(ule uleVar) {
+        int u0 = yle.u0(yle.c6, uleVar);
+        this.b = u0;
+        this.a = yle.W(u0, 0, 0);
+    }
+
+    public abstract void a(int i);
+
+    @Override
+    public final int getAlpha() {
+        return this.c;
     }
 
     @Override
-    public final boolean onPreDraw() {
-        byte b = this.a;
-        PopupNotificationActivity popupNotificationActivity = this.b;
-        switch (b) {
-            case 0:
-                FrameLayout frameLayout = popupNotificationActivity.f;
-                if (frameLayout != null) {
-                    frameLayout.getViewTreeObserver().removeOnPreDrawListener(this);
-                }
-                int E = vs8.E(48.0f, a.getCurrentActionBarHeight(), 2);
-                FrameLayout frameLayout2 = popupNotificationActivity.f;
-                frameLayout2.setPadding(frameLayout2.getPaddingLeft(), E, popupNotificationActivity.f.getPaddingRight(), E);
-                return true;
-            default:
-                popupNotificationActivity.n.getViewTreeObserver().removeOnPreDrawListener(this);
-                if (!popupNotificationActivity.c() && !popupNotificationActivity.b0) {
-                    ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) popupNotificationActivity.n.getLayoutParams();
-                    marginLayoutParams.topMargin = a.getCurrentActionBarHeight();
-                    marginLayoutParams.bottomMargin = nm.M(48.0f);
-                    marginLayoutParams.width = -1;
-                    marginLayoutParams.height = -1;
-                    popupNotificationActivity.n.setLayoutParams(marginLayoutParams);
-                    popupNotificationActivity.a(0);
-                }
-                return true;
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override
+    public void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        this.a.setBounds(rect);
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        if (this.c != i) {
+            this.c = i;
+            a(i);
         }
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

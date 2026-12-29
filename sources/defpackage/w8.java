@@ -11,7 +11,7 @@ import android.view.KeyEvent;
 import android.view.MenuItem;
 import android.view.SubMenu;
 import android.view.View;
-public final class w8 implements ynb {
+public final class w8 implements gqb {
     public CharSequence a;
     public CharSequence b;
     public Intent c;
@@ -30,12 +30,12 @@ public final class w8 implements ynb {
     public int p;
 
     @Override
-    public final ynb a(o87 o87Var) {
+    public final gqb a(u97 u97Var) {
         throw new UnsupportedOperationException();
     }
 
     @Override
-    public final o87 b() {
+    public final u97 b() {
         return null;
     }
 
@@ -244,7 +244,7 @@ public final class w8 implements ynb {
     }
 
     @Override
-    public final ynb setContentDescription(CharSequence charSequence) {
+    public final gqb setContentDescription(CharSequence charSequence) {
         this.j = charSequence;
         return this;
     }
@@ -325,7 +325,7 @@ public final class w8 implements ynb {
     }
 
     @Override
-    public final ynb setTooltipText(CharSequence charSequence) {
+    public final gqb setTooltipText(CharSequence charSequence) {
         this.k = charSequence;
         return this;
     }

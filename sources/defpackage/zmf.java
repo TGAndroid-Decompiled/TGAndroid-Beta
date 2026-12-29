@@ -1,16 +1,38 @@
 package defpackage;
-public final class zmf extends dz0 {
+
+import org.telegram.messenger.voip.VoIPService;
+public final class zmf implements Runnable {
+    public final byte a;
+    public final VoIPService b;
+
+    public zmf(VoIPService voIPService, byte b) {
+        this.a = b;
+        this.b = voIPService;
+    }
+
     @Override
-    public final void m0() {
-        super.m0();
-        try {
-            int u0 = aje.u0(aje.U6, this.K0);
-            p0(u0);
-            if (this.I0 != u0) {
-                E(u0);
-            }
-        } catch (Exception e) {
-            tg4.g(e, true);
+    public final void run() {
+        byte b = this.a;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                voIPService.destroyConverting();
+                return;
+            case 1:
+                voIPService.lambda$updateConnectionState$79();
+                return;
+            case 2:
+                voIPService.lambda$updateConnectionState$80();
+                return;
+            case 3:
+                voIPService.lambda$playConnectedSound$85();
+                return;
+            case 4:
+                voIPService.lambda$onConnectionStateChanged$114();
+                return;
+            default:
+                voIPService.lambda$onConnectionStateChanged$115();
+                return;
         }
     }
 }

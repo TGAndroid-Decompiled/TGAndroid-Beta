@@ -6,8 +6,8 @@ import android.text.TextUtils;
 import android.view.View;
 import android.widget.TextView;
 import java.util.HashSet;
-public final class ov1 extends TextView implements tie {
-    public final wu9 a;
+public final class ov1 extends TextView implements rle {
+    public final qw9 a;
     public int b;
     public boolean c;
     public final yv1 d;
@@ -19,10 +19,10 @@ public final class ov1 extends TextView implements tie {
         setLines(1);
         setMaxLines(1);
         setEllipsize(TextUtils.TruncateAt.END);
-        cke.X(this, aje.Bi, yv1Var.getResourceProvider());
-        int themedColor = yv1Var.getThemedColor(aje.xi);
+        ane.X(this, yle.Bi, yv1Var.getResourceProvider());
+        int themedColor = yv1Var.getThemedColor(yle.xi);
         this.b = themedColor;
-        wu9 e = sie.e(themedColor, 16.0f);
+        qw9 e = qle.e(themedColor, 16.0f);
         this.a = e;
         setBackground(e);
         setTextSize(1, 14.0f);
@@ -39,20 +39,20 @@ public final class ov1 extends TextView implements tie {
     @Override
     public final void updateColors() {
         try {
-            int themedColor = this.d.getThemedColor(aje.xi);
-            if (themedColor != this.b || this.c != aje.I.o()) {
+            int themedColor = this.d.getThemedColor(yle.xi);
+            if (themedColor != this.b || this.c != yle.I.o()) {
                 Drawable background = getBackground();
-                wu9 wu9Var = this.a;
-                if (background == wu9Var) {
-                    this.c = aje.I.o();
-                    aje.G1(wu9Var, themedColor, false);
-                    aje.G1(wu9Var, sie.b(themedColor), true);
+                qw9 qw9Var = this.a;
+                if (background == qw9Var) {
+                    this.c = yle.I.o();
+                    yle.G1(qw9Var, themedColor, false);
+                    yle.G1(qw9Var, qle.b(themedColor), true);
                     this.b = themedColor;
                     invalidate();
                 }
             }
         } catch (Exception e) {
-            tg4.g(e, true);
+            ug4.g(e, true);
         }
     }
 

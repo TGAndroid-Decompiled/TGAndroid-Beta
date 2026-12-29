@@ -2,25 +2,27 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_keyboard;
 public final class msd extends TLMethod {
-    public v2c chatlist;
+    public sbc bot;
+    public String webapp_req_id;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+        return TL_keyboard.KeyboardButton.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "chatlists.hideChatlistUpdates";
+        return "bots.getRequestedWebViewButton";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1726252795);
-        this.chatlist.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-1088047117);
+        this.bot.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.webapp_req_id);
     }
 }

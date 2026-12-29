@@ -2,27 +2,29 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class xtd extends TLMethod {
-    public int id;
-    public p5c peer;
+    public y4c channel;
+    private int flags;
+    public boolean for_news;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+        return ldd.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "ephemeral.deleteWelcomeMessage";
+        return "channels.joinChannel";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-394090015);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.id);
+        outputSerializedData.writeInt32(1097643276);
+        int flag = TLObject.setFlag(this.flags, 1, this.for_news);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.channel.serializeToStream(outputSerializedData);
     }
 }

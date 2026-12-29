@@ -1,53 +1,44 @@
 package defpackage;
+public final class a3f implements Runnable {
+    public final byte a;
+    public final x3f b;
+    public final String c;
+    public final dc7 d;
+    public final long e;
+    public final int f;
 
-import android.graphics.Typeface;
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
-public final class a3f extends MetricAffectingSpan {
-    public Typeface a;
-    public int b;
-    public int c;
-
-    public a3f() {
-        Typeface typeface = Typeface.DEFAULT;
-        this.c = -1;
-        this.a = typeface;
+    public a3f(x3f x3fVar, String str, dc7 dc7Var, long j, int i, byte b) {
+        this.a = b;
+        this.b = x3fVar;
+        this.c = str;
+        this.d = dc7Var;
+        this.e = j;
+        this.f = i;
     }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        int i = this.c;
-        if (i >= 0) {
-            this.b = aje.v0(null, i, false);
+    public final void run() {
+        byte b = this.a;
+        String str = this.c;
+        switch (b) {
+            case 0:
+                x3f x3fVar = this.b;
+                dc7 dc7Var = this.d;
+                long j = this.e;
+                int i = this.f;
+                e66.b(str, new g3f(x3fVar, dc7Var, j, i), new g3f(x3fVar, dc7Var, j, i), false);
+                return;
+            default:
+                if (str == null) {
+                    str = "und";
+                }
+                dc7 dc7Var2 = this.d;
+                dc7Var2.k.originalLanguage = str;
+                x3f x3fVar2 = this.b;
+                x3fVar2.getMessagesStorage().e2(this.e, dc7Var2.k);
+                x3fVar2.y.remove(Integer.valueOf(this.f));
+                x3fVar2.h(dc7Var2);
+                return;
         }
-        Typeface typeface = this.a;
-        if (typeface != null) {
-            textPaint.setTypeface(typeface);
-        }
-        int i2 = this.b;
-        if (i2 != 0) {
-            textPaint.setColor(i2);
-        }
-        textPaint.setFlags(textPaint.getFlags() | 128);
-    }
-
-    @Override
-    public final void updateMeasureState(TextPaint textPaint) {
-        Typeface typeface = this.a;
-        if (typeface != null) {
-            textPaint.setTypeface(typeface);
-        }
-        textPaint.setFlags(textPaint.getFlags() | 128);
-    }
-
-    public a3f(Typeface typeface) {
-        this.c = -1;
-        this.a = typeface;
-    }
-
-    public a3f(Typeface typeface, int i) {
-        this.c = -1;
-        this.a = typeface;
-        this.b = i;
     }
 }

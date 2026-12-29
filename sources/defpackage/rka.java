@@ -1,27 +1,36 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
 import org.telegram.messenger.a;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class rka extends e {
-    @Override
-    public final Context getContext() {
-        return nm.X(LaunchActivity.N1);
+import org.telegram.ui.SessionsActivity;
+public final class rka implements re {
+    public final byte a;
+    public final SessionsActivity b;
+
+    public rka(SessionsActivity sessionsActivity, byte b) {
+        this.a = b;
+        this.b = sessionsActivity;
     }
 
     @Override
-    public final int getCurrentAccount() {
-        return this.currentAccount;
-    }
-
-    @Override
-    public final Activity getParentActivity() {
-        Activity X = nm.X(a.b);
-        if (X == null) {
-            return LaunchActivity.N1;
+    public final void u(ze zeVar, int i) {
+        byte b = this.a;
+        SessionsActivity sessionsActivity = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+                    sessionsActivity.getParentActivity().startActivity(intent);
+                    return;
+                } catch (Exception e) {
+                    ug4.g(e, true);
+                    return;
+                }
+            default:
+                sessionsActivity.r0();
+                return;
         }
-        return X;
     }
 }

@@ -1,55 +1,44 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import org.telegram.ui.ProfileActivity;
-public final class xa2 extends tfe {
-    public final byte e0 = 0;
+import org.telegram.tgnet.TLMethod;
+public final class xa2 extends zm8 {
+    public final bb2 a;
 
-    public xa2(i09 i09Var, Context context, wie wieVar) {
-        super(18, wieVar, context, false, false);
+    public xa2(bb2 bb2Var) {
+        this.a = bb2Var;
     }
 
     @Override
-    public final int e(int i) {
-        switch (this.e0) {
-            case 1:
-                RectF rectF = ProfileActivity.o7;
-                return i;
-            default:
-                return i;
-        }
+    public final void F() {
+        this.a.e.getImageReceiver().t0(true, true);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        switch (this.e0) {
-            case 0:
-                if (ki6.a0) {
-                    M = 0.0f;
-                } else {
-                    M = nm.M(20.0f);
-                }
-                float f = M;
-                float measuredHeight = getMeasuredHeight() - 1;
-                int measuredWidth = getMeasuredWidth();
-                if (ki6.a0) {
-                    i = nm.M(20.0f);
-                } else {
-                    i = 0;
-                }
-                canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, aje.h0);
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
-        }
+    public final defpackage.gn8 M(defpackage.dc7 r7, org.telegram.tgnet.TLRPC.FileLocation r8, int r9, boolean r10, boolean r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xa2.M(dc7, org.telegram.tgnet.TLRPC$FileLocation, int, boolean, boolean):gn8");
     }
 
-    public xa2(Context context) {
-        super(context);
+    @Override
+    public final boolean N() {
+        bb2 bb2Var = this.a;
+        long j = bb2Var.G0;
+        if (j == 0) {
+            return true;
+        }
+        ?? tLMethod = new TLMethod();
+        tLMethod.bot = bb2Var.getMessagesController().s1(j);
+        tLMethod.id = new w8c((byte) 1);
+        bb2Var.getConnectionsManager().sendRequest(tLMethod, new fg(this, (byte) 12));
+        return false;
+    }
+
+    @Override
+    public final void g(String str, String str2, boolean z) {
+        this.a.s.p(str, str2, z);
+    }
+
+    @Override
+    public final int x() {
+        return 1;
     }
 }

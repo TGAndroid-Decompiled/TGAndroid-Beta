@@ -1,131 +1,102 @@
 package defpackage;
 
-import android.text.TextUtils;
-import android.view.View;
-public final class naa extends la {
-    public qzc c;
-    public p5c d;
-    public t8d e;
-    public String f;
-    public String g;
-    public byte h;
-    public int i;
-    public boolean j;
-    public int k;
-    public lde l;
-    public lde m;
-    public q6f n;
-    public q6f o;
-    public View p;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.ColorFilter;
+import android.util.SparseIntArray;
+public final class naa extends r24 {
+    public final int j0;
+    public final qba k0;
 
-    public naa(int i, boolean z) {
-        super(i, z);
-        this.k = -1;
-    }
-
-    public static naa b(String str) {
-        naa naaVar = new naa(8, false);
-        naaVar.f = str;
-        return naaVar;
-    }
-
-    public static naa c(qzc qzcVar, boolean z) {
-        naa naaVar = new naa(3, true);
-        naaVar.c = qzcVar;
-        naaVar.d = null;
-        naaVar.j = z;
-        return naaVar;
+    public naa(qba qbaVar, Context context, ule uleVar, boolean z, boolean z2, int i, t8a t8aVar, int i2, int i3) {
+        super(context, uleVar, z, z2, false, true, i, t8aVar, i2, false);
+        this.k0 = qbaVar;
+        this.j0 = i3;
     }
 
     @Override
-    public final boolean a(la laVar) {
-        boolean z;
-        boolean z2;
-        if (this != laVar) {
-            if (naa.class == laVar.getClass()) {
-                naa naaVar = (naa) laVar;
-                if (this.j == naaVar.j) {
-                    if (this.a == 8) {
-                        if (TextUtils.equals(this.g, naaVar.g)) {
-                            if (this.l == null) {
-                                z = true;
-                            } else {
-                                z = false;
-                            }
-                            if (naaVar.l == null) {
-                                z2 = true;
-                            } else {
-                                z2 = false;
-                            }
-                            if (z != z2) {
-                            }
-                        }
-                    }
+    public final ColorFilter getEmojiColorFilter() {
+        return this.k0.o1;
+    }
+
+    @Override
+    public final boolean h(int i) {
+        int i2;
+        int i3;
+        fba fbaVar;
+        int i4;
+        int i5;
+        qba qbaVar = this.k0;
+        SparseIntArray sparseIntArray = qbaVar.B0;
+        int i6 = 0;
+        if (qbaVar.B1) {
+            return false;
+        }
+        int i7 = this.j0;
+        if (i7 == 4 && i == 0) {
+            qbaVar.U = !qbaVar.U;
+            qbaVar.h0.setVisibility(8);
+            r24 r24Var = qbaVar.g0[qbaVar.U ? 1 : 0];
+            qbaVar.h0 = r24Var;
+            r24Var.setVisibility(0);
+            o24 o24Var = qbaVar.h0.x;
+            Context context = getContext();
+            if (qbaVar.U) {
+                i4 = 2131232142;
+            } else {
+                i4 = 2131232141;
+            }
+            o24Var.setDrawable(context.getDrawable(i4));
+            o24 o24Var2 = qbaVar.h0.x;
+            if (qbaVar.U) {
+                i5 = 2131754751;
+            } else {
+                i5 = 2131751119;
+            }
+            o24Var2.setContentDescription(fj6.M0(i5, null));
+            qbaVar.A(true, false, false);
+            qbaVar.v0.g1(0, 0);
+            return true;
+        }
+        o24 o24Var3 = this.H;
+        if (o24Var3 != null && this.e0) {
+            i2 = 1;
+        } else {
+            i2 = 0;
+        }
+        int i8 = i2 + 1;
+        if (o24Var3 != null && this.e0 && i == 1) {
+            i3 = qbaVar.n;
+        } else {
+            if ((i7 != 4 || i != 0) && i > 0) {
+                int i9 = i - i8;
+                if (sparseIntArray.indexOfKey(i9) >= 0) {
+                    i3 = sparseIntArray.get(i9);
                 }
             }
-            return false;
+            i3 = 0;
+        }
+        if (i7 == 6) {
+            i6 = 7;
+        }
+        qbaVar.t(i3, nm.M(i6 - 2));
+        qbaVar.h0.j(i, true);
+        qbaVar.l0.N1 = true;
+        qbaVar.u(null, true, true);
+        iaa iaaVar = qbaVar.j0;
+        if (iaaVar != null && (fbaVar = iaaVar.n) != null) {
+            fbaVar.R1(null);
         }
         return true;
     }
 
-    public final boolean equals(Object obj) {
-        long j;
-        if (this != obj) {
-            if (obj != null && naa.class == obj.getClass()) {
-                naa naaVar = (naa) obj;
-                int i = this.a;
-                if (i == naaVar.a) {
-                    if (i != -1 || this.k == naaVar.k) {
-                        if (i == 3) {
-                            qzc qzcVar = this.c;
-                            long j2 = 0;
-                            if (qzcVar != null) {
-                                j = qzcVar.id;
-                            } else {
-                                p5c p5cVar = this.d;
-                                if (p5cVar != null) {
-                                    j = fj3.m(p5cVar);
-                                } else {
-                                    j = 0;
-                                }
-                            }
-                            qzc qzcVar2 = naaVar.c;
-                            if (qzcVar2 != null) {
-                                j2 = qzcVar2.id;
-                            } else {
-                                p5c p5cVar2 = naaVar.d;
-                                if (p5cVar2 != null) {
-                                    j2 = fj3.m(p5cVar2);
-                                }
-                            }
-                            if (j != j2) {
-                                return false;
-                            }
-                        }
-                        int i2 = this.a;
-                        if (i2 != 6 || this.e == naaVar.e) {
-                            if (i2 != 7 || TextUtils.equals(this.f, naaVar.f)) {
-                                if (this.a != 8 || TextUtils.equals(this.f, naaVar.f)) {
-                                    if (this.a != 9 || (TextUtils.equals(this.f, naaVar.f) && this.h == naaVar.h && this.i == naaVar.i)) {
-                                        if (this.a != 10 || this.p == naaVar.p) {
-                                            return true;
-                                        }
-                                        return false;
-                                    }
-                                    return false;
-                                }
-                                return false;
-                            }
-                            return false;
-                        }
-                        return false;
-                    }
-                    return false;
-                }
-                return false;
-            }
-            return false;
+    @Override
+    public final void i(o24 o24Var) {
+        ValueAnimator valueAnimator = this.k0.Z1;
+        if (valueAnimator != null && !valueAnimator.isRunning()) {
+            return;
         }
-        return true;
+        o24Var.setScaleX(0.0f);
+        o24Var.setScaleY(0.0f);
     }
 }

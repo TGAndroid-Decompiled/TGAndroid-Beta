@@ -5,99 +5,98 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
-public class nyb extends myb {
-    public static final int constructor = -1666067206;
-    public boolean invert_media;
-    public TLRPC.InputMedia media;
+public class nyb extends lyb {
+    public static final int constructor = 1553807106;
+    public wtb bot_verification;
+    public boolean broadcast;
+    public int flags;
+    public boolean isPublic;
 
     @Override
     public String getName() {
-        return "draftMessage";
+        return "chatInvite";
     }
 
     @Override
     public void readParams(InputSerializedData inputSerializedData, boolean z) {
         int readInt32 = inputSerializedData.readInt32(z);
         this.flags = readInt32;
-        this.no_webpage = TLObject.hasFlag(readInt32, 2);
-        this.invert_media = TLObject.hasFlag(this.flags, 64);
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.reply_to = t6c.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        this.message = inputSerializedData.readString(z);
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.entities = Vector.deserialize(inputSerializedData, new j57((byte) 28), z);
-        }
+        this.channel = TLObject.hasFlag(readInt32, 1);
+        this.broadcast = TLObject.hasFlag(this.flags, 2);
+        this.isPublic = TLObject.hasFlag(this.flags, 4);
+        this.megagroup = TLObject.hasFlag(this.flags, 8);
+        this.request_needed = TLObject.hasFlag(this.flags, 64);
+        this.verified = TLObject.hasFlag(this.flags, 128);
+        this.scam = TLObject.hasFlag(this.flags, 256);
+        this.fake = TLObject.hasFlag(this.flags, 512);
+        this.can_refulfill_subscription = TLObject.hasFlag(this.flags, 2048);
+        this.title = inputSerializedData.readString(z);
         if (TLObject.hasFlag(this.flags, 32)) {
-            this.media = TLRPC.InputMedia.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.about = inputSerializedData.readString(z);
         }
-        this.date = inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, 128)) {
-            this.effect = inputSerializedData.readInt64(z);
+        this.photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.participants_count = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.participants = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
         }
-        if (TLObject.hasFlag(this.flags, 256)) {
-            this.suggested_post = gsc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 512)) {
-            this.rich_message = ylc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
+        this.color = inputSerializedData.readInt32(z);
         if (TLObject.hasFlag(this.flags, 1024)) {
-            this.ai_style = q1c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.subscription_pricing = jtc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 4096)) {
+            this.subscription_form_id = inputSerializedData.readInt64(z);
+        }
+        if (TLObject.hasFlag(this.flags, 8192)) {
+            this.bot_verification = wtb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
     }
 
     @Override
     public void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        boolean z2;
-        outputSerializedData.writeInt32(-1666067206);
-        int flag = TLObject.setFlag(this.flags, 2, this.no_webpage);
+        outputSerializedData.writeInt32(1553807106);
+        boolean z = true;
+        int flag = TLObject.setFlag(this.flags, 1, this.channel);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 64, this.invert_media);
+        int flag2 = TLObject.setFlag(flag, 2, this.broadcast);
         this.flags = flag2;
-        boolean z3 = false;
-        if (this.suggested_post != null) {
-            z = true;
-        } else {
+        int flag3 = TLObject.setFlag(flag2, 4, this.isPublic);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 8, this.megagroup);
+        this.flags = flag4;
+        int flag5 = TLObject.setFlag(flag4, 64, this.request_needed);
+        this.flags = flag5;
+        int flag6 = TLObject.setFlag(flag5, 128, this.verified);
+        this.flags = flag6;
+        int flag7 = TLObject.setFlag(flag6, 256, this.scam);
+        this.flags = flag7;
+        int flag8 = TLObject.setFlag(flag7, 512, this.fake);
+        this.flags = flag8;
+        int flag9 = TLObject.setFlag(flag8, 2048, this.can_refulfill_subscription);
+        this.flags = flag9;
+        if (this.about == null) {
             z = false;
         }
-        int flag3 = TLObject.setFlag(flag2, 256, z);
-        this.flags = flag3;
-        if (this.rich_message != null) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        int flag4 = TLObject.setFlag(flag3, 512, z2);
-        this.flags = flag4;
-        if (this.ai_style != null) {
-            z3 = true;
-        }
-        int flag5 = TLObject.setFlag(flag4, 1024, z3);
-        this.flags = flag5;
-        outputSerializedData.writeInt32(flag5);
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.reply_to.serializeToStream(outputSerializedData);
-        }
-        outputSerializedData.writeString(this.message);
-        if (TLObject.hasFlag(this.flags, 8)) {
-            Vector.serialize(outputSerializedData, this.entities);
-        }
+        int flag10 = TLObject.setFlag(flag9, 32, z);
+        this.flags = flag10;
+        outputSerializedData.writeInt32(flag10);
+        outputSerializedData.writeString(this.title);
         if (TLObject.hasFlag(this.flags, 32)) {
-            this.media.serializeToStream(outputSerializedData);
+            outputSerializedData.writeString(this.about);
         }
-        outputSerializedData.writeInt32(this.date);
-        if (TLObject.hasFlag(this.flags, 128)) {
-            outputSerializedData.writeInt64(this.effect);
+        this.photo.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.participants_count);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            Vector.serialize(outputSerializedData, this.participants);
         }
-        if (TLObject.hasFlag(this.flags, 256)) {
-            this.suggested_post.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 512)) {
-            this.rich_message.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(this.color);
         if (TLObject.hasFlag(this.flags, 1024)) {
-            this.ai_style.serializeToStream(outputSerializedData);
+            this.subscription_pricing.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 4096)) {
+            outputSerializedData.writeInt64(this.subscription_form_id);
+        }
+        if (TLObject.hasFlag(this.flags, 8192)) {
+            this.bot_verification.serializeToStream(outputSerializedData);
         }
     }
 }

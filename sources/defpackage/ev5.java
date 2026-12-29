@@ -1,68 +1,68 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.Collection;
 import java.util.Iterator;
-import java.util.Set;
-public class ev5 extends ii0 implements Serializable {
-    public final transient th9 e;
-    public final transient int f;
+import java.util.ListIterator;
+public final class ev5 extends fv5 {
+    public final transient int c;
+    public final transient int d;
+    public final fv5 e;
 
-    public ev5(th9 th9Var, int i) {
-        this.e = th9Var;
-        this.f = i;
+    public ev5(fv5 fv5Var, int i, int i2) {
+        this.e = fv5Var;
+        this.c = i;
+        this.d = i2;
     }
 
     @Override
-    public final boolean c(Object obj) {
-        if (obj != null && super.c(obj)) {
-            return true;
-        }
-        return false;
+    public final Object get(int i) {
+        wyh.j(i, this.d);
+        return this.e.get(i + this.c);
     }
 
     @Override
-    public final Collection e() {
-        return new jv5(this);
+    public final Object[] h() {
+        return this.e.h();
     }
 
     @Override
-    public final Collection g() {
-        return (yu5) super.g();
+    public final Iterator iterator() {
+        return listIterator(0);
     }
 
     @Override
-    public final Iterator h() {
-        return new iv5(this);
-    }
-
-    @Override
-    public final Collection i(Object obj) {
-        dv5 dv5Var = (dv5) this.e.get(obj);
-        if (dv5Var == null) {
-            xr4 xr4Var = dv5.b;
-            return oh9.e;
-        }
-        return dv5Var;
-    }
-
-    @Override
-    public final Set j() {
-        return this.e.keySet();
-    }
-
-    @Override
-    public final boolean k(Object obj, Object obj2) {
-        throw new UnsupportedOperationException();
+    public final int k() {
+        return this.e.l() + this.c + this.d;
     }
 
     @Override
     public final int l() {
-        return this.f;
+        return this.e.l() + this.c;
     }
 
     @Override
-    public hv5 a() {
-        return this.e;
+    public final ListIterator listIterator() {
+        return listIterator(0);
+    }
+
+    @Override
+    public final boolean m() {
+        return true;
+    }
+
+    @Override
+    public final int size() {
+        return this.d;
+    }
+
+    @Override
+    public final fv5 subList(int i, int i2) {
+        wyh.n(i, i2, this.d);
+        int i3 = this.c;
+        return this.e.subList(i + i3, i2 + i3);
+    }
+
+    @Override
+    public final ListIterator listIterator(int i) {
+        return listIterator(i);
     }
 }

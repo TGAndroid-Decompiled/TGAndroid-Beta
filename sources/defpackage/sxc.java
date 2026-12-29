@@ -1,14 +1,29 @@
 package defpackage;
 
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class sxc extends zsc {
+public final class sxc extends rvc {
+    public int chat_id;
+    public int date;
+    public int max_date;
+
     @Override
     public final String getName() {
-        return "updateRecentReactions";
+        return "updateEncryptedMessagesRead";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.chat_id = inputSerializedData.readInt32(z);
+        this.max_date = inputSerializedData.readInt32(z);
+        this.date = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1870160884);
+        outputSerializedData.writeInt32(956179895);
+        outputSerializedData.writeInt32(this.chat_id);
+        outputSerializedData.writeInt32(this.max_date);
+        outputSerializedData.writeInt32(this.date);
     }
 }

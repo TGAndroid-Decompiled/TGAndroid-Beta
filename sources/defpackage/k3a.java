@@ -1,21 +1,15 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Intent;
-import android.os.Build;
-import android.os.Bundle;
-import org.telegram.messenger.GoogleVoiceClientService;
-public abstract class k3a extends Activity {
+import java.util.Comparator;
+public final class k3a implements Comparator {
+    public final byte a;
+
+    public k3a(byte b) {
+        this.a = b;
+    }
+
     @Override
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        Intent intent = new Intent(this, GoogleVoiceClientService.class);
-        intent.putExtra("SearchActionVerificationClientExtraIntent", getIntent());
-        if (Build.VERSION.SDK_INT >= 26) {
-            startForegroundService(intent);
-        } else {
-            startService(intent);
-        }
-        finish();
+    public final int compare(java.lang.Object r10, java.lang.Object r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.k3a.compare(java.lang.Object, java.lang.Object):int");
     }
 }

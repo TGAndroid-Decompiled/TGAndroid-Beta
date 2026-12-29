@@ -1,17 +1,8 @@
 package defpackage;
-public final class jl9 implements d8f {
-    public final byte a;
-    public final Object b;
-    public final Object c;
+public interface jl9 {
+    void c();
 
-    public jl9(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-    }
+    void j();
 
-    @Override
-    public final void a(java.lang.Object r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jl9.a(java.lang.Object):void");
-    }
+    void k();
 }

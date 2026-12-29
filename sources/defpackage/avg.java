@@ -1,17 +1,32 @@
 package defpackage;
-public final class avg implements mz7 {
-    public static final avg a = new Object();
 
-    static {
-        fhg.l(emb.q(rag.class, emb.s(emb.q(rag.class, emb.s(emb.q(rag.class, emb.s(emb.q(rag.class, emb.s(emb.q(rag.class, emb.s(emb.q(rag.class, emb.s(emb.q(rag.class, new k9g(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+import java.util.Arrays;
+public final class avg {
+    public final syh a;
+    public final Boolean b;
+    public final f3i c;
+
+    public avg(sbg sbgVar) {
+        this.a = (syh) sbgVar.b;
+        this.b = (Boolean) sbgVar.c;
+        this.c = (f3i) sbgVar.d;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        throw new ClassCastException();
+        if (!(obj instanceof avg)) {
+            return false;
+        }
+        avg avgVar = (avg) obj;
+        if (kxh.a(this.a, avgVar.a) && kxh.a(this.b, avgVar.b) && kxh.a(null, null) && kxh.a(this.c, avgVar.c)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
     }
 }

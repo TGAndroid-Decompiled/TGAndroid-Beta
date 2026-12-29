@@ -4,7 +4,7 @@ import android.graphics.Canvas;
 import android.graphics.RectF;
 import android.view.View;
 import android.view.ViewGroup;
-public abstract class sn0 extends kf9 {
+public abstract class sn0 extends ch9 {
     public int i3;
     public int j3;
     public boolean k3;
@@ -19,7 +19,7 @@ public abstract class sn0 extends kf9 {
         if (getLayoutParams() == null) {
             return;
         }
-        if (fna.f()) {
+        if (apa.f()) {
             this.i3 = I1();
             ((ViewGroup.MarginLayoutParams) getLayoutParams()).topMargin = -this.i3;
             return;

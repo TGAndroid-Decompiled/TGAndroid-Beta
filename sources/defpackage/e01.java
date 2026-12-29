@@ -19,7 +19,7 @@ public final class e01 implements InvocationHandler {
         } catch (InvocationTargetException e) {
             throw e.getTargetException();
         } catch (ReflectiveOperationException e2) {
-            dm9.d("Reflection failed for method ", method, e2);
+            yu9.d("Reflection failed for method ", method, e2);
             return null;
         }
     }

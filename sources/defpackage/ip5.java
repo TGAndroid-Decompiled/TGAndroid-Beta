@@ -1,9 +1,20 @@
 package defpackage;
-public final class ip5 extends w37 {
-    public ol0 I;
+public abstract class ip5 extends qgb {
+    @Override
+    public final void invalidate() {
+        if (hp5.c) {
+            hp5.b.add(this);
+        } else {
+            super.invalidate();
+        }
+    }
 
     @Override
-    public final defpackage.ol0 F() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ip5.F():ol0");
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        if (hp5.c) {
+            hp5.b.add(this);
+        } else {
+            super.invalidate(i, i2, i3, i4);
+        }
     }
 }

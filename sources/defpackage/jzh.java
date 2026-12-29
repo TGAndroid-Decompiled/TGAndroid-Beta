@@ -1,17 +1,18 @@
 package defpackage;
-public final class jzh implements mz7 {
-    public static final jzh a = new Object();
+public final class jzh {
+    public final y6i a;
+    public final yyh b;
+    public final nyh c;
+    public final w2i d;
+    public final l2i e;
+    public final mvg f;
 
-    static {
-        fhg.l(fhg.h(mkg.class, new hig(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public jzh(qq qqVar) {
+        this.a = (y6i) qqVar.a;
+        this.b = (yyh) qqVar.b;
+        this.c = (nyh) qqVar.c;
+        this.d = (w2i) qqVar.d;
+        this.e = (l2i) qqVar.e;
+        this.f = (mvg) qqVar.f;
     }
 }

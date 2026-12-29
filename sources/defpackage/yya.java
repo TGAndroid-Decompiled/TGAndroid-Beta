@@ -1,23 +1,20 @@
 package defpackage;
-
-import android.os.Build;
-public final class yya implements y55, z55 {
-    public final gza a;
-
+public abstract class yya implements mn7 {
     @Override
-    public final int k() {
-        return this.a.U0();
+    public final et4 a() {
+        return null;
     }
 
     @Override
-    public final void q(int i) {
-        gza gzaVar = this.a;
-        iu3 iu3Var = gzaVar.l2;
-        if (Build.VERSION.SDK_INT >= 31 && iu3Var != null) {
-            if (esg.a(i, 4)) {
-                iu3Var.h(gzaVar.Y0.e());
-            }
-            iu3Var.e(gzaVar.q2, gzaVar.b.getWidth(), gzaVar.b.getHeight());
-        }
+    public final byte[] c() {
+        return null;
+    }
+
+    public String toString() {
+        return "SCTE-35 splice command: type=".concat(getClass().getSimpleName());
+    }
+
+    @Override
+    public final void b(a17 a17Var) {
     }
 }

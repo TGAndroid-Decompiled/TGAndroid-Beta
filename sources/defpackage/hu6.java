@@ -1,20 +1,22 @@
 package defpackage;
+public abstract class hu6 extends mj2 {
+    public final long s;
 
-import org.telegram.messenger.MediaController;
-public final class hu6 implements Runnable {
-    public final MediaController a;
-
-    public hu6(MediaController mediaController) {
-        this.a = mediaController;
+    public hu6(i93 i93Var, o93 o93Var, et4 et4Var, int i, Object obj, long j, long j2, long j3, String str) {
+        super(i93Var, o93Var, 1, et4Var, i, obj, j, j2, str);
+        et4Var.getClass();
+        this.s = j3;
     }
 
-    @Override
-    public final void run() {
-        MediaController mediaController = this.a;
-        xa7 xa7Var = mediaController.y0;
-        if (xa7Var == null) {
-            return;
+    public long b() {
+        long j = this.s;
+        if (j == -1) {
+            return -1L;
         }
-        og4.I(xa7Var.K1).e0(mediaController.y0.I0(), true, false);
+        return j + 1;
+    }
+
+    public boolean c() {
+        throw null;
     }
 }

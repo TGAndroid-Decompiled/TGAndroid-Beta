@@ -1,49 +1,82 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-public final class bof extends Drawable {
-    public final Paint a = new Paint(1);
-    private final Path b = new Path();
-    public final RectF c = new RectF();
-    public final float[] d = {nm.M(24.0f), nm.M(24.0f), nm.M(24.0f), nm.M(24.0f), 0.0f, 0.0f, 0.0f, 0.0f};
+import android.app.Activity;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class bof extends FrameLayout {
+    public final gkf a;
+    public aof b;
+    public int c;
+    public final TextView d;
+    public final TextView e;
+    public int f;
 
-    @Override
-    public final void draw(Canvas canvas) {
-        canvas.drawPath(this.b, this.a);
+    public bof(Activity activity, gkf gkfVar) {
+        super(activity);
+        this.a = gkfVar;
+        setWillNotDraw(true);
+        aof aofVar = new aof(activity, gkfVar);
+        this.b = aofVar;
+        addView(aofVar, euh.a(53.5f, 53.5f, 1));
+        TextView textView = new TextView(activity);
+        this.d = textView;
+        textView.setGravity(1);
+        textView.setTextSize(1, 11.0f);
+        textView.setTextColor(-1);
+        textView.setImportantForAccessibility(2);
+        addView(textView, euh.d(-1, -2.0f, 0, 0.0f, 58.0f, 0.0f, 2.0f));
+        TextView textView2 = new TextView(activity);
+        this.e = textView2;
+        textView2.setGravity(1);
+        textView2.setTextSize(1, 11.0f);
+        textView2.setTextColor(-1);
+        textView2.setImportantForAccessibility(2);
+        addView(textView2, euh.d(-1, -2.0f, 0, 0.0f, 58.0f, 0.0f, 2.0f));
+        textView.setVisibility(8);
+        textView2.setVisibility(8);
     }
 
-    @Override
-    public final int getOpacity() {
-        return -3;
+    public final void a(int i) {
+        this.b.a = new ic9(2131623946, i, i, true, null);
+        this.b.b = new ic9(2131623946, i, i, true, null);
+        this.b.b.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
     }
 
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        RectF rectF = this.c;
-        rectF.set(rect);
-        this.b.reset();
-        this.b.addRoundRect(rectF, this.d, Path.Direction.CW);
-        this.a.setShader(new LinearGradient(0.0f, rect.top, 0.0f, rect.bottom, new int[]{-16216082, -12207881}, new float[]{0.15f, 0.53f}, Shader.TileMode.CLAMP));
+    public final void b(int i, int i2, int i3, boolean z) {
+        aof aofVar = new aof(getContext(), this.a);
+        if (i == 2131623963) {
+            ic9 ic9Var = new ic9(i, i2, i2, true, null);
+            aofVar.c = ic9Var;
+            ic9Var.N(aofVar);
+        } else {
+            aofVar.a = new ic9(i, i2, i2, true, null);
+            ic9 ic9Var2 = new ic9(i, i2, i2, true, null);
+            aofVar.b = ic9Var2;
+            ic9Var2.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
+        }
+        aofVar.a(i3, z, false);
+        aofVar.setAlpha(0.0f);
+        aofVar.setOnBtnClickedListener(this.b.y);
+        addView(aofVar, euh.a(53.5f, 53.5f, 1));
+        aof aofVar2 = this.b;
+        this.b = aofVar;
+        aofVar.animate().alpha(1.0f).setDuration(250L).start();
+        aofVar2.animate().alpha(0.0f).setDuration(250L).setListener(new wa8((Object) this, (Object) aofVar2, (byte) 27)).start();
     }
 
-    @Override
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-        invalidateSelf();
+    public final void c(int i) {
+        this.b.a = new ic9(2131624217, i, i, true, null);
+        this.b.b = new ic9(2131624217, i, i, true, null);
+        this.b.b.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
     }
 
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
-        invalidateSelf();
+    public final void d(int r17, boolean r18, boolean r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bof.d(int, boolean, boolean):void");
+    }
+
+    public void setOnBtnClickedListener(znf znfVar) {
+        this.b.setOnBtnClickedListener(znfVar);
     }
 }

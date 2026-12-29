@@ -20,23 +20,23 @@ public final class nl implements Runnable {
         switch (b) {
             case 0:
                 try {
-                    int i = b6f.w0;
+                    int i = t9f.w0;
                     a.v();
-                    if (!nm.r2(false) && !fna.A) {
+                    if (!nm.r2(false) && !apa.A) {
                         String stringExtra = intent.getStringExtra("android.intent.extra.TEXT");
                         if (!TextUtils.isEmpty(stringExtra)) {
                             String stringExtra2 = intent.getStringExtra("com.google.android.voicesearch.extra.RECIPIENT_CONTACT_URI");
                             long parseLong = Long.parseLong(intent.getStringExtra("com.google.android.voicesearch.extra.RECIPIENT_CONTACT_CHAT_ID"));
-                            qzc b2 = gj7.w1(i).b2(Long.valueOf(parseLong));
-                            if (b2 == null && (b2 = xl7.b0(i).k0(parseLong)) != null) {
-                                gj7.w1(i).p4(b2, true, false);
+                            k2d b2 = mk7.w1(i).b2(Long.valueOf(parseLong));
+                            if (b2 == null && (b2 = cn7.c0(i).l0(parseLong)) != null) {
+                                mk7.w1(i).n4(b2, true, false);
                             }
                             if (b2 != null) {
-                                hx2.r(i);
+                                jx2.r(i);
                                 if (stringExtra2 != null) {
-                                    Utilities.h.b(new nw2(stringExtra2, (byte) 0));
+                                    Utilities.h.b(new ow2(stringExtra2, (byte) 0));
                                 }
-                                vfa.B(i).q0(tfa.c(stringExtra, b2.id, null, null, null, true, null, null, null, true, 0, 0, null, false));
+                                oha.B(i).q0(mha.c(stringExtra, b2.id, null, null, null, true, null, null, null, true, 0, 0, null, false));
                                 return;
                             }
                             return;
@@ -45,7 +45,7 @@ public final class nl implements Runnable {
                     }
                     return;
                 } catch (Exception e) {
-                    tg4.g(e, true);
+                    ug4.g(e, true);
                     return;
                 }
             case 1:

@@ -1,4 +1,3 @@
 package defpackage;
-public interface z2a {
-    void a(int i);
+public final class z2a extends a2 {
 }

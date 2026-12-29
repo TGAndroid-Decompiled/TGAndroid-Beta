@@ -23,12 +23,12 @@ public final class fx extends VideoPlayerHolderBase {
             gxVar.n.setAlpha(1.0f);
             TL_iv.pageBlockVideo pageblockvideo = gxVar.P;
             if (pageblockvideo != null) {
-                kp5 kp5Var = gxVar.a;
-                xo6 xo6Var = kp5Var.H;
+                mp5 mp5Var = gxVar.a;
+                sp6 sp6Var = mp5Var.H;
                 long j = pageblockvideo.video_id;
-                hx a = hx.a(kp5Var.x, gxVar);
+                hx a = hx.a(mp5Var.x, gxVar);
                 gxVar.c(a);
-                xo6Var.k(j, a);
+                sp6Var.k(j, a);
             }
         }
     }

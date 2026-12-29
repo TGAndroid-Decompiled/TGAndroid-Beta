@@ -11,24 +11,24 @@ public final class s0 extends ReplacementSpan {
     public static final int d = 0;
     public final byte a = 0;
     public final Paint b = new Paint(1);
-    public final qfe c;
+    public final mie c;
 
     public s0() {
-        qfe qfeVar = new qfe("x50", 13.0f, nm.r1("fonts/num.otf"));
-        this.c = qfeVar;
-        qfeVar.a.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        mie mieVar = new mie("x50", 13.0f, nm.r1("fonts/num.otf"));
+        this.c = mieVar;
+        mieVar.a.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
     }
 
     @Override
     public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
         byte b = this.a;
         Paint paint2 = this.b;
-        qfe qfeVar = this.c;
+        mie mieVar = this.c;
         switch (b) {
             case 0:
                 float f2 = (i3 + i5) / 2.0f;
                 RectF rectF = nm.P;
-                rectF.set(f, f2 - nm.M(7.66f), qfeVar.c + f + nm.M(6.66f), nm.M(7.66f) + f2);
+                rectF.set(f, f2 - nm.M(7.66f), mieVar.c + f + nm.M(6.66f), nm.M(7.66f) + f2);
                 canvas.saveLayerAlpha(rectF, 255, 31);
                 paint2.setColor(paint.getColor());
                 canvas.drawRoundRect(rectF, nm.M(5.0f), nm.M(5.0f), paint2);
@@ -40,11 +40,11 @@ public final class s0 extends ReplacementSpan {
                 float f3 = (i3 + i5) / 2.0f;
                 RectF rectF2 = nm.P;
                 float f4 = O / 2.0f;
-                rectF2.set(f, f3 - f4, ((int) (qfeVar.c + nm.M(10.0f))) + f, f4 + f3);
-                int i6 = aje.t6;
-                paint2.setColor(aje.q1(0.15f, aje.v0(null, i6, false)));
+                rectF2.set(f, f3 - f4, ((int) (mieVar.c + nm.M(10.0f))) + f, f4 + f3);
+                int i6 = yle.t6;
+                paint2.setColor(yle.q1(0.15f, yle.v0(null, i6, false)));
                 canvas.drawRoundRect(rectF2, nm.M(4.0f), nm.M(4.0f), paint2);
-                int v0 = aje.v0(null, i6, false);
+                int v0 = yle.v0(null, i6, false);
                 float i7 = Utilities.i((paint.getAlpha() << 1) / 255.0f, 1.0f, 0.0f);
                 this.c.c(f + nm.M(5.0f), f3, i7, v0, canvas);
                 return;
@@ -69,6 +69,6 @@ public final class s0 extends ReplacementSpan {
     }
 
     public s0(int i) {
-        this.c = new qfe(ki6.G(i, "BusinessRepliesMore", new Object[0]), 9.33f, nm.o());
+        this.c = new mie(fj6.G(i, "BusinessRepliesMore", new Object[0]), 9.33f, nm.o());
     }
 }

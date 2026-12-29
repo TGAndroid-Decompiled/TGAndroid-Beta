@@ -4,37 +4,36 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 public final class c9e extends TLMethod {
-    public b9c bot;
-    public boolean fallback;
     private int flags;
-    public e6c id;
+    public sbc user_id;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return vgd.a(inputSerializedData, i, z);
+        return Vector.TLDeserialize(inputSerializedData, i, z, new akd((byte) 24));
     }
 
     @Override
     public final String getName() {
-        return "photos.updateProfilePhoto";
+        return "payments.getStarsGiftOptions";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(166207545);
-        boolean z = true;
-        int flag = TLObject.setFlag(this.flags, 1, this.fallback);
-        this.flags = flag;
-        if (this.bot == null) {
+        boolean z;
+        outputSerializedData.writeInt32(-741774392);
+        int i = this.flags;
+        if (this.user_id != null) {
+            z = true;
+        } else {
             z = false;
         }
-        int flag2 = TLObject.setFlag(flag, 2, z);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.bot.serializeToStream(outputSerializedData);
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.user_id.serializeToStream(outputSerializedData);
         }
-        this.id.serializeToStream(outputSerializedData);
     }
 }

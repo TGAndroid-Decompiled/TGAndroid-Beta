@@ -55,7 +55,7 @@ public final class ua implements Comparator {
             case 6:
                 return ((df0) obj2).b - ((df0) obj).b;
             case 7:
-                return Integer.compare(((dt4) obj2).k, ((dt4) obj).k);
+                return Integer.compare(((et4) obj2).k, ((et4) obj).k);
             case 8:
                 wi0 wi0Var = (wi0) obj;
                 wi0 wi0Var2 = (wi0) obj2;
@@ -67,11 +67,11 @@ public final class ua implements Comparator {
             case 9:
                 return ((String) obj).compareTo((String) obj2);
             case 10:
-                return Integer.compare(((l11) obj2).b, ((l11) obj).b);
+                return Integer.compare(((m11) obj2).b, ((m11) obj).b);
             case 11:
-                return Long.compare(((r71) obj).c, ((r71) obj2).c);
+                return Long.compare(((s71) obj).c, ((s71) obj2).c);
             case 12:
-                int i8 = (((l81) obj2).c > ((l81) obj).c ? 1 : (((l81) obj2).c == ((l81) obj).c ? 0 : -1));
+                int i8 = (((m81) obj2).c > ((m81) obj).c ? 1 : (((m81) obj2).c == ((m81) obj).c ? 0 : -1));
                 if (i8 > 0) {
                     return 1;
                 }
@@ -80,9 +80,9 @@ public final class ua implements Comparator {
                 }
                 return -1;
             case 13:
-                return Long.compare(((n81) obj2).g, ((n81) obj).g);
+                return Long.compare(((o81) obj2).g, ((o81) obj).g);
             case 14:
-                int i9 = (((v81) obj2).c > ((v81) obj).c ? 1 : (((v81) obj2).c == ((v81) obj).c ? 0 : -1));
+                int i9 = (((w81) obj2).c > ((w81) obj).c ? 1 : (((w81) obj2).c == ((w81) obj).c ? 0 : -1));
                 if (i9 > 0) {
                     return 1;
                 }
@@ -91,31 +91,31 @@ public final class ua implements Comparator {
                 }
                 return -1;
             case 15:
-                return Integer.compare(((ab1) obj2).b, ((ab1) obj).b);
+                return Integer.compare(((bb1) obj2).b, ((bb1) obj).b);
             case 16:
-                return Integer.compare(((ab1) obj).c, ((ab1) obj2).c);
+                return Integer.compare(((bb1) obj).c, ((bb1) obj2).c);
             case 17:
                 lambda$initCamera$0 = CameraController.lambda$initCamera$0((Size) obj, (Size) obj2);
                 return lambda$initCamera$0;
             case 18:
-                return Integer.compare(((mf1) obj2).b, ((mf1) obj).b);
+                return Integer.compare(((nf1) obj2).b, ((nf1) obj).b);
             case 19:
                 return ((Integer) obj2).compareTo((Integer) obj);
             case 20:
-                return ((xa7) obj).j1() - ((xa7) obj2).j1();
+                return ((dc7) obj).j1() - ((dc7) obj2).j1();
             case 21:
-                return ((xa7) obj2).j1() - ((xa7) obj).j1();
+                return ((dc7) obj2).j1() - ((dc7) obj).j1();
             case 22:
-                return ((xa7) obj2).j1() - ((xa7) obj).j1();
+                return ((dc7) obj2).j1() - ((dc7) obj).j1();
             case 23:
-                return ((kg9) obj2).a.getTop() - ((kg9) obj).a.getTop();
+                return ((ci9) obj2).a.getTop() - ((ci9) obj).a.getTop();
             case 24:
-                md2 md2Var = (md2) obj;
-                md2 md2Var2 = (md2) obj2;
-                float f = md2Var.e;
-                float f2 = md2Var2.e;
+                nd2 nd2Var = (nd2) obj;
+                nd2 nd2Var2 = (nd2) obj2;
+                float f = nd2Var.e;
+                float f2 = nd2Var2.e;
                 if (f <= f2) {
-                    if (f < f2 || (i3 = md2Var.d) > (i4 = md2Var2.d)) {
+                    if (f < f2 || (i3 = nd2Var.d) > (i4 = nd2Var2.d)) {
                         return 1;
                     }
                     if (i3 >= i4) {
@@ -124,12 +124,12 @@ public final class ua implements Comparator {
                 }
                 return -1;
             case 25:
-                return nm.A(((mvc) obj).version, ((mvc) obj2).version);
+                return nm.A(((fyc) obj).version, ((fyc) obj2).version);
             case 26:
                 TLObject tLObject = (TLObject) obj;
                 TLObject tLObject2 = (TLObject) obj2;
-                int s0 = uh2.s0(tLObject);
-                int s02 = uh2.s0(tLObject2);
+                int s0 = vh2.s0(tLObject);
+                int s02 = vh2.s0(tLObject2);
                 if (s0 > s02) {
                     return 1;
                 }
@@ -139,10 +139,10 @@ public final class ua implements Comparator {
                 if (!(tLObject instanceof TLRPC.ChannelParticipant) || !(tLObject2 instanceof TLRPC.ChannelParticipant)) {
                     return 0;
                 }
-                return (int) (xa7.G1(((TLRPC.ChannelParticipant) tLObject).peer) - xa7.G1(((TLRPC.ChannelParticipant) tLObject2).peer));
+                return (int) (dc7.G1(((TLRPC.ChannelParticipant) tLObject).peer) - dc7.G1(((TLRPC.ChannelParticipant) tLObject2).peer));
             case 27:
-                int s03 = uh2.s0((TLObject) obj);
-                int s04 = uh2.s0((TLObject) obj2);
+                int s03 = vh2.s0((TLObject) obj);
+                int s04 = vh2.s0((TLObject) obj2);
                 if (s03 > s04) {
                     return 1;
                 }
@@ -151,7 +151,7 @@ public final class ua implements Comparator {
                 }
                 return -1;
             case 28:
-                int i10 = (((rxb) obj).user_id > ((rxb) obj2).user_id ? 1 : (((rxb) obj).user_id == ((rxb) obj2).user_id ? 0 : -1));
+                int i10 = (((zzb) obj).user_id > ((zzb) obj2).user_id ? 1 : (((zzb) obj).user_id == ((zzb) obj2).user_id ? 0 : -1));
                 if (i10 > 0) {
                     return 1;
                 }

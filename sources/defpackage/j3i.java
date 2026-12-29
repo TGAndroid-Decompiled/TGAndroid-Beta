@@ -1,21 +1,17 @@
 package defpackage;
+public final class j3i implements s08 {
+    public static final j3i a = new Object();
 
-import android.os.Bundle;
-import j$.util.DesugarCollections;
-import java.util.HashMap;
-import java.util.Map;
-public abstract class j3i {
-    public static Map a(String str, Bundle bundle) {
-        Map map = (Map) bundle.getSerializable(str);
-        if (map == null) {
-            return c9h.n;
+    static {
+        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
         }
-        HashMap hashMap = new HashMap();
-        for (Map.Entry entry : map.entrySet()) {
-            if (entry != null && entry.getKey() != null && entry.getValue() != null) {
-                hashMap.put((Integer) entry.getKey(), (Integer) entry.getValue());
-            }
-        }
-        return DesugarCollections.unmodifiableMap(hashMap);
+        throw new ClassCastException();
     }
 }

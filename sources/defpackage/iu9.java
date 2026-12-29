@@ -1,11 +1,3 @@
 package defpackage;
-
-import java.io.Serializable;
-public final class iu9 {
-    public int a;
-    public long b;
-    public Object c;
-    public Serializable d;
-    public Object e;
-    public Object f;
+public final class iu9 extends pu9 {
 }

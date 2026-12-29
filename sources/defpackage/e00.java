@@ -10,7 +10,7 @@ public final class e00 implements Map.Entry, Cloneable {
         try {
             return (e00) super.clone();
         } catch (CloneNotSupportedException e) {
-            wte.l(e);
+            cze.i(e);
             return null;
         }
     }

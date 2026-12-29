@@ -18,14 +18,14 @@ public final class mi implements re {
         Context context = this.b;
         switch (b) {
             case 0:
-                e21.u(context, y21.g);
+                f21.u(context, z21.g);
                 return;
             case 1:
                 try {
                     context.startActivity(new Intent("android.settings.MANAGE_UNKNOWN_APP_SOURCES", Uri.parse("package:" + context.getPackageName())));
                     return;
                 } catch (Exception e) {
-                    tg4.g(e, true);
+                    ug4.g(e, true);
                     return;
                 }
             case 2:

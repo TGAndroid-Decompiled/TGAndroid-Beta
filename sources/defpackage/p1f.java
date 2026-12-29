@@ -1,8 +1,22 @@
 package defpackage;
-public interface p1f {
-    void a(int i, z68 z68Var);
+public final class p1f implements d66, c66 {
+    public final String a;
+    public final String b;
+    public final nbf c;
 
-    void f(aoe aoeVar, yb4 yb4Var, o1f o1fVar);
+    public p1f(nbf nbfVar, String str, String str2) {
+        this.a = str;
+        this.b = str2;
+        this.c = nbfVar;
+    }
 
-    void g();
+    @Override
+    public final void a(String str) {
+        h2f.z0(this.a, str, this.b, this.c);
+    }
+
+    @Override
+    public final void l(Exception exc) {
+        h2f.z0(this.a, "en", this.b, this.c);
+    }
 }

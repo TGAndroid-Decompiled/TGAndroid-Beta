@@ -2,34 +2,27 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class qpd extends TLMethod {
-    public b9c bot;
-    public byte[] data;
-    public t2d query_type;
+    public boolean active;
+    public String username;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (-1783156701 != i) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
-        }
-        return (nad) TLObject.TLdeserialize("messages.botWidgetQueryAnswer", tLObject, inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override
     public final String getName() {
-        return "bots.getProfileWidgetQueryAnswer";
+        return "account.toggleUsername";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2055962508);
-        this.bot.serializeToStream(outputSerializedData);
-        this.query_type.serializeToStream(outputSerializedData);
-        outputSerializedData.writeByteArray(this.data);
+        outputSerializedData.writeInt32(1490465654);
+        outputSerializedData.writeString(this.username);
+        outputSerializedData.writeBool(this.active);
     }
 }

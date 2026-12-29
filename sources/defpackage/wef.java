@@ -1,54 +1,67 @@
 package defpackage;
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class wef extends ViewOutlineProvider {
-    public final boolean a;
-    public final int b;
-    public final boolean c;
-    public final boolean d;
-    public final boolean e;
+import android.content.Context;
+import android.os.Build;
+import android.view.Surface;
+public final class wef {
+    public final Context a;
+    public boolean b;
+    public tef c;
+    public boolean d;
+    public Surface e;
+    public float f;
+    public float g;
+    public float h = 1.0f;
+    public int i = 0;
+    public long j;
+    public long k;
+    public long l;
+    public long m;
+    public long n;
+    public long o;
+    public long p;
+    public long q;
 
-    public wef(int i, boolean z, boolean z2, boolean z3, boolean z4) {
-        this.a = z;
-        this.b = i;
-        this.c = z2;
-        this.d = z3;
-        this.e = z4;
+    public wef(Context context) {
+        this.a = context;
     }
 
-    @Override
-    public final void getOutline(View view, Outline outline) {
-        int i;
-        int i2;
-        int i3;
-        int width = view.getWidth();
-        int height = view.getHeight();
-        boolean z = this.a;
-        int i4 = 0;
-        int i5 = this.b;
-        if (z) {
-            i = 0;
-        } else {
-            i = i5;
+    public final void a() {
+        Surface surface;
+        if (Build.VERSION.SDK_INT >= 30 && (surface = this.e) != null && this.i != Integer.MIN_VALUE && this.g != 0.0f && surface.isValid()) {
+            this.g = 0.0f;
+            tta.x(this.e, 0.0f);
         }
-        int i6 = -i;
-        if (this.c) {
-            i2 = 0;
-        } else {
-            i2 = i5;
+    }
+
+    public final void b() {
+        this.o = -1L;
+        this.l = -1L;
+        this.n = -9223372036854775807L;
+        this.j = 0L;
+        this.k = 0L;
+    }
+
+    public final void c(boolean z) {
+        Surface surface;
+        float f;
+        if (Build.VERSION.SDK_INT >= 30 && (surface = this.e) != null && this.i != Integer.MIN_VALUE && surface.isValid()) {
+            if (this.d) {
+                float f2 = this.f;
+                if (f2 != -1.0f) {
+                    f = f2 * this.h;
+                    if (!z || this.g != f) {
+                        this.g = f;
+                        tta.x(this.e, f);
+                    }
+                    return;
+                }
+            }
+            f = 0.0f;
+            if (!z) {
+            }
+            this.g = f;
+            tta.x(this.e, f);
         }
-        int i7 = -i2;
-        if (this.d) {
-            i3 = 0;
-        } else {
-            i3 = i5;
-        }
-        int i8 = width + i3;
-        if (!this.e) {
-            i4 = i5;
-        }
-        outline.setRoundRect(i6, i7, i8, height + i4, i5);
     }
 }

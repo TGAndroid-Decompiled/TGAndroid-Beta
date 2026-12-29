@@ -1,30 +1,39 @@
 package defpackage;
-public final class tt7 {
-    public final long a;
-    public final bpc b;
-    public final String c;
-    public final String d;
-    public final String e;
-    public final String f;
-    public final String g;
-    public final String h;
-    public String i;
-    public boolean j;
-    public boolean k;
 
-    public tt7(bpc bpcVar) {
-        long j = eeg.b;
-        eeg.b = 1 + j;
-        this.a = j;
-        this.b = bpcVar;
-        String str = bpcVar.title;
-        this.c = str == null ? "" : str;
-        String str2 = bpcVar.message;
-        this.d = str2 == null ? "" : str2;
-        String str3 = bpcVar.button_text;
-        this.e = str3 != null ? str3 : "";
-        this.f = bpcVar.url;
-        this.g = bpcVar.sponsor_info;
-        this.h = bpcVar.additional_info;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public final class tt7 extends ow5 {
+    public static final Pattern e = Pattern.compile(" *$");
+
+    @Override
+    public final rq6 b() {
+        int i;
+        this.d++;
+        rq6 rq6Var = (rq6) this.b.d;
+        if (rq6Var instanceof nie) {
+            nie nieVar = (nie) rq6Var;
+            if (nieVar.g.endsWith(" ")) {
+                String str = nieVar.g;
+                Matcher matcher = e.matcher(str);
+                if (matcher.find()) {
+                    i = matcher.end() - matcher.start();
+                } else {
+                    i = 0;
+                }
+                if (i > 0) {
+                    nieVar.g = eu2.n(i, 0, str);
+                }
+                if (i >= 2) {
+                    return new v54((byte) 1);
+                }
+                return new v54((byte) 2);
+            }
+        }
+        return new v54((byte) 2);
+    }
+
+    @Override
+    public final char c() {
+        return '\n';
     }
 }

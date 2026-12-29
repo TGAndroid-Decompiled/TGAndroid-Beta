@@ -4,28 +4,28 @@ import org.telegram.tgnet.ConnectionsManager;
 public final class gg implements Runnable {
     public final byte a;
     public final int b;
-    public final ezc c;
+    public final y1d c;
 
-    public gg(int i, ezc ezcVar, byte b) {
+    public gg(int i, y1d y1dVar, byte b) {
         this.a = b;
         this.b = i;
-        this.c = ezcVar;
+        this.c = y1dVar;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        ezc ezcVar = this.c;
+        y1d y1dVar = this.c;
         int i = this.b;
         switch (b) {
             case 0:
-                gj7.w1(i).f4(ezcVar, false);
+                mk7.w1(i).d4(y1dVar, false);
                 return;
             case 1:
-                ConnectionsManager.lambda$onUnparsedMessageReceived$11(i, ezcVar);
+                ConnectionsManager.lambda$onUnparsedMessageReceived$11(i, y1dVar);
                 return;
             default:
-                gj7.w1(i).f4(ezcVar, false);
+                mk7.w1(i).d4(y1dVar, false);
                 return;
         }
     }

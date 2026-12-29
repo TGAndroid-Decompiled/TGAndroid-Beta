@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.content.Context;
-public final class i50 implements iw3 {
+public final class i50 implements jw3 {
     public int a;
 
     @Override

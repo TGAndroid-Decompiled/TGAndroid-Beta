@@ -1,17 +1,16 @@
 package defpackage;
+public final class s37 implements Runnable {
+    public final byte a;
+    public final t37 b;
 
-import android.media.MediaDescription;
-import android.media.session.MediaSession;
-public abstract class s37 {
-    public static MediaSession.QueueItem a(MediaDescription mediaDescription, long j) {
-        return new MediaSession.QueueItem(mediaDescription, j);
+    public s37(t37 t37Var, byte b) {
+        this.a = b;
+        this.b = t37Var;
     }
 
-    public static MediaDescription b(MediaSession.QueueItem queueItem) {
-        return queueItem.getDescription();
-    }
-
-    public static long c(MediaSession.QueueItem queueItem) {
-        return queueItem.getQueueId();
+    @Override
+    public final void run() {
+        byte b = this.a;
+        this.b.b();
     }
 }

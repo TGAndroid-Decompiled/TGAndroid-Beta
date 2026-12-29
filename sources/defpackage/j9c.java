@@ -2,25 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class j9c extends i9c {
-    public long access_hash;
-    public long id;
+public final class j9c extends h9c {
+    public int shortcut_id;
 
     @Override
     public final String getName() {
-        return "inputWallPaper";
+        return "inputQuickReplyShortcutId";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.id = inputSerializedData.readInt64(z);
-        this.access_hash = inputSerializedData.readInt64(z);
+        this.shortcut_id = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-433014407);
-        outputSerializedData.writeInt64(this.id);
-        outputSerializedData.writeInt64(this.access_hash);
+        outputSerializedData.writeInt32(18418929);
+        outputSerializedData.writeInt32(this.shortcut_id);
     }
 }

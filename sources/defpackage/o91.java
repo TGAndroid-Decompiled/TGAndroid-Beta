@@ -1,16 +1,12 @@
 package defpackage;
+public final class o91 {
+    public final String a;
+    public final byte b;
+    public final c91 c;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-public final class o91 extends FrameLayout {
-    public final kf9 a;
-
-    public o91(kf9 kf9Var, Context context) {
-        super(context);
-        this.a = kf9Var;
-        setClipChildren(false);
-        setClipToPadding(false);
-        setLayoutParams(new FrameLayout.LayoutParams(-1, -1));
-        addView(kf9Var, new FrameLayout.LayoutParams(-1, -1));
+    public o91(String str, int i, c91 c91Var) {
+        this.a = str;
+        this.b = i;
+        this.c = c91Var;
     }
 }

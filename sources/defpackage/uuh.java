@@ -1,18 +1,17 @@
 package defpackage;
-public enum uuh implements emg {
-    TYPE_UNKNOWN(0),
-    TYPE_THIN(1),
-    TYPE_THICK(2),
-    TYPE_GMV(3);
-    
-    public final byte a;
+public final class uuh implements s08 {
+    public static final uuh a = new Object();
 
-    uuh(int i) {
-        this.a = i;
+    static {
+        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)), 3)));
     }
 
     @Override
-    public final int zza() {
-        return this.a;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

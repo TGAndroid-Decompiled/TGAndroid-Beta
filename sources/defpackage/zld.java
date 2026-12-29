@@ -1,36 +1,30 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class zld extends TLMethod {
-    public String slug;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (-1708937439 != i) {
-            tLObject = null;
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.entities = new ArrayList<>();
-            tLObject2.chats = new ArrayList<>();
-            tLObject2.users = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (z3d) TLObject.TLdeserialize("account.resolvedBusinessChatLinks", tLObject, inputSerializedData, i, z);
-    }
+public final class zld extends TLObject {
+    public String domain;
+    public int expires;
+    public String payload;
 
     @Override
     public final String getName() {
-        return "account.resolveBusinessChatLink";
+        return "wallet.proofChallenge";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.payload = inputSerializedData.readString(z);
+        this.expires = inputSerializedData.readInt32(z);
+        this.domain = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1418913262);
-        outputSerializedData.writeString(this.slug);
+        outputSerializedData.writeInt32(-1713105145);
+        outputSerializedData.writeString(this.payload);
+        outputSerializedData.writeInt32(this.expires);
+        outputSerializedData.writeString(this.domain);
     }
 }

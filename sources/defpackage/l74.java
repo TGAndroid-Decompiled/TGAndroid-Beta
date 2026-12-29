@@ -1,30 +1,53 @@
 package defpackage;
-public interface l74 {
-    void A(n74 n74Var);
 
-    void B(boolean z);
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class l74 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final o74 b;
 
-    void C();
+    public l74(o74 o74Var, byte b) {
+        this.a = b;
+        this.b = o74Var;
+    }
 
-    void d(boolean z);
-
-    void e(boolean z);
-
-    void f();
-
-    void g();
-
-    boolean i(n74 n74Var);
-
-    void j(boolean z);
-
-    boolean o();
-
-    boolean p();
-
-    void u(float f, float f2, float[] fArr);
-
-    int[] v(n74 n74Var);
-
-    void x();
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        o74 o74Var = this.b;
+        switch (b) {
+            case 0:
+                if (animator == o74Var.f0) {
+                    o74Var.f0 = null;
+                    return;
+                }
+                return;
+            case 1:
+                if (animator == o74Var.g0) {
+                    o74Var.g0 = null;
+                    return;
+                }
+                return;
+            case 2:
+                if (animator == o74Var.U) {
+                    o74Var.U = null;
+                    o74Var.T = 0.0f;
+                    return;
+                }
+                return;
+            case 3:
+                if (animator == o74Var.V) {
+                    o74Var.V = null;
+                    return;
+                }
+                return;
+            default:
+                if (!o74Var.q0) {
+                    nm.F2(o74Var.M);
+                    o74Var.M = null;
+                    return;
+                }
+                return;
+        }
+    }
 }

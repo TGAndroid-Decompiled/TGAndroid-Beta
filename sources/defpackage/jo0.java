@@ -6,8 +6,8 @@ import java.util.List;
 import org.telegram.tgnet.TLObject;
 public final class jo0 extends la {
     public CharSequence c;
-    public p5c d;
-    public tub e;
+    public g8c d;
+    public bxb e;
     public Object f;
     public boolean g;
     public long h;
@@ -17,9 +17,9 @@ public final class jo0 extends la {
     public byte l;
     public TLObject m;
 
-    public static jo0 b(int i, tub tubVar, boolean z) {
+    public static jo0 b(int i, bxb bxbVar, boolean z) {
         ?? laVar = new la(9, false);
-        laVar.e = tubVar;
+        laVar.e = bxbVar;
         laVar.d = null;
         laVar.g = z;
         laVar.i = i;
@@ -33,11 +33,11 @@ public final class jo0 extends la {
         return laVar;
     }
 
-    public static jo0 d(mqc mqcVar, int i, long j, boolean z, boolean z2) {
+    public static jo0 d(etc etcVar, int i, long j, boolean z, boolean z2) {
         ?? laVar = new la(17, z);
         laVar.i = i;
         laVar.h = j;
-        laVar.m = mqcVar;
+        laVar.m = etcVar;
         laVar.g = z2;
         return laVar;
     }

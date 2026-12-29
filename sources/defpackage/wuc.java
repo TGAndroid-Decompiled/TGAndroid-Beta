@@ -3,65 +3,59 @@ package defpackage;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class wuc extends zsc {
-    public boolean closed;
-    public int flags;
-    public boolean hidden;
-    public long icon_emoji_id;
-    public cic peer;
-    public String title;
-    public int topic_id;
+import org.telegram.tgnet.Vector;
+public class wuc extends vuc {
+    int flags;
 
     @Override
     public final String getName() {
-        return "updateEditForumTopic";
+        return "storyViews";
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.peer = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.topic_id = inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.title = inputSerializedData.readString(z);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.icon_emoji_id = inputSerializedData.readInt64(z);
-        }
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.has_viewers = TLObject.hasFlag(readInt32, 2);
+        this.views_count = inputSerializedData.readInt32(z);
         if (TLObject.hasFlag(this.flags, 4)) {
-            this.closed = inputSerializedData.readBool(z);
+            this.forwards_count = inputSerializedData.readInt32(z);
         }
         if (TLObject.hasFlag(this.flags, 8)) {
-            this.hidden = inputSerializedData.readBool(z);
+            this.reactions = Vector.deserialize(inputSerializedData, new nfe((byte) 19), z);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.reactions_count = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.top_reactors = Vector.deserialize(inputSerializedData, new xrb((byte) 19), z);
+        }
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.recent_viewers = Vector.deserializeLong(inputSerializedData, z);
         }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(593913436);
-        int i = this.flags;
-        if (this.title != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 1, z);
+        outputSerializedData.writeInt32(526971393);
+        int flag = TLObject.setFlag(this.flags, 2, this.has_viewers);
         this.flags = flag;
         outputSerializedData.writeInt32(flag);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.topic_id);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.title);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeInt64(this.icon_emoji_id);
-        }
+        outputSerializedData.writeInt32(this.views_count);
         if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeBool(this.closed);
+            outputSerializedData.writeInt32(this.forwards_count);
         }
         if (TLObject.hasFlag(this.flags, 8)) {
-            outputSerializedData.writeBool(this.hidden);
+            Vector.serialize(outputSerializedData, this.reactions);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            outputSerializedData.writeInt32(this.reactions_count);
+        }
+        if (TLObject.hasFlag(this.flags, 32)) {
+            Vector.serialize(outputSerializedData, this.top_reactors);
+        }
+        if (TLObject.hasFlag(this.flags, 1)) {
+            Vector.serializeLong(outputSerializedData, this.recent_viewers);
         }
     }
 }

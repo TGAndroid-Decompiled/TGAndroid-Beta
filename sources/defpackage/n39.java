@@ -1,15 +1,17 @@
 package defpackage;
-public final class n39 implements re {
-    public final r39 a;
-    public final String b;
 
-    public n39(r39 r39Var, String str) {
-        this.a = r39Var;
-        this.b = str;
+import android.graphics.Bitmap;
+import org.telegram.tgnet.TLRPC;
+public final class n39 {
+    public static final int[][] c = {new int[]{0, 64}, new int[]{66, 32}, new int[]{100, 16}};
+    public final cn a;
+    public Bitmap b;
+
+    public n39(int i, TLRPC.Document document) {
+        this.a = cn.l(i, 13, document);
     }
 
-    @Override
-    public final void u(ze zeVar, int i) {
-        this.a.u0(this.b);
+    public final android.graphics.Bitmap a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.n39.a():android.graphics.Bitmap");
     }
 }

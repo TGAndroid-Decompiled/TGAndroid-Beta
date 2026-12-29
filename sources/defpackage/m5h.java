@@ -1,79 +1,17 @@
 package defpackage;
+public final class m5h implements s08 {
+    public static final m5h a = new Object();
 
-import java.util.ListIterator;
-public final class m5h extends b5f implements ListIterator {
-    public final int b;
-    public int c;
-    public final y5h d;
-
-    public m5h(y5h y5hVar, int i) {
-        super((byte) 12);
-        int size = y5hVar.size();
-        t5i.b(i, size);
-        this.b = size;
-        this.c = i;
-        this.d = y5hVar;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
+    static {
+        zkg.l(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, new cpg(1)), 2)), 3)));
     }
 
     @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
-        }
-        ua5.n();
-        return null;
-    }
-
-    @Override
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        ua5.n();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+        throw new ClassCastException();
     }
 }

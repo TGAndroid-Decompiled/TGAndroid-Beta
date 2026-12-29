@@ -1,51 +1,57 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-public final class js9 extends bs9 {
-    public final Paint c0;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.HorizontalScrollView;
+public final class js9 extends HorizontalScrollView {
+    public final byte a;
+    public final FrameLayout b;
 
-    public js9(ft9 ft9Var, Rect rect, int i) {
-        super(ft9Var, rect, i);
-        this.c0 = new Paint(1);
+    public js9(FrameLayout frameLayout, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = frameLayout;
     }
 
     @Override
-    public final int J() {
-        Rect rect = this.b;
-        return nm.M(12.0f) + rect.top + rect.bottom;
-    }
-
-    @Override
-    public final int L() {
-        return nm.M(32.0f);
-    }
-
-    @Override
-    public final void X(Canvas canvas) {
-        int i;
-        ft9 ft9Var = this.a;
-        int i2 = ft9Var.C;
-        int i3 = ft9Var.S;
-        int i4 = i2 + i3 + ft9Var.T;
-        Rect rect = this.b;
-        int i5 = rect.left;
-        int i6 = (i4 - i5) - rect.right;
-        int i7 = i6 / 2;
-        float f = (((i6 - i7) / 2.0f) - i3) + i5;
-        float M = (nm.M(12.0f) - nm.M(1.0f)) / 2.0f;
-        if (ft9Var.D()) {
-            i = aje.fl;
-        } else {
-            i = aje.el;
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                int mode = View.MeasureSpec.getMode(i);
+                if (mode == 1073741824) {
+                    super.onMeasure(i, i2);
+                    return;
+                }
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 0), i2);
+                int measuredWidth = getMeasuredWidth();
+                int i3 = ((ks9) this.b).O;
+                if (mode == Integer.MIN_VALUE) {
+                    i3 = Math.min(i3, View.MeasureSpec.getSize(i));
+                }
+                setMeasuredDimension(Math.min(measuredWidth, i3), getMeasuredHeight());
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
         }
-        int u0 = aje.u0(i, ft9Var.D);
-        Paint paint = this.c0;
-        paint.setColor(u0);
-        RectF rectF = nm.P;
-        rectF.set(f, M, i7 + f, nm.M(1.0f) + M);
-        canvas.drawRoundRect(rectF, nm.M(0.5f), nm.M(0.5f), paint);
+    }
+
+    @Override
+    public final void onScrollChanged(int i, int i2, int i3, int i4) {
+        yje textSelectionHelper;
+        switch (this.a) {
+            case 1:
+                super.onScrollChanged(i, i2, i3, i4);
+                nr9 nr9Var = ((ov9) this.b).I;
+                if (nr9Var != null && (textSelectionHelper = nr9Var.a.getTextSelectionHelper()) != null && textSelectionHelper.w()) {
+                    textSelectionHelper.v();
+                }
+                invalidate();
+                return;
+            default:
+                super.onScrollChanged(i, i2, i3, i4);
+                return;
+        }
     }
 }

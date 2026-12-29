@@ -13,12 +13,12 @@ public final class kv0 implements re {
     public final Object e;
     public final Object f;
 
-    public kv0(long j, d8f d8fVar, int i, long j2, r18 r18Var) {
+    public kv0(long j, ubf ubfVar, int i, long j2, j38 j38Var) {
         this.b = j;
-        this.e = d8fVar;
+        this.e = ubfVar;
         this.c = i;
         this.d = j2;
-        this.f = r18Var;
+        this.f = j38Var;
     }
 
     @Override
@@ -35,41 +35,41 @@ public final class kv0 implements re {
                     ?? tLMethod = new TLMethod();
                     tLMethod.enabled = false;
                     int i2 = this.c;
-                    tLMethod.bot = gj7.w1(i2).s1(this.b);
-                    tLMethod.peer = gj7.w1(i2).n1(this.d);
+                    tLMethod.bot = mk7.w1(i2).s1(this.b);
+                    tLMethod.peer = mk7.w1(i2).n1(this.d);
                     ConnectionsManager.getInstance(i2).sendRequest(tLMethod, new wm(zArr, hv0Var, (byte) 7));
                     return;
                 }
                 return;
             default:
-                final d8f d8fVar = (d8f) obj2;
-                final r18 r18Var = (r18) obj;
+                final ubf ubfVar = (ubf) obj2;
+                final j38 j38Var = (j38) obj;
                 final e T = LaunchActivity.T();
                 if (T != null) {
                     final TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
                     final long j = this.b;
                     final int i3 = this.c;
                     final long j2 = this.d;
-                    g2f g2fVar = new g2f() {
+                    y5f y5fVar = new y5f() {
                         @Override
-                        public final void f(y2c y2cVar) {
-                            d8f d8fVar2 = d8fVar;
+                        public final void f(p5c p5cVar) {
+                            ubf ubfVar2 = ubfVar;
                             int i4 = i3;
                             long j3 = j2;
                             e eVar = e.this;
-                            v00 v00Var = new v00(d8fVar2, i4, j3, eVar, r18Var, (byte) 4);
+                            v00 v00Var = new v00(ubfVar2, i4, j3, eVar, j38Var, (byte) 4);
                             int currentAccount = eVar.getCurrentAccount();
-                            boolean[] zArr2 = k95.a;
+                            boolean[] zArr2 = l95.a;
                             if (zArr2[currentAccount]) {
                                 return;
                             }
                             zArr2[currentAccount] = true;
-                            k95.b(eVar, j, y2cVar, twoStepVerificationActivity, null, v00Var);
+                            l95.b(eVar, j, p5cVar, twoStepVerificationActivity, null, v00Var);
                         }
                     };
                     twoStepVerificationActivity.c0 = (byte) 1;
-                    twoStepVerificationActivity.e0 = g2fVar;
-                    twoStepVerificationActivity.F0(new c95(T, twoStepVerificationActivity, (byte) 1));
+                    twoStepVerificationActivity.e0 = y5fVar;
+                    twoStepVerificationActivity.F0(new d95(T, twoStepVerificationActivity, (byte) 1));
                     return;
                 }
                 return;

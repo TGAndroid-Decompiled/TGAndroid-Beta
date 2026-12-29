@@ -1,17 +1,14 @@
 package defpackage;
-public final class yeh implements mz7 {
-    public static final yeh a = new Object();
 
-    static {
-        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+public abstract class yeh {
+    public static List a(List list) {
+        if (list == null) {
+            return Collections.EMPTY_LIST;
         }
-        throw new ClassCastException();
+        return DesugarCollections.unmodifiableList(new ArrayList(list));
     }
 }

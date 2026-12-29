@@ -23,13 +23,13 @@ public final class sx extends URLSpan {
             case 0:
                 l lVar = txVar.c;
                 String url = getURL();
-                ld6 ld6Var = lVar.b;
+                pd6 pd6Var = lVar.b;
                 kx kxVar = lVar.d;
                 HashSet hashSet = l.g1;
-                if (ld6Var == null) {
+                if (pd6Var == null) {
                     evVar = null;
                 } else {
-                    evVar = new ev(lVar, kxVar, ld6Var);
+                    evVar = new ev(lVar, kxVar, pd6Var);
                 }
                 lVar.O(url, null, evVar);
                 return;

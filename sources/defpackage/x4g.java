@@ -1,16 +1,12 @@
 package defpackage;
+public final class x4g {
+    public final int a;
+    public final byte[] b;
+    public final boolean c;
 
-import com.google.android.gms.common.api.Scope;
-public abstract class x4g {
-    public static final ry5 a;
-    public static final mp b;
-
-    static {
-        ?? obj = new Object();
-        ry5 ry5Var = new ry5((byte) 2);
-        a = ry5Var;
-        new Scope(1, "profile");
-        new Scope(1, "email");
-        b = new mp("SignIn.API", ry5Var, obj);
+    public x4g(int i, boolean z, byte[] bArr) {
+        this.a = i;
+        this.b = bArr;
+        this.c = z;
     }
 }

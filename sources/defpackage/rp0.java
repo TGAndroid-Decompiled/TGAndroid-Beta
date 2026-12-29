@@ -3,7 +3,7 @@ package defpackage;
 import java.util.ArrayList;
 import java.util.List;
 import org.telegram.tgnet.TLRPC;
-public final class rp0 implements d8f {
+public final class rp0 implements ubf {
     public final byte a;
     public final yp0 b;
 
@@ -33,7 +33,7 @@ public final class rp0 implements d8f {
                 xo0.j(yp0Var.getContext(), (TLRPC.TL_error) obj);
                 return;
             case 3:
-                yp0Var.h2 = yp0Var.S1.indexOf(Integer.valueOf(((ckc) obj).users));
+                yp0Var.h2 = yp0Var.S1.indexOf(Integer.valueOf(((umc) obj).users));
                 yp0Var.b1(true, true);
                 yp0Var.a1(true);
                 return;

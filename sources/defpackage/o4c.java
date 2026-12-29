@@ -1,23 +1,5 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-public final class o4c extends l4c {
-    public m8c purpose;
-
-    @Override
-    public final String getName() {
-        return "inputInvoicePremiumAuthCode";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.purpose = m8c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1048049172);
-        this.purpose.serializeToStream(outputSerializedData);
-    }
+import org.telegram.tgnet.TLObject;
+public abstract class o4c extends TLObject {
 }

@@ -2,24 +2,25 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class kcc extends ibc {
-    public long game_id;
+public final class kcc extends icc {
+    public long access_hash;
+    public String url;
 
     @Override
     public final String getName() {
-        return "messageActionGameScore";
+        return "inputWebFileLocation";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.game_id = inputSerializedData.readInt64(z);
-        this.score = inputSerializedData.readInt32(z);
+        this.url = inputSerializedData.readString(z);
+        this.access_hash = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1834538890);
-        outputSerializedData.writeInt64(this.game_id);
-        outputSerializedData.writeInt32(this.score);
+        outputSerializedData.writeInt32(-1036396922);
+        outputSerializedData.writeString(this.url);
+        outputSerializedData.writeInt64(this.access_hash);
     }
 }

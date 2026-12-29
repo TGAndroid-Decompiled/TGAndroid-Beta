@@ -1,105 +1,32 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public abstract class c24 implements uv7 {
-    public final ArrayList a;
-    public ArrayList b;
-    public ArrayList[] c;
-    public final int d;
-    public boolean e = false;
-    public final e24 f;
+public final class c24 implements Runnable {
+    public final byte a;
+    public final d24 b;
 
-    public c24(e24 e24Var, int i, ArrayList arrayList) {
-        this.f = e24Var;
-        this.d = i;
-        this.a = arrayList == null ? new ArrayList() : arrayList;
-    }
-
-    public final void a(int i, TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
-        int i2;
-        ArrayList<Long> arrayList;
-        if (i >= 0) {
-            ArrayList[] arrayListArr = this.c;
-            if (i < arrayListArr.length) {
-                if (tL_messages_stickerSet != null && tL_messages_stickerSet.documents != null) {
-                    arrayListArr[i] = new ArrayList();
-                    for (int i3 = 0; i3 < tL_messages_stickerSet.documents.size(); i3++) {
-                        TLRPC.Document document = tL_messages_stickerSet.documents.get(i3);
-                        if (document == null) {
-                            this.c[i].add(null);
-                        } else {
-                            ?? obj = new Object();
-                            long j = document.id;
-                            for (int i4 = 0; i4 < tL_messages_stickerSet.packs.size() && ((arrayList = tL_messages_stickerSet.packs.get(i4).documents) == null || !arrayList.contains(Long.valueOf(j))); i4++) {
-                            }
-                            obj.a = tL_messages_stickerSet;
-                            obj.b = document.id;
-                            this.c[i].add(obj);
-                            if (this.f.A1) {
-                                TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
-                                if (stickerSet != null && !stickerSet.emojis) {
-                                    i2 = 10;
-                                } else {
-                                    i2 = 16;
-                                }
-                                if (this.c[i].size() >= i2) {
-                                    return;
-                                }
-                            } else {
-                                continue;
-                            }
-                        }
-                    }
-                    return;
-                }
-                arrayListArr[i] = new ArrayList(12);
-                for (int i5 = 0; i5 < 12; i5++) {
-                    this.c[i].add(null);
-                }
-            }
-        }
+    public c24(d24 d24Var, byte b) {
+        this.a = b;
+        this.b = d24Var;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        TLRPC.StickerSet stickerSet;
-        rs1 rs1Var;
-        if (i == yv7.D0) {
-            for (int i3 = 0; i3 < this.b.size(); i3++) {
-                if (this.b.get(i3) == null) {
-                    sy6 e0 = sy6.e0(this.d);
-                    ArrayList arrayList = this.a;
-                    TLRPC.TL_messages_stickerSet o0 = e0.o0((x7c) arrayList.get(i3), true);
-                    if (this.b.size() == 1 && o0 != null && (stickerSet = o0.set) != null && !stickerSet.emojis) {
-                        e24 e24Var = this.f;
-                        e24Var.dismiss();
-                        Context context = e24Var.getContext();
-                        e eVar = e24Var.l1;
-                        x7c x7cVar = (x7c) arrayList.get(i3);
-                        e eVar2 = e24Var.l1;
-                        if (eVar2 instanceof yv1) {
-                            rs1Var = ((yv1) eVar2).e0;
-                        } else {
-                            rs1Var = null;
-                        }
-                        new tcb(context, eVar, x7cVar, null, rs1Var, e24Var.K0).show();
-                        return;
-                    }
-                    this.b.set(i3, o0);
-                    if (o0 != null) {
-                        a(i3, o0);
-                    }
+    public final void run() {
+        byte b = this.a;
+        d24 d24Var = this.b;
+        switch (b) {
+            case 0:
+                d24Var.f.dismiss();
+                return;
+            default:
+                f24 f24Var = d24Var.f;
+                f24Var.dismiss();
+                e eVar = f24Var.l1;
+                if (eVar != null && eVar.getParentActivity() != null) {
+                    mob.w(null, 2131754428, v41.b0(eVar), null);
+                    return;
                 }
-            }
-            e24 e24Var2 = ((s14) this).h;
-            e24Var2.E0();
-            qx qxVar = e24Var2.p1;
-            if (qxVar != null && qxVar.getAdapter() != null) {
-                qxVar.getAdapter().f();
-            }
+                return;
         }
     }
 }

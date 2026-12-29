@@ -1,78 +1,20 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.regex.Pattern;
-public final class ql2 implements e1g {
-    static {
-        Pattern.compile("[0-9]+");
-    }
+import android.content.Intent;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class ql2 extends c4 {
+    public static final Parcelable.Creator<ql2> CREATOR = new zag((byte) 1);
+    public final Intent a;
 
-    public static int a(int i, CharSequence charSequence) {
-        char charAt;
-        int length = charSequence.length();
-        if (i < length) {
-            char charAt2 = charSequence.charAt(i);
-            if (charAt2 == 241) {
-                return 4;
-            }
-            if (charAt2 >= '0' && charAt2 <= '9') {
-                int i2 = i + 1;
-                if (i2 < length && (charAt = charSequence.charAt(i2)) >= '0' && charAt <= '9') {
-                    return 3;
-                }
-                return 2;
-            }
-        }
-        return 1;
-    }
-
-    public static boolean[] b(int i, ArrayList arrayList) {
-        int[] iArr;
-        int i2 = i % 103;
-        if (i2 >= 0) {
-            int[][] iArr2 = lb3.a;
-            arrayList.add(iArr2[i2]);
-            arrayList.add(iArr2[106]);
-            int size = arrayList.size();
-            int i3 = 0;
-            int i4 = 0;
-            while (i4 < size) {
-                Object obj = arrayList.get(i4);
-                i4++;
-                for (int i5 : (int[]) obj) {
-                    i3 += i5;
-                }
-            }
-            boolean[] zArr = new boolean[i3];
-            int size2 = arrayList.size();
-            int i6 = 0;
-            int i7 = 0;
-            while (i7 < size2) {
-                Object obj2 = arrayList.get(i7);
-                i7++;
-                boolean z = true;
-                int i8 = 0;
-                int i9 = i6;
-                for (int i10 : (int[]) obj2) {
-                    int i11 = 0;
-                    while (i11 < i10) {
-                        zArr[i9] = z;
-                        i11++;
-                        i9++;
-                    }
-                    i8 += i10;
-                    z = !z;
-                }
-                i6 += i8;
-            }
-            return zArr;
-        }
-        ji6.l("Unable to compute a valid input checksum");
-        return null;
+    public ql2(Intent intent) {
+        this.a = intent;
     }
 
     @Override
-    public final defpackage.ol0 L0(java.lang.String r29, defpackage.ah0 r30, java.util.EnumMap r31) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ql2.L0(java.lang.String, ah0, java.util.EnumMap):ol0");
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = n0i.r(parcel, 20293);
+        n0i.k(parcel, 1, this.a, i);
+        n0i.s(parcel, r);
     }
 }

@@ -12,7 +12,7 @@ import org.telegram.messenger.video.VideoPlayerHolderBase;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.l;
-public final class nx extends hl8 {
+public final class nx extends zm8 {
     public final int[] a = new int[2];
     public final List b;
     public final l c;
@@ -28,7 +28,7 @@ public final class nx extends hl8 {
     }
 
     @Override
-    public final ol8 M(xa7 xa7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+    public final gn8 M(dc7 dc7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
         if (i >= 0) {
             List list = this.b;
             if (i < list.size()) {
@@ -36,15 +36,15 @@ public final class nx extends hl8 {
                 int[] iArr = this.a;
                 ImageReceiver e0 = e0(lVar.y0[0].b, (TL_iv.PageBlock) list.get(i), iArr);
                 if (e0 != null) {
-                    ol8 ol8Var = new ol8();
-                    ol8Var.b = iArr[0];
-                    ol8Var.c = iArr[1];
-                    ol8Var.d = lVar.y0[0].b;
-                    ol8Var.a = e0;
-                    ol8Var.e = e0.o();
-                    ol8Var.h = e0.y();
-                    ol8Var.j = lVar.N0;
-                    return ol8Var;
+                    gn8 gn8Var = new gn8();
+                    gn8Var.b = iArr[0];
+                    gn8Var.c = iArr[1];
+                    gn8Var.d = lVar.y0[0].b;
+                    gn8Var.a = e0;
+                    gn8Var.e = e0.o();
+                    gn8Var.h = e0.y();
+                    gn8Var.j = lVar.N0;
+                    return gn8Var;
                 }
                 return null;
             }
@@ -70,7 +70,7 @@ public final class nx extends hl8 {
     }
 
     public final ImageReceiver f0(View view, TL_iv.PageBlock pageBlock, int[] iArr) {
-        ue9 ue9Var;
+        mg9 mg9Var;
         ImageReceiver f0;
         ImageReceiver f02;
         VideoPlayerHolderBase videoPlayerHolderBase;
@@ -116,12 +116,12 @@ public final class nx extends hl8 {
             }
             return null;
         } else if (view instanceof gw) {
-            ue9 ue9Var2 = ((gw) view).d;
-            if (ue9Var2 != null && (f02 = f0(ue9Var2.a, pageBlock, iArr)) != null) {
+            mg9 mg9Var2 = ((gw) view).d;
+            if (mg9Var2 != null && (f02 = f0(mg9Var2.a, pageBlock, iArr)) != null) {
                 return f02;
             }
             return null;
-        } else if ((view instanceof jw) && (ue9Var = ((jw) view).d) != null && (f0 = f0(ue9Var.a, pageBlock, iArr)) != null) {
+        } else if ((view instanceof jw) && (mg9Var = ((jw) view).d) != null && (f0 = f0(mg9Var.a, pageBlock, iArr)) != null) {
             return f0;
         } else {
             return null;

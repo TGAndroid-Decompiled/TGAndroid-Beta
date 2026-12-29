@@ -1,42 +1,57 @@
 package defpackage;
 
-import android.widget.SeekBar;
-public final class a27 implements SeekBar.OnSeekBarChangeListener {
-    public final b27 a;
+import android.content.Context;
+import android.content.res.TypedArray;
+import android.graphics.drawable.Drawable;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.ImageView;
+import android.widget.ProgressBar;
+import java.util.ArrayList;
+public final class a27 extends ArrayAdapter implements AdapterView.OnItemClickListener {
+    public final LayoutInflater a;
+    public final Drawable b;
+    public final Drawable c;
+    public final Drawable d;
+    public final Drawable e;
 
-    public a27(b27 b27Var) {
-        this.a = b27Var;
+    public a27(Context context, ArrayList arrayList) {
+        super(context, 0, arrayList);
+        this.a = LayoutInflater.from(context);
+        TypedArray obtainStyledAttributes = getContext().obtainStyledAttributes(new int[]{2130968868, 2130968877, 2130968874, 2130968873});
+        this.b = wsg.a(context, obtainStyledAttributes.getResourceId(0, 0));
+        this.c = wsg.a(context, obtainStyledAttributes.getResourceId(1, 0));
+        this.d = wsg.a(context, obtainStyledAttributes.getResourceId(2, 0));
+        this.e = wsg.a(context, obtainStyledAttributes.getResourceId(3, 0));
+        obtainStyledAttributes.recycle();
     }
 
     @Override
-    public final void onProgressChanged(SeekBar seekBar, int i, boolean z) {
-        boolean z2;
-        if (z) {
-            o27 o27Var = (o27) seekBar.getTag();
-            t17 t17Var = (t17) this.a.P.get(o27Var.c);
-            if (t17Var != null) {
-                if (i == 0) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                t17Var.u(z2);
-            }
-            o27Var.j(i);
+    public final boolean areAllItemsEnabled() {
+        return false;
+    }
+
+    @Override
+    public final android.view.View getView(int r7, android.view.View r8, android.view.ViewGroup r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.a27.getView(int, android.view.View, android.view.ViewGroup):android.view.View");
+    }
+
+    @Override
+    public final boolean isEnabled(int i) {
+        return ((v37) getItem(i)).g;
+    }
+
+    @Override
+    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
+        v37 v37Var = (v37) getItem(i);
+        ImageView imageView = (ImageView) view.findViewById(2131296543);
+        ProgressBar progressBar = (ProgressBar) view.findViewById(2131296545);
+        if (imageView != null && progressBar != null) {
+            imageView.setVisibility(8);
+            progressBar.setVisibility(0);
         }
-    }
-
-    @Override
-    public final void onStartTrackingTouch(SeekBar seekBar) {
-        b27 b27Var = this.a;
-        if (b27Var.Q != null) {
-            b27Var.L.removeMessages(2);
-        }
-        b27Var.Q = (o27) seekBar.getTag();
-    }
-
-    @Override
-    public final void onStopTrackingTouch(SeekBar seekBar) {
-        this.a.L.sendEmptyMessageDelayed(2, 500L);
+        v37Var.l();
     }
 }

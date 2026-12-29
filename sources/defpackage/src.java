@@ -1,24 +1,29 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-public final class src extends rrc {
-    @Override
-    public final String getName() {
-        return "stickerSetCovered";
+import org.telegram.tgnet.TLEnum;
+import org.telegram.tgnet.TLObject;
+public enum src implements TLEnum {
+    simMatchStatusMatched(1386872376),
+    simMatchStatusNoNumberOnSim(49415304),
+    simMatchStatusNoPermission(199010177),
+    simMatchStatusNumberMismatch(1682022436),
+    simMatchStatusSimMissing(-2102227530),
+    simMatchStatusUnsupported(924559884);
+    
+    private final int constructor;
+
+    src(int i) {
+        this.constructor = i;
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.set = TLRPC.StickerSet.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.cover = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    public final boolean is(TLObject tLObject) {
+        return mob.d(this, tLObject);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1678812626);
-        this.set.serializeToStream(outputSerializedData);
-        this.cover.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.constructor);
     }
 }

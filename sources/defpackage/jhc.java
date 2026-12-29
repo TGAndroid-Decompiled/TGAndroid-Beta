@@ -1,10 +1,23 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.Vector;
-public final class jhc extends ihc {
+import org.telegram.tgnet.OutputSerializedData;
+public final class jhc extends aec {
+    public osb birthday;
+
+    @Override
+    public final String getName() {
+        return "messageActionSuggestBirthday";
+    }
+
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.blocks = Vector.deserialize(inputSerializedData, new vce((byte) 2), z);
+        this.birthday = osb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(747579941);
+        this.birthday.serializeToStream(outputSerializedData);
     }
 }

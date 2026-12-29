@@ -1,138 +1,41 @@
 package defpackage;
+public final class of7 implements Runnable {
+    public final byte a;
+    public final mk7 b;
+    public final bxb c;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class of7 implements RequestDelegate {
-    public final byte a = 1;
-    public final gj7 b;
-    public final int c;
-    public final int d;
-    public final long e;
-    public final long f;
-    public final int g;
-    public final int h;
-    public final int i;
-    public final int j;
-    public final int k;
-    public final int l;
-    public final int m;
-    public final int n;
-    public final long o;
-    public final int p;
-    public final boolean q;
-    public final int r;
-    public final boolean s;
-    public final boolean t;
-
-    public of7(gj7 gj7Var, int i, int i2, long j, long j2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, long j3, int i11, boolean z, int i12, boolean z2, boolean z3) {
-        this.b = gj7Var;
-        this.c = i;
-        this.d = i2;
-        this.e = j;
-        this.f = j2;
-        this.g = i3;
-        this.h = i4;
-        this.i = i5;
-        this.j = i6;
-        this.k = i7;
-        this.l = i8;
-        this.m = i9;
-        this.n = i10;
-        this.o = j3;
-        this.p = i11;
-        this.q = z;
-        this.r = i12;
-        this.s = z2;
-        this.t = z3;
+    public of7(mk7 mk7Var, bxb bxbVar, byte b) {
+        this.a = b;
+        this.b = mk7Var;
+        this.c = bxbVar;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        int i;
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        bxb bxbVar = this.c;
+        mk7 mk7Var = this.b;
+        switch (b) {
             case 0:
-                gj7 gj7Var = this.b;
-                long j = this.e;
-                long j2 = this.f;
-                int i2 = this.c;
-                int i3 = this.d;
-                int i4 = this.g;
-                int i5 = this.h;
-                int i6 = this.i;
-                int i7 = this.j;
-                int i8 = this.k;
-                int i9 = this.l;
-                int i10 = this.m;
-                int i11 = this.n;
-                long j3 = this.o;
-                int i12 = this.p;
-                boolean z = this.q;
-                int i13 = this.r;
-                boolean z2 = this.s;
-                boolean z3 = this.t;
-                if (tLObject != null) {
-                    pcd pcdVar = (pcd) tLObject;
-                    if (!(pcdVar instanceof scd)) {
-                        gj7Var.b4(pcdVar, pcdVar.messages.size(), j, j2, i2, i3, i4, false, i5, i6, i7, i8, i9, i10, false, i11, j3, i12, z, i13, z2, z3, null);
-                        return;
-                    }
-                    return;
-                } else if (tL_error != null && "SHORTCUT_INVALID".equals(tL_error.text)) {
-                    gj7Var.b4(new rcd(), 0, j, j2, i2, i3, i4, false, i5, i6, i7, i8, i9, i10, false, i11, j3, i12, z, i13, z2, z3, null);
-                    return;
-                } else {
-                    return;
-                }
+                mk7Var.g(bxbVar);
+                return;
+            case 1:
+                mk7Var.getNotificationCenter().k(93, bxbVar);
+                return;
+            case 2:
+                mk7Var.E(bxbVar.id, true);
+                return;
+            case 3:
+                mk7Var.getNotificationCenter().k(93, bxbVar);
+                return;
+            case 4:
+                mk7Var.getNotificationCenter().k(330, Long.valueOf(bxbVar.id), Boolean.valueOf(bxbVar.forum), Boolean.valueOf(bxbVar.forum_tabs), Boolean.valueOf(bxbVar.forum_sidebar));
+                return;
             default:
-                if (tLObject != null) {
-                    pcd pcdVar2 = (pcd) tLObject;
-                    if (!(pcdVar2 instanceof scd)) {
-                        int i14 = this.d;
-                        if (i14 != 0 && !pcdVar2.messages.isEmpty()) {
-                            i = ((TLRPC.Message) h50.g(1, pcdVar2.messages)).id;
-                            int size = pcdVar2.messages.size() - 1;
-                            while (true) {
-                                if (size >= 0) {
-                                    TLRPC.Message message = pcdVar2.messages.get(size);
-                                    if (message.date > i14) {
-                                        i = message.id;
-                                    } else {
-                                        size--;
-                                    }
-                                }
-                            }
-                        } else {
-                            i = this.c;
-                        }
-                        this.b.b4(pcdVar2, pcdVar2.messages.size(), this.e, this.f, this.g, i, i14, false, this.h, this.i, this.j, this.k, this.l, this.m, false, this.n, this.o, this.p, this.q, this.r, this.s, this.t, null);
-                        return;
-                    }
-                    return;
-                }
+                mk7Var.m5(null);
+                mk7Var.getNotificationCenter().k(358, Long.valueOf(bxbVar.id), Boolean.valueOf(bxbVar.collapsed_in_dialogs));
+                mk7Var.getNotificationCenter().k(3, new Object[0]);
                 return;
         }
-    }
-
-    public of7(gj7 gj7Var, long j, long j2, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, long j3, int i11, boolean z, int i12, boolean z2, boolean z3) {
-        this.b = gj7Var;
-        this.e = j;
-        this.f = j2;
-        this.c = i;
-        this.d = i2;
-        this.g = i3;
-        this.h = i4;
-        this.i = i5;
-        this.j = i6;
-        this.k = i7;
-        this.l = i8;
-        this.m = i9;
-        this.n = i10;
-        this.o = j3;
-        this.p = i11;
-        this.q = z;
-        this.r = i12;
-        this.s = z2;
-        this.t = z3;
     }
 }

@@ -1,23 +1,26 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-public final class goc extends tnc {
-    public long random_id;
-
-    @Override
-    public final String getName() {
-        return "sendMessageStopDraftAction";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.random_id = inputSerializedData.readInt64(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-67566928);
-        outputSerializedData.writeInt64(this.random_id);
+import org.telegram.tgnet.TLObject;
+public abstract class goc extends TLObject {
+    public static goc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -1917633461) {
+            if (i != -253435722) {
+                if (i != 1862904881) {
+                    tLObject = null;
+                } else {
+                    tLObject = new TLObject();
+                }
+            } else {
+                ?? tLObject2 = new TLObject();
+                tLObject2.options = new ArrayList<>();
+                tLObject = tLObject2;
+            }
+        } else {
+            tLObject = new TLObject();
+        }
+        return (goc) TLObject.TLdeserialize("ReportResult", tLObject, inputSerializedData, i, z);
     }
 }

@@ -24,13 +24,13 @@ public final class sc0 {
                 if (str3 != null) {
                     return;
                 }
-                i1g.h("Null modelClass");
+                i3g.j("Null modelClass");
                 throw null;
             }
-            i1g.h("Null manufacturer");
+            i3g.j("Null manufacturer");
             throw null;
         }
-        i1g.h("Null model");
+        i3g.j("Null model");
         throw null;
     }
 

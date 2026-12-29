@@ -1,38 +1,41 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class ltd extends TLMethod {
-    public ArrayList<c3c> contacts = new ArrayList<>();
+    public y4c channel;
+    private int flags;
+    public boolean grouped;
+    public int id;
+    public boolean thread;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
         TLObject tLObject;
-        if (2010127419 != i) {
+        if (1571494644 != i) {
             tLObject = null;
         } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.imported = new ArrayList<>();
-            tLObject2.popular_invites = new ArrayList<>();
-            tLObject2.retry_contacts = new ArrayList<>();
-            tLObject2.users = new ArrayList<>();
-            tLObject = tLObject2;
+            tLObject = new TLObject();
         }
-        return (k7d) TLObject.TLdeserialize("contacts.importedContacts", tLObject, inputSerializedData, i, z);
+        return (t2c) TLObject.TLdeserialize("exportedMessageLink", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "contacts.importContacts";
+        return "channels.exportMessageLink";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(746589157);
-        Vector.serialize(outputSerializedData, this.contacts);
+        outputSerializedData.writeInt32(-432034325);
+        int flag = TLObject.setFlag(this.flags, 1, this.grouped);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.thread);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        this.channel.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.id);
     }
 }

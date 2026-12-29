@@ -1,33 +1,34 @@
 package defpackage;
 
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnum;
 import org.telegram.tgnet.TLObject;
-public enum nlc implements TLEnum {
-    inputReportReasonChildAbuse(-1376497949),
-    inputReportReasonCopyright(-1685456582),
-    inputReportReasonFake(-170010905),
-    inputReportReasonGeoIrrelevant(-606798099),
-    inputReportReasonIllegalDrugs(177124030),
-    inputReportReasonOther(-1041980751),
-    inputReportReasonPersonalDetails(-1631091139),
-    inputReportReasonPornography(777640226),
-    inputReportReasonSpam(1490799288),
-    inputReportReasonViolence(505595789);
-    
-    private final int constructor;
+import org.telegram.tgnet.TLRPC;
+public final class nlc extends TLObject {
+    public TLRPC.TL_textWithEntities description;
+    public String suggestion;
+    public TLRPC.TL_textWithEntities title;
+    public String url;
 
-    nlc(int i) {
-        this.constructor = i;
+    @Override
+    public final String getName() {
+        return "pendingSuggestion";
     }
 
     @Override
-    public final boolean is(TLObject tLObject) {
-        return emb.d(this, tLObject);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.suggestion = inputSerializedData.readString(z);
+        this.title = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.description = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.url = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(this.constructor);
+        outputSerializedData.writeInt32(-404214254);
+        outputSerializedData.writeString(this.suggestion);
+        this.title.serializeToStream(outputSerializedData);
+        this.description.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.url);
     }
 }

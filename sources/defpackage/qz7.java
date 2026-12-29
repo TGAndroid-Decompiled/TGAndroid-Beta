@@ -1,3 +1,9 @@
 package defpackage;
-public final class qz7 extends Exception {
+public final class qz7 {
+    public int a;
+    public boolean b;
+    public int c;
+    public long d;
+    public boolean e;
+    public boolean f;
 }

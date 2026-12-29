@@ -1,36 +1,35 @@
 package defpackage;
-public final class tl9 extends b4 {
-    public final boolean m(se6 se6Var) {
-        v3 v3Var;
-        Object obj = this.a;
-        if (obj == null) {
-            if (se6Var.isDone()) {
-                if (b4.f.b(this, null, b4.h(se6Var))) {
-                    b4.e(this);
-                    return true;
-                }
-                return false;
-            }
-            y3 y3Var = new y3(this, se6Var);
-            if (b4.f.b(this, null, y3Var)) {
-                try {
-                    se6Var.b(y3Var, ds3.a);
-                    return true;
-                } catch (Throwable th) {
-                    try {
-                        v3Var = new v3(th);
-                    } catch (Throwable unused) {
-                        v3Var = v3.b;
-                    }
-                    b4.f.b(this, y3Var, v3Var);
-                    return true;
-                }
-            }
-            obj = this.a;
-        }
-        if (obj instanceof u3) {
-            se6Var.cancel(((u3) obj).a);
-        }
-        return false;
+
+import j$.util.DesugarCollections;
+import java.math.RoundingMode;
+import java.util.ArrayList;
+import java.util.List;
+public abstract class tl9 {
+    public final et4 a;
+    public final fv5 b;
+    public final long c;
+    public final List d;
+    public final vc9 e;
+
+    public tl9(et4 et4Var, fv5 fv5Var, q9a q9aVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
+        wyh.f(!fv5Var.isEmpty());
+        this.a = et4Var;
+        this.b = fv5.q(fv5Var);
+        this.d = DesugarCollections.unmodifiableList(arrayList);
+        this.e = q9aVar.b(this);
+        long j = q9aVar.c;
+        long j2 = q9aVar.b;
+        String str = lbf.a;
+        this.c = lbf.g0(j, 1000000L, j2, RoundingMode.DOWN);
+    }
+
+    public String a() {
+        return null;
+    }
+
+    public abstract k83 c();
+
+    public vc9 d() {
+        return null;
     }
 }

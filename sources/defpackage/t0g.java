@@ -1,46 +1,103 @@
 package defpackage;
-public class t0g {
-    public static final p0g c;
-    public static final q0g d;
-    public static final r0g e;
-    public static final t0g[] f;
-    public final u0g a;
-    public final byte b;
-    t0g EF0;
-    t0g EF1;
-    t0g EF2;
 
-    static {
-        t0g t0gVar = new t0g("DOUBLE", 0, u0g.d, 1);
-        t0g t0gVar2 = new t0g("FLOAT", 1, u0g.c, 5);
-        u0g u0gVar = u0g.b;
-        t0g t0gVar3 = new t0g("INT64", 2, u0gVar, 0);
-        t0g t0gVar4 = new t0g("UINT64", 3, u0gVar, 0);
-        u0g u0gVar2 = u0g.a;
-        t0g t0gVar5 = new t0g("INT32", 4, u0gVar2, 0);
-        t0g t0gVar6 = new t0g("FIXED64", 5, u0gVar, 1);
-        t0g t0gVar7 = new t0g("FIXED32", 6, u0gVar2, 5);
-        t0g t0gVar8 = new t0g("BOOL", 7, u0g.e, 0);
-        ?? t0gVar9 = new t0g("STRING", 8, u0g.f, 2);
-        c = t0gVar9;
-        u0g u0gVar3 = u0g.r;
-        ?? t0gVar10 = new t0g("GROUP", 9, u0gVar3, 3);
-        d = t0gVar10;
-        ?? t0gVar11 = new t0g("MESSAGE", 10, u0gVar3, 2);
-        e = t0gVar11;
-        f = new t0g[]{t0gVar, t0gVar2, t0gVar3, t0gVar4, t0gVar5, t0gVar6, t0gVar7, t0gVar8, t0gVar9, t0gVar10, t0gVar11, new t0g("BYTES", 11, u0g.h, 2), new t0g("UINT32", 12, u0gVar2, 0), new t0g("ENUM", 13, u0g.n, 0), new t0g("SFIXED32", 14, u0gVar2, 5), new t0g("SFIXED64", 15, u0gVar, 1), new t0g("SINT32", 16, u0gVar2, 0), new t0g("SINT64", 17, u0gVar, 0)};
+import android.net.Uri;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLObject;
+public final class t0g {
+    public int a;
+    public long b;
+    public long c;
+    public long d;
+    public String e;
+    public String f;
+    public int g;
+    public int h;
+    public long i;
+    public qsb j;
+    public boolean k;
+    public String l;
+    public k2d m;
+    public byte n;
+    public boolean o;
+    public boolean p;
+    public TLObject q;
+    public long r;
+
+    public static t0g b(int i, long j, long j2, String str, String str2, int i2, int i3, long j3, qsb qsbVar, boolean z, String str3, k2d k2dVar, int i4, boolean z2, boolean z3) {
+        ?? obj = new Object();
+        obj.a = i;
+        obj.b = j;
+        obj.c = j2;
+        obj.e = str;
+        obj.f = str2;
+        obj.g = i2;
+        obj.h = i3;
+        obj.i = j3;
+        obj.j = qsbVar;
+        obj.k = z;
+        obj.l = str3;
+        obj.m = k2dVar;
+        obj.n = i4;
+        obj.o = z2;
+        obj.p = z3;
+        if (!z2 && !z3 && !TextUtils.isEmpty(str2)) {
+            try {
+                Uri parse = Uri.parse(str2);
+                obj.o = TextUtils.equals(parse.getQueryParameter("mode"), "compact");
+                obj.p = TextUtils.equals(parse.getQueryParameter("mode"), "fullscreen");
+                return obj;
+            } catch (Exception e) {
+                ug4.g(e, true);
+            }
+        }
+        return obj;
     }
 
-    public t0g(String str, int i, u0g u0gVar, int i2) {
-        this.a = u0gVar;
-        this.b = i2;
+    public final void a(TLObject tLObject) {
+        this.q = tLObject;
+        this.r = System.currentTimeMillis();
     }
 
-    public static t0g valueOf(String str) {
-        return (t0g) Enum.valueOf(t0g.class, str);
-    }
-
-    public static t0g[] values() {
-        return (t0g[]) f.clone();
+    public final boolean equals(Object obj) {
+        long j;
+        long j2;
+        long j3;
+        if (obj instanceof t0g) {
+            t0g t0gVar = (t0g) obj;
+            if (this.a == t0gVar.a && this.b == t0gVar.b && this.c == t0gVar.c && TextUtils.equals(this.f, t0gVar.f) && this.g == t0gVar.g && this.h == t0gVar.h) {
+                qsb qsbVar = this.j;
+                long j4 = 0;
+                if (qsbVar == null) {
+                    j = 0;
+                } else {
+                    j = qsbVar.id;
+                }
+                qsb qsbVar2 = t0gVar.j;
+                if (qsbVar2 == null) {
+                    j2 = 0;
+                } else {
+                    j2 = qsbVar2.id;
+                }
+                if (j == j2 && this.k == t0gVar.k && TextUtils.equals(this.l, t0gVar.l)) {
+                    k2d k2dVar = this.m;
+                    if (k2dVar == null) {
+                        j3 = 0;
+                    } else {
+                        j3 = k2dVar.id;
+                    }
+                    k2d k2dVar2 = t0gVar.m;
+                    if (k2dVar2 != null) {
+                        j4 = k2dVar2.id;
+                    }
+                    if (j3 == j4 && this.n == t0gVar.n) {
+                        return true;
+                    }
+                    return false;
+                }
+                return false;
+            }
+            return false;
+        }
+        return false;
     }
 }

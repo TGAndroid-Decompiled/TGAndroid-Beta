@@ -8,14 +8,14 @@ import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-public final class j00 implements w7f {
+public final class j00 implements nbf {
     public final byte a;
     public final long b;
     public final Object c;
 
-    public j00(gj7 gj7Var, long j, lr0 lr0Var) {
+    public j00(mk7 mk7Var, long j, lr0 lr0Var) {
         this.a = (byte) 4;
-        this.c = gj7Var;
+        this.c = mk7Var;
         this.b = j;
     }
 
@@ -40,32 +40,32 @@ public final class j00 implements w7f {
                     } else {
                         z = false;
                     }
-                    j41 j41Var = new j41(t00Var.getContext(), t00Var.K0);
-                    j41Var.a.setImageResource(2131231123);
+                    k41 k41Var = new k41(t00Var.getContext(), t00Var.K0);
+                    k41Var.a.setImageResource(2131231123);
                     if (z) {
                         i = 2131750187;
                     } else {
                         i = 2131750186;
                     }
-                    String M0 = ki6.M0(i, null);
-                    TextView textView = j41Var.b;
+                    String M0 = fj6.M0(i, null);
+                    TextView textView = k41Var.b;
                     textView.setText(M0);
                     textView.setSingleLine(true);
                     textView.setTextSize(1, 15.0f);
                     textView.setMaxLines(1);
                     textView.setTypeface(nm.o());
-                    String a0 = ki6.a0(null, null, 2131750222, Integer.valueOf(t00Var.f2.d.gifts_per_round));
-                    TextView textView2 = j41Var.c;
+                    String a0 = fj6.a0(null, null, 2131750222, Integer.valueOf(t00Var.f2.d.gifts_per_round));
+                    TextView textView2 = k41Var.c;
                     textView2.setText(a0);
                     textView2.setSingleLine(false);
                     textView2.setMaxLines(5);
                     t00Var.Y0();
-                    n41.f(frameLayout, j41Var, 2750).j();
-                    o5b.v(t00Var.a, false).n(null, false, true);
+                    o41.f(frameLayout, k41Var, 2750).j();
+                    h7b.v(t00Var.a, false).n(null, false, true);
                 }
                 if (str != null) {
                     t00Var.Y0();
-                    new u41(frameLayout, t00Var.K0).Q(2131624012, 36, ki6.a0(null, null, 2131743327, str)).j();
+                    new v41(frameLayout, t00Var.K0).Q(2131624012, 36, fj6.a0(null, null, 2131743293, str)).j();
                     return;
                 }
                 return;
@@ -75,31 +75,31 @@ public final class j00 implements w7f {
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
                 if (tL_error != null) {
                     if (TextUtils.equals("COMMUNITY_REQUEST_CREATED", tL_error.text)) {
-                        cr2.d(2, -j, eVar);
+                        dr2.d(2, -j, eVar);
                         return;
                     } else {
-                        u41.b0(eVar).g0(tL_error, false);
+                        v41.b0(eVar).g0(tL_error, false);
                         return;
                     }
                 }
-                cr2.d(1, -j, eVar);
+                dr2.d(1, -j, eVar);
                 return;
             case 2:
-                g15 g15Var = (g15) obj3;
-                nfd nfdVar = (nfd) obj;
+                h15 h15Var = (h15) obj3;
+                hid hidVar = (hid) obj;
                 TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                LongSparseArray longSparseArray = g15Var.e;
-                if (nfdVar != null) {
-                    g15Var.getMessagesController().q4(nfdVar.users, false);
-                    g15Var.getMessagesController().j4(nfdVar.chats, false);
+                LongSparseArray longSparseArray = h15Var.e;
+                if (hidVar != null) {
+                    h15Var.getMessagesController().o4(hidVar.users, false);
+                    h15Var.getMessagesController().h4(hidVar.chats, false);
                     Boolean bool2 = Boolean.FALSE;
                     long j2 = this.b;
                     if (!((Boolean) longSparseArray.get(j2, bool2)).booleanValue()) {
                         longSparseArray.put(j2, Boolean.TRUE);
-                        g15Var.j(j2, new wze(g15Var, j2, nfdVar, (byte) 3));
+                        h15Var.j(j2, new i3f(h15Var, j2, hidVar, (byte) 3));
                         return;
                     }
-                    g15Var.f(j2, nfdVar);
+                    h15Var.f(j2, hidVar);
                     return;
                 }
                 return;
@@ -108,15 +108,15 @@ public final class j00 implements w7f {
                 Long l = (Long) obj2;
                 String str2 = LaunchActivity.I1;
                 if ("paid".equals((String) obj) && l.longValue() != 0) {
-                    nm.h3(new ng2(launchActivity, l, this.b, (byte) 28));
+                    nm.h3(new og2(launchActivity, l, this.b, (byte) 28));
                     return;
                 }
                 return;
             default:
-                gj7 gj7Var = (gj7) obj3;
+                mk7 mk7Var = (mk7) obj3;
                 TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
                 if (((TLEnumObject) obj) != null) {
-                    gj7Var.j3(0, j, true);
+                    mk7Var.h3(0, j, true);
                     return;
                 }
                 return;

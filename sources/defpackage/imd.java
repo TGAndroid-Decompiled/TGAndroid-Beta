@@ -1,33 +1,41 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
-public final class imd extends TLMethod {
-    public String email;
-    public xyb purpose;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (-2128640689 != i) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
+import org.telegram.tgnet.TLRPC;
+public abstract class imd {
+    public static ArrayList a(ArrayList arrayList) {
+        TLRPC.MessageMedia messageMedia;
+        ArrayList arrayList2 = new ArrayList(arrayList.size());
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            whc whcVar = (whc) obj;
+            if (whcVar instanceof xhc) {
+                messageMedia = ((xhc) whcVar).media;
+            } else {
+                messageMedia = null;
+            }
+            if (messageMedia != null) {
+                arrayList2.add(messageMedia);
+            }
         }
-        return (j4d) TLObject.TLdeserialize("account.sentEmailCode", tLObject, inputSerializedData, i, z);
+        return arrayList2;
     }
 
-    @Override
-    public final String getName() {
-        return "account.sendVerifyEmailCode";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1730136133);
-        this.purpose.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.email);
+    public static ArrayList b(ArrayList arrayList) {
+        ArrayList arrayList2 = new ArrayList(arrayList.size());
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ?? tLObject = new TLObject();
+            tLObject.media = (TLRPC.MessageMedia) obj;
+            arrayList2.add(tLObject);
+        }
+        return arrayList2;
     }
 }

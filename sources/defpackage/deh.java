@@ -1,4 +1,17 @@
 package defpackage;
-public abstract class deh extends n1g implements qjh {
-    public static final int b = 0;
+public final class deh implements s08 {
+    public static final deh a = new Object();
+
+    static {
+        zkg.l(mob.q(leg.class, mob.s(mob.q(leg.class, new edg(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

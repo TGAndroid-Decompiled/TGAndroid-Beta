@@ -1,42 +1,38 @@
 package defpackage;
 
 import android.app.Dialog;
-import android.view.View;
-public final class bj3 extends amh {
-    public final byte a = 0;
-    public final zt4 b;
+import android.content.DialogInterface;
+import android.widget.ImageView;
+import org.telegram.ui.PhotoViewer;
+public final class bj3 implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final Object b;
 
-    public bj3(cj3 cj3Var, bj3 bj3Var) {
-        this.b = cj3Var;
+    public bj3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final View b(int i) {
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        zt4 zt4Var = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                Dialog dialog = ((cj3) zt4Var).z0;
+                dj3 dj3Var = (dj3) obj;
+                Dialog dialog = dj3Var.z0;
                 if (dialog != null) {
-                    return dialog.findViewById(i);
+                    dj3Var.onDismiss(dialog);
+                    return;
                 }
-                return null;
+                return;
             default:
-                throw new IllegalStateException("Fragment " + zt4Var + " does not have a view");
+                ImageView imageView = ((PhotoViewer) obj).H3;
+                if (imageView != null) {
+                    imageView.animate().alpha(0.0f).withEndAction(new zh8(this, (byte) 7)).setDuration(150L).start();
+                    return;
+                }
+                return;
         }
-    }
-
-    @Override
-    public final boolean c() {
-        switch (this.a) {
-            case 0:
-                return ((cj3) this.b).D0;
-            default:
-                return false;
-        }
-    }
-
-    public bj3(zt4 zt4Var) {
-        this.b = zt4Var;
     }
 }

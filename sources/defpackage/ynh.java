@@ -1,34 +1,17 @@
 package defpackage;
-public final class ynh extends g4h {
-    private static final ynh zzb;
-    private int zzd;
-    private boolean zze;
-    private boolean zzf;
+public final class ynh implements s08 {
+    public static final ynh a = new Object();
 
     static {
-        ?? g4hVar = new g4h();
-        zzb = g4hVar;
-        g4h.k(ynh.class, g4hVar);
+        zkg.l(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, new cpg(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
     @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new i2h(zzb);
-                }
-                return new g4h();
-            }
-            return new wch(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဇ\u0000\u0002ဇ\u0001", new Object[]{"zzd", "zze", "zzf"});
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
         }
-        return (byte) 1;
+        throw new ClassCastException();
     }
 }

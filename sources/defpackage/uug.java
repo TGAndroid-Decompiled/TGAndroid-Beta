@@ -1,17 +1,8 @@
 package defpackage;
-public final class uug implements mz7 {
-    public static final uug a = new Object();
-
-    static {
-        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)), 3)), 4)), 5)), 6)));
+public abstract class uug {
+    public void a() {
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public void b(int i, int i2) {
     }
 }

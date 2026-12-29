@@ -1,30 +1,37 @@
 package defpackage;
-public final class mmg extends b5f {
-    public static final Object c = new Object();
-    public Object b;
 
-    public mmg(Object obj) {
-        super((byte) 10);
-        this.b = obj;
+import android.os.BadParcelableException;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class mmg {
+    static {
+        mmg.class.getClassLoader();
     }
 
-    @Override
-    public final boolean hasNext() {
-        if (this.b != c) {
-            return true;
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
         }
-        return false;
+        return (Parcelable) creator.createFromParcel(parcel);
     }
 
-    @Override
-    public final Object next() {
-        Object obj = this.b;
-        Object obj2 = c;
-        if (obj != obj2) {
-            this.b = obj2;
-            return obj;
+    public static void b(Parcel parcel, IInterface iInterface) {
+        if (iInterface == null) {
+            parcel.writeStrongBinder(null);
+        } else {
+            parcel.writeStrongBinder(iInterface.asBinder());
         }
-        ua5.n();
-        return null;
+    }
+
+    public static void c(Parcel parcel) {
+        int dataAvail = parcel.dataAvail();
+        if (dataAvail <= 0) {
+            return;
+        }
+        StringBuilder sb = new StringBuilder(String.valueOf(dataAvail).length() + 45);
+        sb.append("Parcel data not fully consumed, unread size: ");
+        sb.append(dataAvail);
+        throw new BadParcelableException(sb.toString());
     }
 }

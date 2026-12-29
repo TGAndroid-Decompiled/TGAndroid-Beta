@@ -4,17 +4,17 @@ import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class iv1 implements ky2 {
+public final class iv1 implements my2 {
     public final TLRPC.TL_messageMediaPoll a;
     public final TLRPC.PollAnswer b;
-    public final od2 c;
+    public final pd2 c;
     public final kv1 d;
 
-    public iv1(kv1 kv1Var, TLRPC.TL_messageMediaPoll tL_messageMediaPoll, TLRPC.PollAnswer pollAnswer, od2 od2Var) {
+    public iv1(kv1 kv1Var, TLRPC.TL_messageMediaPoll tL_messageMediaPoll, TLRPC.PollAnswer pollAnswer, pd2 pd2Var) {
         this.d = kv1Var;
         this.a = tL_messageMediaPoll;
         this.b = pollAnswer;
-        this.c = od2Var;
+        this.c = pd2Var;
     }
 
     @Override
@@ -33,18 +33,18 @@ public final class iv1 implements ky2 {
     }
 
     @Override
-    public final void H1() {
-        ArrayList arrayList = new ArrayList(1);
-        arrayList.add(this.b);
-        vfa sendMessagesHelper = this.d.a.getSendMessagesHelper();
-        od2 od2Var = this.c;
-        sendMessagesHelper.v0(od2Var.getMessageObject(), arrayList, null);
-        od2Var.Z(true);
+    public final boolean G() {
+        return false;
     }
 
     @Override
-    public final boolean I() {
-        return false;
+    public final void I1() {
+        ArrayList arrayList = new ArrayList(1);
+        arrayList.add(this.b);
+        oha sendMessagesHelper = this.d.a.getSendMessagesHelper();
+        pd2 pd2Var = this.c;
+        sendMessagesHelper.v0(pd2Var.getMessageObject(), arrayList, null);
+        pd2Var.a0(true);
     }
 
     @Override
@@ -53,11 +53,11 @@ public final class iv1 implements ky2 {
     }
 
     @Override
-    public final void S() {
-        vfa sendMessagesHelper = this.d.a.getSendMessagesHelper();
-        od2 od2Var = this.c;
-        sendMessagesHelper.v0(od2Var.getMessageObject(), null, null);
-        od2Var.Z(true);
+    public final void M() {
+        oha sendMessagesHelper = this.d.a.getSendMessagesHelper();
+        pd2 pd2Var = this.c;
+        sendMessagesHelper.v0(pd2Var.getMessageObject(), null, null);
+        pd2Var.a0(true);
     }
 
     @Override
@@ -109,7 +109,7 @@ public final class iv1 implements ky2 {
     }
 
     @Override
-    public final g16 l1(ViewGroup viewGroup) {
+    public final h16 l1(ViewGroup viewGroup) {
         return null;
     }
 
@@ -119,12 +119,12 @@ public final class iv1 implements ky2 {
     }
 
     @Override
-    public final boolean m2() {
+    public final boolean m0() {
         return true;
     }
 
     @Override
-    public final boolean n0() {
+    public final boolean m2() {
         return true;
     }
 
@@ -149,32 +149,32 @@ public final class iv1 implements ky2 {
     }
 
     @Override
-    public final void y(x7c x7cVar, boolean z) {
+    public final void y(oac oacVar, boolean z) {
         yv1 yv1Var = this.d.a;
-        if (x7cVar != null && yv1Var.getParentActivity() != null) {
+        if (oacVar != null && yv1Var.getParentActivity() != null) {
             ?? tLObject = new TLObject();
-            tLObject.access_hash = x7cVar.access_hash;
-            tLObject.id = x7cVar.id;
-            tcb tcbVar = new tcb(yv1Var.getParentActivity(), yv1Var, tLObject, null, yv1Var.e0, yv1Var.Na);
+            tLObject.access_hash = oacVar.access_hash;
+            tLObject.id = oacVar.id;
+            meb mebVar = new meb(yv1Var.getParentActivity(), yv1Var, tLObject, null, yv1Var.e0, yv1Var.Na);
             boolean g8 = yv1Var.g8();
-            tcbVar.j0 = g8;
-            tcbVar.h = g8;
-            tcbVar.b2 = z;
-            yv1Var.showDialog(tcbVar);
+            mebVar.j0 = g8;
+            mebVar.h = g8;
+            mebVar.b2 = z;
+            yv1Var.showDialog(mebVar);
         }
     }
 
     @Override
-    public final xa7 z0() {
+    public final dc7 z0() {
         return this.c.getMessageObject();
     }
 
     @Override
-    public final void T1() {
+    public final void U() {
     }
 
     @Override
-    public final void V() {
+    public final void U1() {
     }
 
     @Override
@@ -182,15 +182,15 @@ public final class iv1 implements ky2 {
     }
 
     @Override
+    public final void C(TLRPC.Document document) {
+    }
+
+    @Override
     public final void E0(TLRPC.Document document) {
     }
 
     @Override
-    public final void G(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void M(TLRPC.Document document) {
+    public final void I(TLRPC.Document document) {
     }
 
     @Override
@@ -202,7 +202,7 @@ public final class iv1 implements ky2 {
     }
 
     @Override
-    public final void g0(TLRPC.Document document) {
+    public final void f0(TLRPC.Document document) {
     }
 
     @Override
@@ -210,15 +210,15 @@ public final class iv1 implements ky2 {
     }
 
     @Override
-    public final void q1(ofa ofaVar) {
+    public final void q1(hha hhaVar) {
     }
 
     @Override
-    public final void u0(String str) {
+    public final void t0(String str) {
     }
 
     @Override
-    public final void j0(TLRPC.StickerSet stickerSet, String str) {
+    public final void i0(TLRPC.StickerSet stickerSet, String str) {
     }
 
     @Override
@@ -226,11 +226,11 @@ public final class iv1 implements ky2 {
     }
 
     @Override
-    public final void C(CharSequence charSequence, String str, av1 av1Var) {
+    public final void H1(CharSequence charSequence, String str, ox1 ox1Var) {
     }
 
     @Override
-    public final void q0(Object obj, Object obj2, boolean z, int i, int i2) {
+    public final void p0(Object obj, Object obj2, boolean z, int i, int i2) {
     }
 
     @Override

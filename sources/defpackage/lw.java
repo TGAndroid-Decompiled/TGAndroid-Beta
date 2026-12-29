@@ -15,7 +15,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.Components.RadialProgress2;
 import org.telegram.ui.l;
-public final class lw extends FrameLayout implements yt3, bhe {
+public final class lw extends FrameLayout implements zt3, xje {
     public int H;
     public boolean I;
     public int J;
@@ -30,9 +30,9 @@ public final class lw extends FrameLayout implements yt3, bhe {
     public TLObject S;
     public TL_iv.PageBlock T;
     public boolean U;
-    public oa7 V;
+    public ub7 V;
     public Drawable W;
-    public final kp5 a;
+    public final mp5 a;
     public boolean a0;
     public final my b;
     public kx c;
@@ -47,20 +47,20 @@ public final class lw extends FrameLayout implements yt3, bhe {
     public int x;
     public int y;
 
-    public lw(Context context, kp5 kp5Var, my myVar, int i) {
+    public lw(Context context, mp5 mp5Var, my myVar, int i) {
         super(context);
-        this.a = kp5Var;
+        this.a = mp5Var;
         this.b = myVar;
         setWillNotDraw(false);
         this.e = new ImageReceiver(this);
-        nv nvVar = new nv(context, kp5Var, myVar, 1);
+        nv nvVar = new nv(context, mp5Var, myVar, 1);
         this.h = nvVar;
         RadialProgress2 radialProgress2 = new RadialProgress2(this, null);
         this.f = radialProgress2;
         radialProgress2.d = -1;
         radialProgress2.setColors(1711276032, 2130706432, -1, -2500135);
-        this.Q = au3.q(((l) kp5Var).b0).k();
-        addView(nvVar, nqh.c(-2.0f, -1));
+        this.Q = bu3.q(((l) mp5Var).b0).k();
+        addView(nvVar, euh.c(-2.0f, -1));
         this.n = i;
     }
 
@@ -100,7 +100,7 @@ public final class lw extends FrameLayout implements yt3, bhe {
         if (pageblockphoto2 != null) {
             TLRPC.Photo d = ly.d(pageblockphoto2.photo_id, this.S);
             if (d != null) {
-                this.L = og4.y(d.sizes, nm.b1(false), false, null, false);
+                this.L = pg4.y(d.sizes, nm.b1(false), false, null, false);
             } else {
                 this.L = null;
             }
@@ -114,11 +114,11 @@ public final class lw extends FrameLayout implements yt3, bhe {
     public final void b(boolean z) {
         boolean z2;
         int i = ((l) this.a).b0;
-        String t = og4.t(null, this.L);
-        og4.I(i);
-        File M = og4.M(this.L, null, true, true);
-        og4.I(i);
-        File M2 = og4.M(this.L, null, false, true);
+        String t = pg4.t(null, this.L);
+        pg4.I(i);
+        File M = pg4.M(this.L, null, true, true);
+        pg4.I(i);
+        File M2 = pg4.M(this.L, null, false, true);
         if (!M.exists() && (M2 == null || !M2.exists())) {
             z2 = false;
         } else {
@@ -131,17 +131,17 @@ public final class lw extends FrameLayout implements yt3, bhe {
             return;
         }
         if (z2) {
-            au3.q(i).v(this);
+            bu3.q(i).v(this);
             this.J = -1;
             radialProgress2.setIcon(getIconForCurrentState(), false, z);
         } else {
-            au3.q(i).a(t, null, this);
+            bu3.q(i).a(t, null, this);
             float f = 0.0f;
-            if (!this.a0 && !og4.I(i).V(t)) {
+            if (!this.a0 && !pg4.I(i).V(t)) {
                 this.J = 0;
             } else {
                 this.J = 1;
-                Float s = xt5.z().s(t);
+                Float s = zt5.z().s(t);
                 if (s != null) {
                     f = s.floatValue();
                 }
@@ -212,7 +212,7 @@ public final class lw extends FrameLayout implements yt3, bhe {
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         this.e.J();
-        au3.q(((l) this.a).b0).v(this);
+        bu3.q(((l) this.a).b0).v(this);
         kx kxVar = this.c;
         if (kxVar != null) {
             kxVar.h(this);
@@ -240,19 +240,19 @@ public final class lw extends FrameLayout implements yt3, bhe {
         if (imageReceiver.U0) {
             this.f.draw(canvas2);
         }
-        if (!TextUtils.isEmpty(this.R.url) && !(this.P instanceof ivf)) {
+        if (!TextUtils.isEmpty(this.R.url) && !(this.P instanceof ezf)) {
             int measuredWidth = getMeasuredWidth() - nm.M(35.0f);
             int M = (int) (imageReceiver.P0 + nm.M(11.0f));
             this.W.setBounds(measuredWidth, M, nm.M(24.0f) + measuredWidth, nm.M(24.0f) + M);
             this.W.draw(canvas2);
         }
         kx kxVar = this.c;
-        kp5 kp5Var = this.a;
+        mp5 mp5Var = this.a;
         int i = 0;
         if (kxVar != null) {
             canvas2.save();
             canvas2.translate(this.s, this.w);
-            l.s(kp5Var, canvas2, this, 0);
+            l.s(mp5Var, canvas2, this, 0);
             this.c.d(canvas2, this);
             canvas2.restore();
             i = 1;
@@ -260,18 +260,18 @@ public final class lw extends FrameLayout implements yt3, bhe {
         if (this.d != null) {
             canvas2.save();
             canvas2.translate(this.s, this.w + this.x);
-            l.s(kp5Var, canvas2, this, i);
+            l.s(mp5Var, canvas2, this, i);
             this.d.d(canvas2, this);
             canvas2.restore();
         }
-        l.r(canvas2, kp5Var, this.R, getMeasuredHeight());
+        l.r(canvas2, mp5Var, this.R, getMeasuredHeight());
     }
 
     @Override
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(ki6.M0(2131753901, null));
+        StringBuilder sb = new StringBuilder(fj6.M0(2131753901, null));
         if (this.c != null) {
             sb.append(", ");
             sb.append(this.c.d.getText());

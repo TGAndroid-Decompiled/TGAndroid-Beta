@@ -93,7 +93,7 @@ public class Vector<T extends TLObject> extends TLObject {
             TLParseException.doThrowOrLog(inputSerializedData, "StarGift", i, z);
             return null;
         }
-        Vector<Int> vector = new Vector<>(new wte((byte) 17));
+        Vector<Int> vector = new Vector<>(new cze((byte) 20));
         vector.readParams(inputSerializedData, z);
         return vector;
     }
@@ -103,7 +103,7 @@ public class Vector<T extends TLObject> extends TLObject {
             TLParseException.doThrowOrLog(inputSerializedData, "Vector", i, z);
             return null;
         }
-        Vector<Long> vector = new Vector<>(new wte((byte) 18));
+        Vector<Long> vector = new Vector<>(new cze((byte) 21));
         vector.readParams(inputSerializedData, z);
         return vector;
     }
@@ -118,7 +118,7 @@ public class Vector<T extends TLObject> extends TLObject {
         return strings;
     }
 
-    private static <T> ArrayList<T> deserialize(InputSerializedData inputSerializedData, e8f e8fVar, boolean z) {
+    private static <T> ArrayList<T> deserialize(InputSerializedData inputSerializedData, vbf vbfVar, boolean z) {
         int readInt32 = inputSerializedData.readInt32(z);
         if (readInt32 != 481674261) {
             TLParseException.doThrowOrLog(inputSerializedData, "Vector", readInt32, z);
@@ -131,7 +131,7 @@ public class Vector<T extends TLObject> extends TLObject {
         }
         ArrayList<T> arrayList = (ArrayList<T>) new ArrayList(readInt322);
         for (int i = 0; i < readInt322; i++) {
-            arrayList.add(e8fVar.a(Boolean.valueOf(z)));
+            arrayList.add(vbfVar.a(Boolean.valueOf(z)));
         }
         return arrayList;
     }
@@ -159,7 +159,7 @@ public class Vector<T extends TLObject> extends TLObject {
 
     public static ArrayList<byte[]> deserializeByteArray(InputSerializedData inputSerializedData, boolean z) {
         Objects.requireNonNull(inputSerializedData);
-        return deserialize(inputSerializedData, new t8f(inputSerializedData, (byte) 3), z);
+        return deserialize(inputSerializedData, new kcf(inputSerializedData, (byte) 3), z);
     }
 
     public static <T extends TLEnum> ArrayList<T> deserializeEnum(InputSerializedData inputSerializedData, TLDeserializer<T> tLDeserializer, boolean z) {
@@ -168,17 +168,17 @@ public class Vector<T extends TLObject> extends TLObject {
 
     public static ArrayList<Integer> deserializeInt(InputSerializedData inputSerializedData, boolean z) {
         Objects.requireNonNull(inputSerializedData);
-        return deserialize(inputSerializedData, new t8f(inputSerializedData, (byte) 1), z);
+        return deserialize(inputSerializedData, new kcf(inputSerializedData, (byte) 1), z);
     }
 
     public static ArrayList<java.lang.Long> deserializeLong(InputSerializedData inputSerializedData, boolean z) {
         Objects.requireNonNull(inputSerializedData);
-        return deserialize(inputSerializedData, new t8f(inputSerializedData, (byte) 0), z);
+        return deserialize(inputSerializedData, new kcf(inputSerializedData, (byte) 0), z);
     }
 
     public static ArrayList<String> deserializeString(InputSerializedData inputSerializedData, boolean z) {
         Objects.requireNonNull(inputSerializedData);
-        return deserialize(inputSerializedData, new t8f(inputSerializedData, (byte) 2), z);
+        return deserialize(inputSerializedData, new kcf(inputSerializedData, (byte) 2), z);
     }
 
     public static <T extends TLObject> void serialize(OutputSerializedData outputSerializedData, ArrayList<T> arrayList) {
@@ -191,26 +191,26 @@ public class Vector<T extends TLObject> extends TLObject {
 
     public static void serializeByteArray(OutputSerializedData outputSerializedData, ArrayList<byte[]> arrayList) {
         Objects.requireNonNull(outputSerializedData);
-        serialize(outputSerializedData, new u8f(outputSerializedData, (byte) 4), arrayList);
+        serialize(outputSerializedData, new lcf(outputSerializedData, (byte) 4), arrayList);
     }
 
     public static <T extends TLEnum> void serializeEnum(OutputSerializedData outputSerializedData, ArrayList<T> arrayList) {
-        serialize(outputSerializedData, new u8f(outputSerializedData, (byte) 3), arrayList);
+        serialize(outputSerializedData, new lcf(outputSerializedData, (byte) 3), arrayList);
     }
 
     public static void serializeInt(OutputSerializedData outputSerializedData, ArrayList<Integer> arrayList) {
         Objects.requireNonNull(outputSerializedData);
-        serialize(outputSerializedData, new u8f(outputSerializedData, (byte) 2), arrayList);
+        serialize(outputSerializedData, new lcf(outputSerializedData, (byte) 2), arrayList);
     }
 
     public static void serializeLong(OutputSerializedData outputSerializedData, ArrayList<java.lang.Long> arrayList) {
         Objects.requireNonNull(outputSerializedData);
-        serialize(outputSerializedData, new u8f(outputSerializedData, (byte) 1), arrayList);
+        serialize(outputSerializedData, new lcf(outputSerializedData, (byte) 1), arrayList);
     }
 
     public static void serializeString(OutputSerializedData outputSerializedData, ArrayList<String> arrayList) {
         Objects.requireNonNull(outputSerializedData);
-        serialize(outputSerializedData, new u8f(outputSerializedData, (byte) 0), arrayList);
+        serialize(outputSerializedData, new lcf(outputSerializedData, (byte) 0), arrayList);
     }
 
     private static boolean validateSize(int i, int i2, int i3) {
@@ -249,11 +249,11 @@ public class Vector<T extends TLObject> extends TLObject {
         return arrayList;
     }
 
-    public static <T> void serialize(OutputSerializedData outputSerializedData, d8f d8fVar, ArrayList<T> arrayList) {
+    public static <T> void serialize(OutputSerializedData outputSerializedData, ubf ubfVar, ArrayList<T> arrayList) {
         outputSerializedData.writeInt32(481674261);
         outputSerializedData.writeInt32(arrayList.size());
         for (int i = 0; i < arrayList.size(); i++) {
-            d8fVar.a(arrayList.get(i));
+            ubfVar.a(arrayList.get(i));
         }
     }
 

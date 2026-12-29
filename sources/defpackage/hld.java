@@ -1,38 +1,23 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-public final class hld extends TLMethod {
-    public long hash;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -842824308) {
-            if (i != 471437699) {
-                tLObject = null;
-            } else {
-                tLObject = new TLObject();
-            }
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.wallpapers = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (q4d) TLObject.TLdeserialize("account.WallPapers", tLObject, inputSerializedData, i, z);
-    }
+public final class hld extends fld {
+    public byte[] request_token;
 
     @Override
     public final String getName() {
-        return "account.getWallPapers";
+        return "upload.cdnFileReuploadNeeded";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.request_token = inputSerializedData.readByteArray(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(127302966);
-        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt32(-290921362);
+        outputSerializedData.writeByteArray(this.request_token);
     }
 }

@@ -2,25 +2,33 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class g7c extends f7c {
-    public p5c peer;
-    public long saved_id;
+import org.telegram.tgnet.TLObject;
+public final class g7c extends c7c {
+    public umc option;
+    public dbc purpose;
 
     @Override
     public final String getName() {
-        return "inputSavedStarGiftChat";
+        return "inputInvoicePremiumGiftCode";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.peer = p5c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.saved_id = inputSerializedData.readInt64(z);
+        TLObject tLObject;
+        this.purpose = dbc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        if (629052971 != readInt32) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        this.option = (umc) TLObject.TLdeserialize("premiumGiftCodeOption", tLObject, inputSerializedData, readInt32, z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-251549057);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt64(this.saved_id);
+        outputSerializedData.writeInt32(-1734841331);
+        this.purpose.serializeToStream(outputSerializedData);
+        this.option.serializeToStream(outputSerializedData);
     }
 }

@@ -1,29 +1,24 @@
 package defpackage;
+public final class ld4 implements Runnable {
+    public final byte a;
+    public final yd4 b;
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
-public final class ld4 implements ce4, du5 {
-    public final xd4 a;
-
-    public ld4(xd4 xd4Var) {
-        this.a = xd4Var;
+    public ld4(yd4 yd4Var, byte b) {
+        this.a = b;
+        this.b = yd4Var;
     }
 
     @Override
-    public final void A(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        if (z && !z2) {
-            xd4 xd4Var = this.a;
-            if (xd4Var.h0 >= 1.0f) {
-                xd4Var.post(new kd4(xd4Var, (byte) 1));
-            }
+    public final void run() {
+        byte b = this.a;
+        yd4 yd4Var = this.b;
+        switch (b) {
+            case 0:
+                yd4Var.C();
+                return;
+            default:
+                yd4Var.requestLayout();
+                return;
         }
-    }
-
-    @Override
-    public final void p(ImageReceiver imageReceiver) {
-    }
-
-    @Override
-    public final void J(int i, Drawable drawable) {
     }
 }

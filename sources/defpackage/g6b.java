@@ -1,120 +1,87 @@
 package defpackage;
 
 import android.app.Activity;
-import android.content.Context;
-import android.view.KeyEvent;
-import android.view.View;
-public final class g6b implements View.OnClickListener {
-    public final byte a = 1;
-    public final int b;
-    public final boolean c;
-    public final wie d;
-    public final long e;
-    public final KeyEvent.Callback f;
-    public final Object h;
-    public final Object n;
-    public final Context r;
-    public final Object s;
+import android.webkit.WebView;
+import android.widget.TextView;
+import java.util.List;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.WalletEngine2;
+public final class g6b implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
 
-    public g6b(v61 v61Var, int i, qqc qqcVar, dz0[] dz0VarArr, long j, Activity activity, wie wieVar, boolean z, String str) {
-        this.f = v61Var;
-        this.b = i;
-        this.h = qqcVar;
-        this.n = dz0VarArr;
-        this.e = j;
-        this.r = activity;
-        this.d = wieVar;
-        this.c = z;
-        this.s = str;
+    public g6b(WalletEngine2 walletEngine2, pbf pbfVar, bfe bfeVar, String str, String str2) {
+        this.a = (byte) 13;
+        this.b = walletEngine2;
+        this.c = pbfVar;
+        this.e = bfeVar;
+        this.d = str;
+        this.f = str2;
     }
 
     @Override
-    public final void onClick(View view) {
-        int i;
-        String str;
-        byte b = this.a;
-        Object obj = this.s;
-        boolean z = this.c;
-        Object obj2 = this.n;
-        Object obj3 = this.h;
-        KeyEvent.Callback callback = this.f;
-        switch (b) {
-            case 0:
-                v61 v61Var = (v61) callback;
-                qqc qqcVar = (qqc) obj3;
-                dz0[] dz0VarArr = (dz0[]) obj2;
-                Activity activity = (Activity) this.r;
-                String str2 = (String) obj;
-                if (!v61Var.U) {
-                    int i2 = this.b;
-                    o5b v = o5b.v(i2, false);
-                    long j = this.e;
-                    v00 v00Var = new v00(v61Var, qqcVar, i2, dz0VarArr, j, (byte) 11);
-                    if (v.f.amount < qqcVar.pricing.amount) {
-                        long j2 = qqcVar.pricing.amount;
-                        if (z) {
-                            i = 8;
-                        } else if (j < 0) {
-                            i = 2;
-                        } else {
-                            i = 7;
-                        }
-                        new h7b(activity, this.d, j2, i, str2, v00Var, j).show();
-                        return;
-                    }
-                    v00Var.run();
-                    return;
-                }
-                return;
-            default:
-                j8b j8bVar = (j8b) callback;
-                xa7 xa7Var = (xa7) obj3;
-                yv1 yv1Var = (yv1) obj2;
-                tub tubVar = (tub) obj;
-                if (!j8bVar.M1) {
-                    long value = j8bVar.r1.getValue();
-                    if ((j8bVar.K1 != null || (xa7Var != null && yv1Var != null)) && j8bVar.Q1 == null) {
-                        int i3 = this.b;
-                        if (gj7.w1(i3).B2()) {
-                            jog.b(i3);
-                            return;
-                        }
-                        o5b v2 = o5b.v(i3, false);
-                        mg7 mg7Var = new mg7(j8bVar, value, v2, xa7Var, yv1Var, (byte) 21);
-                        if (v2.e && v2.m().amount < value) {
-                            Context context = this.r;
-                            wie wieVar = this.d;
-                            long j3 = this.e;
-                            if (z) {
-                                new h7b(context, wieVar, value, 17, fj3.r(i3, j3), mg7Var, j3).show();
-                                return;
-                            }
-                            if (tubVar == null) {
-                                str = "";
-                            } else {
-                                str = tubVar.title;
-                            }
-                            new h7b(context, wieVar, value, 5, str, mg7Var, j3).show();
-                            return;
-                        }
-                        mg7Var.run();
-                        return;
-                    }
-                    return;
-                }
-                return;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.g6b.run():void");
     }
 
-    public g6b(j8b j8bVar, xa7 xa7Var, yv1 yv1Var, int i, boolean z, Context context, wie wieVar, long j, tub tubVar) {
-        this.f = j8bVar;
-        this.h = xa7Var;
-        this.n = yv1Var;
-        this.b = i;
-        this.c = z;
-        this.r = context;
-        this.d = wieVar;
-        this.e = j;
-        this.s = tubVar;
+    public g6b(meb mebVar, String str, TLRPC.TL_error tL_error, TLObject tLObject, TextView textView) {
+        this.a = (byte) 5;
+        this.b = mebVar;
+        this.d = str;
+        this.c = tL_error;
+        this.e = tLObject;
+        this.f = textView;
+    }
+
+    public g6b(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
+        this.f = obj5;
+    }
+
+    public g6b(List list, nbf nbfVar, lbc lbcVar, mtc mtcVar, Activity activity) {
+        this.a = (byte) 4;
+        this.b = list;
+        this.f = nbfVar;
+        this.c = lbcVar;
+        this.d = mtcVar;
+        this.e = activity;
+    }
+
+    public g6b(h7b h7bVar, TLRPC.TL_error tL_error, nbf nbfVar, TLObject tLObject, q7c q7cVar) {
+        this.a = (byte) 3;
+        this.b = h7bVar;
+        this.c = tL_error;
+        this.f = nbfVar;
+        this.d = tLObject;
+        this.e = q7cVar;
+    }
+
+    public g6b(WalletEngine2 walletEngine2, AtomicBoolean atomicBoolean, nbf nbfVar, TL_wallet.walletTransaction wallettransaction, String str) {
+        this.a = (byte) 12;
+        this.b = walletEngine2;
+        this.c = atomicBoolean;
+        this.f = nbfVar;
+        this.e = wallettransaction;
+        this.d = str;
+    }
+
+    public g6b(boolean[] zArr, WebView webView, zyf zyfVar, String str, yv0 yv0Var) {
+        this.a = (byte) 14;
+        this.c = zArr;
+        this.b = webView;
+        this.e = zyfVar;
+        this.d = str;
+        this.f = yv0Var;
     }
 }

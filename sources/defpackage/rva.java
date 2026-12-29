@@ -1,97 +1,111 @@
 package defpackage;
 
-import java.util.Map;
-public final class rva implements Map.Entry, Comparable {
-    public final Comparable a;
-    public Object b;
-    public final qva c;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
+public final class rva extends View {
+    public final ImageReceiver a;
+    public final sd0 b;
+    public final Paint c;
+    public float d;
+    public boolean e;
+    public ValueAnimator f;
 
-    public rva(qva qvaVar, Comparable comparable, Object obj) {
-        this.c = qvaVar;
-        this.a = comparable;
-        this.b = obj;
+    public rva(Context context) {
+        super(context);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.a = imageReceiver;
+        this.b = new sd0((ule) null);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        imageReceiver.o0(nm.M(28.0f));
+        paint.setStrokeWidth(nm.M(2.0f));
+        paint.setStyle(Paint.Style.STROKE);
     }
 
-    @Override
-    public final int compareTo(Object obj) {
-        return this.a.compareTo(((rva) obj).a);
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        boolean equals;
-        boolean equals2;
-        if (obj != this) {
-            if (obj instanceof Map.Entry) {
-                Map.Entry entry = (Map.Entry) obj;
-                Object key = entry.getKey();
-                Comparable comparable = this.a;
-                if (comparable == null) {
-                    if (key == null) {
-                        equals = true;
-                    } else {
-                        equals = false;
-                    }
-                } else {
-                    equals = comparable.equals(key);
-                }
-                if (equals) {
-                    Object obj2 = this.b;
-                    Object value = entry.getValue();
-                    if (obj2 == null) {
-                        if (value == null) {
-                            equals2 = true;
-                        } else {
-                            equals2 = false;
-                        }
-                    } else {
-                        equals2 = obj2.equals(value);
-                    }
-                    if (equals2) {
-                    }
-                }
+    public final void a(boolean z, boolean z2) {
+        ValueAnimator valueAnimator = this.f;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        float f = 0.0f;
+        if (z2) {
+            if (z) {
+                f = 1.0f;
             }
-            return false;
+            ValueAnimator duration = ValueAnimator.ofFloat(this.d, f).setDuration(200L);
+            duration.setInterpolator(i63.f);
+            duration.addUpdateListener(new f8a(this, (byte) 14));
+            duration.addListener(new by8(this, (byte) 29));
+            duration.start();
+            this.f = duration;
+            return;
         }
-        return true;
-    }
-
-    @Override
-    public final Object getKey() {
-        return this.a;
-    }
-
-    @Override
-    public final Object getValue() {
-        return this.b;
-    }
-
-    @Override
-    public final int hashCode() {
-        int hashCode;
-        int i = 0;
-        Comparable comparable = this.a;
-        if (comparable == null) {
-            hashCode = 0;
-        } else {
-            hashCode = comparable.hashCode();
+        if (z) {
+            f = 1.0f;
         }
-        Object obj = this.b;
-        if (obj != null) {
-            i = obj.hashCode();
-        }
-        return hashCode ^ i;
+        this.d = f;
+        invalidate();
     }
 
     @Override
-    public final Object setValue(Object obj) {
-        this.c.c();
-        Object obj2 = this.b;
-        this.b = obj;
-        return obj2;
+    public final boolean isSelected() {
+        if (this.d == 1.0f) {
+            return true;
+        }
+        return false;
     }
 
-    public final String toString() {
-        return this.a + "=" + this.b;
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.H();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.J();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        canvas.save();
+        float f = (this.d * 0.1f) + 0.9f;
+        canvas.scale(f, f);
+        int v0 = yle.v0(null, yle.g5, false);
+        Paint paint = this.c;
+        paint.setColor(v0);
+        paint.setAlpha((int) (Color.alpha(paint.getColor()) * this.d));
+        float strokeWidth = paint.getStrokeWidth();
+        RectF rectF = nm.P;
+        rectF.set(strokeWidth, strokeWidth, getWidth() - strokeWidth, getHeight() - strokeWidth);
+        canvas.drawArc(rectF, -90.0f, this.d * 360.0f, false, paint);
+        canvas.restore();
+        if (!this.e) {
+            float strokeWidth2 = paint.getStrokeWidth() * 2.5f * this.d;
+            float f2 = 2.0f * strokeWidth2;
+            ImageReceiver imageReceiver = this.a;
+            imageReceiver.g0(strokeWidth2, strokeWidth2, getWidth() - f2, getHeight() - f2);
+            imageReceiver.g(canvas);
+        }
+    }
+
+    public void setAvatar(TLObject tLObject) {
+        sd0 sd0Var = this.b;
+        sd0Var.n(tLObject);
+        this.a.S(tLObject, sd0Var, null);
+    }
+
+    public void setHideAvatar(boolean z) {
+        this.e = z;
+        invalidate();
     }
 }

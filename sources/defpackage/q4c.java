@@ -2,37 +2,25 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class q4c extends l4c {
-    public int flags;
-    public TLRPC.TL_textWithEntities message;
-    public int months;
-    public b9c user_id;
+public final class q4c extends o4c {
+    public sbc bot_id;
+    public String short_name;
 
     @Override
     public final String getName() {
-        return "inputInvoicePremiumGiftStars";
+        return "inputBotAppShortName";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.user_id = b9c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.months = inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.message = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
+        this.bot_id = sbc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.short_name = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-625298705);
-        outputSerializedData.writeInt32(this.flags);
-        this.user_id.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.months);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.message.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(-1869872121);
+        this.bot_id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.short_name);
     }
 }

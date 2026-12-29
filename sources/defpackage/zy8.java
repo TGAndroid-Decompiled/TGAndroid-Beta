@@ -1,61 +1,115 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.RectF;
-import org.telegram.ui.ProfileActivity;
-public final class zy8 extends qm {
-    public final ProfileActivity Z0;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.json.JSONArray;
+import org.json.JSONObject;
+public final class zy8 {
+    public final String a;
+    public final JSONObject b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public final String f;
+    public final String g;
+    public final ArrayList h;
+    public final ArrayList i;
 
-    public zy8(ProfileActivity profileActivity, Context context) {
-        super(context);
-        this.Z0 = profileActivity;
+    public zy8(String str) {
+        ArrayList arrayList;
+        this.a = str;
+        JSONObject jSONObject = new JSONObject(str);
+        this.b = jSONObject;
+        String optString = jSONObject.optString("productId");
+        this.c = optString;
+        String optString2 = jSONObject.optString("type");
+        this.d = optString2;
+        if (!TextUtils.isEmpty(optString)) {
+            if (!TextUtils.isEmpty(optString2)) {
+                this.e = jSONObject.optString("title");
+                jSONObject.optString("name");
+                jSONObject.optString("description");
+                jSONObject.optString("packageDisplayName");
+                jSONObject.optString("iconUrl");
+                this.f = jSONObject.optString("skuDetailsToken");
+                this.g = jSONObject.optString("serializedDocid");
+                JSONArray optJSONArray = jSONObject.optJSONArray("subscriptionOfferDetails");
+                if (optJSONArray != null) {
+                    ArrayList arrayList2 = new ArrayList();
+                    for (int i = 0; i < optJSONArray.length(); i++) {
+                        arrayList2.add(new yy8(optJSONArray.getJSONObject(i)));
+                    }
+                    this.h = arrayList2;
+                } else {
+                    if (!optString2.equals("subs") && !optString2.equals("play_pass_subs")) {
+                        arrayList = null;
+                    } else {
+                        arrayList = new ArrayList();
+                    }
+                    this.h = arrayList;
+                }
+                JSONObject optJSONObject = this.b.optJSONObject("oneTimePurchaseOfferDetails");
+                JSONArray optJSONArray2 = this.b.optJSONArray("oneTimePurchaseOfferDetailsList");
+                ArrayList arrayList3 = new ArrayList();
+                if (optJSONArray2 != null) {
+                    for (int i2 = 0; i2 < optJSONArray2.length(); i2++) {
+                        arrayList3.add(new wy8(optJSONArray2.getJSONObject(i2)));
+                    }
+                    this.i = arrayList3;
+                    return;
+                } else if (optJSONObject != null) {
+                    arrayList3.add(new wy8(optJSONObject));
+                    this.i = arrayList3;
+                    return;
+                } else {
+                    this.i = null;
+                    return;
+                }
+            }
+            ej6.j("Product type cannot be empty.");
+            throw null;
+        }
+        ej6.j("Product id cannot be empty.");
+        throw null;
     }
 
-    @Override
-    public final void setAlpha(float f) {
-        super.setAlpha(f);
-        RectF rectF = ProfileActivity.o7;
-        this.Z0.V1();
+    public final wy8 a() {
+        ArrayList arrayList = this.i;
+        if (arrayList != null && !arrayList.isEmpty()) {
+            return (wy8) arrayList.get(0);
+        }
+        return null;
     }
 
-    @Override
-    public final void setTextColor(int i) {
-        int q1;
-        ProfileActivity profileActivity = this.Z0;
-        profileActivity.V5 = i;
-        int f = ro2.f(profileActivity.R5, i, aje.u0(aje.s6, profileActivity.D0));
-        super.setTextColor(f);
-        t09 t09Var = profileActivity.U6;
-        if (t09Var != null && t09Var.c != (q1 = aje.q1(1.4f, aje.a(-0.02f, 0.15f, f)))) {
-            t09Var.c = q1;
-            t09Var.invalidateSelf();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof zy8)) {
+            return false;
+        }
+        return TextUtils.equals(this.a, ((zy8) obj).a);
     }
 
-    @Override
-    public final void setTranslationX(float f) {
-        super.setTranslationX(f);
-        RectF rectF = ProfileActivity.o7;
-        ProfileActivity profileActivity = this.Z0;
-        profileActivity.B2();
-        o3b o3bVar = profileActivity.W;
-        if (o3bVar != null) {
-            o3bVar.setTranslationX(f - profileActivity.B2());
-        }
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 
-    @Override
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        RectF rectF = ProfileActivity.o7;
-        ProfileActivity profileActivity = this.Z0;
-        if (profileActivity.W != null) {
-            nm.M(3.0f);
-            profileActivity.W.getVisibilityFactor();
-        }
-        o3b o3bVar = profileActivity.W;
-        if (o3bVar != null) {
-            o3bVar.setTranslationY(f - nm.M(7.0f));
-        }
+    public final String toString() {
+        String obj = this.b.toString();
+        String valueOf = String.valueOf(this.h);
+        StringBuilder sb = new StringBuilder("ProductDetails{jsonString='");
+        zt6.x(sb, this.a, "', parsedJson=", obj, ", productId='");
+        sb.append(this.c);
+        sb.append("', productType='");
+        sb.append(this.d);
+        sb.append("', title='");
+        sb.append(this.e);
+        sb.append("', productDetailsToken='");
+        sb.append(this.f);
+        sb.append("', subscriptionOfferDetails=");
+        sb.append(valueOf);
+        sb.append("}");
+        return sb.toString();
     }
 }

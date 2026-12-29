@@ -1,39 +1,33 @@
 package defpackage;
-public final class rme implements f1a {
-    public final f1a a;
-    public final long b;
 
-    public rme(f1a f1aVar, long j) {
-        this.a = f1aVar;
-        this.b = j;
+import android.animation.ValueAnimator;
+public final class rme implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final tme b;
+
+    public rme(tme tmeVar, byte b) {
+        this.a = b;
+        this.b = tmeVar;
     }
 
     @Override
-    public final int a() {
-        return this.a.a();
-    }
-
-    @Override
-    public final boolean d() {
-        return this.a.d();
-    }
-
-    @Override
-    public final void e() {
-        this.a.e();
-    }
-
-    @Override
-    public final int o(long j) {
-        return this.a.o(j - this.b);
-    }
-
-    @Override
-    public final int p(dy3 dy3Var, wb3 wb3Var, int i) {
-        int p = this.a.p(dy3Var, wb3Var, i);
-        if (p == -4) {
-            wb3Var.e += this.b;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        tme tmeVar = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                tmeVar.a.setStyleMorphProgress(floatValue);
+                tmeVar.x = floatValue;
+                tmeVar.requestLayout();
+                return;
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                tmeVar.s = floatValue2;
+                tmeVar.x = floatValue2;
+                tmeVar.requestLayout();
+                tmeVar.invalidate();
+                return;
         }
-        return p;
     }
 }

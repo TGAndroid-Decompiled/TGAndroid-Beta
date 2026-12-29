@@ -1,26 +1,26 @@
 package defpackage;
 
 import org.telegram.ui.Dictation.DictationAsr;
-public final class tp3 implements up3 {
-    public long a;
+public final class tp3 implements Runnable {
+    public final byte a;
+    public final yp3 b;
 
-    @Override
-    public final int c(int i, int i2, float[] fArr) {
-        int nativeDecodeRead;
-        long j = this.a;
-        if (j != 0) {
-            nativeDecodeRead = DictationAsr.nativeDecodeRead(j, fArr, i, i2);
-            return Math.max(0, nativeDecodeRead);
-        }
-        return 0;
+    public tp3(yp3 yp3Var, byte b) {
+        this.a = b;
+        this.b = yp3Var;
     }
 
     @Override
-    public final synchronized void close() {
-        long j = this.a;
-        if (j != 0) {
-            DictationAsr.nativeDecodeClose(j);
-            this.a = 0L;
+    public final void run() {
+        byte b = this.a;
+        yp3 yp3Var = this.b;
+        switch (b) {
+            case 0:
+                DictationAsr.e0(yp3Var);
+                return;
+            default:
+                DictationAsr.e0(yp3Var);
+                return;
         }
     }
 }

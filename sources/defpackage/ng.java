@@ -23,11 +23,11 @@ public final class ng implements re {
             case 0:
                 try {
                     Intent intent = new Intent("android.intent.action.VIEW", Uri.fromParts("sms", str, null));
-                    intent.putExtra("sms_body", hx2.r(eVar.getCurrentAccount()).s(1));
+                    intent.putExtra("sms_body", jx2.r(eVar.getCurrentAccount()).s(1));
                     eVar.getParentActivity().startActivityForResult(intent, 500);
                     return;
                 } catch (Exception e) {
-                    tg4.g(e, true);
+                    ug4.g(e, true);
                     return;
                 }
             default:
@@ -35,7 +35,7 @@ public final class ng implements re {
                     eVar.getParentActivity().startActivityForResult(new Intent("android.intent.action.VIEW", Uri.parse("market://details?id=" + str)), 500);
                     return;
                 } catch (Exception e2) {
-                    tg4.g(e2, true);
+                    ug4.g(e2, true);
                     return;
                 }
         }

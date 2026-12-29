@@ -1,16 +1,10 @@
 package defpackage;
+public final class upg {
+    public static final upg c = new Object();
+    public volatile Thread a;
+    public volatile upg b;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public abstract class upg extends mdg implements fvg {
-    public static fvg asInterface(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.flags.IFlagProvider");
-        if (queryLocalInterface instanceof fvg) {
-            return (fvg) queryLocalInterface;
-        }
-        return new ojg(iBinder);
+    public upg() {
+        aqg.h.d(this, Thread.currentThread());
     }
 }

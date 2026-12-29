@@ -1,14 +1,28 @@
 package defpackage;
 
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class vkc extends kkc {
+import org.telegram.tgnet.TLObject;
+public final class vkc extends TLObject {
+    public static final int a = 0;
+    public int date;
+    public ukc peer_id;
+
     @Override
     public final String getName() {
-        return "privacyValueDisallowContacts";
+        return "peerBlocked";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.peer_id = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.date = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-125240806);
+        outputSerializedData.writeInt32(-386039788);
+        this.peer_id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.date);
     }
 }

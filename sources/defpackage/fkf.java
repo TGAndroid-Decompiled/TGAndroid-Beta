@@ -1,289 +1,204 @@
 package defpackage;
 
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
 import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.PorterDuffXfermode;
-import android.view.MotionEvent;
+import android.view.TextureView;
 import android.view.View;
-public final class fkf extends View {
-    public ValueAnimator H;
-    public final jgf I;
-    public ValueAnimator J;
-    public float K;
-    public float L;
-    public float M;
-    public pa9 a;
-    public pa9 b;
-    public pa9 c;
-    public final Paint d;
-    public final Paint e;
-    public final Paint f;
-    private final Path h;
-    public final int n;
-    public int r;
-    public int s;
-    public boolean w;
-    public int x;
-    public ekf y;
+import android.view.WindowManager;
+import android.widget.TextView;
+import java.security.SecureRandom;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.voip.OrientationHelper;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class fkf extends AnimatorListenerAdapter {
+    public final byte a;
+    public final Object b;
 
-    public fkf(Context context, jgf jgfVar) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.d = paint;
-        Paint paint2 = new Paint(1);
-        this.e = paint2;
-        Paint paint3 = new Paint(1);
-        this.f = paint3;
-        this.h = new Path();
-        int M = nm.M(26.0f);
-        this.n = M;
-        this.r = M;
-        this.s = 0;
-        this.w = false;
-        this.x = 0;
-        this.K = 1.0f;
-        this.I = jgfVar;
-        jgfVar.a(this);
-        setLayerType(1, null);
-        paint2.setColor(-1);
-        paint.setColor(-16777216);
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-        paint3.setColor(-16777216);
-        paint3.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.SRC_ATOP));
-        paint3.setAlpha(35);
-    }
-
-    private void setPressedBtn(boolean z) {
-        float f;
-        ValueAnimator valueAnimator = this.J;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        float f2 = this.K;
-        if (z) {
-            f = 0.8f;
-        } else {
-            f = 1.0f;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-        this.J = ofFloat;
-        ofFloat.addUpdateListener(new ckf(this, (byte) 0));
-        this.J.setDuration(150L);
-        this.J.start();
-    }
-
-    public final void a(int i, boolean z, boolean z2) {
-        ValueAnimator ofInt;
-        ValueAnimator valueAnimator = this.H;
-        if (valueAnimator != null && valueAnimator.isRunning()) {
-            this.H.removeAllUpdateListeners();
-            this.H.cancel();
-            z2 = false;
-        }
-        int i2 = this.n;
-        if (z2) {
-            pa9 pa9Var = this.c;
-            ValueAnimator valueAnimator2 = this.H;
-            if (pa9Var != null) {
-                if (valueAnimator2 != null) {
-                    valueAnimator2.removeAllUpdateListeners();
-                    this.H.cancel();
-                }
-                if (z) {
-                    ofInt = ValueAnimator.ofInt(20, 100);
-                } else {
-                    ofInt = ValueAnimator.ofInt(100, 20);
-                }
-                this.H = ofInt;
-                ofInt.addUpdateListener(new ckf(this, (byte) 1));
-                this.H.setDuration(200L);
-                this.H.start();
-                if (i == 2) {
-                    this.c.J(0, false, false);
-                    this.c.start();
-                }
-            } else {
-                if (valueAnimator2 != null) {
-                    valueAnimator2.removeAllUpdateListeners();
-                    this.H.cancel();
-                }
-                ValueAnimator ofInt2 = ValueAnimator.ofInt(0, i2);
-                this.H = ofInt2;
-                if (z) {
-                    this.r = i2;
-                    ofInt2.addUpdateListener(new ckf(this, (byte) 2));
-                    this.H.addListener(new dkf(this, (byte) 0));
-                    this.H.setDuration(200L);
-                    this.H.start();
-                    this.b.J(0, false, false);
-                    this.b.start();
-                } else {
-                    this.s = i2;
-                    ofInt2.addUpdateListener(new ckf(this, (byte) 3));
-                    this.H.setDuration(200L);
-                    this.H.addListener(new dkf(this, (byte) 1));
-                    this.H.start();
-                }
-            }
-        } else if (z) {
-            this.s = i2;
-            this.r = 0;
-            this.x = 100;
-            if (i == 3 || i == 1) {
-                pa9 pa9Var2 = this.b;
-                pa9Var2.J(pa9Var2.e[0] - 1, false, false);
-            }
-        } else {
-            this.s = 0;
-            this.r = i2;
-            this.x = 20;
-        }
-        this.w = z;
-        invalidate();
+    public fkf(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        boolean z;
+    public final void onAnimationEnd(Animator animator) {
         int i;
-        canvas.save();
-        float f = this.K;
-        canvas.scale(f, f, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
-        float width = getWidth() / 2.0f;
-        float height = getHeight() / 2.0f;
-        float x = ((View) getParent()).getX() + getX();
-        float y = ((View) ((View) getParent()).getParent()).getY() + getY();
-        jgf jgfVar = this.I;
-        int i2 = jgfVar.g;
-        Paint paint = jgfVar.j;
-        qq qqVar = jgfVar.a;
-        float f2 = jgfVar.g;
-        float f3 = 1.12f * f2;
-        float f4 = -x;
-        float f5 = -y;
-        qqVar.n(f4 - ((f3 - jgfVar.f) / 2.0f), f5 - ((f3 - f2) / 2.0f), (i2 * 1.12f) / ((Bitmap) qqVar.c).getHeight(), jgfVar.h);
-        jgfVar.c.l(f4, f5, jgfVar.f - x, jgfVar.g - y);
-        pa9 pa9Var = this.c;
-        Paint paint2 = this.e;
-        Paint paint3 = this.d;
-        int i3 = this.n;
-        if (pa9Var != null) {
-            if (this.x > 20) {
-                Paint paint4 = this.f;
-                paint4.setAlpha((int) ((i * 35) / 100.0f));
-                paint2.setAlpha((int) ((this.x * 255) / 100.0f));
-                canvas.drawCircle(width, height, i3, paint2);
-                this.c.m(canvas, paint3, 0L);
-                this.c.m(canvas, paint4, 0L);
+        int i2;
+        float f = 1.0f;
+        int i3 = 4;
+        switch (this.a) {
+            case 0:
+                gkf gkfVar = (gkf) this.b;
+                gkfVar.i = false;
+                gkfVar.l.setAlpha(35);
+                gkfVar.k.setAlpha(102);
+                gkfVar.j.setAlpha(35);
+                gkfVar.c();
                 return;
-            }
-            float f6 = i3;
-            if (!jgfVar.i) {
-                paint = (Paint) qqVar.a;
-            }
-            canvas.drawCircle(width, height, f6, paint);
-            if (jgfVar.e) {
-                canvas.drawCircle(width, height, f6, (Paint) jgfVar.c.a);
-            }
-            this.c.draw(canvas);
-        } else if (this.b != null && this.a != null) {
-            int i4 = this.r;
-            boolean z2 = true;
-            if (i4 == i3 && this.s == 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int i5 = this.s;
-            z2 = (i5 == i3 && i4 == 0) ? false : false;
-            if (i5 == i3 && i4 > 0 && i4 != i3) {
-                canvas.drawCircle(width, height, i5, paint2);
-                canvas.drawCircle(width, height, this.r, paint3);
-                this.b.setAlpha(255);
-                this.b.m(canvas, paint3, 0L);
-                this.b.setAlpha(35);
-                this.b.draw(canvas);
-                this.h.reset();
-                this.h.addCircle(width, height, this.r, Path.Direction.CW);
-                canvas.clipPath(this.h);
-                canvas.drawCircle(width, height, this.r, paint3);
-            }
-            if (z || this.r > 0) {
-                float f7 = this.r;
-                if (!jgfVar.i) {
-                    paint = (Paint) qqVar.a;
+            case 1:
+                skf skfVar = ((qkf) this.b).c;
+                skfVar.S = false;
+                skfVar.requestLayout();
+                return;
+            case 2:
+                enf enfVar = (enf) this.b;
+                enfVar.R = 0.0f;
+                enfVar.S = 0.0f;
+                dnf dnfVar = enfVar.d;
+                dnfVar.setScaleX(enfVar.a0);
+                dnfVar.setScaleY(enfVar.a0);
+                TextureView textureView = enfVar.e;
+                if (textureView != null) {
+                    textureView.setScaleX(enfVar.b0);
+                    textureView.setScaleY(enfVar.b0);
                 }
-                canvas.drawCircle(width, height, f7, paint);
-                if (jgfVar.e) {
-                    canvas.drawCircle(width, height, this.r, (Paint) jgfVar.c.a);
+                enfVar.setTranslationY(0.0f);
+                enfVar.setTranslationX(0.0f);
+                enfVar.d0 = enfVar.c0;
+                enfVar.f0 = null;
+                return;
+            case 3:
+                hnf hnfVar = (hnf) this.b;
+                if (!hnfVar.T) {
+                    f = 0.0f;
                 }
-                this.a.draw(canvas);
-            }
-            if (z2 || (this.s > 0 && this.r == i3)) {
-                this.h.reset();
-                this.h.addCircle(width, height, this.s, Path.Direction.CW);
-                canvas.clipPath(this.h);
-                canvas.drawCircle(width, height, this.s, paint2);
-                this.b.setAlpha(255);
-                this.b.m(canvas, paint3, 0L);
-                this.b.setAlpha(35);
-                this.b.draw(canvas);
-            }
-            canvas.restore();
+                hnfVar.U = f;
+                hnfVar.a(hnfVar.V, hnfVar.W);
+                return;
+            case 4:
+                ((nnf) this.b).c.e();
+                nm.P3(((nnf) this.b).a);
+                if (((nnf) this.b).getParent() != null) {
+                    WindowManager windowManager = (WindowManager) ((nnf) this.b).a.getSystemService("window");
+                    ((nnf) this.b).setVisibility(8);
+                    try {
+                        windowManager.removeView((nnf) this.b);
+                    } catch (Exception unused) {
+                    }
+                    OrientationHelper.cameraRotationDisabled = false;
+                    return;
+                }
+                return;
+            case 5:
+                tnf tnfVar = (tnf) this.b;
+                AnimatorSet animatorSet = tnfVar.U;
+                tnfVar.N = false;
+                tnfVar.a0.e = false;
+                if (tnfVar.b0 && animatorSet != null) {
+                    animatorSet.cancel();
+                    animatorSet.start();
+                }
+                tnfVar.c();
+                return;
+            case 6:
+                ((bof) this.b).e.setVisibility(8);
+                return;
+            case 7:
+            default:
+                super.onAnimationEnd(animator);
+                return;
+            case 8:
+                ((aqf) this.b).o();
+                return;
+            case 9:
+                wrf wrfVar = (wrf) this.b;
+                if (wrfVar.V0 == animator) {
+                    wrfVar.V0 = null;
+                    return;
+                }
+                return;
+            case 10:
+                urf urfVar = (urf) this.b;
+                urfVar.n = false;
+                urfVar.r = null;
+                urfVar.c.setLayerType(0, null);
+                return;
+            case 11:
+                csf csfVar = (csf) this.b;
+                csfVar.R = 0.0f;
+                csfVar.S = 0.0f;
+                csfVar.f0 = null;
+                return;
+            case 12:
+                btf btfVar = (btf) this.b;
+                btfVar.M = null;
+                btfVar.m0 = 1.0f;
+                btfVar.l0 = 0.0f;
+                btfVar.k0 = 0.0f;
+                btfVar.b();
+                return;
+            case 13:
+                quf qufVar = (quf) this.b;
+                EditTextBoldCursor editTextBoldCursor = qufVar.b;
+                if (qufVar.s == animator) {
+                    qufVar.s = null;
+                    View view = qufVar.a;
+                    if (qufVar.H) {
+                        i = 4;
+                    } else {
+                        i = 0;
+                    }
+                    view.setVisibility(i);
+                    if (qufVar.H) {
+                        i3 = 0;
+                    }
+                    editTextBoldCursor.setVisibility(i3);
+                    if (qufVar.H && !qufVar.I) {
+                        editTextBoldCursor.requestFocus();
+                        nm.J3(editTextBoldCursor);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 14:
+                fvf fvfVar = (fvf) this.b;
+                fvfVar.n = null;
+                btf btfVar2 = fvfVar.d;
+                if (fvfVar.x) {
+                    i2 = 4;
+                } else {
+                    i2 = 0;
+                }
+                btfVar2.setVisibility(i2);
+                TextView textView = fvfVar.f;
+                if (fvfVar.y) {
+                    i3 = 0;
+                }
+                textView.setVisibility(i3);
+                return;
+            case 15:
+                ((vzf) this.b).i0 = null;
+                return;
+            case 16:
+                ((w0g) ((bw) this.b).b).c.setVisibility(4);
+                return;
+            case 17:
+                ((e5g) this.b).O = null;
+                return;
         }
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        boolean z;
-        ekf ekfVar;
-        int action = motionEvent.getAction();
-        if (action != 0) {
-            boolean z2 = false;
-            if (action != 1) {
-                if (action == 3) {
-                    setPressedBtn(false);
-                    return true;
+    public final void onAnimationEnd(Animator animator, boolean z) {
+        switch (this.a) {
+            case 7:
+                epf epfVar = (epf) this.b;
+                epfVar.e = epfVar.c;
+                epfVar.f = epfVar.d;
+                SecureRandom secureRandom = Utilities.b;
+                epfVar.c = nm.M(12.0f) + secureRandom.nextInt(nm.M(16.0f));
+                epfVar.d = nm.M(12.0f) + secureRandom.nextInt(nm.M(16.0f));
+                ValueAnimator valueAnimator = epfVar.b;
+                if (valueAnimator != null) {
+                    valueAnimator.start();
+                    return;
                 }
-            } else {
-                setPressedBtn(false);
-                float x = motionEvent.getX();
-                float y = motionEvent.getY();
-                float f = this.L;
-                float f2 = this.M;
-                float abs = Math.abs(f - x);
-                float abs2 = Math.abs(f2 - y);
-                if (abs <= nm.M(48.0f) && abs2 <= nm.M(48.0f)) {
-                    int i = this.r;
-                    int i2 = this.n;
-                    if (i == i2 && this.s == 0) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    if (this.s == i2 && i == 0) {
-                        z2 = true;
-                    }
-                    if ((z || z2) && (ekfVar = this.y) != null) {
-                        ekfVar.b(this);
-                    }
-                }
-            }
-            return true;
+                return;
+            default:
+                super.onAnimationEnd(animator, z);
+                return;
         }
-        setPressedBtn(true);
-        this.L = motionEvent.getX();
-        this.M = motionEvent.getY();
-        return true;
-    }
-
-    public void setOnBtnClickedListener(ekf ekfVar) {
-        this.y = ekfVar;
     }
 }

@@ -1,102 +1,109 @@
 package defpackage;
+public abstract class zeg {
+    public static final int[] a = {4, 6, 6, 8, 8, 8, 8, 8, 8, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12};
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.util.Log;
-public final class zeg extends c4 {
-    public static final Parcelable.Creator<zeg> CREATOR = new sbg((byte) 24);
-    public final tgg a;
-    public final int b;
-    public final int c;
-    public final int d;
-
-    public zeg(tgg tggVar, int i, int i2, int i3) {
-        this.a = tggVar;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-    }
-
-    public final void b(bi1 bi1Var) {
-        tgg tggVar = this.a;
-        int i = this.b;
-        if (i != 1) {
-            if (i != 2) {
-                if (i != 3) {
-                    if (i != 4) {
-                        Log.w("ChannelEventParcelable", "Unknown type: " + i);
-                        return;
-                    }
-                    bi1Var.d(tggVar);
-                    return;
+    public static void a(ol0 ol0Var, int i, int i2) {
+        for (int i3 = 0; i3 < i2; i3 += 2) {
+            int i4 = i - i3;
+            int i5 = i4;
+            while (true) {
+                int i6 = i + i3;
+                if (i5 <= i6) {
+                    ol0Var.d(i5, i4);
+                    ol0Var.d(i5, i6);
+                    ol0Var.d(i4, i5);
+                    ol0Var.d(i6, i5);
+                    i5++;
                 }
-                bi1Var.c(tggVar);
-                return;
             }
-            bi1Var.b(tggVar);
-            return;
         }
-        bi1Var.a(tggVar);
+        int i7 = i - i2;
+        ol0Var.d(i7, i7);
+        int i8 = i7 + 1;
+        ol0Var.d(i8, i7);
+        ol0Var.d(i7, i8);
+        int i9 = i + i2;
+        ol0Var.d(i9, i7);
+        ol0Var.d(i9, i8);
+        ol0Var.d(i9, i9 - 1);
     }
 
-    public final String toString() {
-        String str;
-        String str2;
-        String valueOf = String.valueOf(this.a);
-        int i = this.b;
-        if (i != 1) {
-            if (i != 2) {
-                if (i != 3) {
-                    if (i != 4) {
-                        str = Integer.toString(i);
+    public static nl0 b(nl0 nl0Var, int i, int i2) {
+        e05 e05Var;
+        int i3;
+        int i4 = nl0Var.b / i2;
+        if (i2 != 4) {
+            if (i2 != 6) {
+                if (i2 != 8) {
+                    if (i2 != 10) {
+                        if (i2 == 12) {
+                            e05Var = e05.h;
+                        } else {
+                            ej6.j(mob.j(i2, "Unsupported word size "));
+                            return null;
+                        }
                     } else {
-                        str = "OUTPUT_CLOSED";
+                        e05Var = e05.i;
                     }
                 } else {
-                    str = "INPUT_CLOSED";
+                    e05Var = e05.m;
                 }
             } else {
-                str = "CHANNEL_CLOSED";
+                e05Var = e05.j;
             }
         } else {
-            str = "CHANNEL_OPENED";
+            e05Var = e05.k;
         }
-        int i2 = this.c;
-        if (i2 != 0) {
-            if (i2 != 1) {
-                if (i2 != 2) {
-                    if (i2 != 3) {
-                        str2 = Integer.toString(i2);
-                    } else {
-                        str2 = "CLOSE_REASON_LOCAL_CLOSE";
-                    }
+        ey3 ey3Var = new ey3(e05Var);
+        int i5 = i / i2;
+        int[] iArr = new int[i5];
+        int i6 = nl0Var.b / i2;
+        for (int i7 = 0; i7 < i6; i7++) {
+            int i8 = 0;
+            for (int i9 = 0; i9 < i2; i9++) {
+                if (nl0Var.d((i7 * i2) + i9)) {
+                    i3 = 1 << ((i2 - i9) - 1);
                 } else {
-                    str2 = "CLOSE_REASON_REMOTE_CLOSE";
+                    i3 = 0;
                 }
-            } else {
-                str2 = "CLOSE_REASON_DISCONNECTED";
+                i8 |= i3;
             }
-        } else {
-            str2 = "CLOSE_REASON_NORMAL";
+            iArr[i7] = i8;
         }
-        StringBuilder n = emb.n("ChannelEventParcelable[, channel=", valueOf, ", type=", str, ", closeReason=");
-        n.append(str2);
-        n.append(", appErrorCode=");
-        n.append(this.d);
-        n.append("]");
-        return n.toString();
+        ey3Var.k(iArr, i5 - i4);
+        nl0 nl0Var2 = new nl0();
+        nl0Var2.b(0, i % i2);
+        for (int i10 = 0; i10 < i5; i10++) {
+            nl0Var2.b(iArr[i10], i2);
+        }
+        return nl0Var2;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = wwh.r(parcel, 20293);
-        wwh.k(parcel, 2, this.a, i);
-        wwh.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        wwh.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        wwh.q(parcel, 5, 4);
-        parcel.writeInt(this.d);
-        wwh.s(parcel, r);
+    public static nl0 c(nl0 nl0Var, int i) {
+        nl0 nl0Var2 = new nl0();
+        int i2 = nl0Var.b;
+        int i3 = (1 << i) - 2;
+        int i4 = 0;
+        while (i4 < i2) {
+            int i5 = 0;
+            for (int i6 = 0; i6 < i; i6++) {
+                int i7 = i4 + i6;
+                if (i7 >= i2 || nl0Var.d(i7)) {
+                    i5 |= 1 << ((i - 1) - i6);
+                }
+            }
+            int i8 = i5 & i3;
+            if (i8 == i3) {
+                nl0Var2.b(i8, i);
+            } else if (i8 == 0) {
+                nl0Var2.b(i5 | 1, i);
+            } else {
+                nl0Var2.b(i5, i);
+                i4 += i;
+            }
+            i4--;
+            i4 += i;
+        }
+        return nl0Var2;
     }
 }

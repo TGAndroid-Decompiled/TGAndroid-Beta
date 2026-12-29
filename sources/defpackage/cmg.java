@@ -1,17 +1,20 @@
 package defpackage;
-public final class cmg implements mz7 {
-    public static final cmg a = new Object();
 
-    static {
-        fhg.l(emb.q(rag.class, emb.s(emb.q(rag.class, emb.s(emb.q(rag.class, new k9g(1)), 2)), 3)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class cmg extends c4 {
+    public static final Parcelable.Creator<cmg> CREATOR = new img((byte) 0);
+    public final int a;
+
+    public cmg(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = n0i.r(parcel, 20293);
+        n0i.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        n0i.s(parcel, r);
     }
 }

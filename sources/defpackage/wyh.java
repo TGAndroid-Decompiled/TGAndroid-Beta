@@ -1,122 +1,156 @@
 package defpackage;
-
-import java.util.AbstractList;
-import java.util.Arrays;
-import java.util.RandomAccess;
-public final class wyh extends pgh implements RandomAccess {
-    public static final wyh d;
-    public Object[] b;
-    public int c;
-
-    static {
-        wyh wyhVar = new wyh(0, new Object[0]);
-        d = wyhVar;
-        wyhVar.a = false;
-    }
-
-    public wyh(int i, Object[] objArr) {
-        this.b = objArr;
-        this.c = i;
-    }
-
-    @Override
-    public final void add(int i, Object obj) {
-        int i2;
-        c();
-        if (i >= 0 && i <= (i2 = this.c)) {
-            Object[] objArr = this.b;
-            if (i2 < objArr.length) {
-                System.arraycopy(objArr, i, objArr, i + 1, i2 - i);
-            } else {
-                Object[] objArr2 = new Object[g59.g(i2, 3, 2, 1)];
-                System.arraycopy(objArr, 0, objArr2, 0, i);
-                System.arraycopy(this.b, i, objArr2, i + 1, this.c - i);
-                this.b = objArr2;
-            }
-            this.b[i] = obj;
-            this.c++;
-            ((AbstractList) this).modCount++;
-            return;
+public abstract class wyh {
+    public static String a(int i, int i2, String str) {
+        if (i < 0) {
+            return q1i.a("%s (%s) must not be negative", str, Integer.valueOf(i));
         }
-        as3.f(h(i));
-    }
-
-    public final void g(int i) {
-        if (i >= 0 && i < this.c) {
-            return;
+        if (i2 >= 0) {
+            return q1i.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
         }
-        as3.f(h(i));
-    }
-
-    @Override
-    public final Object get(int i) {
-        g(i);
-        return this.b[i];
-    }
-
-    public final String h(int i) {
-        int i2 = this.c;
-        StringBuilder sb = new StringBuilder(35);
-        sb.append("Index:");
-        sb.append(i);
-        sb.append(", Size:");
-        sb.append(i2);
-        return sb.toString();
-    }
-
-    @Override
-    public final Object remove(int i) {
-        int i2;
-        c();
-        g(i);
-        Object[] objArr = this.b;
-        Object obj = objArr[i];
-        if (i < this.c - 1) {
-            System.arraycopy(objArr, i + 1, objArr, i, (i2 - i) - 1);
-        }
-        this.c--;
-        ((AbstractList) this).modCount++;
-        return obj;
-    }
-
-    @Override
-    public final Object set(int i, Object obj) {
-        c();
-        g(i);
-        Object[] objArr = this.b;
-        Object obj2 = objArr[i];
-        objArr[i] = obj;
-        ((AbstractList) this).modCount++;
-        return obj2;
-    }
-
-    @Override
-    public final int size() {
-        return this.c;
-    }
-
-    @Override
-    public final mrh zza(int i) {
-        if (i >= this.c) {
-            return new wyh(this.c, Arrays.copyOf(this.b, i));
-        }
-        q78.d();
+        ej6.j(mob.j(i2, "negative size: "));
         return null;
     }
 
-    @Override
-    public final boolean add(Object obj) {
-        c();
-        int i = this.c;
-        Object[] objArr = this.b;
-        if (i == objArr.length) {
-            objArr = Arrays.copyOf(objArr, ((i * 3) / 2) + 1);
-            this.b = objArr;
+    public static void b(int i, int i2, String str, boolean z) {
+        if (z) {
+            return;
         }
-        int i2 = this.c;
-        this.c = i2 + 1;
-        objArr[i2] = obj;
-        ((AbstractList) this).modCount++;
-        return true;
+        ej6.j(q1i.a(str, Integer.valueOf(i), Integer.valueOf(i2)));
+    }
+
+    public static void c(int i, String str, boolean z) {
+        if (z) {
+            return;
+        }
+        ej6.j(q1i.a(str, Integer.valueOf(i)));
+    }
+
+    public static void d(long j, String str, boolean z) {
+        if (z) {
+            return;
+        }
+        ej6.j(q1i.a(str, Long.valueOf(j)));
+    }
+
+    public static void e(Object obj, boolean z) {
+        if (z) {
+            return;
+        }
+        throw new IllegalArgumentException(String.valueOf(obj));
+    }
+
+    public static void f(boolean z) {
+        if (z) {
+            return;
+        }
+        s98.d();
+    }
+
+    public static void g(boolean z, String str, long j, long j2) {
+        if (z) {
+            return;
+        }
+        ej6.j(q1i.a(str, Long.valueOf(j), Long.valueOf(j2)));
+    }
+
+    public static void h(boolean z, String str, Object obj) {
+        if (z) {
+            return;
+        }
+        ej6.j(q1i.a(str, obj));
+    }
+
+    public static void i(boolean z, String str, Object obj, Object obj2) {
+        if (z) {
+            return;
+        }
+        ej6.j(q1i.a(str, obj, obj2));
+    }
+
+    public static void j(int i, int i2) {
+        String a;
+        if (i >= 0 && i < i2) {
+            return;
+        }
+        if (i >= 0) {
+            if (i2 < 0) {
+                ej6.j(mob.j(i2, "negative size: "));
+                return;
+            }
+            a = q1i.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+        } else {
+            a = q1i.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+        }
+        throw new IndexOutOfBoundsException(a);
+    }
+
+    public static void k(Object obj) {
+        obj.getClass();
+    }
+
+    public static void l(Object obj, String str) {
+        if (obj != null) {
+            return;
+        }
+        i3g.j(str);
+    }
+
+    public static void m(int i, int i2) {
+        if (i >= 0 && i <= i2) {
+            return;
+        }
+        bs3.d(a(i, i2, "index"));
+    }
+
+    public static void n(int i, int i2, int i3) {
+        String a;
+        if (i >= 0 && i2 >= i && i2 <= i3) {
+            return;
+        }
+        if (i >= 0 && i <= i3) {
+            if (i2 >= 0 && i2 <= i3) {
+                a = q1i.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
+            } else {
+                a = a(i2, i3, "end index");
+            }
+        } else {
+            a = a(i, i3, "start index");
+        }
+        throw new IndexOutOfBoundsException(a);
+    }
+
+    public static void o(int i, String str, boolean z) {
+        if (z) {
+            return;
+        }
+        rfe.b(q1i.a(str, Integer.valueOf(i)));
+    }
+
+    public static void p(Object obj, boolean z) {
+        if (z) {
+            return;
+        }
+        throw new IllegalStateException(String.valueOf(obj));
+    }
+
+    public static void q(boolean z) {
+        if (z) {
+            return;
+        }
+        rfe.a();
+    }
+
+    public static void r(boolean z, String str, long j, long j2) {
+        if (z) {
+            return;
+        }
+        rfe.b(q1i.a(str, Long.valueOf(j), Long.valueOf(j2)));
+    }
+
+    public static void s(boolean z, String str, Object obj) {
+        if (z) {
+            return;
+        }
+        rfe.b(q1i.a(str, obj));
     }
 }

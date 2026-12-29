@@ -27,9 +27,9 @@ public final class qy implements Runnable {
                 }
                 return;
             default:
-                wy7 wy7Var = (wy7) obj;
-                wy7Var.a(this.b);
-                wy7Var.postDelayed(this, wy7Var.Q);
+                c08 c08Var = (c08) obj;
+                c08Var.a(this.b);
+                c08Var.postDelayed(this, c08Var.Q);
                 return;
         }
     }

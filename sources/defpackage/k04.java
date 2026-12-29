@@ -1,168 +1,275 @@
 package defpackage;
 
 import android.content.Context;
-import android.text.TextUtils;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.util.SparseIntArray;
 import android.view.View;
-public final class k04 extends f04 {
-    public final a04 b;
-    public final j04 c;
-    public final nd5 d;
-    public final h04 e;
-    public final o04 f;
-    public byte h;
-    public float n;
-    public boolean r;
-    public final v04 s;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class k04 extends gh9 {
+    public final yac I;
+    public TLRPC.TL_messages_stickerSet J;
+    public TLRPC.TL_messages_stickerSet K;
+    public String L;
+    public String M;
+    public String[] N;
+    public int O;
+    public final l04 R;
+    public int c;
+    public boolean x;
+    public final HashMap d = new HashMap();
+    public final HashMap e = new HashMap();
+    public final HashMap f = new HashMap();
+    public final ArrayList h = new ArrayList();
+    public final ArrayList n = new ArrayList();
+    public final ArrayList r = new ArrayList();
+    public final ArrayList s = new ArrayList();
+    public final ArrayList w = new ArrayList();
+    public int y = 0;
+    public final SparseIntArray H = new SparseIntArray();
+    public final HashSet P = new HashSet();
+    public final xy3 Q = new xy3(this, (byte) 6);
 
-    public k04(v04 v04Var, Context context) {
-        super(context);
-        this.s = v04Var;
-        this.h = (byte) 8;
-        this.n = -1.0f;
-        this.r = false;
-        a04 a04Var = new a04(context);
-        this.b = a04Var;
-        j04 j04Var = new j04(this);
-        this.c = j04Var;
-        a04Var.setAdapter(j04Var);
-        nd5 nd5Var = new nd5(this.h);
-        this.d = nd5Var;
-        a04Var.setLayoutManager(nd5Var);
-        a04Var.setClipToPadding(true);
-        a04Var.setVerticalScrollBarEnabled(false);
-        nd5Var.O = new ts0(this, (byte) 5);
-        a04Var.setOnItemClickListener(new t(this, (byte) 24));
-        a04Var.setOnScrollListener(new eq2(this, (byte) 9));
-        qe3 qe3Var = new qe3();
-        qe3Var.c = (short) 220;
-        qe3Var.e = (short) 220;
-        qe3Var.f = (short) 160;
-        qe3Var.g = (short) 160;
-        qe3Var.i = h63.g;
-        a04Var.setItemAnimator(qe3Var);
-        addView(a04Var, nqh.c(-1.0f, -1));
-        int i = v04.B1;
-        o04 o04Var = new o04(context, v04Var.K0);
-        this.f = o04Var;
-        o04Var.x = new fa2(this, (byte) 23);
-        addView(o04Var, nqh.e(-1, -2, 48));
-        h04 h04Var = new h04(this, context, v04Var.K0);
-        this.e = h04Var;
-        addView(h04Var, nqh.c(36.0f, -1));
+    public k04(l04 l04Var) {
+        this.R = l04Var;
+        ?? tLObject = new TLObject();
+        this.I = tLObject;
+        tLObject.short_name = "StaticEmoji";
+    }
+
+    public final void D(java.lang.String r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.k04.D(java.lang.String):void");
     }
 
     @Override
-    public final void a(int i) {
+    public final int b() {
+        return this.y;
+    }
+
+    @Override
+    public final int d(int i) {
+        if (i == 0) {
+            return 0;
+        }
+        if (this.x && i == this.y - 1) {
+            return 3;
+        }
+        if (this.H.get(i, -1) >= 0) {
+            return 1;
+        }
+        if (i >= 0) {
+            ArrayList arrayList = this.s;
+            if (i < arrayList.size() && arrayList.get(i) == this.R.s.m1) {
+                return 4;
+            }
+            return 2;
+        }
+        return 2;
+    }
+
+    @Override
+    public final void t(ci9 ci9Var, int i) {
+        TLRPC.Document document;
+        long longValue;
         boolean z;
-        byte b;
-        this.a = i;
-        int i2 = 0;
-        if (i == 0) {
-            z = true;
-        } else {
-            z = false;
+        String str;
+        TLRPC.StickerSet stickerSet;
+        l04 l04Var = this.R;
+        w04 w04Var = l04Var.s;
+        int i2 = ci9Var.f;
+        View view = ci9Var.a;
+        if (i2 == 0) {
+            view.setTag(34);
+            view.setLayoutParams(new oh9(-1, (int) w04Var.q1));
+            return;
         }
-        this.b.j3 = z;
-        if (i == 0) {
-            b = 8;
-        } else {
-            b = 5;
-        }
-        this.h = b;
-        this.d.x1(b);
-        boolean z2 = this.r;
-        j04 j04Var = this.c;
-        if (!z2) {
-            j04Var.D(null);
-        }
-        v04 v04Var = this.s;
-        int i3 = v04Var.l1;
-        o04 o04Var = this.f;
-        if (i3 >= 0) {
-            o04Var.s = true;
-            o04Var.e.setText("");
-            o04Var.s = false;
-            n04 n04Var = o04Var.h;
-            if (n04Var != null) {
-                n04Var.Q1(v04Var.l1);
-                o04Var.h.O1();
-                if (o04Var.h.getSelectedCategory() != null) {
-                    j04Var.L = o04Var.h.getSelectedCategory().a;
-                    wy3 wy3Var = j04Var.Q;
-                    nm.r(wy3Var);
-                    nm.h3(wy3Var);
+        boolean z2 = false;
+        int i3 = 1;
+        if (i2 == 1) {
+            int i4 = this.H.get(i);
+            if (i4 >= 0) {
+                ArrayList arrayList = this.n;
+                if (i4 < arrayList.size()) {
+                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) arrayList.get(i4);
+                    if (tL_messages_stickerSet != null && (stickerSet = tL_messages_stickerSet.set) != null) {
+                        str = stickerSet.title;
+                    } else {
+                        str = "";
+                    }
+                    String str2 = str;
+                    odb odbVar = (odb) view;
+                    if (this.M == null) {
+                        odbVar.a(0, str2);
+                        return;
+                    }
+                    int indexOf = str2.toLowerCase().indexOf(this.M.toLowerCase());
+                    if (indexOf < 0) {
+                        odbVar.a(0, str2);
+                        return;
+                    } else {
+                        odbVar.b(str2, 0, null, indexOf, this.M.length());
+                        return;
+                    }
                 }
+                return;
             }
-        } else if (!TextUtils.isEmpty(v04Var.k1)) {
-            o04Var.e.setText(v04Var.k1);
-            n04 n04Var2 = o04Var.h;
-            if (n04Var2 != null) {
-                n04Var2.R1(null);
-                o04Var.h.P1();
-            }
-            nm.r(j04Var.Q);
-            nm.h3(j04Var.Q);
-        } else {
-            o04Var.b();
+            return;
         }
-        o04Var.a(i, v04Var.s1);
-        sy6 e0 = sy6.e0(v04Var.a);
+        int i5 = 3;
+        if (i2 == 2) {
+            ArrayList arrayList2 = this.s;
+            if (i >= arrayList2.size()) {
+                document = null;
+            } else {
+                document = (TLRPC.Document) arrayList2.get(i);
+            }
+            a04 a04Var = (a04) view;
+            if (document == w04Var.n1) {
+                a04Var.setSticker(null);
+                wo2 wo2Var = a04Var.a;
+                if (wo2Var == null) {
+                    ShapeDrawable Z = yle.Z(nm.M(28.0f), -1);
+                    int i6 = yle.yf;
+                    wme K = ane.K(0.12f, i6);
+                    ane.k(a04Var, Z, K.a, -1, 2, K.d, w04Var.K0, PorterDuff.Mode.SRC_IN);
+                    Drawable mutate = l04Var.getResources().getDrawable(2131231086).mutate();
+                    ane.x(a04Var, mutate, i6, w04Var.K0, PorterDuff.Mode.MULTIPLY);
+                    wo2Var = new wo2(Z, mutate);
+                    int M = nm.M(56.0f);
+                    int M2 = nm.M(56.0f);
+                    wo2Var.h = M;
+                    wo2Var.n = M2;
+                    int M3 = nm.M(24.0f);
+                    int M4 = nm.M(24.0f);
+                    wo2Var.e = M3;
+                    wo2Var.f = M4;
+                    wo2Var.r = true;
+                    a04Var.a = wo2Var;
+                }
+                a04Var.setDrawable(wo2Var);
+                return;
+            }
+            ArrayList arrayList3 = this.w;
+            if (i >= arrayList3.size()) {
+                longValue = 0;
+            } else {
+                longValue = ((Long) arrayList3.get(i)).longValue();
+            }
+            if (document != null || longValue != 0) {
+                int i7 = l04Var.a;
+                if (i7 == 0) {
+                    if (document != null) {
+                        a04Var.setSticker(null);
+                        if (l04Var.a == 1) {
+                            z2 = true;
+                        }
+                        a04Var.a(document, z2);
+                        return;
+                    }
+                    a04Var.setSticker(null);
+                    if (l04Var.a == 1) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    if (a04Var.h != longValue) {
+                        cn cnVar = a04Var.d;
+                        if (cnVar != null) {
+                            cnVar.o(a04Var);
+                        }
+                        if (longValue != 0) {
+                            a04Var.b = true;
+                            a04Var.h = longValue;
+                            int i8 = a04Var.c;
+                            if (!z) {
+                                i3 = 16388;
+                            }
+                            if (!tuh.e(i3)) {
+                                i5 = 13;
+                            }
+                            cn m = cn.m(i8, longValue, null, i5);
+                            a04Var.d = m;
+                            if (a04Var.s) {
+                                m.b(a04Var);
+                                return;
+                            }
+                            return;
+                        }
+                        a04Var.b = false;
+                        a04Var.h = 0L;
+                        a04Var.d = null;
+                        return;
+                    }
+                    return;
+                }
+                if (i7 == 1) {
+                    z2 = true;
+                }
+                a04Var.a(null, z2);
+                a04Var.setSticker(document);
+            }
+        } else if (i2 == 3) {
+            h04 h04Var = (h04) view;
+            int i9 = this.O;
+            if (h04Var.b != i9) {
+                h04Var.b = i9;
+                qba.C(t9f.w0, h04Var.a);
+            }
+        }
+    }
+
+    @Override
+    public final ci9 x(ViewGroup viewGroup, int i) {
+        u04 u04Var;
+        boolean z;
+        int i2;
+        l04 l04Var = this.R;
+        w04 w04Var = l04Var.s;
         if (i == 0) {
-            i2 = 5;
-        }
-        e0.E(i2);
-    }
-
-    @Override
-    public final float b() {
-        View childAt;
-        float f = this.n;
-        if (f >= 0.0f) {
-            return f;
-        }
-        int i = 0;
-        while (true) {
-            a04 a04Var = this.b;
-            if (i >= a04Var.getChildCount()) {
-                return 0.0f;
+            u04Var = new View(l04Var.getContext());
+        } else if (i == 1) {
+            Context context = l04Var.getContext();
+            int i3 = w04.B1;
+            u04Var = new odb(context, true, false, w04Var.K0, false);
+        } else if (i == 3) {
+            Context context2 = l04Var.getContext();
+            if (l04Var.a == 0) {
+                z = true;
+            } else {
+                z = false;
             }
-            Object tag = a04Var.getChildAt(i).getTag();
-            if ((tag instanceof Integer) && ((Integer) tag).intValue() == 34) {
-                return h50.d(102.0f, childAt.getBottom(), 0);
+            ?? frameLayout = new FrameLayout(context2);
+            frameLayout.b = -1;
+            cg0 cg0Var = new cg0(context2);
+            frameLayout.a = cg0Var;
+            frameLayout.addView(cg0Var, euh.e(36, 36, 17));
+            TextView textView = new TextView(context2);
+            textView.setTextSize(1, 14.0f);
+            textView.setTextColor(-8553090);
+            if (z) {
+                i2 = 2131747749;
+            } else {
+                i2 = 2131747685;
             }
-            i++;
-        }
-    }
-
-    @Override
-    public final void c() {
-        float max = Math.max(0.0f, b());
-        this.e.setTranslationY(nm.M(16.0f) + max);
-        this.f.setTranslationY(nm.M(52.0f) + max);
-        a04 a04Var = this.b;
-        a04Var.k3 = max + a04Var.getPaddingTop();
-        a04Var.l3 = a04Var.getHeight() - a04Var.getPaddingBottom();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        float f;
-        int i3 = v04.B1;
-        v04 v04Var = this.s;
-        int i4 = v04Var.v0;
-        setPadding(i4, 0, i4, 0);
-        this.e.setTranslationY(nm.M(16.0f));
-        this.f.setTranslationY(nm.M(52.0f));
-        int M = nm.M(5.0f);
-        int M2 = nm.M(102.0f);
-        int M3 = nm.M(5.0f);
-        int i5 = nm.n;
-        if (v04Var.r1) {
-            f = 0.0f;
+            textView.setText(fj6.M0(i2, null));
+            frameLayout.addView(textView, euh.d(-2, -2.0f, 17, 0.0f, 34.0f, 0.0f, 0.0f));
+            u04Var = frameLayout;
+        } else if (i == 4) {
+            u04 u04Var2 = new u04(w04Var, l04Var.getContext());
+            w04Var.A1.add(u04Var2);
+            u04Var2.e = new tz3(w04Var, (byte) 2);
+            u04Var = u04Var2;
         } else {
-            f = 40.0f;
+            u04Var = new a04(l04Var.getContext(), l04Var.b);
         }
-        this.b.setPadding(M, M2, M3, nm.M(f) + i5);
-        super.onMeasure(i, i2);
+        return new ci9(u04Var);
     }
 }

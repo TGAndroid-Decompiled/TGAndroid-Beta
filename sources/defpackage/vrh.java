@@ -1,17 +1,18 @@
 package defpackage;
-public final class vrh implements mz7 {
-    public static final vrh a = new Object();
 
-    static {
-        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)), 4)), 5)), 6)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
+import java.util.ArrayList;
+public abstract class vrh {
+    public static final Object a(Object obj, Object obj2) {
         if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
+            return obj2;
         }
-        throw new ClassCastException();
+        if (obj instanceof ArrayList) {
+            ((ArrayList) obj).add(obj2);
+            return obj;
+        }
+        ArrayList arrayList = new ArrayList(4);
+        arrayList.add(obj);
+        arrayList.add(obj2);
+        return arrayList;
     }
 }

@@ -1,4 +1,3 @@
 package defpackage;
-public abstract class e7h {
-    public static final k8h a = new k8h();
+public final class e7h extends eth {
 }

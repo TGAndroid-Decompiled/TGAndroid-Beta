@@ -16,7 +16,7 @@ public final class rx0 implements View.OnClickListener {
         ny0 ny0Var = this.b;
         switch (b) {
             case 0:
-                cx0 webView = ny0Var.H.getWebView();
+                dx0 webView = ny0Var.H.getWebView();
                 if (webView != null) {
                     webView.reload();
                     return;

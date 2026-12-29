@@ -2,7 +2,7 @@ package defpackage;
 
 import java.nio.charset.StandardCharsets;
 import org.telegram.tgnet.ConnectionsManager;
-public final class iz implements wva {
+public final class iz implements rxa {
     public final byte a = 2;
     public final long b;
     public final int c;
@@ -41,13 +41,13 @@ public final class iz implements wva {
         switch (this.a) {
             case 0:
                 StringBuilder sb = new StringBuilder("AtomSizeTooSmall{type=");
-                String str = t7f.a;
+                String str = lbf.a;
                 int i = this.c;
                 sb.append(new String(new byte[]{(byte) (i >> 24), (byte) (i >> 16), (byte) (i >> 8), (byte) i}, StandardCharsets.US_ASCII));
                 sb.append(", size=");
                 sb.append(this.b);
                 sb.append(", minHeaderSize=");
-                return emb.k(sb, this.d, "}");
+                return mob.k(sb, this.d, "}");
             default:
                 return super.toString();
         }

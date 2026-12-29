@@ -1,17 +1,14 @@
 package defpackage;
-public final class arh implements mz7 {
-    public static final arh a = new Object();
+public abstract class arh {
+    public static final rqh a = new Object();
+    public static final rqh b;
 
     static {
-        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
+        rqh rqhVar = null;
+        try {
+            rqhVar = (rqh) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        throw new ClassCastException();
+        b = rqhVar;
     }
 }

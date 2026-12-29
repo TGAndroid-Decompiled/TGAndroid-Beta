@@ -1,24 +1,21 @@
 package defpackage;
-public final class vnf implements Runnable {
-    public final byte a;
-    public final wnf b;
 
-    public vnf(wnf wnfVar, byte b) {
-        this.a = b;
-        this.b = wnfVar;
-    }
+import android.graphics.Canvas;
+import android.view.View;
+public final class vnf extends View {
+    public txa a;
+    public boolean b;
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        wnf wnfVar = this.b;
-        switch (b) {
-            case 0:
-                nm.h3(new vnf(wnfVar, (byte) 1));
-                return;
-            default:
-                wnfVar.a();
-                return;
+    public final void onDraw(Canvas canvas) {
+        txa txaVar;
+        if (!this.b && (txaVar = this.a) != null) {
+            txaVar.b(canvas, this);
         }
+    }
+
+    public void setState(boolean z) {
+        this.b = z;
+        invalidate();
     }
 }

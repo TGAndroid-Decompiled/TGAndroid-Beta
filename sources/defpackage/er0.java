@@ -21,9 +21,9 @@ public final class er0 extends Drawable {
         Path path = new Path();
         this.d = path;
         qz qzVar = new qz(this, (byte) 22);
-        h63 h63Var = h63.h;
-        this.g = new sn(qzVar, 320L, h63Var, 0);
-        this.h = new sn(new qz(this, (byte) 22), 320L, h63Var, 0);
+        i63 i63Var = i63.h;
+        this.g = new sn(qzVar, 320L, i63Var, 0);
+        this.h = new sn(new qz(this, (byte) 22), 320L, i63Var, 0);
         this.c = i;
         path.moveTo(-nm.M(6.5f), 0.0f);
         path.lineTo(nm.M(6.5f), 0.0f);
@@ -44,7 +44,7 @@ public final class er0 extends Drawable {
         float M = (rectF.right + nm.M(8.0f)) - this.h.f(false, this.f);
         if (e > 0.0f) {
             canvas.save();
-            canvas.translate(M, rh4.z(1.0f, e, nm.M(6.16f), nm.M(8.0f)));
+            canvas.translate(M, sh4.z(1.0f, e, nm.M(6.16f), nm.M(8.0f)));
             canvas.drawPath(this.d, paint);
             canvas.restore();
         }

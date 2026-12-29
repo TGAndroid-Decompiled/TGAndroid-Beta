@@ -1,70 +1,133 @@
 package defpackage;
-public final class sw8 implements c05 {
-    public static final sw8 a;
-    private static final uga descriptor;
+public final class sw8 implements Runnable {
+    public final byte a;
+    public final tw8 b;
 
-    static {
-        ?? obj = new Object();
-        a = obj;
-        gp8 gp8Var = new gp8("com.google.firebase.sessions.ProcessData", obj, 2);
-        gp8Var.j("pid", false);
-        gp8Var.j("uuid", false);
-        descriptor = gp8Var;
+    public sw8(tw8 tw8Var, byte b) {
+        this.a = b;
+        this.b = tw8Var;
     }
 
     @Override
-    public final d46[] a() {
-        return new d46[]{jy5.a, flb.a};
-    }
-
-    @Override
-    public final void b(d50 d50Var, Object obj) {
-        uw8 uw8Var = (uw8) obj;
-        uw8Var.getClass();
-        uga ugaVar = descriptor;
-        d50 a2 = d50Var.a(ugaVar);
-        int i = uw8Var.a;
-        a2.c(ugaVar, 0);
-        a2.d(i);
-        String str = uw8Var.b;
-        str.getClass();
-        a2.c(ugaVar, 1);
-        a2.k(str);
-        a2.l(ugaVar);
-    }
-
-    @Override
-    public final Object c(iii iiiVar) {
-        uga ugaVar = descriptor;
-        iii a2 = iiiVar.a(ugaVar);
-        String str = null;
-        boolean z = true;
-        int i = 0;
-        int i2 = 0;
-        while (z) {
-            int c = a2.c(ugaVar);
-            if (c != -1) {
-                if (c != 0) {
-                    if (c == 1) {
-                        str = a2.n(ugaVar, 1);
-                        i |= 2;
+    public final void run() {
+        boolean z;
+        byte b = this.a;
+        boolean z2 = true;
+        tw8 tw8Var = this.b;
+        switch (b) {
+            case 0:
+                tw8Var.r();
+                return;
+            case 1:
+                tw8Var.m(0L);
+                return;
+            case 2:
+                sw8 sw8Var = tw8Var.O;
+                yff yffVar = tw8Var.e;
+                if (yffVar != null && tw8Var.J != null) {
+                    long S = yffVar.S();
+                    if (tw8Var.getDuration() > 1) {
+                        float duration = ((float) S) / ((float) tw8Var.getDuration());
+                        if (!tw8Var.J.s1) {
+                            fib fibVar = tw8Var.d;
+                            if ((duration < fibVar.Z || duration > fibVar.a0) && System.currentTimeMillis() - tw8Var.N > 500) {
+                                tw8Var.N = System.currentTimeMillis();
+                                yff yffVar2 = tw8Var.e;
+                                S = tw8Var.d.Z * ((float) tw8Var.getDuration());
+                                yffVar2.p0(S, false);
+                                tw8Var.w(true);
+                                tw8Var.y(true);
+                                tw8Var.J.setProgress(tw8Var.e.S());
+                            }
+                        }
+                        if (S < tw8Var.M) {
+                            z = true;
+                        } else {
+                            z = false;
+                        }
+                        tw8Var.w(z);
+                        if (S >= tw8Var.M) {
+                            z2 = false;
+                        }
+                        tw8Var.y(z2);
+                        tw8Var.J.setProgress(tw8Var.e.S());
                     } else {
-                        throw new u36(c);
+                        tw8Var.J.setProgress(tw8Var.e.S());
                     }
-                } else {
-                    i2 = a2.e(ugaVar, 0);
-                    i |= 1;
+                    if (tw8Var.e.c0()) {
+                        nm.r(sw8Var);
+                        nm.i3(sw8Var, 1000.0f / nm.r);
+                    }
+                    tw8Var.M = S;
+                    return;
                 }
-            } else {
-                z = false;
-            }
+                return;
+            case 3:
+                sw8 sw8Var2 = tw8Var.P;
+                if (tw8Var.H != null && tw8Var.e == null && tw8Var.y == null && tw8Var.J != null && !tw8Var.i()) {
+                    long S2 = tw8Var.H.S();
+                    fib fibVar2 = tw8Var.d;
+                    if (fibVar2 != null) {
+                        float f = (float) S2;
+                        float f2 = fibVar2.E;
+                        float f3 = (float) fibVar2.C;
+                        if ((f < f2 * f3 || f > fibVar2.F * f3) && System.currentTimeMillis() - tw8Var.N > 500) {
+                            tw8Var.N = System.currentTimeMillis();
+                            yff yffVar3 = tw8Var.H;
+                            fib fibVar3 = tw8Var.d;
+                            S2 = fibVar3.E * ((float) fibVar3.C);
+                            yffVar3.p0(S2, false);
+                        }
+                    }
+                    tw8Var.J.setProgress(S2);
+                    if (tw8Var.H.c0()) {
+                        nm.r(sw8Var2);
+                        nm.i3(sw8Var2, 1000.0f / nm.r);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 4:
+                sw8 sw8Var3 = tw8Var.Q;
+                if (tw8Var.y != null && tw8Var.e == null && !tw8Var.i() && tw8Var.J != null) {
+                    long S3 = tw8Var.y.S();
+                    fib fibVar4 = tw8Var.d;
+                    if (fibVar4 != null) {
+                        float f4 = (float) S3;
+                        float f5 = fibVar4.s0;
+                        float f6 = (float) fibVar4.q0;
+                        if ((f4 < f5 * f6 || f4 > fibVar4.t0 * f6) && System.currentTimeMillis() - tw8Var.N > 500) {
+                            tw8Var.N = System.currentTimeMillis();
+                            yff yffVar4 = tw8Var.y;
+                            fib fibVar5 = tw8Var.d;
+                            S3 = fibVar5.s0 * ((float) fibVar5.q0);
+                            yffVar4.p0(S3, false);
+                            tw8Var.w(true);
+                        }
+                    }
+                    tw8Var.J.setProgress(S3);
+                    if (tw8Var.y.c0()) {
+                        nm.r(sw8Var3);
+                        nm.i3(sw8Var3, 1000.0f / nm.r);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                udf udfVar = tw8Var.n;
+                if (udfVar != null) {
+                    mk4 mk4Var = udfVar.b;
+                    if (mk4Var != null) {
+                        mk4Var.postRunnable(new kk4(mk4Var, (byte) 0));
+                    }
+                    udfVar.a = null;
+                    tw8Var.removeView(tw8Var.n);
+                    tw8Var.n = null;
+                    return;
+                }
+                return;
         }
-        a2.o(ugaVar);
-        return new uw8(i, i2, str);
-    }
-
-    @Override
-    public final uga d() {
-        return descriptor;
     }
 }

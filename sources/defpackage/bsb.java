@@ -1,28 +1,16 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class bsb extends TLObject {
-    public static final int a = 0;
-    public int end_minute;
-    public int start_minute;
-
-    @Override
-    public final String getName() {
-        return "businessWeeklyOpen";
-    }
-
+import org.telegram.tgnet.Vector;
+public final class bsb extends asb {
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.start_minute = inputSerializedData.readInt32(z);
-        this.end_minute = inputSerializedData.readInt32(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(302717625);
-        outputSerializedData.writeInt32(this.start_minute);
-        outputSerializedData.writeInt32(this.end_minute);
+        int readInt32 = inputSerializedData.readInt32(z) & (-63);
+        this.flags = readInt32;
+        this.inactive = TLObject.hasFlag(readInt32, 1);
+        this.bot_id = inputSerializedData.readInt64(z);
+        this.short_name = inputSerializedData.readString(z);
+        this.icons = Vector.deserialize(inputSerializedData, new nfe((byte) 1), z);
     }
 }

@@ -1,97 +1,158 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.SpannableStringBuilder;
 import android.view.View;
-import android.widget.FrameLayout;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.TextView;
-public final class xh1 extends FrameLayout {
-    public final int a;
-    public final wie b;
-    public final cg0 c;
-    public final View d;
-    public final View e;
-    public final ImageView f;
-    public final TextView h;
-    public final TextView n;
-    public final ImageView r;
-    public boolean s;
+public final class xh1 extends u6f {
+    public static final int b = 0;
 
-    public xh1(int i, wie wieVar, Context context) {
-        super(context);
-        this.a = i;
-        this.b = wieVar;
-        cg0 cg0Var = new cg0(context);
-        this.c = cg0Var;
-        cg0Var.setRoundRadius(nm.M(46.0f));
-        addView(cg0Var, nqh.d(46, 46.0f, 19, 13.0f, 0.0f, 13.0f, 0.0f));
-        View view = new View(context);
-        this.d = view;
-        int M = nm.M(11.0f);
-        int i2 = aje.X5;
-        Drawable I = aje.I(M, aje.u0(i2, wieVar));
-        yje M2 = cke.M(i2);
-        view.setBackground(I);
-        cke.j(view, I, M2, null, wieVar);
-        addView(view, nqh.d(22, 22.0f, 19, 40.0f, 15.0f, 0.0f, 0.0f));
-        View view2 = new View(context);
-        this.e = view2;
-        int M3 = nm.M(9.665f);
-        int i3 = aje.dk;
-        Drawable I2 = aje.I(M3, aje.u0(i3, wieVar));
-        yje M4 = cke.M(i3);
-        view2.setBackground(I2);
-        cke.j(view2, I2, M4, null, wieVar);
-        addView(view2, nqh.b(19.33f, 19.33f, 19, 41.33f, 15.0f, 0.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.f = imageView;
-        imageView.setScaleX(0.6f);
-        imageView.setScaleY(0.6f);
-        addView(imageView, nqh.b(19.33f, 19.33f, 19, 41.33f, 15.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, nqh.d(-1, -2.0f, 55, 66.0f, 8.66f, 10.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.h = textView;
-        textView.setMaxLines(1);
-        textView.setSingleLine(true);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        textView.setTypeface(nm.o());
-        textView.setTextSize(1, 16.0f);
-        cke.X(textView, aje.A6, wieVar);
-        yv7.i(textView);
-        TextView l = g59.l(linearLayout, textView, nqh.t(-1, -2, 55, 6, 0, 24, 0), context);
-        this.n = l;
-        l.setMaxLines(1);
-        l.setSingleLine(true);
-        l.setEllipsize(truncateAt);
-        l.setTextSize(1, 14.0f);
-        cke.X(l, aje.t6, wieVar);
-        linearLayout.addView(l, nqh.t(-1, -2, 55, 6, 1, 24, 0));
-        ImageView imageView2 = new ImageView(context);
-        this.r = imageView2;
-        cke.s(imageView2, aje.G6, wieVar, PorterDuff.Mode.SRC_IN);
-        imageView2.setImageResource(2131232074);
-        imageView2.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView2, nqh.d(24, 24.0f, 21, 0.0f, 0.0f, 10.0f, 0.0f));
+    static {
+        u6f.h(new u6f());
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        if (this.s) {
-            canvas.drawRect(nm.M(72.0f), getHeight() - 1, getWidth(), getHeight(), aje.h0);
+    public final void b(View view, v6f v6fVar, boolean z, f8f f8fVar, l8f l8fVar) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        float f;
+        Object obj = v6fVar.H;
+        int i5 = 0;
+        if (obj instanceof yzb) {
+            yh1 yh1Var = (yh1) view;
+            yzb yzbVar = (yzb) obj;
+            boolean z2 = v6fVar.s;
+            ule uleVar = yh1Var.b;
+            View view2 = yh1Var.e;
+            ImageView imageView = yh1Var.f;
+            k2d b2 = mk7.w1(yh1Var.a).b2(Long.valueOf(yzbVar.bot_id));
+            sd0 sd0Var = new sd0((ule) null);
+            sd0Var.p(b2);
+            yh1Var.c.g(b2, sd0Var);
+            TextView textView = yh1Var.h;
+            textView.setText(oz3.m(faf.r(b2), textView.getPaint().getFontMetricsInt(), false, null, 0));
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+            if (yzbVar.commission_permille > 0) {
+                spannableStringBuilder.append((CharSequence) " d");
+                gk4 gk4Var = new gk4();
+                int i6 = yle.dk;
+                gk4Var.f = yle.u0(i6, null);
+                gk4Var.r = i6;
+                gk4Var.s = null;
+                gk4Var.n = true;
+                gk4Var.w = dc.R0(yzbVar.commission_permille);
+                if (gk4Var.c != null) {
+                    gk4Var.c = null;
+                    gk4Var.a();
+                }
+                spannableStringBuilder.setSpan(gk4Var, 1, 2, 33);
+            }
+            int i7 = yzbVar.duration_months;
+            if (i7 == 0) {
+                spannableStringBuilder.append((CharSequence) fj6.M0(2131748622, null));
+            } else if (i7 >= 12 && i7 % 12 == 0) {
+                spannableStringBuilder.append((CharSequence) fj6.G(i7 / 12, "Years", new Object[0]));
+            } else {
+                spannableStringBuilder.append((CharSequence) fj6.G(i7, "Months", new Object[0]));
+            }
+            yh1Var.n.setText(spannableStringBuilder);
+            ImageView imageView2 = yh1Var.r;
+            if (z2) {
+                i = 0;
+            } else {
+                i = 8;
+            }
+            imageView2.setVisibility(i);
+            yh1Var.d.setVisibility(0);
+            imageView.setVisibility(0);
+            view2.setVisibility(0);
+            int M = nm.M(9.665f);
+            if (yzbVar.revoked) {
+                i2 = yle.fk;
+            } else {
+                i2 = yle.dk;
+            }
+            ShapeDrawable I = yle.I(M, yle.u0(i2, uleVar));
+            if (yzbVar.revoked) {
+                i3 = yle.fk;
+            } else {
+                i3 = yle.dk;
+            }
+            wme M2 = ane.M(i3);
+            view2.setBackground(I);
+            ane.j(view2, I, M2, null, uleVar);
+            if (yzbVar.revoked) {
+                i4 = 2131232221;
+            } else {
+                i4 = 2131232215;
+            }
+            imageView.setImageResource(i4);
+            float f2 = 0.6f;
+            if (yzbVar.revoked) {
+                f = 0.8f;
+            } else {
+                f = 0.6f;
+            }
+            imageView.setScaleX(f);
+            if (yzbVar.revoked) {
+                f2 = 0.8f;
+            }
+            imageView.setScaleY(f2);
+            yh1Var.s = z;
+            yh1Var.setWillNotDraw(!z);
+        } else if (obj instanceof ctc) {
+            yh1 yh1Var2 = (yh1) view;
+            ctc ctcVar = (ctc) obj;
+            boolean z3 = v6fVar.s;
+            k2d b22 = mk7.w1(yh1Var2.a).b2(Long.valueOf(ctcVar.bot_id));
+            sd0 sd0Var2 = new sd0((ule) null);
+            sd0Var2.p(b22);
+            yh1Var2.c.g(b22, sd0Var2);
+            yh1Var2.h.setText(faf.r(b22));
+            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
+            if (ctcVar.commission_permille > 0) {
+                spannableStringBuilder2.append((CharSequence) " d");
+                gk4 gk4Var2 = new gk4();
+                int i8 = yle.dk;
+                gk4Var2.f = yle.u0(i8, null);
+                gk4Var2.r = i8;
+                gk4Var2.s = null;
+                gk4Var2.n = true;
+                gk4Var2.w = dc.R0(ctcVar.commission_permille);
+                if (gk4Var2.c != null) {
+                    gk4Var2.c = null;
+                    gk4Var2.a();
+                }
+                spannableStringBuilder2.setSpan(gk4Var2, 1, 2, 33);
+            }
+            int i9 = ctcVar.duration_months;
+            if (i9 == 0) {
+                spannableStringBuilder2.append((CharSequence) fj6.M0(2131748622, null));
+            } else if (i9 >= 12 && i9 % 12 == 0) {
+                spannableStringBuilder2.append((CharSequence) fj6.G(i9 / 12, "Years", new Object[0]));
+            } else {
+                spannableStringBuilder2.append((CharSequence) fj6.G(i9, "Months", new Object[0]));
+            }
+            yh1Var2.n.setText(spannableStringBuilder2);
+            ImageView imageView3 = yh1Var2.r;
+            if (!z3) {
+                i5 = 8;
+            }
+            imageView3.setVisibility(i5);
+            yh1Var2.d.setVisibility(8);
+            yh1Var2.f.setVisibility(8);
+            yh1Var2.e.setVisibility(8);
+            yh1Var2.s = z;
+            yh1Var2.setWillNotDraw(!z);
         }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(58.0f), 1073741824));
+    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
+        return new yh1(i, uleVar, context);
     }
 }

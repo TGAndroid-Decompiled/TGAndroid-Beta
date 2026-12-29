@@ -1,128 +1,112 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.Intent;
-import android.os.Handler;
-import android.os.HandlerThread;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.RemoteException;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.concurrent.atomic.AtomicInteger;
+import android.os.SystemClock;
+import java.nio.charset.StandardCharsets;
+import org.json.JSONObject;
 public final class r1g {
-    public static final HashMap o = new HashMap();
-    public final Context a;
-    public final a3g b;
-    public final String c;
-    public boolean g;
-    public final Intent h;
-    public final i3g i;
-    public cha m;
-    public IInterface n;
-    public final ArrayList d = new ArrayList();
-    public final HashSet e = new HashSet();
-    public final Object f = new Object();
-    public final e3g k = new IBinder.DeathRecipient() {
-        @Override
-        public final void binderDied() {
-            r1g r1gVar = r1g.this;
-            int i = 0;
-            r1gVar.b.b("reportBinderDeath", new Object[0]);
-            if (r1gVar.j.get() == null) {
-                r1gVar.b.b("%s : Binder has died.", r1gVar.c);
-                ArrayList arrayList = r1gVar.d;
-                int size = arrayList.size();
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    ((c3g) obj).a(new RemoteException(String.valueOf(r1gVar.c).concat(" : Binder has died.")));
-                }
-                r1gVar.d.clear();
-                synchronized (r1gVar.f) {
-                    r1gVar.e();
-                }
-                return;
-            }
-            wte.g();
-        }
-    };
-    public final AtomicInteger l = new AtomicInteger(0);
-    public final WeakReference j = new WeakReference(null);
+    public static final String[] m = {"t.me", "telegram.me", "telegram.dog"};
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+    public int d;
+    public int e;
+    public boolean i;
+    public boolean j;
+    public int l;
+    public long f = -4611686018427387904L;
+    public long g = -4611686018427387904L;
+    public long h = -4611686018427387904L;
+    public final long[] k = new long[10];
 
-    public r1g(Context context, a3g a3gVar, String str, Intent intent, i3g i3gVar) {
-        this.a = context;
-        this.b = a3gVar;
-        this.c = str;
-        this.h = intent;
-        this.i = i3gVar;
-    }
-
-    public static void b(r1g r1gVar, c3g c3gVar) {
-        IInterface iInterface = r1gVar.n;
-        a3g a3gVar = r1gVar.b;
-        ArrayList arrayList = r1gVar.d;
-        int i = 0;
-        if (iInterface == null && !r1gVar.g) {
-            a3gVar.b("Initiate binding to the service.", new Object[0]);
-            arrayList.add(c3gVar);
-            cha chaVar = new cha(r1gVar, (byte) 1);
-            r1gVar.m = chaVar;
-            r1gVar.g = true;
-            if (!r1gVar.a.bindService(r1gVar.h, chaVar, 1)) {
-                a3gVar.b("Failed to bind to the service.", new Object[0]);
-                r1gVar.g = false;
-                int size = arrayList.size();
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    ((c3g) obj).a(new RuntimeException("Failed to bind to the service."));
-                }
-                arrayList.clear();
-            }
-        } else if (r1gVar.g) {
-            a3gVar.b("Waiting to bind to the service.", new Object[0]);
-            arrayList.add(c3gVar);
+    public r1g(JSONObject jSONObject) {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        boolean z4 = false;
+        if (jSONObject != null && jSONObject.optBoolean("preview")) {
+            z = true;
         } else {
-            c3gVar.run();
+            z = false;
         }
+        if (jSONObject != null && !z && jSONObject.optBoolean("canQuery")) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        this.a = z2;
+        if (z2 && jSONObject.optBoolean("backgroundQuery")) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        this.b = z3;
+        if (z2 && jSONObject.has("wallet") && !jSONObject.isNull("wallet")) {
+            z4 = true;
+        }
+        this.c = z4;
     }
 
-    public final Handler a() {
-        Handler handler;
-        HashMap hashMap = o;
-        synchronized (hashMap) {
-            if (!hashMap.containsKey(this.c)) {
-                HandlerThread handlerThread = new HandlerThread(this.c, 10);
-                handlerThread.start();
-                hashMap.put(this.c, new Handler(handlerThread.getLooper()));
+    public final synchronized boolean a(boolean z) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (z) {
+            long[] jArr = this.k;
+            int i = this.l;
+            if (elapsedRealtime - jArr[i] >= 1000) {
+                jArr[i] = elapsedRealtime;
+                this.l = (i + 1) % jArr.length;
+                return true;
             }
-            handler = (Handler) hashMap.get(this.c);
         }
-        return handler;
+        return false;
     }
 
-    public final void c(c3g c3gVar, TaskCompletionSource taskCompletionSource) {
-        a().post(new g3g(this, c3gVar.c(), taskCompletionSource, c3gVar));
+    public final boolean b(long j) {
+        if (this.e < this.d && j - this.f <= 10000) {
+            return true;
+        }
+        return false;
     }
 
-    public final void d(TaskCompletionSource taskCompletionSource) {
-        synchronized (this.f) {
-            this.e.remove(taskCompletionSource);
+    public final synchronized boolean c(boolean z) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (z && b(elapsedRealtime)) {
+            this.e = this.d;
+            return true;
         }
-        a().post(new q1g(this, (byte) 1));
+        return false;
     }
 
-    public final void e() {
-        HashSet hashSet = this.e;
-        Iterator it = hashSet.iterator();
-        while (it.hasNext()) {
-            ((TaskCompletionSource) it.next()).trySetException(new RemoteException(String.valueOf(this.c).concat(" : Binder has died.")));
+    public final synchronized boolean d(String str, boolean z, boolean z2) {
+        if (!this.a || this.i || str == null || str.getBytes(StandardCharsets.UTF_8).length > 64 || (z && !this.c)) {
+            return false;
         }
-        hashSet.clear();
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (z2 && b(elapsedRealtime)) {
+            this.e = this.d;
+            this.h = -4611686018427387904L;
+            this.j = true;
+        } else if (!this.b || z || elapsedRealtime - this.g < 1000) {
+            return false;
+        } else {
+            this.g = elapsedRealtime;
+        }
+        this.i = true;
+        return true;
+    }
+
+    public final synchronized boolean e(String str, boolean z) {
+        if (!this.c || this.i || str == null || str.length() > 262144 || !z) {
+            return false;
+        }
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (b(elapsedRealtime)) {
+            this.e = this.d;
+        } else if (elapsedRealtime - this.h > 10000) {
+            return false;
+        }
+        this.h = -4611686018427387904L;
+        this.j = true;
+        this.i = true;
+        return true;
     }
 }

@@ -1,5 +1,4 @@
 package defpackage;
-
-import java.util.RandomAccess;
-public abstract class eih extends pgh implements ayh, RandomAccess {
+public abstract class eih extends h5g implements snh {
+    public static final int b = 0;
 }

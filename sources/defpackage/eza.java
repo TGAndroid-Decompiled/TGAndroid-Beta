@@ -1,141 +1,232 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public final class eza extends FrameLayout implements kc4, tie {
-    public final wie a;
-    public final FrameLayout b;
-    public final m45 c;
-    public final cg0 d;
-    public final TextView e;
-    public final TextView f;
-    public Integer h;
-    public TLRPC.Document n;
-    public final fo0 r;
-    public boolean s;
-    public cza w;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.Stack;
+import org.telegram.ui.Components.UndoView;
+public final class eza extends AnimatorListenerAdapter {
+    public final byte a;
+    public final Object b;
 
-    public eza(Context context, wie wieVar) {
-        super(context);
-        this.r = new fo0(0, this, h63.h, 320L, false);
-        this.a = wieVar;
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.b = frameLayout;
-        m45 m45Var = new m45(wieVar, frameLayout, true);
-        this.c = m45Var;
-        frameLayout.setBackground(m45Var);
-        m45Var.x = true;
-        addView(frameLayout, nqh.e(-1, -1, 119));
-        cg0 cg0Var = new cg0(context);
-        this.d = cg0Var;
-        cg0Var.getImageReceiver().L(0);
-        addView(cg0Var, nqh.d(80, 80.0f, 49, 0.0f, 17.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.e = textView;
-        textView.setTypeface(nm.o());
-        textView.setTextSize(1, 13.0f);
-        textView.setGravity(17);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setTextColor(-1);
-        addView(textView, nqh.d(-1, -2.0f, 0, 12.0f, 106.0f, 12.0f, 14.0f));
-        TextView textView2 = new TextView(context);
-        this.f = textView2;
-        textView2.setClickable(false);
-        textView2.setTypeface(nm.o());
-        textView2.setTextSize(1, 11.0f);
-        textView2.setPadding(nm.M(5.0f), nm.M(1.0f), nm.M(5.0f), nm.M(1.0f));
-        textView2.setBackground(aje.Z(nm.M(10.0f), 285212671));
-        addView(textView2, nqh.d(-2, -2.0f, 53, 0.0f, 10.0f, 10.0f, 0.0f));
+    public eza(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void G(int i, float f, float f2, lc4 lc4Var) {
-        a();
-    }
-
-    public final void a() {
-        int f;
-        m45 m45Var = this.c;
-        m45Var.B = null;
-        Integer num = this.h;
-        fo0 fo0Var = this.r;
-        TextView textView = this.f;
-        if (num != null) {
-            f = aje.s(aje.v0(null, aje.X5, false), aje.q1(nm.V1(0.15f, 1.0f, fo0Var.e), this.h.intValue()));
-            m45Var.B = this.h;
-            this.b.invalidate();
-            textView.setTextColor(ro2.f(fo0Var.e, this.h.intValue(), -1));
-        } else if (this.s) {
-            int i = aje.X5;
-            int v0 = aje.v0(null, i, false);
-            int i2 = aje.A6;
-            int f2 = ro2.f(fo0Var.e, ro2.f(0.05f, v0, aje.v0(null, i2, false)), aje.v0(null, aje.xi, false));
-            textView.setTextColor(ro2.f(fo0Var.e, ro2.f(0.5f, aje.v0(null, i, false), aje.v0(null, i2, false)), -1));
-            f = f2;
-        } else {
-            f = ro2.f(0.5f, ro2.p(this.w.a.center_color, 255), ro2.p(this.w.a.pattern_color, 255));
-            textView.setTextColor(-1);
-        }
-        if (textView.getBackground() instanceof ShapeDrawable) {
-            ((ShapeDrawable) textView.getBackground()).getPaint().setColor(f);
-            textView.invalidate();
-        } else if (aje.G1(textView.getBackground(), f, false)) {
-            textView.invalidate();
-        }
-    }
-
-    public final void b(int i, Object obj, TLRPC.Document document, boolean z) {
-        String str;
-        cg0 cg0Var = this.d;
-        if (document == null) {
-            cg0Var.c();
-            this.n = null;
-        } else if (this.n == document) {
-        } else {
-            this.n = document;
-            TLRPC.PhotoSize y = og4.y(document.thumbs, nm.M(100.0f), false, null, false);
-            lob f = at3.f(document, aje.U6, 0.3f, null);
-            StringBuilder sb = new StringBuilder();
-            sb.append(i);
-            sb.append("_");
-            sb.append(i);
-            if (z) {
-                str = "_nolimit_pcache";
-            } else {
-                str = "";
-            }
-            sb.append(str);
-            String sb2 = sb.toString();
-            int i2 = (80 - i) / 2;
-            cg0Var.setLayoutParams(nqh.d(i, i, 49, 0.0f, i2 + 17, 0.0f, i2));
-            cg0Var.k(yt5.b(document), sb2, yt5.c(y, document), sb2, f, obj);
-        }
-    }
-
-    @Override
-    public final void updateColors() {
-        cza czaVar;
-        try {
-            if (this.f != null && this.b != null && this.c != null) {
-                if (this.h != null || this.s || ((czaVar = this.w) != null && czaVar.a != null)) {
-                    a();
+    public final void onAnimationEnd(Animator animator) {
+        boolean z;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                kza kzaVar = (kza) obj;
+                Stack stack = kzaVar.c;
+                Iterator it = kzaVar.h.iterator();
+                while (it.hasNext()) {
+                    gza gzaVar = (gza) it.next();
+                    if (stack.size() < kzaVar.d) {
+                        stack.push(gzaVar);
+                    }
+                    it.remove();
                 }
-            }
-        } catch (Exception e) {
-            tg4.g(e, true);
+                Runnable runnable = kzaVar.q;
+                if (runnable != null) {
+                    runnable.run();
+                    kzaVar.q = null;
+                }
+                kzaVar.r = null;
+                kzaVar.invalidateSelf();
+                return;
+            case 1:
+                o3b o3bVar = (o3b) obj;
+                o3bVar.I = 1.0f;
+                o3bVar.J = -1;
+                n3b n3bVar = o3bVar.L;
+                if (n3bVar != null && (z = n3bVar.l) && z) {
+                    n3bVar.l = false;
+                    n3bVar.b();
+                }
+                o3bVar.K = null;
+                return;
+            case 2:
+                mi2 mi2Var = ((z8b) obj).c;
+                mi2Var.setScaleX(1.0f);
+                mi2Var.setScaleY(1.0f);
+                return;
+            case 3:
+                ((sbb) obj).e0.setVisibility(8);
+                return;
+            case 4:
+                mcb mcbVar = (mcb) obj;
+                mcb.I1(mcbVar, ((Float) mcbVar.A3.getAnimatedValue()).floatValue());
+                mcbVar.A3 = null;
+                return;
+            case 5:
+                meb mebVar = (meb) obj;
+                mebVar.v1.setVisibility(8);
+                mebVar.y1.setImageDrawable(null);
+                return;
+            case 6:
+                int i = 0;
+                while (true) {
+                    eb5[] eb5VarArr = (eb5[]) obj;
+                    if (i < eb5VarArr.length) {
+                        eb5 eb5Var = eb5VarArr[i];
+                        if (eb5Var != null) {
+                            eb5Var.c = false;
+                        }
+                        i++;
+                    } else {
+                        return;
+                    }
+                }
+            case 7:
+                super.onAnimationEnd(animator);
+                ((veb) obj).L = null;
+                return;
+            case 8:
+            default:
+                super.onAnimationEnd(animator);
+                return;
+            case 9:
+                ygb ygbVar = (ygb) obj;
+                ygbVar.M = false;
+                ygbVar.L = 0.0f;
+                ygbVar.invalidate();
+                ygbVar.requestLayout();
+                ygbVar.O.requestLayout();
+                return;
+            case 10:
+                ((sjb) obj).R = false;
+                return;
+            case 11:
+                qjb qjbVar = (qjb) obj;
+                qjbVar.setTranslationY(0.0f);
+                qjbVar.d = null;
+                return;
+            case 12:
+                ((uob) obj).e = false;
+                return;
+            case 13:
+                ((mke) obj).setVisibility(4);
+                return;
+            case 14:
+                pme pmeVar = (pme) obj;
+                if (pmeVar.J == animator) {
+                    pmeVar.J = null;
+                    pmeVar.x = null;
+                    pmeVar.H = -1;
+                    pmeVar.I = 1.0f;
+                    pmeVar.getTextView().setAlpha(1.0f);
+                    pmeVar.requestLayout();
+                    pmeVar.invalidate();
+                    return;
+                }
+                return;
+            case 15:
+                ooe ooeVar = (ooe) ((sv8) obj).b;
+                if (!ooeVar.u1.a()) {
+                    ooeVar.W1.setVisibility(8);
+                    return;
+                }
+                return;
+            case 16:
+                super.onAnimationEnd(animator);
+                dp3 dp3Var = (dp3) ((hb) obj).b;
+                ((qoe) dp3Var.b).getTransitionParams().e();
+                ((qoe) dp3Var.b).getTransitionParams().h = false;
+                ((qoe) dp3Var.b).getTransitionParams().N1 = 1.0f;
+                return;
+            case 17:
+                ((ove) obj).setVisibility(8);
+                return;
+            case 18:
+                super.onAnimationEnd(animator);
+                ((awe) obj).d = null;
+                return;
+            case 19:
+                super.onAnimationEnd(animator);
+                ((vxe) obj).setScrollEnabled(true);
+                return;
+            case 20:
+                zc zcVar = ((mze) obj).f;
+                zcVar.setScaleX(1.0f);
+                zcVar.setScaleY(1.0f);
+                zcVar.invalidate();
+                return;
+            case 21:
+                qze qzeVar = (qze) obj;
+                qzeVar.P = 1.0f;
+                qzeVar.h.invalidate();
+                return;
+            case 22:
+                ((r0f) obj).S = null;
+                return;
+            case 23:
+                ((y4f) obj).P = null;
+                return;
+            case 24:
+                UndoView undoView = (UndoView) obj;
+                undoView.setVisibility(4);
+                undoView.setScaleX(1.0f);
+                undoView.setScaleY(1.0f);
+                undoView.setAlpha(1.0f);
+                return;
+            case 25:
+                h9f h9fVar = (h9f) obj;
+                if (h9fVar.a.getTag() == null) {
+                    h9fVar.a.setVisibility(4);
+                    return;
+                }
+                return;
+            case 26:
+                super.onAnimationEnd(animator);
+                abf abfVar = (abf) obj;
+                abfVar.b = 0.0f;
+                abfVar.setTranslationY(0.0f);
+                abfVar.a = null;
+                return;
+            case 27:
+                hbf hbfVar = (hbf) obj;
+                hbfVar.d = null;
+                hbfVar.a = null;
+                hbfVar.b = false;
+                hbfVar.f.c.setAllowDrawCursor(true);
+                return;
+            case 28:
+                qgf qgfVar = (qgf) ((dn2) obj).b;
+                qgfVar.N = true;
+                qgfVar.invalidate();
+                return;
+            case 29:
+                pjf pjfVar = (pjf) obj;
+                pjfVar.N = false;
+                pjfVar.setEnabled(true);
+                ojf ojfVar = pjfVar.H;
+                if (ojfVar != null) {
+                    ojfVar.a(1.0f);
+                }
+                pjfVar.invalidate();
+                return;
         }
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
-    }
-
-    @Override
-    public final void a0(float f, int i) {
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 8:
+                super.onAnimationStart(animator);
+                mo9 mo9Var = (mo9) this.b;
+                ic9 ic9Var = ((agb) ((ArrayList) mo9Var.d).get(mo9Var.c)).c;
+                ic9Var.P = 2;
+                ic9Var.start();
+                return;
+            default:
+                super.onAnimationStart(animator);
+                return;
+        }
     }
 }

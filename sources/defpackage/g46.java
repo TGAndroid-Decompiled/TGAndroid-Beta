@@ -1,19 +1,13 @@
 package defpackage;
+public final class g46 {
+    public static final g46[] a = {new Enum("PUBLIC", 0), new Enum("PROTECTED", 1), new Enum("INTERNAL", 2), new Enum("PRIVATE", 3)};
+    g46 EF5;
 
-import android.os.Bundle;
-public final class g46 extends v71 {
-    public final zm3 f;
-
-    public g46(Bundle bundle, zm3 zm3Var) {
-        super(bundle);
-        this.f = zm3Var;
+    public static g46 valueOf(String str) {
+        return (g46) Enum.valueOf(g46.class, str);
     }
 
-    @Override
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        super.onTransitionAnimationEnd(z, z2);
-        if (z && !z2) {
-            this.f.removeSelfFromStack();
-        }
+    public static g46[] values() {
+        return (g46[]) a.clone();
     }
 }

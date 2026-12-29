@@ -1,38 +1,35 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
-public final class u0a implements c96, Serializable {
-    public static final AtomicReferenceFieldUpdater c = AtomicReferenceFieldUpdater.newUpdater(u0a.class, Object.class, "b");
-    public volatile uw4 a;
-    public volatile Object b;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.TextView;
+public final class u0a implements TextView.OnEditorActionListener {
+    public final byte a;
+    public final ze b;
 
-    @Override
-    public final Object getValue() {
-        Object obj = this.b;
-        g8h g8hVar = g8h.c;
-        if (obj != g8hVar) {
-            return obj;
-        }
-        uw4 uw4Var = this.a;
-        if (uw4Var != null) {
-            Object invoke = uw4Var.invoke();
-            AtomicReferenceFieldUpdater atomicReferenceFieldUpdater = c;
-            while (!atomicReferenceFieldUpdater.compareAndSet(this, g8hVar, invoke)) {
-                if (atomicReferenceFieldUpdater.get(this) != g8hVar) {
-                    return this.b;
-                }
-            }
-            this.a = null;
-            return invoke;
-        }
-        return this.b;
+    public u0a(ze zeVar, byte b) {
+        this.a = b;
+        this.b = zeVar;
     }
 
-    public final String toString() {
-        if (this.b != g8h.c) {
-            return String.valueOf(getValue());
+    @Override
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        byte b = this.a;
+        ze zeVar = this.b;
+        switch (b) {
+            case 0:
+                nm.x1(textView);
+                View d = zeVar.d(-1);
+                if (d != null) {
+                    d.callOnClick();
+                }
+                return false;
+            default:
+                if (i != 6) {
+                    return false;
+                }
+                zeVar.d(-1).callOnClick();
+                return true;
         }
-        return "Lazy value not initialized yet.";
     }
 }

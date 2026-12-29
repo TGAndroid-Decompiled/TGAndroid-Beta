@@ -1,13 +1,23 @@
 package defpackage;
 
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-public final class b4a extends FrameLayout {
-    public hna a;
+import org.telegram.tgnet.TLObject;
+public final class b4a {
+    public final String a;
+    public final byte b;
+    public final TLObject c;
 
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        this.a.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+    public b4a(String str, TLObject tLObject, byte b) {
+        this.b = b;
+        this.c = tLObject;
+        this.a = str;
+    }
+
+    public final String a() {
+        switch (this.b) {
+            case 0:
+                return fj6.M0(2131742957, null);
+            default:
+                return fj6.M0(2131754814, null);
+        }
     }
 }

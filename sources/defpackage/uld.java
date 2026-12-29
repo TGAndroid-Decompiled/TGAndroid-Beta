@@ -2,25 +2,23 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class uld extends TLMethod {
-    public long hash;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
-    }
+public final class uld extends TLObject {
+    public byte[] data;
 
     @Override
     public final String getName() {
-        return "account.resetAuthorization";
+        return "wallet.encryptedSecretPhrasePart";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.data = inputSerializedData.readByteArray(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-545786948);
-        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt32(417867063);
+        outputSerializedData.writeByteArray(this.data);
     }
 }

@@ -1,47 +1,73 @@
 package defpackage;
 
-import org.json.JSONException;
-public final class n43 implements Runnable {
-    public final byte a;
-    public final r43 b;
-    public final JSONException c;
+import android.content.Intent;
+import android.os.Bundle;
+import android.os.CancellationSignal;
+import android.os.Parcel;
+import android.os.ResultReceiver;
+import androidx.credentials.playservices.CredentialProviderPlayServicesImpl;
+import java.util.Collections;
+import java.util.LinkedHashSet;
+import java.util.Set;
+import java.util.concurrent.Executor;
+public abstract class n43 {
+    public static final i43 a = new Object();
+    public static final Set b;
+    public static final boolean c;
+    public static final int d = 0;
 
-    public n43(r43 r43Var, JSONException jSONException, byte b) {
-        this.a = b;
-        this.b = r43Var;
-        this.c = jSONException;
+    static {
+        Set set;
+        Integer[] numArr = {7, 20};
+        int length = numArr.length;
+        if (length != 0) {
+            if (length != 1) {
+                set = new LinkedHashSet(ws6.b(numArr.length));
+                for (Integer num : numArr) {
+                    set.add(num);
+                }
+            } else {
+                set = Collections.singleton(numArr[0]);
+                set.getClass();
+            }
+        } else {
+            set = g64.a;
+        }
+        b = set;
+        c = true;
     }
 
-    @Override
-    public final void run() {
-        n33 n33Var;
-        byte b = this.a;
-        JSONException jSONException = this.c;
-        r43 r43Var = this.b;
-        switch (b) {
-            case 0:
-                c43 c43Var = r43Var.f;
-                if (c43Var != null) {
-                    c43Var.r(new n33(new h1((byte) 4), jSONException.getMessage()));
-                    return;
-                } else {
-                    uy5.f("callback");
-                    throw null;
-                }
-            default:
-                c43 c43Var2 = r43Var.f;
-                if (c43Var2 != null) {
-                    String message = jSONException.getMessage();
-                    if (message != null && message.length() > 0) {
-                        n33Var = new n33(new h1((byte) 4), message);
-                    } else {
-                        n33Var = new n33(new h1((byte) 4), "Unknown error");
-                    }
-                    c43Var2.r(n33Var);
-                    return;
-                }
-                uy5.f("callback");
-                throw null;
+    public static void a(ResultReceiver resultReceiver, Intent intent, String str) {
+        resultReceiver.getClass();
+        intent.putExtra("TYPE", str);
+        intent.putExtra("ACTIVITY_REQUEST_CODE", c ? 1 : 0);
+        intent.putExtra("RESULT_RECEIVER", c(resultReceiver));
+        intent.setFlags(65536);
+    }
+
+    public static boolean b(Bundle bundle, lx4 lx4Var, Executor executor, d43 d43Var, CancellationSignal cancellationSignal) {
+        executor.getClass();
+        d43Var.getClass();
+        if (!bundle.getBoolean("FAILURE_RESPONSE")) {
+            return false;
         }
+        Object invoke = lx4Var.invoke(bundle.getString("EXCEPTION_TYPE"), bundle.getString("EXCEPTION_MESSAGE"));
+        CredentialProviderPlayServicesImpl.Companion.getClass();
+        if (!b53.a(cancellationSignal)) {
+            executor.execute(new zw2(d43Var, invoke, (byte) 18));
+            return true;
+        }
+        return true;
+    }
+
+    public static ResultReceiver c(ResultReceiver resultReceiver) {
+        Parcel obtain = Parcel.obtain();
+        obtain.getClass();
+        resultReceiver.getClass();
+        resultReceiver.writeToParcel(obtain, 0);
+        obtain.setDataPosition(0);
+        ResultReceiver resultReceiver2 = (ResultReceiver) ResultReceiver.CREATOR.createFromParcel(obtain);
+        obtain.recycle();
+        return resultReceiver2;
     }
 }

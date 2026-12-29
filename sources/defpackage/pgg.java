@@ -1,5 +1,15 @@
 package defpackage;
-public abstract class pgg {
-    public static final sc4 a = new sc4("is_user_verifying_platform_authenticator_available_for_credential", 1);
-    public static final sc4 b = new sc4("is_user_verifying_platform_authenticator_available", 1);
+
+import android.os.SystemClock;
+public final class pgg {
+    public final byte a;
+
+    public final long a() {
+        switch (this.a) {
+            case 0:
+                return SystemClock.elapsedRealtimeNanos();
+            default:
+                return SystemClock.elapsedRealtime() * 1000000;
+        }
+    }
 }

@@ -1,76 +1,43 @@
 package defpackage;
+public abstract class st4 implements e0f {
+    public final e0f a;
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.os.Build;
-public final class st4 extends v61 implements kc4 {
-    public final fo0 p0;
-    public final wie q0;
-    public boolean r0;
-
-    public st4(Context context, wie wieVar) {
-        super(wieVar, context, true);
-        this.p0 = new fo0(0, this, h63.h, 320L, true);
-        this.q0 = wieVar;
-        f();
-        setOutlineProvider(xef.b);
+    public st4(e0f e0fVar) {
+        this.a = e0fVar;
     }
 
     @Override
-    public final void G(int i, float f, float f2, lc4 lc4Var) {
-        boolean o;
-        this.r0 = true;
-        wie wieVar = this.q0;
-        if (wieVar != null) {
-            o = wieVar.a();
-        } else {
-            o = aje.I.o();
-        }
-        float f3 = this.p0.e;
-        setElevation((1.0f - f3) * nm.M(1.0f));
-        setColor(ro2.f(f3, m(aje.X5), m(aje.xi)));
-        setTextColor(ro2.f(f3, m(aje.k7), m(aje.Bi)));
-        if (Build.VERSION.SDK_INT >= 28) {
-            if (o) {
-                setOutlineAmbientShadowColor(553648127);
-                setOutlineSpotShadowColor(553648127);
-                return;
-            }
-            setOutlineAmbientShadowColor(1610612736);
-            setOutlineSpotShadowColor(1610612736);
-        }
-    }
-
-    public final int m(int i) {
-        wie wieVar = this.q0;
-        if (wieVar != null) {
-            return wieVar.h(i);
-        }
-        return aje.v0(null, i, false);
+    public void a(long j, int i, int i2, int i3, d0f d0fVar) {
+        this.a.a(j, i, i2, i3, d0fVar);
     }
 
     @Override
-    public final void updateColors() {
-        super.updateColors();
-        fo0 fo0Var = this.p0;
-        if (fo0Var != null && this.r0) {
-            try {
-                float f = fo0Var.e;
-                int f2 = ro2.f(f, m(aje.X5), m(aje.xi));
-                Drawable background = getBackground();
-                if ((background instanceof ShapeDrawable) && ((ShapeDrawable) background).getPaint().getColor() != f2) {
-                    ((ShapeDrawable) background).getPaint().setColor(f2);
-                    background.invalidateSelf();
-                }
-                setTextColor(ro2.f(f, m(aje.k7), m(aje.Bi)));
-            } catch (Exception e) {
-                tg4.g(e, true);
-            }
-        }
+    public void b(r88 r88Var, int i, int i2) {
+        this.a.b(r88Var, i, i2);
     }
 
     @Override
-    public final void a0(float f, int i) {
+    public int c(a93 a93Var, int i, boolean z) {
+        return this.a.c(a93Var, i, z);
+    }
+
+    @Override
+    public final void d(long j) {
+        this.a.d(j);
+    }
+
+    @Override
+    public void e(int i, r88 r88Var) {
+        this.a.e(i, r88Var);
+    }
+
+    @Override
+    public int f(a93 a93Var, int i, boolean z) {
+        return this.a.f(a93Var, i, z);
+    }
+
+    @Override
+    public void g(et4 et4Var) {
+        this.a.g(et4Var);
     }
 }

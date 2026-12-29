@@ -1,76 +1,82 @@
 package defpackage;
 
-import android.view.View;
-import android.view.Window;
-import android.view.WindowInsetsController;
-public class j0g extends t2i {
-    public final WindowInsetsController a;
-    public final Window b;
-
-    public j0g(Window window, p77 p77Var) {
-        this.a = window.getInsetsController();
-        this.b = window;
-    }
-
-    @Override
-    public final void a() {
-        this.a.hide(519);
-    }
-
-    @Override
-    public boolean b() {
-        this.a.setSystemBarsAppearance(0, 0);
-        if ((this.a.getSystemBarsAppearance() & 16) == 0) {
-            return false;
+import java.io.BufferedOutputStream;
+public final class j0g extends BufferedOutputStream {
+    public final void a(i0g i0gVar) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int length;
+        int i5;
+        int length2;
+        byte[] bArr;
+        if (i0gVar.a) {
+            i = 128;
+        } else {
+            i = 0;
         }
-        return true;
-    }
-
-    @Override
-    public boolean c() {
-        this.a.setSystemBarsAppearance(0, 0);
-        if ((this.a.getSystemBarsAppearance() & 8) == 0) {
-            return false;
+        if (i0gVar.b) {
+            i2 = 64;
+        } else {
+            i2 = 0;
         }
-        return true;
-    }
-
-    @Override
-    public final void d() {
-        i(16);
-        this.a.setSystemBarsAppearance(0, 16);
-    }
-
-    @Override
-    public final void e(boolean z) {
-        if (z) {
-            h(8192);
-            this.a.setSystemBarsAppearance(8, 8);
+        int i6 = i | i2;
+        if (i0gVar.c) {
+            i3 = 32;
+        } else {
+            i3 = 0;
+        }
+        int i7 = i6 | i3;
+        if (i0gVar.d) {
+            i4 = 16;
+        } else {
+            i4 = 0;
+        }
+        write(i7 | i4 | (i0gVar.e & 15));
+        byte[] bArr2 = i0gVar.g;
+        if (bArr2 == null) {
+            length = 0;
+        } else {
+            length = bArr2.length;
+        }
+        if (length <= 125) {
+            i5 = length | 128;
+        } else if (length <= 65535) {
+            i5 = 254;
+        } else {
+            i5 = 255;
+        }
+        write(i5);
+        byte[] bArr3 = i0gVar.g;
+        if (bArr3 == null) {
+            length2 = 0;
+        } else {
+            length2 = bArr3.length;
+        }
+        if (length2 > 125) {
+            if (length2 <= 65535) {
+                bArr = new byte[]{(byte) ((length2 >> 8) & 255), (byte) (length2 & 255)};
+            } else {
+                bArr = new byte[8];
+                for (int i8 = 7; i8 >= 0; i8--) {
+                    bArr[i8] = (byte) (length2 & 255);
+                    length2 >>>= 8;
+                }
+            }
+            write(bArr);
+        }
+        byte[] bArr4 = new byte[4];
+        bo7.a.nextBytes(bArr4);
+        write(bArr4);
+        byte[] bArr5 = i0gVar.g;
+        if (bArr5 == null) {
             return;
         }
-        i(8192);
-        this.a.setSystemBarsAppearance(0, 8);
-    }
-
-    @Override
-    public void f() {
-        this.b.getDecorView().setTag(356039078, 2);
-        i(2048);
-        h(4096);
-    }
-
-    @Override
-    public final void g() {
-        this.a.show(519);
-    }
-
-    public final void h(int i) {
-        View decorView = this.b.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | i);
-    }
-
-    public final void i(int i) {
-        View decorView = this.b.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() & (~i));
+        byte[] bArr6 = new byte[bArr5.length];
+        for (int i9 = 0; i9 < bArr5.length; i9++) {
+            bArr6[i9] = (byte) ((bArr5[i9] ^ bArr4[i9 % 4]) & 255);
+        }
+        write(bArr6);
     }
 }

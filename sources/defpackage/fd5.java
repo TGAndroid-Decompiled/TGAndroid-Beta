@@ -1,25 +1,50 @@
 package defpackage;
+public final class fd5 implements gd5 {
+    public final boolean[] a;
+    public final u1g b;
 
-import android.os.SystemClock;
-public final class fd5 {
-    public final or7 a;
-    public final dd5 b;
-    public final long c = SystemClock.uptimeMillis();
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public Runnable g;
-    public k23 h;
-
-    public fd5(or7 or7Var, dd5 dd5Var) {
-        this.a = or7Var;
-        this.b = dd5Var;
+    public fd5(boolean[] zArr, u1g u1gVar) {
+        this.a = zArr;
+        this.b = u1gVar;
     }
 
-    public final boolean a() {
-        if (SystemClock.uptimeMillis() - this.c < 700) {
-            return true;
+    @Override
+    public final void a() {
+        boolean[] zArr = this.a;
+        if (zArr[0]) {
+            return;
         }
-        return false;
+        zArr[0] = true;
+        this.b.a();
+    }
+
+    @Override
+    public final void b() {
+        boolean[] zArr = this.a;
+        if (zArr[0]) {
+            return;
+        }
+        zArr[0] = true;
+        this.b.b();
+    }
+
+    public final void c() {
+        boolean[] zArr = this.a;
+        if (zArr[0]) {
+            return;
+        }
+        zArr[0] = true;
+        u1g u1gVar = this.b;
+        u1gVar.b.b(4, null, u1gVar.c);
+    }
+
+    public final void d(n5d n5dVar) {
+        boolean[] zArr = this.a;
+        if (zArr[0]) {
+            return;
+        }
+        zArr[0] = true;
+        u1g u1gVar = this.b;
+        z1g.x(u1gVar.a, u1gVar.b, u1gVar.c, n5dVar, u1gVar.d);
     }
 }

@@ -1,132 +1,46 @@
 package defpackage;
+public final class q5g extends r5g {
+    public final transient int r;
+    public final transient int s;
+    public final r5g w;
 
-import android.content.Context;
-import java.lang.ref.ReferenceQueue;
-import java.util.Set;
-public final class q5g implements ps2, nah, jw3 {
-    public final byte a;
-
-    public q5g(byte b) {
-        this.a = b;
-    }
-
-    public static boolean b(int i, byte[] bArr) {
-        int i2;
-        int i3 = 0;
-        while (true) {
-            if (i3 >= i) {
-                break;
-            } else if (bArr[i3] >= 0) {
-                i3++;
-            } else {
-                while (i3 < i) {
-                    int i4 = i3 + 1;
-                    i2 = bArr[i3];
-                    if (i2 < 0) {
-                        if (i2 < -32) {
-                            if (i4 < i) {
-                                if (i2 >= -62) {
-                                    i3 += 2;
-                                    if (bArr[i4] > -65) {
-                                    }
-                                }
-                                i2 = -1;
-                                break;
-                            }
-                            break;
-                        } else if (i2 < -16) {
-                            if (i4 >= i - 1) {
-                                i2 = iji.a(bArr, i4, i);
-                                break;
-                            }
-                            int i5 = i3 + 2;
-                            char c = bArr[i4];
-                            if (c <= -65 && ((i2 != -32 || c >= -96) && (i2 != -19 || c < -96))) {
-                                i3 += 3;
-                                if (bArr[i5] > -65) {
-                                }
-                            }
-                            i2 = -1;
-                            break;
-                        } else if (i4 >= i - 2) {
-                            i2 = iji.a(bArr, i4, i);
-                            break;
-                        } else {
-                            int i6 = i3 + 2;
-                            int i7 = bArr[i4];
-                            if (i7 <= -65) {
-                                if ((((i7 + 112) + (i2 << 28)) >> 30) == 0) {
-                                    int i8 = i3 + 3;
-                                    if (bArr[i6] <= -65) {
-                                        i3 += 4;
-                                        if (bArr[i8] > -65) {
-                                        }
-                                    }
-                                }
-                            }
-                            i2 = -1;
-                            break;
-                        }
-                    }
-                    i3 = i4;
-                }
-            }
-        }
-        i2 = 0;
-        if (i2 != 0) {
-            return false;
-        }
-        return true;
+    public q5g(r5g r5gVar, int i, int i2) {
+        super((byte) 0);
+        this.w = r5gVar;
+        this.r = i;
+        this.s = i2;
     }
 
     @Override
-    public final qe0 a(Context context, String str, iw3 iw3Var) {
-        qe0 qe0Var = new qe0();
-        qe0Var.a = iw3Var.b(context, str);
-        int i = 1;
-        int a = iw3Var.a(context, str, true);
-        qe0Var.b = a;
-        int i2 = qe0Var.a;
-        if (i2 == 0) {
-            i2 = 0;
-            if (a == 0) {
-                i = 0;
-                qe0Var.c = i;
-                return qe0Var;
-            }
-        }
-        if (a < i2) {
-            i = -1;
-        }
-        qe0Var.c = i;
-        return qe0Var;
+    public final int g() {
+        return this.w.h() + this.r + this.s;
     }
 
     @Override
-    public final Object r0(un2 un2Var) {
-        switch (this.a) {
-            case 1:
-                return new an7();
-            default:
-                jk2 jk2Var = new jk2();
-                bx bxVar = new bx((byte) 15);
-                ReferenceQueue referenceQueue = jk2Var.a;
-                Set set = jk2Var.b;
-                set.add(new npg(jk2Var, referenceQueue, set, bxVar));
-                Thread thread = new Thread(new zx4(referenceQueue, set, (byte) 19), "MlKitCleaner");
-                thread.setDaemon(true);
-                thread.start();
-                return jk2Var;
-        }
+    public final Object get(int i) {
+        p6i.a(i, this.s);
+        return this.w.get(i + this.r);
     }
 
     @Override
-    public final wch zzb(Class cls) {
-        throw new IllegalStateException("This should never be called.");
+    public final int h() {
+        return this.w.h() + this.r;
     }
 
     @Override
-    public final boolean zzc(Class cls) {
-        return false;
+    public final Object[] k() {
+        return this.w.k();
+    }
+
+    @Override
+    public final int size() {
+        return this.s;
+    }
+
+    @Override
+    public final r5g subList(int i, int i2) {
+        p6i.b(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

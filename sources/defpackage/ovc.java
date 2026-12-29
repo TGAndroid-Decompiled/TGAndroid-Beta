@@ -1,49 +1,74 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class ovc extends zsc {
-    public cic peer;
-    public long query_id;
-    public fac result;
+import org.telegram.tgnet.TLParseException;
+import org.telegram.tgnet.Vector;
+public final class ovc extends TLObject {
+    public static final int a = 0;
+    public nvc category;
+    public int count;
+    public ArrayList<mvc> peers;
 
     @Override
     public final String getName() {
-        return "updateJoinChatWebViewDecision";
+        return "topPeerCategoryPeers";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        TLObject tLObject;
-        this.peer = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.query_id = inputSerializedData.readInt64(z);
+        nvc nvcVar;
         int readInt32 = inputSerializedData.readInt32(z);
         switch (readInt32) {
-            case -1734105024:
-                tLObject = new TLObject();
+            case -1472172887:
+                nvcVar = nvc.topPeerCategoryForwardUsers;
                 break;
-            case -1374344599:
-                tLObject = new TLObject();
+            case -1419371685:
+                nvcVar = nvc.topPeerCategoryBotsPM;
                 break;
-            case -689719277:
-                tLObject = new TLObject();
+            case -1122524854:
+                nvcVar = nvc.topPeerCategoryGroups;
                 break;
-            case 251265428:
-                tLObject = new TLObject();
+            case -68239120:
+                nvcVar = nvc.topPeerCategoryForwardChats;
+                break;
+            case -39945236:
+                nvcVar = nvc.topPeerCategoryBotsApp;
+                break;
+            case 104314861:
+                nvcVar = nvc.topPeerCategoryCorrespondents;
+                break;
+            case 344356834:
+                nvcVar = nvc.topPeerCategoryBotsInline;
+                break;
+            case 371037736:
+                nvcVar = nvc.topPeerCategoryChannels;
+                break;
+            case 511092620:
+                nvcVar = nvc.topPeerCategoryPhoneCalls;
+                break;
+            case 1814361053:
+                nvcVar = nvc.topPeerCategoryBotsGuestChat;
                 break;
             default:
-                tLObject = null;
+                nvcVar = null;
                 break;
         }
-        this.result = (fac) TLObject.TLdeserialize("JoinChatBotResult", tLObject, inputSerializedData, readInt32, z);
+        if (nvcVar == null) {
+            TLParseException.doThrowOrLog(inputSerializedData, "TopPeerCategory", readInt32, z);
+        }
+        this.category = nvcVar;
+        this.count = inputSerializedData.readInt32(z);
+        this.peers = Vector.deserialize(inputSerializedData, new xrb((byte) 29), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1112768912);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt64(this.query_id);
-        this.result.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-75283823);
+        this.category.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.count);
+        Vector.serialize(outputSerializedData, this.peers);
     }
 }

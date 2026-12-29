@@ -1,14 +1,10 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-public abstract class dkc extends TLObject {
-    public static final int a = 0;
-    public long amount;
-    public String bot_url;
-    public boolean can_purchase_upgrade;
-    public String currency;
-    public boolean current;
-    public int months;
-    public String store_product;
-    public String transaction;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.tl.TL_iv;
+public final class dkc extends ckc {
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.text = TL_iv.RichText.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
 }

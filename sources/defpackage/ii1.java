@@ -1,78 +1,102 @@
 package defpackage;
 
-import java.util.HashMap;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class ii1 implements Runnable {
-    public final byte a = 1;
-    public final TLObject b;
-    public final TLRPC.TL_error c;
-    public final d8f d;
+public final class ii1 implements RequestDelegate {
+    public final byte a;
+    public final ubf b;
 
-    public ii1(o5b o5bVar, TLObject tLObject, TLRPC.TL_error tL_error, d8f d8fVar) {
-        this.b = tLObject;
-        this.c = tL_error;
-        this.d = d8fVar;
+    public ii1(ubf ubfVar, byte b) {
+        this.a = b;
+        this.b = ubfVar;
     }
 
     @Override
-    public final void run() {
-        String str;
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+        TLRPC.ChannelParticipant channelParticipant;
         byte b = this.a;
-        d8f d8fVar = this.d;
-        TLRPC.TL_error tL_error = this.c;
-        TLObject tLObject = this.b;
+        final ubf ubfVar = this.b;
         switch (b) {
             case 0:
-                if (tLObject != null) {
-                    d8fVar.a((ahd) tLObject);
-                    return;
-                }
-                e R = LaunchActivity.R();
-                if (tL_error != null && R != null && "CHANNEL_PRIVATE".equals(tL_error.text)) {
-                    LaunchActivity launchActivity = LaunchActivity.N1;
-                    if (launchActivity == null || !launchActivity.isFinishing()) {
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, R.getResourceProvider(), R.getContext());
-                        String M0 = ki6.M0(2131689472, null);
-                        ze zeVar = alertDialog$Builder.a;
-                        zeVar.V = M0;
-                        HashMap hashMap = new HashMap();
-                        int i = aje.F5;
-                        hashMap.put("info1", Integer.valueOf(aje.v0(null, i, false)));
-                        hashMap.put("info2", Integer.valueOf(aje.v0(null, i, false)));
-                        alertDialog$Builder.l(2131624128, 52, aje.v0(null, i, false), hashMap);
-                        zeVar.a0 = true;
-                        zeVar.V = ki6.M0(2131752258, null);
-                        zeVar.X = ki6.M0(2131752377, null);
-                        h50.v(null, 2131751964, alertDialog$Builder, null);
-                    }
+                nm.h3(new ji1(tLObject, ubfVar, tL_error));
+                return;
+            case 1:
+                if (tLObject instanceof e9d) {
+                    channelParticipant = ((e9d) tLObject).participant;
                 } else {
-                    u41.Y().g0(tL_error, false);
+                    channelParticipant = null;
                 }
-                d8fVar.a(null);
+                ubfVar.a(channelParticipant);
+                return;
+            case 2:
+                nm.h3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        boolean z;
+                        byte b2 = r3;
+                        ubf ubfVar2 = ubfVar;
+                        TLObject tLObject2 = tLObject;
+                        switch (b2) {
+                            case 0:
+                                if (tLObject2 instanceof g6d) {
+                                    ubfVar2.a(Long.valueOf(((g6d) tLObject2).stars_amount));
+                                    return;
+                                } else {
+                                    ubfVar2.a(0L);
+                                    return;
+                                }
+                            default:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    z = true;
+                                    zz6.e0(t9f.w0).N1(tL_messages_stickerSet, true);
+                                    if (!zz6.e0(t9f.w0).E0(tL_messages_stickerSet.set.id, true)) {
+                                        zz6.e0(t9f.w0).j2(null, tL_messages_stickerSet, 2, null, false, false);
+                                    }
+                                } else {
+                                    z = false;
+                                }
+                                ubfVar2.a(Boolean.valueOf(z));
+                                return;
+                        }
+                    }
+                });
                 return;
             default:
-                if (!(tLObject instanceof afd)) {
-                    if (tL_error == null) {
-                        str = "NO_PAYMENT_FORM";
-                    } else {
-                        str = tL_error.text;
+                nm.h3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        boolean z;
+                        byte b2 = r3;
+                        ubf ubfVar2 = ubfVar;
+                        TLObject tLObject2 = tLObject;
+                        switch (b2) {
+                            case 0:
+                                if (tLObject2 instanceof g6d) {
+                                    ubfVar2.a(Long.valueOf(((g6d) tLObject2).stars_amount));
+                                    return;
+                                } else {
+                                    ubfVar2.a(0L);
+                                    return;
+                                }
+                            default:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    z = true;
+                                    zz6.e0(t9f.w0).N1(tL_messages_stickerSet, true);
+                                    if (!zz6.e0(t9f.w0).E0(tL_messages_stickerSet.set.id, true)) {
+                                        zz6.e0(t9f.w0).j2(null, tL_messages_stickerSet, 2, null, false, false);
+                                    }
+                                } else {
+                                    z = false;
+                                }
+                                ubfVar2.a(Boolean.valueOf(z));
+                                return;
+                        }
                     }
-                    o5b.c(str);
-                    d8fVar.a(null);
-                    return;
-                }
-                d8fVar.a((afd) tLObject);
+                });
                 return;
         }
-    }
-
-    public ii1(TLObject tLObject, d8f d8fVar, TLRPC.TL_error tL_error) {
-        this.b = tLObject;
-        this.d = d8fVar;
-        this.c = tL_error;
     }
 }

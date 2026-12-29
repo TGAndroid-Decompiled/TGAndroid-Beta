@@ -1,18 +1,9 @@
 package defpackage;
-public final class f5i {
-    public final Long a;
-    public final Long b;
-    public final Long c;
-    public final Long d;
-    public final Long e;
-    public final Long f;
-
-    public f5i(jrh jrhVar) {
-        this.a = jrhVar.a;
-        this.b = jrhVar.b;
-        this.c = jrhVar.c;
-        this.d = jrhVar.d;
-        this.e = jrhVar.e;
-        this.f = jrhVar.f;
+public abstract class f5i {
+    public static boolean a(byte b) {
+        if (b > -65) {
+            return true;
+        }
+        return false;
     }
 }

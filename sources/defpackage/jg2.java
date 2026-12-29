@@ -1,73 +1,41 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Wallet.c;
-public final class jg2 implements w7f {
+import java.util.concurrent.Executor;
+public final class jg2 implements Executor {
     public final byte a;
     public final Object b;
-    public final Object c;
 
-    public jg2(c cVar, String str, d8f d8fVar) {
-        this.a = (byte) 17;
-        this.b = str;
-        this.c = d8fVar;
-    }
-
-    private final void b(Object obj, Object obj2) {
-        boolean z;
-        qd8 qd8Var = (qd8) this.b;
-        b8e b8eVar = (b8e) this.c;
-        pgd pgdVar = (pgd) obj;
-        TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-        vf6 vf6Var = qd8Var.c0;
-        int i = qd8Var.R;
-        boolean z2 = false;
-        qd8Var.b0 = false;
-        h4c h4cVar = qd8Var.S;
-        if (h4cVar != null && h4cVar.id == b8eVar.call.id) {
-            if (pgdVar != null) {
-                gj7.w1(i).q4(pgdVar.users, false);
-                gj7.w1(i).j4(pgdVar.chats, false);
-                int i2 = 0;
-                while (true) {
-                    if (i2 >= pgdVar.top_donors.size()) {
-                        break;
-                    } else if (pgdVar.top_donors.get(i2).my) {
-                        if (pgdVar.top_donors.get(i2).stars > 0) {
-                            z = true;
-                        }
-                    } else {
-                        i2++;
-                    }
-                }
-                z = false;
-                long j = pgdVar.total_stars;
-                if (j != qd8Var.U || qd8Var.W != z) {
-                    z2 = true;
-                }
-                qd8Var.U = j;
-                qd8Var.a0 = pgdVar.top_donors;
-                qd8Var.W = z;
-                if (z2) {
-                    qd8Var.i();
-                }
-                qd8Var.s();
-            }
-            if (qd8Var.isAttachedToWindow()) {
-                nm.r(vf6Var);
-                nm.i3(vf6Var, 5000L);
-            }
-        }
+    public jg2(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void a(java.lang.Object r24, java.lang.Object r25) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jg2.a(java.lang.Object, java.lang.Object):void");
-    }
-
-    public jg2(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public final void execute(Runnable runnable) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((js3) obj).b(runnable);
+                return;
+            case 1:
+                ((k75) obj).post(runnable);
+                return;
+            case 2:
+                lbf.c0(((l57) obj).l, runnable);
+                return;
+            case 3:
+                ((d67) obj).m0(runnable);
+                return;
+            case 4:
+                ((f77) obj).R(runnable);
+                return;
+            case 5:
+                ((p1a) obj).b.post(runnable);
+                return;
+            default:
+                ((ks3) obj).postRunnable(runnable);
+                return;
+        }
     }
 }

@@ -1,15 +1,11 @@
 package defpackage;
 public final class rk7 implements Runnable {
     public final byte a;
-    public final xl7 b;
-    public final long c;
-    public final boolean d;
+    public final cn7 b;
 
-    public rk7(xl7 xl7Var, long j, boolean z, byte b) {
+    public rk7(cn7 cn7Var, byte b) {
         this.a = b;
-        this.b = xl7Var;
-        this.c = j;
-        this.d = z;
+        this.b = cn7Var;
     }
 
     @Override

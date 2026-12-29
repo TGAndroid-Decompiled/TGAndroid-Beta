@@ -1,59 +1,29 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnum;
 import org.telegram.tgnet.TLObject;
-public final class g4c extends f4c {
-    public final byte a;
+public enum g4c implements TLEnum {
+    inlineQueryPeerTypeBotPM(238759180),
+    inlineQueryPeerTypeBroadcast(1664413338),
+    inlineQueryPeerTypeChat(-681130742),
+    inlineQueryPeerTypeMegagroup(1589952067),
+    inlineQueryPeerTypePM(-2093215828),
+    inlineQueryPeerTypeSameBotPM(813821341);
+    
+    private final int constructor;
 
-    public g4c(byte b) {
-        this.a = b;
+    g4c(int i) {
+        this.constructor = i;
     }
 
     @Override
-    public final String getName() {
-        switch (this.a) {
-            case 0:
-                return "inputGeoPoint";
-            default:
-                return "inputGeoPointEmpty";
-        }
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        switch (this.a) {
-            case 0:
-                this.flags = inputSerializedData.readInt32(z);
-                this.lat = inputSerializedData.readDouble(z);
-                this._long = inputSerializedData.readDouble(z);
-                if (TLObject.hasFlag(this.flags, 1)) {
-                    this.accuracy_radius = inputSerializedData.readInt32(z);
-                    return;
-                }
-                return;
-            default:
-                super.readParams(inputSerializedData, z);
-                return;
-        }
+    public final boolean is(TLObject tLObject) {
+        return mob.d(this, tLObject);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        switch (this.a) {
-            case 0:
-                outputSerializedData.writeInt32(1210199983);
-                outputSerializedData.writeInt32(this.flags);
-                outputSerializedData.writeDouble(this.lat);
-                outputSerializedData.writeDouble(this._long);
-                if (TLObject.hasFlag(this.flags, 1)) {
-                    outputSerializedData.writeInt32(this.accuracy_radius);
-                    return;
-                }
-                return;
-            default:
-                outputSerializedData.writeInt32(-457104426);
-                return;
-        }
+        outputSerializedData.writeInt32(this.constructor);
     }
 }

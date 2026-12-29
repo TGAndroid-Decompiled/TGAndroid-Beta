@@ -1,124 +1,24 @@
 package defpackage;
-
-import java.util.ListIterator;
-public final class j1h implements ListIterator {
-    public final byte a;
-    public ListIterator b;
-
-    public j1h(eji ejiVar, int i) {
-        this.a = (byte) 2;
-        this.b = ejiVar.a.listIterator(i);
-    }
-
-    @Override
-    public final void add(Object obj) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                String str = (String) obj;
-                throw new UnsupportedOperationException();
-            default:
-                String str2 = (String) obj;
-                throw new UnsupportedOperationException();
-        }
-    }
+public final class j1h implements s08 {
+    public static final j1h a = new Object();
+    public static final lf4 b = new lf4("durationMs", h50.o(mob.p(jdg.class, new icg(1))));
+    public static final lf4 c = new lf4("imageSource", h50.o(mob.p(jdg.class, new icg(2))));
+    public static final lf4 d = new lf4("imageFormat", h50.o(mob.p(jdg.class, new icg(3))));
+    public static final lf4 e = new lf4("imageByteSize", h50.o(mob.p(jdg.class, new icg(4))));
+    public static final lf4 f = new lf4("imageWidth", h50.o(mob.p(jdg.class, new icg(5))));
+    public static final lf4 g = new lf4("imageHeight", h50.o(mob.p(jdg.class, new icg(6))));
+    public static final lf4 h = new lf4("rotationDegrees", h50.o(mob.p(jdg.class, new icg(7))));
 
     @Override
-    public final boolean hasNext() {
-        switch (this.a) {
-            case 0:
-                return this.b.hasNext();
-            case 1:
-                return this.b.hasNext();
-            default:
-                return this.b.hasNext();
-        }
-    }
-
-    @Override
-    public final boolean hasPrevious() {
-        switch (this.a) {
-            case 0:
-                return this.b.hasPrevious();
-            case 1:
-                return this.b.hasPrevious();
-            default:
-                return this.b.hasPrevious();
-        }
-    }
-
-    @Override
-    public final Object next() {
-        switch (this.a) {
-            case 0:
-                return (String) this.b.next();
-            case 1:
-                return (String) this.b.next();
-            default:
-                return (String) this.b.next();
-        }
-    }
-
-    @Override
-    public final int nextIndex() {
-        switch (this.a) {
-            case 0:
-                return this.b.nextIndex();
-            case 1:
-                return this.b.nextIndex();
-            default:
-                return this.b.nextIndex();
-        }
-    }
-
-    @Override
-    public final Object previous() {
-        switch (this.a) {
-            case 0:
-                return (String) this.b.previous();
-            case 1:
-                return (String) this.b.previous();
-            default:
-                return (String) this.b.previous();
-        }
-    }
-
-    @Override
-    public final int previousIndex() {
-        switch (this.a) {
-            case 0:
-                return this.b.previousIndex();
-            case 1:
-                return this.b.previousIndex();
-            default:
-                return this.b.previousIndex();
-        }
-    }
-
-    @Override
-    public final void remove() {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    @Override
-    public final void set(Object obj) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                String str = (String) obj;
-                throw new UnsupportedOperationException();
-            default:
-                String str2 = (String) obj;
-                throw new UnsupportedOperationException();
-        }
+    public final void a(Object obj, Object obj2) {
+        sqh sqhVar = (sqh) obj;
+        t08 t08Var = (t08) obj2;
+        t08Var.a(b, sqhVar.a);
+        t08Var.a(c, sqhVar.b);
+        t08Var.a(d, sqhVar.c);
+        t08Var.a(e, sqhVar.d);
+        t08Var.a(f, sqhVar.e);
+        t08Var.a(g, sqhVar.f);
+        t08Var.a(h, sqhVar.g);
     }
 }

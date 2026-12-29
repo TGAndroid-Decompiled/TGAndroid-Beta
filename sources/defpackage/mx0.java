@@ -26,24 +26,24 @@ public final class mx0 implements Runnable {
             case 1:
                 if (!ny0Var.h0 && ny0Var.O != 0) {
                     ?? tLMethod = new TLMethod();
-                    tLMethod.bot = gj7.w1(ny0Var.L).s1(ny0Var.M);
-                    tLMethod.peer = gj7.w1(ny0Var.L).n1(ny0Var.N);
+                    tLMethod.bot = mk7.w1(ny0Var.L).s1(ny0Var.M);
+                    tLMethod.peer = mk7.w1(ny0Var.L).n1(ny0Var.N);
                     tLMethod.query_id = ny0Var.O;
                     tLMethod.silent = false;
                     if (ny0Var.P != 0) {
-                        vfa.B(ny0Var.L);
+                        oha.B(ny0Var.L);
                         int i2 = ny0Var.P;
-                        t6c t6cVar = new t6c();
-                        t6cVar.reply_to_msg_id = i2;
-                        tLMethod.reply_to = t6cVar;
+                        k9c k9cVar = new k9c();
+                        k9cVar.reply_to_msg_id = i2;
+                        tLMethod.reply_to = k9cVar;
                         if (ny0Var.Q != 0) {
-                            t6cVar.monoforum_peer_id = gj7.w1(ny0Var.L).n1(ny0Var.Q);
+                            k9cVar.monoforum_peer_id = mk7.w1(ny0Var.L).n1(ny0Var.Q);
                             tLMethod.reply_to.flags |= 32;
                         }
                     } else if (ny0Var.Q != 0) {
-                        t6c t6cVar2 = new t6c();
-                        tLMethod.reply_to = t6cVar2;
-                        t6cVar2.monoforum_peer_id = gj7.w1(ny0Var.L).n1(ny0Var.Q);
+                        k9c k9cVar2 = new k9c();
+                        tLMethod.reply_to = k9cVar2;
+                        k9cVar2.monoforum_peer_id = mk7.w1(ny0Var.L).n1(ny0Var.Q);
                     }
                     ConnectionsManager.getInstance(ny0Var.L).sendRequest(tLMethod, new jx0(ny0Var, (byte) 1));
                     return;
@@ -73,7 +73,7 @@ public final class mx0 implements Runnable {
                 int i3 = (ey0Var.getSwipeOffsetY() > 0.0f ? 1 : (ey0Var.getSwipeOffsetY() == 0.0f ? 0 : -1));
                 Paint paint = ny0Var.T;
                 if (i3 > 0) {
-                    paint.setAlpha((int) ((1.0f - trh.a(ey0Var.getSwipeOffsetY() / ey0Var.getHeight(), 0.0f, 1.0f)) * 64.0f));
+                    paint.setAlpha((int) ((1.0f - mvh.a(ey0Var.getSwipeOffsetY() / ey0Var.getHeight(), 0.0f, 1.0f)) * 64.0f));
                 } else {
                     paint.setAlpha(64);
                 }
@@ -84,11 +84,11 @@ public final class mx0 implements Runnable {
                         i = 0;
                     }
                     float f = i * 100.0f;
-                    xxa xxaVar = ny0Var.d;
-                    yxa yxaVar = xxaVar.m;
-                    if (((float) yxaVar.i) != f) {
-                        yxaVar.i = f;
-                        xxaVar.h();
+                    sza szaVar = ny0Var.d;
+                    tza tzaVar = szaVar.m;
+                    if (((float) tzaVar.i) != f) {
+                        tzaVar.i = f;
+                        szaVar.h();
                     }
                 }
                 if (ny0Var.i0) {
@@ -115,13 +115,13 @@ public final class mx0 implements Runnable {
                 fy0Var.v("settings_button_pressed", null);
                 return;
             case 11:
-                sy6.e0(ny0Var.L).A0(ny0Var.M, sy6.i2 ? 1 : 0, null);
+                zz6.e0(ny0Var.L).A0(ny0Var.M, zz6.i2 ? 1 : 0, null);
                 return;
             case 12:
-                e21.u(ny0Var.getContext(), ki6.M0(2131752836, null));
+                f21.u(ny0Var.getContext(), fj6.M0(2131752836, null));
                 return;
             case 13:
-                uj9.A0(ny0Var.L, ny0Var.getContext(), new u41(h31.a(ny0Var.getContext()), ny0Var.J), ny0Var.M);
+                ml9.A0(ny0Var.L, ny0Var.getContext(), new v41(i31.a(ny0Var.getContext()), ny0Var.J), ny0Var.M);
                 return;
             case 14:
                 ny0.l(ny0Var.L, ny0Var.M, new mx0(ny0Var, (byte) 15));

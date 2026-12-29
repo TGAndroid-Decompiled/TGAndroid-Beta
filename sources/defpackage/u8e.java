@@ -1,28 +1,40 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class u8e extends TLMethod {
-    public byte[] data;
-    public d6c peer;
+    public long hash;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+        TLObject tLObject;
+        if (i != -1359565892) {
+            if (i != -617358640) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.auctions = new ArrayList<>();
+            tLObject2.users = new ArrayList<>();
+            tLObject2.chats = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (did) TLObject.TLdeserialize("payments.StarGiftActiveAuctions", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "phone.sendSignalingData";
+        return "payments.getStarGiftActiveAuctions";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-8744061);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeByteArray(this.data);
+        outputSerializedData.writeInt32(-1513074355);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

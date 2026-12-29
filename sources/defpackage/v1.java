@@ -16,16 +16,16 @@ public final class v1 implements Parcelable.ClassLoaderCreator {
                 if (parcel.readParcelable(classLoader) == null) {
                     return w1.b;
                 }
-                vce.b("superState must be null");
+                rfe.b("superState must be null");
                 return null;
             case 1:
-                return new eg9(parcel, classLoader);
+                return new wh9(parcel, classLoader);
             case 2:
-                return new z4a(parcel, classLoader);
+                return new u6a(parcel, classLoader);
             case 3:
-                return new kse(parcel, classLoader);
+                return new lve(parcel, classLoader);
             default:
-                return new cff(parcel, classLoader);
+                return new zif(parcel, classLoader);
         }
     }
 
@@ -35,13 +35,13 @@ public final class v1 implements Parcelable.ClassLoaderCreator {
             case 0:
                 return new w1[i];
             case 1:
-                return new eg9[i];
+                return new wh9[i];
             case 2:
-                return new z4a[i];
+                return new u6a[i];
             case 3:
-                return new kse[i];
+                return new lve[i];
             default:
-                return new cff[i];
+                return new zif[i];
         }
     }
 
@@ -52,16 +52,16 @@ public final class v1 implements Parcelable.ClassLoaderCreator {
                 if (parcel.readParcelable(null) == null) {
                     return w1.b;
                 }
-                vce.b("superState must be null");
+                rfe.b("superState must be null");
                 return null;
             case 1:
-                return new eg9(parcel, null);
+                return new wh9(parcel, null);
             case 2:
-                return new z4a(parcel, null);
+                return new u6a(parcel, null);
             case 3:
-                return new kse(parcel, null);
+                return new lve(parcel, null);
             default:
-                return new cff(parcel, null);
+                return new zif(parcel, null);
         }
     }
 }

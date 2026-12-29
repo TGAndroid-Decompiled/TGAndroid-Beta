@@ -1,5 +1,5 @@
 package defpackage;
-public final class bb0 extends i13 {
+public final class bb0 extends j13 {
     public final String a;
     public final String b;
     public final long c;
@@ -14,8 +14,8 @@ public final class bb0 extends i13 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof i13) {
-            bb0 bb0Var = (bb0) ((i13) obj);
+        if (obj instanceof j13) {
+            bb0 bb0Var = (bb0) ((j13) obj);
             if (this.a.equals(bb0Var.a) && this.b.equals(bb0Var.b) && this.c == bb0Var.c) {
                 return true;
             }
@@ -34,6 +34,6 @@ public final class bb0 extends i13 {
         sb.append(", code=");
         sb.append(this.b);
         sb.append(", address=");
-        return ss6.r(sb, this.c, "}");
+        return zt6.r(sb, this.c, "}");
     }
 }

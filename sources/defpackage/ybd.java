@@ -3,41 +3,29 @@ package defpackage;
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
 public final class ybd extends xbd {
-    public int count;
-    private int flags;
-    public long hash;
-    public boolean premium;
-    public ArrayList<rrc> sets;
-    public ArrayList<Long> unread;
+    public ArrayList<Integer> bg_colors;
+    public ArrayList<Integer> palette_colors;
+    public ArrayList<Integer> story_colors;
 
     @Override
     public final String getName() {
-        return "messages.featuredStickers";
+        return "help.peerColorProfileSet";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.premium = TLObject.hasFlag(readInt32, 1);
-        this.hash = inputSerializedData.readInt64(z);
-        this.count = inputSerializedData.readInt32(z);
-        this.sets = Vector.deserialize(inputSerializedData, new y6d((byte) 18), z);
-        this.unread = Vector.deserializeLong(inputSerializedData, z);
+        this.palette_colors = Vector.deserializeInt(inputSerializedData, z);
+        this.bg_colors = Vector.deserializeInt(inputSerializedData, z);
+        this.story_colors = Vector.deserializeInt(inputSerializedData, z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1103615738);
-        int flag = TLObject.setFlag(this.flags, 1, this.premium);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt64(this.hash);
-        outputSerializedData.writeInt32(this.count);
-        Vector.serialize(outputSerializedData, this.sets);
-        Vector.serializeLong(outputSerializedData, this.unread);
+        outputSerializedData.writeInt32(1987928555);
+        Vector.serializeInt(outputSerializedData, this.palette_colors);
+        Vector.serializeInt(outputSerializedData, this.bg_colors);
+        Vector.serializeInt(outputSerializedData, this.story_colors);
     }
 }

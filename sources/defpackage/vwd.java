@@ -4,25 +4,28 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 public final class vwd extends TLMethod {
-    public TLRPC.TL_chatBannedRights banned_rights;
-    public p5c peer;
+    public int id;
+    public String message;
+    public byte[] option;
+    public g8c peer;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
+        return goc.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.editChatDefaultBannedRights";
+        return "ephemeral.reportMessage";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1517917375);
+        outputSerializedData.writeInt32(-2029718849);
         this.peer.serializeToStream(outputSerializedData);
-        this.banned_rights.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.id);
+        outputSerializedData.writeByteArray(this.option);
+        outputSerializedData.writeString(this.message);
     }
 }

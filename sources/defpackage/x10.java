@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.content.Context;
-public final class x10 implements qnb {
+public final class x10 implements ypb {
     public final byte a;
     public final Context b;
 
@@ -18,15 +18,15 @@ public final class x10 implements qnb {
             case 0:
                 return k20.e(context);
             case 1:
-                return new af3(context, new td3());
+                return new bf3(context, new ud3());
             case 2:
-                return new hf3(context);
+                return new if3(context);
             case 3:
-                return new af3(context, new td3());
+                return new bf3(context, new ud3());
             case 4:
-                return new gg3(context);
+                return new hg3(context);
             default:
-                return tc3.d(context);
+                return uc3.d(context);
         }
     }
 }

@@ -11,9 +11,9 @@ public final class e90 implements Runnable {
     public final int e;
     public final Object f;
 
-    public e90(int i, int i2, long j, xl7 xl7Var, ArrayList arrayList) {
+    public e90(int i, int i2, long j, cn7 cn7Var, ArrayList arrayList) {
         this.a = (byte) 5;
-        this.b = xl7Var;
+        this.b = cn7Var;
         this.d = j;
         this.f = arrayList;
         this.c = i;
@@ -34,27 +34,27 @@ public final class e90 implements Runnable {
         this.e = i2;
     }
 
-    public e90(nf6 nf6Var, int i, float[] fArr, int i2, long j) {
+    public e90(rf6 rf6Var, int i, float[] fArr, int i2, long j) {
         this.a = (byte) 2;
-        this.b = nf6Var;
+        this.b = rf6Var;
         this.c = i;
         this.f = fArr;
         this.e = i2;
         this.d = j;
     }
 
-    public e90(sy6 sy6Var, ArrayList arrayList, int i, int i2, long j) {
+    public e90(zz6 zz6Var, ArrayList arrayList, int i, int i2, long j) {
         this.a = (byte) 3;
-        this.b = sy6Var;
+        this.b = zz6Var;
         this.f = arrayList;
         this.c = i;
         this.e = i2;
         this.d = j;
     }
 
-    public e90(xl7 xl7Var, int i, TLRPC.TL_forumTopic tL_forumTopic, long j, int i2) {
+    public e90(cn7 cn7Var, int i, TLRPC.TL_forumTopic tL_forumTopic, long j, int i2) {
         this.a = (byte) 4;
-        this.b = xl7Var;
+        this.b = cn7Var;
         this.c = i;
         this.f = tL_forumTopic;
         this.d = j;

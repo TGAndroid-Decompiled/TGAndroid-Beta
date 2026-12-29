@@ -1,75 +1,83 @@
 package defpackage;
-public final class mii implements tii {
-    public final jfi a;
-    public final dji b;
 
-    public mii(dji djiVar, ogi ogiVar, jfi jfiVar) {
-        this.b = djiVar;
-        this.a = jfiVar;
-    }
+import java.util.ListIterator;
+public final class mii extends s8f implements ListIterator {
+    public final int b;
+    public int c;
+    public final dli d;
 
-    @Override
-    public final void a(Object obj) {
-        this.b.getClass();
-        cji cjiVar = ((vgi) obj).zzc;
-        if (cjiVar.d) {
-            cjiVar.d = false;
+    public mii(dli dliVar, int i) {
+        super((byte) 4);
+        int size = dliVar.size();
+        if (i >= 0 && i <= size) {
+            this.b = size;
+            this.c = i;
+            this.d = dliVar;
+            return;
         }
-        obj.getClass();
-        throw new ClassCastException();
-    }
-
-    @Override
-    public final boolean b(vgi vgiVar, vgi vgiVar2) {
-        this.b.getClass();
-        if (!vgiVar.zzc.equals(vgiVar2.zzc)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final void c(Object obj, Object obj2) {
-        uii.o(this.b, obj, obj2);
-    }
-
-    @Override
-    public final void d(Object obj, vrf vrfVar) {
-        du2.u(obj);
+        bs3.d(ici.c(i, size, "index"));
         throw null;
     }
 
+    public final Object a(int i) {
+        return this.d.get(i);
+    }
+
     @Override
-    public final int e(vgi vgiVar) {
-        this.b.getClass();
-        cji cjiVar = vgiVar.zzc;
-        int i = cjiVar.c;
-        if (i == -1) {
-            cjiVar.c = 0;
-            return 0;
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.c < this.b) {
+            return true;
         }
-        return i;
+        return false;
     }
 
     @Override
-    public final int f(vgi vgiVar) {
-        this.b.getClass();
-        vgiVar.zzc.getClass();
-        return 506991;
-    }
-
-    @Override
-    public final boolean g(Object obj) {
-        du2.u(obj);
-        throw null;
-    }
-
-    @Override
-    public final vgi zzc() {
-        jfi jfiVar = this.a;
-        if (jfiVar instanceof vgi) {
-            return (vgi) ((vgi) jfiVar).h(4, null);
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
         }
-        return ((ugi) ((vgi) jfiVar).h(5, null)).b();
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
+        }
+        wa5.o();
+        return null;
+    }
+
+    @Override
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        wa5.o();
+        return null;
+    }
+
+    @Override
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

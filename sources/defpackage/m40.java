@@ -13,8 +13,8 @@ public final class m40 {
         this.a = i;
         this.b = i2;
         this.c = i3;
-        if (t7f.P(i3)) {
-            i4 = t7f.w(i3) * i2;
+        if (lbf.P(i3)) {
+            i4 = lbf.w(i3) * i2;
         } else {
             i4 = -1;
         }
@@ -43,7 +43,7 @@ public final class m40 {
         return "AudioFormat[sampleRate=" + this.a + ", channelCount=" + this.b + ", encoding=" + this.c + ']';
     }
 
-    public m40(dt4 dt4Var) {
-        this(dt4Var.P, dt4Var.N, dt4Var.Q);
+    public m40(et4 et4Var) {
+        this(et4Var.P, et4Var.N, et4Var.Q);
     }
 }

@@ -1,17 +1,4 @@
 package defpackage;
-public final class czg implements mz7 {
-    public static final czg a = new Object();
-
-    static {
-        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+public abstract class czg {
+    public static final mp a = new mp("AppDataSearch.LIGHTWEIGHT_API", new sy5((byte) 15), new Object());
 }

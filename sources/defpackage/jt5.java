@@ -1,24 +1,51 @@
 package defpackage;
-public final class jt5 implements Runnable {
-    public final byte a;
-    public final kt5 b;
 
-    public jt5(kt5 kt5Var, byte b) {
-        this.a = b;
-        this.b = kt5Var;
+import java.util.ArrayList;
+public final class jt5 implements Runnable {
+    public final byte a = 0;
+    public final String b;
+    public final int c;
+    public final boolean d;
+
+    public jt5(int i, String str, boolean z) {
+        this.c = i;
+        this.b = str;
+        this.d = z;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        kt5 kt5Var = this.b;
+        boolean z = this.d;
+        int i = this.c;
+        String str = this.b;
         switch (b) {
             case 0:
-                kt5Var.e.Q(true);
+                ex7.f(i).k(142, str, Boolean.valueOf(z));
                 return;
             default:
-                kt5Var.e.Q(true);
+                w1g w1gVar = (w1g) z1g.a.get(str);
+                if (w1gVar != null && w1gVar.v != null) {
+                    if (z1g.g.contains(w1gVar)) {
+                        w1gVar.M = i;
+                        w1gVar.v.m(i);
+                        return;
+                    }
+                    w1gVar.M = i;
+                    w1gVar.N = z;
+                    ArrayList arrayList = z1g.f;
+                    arrayList.remove(w1gVar);
+                    arrayList.add(w1gVar);
+                    z1g.o();
+                    return;
+                }
                 return;
         }
+    }
+
+    public jt5(String str, int i, boolean z) {
+        this.b = str;
+        this.c = i;
+        this.d = z;
     }
 }

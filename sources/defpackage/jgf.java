@@ -1,157 +1,41 @@
 package defpackage;
+public final class jgf implements Runnable {
+    public final byte a = 0;
+    public final uk9 b;
+    public final long c;
+    public final int d;
 
-import android.animation.ValueAnimator;
-import android.graphics.Bitmap;
-import android.graphics.Paint;
-import android.view.View;
-import android.view.animation.LinearInterpolator;
-import java.util.ArrayList;
-public final class jgf {
-    public final qq a;
-    public final qq b;
-    public qq c;
-    public qq d;
-    public boolean e;
-    public int f;
-    public int g;
-    public int h;
-    public boolean i;
-    public final Paint j;
-    public final Paint k;
-    public final Paint l;
-    public final ArrayList m;
-
-    public jgf() {
-        qq qqVar = new qq(80, 80);
-        this.a = qqVar;
-        qq qqVar2 = new qq(80, 80);
-        this.b = qqVar2;
-        this.f = 0;
-        this.g = 0;
-        Paint paint = new Paint(1);
-        this.j = paint;
-        Paint paint2 = new Paint(1);
-        this.k = paint2;
-        Paint paint3 = new Paint(1);
-        this.l = paint3;
-        this.m = new ArrayList();
-        qqVar2.l(0.0f, 0.0f, 80.0f, 80.0f);
-        qqVar.l(0.0f, 0.0f, 80.0f, 80.0f);
-        paint.setColor(-1);
-        paint.setAlpha(35);
-        paint2.setColor(-16777216);
-        paint2.setAlpha(102);
-        paint3.setColor(-16777216);
-        paint3.setAlpha(35);
-        ((Paint) qqVar2.a).setAlpha(180);
+    public jgf(uk9 uk9Var, int i, long j) {
+        this.b = uk9Var;
+        this.d = i;
+        this.c = j;
     }
 
-    public final void a(View view) {
-        this.m.add(view);
-    }
-
-    public final Paint b() {
-        if (this.i) {
-            return this.k;
-        }
-        return (Paint) this.b.a;
-    }
-
-    public final void c() {
-        ArrayList arrayList = this.m;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((View) obj).invalidate();
+    @Override
+    public final void run() {
+        byte b = this.a;
+        int i = this.d;
+        long j = this.c;
+        uk9 uk9Var = this.b;
+        switch (b) {
+            case 0:
+                String str = lbf.a;
+                jc3 jc3Var = ((z94) ((lgf) uk9Var.c)).a.s;
+                al R = jc3Var.R((h77) jc3Var.d.e);
+                jc3Var.V(R, 1018, new fc3(R, i, j));
+                return;
+            default:
+                String str2 = lbf.a;
+                jc3 jc3Var2 = ((z94) ((lgf) uk9Var.c)).a.s;
+                al R2 = jc3Var2.R((h77) jc3Var2.d.e);
+                jc3Var2.V(R2, 1021, new fc3(R2, j, i));
+                return;
         }
     }
 
-    public final void d(float f, float f2) {
-        float f3 = this.g * 1.12f;
-        qq qqVar = this.b;
-        float f4 = -f;
-        float f5 = -f2;
-        qqVar.n(f4 - ((f3 - this.f) / 2.0f), f5 - ((f3 - this.g) / 2.0f), f3 / ((Bitmap) qqVar.c).getHeight(), this.h);
-        this.d.l(f4, f5, this.f - f, this.g - f2);
-    }
-
-    public final void e(boolean z) {
-        if (this.i && !z) {
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(1.0f, 0.0f);
-            ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
-                public final jgf b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                    byte b = r2;
-                    jgf jgfVar = this.b;
-                    jgfVar.getClass();
-                    switch (b) {
-                        case 0:
-                            float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                            int i = (int) (35.0f * floatValue);
-                            jgfVar.l.setAlpha(i);
-                            jgfVar.k.setAlpha((int) (floatValue * 102.0f));
-                            jgfVar.j.setAlpha(i);
-                            jgfVar.c();
-                            return;
-                        default:
-                            float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                            ((Paint) jgfVar.b.a).setAlpha((int) (180.0f * floatValue2));
-                            ((Paint) jgfVar.a.a).setAlpha((int) (floatValue2 * 255.0f));
-                            jgfVar.c();
-                            return;
-                    }
-                }
-            });
-            ofFloat.setInterpolator(new LinearInterpolator());
-            ofFloat.setDuration(80L);
-            ofFloat.addListener(new igf(this, (byte) 0));
-            ofFloat.start();
-            ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
-            ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
-                public final jgf b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                    byte b = r2;
-                    jgf jgfVar = this.b;
-                    jgfVar.getClass();
-                    switch (b) {
-                        case 0:
-                            float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                            int i = (int) (35.0f * floatValue);
-                            jgfVar.l.setAlpha(i);
-                            jgfVar.k.setAlpha((int) (floatValue * 102.0f));
-                            jgfVar.j.setAlpha(i);
-                            jgfVar.c();
-                            return;
-                        default:
-                            float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                            ((Paint) jgfVar.b.a).setAlpha((int) (180.0f * floatValue2));
-                            ((Paint) jgfVar.a.a).setAlpha((int) (floatValue2 * 255.0f));
-                            jgfVar.c();
-                            return;
-                    }
-                }
-            });
-            ofFloat2.setInterpolator(new LinearInterpolator());
-            ofFloat2.setStartDelay(80L);
-            ofFloat2.setDuration(80L);
-            ofFloat2.start();
-        } else {
-            this.i = z;
-        }
-        c();
+    public jgf(uk9 uk9Var, long j, int i) {
+        this.b = uk9Var;
+        this.c = j;
+        this.d = i;
     }
 }

@@ -1,9 +1,17 @@
 package defpackage;
-public abstract class sch {
-    public static final Object a(Object obj) {
-        if (obj instanceof ur2) {
-            return gwh.a(((ur2) obj).a);
+public final class sch implements s08 {
+    public static final sch a = new Object();
+
+    static {
+        zkg.l(mob.q(leg.class, mob.s(mob.q(leg.class, new edg(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
         }
-        return obj;
+        throw new ClassCastException();
     }
 }

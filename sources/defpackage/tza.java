@@ -1,47 +1,110 @@
 package defpackage;
+public final class tza {
+    public double a;
+    public double b;
+    public boolean c;
+    public double d;
+    public double e;
+    public double f;
+    public double g;
+    public double h;
+    public double i;
+    public final r1 j;
 
-import android.text.TextUtils;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.Wallet.c;
-public final class tza implements y7f {
-    public final byte a;
-    public final c3b b;
-
-    public tza(c3b c3bVar, byte b) {
-        this.a = b;
-        this.b = c3bVar;
+    public tza() {
+        this.a = 38.72983346207417d;
+        this.b = 0.5d;
+        this.c = false;
+        this.i = Double.MAX_VALUE;
+        this.j = new Object();
     }
 
-    @Override
-    public final void a(Object obj, Object obj2, Object obj3) {
-        switch (this.a) {
-            case 0:
-                this.b.x2((View) obj2, (CharSequence) obj, ((Boolean) obj3).booleanValue());
-                return;
-            default:
-                ArrayList arrayList = (ArrayList) obj;
-                c3b c3bVar = this.b;
-                bw0 bw0Var = new bw0(c3bVar, (Runnable) obj3, arrayList, (w7f) obj2, (byte) 23);
-                ArrayList arrayList2 = new ArrayList();
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj4 = arrayList.get(i);
-                    i++;
-                    TL_stars.StarGift starGift = (TL_stars.StarGift) obj4;
-                    if ((starGift instanceof TL_stars.TL_starGiftUnique) && !c3bVar.V2.contains(starGift.slug) && (c3bVar.W2.contains(starGift.slug) || c3bVar.B2((TL_stars.TL_starGiftUnique) starGift) || (!TextUtils.isEmpty(starGift.gift_address) && c.F(c3bVar.a).D().c(starGift.gift_address)))) {
-                        arrayList2.add((TL_stars.TL_starGiftUnique) starGift);
-                    }
-                }
-                if (arrayList2.isEmpty()) {
-                    bw0Var.a(Boolean.TRUE);
-                    return;
-                } else {
-                    c3bVar.g2(arrayList2, 0, new bg7(new boolean[]{false}, bw0Var, new int[]{arrayList2.size()}, (byte) 11));
-                    return;
-                }
+    public final void a(float f) {
+        if (f >= 0.0f) {
+            this.b = f;
+            this.c = false;
+            return;
         }
+        ej6.j("Damping ratio must be non-negative");
+    }
+
+    public final void b(float f) {
+        if (f > 0.0f) {
+            this.a = Math.sqrt(f);
+            this.c = false;
+            return;
+        }
+        ej6.j("Spring stiffness constant must be positive.");
+    }
+
+    public final r1 c(double d, double d2, long j) {
+        double sin;
+        double cos;
+        if (!this.c) {
+            if (this.i != Double.MAX_VALUE) {
+                double d3 = this.b;
+                if (d3 > 1.0d) {
+                    double d4 = this.a;
+                    this.f = (Math.sqrt((d3 * d3) - 1.0d) * d4) + ((-d3) * d4);
+                    double d5 = this.b;
+                    double d6 = this.a;
+                    this.g = ((-d5) * d6) - (Math.sqrt((d5 * d5) - 1.0d) * d6);
+                } else if (d3 >= 0.0d && d3 < 1.0d) {
+                    this.h = Math.sqrt(1.0d - (d3 * d3)) * this.a;
+                }
+                this.c = true;
+            } else {
+                rfe.b("Error: Final position of the spring must be set before the animation starts");
+                return null;
+            }
+        }
+        double d7 = j / 1000.0d;
+        double d8 = d - this.i;
+        double d9 = this.b;
+        int i = (d9 > 1.0d ? 1 : (d9 == 1.0d ? 0 : -1));
+        if (i > 0) {
+            double d10 = this.g;
+            double d11 = ((d10 * d8) - d2) / (d10 - this.f);
+            double d12 = d8 - d11;
+            sin = (Math.pow(2.718281828459045d, this.f * d7) * d11) + (Math.pow(2.718281828459045d, d10 * d7) * d12);
+            double d13 = this.g;
+            double pow = Math.pow(2.718281828459045d, d13 * d7) * d12 * d13;
+            double d14 = this.f;
+            cos = (Math.pow(2.718281828459045d, d14 * d7) * d11 * d14) + pow;
+        } else if (i == 0) {
+            double d15 = this.a;
+            double d16 = (d15 * d8) + d2;
+            double d17 = (d16 * d7) + d8;
+            double pow2 = Math.pow(2.718281828459045d, (-d15) * d7) * d17;
+            double pow3 = Math.pow(2.718281828459045d, (-this.a) * d7) * d17;
+            double d18 = -this.a;
+            cos = (Math.pow(2.718281828459045d, d18 * d7) * d16) + (pow3 * d18);
+            sin = pow2;
+        } else {
+            double d19 = 1.0d / this.h;
+            double d20 = this.a;
+            double d21 = ((d9 * d20 * d8) + d2) * d19;
+            sin = ((Math.sin(this.h * d7) * d21) + (Math.cos(this.h * d7) * d8)) * Math.pow(2.718281828459045d, (-d9) * d20 * d7);
+            double d22 = this.a;
+            double d23 = this.b;
+            double d24 = (-d22) * sin * d23;
+            double pow4 = Math.pow(2.718281828459045d, (-d23) * d22 * d7);
+            double d25 = this.h;
+            double sin2 = Math.sin(d25 * d7) * (-d25) * d8;
+            double d26 = this.h;
+            cos = (((Math.cos(d26 * d7) * d21 * d26) + sin2) * pow4) + d24;
+        }
+        r1 r1Var = this.j;
+        r1Var.a = (float) (sin + this.i);
+        r1Var.b = (float) cos;
+        return r1Var;
+    }
+
+    public tza(float f) {
+        this.a = 38.72983346207417d;
+        this.b = 0.5d;
+        this.c = false;
+        this.j = new Object();
+        this.i = f;
     }
 }

@@ -1,56 +1,42 @@
 package defpackage;
 
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.SerializedData;
-public final class r09 {
-    public final String a;
-    public final Runnable b;
-    public final String c;
-    public final String[] d;
-    public final int e;
-    public final short f;
-    public int g;
-    public String h;
+import android.content.Context;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.Stories.ProfileStoriesView;
+public final class r09 extends ProfileStoriesView {
+    public final Context x0;
+    public final ProfileActivity y0;
 
-    public r09(int i, String str, String str2, String str3, String str4, int i2, Runnable runnable) {
-        this.f = i;
-        this.a = str;
-        this.c = str2;
-        this.b = runnable;
-        this.e = i2;
-        if (str3 != null) {
-            if (str4 != null) {
-                this.d = new String[]{str3, str4};
+    public r09(ProfileActivity profileActivity, Context context, int i, long j, boolean z, tx5 tx5Var, p09 p09Var, ule uleVar, Context context2) {
+        super(context, i, j, z, tx5Var, p09Var, uleVar);
+        this.y0 = profileActivity;
+        this.x0 = context2;
+    }
+
+    @Override
+    public final void e(v87 v87Var) {
+        flc flcVar;
+        flc flcVar2;
+        ProfileActivity profileActivity = this.y0;
+        long a = profileActivity.a();
+        xfb S1 = profileActivity.getMessagesController().S1();
+        boolean J = S1.J(a);
+        Context context = this.x0;
+        if (!J && !S1.L(a) && !S1.P(a)) {
+            l2d l2dVar = profileActivity.z2;
+            if (l2dVar != null && (flcVar2 = l2dVar.stories) != null && !flcVar2.stories.isEmpty() && profileActivity.h1 != profileActivity.getUserConfig().n) {
+                profileActivity.getOrCreateStoryViewer().I(context, profileActivity.z2.stories, v87Var);
+                return;
+            }
+            dxb dxbVar = profileActivity.y2;
+            if (dxbVar != null && (flcVar = dxbVar.stories) != null && !flcVar.stories.isEmpty()) {
+                profileActivity.getOrCreateStoryViewer().I(context, profileActivity.y2.stories, v87Var);
+                return;
             } else {
-                this.d = new String[]{str3};
+                profileActivity.g2();
+                return;
             }
         }
-    }
-
-    public final boolean equals(Object obj) {
-        if ((obj instanceof r09) && this.f == ((r09) obj).f) {
-            return true;
-        }
-        return false;
-    }
-
-    public final String toString() {
-        SerializedData serializedData = new SerializedData();
-        serializedData.writeInt32(this.g);
-        serializedData.writeInt32(1);
-        serializedData.writeInt32(this.f);
-        return Utilities.f(serializedData.toByteArray());
-    }
-
-    public r09(int i, String str, String str2, int i2, Runnable runnable) {
-        this(i, str, null, str2, null, i2, runnable);
-    }
-
-    public r09(int i, String str, String str2, String str3, int i2, Runnable runnable) {
-        this(i, str, str2, str3, null, i2, runnable);
-    }
-
-    public r09(int i, String str, int i2, Runnable runnable) {
-        this(i, str, null, null, null, i2, runnable);
+        profileActivity.getOrCreateStoryViewer().H(context, a, v87Var);
     }
 }

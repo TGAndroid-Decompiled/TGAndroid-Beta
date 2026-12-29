@@ -2,20 +2,25 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class qub extends nub {
+public final class qub extends mub {
+    public int new_value;
+    public int prev_value;
+
     @Override
     public final String getName() {
-        return "channelParticipantsContacts";
+        return "channelAdminLogEventActionChangeColor";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.q = inputSerializedData.readString(z);
+        this.prev_value = inputSerializedData.readInt32(z);
+        this.new_value = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1150621555);
-        outputSerializedData.writeString(this.q);
+        outputSerializedData.writeInt32(1009460347);
+        outputSerializedData.writeInt32(this.prev_value);
+        outputSerializedData.writeInt32(this.new_value);
     }
 }

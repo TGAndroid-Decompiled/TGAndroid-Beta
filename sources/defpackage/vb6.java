@@ -1,96 +1,68 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PointF;
-import android.view.animation.DecelerateInterpolator;
-import android.view.animation.LinearInterpolator;
-public class vb6 extends gg9 {
-    public final LinearInterpolator i;
-    public final DecelerateInterpolator j;
-    public final float k;
-    public int l;
-    public int m;
-    public final byte n;
-    public final float o;
-    public int p;
+import android.view.View;
+import java.util.List;
+public final class vb6 {
+    public boolean a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public int j;
+    public List k;
+    public boolean l;
 
-    public vb6(Context context, int i) {
-        this.i = new LinearInterpolator();
-        this.j = new DecelerateInterpolator(1.5f);
-        this.l = 0;
-        this.m = 0;
-        this.o = 1.0f;
-        this.k = 25.0f / context.getResources().getDisplayMetrics().densityDpi;
-        this.n = i;
-    }
-
-    @Override
-    public final PointF a(int i) {
-        vf9 vf9Var = this.c;
-        if (vf9Var instanceof tb6) {
-            return ((tb6) vf9Var).D0(i);
-        }
-        return null;
-    }
-
-    @Override
-    public final void d(int i, int i2, fg9 fg9Var) {
-        if (this.b.y.r() == 0) {
-            h();
-            return;
-        }
-        int i3 = this.l;
-        int i4 = i3 - i;
-        int i5 = 0;
-        if (i3 * i4 <= 0) {
-            i4 = 0;
-        }
-        this.l = i4;
-        int i6 = this.m;
-        int i7 = i6 - i2;
-        if (i6 * i7 > 0) {
-            i5 = i7;
-        }
-        this.m = i5;
-        if (i4 == 0 && i5 == 0) {
-            PointF a = a(this.a);
-            if (a != null && (a.x != 0.0f || a.y != 0.0f)) {
-                gg9.b(a);
-                this.l = (int) (a.x * 10000.0f);
-                this.m = (int) (a.y * 10000.0f);
-                fg9Var.b((int) (this.l * 1.2f), (int) (this.m * 1.2f), (int) (((int) Math.ceil(10000.0f * this.k)) * 1.2f), this.i);
-                return;
+    public final void a(View view) {
+        int a;
+        int size = this.k.size();
+        View view2 = null;
+        int i = Integer.MAX_VALUE;
+        for (int i2 = 0; i2 < size; i2++) {
+            View view3 = ((ci9) this.k.get(i2)).a;
+            oh9 oh9Var = (oh9) view3.getLayoutParams();
+            if (view3 != view && !oh9Var.a.j() && (a = (oh9Var.a() - this.d) * this.e) >= 0 && a < i) {
+                view2 = view3;
+                if (a == 0) {
+                    break;
+                }
+                i = a;
             }
-            fg9Var.d = this.a;
-            h();
+        }
+        if (view2 == null) {
+            this.d = -1;
+        } else {
+            this.d = ((oh9) view2.getLayoutParams()).a();
         }
     }
 
-    @Override
-    public final void f() {
-        this.m = 0;
-        this.l = 0;
+    public final boolean b(zh9 zh9Var) {
+        int i = this.d;
+        if (i >= 0 && i < zh9Var.b()) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final void g(android.view.View r8, defpackage.fg9 r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vb6.g(android.view.View, fg9):void");
-    }
-
-    @Override
-    public void e() {
-    }
-
-    public void i() {
-    }
-
-    public vb6(Context context, int i, float f) {
-        this.i = new LinearInterpolator();
-        this.j = new DecelerateInterpolator(1.5f);
-        this.l = 0;
-        this.m = 0;
-        this.o = f;
-        this.k = (25.0f / context.getResources().getDisplayMetrics().densityDpi) * f;
-        this.n = i;
+    public final View c(jj2 jj2Var) {
+        List list = this.k;
+        if (list != null) {
+            int size = list.size();
+            for (int i = 0; i < size; i++) {
+                View view = ((ci9) this.k.get(i)).a;
+                oh9 oh9Var = (oh9) view.getLayoutParams();
+                if (!oh9Var.a.j() && this.d == oh9Var.a()) {
+                    a(view);
+                    return view;
+                }
+            }
+            return null;
+        }
+        View view2 = jj2Var.k(this.d, Long.MAX_VALUE).a;
+        this.d += this.e;
+        return view2;
     }
 }

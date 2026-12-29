@@ -1,29 +1,60 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class dkf extends AnimatorListenerAdapter {
-    public final byte a;
-    public final fkf b;
+import java.nio.ByteBuffer;
+import java.nio.channels.WritableByteChannel;
+public final class dkf extends d4 {
+    public int f;
+    public int h;
+    public String n;
+    public final long[] r;
 
-    public dkf(fkf fkfVar, byte b) {
-        this.a = b;
-        this.b = fkfVar;
+    public dkf(String str) {
+        super(str);
+        this.n = "";
+        this.r = new long[3];
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        fkf fkfVar = this.b;
-        switch (b) {
-            case 0:
-                fkfVar.r = 0;
-                fkfVar.invalidate();
-                return;
-            default:
-                fkfVar.s = 0;
-                fkfVar.invalidate();
-                return;
+    public final void getBox(WritableByteChannel writableByteChannel) {
+        writableByteChannel.write(e());
+        ByteBuffer allocate = ByteBuffer.allocate(78);
+        allocate.position(6);
+        fth.d(1, allocate);
+        fth.d(0, allocate);
+        fth.d(0, allocate);
+        long[] jArr = this.r;
+        allocate.putInt((int) jArr[0]);
+        allocate.putInt((int) jArr[1]);
+        allocate.putInt((int) jArr[2]);
+        fth.d(this.f, allocate);
+        fth.d(this.h, allocate);
+        fth.b(allocate, 72.0d);
+        fth.b(allocate, 72.0d);
+        allocate.putInt(0);
+        fth.d(1, allocate);
+        allocate.put((byte) (i5i.b(this.n) & 255));
+        allocate.put(i5i.a(this.n));
+        int b = i5i.b(this.n);
+        while (b < 31) {
+            b++;
+            allocate.put((byte) 0);
         }
+        fth.d(24, allocate);
+        fth.d(65535, allocate);
+        writableByteChannel.write((ByteBuffer) allocate.rewind());
+        d(writableByteChannel);
+    }
+
+    @Override
+    public final long getSize() {
+        int i;
+        long b = b();
+        long j = 78 + b;
+        if (b + 86 >= 4294967296L) {
+            i = 16;
+        } else {
+            i = 8;
+        }
+        return j + i;
     }
 }

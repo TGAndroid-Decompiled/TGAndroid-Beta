@@ -1,10 +1,16 @@
 package defpackage;
-public final class tdi {
-    public static final tdi c = new Object();
-    public volatile Thread a;
-    public volatile tdi b;
 
-    public tdi() {
-        vdi.f.d(this, Thread.currentThread());
+import android.util.Log;
+public abstract class tdi {
+    public static void a(String str) {
+        boolean isLoggable;
+        if (Log.isLoggable("FirebaseAppIndex", 3)) {
+            isLoggable = true;
+        } else {
+            isLoggable = Log.isLoggable("FirebaseAppIndex", 3);
+        }
+        if (isLoggable) {
+            Log.d("FirebaseAppIndex", str);
+        }
     }
 }

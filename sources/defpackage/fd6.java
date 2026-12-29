@@ -1,77 +1,92 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.ViewConfiguration;
-public abstract class fd6 extends hua {
-    public final hd6 R0;
-    public final Paint S0;
-    public ld6 T0;
+import android.text.TextUtils;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class fd6 extends TLObject {
+    public static final int j = 0;
+    public int a;
+    public String b;
+    public String c;
+    public d5d d;
+    public boolean e;
+    public boolean f = true;
+    public int i;
 
-    public fd6(Context context) {
-        super(context);
-        this.R0 = new hd6(this);
-        this.S0 = new Paint(1);
-    }
-
-    private int getLinkColor() {
-        return ro2.p(getTextColor(), (int) (Color.alpha(getTextColor()) * 0.1175f));
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        boolean z2;
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.a = readInt32;
+        boolean z3 = false;
+        if ((readInt32 & 8) != 0) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        this.e = z2;
+        if ((readInt32 & 16) != 0) {
+            z3 = true;
+        }
+        this.f = z3;
+        this.c = inputSerializedData.readString(z);
+        if ((this.a & 1) != 0) {
+            this.d = d5d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if ((this.a & 2) != 0) {
+            this.b = inputSerializedData.readString(z);
+        }
+        if ((this.a & 4) != 0) {
+            this.i = inputSerializedData.readInt32(z);
+        }
     }
 
     @Override
-    public void onDraw(Canvas canvas) {
-        if (isClickable()) {
-            RectF rectF = nm.P;
-            rectF.set(0.0f, 0.0f, getPaddingRight() + getTextWidth() + getPaddingLeft(), getHeight());
-            int linkColor = getLinkColor();
-            Paint paint = this.S0;
-            paint.setColor(linkColor);
-            canvas.drawRoundRect(rectF, nm.M(4.0f), nm.M(4.0f), paint);
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        outputSerializedData.writeInt32(-625858389);
+        d5d d5dVar = this.d;
+        int i5 = this.a;
+        if (d5dVar != null) {
+            i = i5 | 1;
+        } else {
+            i = i5 & (-2);
         }
-        super.onDraw(canvas);
-        if (isClickable() && this.R0.g(canvas)) {
-            invalidate();
+        this.a = i;
+        boolean isEmpty = TextUtils.isEmpty(this.b);
+        int i6 = this.a;
+        if (!isEmpty) {
+            i2 = i6 | 2;
+        } else {
+            i2 = i6 & (-3);
         }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!isClickable()) {
-            return super.onTouchEvent(motionEvent);
+        this.a = i2;
+        if (this.e) {
+            i3 = i2 | 8;
+        } else {
+            i3 = i2 & (-9);
         }
-        hd6 hd6Var = this.R0;
-        if (hd6Var != null) {
-            if (motionEvent.getAction() == 0) {
-                ld6 ld6Var = new ld6(null, null, motionEvent.getX(), motionEvent.getY(), 0);
-                ld6Var.d(getLinkColor());
-                this.T0 = ld6Var;
-                hd6Var.a(ld6Var, null);
-                ad6 b = this.T0.b();
-                b.e(null, 0, 0.0f, 0.0f);
-                b.addRect(0.0f, 0.0f, getPaddingRight() + getTextWidth() + getPaddingLeft(), getHeight(), Path.Direction.CW);
-                nm.i3(new j66(this, ld6Var, (byte) 16), ViewConfiguration.getLongPressTimeout());
-                return true;
-            } else if (motionEvent.getAction() == 1) {
-                hd6Var.e(true);
-                if (this.T0 != null) {
-                    performClick();
-                }
-                this.T0 = null;
-                return true;
-            } else if (motionEvent.getAction() == 3) {
-                hd6Var.e(true);
-                this.T0 = null;
-                return true;
-            }
+        this.a = i3;
+        if (this.f) {
+            i4 = i3 | 16;
+        } else {
+            i4 = i3 & (-17);
         }
-        if (this.T0 == null && !super.onTouchEvent(motionEvent)) {
-            return false;
+        this.a = i4;
+        outputSerializedData.writeInt32(i4);
+        outputSerializedData.writeString(this.c);
+        if ((this.a & 1) != 0) {
+            this.d.serializeToStream(outputSerializedData);
         }
-        return true;
+        if ((this.a & 2) != 0) {
+            outputSerializedData.writeString(this.b);
+        }
+        if ((this.a & 4) != 0) {
+            outputSerializedData.writeInt32(this.i);
+        }
     }
 }

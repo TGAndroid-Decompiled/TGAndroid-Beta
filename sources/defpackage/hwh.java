@@ -1,51 +1,14 @@
 package defpackage;
+
+import java.math.RoundingMode;
 public abstract class hwh {
-    public static void a(ij9 ij9Var, wie wieVar) {
-        boolean o;
-        if (wieVar != null) {
-            o = wieVar.a();
-        } else {
-            o = aje.I.o();
+    public static int a(long j, long j2) {
+        if (j > 0 && j2 > 0) {
+            long g0 = lbf.g0(j, 8000000L, j2, RoundingMode.HALF_UP);
+            if (g0 > 0 && g0 <= 2147483647L) {
+                return (int) g0;
+            }
         }
-        ij9Var.p(aje.u0(aje.xi, wieVar), o);
-    }
-
-    public static int b(nm0 nm0Var) {
-        int i = 0;
-        if (nm0Var == null) {
-            return 0;
-        }
-        int c = c(nm0Var);
-        int max = Math.max(0, nm0Var.c);
-        if (max > 0) {
-            i = nm.M(mq1.i(max, 1, 24, 28));
-        }
-        return c + i;
-    }
-
-    public static int c(nm0 nm0Var) {
-        int size;
-        if (nm0Var == null) {
-            size = 0;
-        } else {
-            size = nm0Var.k.size();
-        }
-        if (size <= 0) {
-            return 0;
-        }
-        return nm.M(((size - 1) << 4) + 12);
-    }
-
-    public static int d(nm0 nm0Var) {
-        int size;
-        if (nm0Var == null) {
-            size = 0;
-        } else {
-            size = nm0Var.k.size();
-        }
-        if (size <= 0) {
-            return 0;
-        }
-        return nm.M(((size - 1) << 4) + 8);
+        return -2147483647;
     }
 }

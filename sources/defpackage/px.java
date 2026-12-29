@@ -1,5 +1,5 @@
 package defpackage;
-public final class px implements ov2 {
+public final class px implements pv2 {
     public final byte a;
     public final Object b;
 

@@ -1,44 +1,72 @@
 package defpackage;
 
-import android.content.Context;
-public final class q18 implements d8f {
-    public final byte a;
-    public final Context b;
-    public final int c;
-    public final wie d;
-    public final c18 e;
-    public final Boolean f;
+import java.io.EOFException;
+public final class q18 {
+    public short a;
+    public long b;
+    public short c;
+    public int d;
+    public int e;
+    public final int[] f = new int[255];
+    public final r88 g = new r88(255);
 
-    public q18(Context context, int i, wie wieVar, c18 c18Var, Boolean bool, byte b) {
-        this.a = b;
-        this.b = context;
-        this.c = i;
-        this.d = wieVar;
-        this.e = c18Var;
-        this.f = bool;
+    public final boolean a(td3 td3Var, boolean z) {
+        boolean z2;
+        boolean z3;
+        this.a = (short) 0;
+        this.b = 0L;
+        this.c = (short) 0;
+        this.d = 0;
+        this.e = 0;
+        r88 r88Var = this.g;
+        r88Var.K(27);
+        try {
+            z2 = td3Var.i(r88Var.a, 0, 27, z);
+        } catch (EOFException e) {
+            if (z) {
+                z2 = false;
+            } else {
+                throw e;
+            }
+        }
+        if (z2 && r88Var.C() == 1332176723) {
+            if (r88Var.A() != 0) {
+                if (!z) {
+                    throw u88.d("unsupported bit stream revision");
+                }
+            } else {
+                this.a = r88Var.A();
+                this.b = r88Var.p();
+                r88Var.r();
+                r88Var.r();
+                r88Var.r();
+                ?? A = r88Var.A();
+                this.c = A;
+                this.d = A + 27;
+                r88Var.K(A);
+                try {
+                    z3 = td3Var.i(r88Var.a, 0, this.c, z);
+                } catch (EOFException e2) {
+                    if (z) {
+                        z3 = false;
+                    } else {
+                        throw e2;
+                    }
+                }
+                if (z3) {
+                    for (int i = 0; i < this.c; i++) {
+                        int A2 = r88Var.A();
+                        this.f[i] = A2;
+                        this.e += A2;
+                    }
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
-    @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        c18 c18Var = this.e;
-        switch (b) {
-            case 0:
-                u41 i = c18Var.i();
-                d28.v(this.b, this.c, this.d, i, (String) obj, this.f);
-                return;
-            case 1:
-                u41 i2 = c18Var.i();
-                d28.v(this.b, this.c, this.d, i2, (String) obj, this.f);
-                return;
-            case 2:
-                u41 i3 = c18Var.i();
-                d28.v(this.b, this.c, this.d, i3, (String) obj, this.f);
-                return;
-            default:
-                u41 i4 = c18Var.i();
-                d28.v(this.b, this.c, this.d, i4, (String) obj, this.f);
-                return;
-        }
+    public final boolean b(defpackage.td3 r9, long r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.q18.b(td3, long):boolean");
     }
 }

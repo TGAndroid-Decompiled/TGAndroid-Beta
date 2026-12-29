@@ -2,22 +2,24 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class cfc extends ibc {
-    public String text;
+public final class cfc extends aec {
+    public long game_id;
 
     @Override
     public final String getName() {
-        return "messageActionWebViewDataSent";
+        return "messageActionGameScore";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.text = inputSerializedData.readString(z);
+        this.game_id = inputSerializedData.readInt64(z);
+        this.score = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1262252875);
-        outputSerializedData.writeString(this.text);
+        outputSerializedData.writeInt32(-1834538890);
+        outputSerializedData.writeInt64(this.game_id);
+        outputSerializedData.writeInt32(this.score);
     }
 }

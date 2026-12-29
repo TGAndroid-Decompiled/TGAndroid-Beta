@@ -1,30 +1,14 @@
 package defpackage;
-
-import android.content.res.Resources;
-import j$.util.Objects;
 public final class yl9 {
-    public final Resources a;
-    public final Resources.Theme b;
+    public final boolean a;
+    public final CharSequence b;
 
-    public yl9(Resources resources, Resources.Theme theme) {
-        this.a = resources;
-        this.b = theme;
+    public yl9(int i, CharSequence charSequence) {
+        this.b = charSequence;
+        this.a = i;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && yl9.class == obj.getClass()) {
-            yl9 yl9Var = (yl9) obj;
-            if (this.a.equals(yl9Var.a) && Objects.equals(this.b, yl9Var.b)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b);
+    public static yl9 a(CharSequence charSequence) {
+        return new yl9(0, charSequence);
     }
 }

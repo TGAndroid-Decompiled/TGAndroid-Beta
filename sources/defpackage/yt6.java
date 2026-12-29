@@ -1,224 +1,153 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import android.os.Environment;
-import android.os.Looper;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.io.File;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.messenger.voip.OpusDred;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.PremiumPreviewFragment;
-public final class yt6 implements Runnable {
-    public final byte a;
+import android.animation.ObjectAnimator;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+public abstract class yt6 extends FrameLayout {
+    public TextView a;
+    public TextView b;
+    public t01 c;
+    public long d;
+
+    public final void a(ArrayList arrayList, boolean z) {
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        TextView textView = this.b;
+        t01 t01Var = this.c;
+        super.setEnabled(z);
+        TextView textView2 = this.a;
+        float f5 = 0.5f;
+        if (arrayList != null) {
+            if (z) {
+                f3 = 1.0f;
+            } else {
+                f3 = 0.5f;
+            }
+            arrayList.add(ObjectAnimator.ofFloat(textView2, "alpha", f3));
+            if (z) {
+                f4 = 1.0f;
+            } else {
+                f4 = 0.5f;
+            }
+            arrayList.add(ObjectAnimator.ofFloat(t01Var, "alpha", f4));
+            if (z) {
+                f5 = 1.0f;
+            }
+            arrayList.add(ObjectAnimator.ofFloat(textView, "alpha", f5));
+            return;
+        }
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.5f;
+        }
+        textView2.setAlpha(f);
+        if (z) {
+            f2 = 1.0f;
+        } else {
+            f2 = 0.5f;
+        }
+        t01Var.setAlpha(f2);
+        if (z) {
+            f5 = 1.0f;
+        }
+        textView.setAlpha(f5);
+    }
 
     @Override
-    public final void run() {
-        u41 b0;
-        e R;
-        u41 Y;
-        e k0;
-        switch (this.a) {
-            case 0:
-                ConcurrentHashMap concurrentHashMap = MediaController.N1;
-                rz4.a().b(0);
-                return;
-            case 1:
-                try {
-                    asa.o(a.b);
-                    return;
-                } catch (Exception e) {
-                    tg4.g(e, true);
-                    return;
-                }
-            case 2:
-                yv7.e().k(322, new Object[0]);
-                return;
-            case 3:
-                aje.B(false);
-                return;
-            case 4:
-                u41.Y().N(ki6.M0(2131745423, null), ki6.M0(2131751028, null)).j();
-                return;
-            case 5:
-                u41.Y().N(ki6.M0(2131745423, null), ki6.M0(2131751028, null)).j();
-                return;
-            case 6:
-                yv7.e().k(264, new Object[0]);
-                return;
-            case 7:
-                n41 t = l18.h().t(ki6.M0(2131749422, null), null);
-                t.u = true;
-                t.j();
-                return;
-            case 8:
-                OpusDred.downloadEnded();
-                return;
-            case 9:
-                p48.c();
-                return;
-            case 10:
-                Looper myLooper = Looper.myLooper();
-                if (myLooper != null) {
-                    myLooper.quit();
-                    return;
-                }
-                return;
-            case 11:
-                return;
-            case 12:
-                Drawable[] drawableArr = PhotoViewer.i9;
-                return;
-            case 13:
-                throw null;
-            case 14:
-                throw null;
-            case 15:
-                u41.Y().N(ki6.M0(2131745423, null), ki6.M0(2131751028, null)).j();
-                return;
-            case 16:
-                z35.c1(false, null);
-                return;
-            case 17:
-                e T = LaunchActivity.T();
-                if (T != null && (b0 = u41.b0(T)) != null) {
-                    n41 I = b0.I(2131624110, ki6.M0(2131745784, null), ki6.M0(2131745747, null));
-                    I.j = 5000;
-                    I.j();
-                    return;
-                }
-                return;
-            case 18:
-                return;
-            case 19:
-                oz9.m();
-                return;
-            case 20:
-                yv7.e().k(177, new Object[0]);
-                return;
-            case 21:
-                return;
-            case 22:
-                e R2 = LaunchActivity.R();
-                if (R2 != 0) {
-                    ?? obj = new Object();
-                    obj.a = true;
-                    R2.showAsSheet(new PremiumPreviewFragment(0, "noncontacts"), obj);
-                    return;
-                }
-                return;
-            case 23:
-                fna.z();
-                return;
-            case 24:
-                try {
-                    File file = new File(Environment.getExternalStorageDirectory(), "Telegram");
-                    File file2 = new File(file, "Telegram Images");
-                    file2.mkdir();
-                    File file3 = new File(file, "Telegram Video");
-                    file3.mkdir();
-                    if (!y21.b) {
-                        if (file2.isDirectory()) {
-                            new File(file2, ".nomedia").delete();
-                        }
-                        if (file3.isDirectory()) {
-                            new File(file3, ".nomedia").delete();
-                            return;
-                        }
-                        return;
-                    }
-                    if (file2.isDirectory()) {
-                        nm.H(new File(file2, ".nomedia"));
-                    }
-                    if (file3.isDirectory()) {
-                        nm.H(new File(file3, ".nomedia"));
-                        return;
-                    }
-                    return;
-                } catch (Throwable th) {
-                    tg4.g(th, true);
-                    return;
-                }
-            case 25:
-                if (!fna.a && (R = LaunchActivity.R()) != null && R.getParentActivity() != null) {
-                    fna.c0 = null;
-                    fna.z();
-                    xt5.z().e(new sd((byte) 10));
-                    fna.a = true;
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(R.getParentActivity());
-                    alertDialog$Builder.a.V = ki6.M0(2131745400, null);
-                    alertDialog$Builder.a.W = ki6.M0(2131745399, null);
-                    alertDialog$Builder.j(ki6.M0(2131751278, null), new t6a((byte) 8));
-                    ze zeVar = alertDialog$Builder.a;
-                    zeVar.setCanceledOnTouchOutside(false);
-                    zeVar.show();
-                    return;
-                }
-                return;
-            case 26:
-                eta.t();
-                return;
-            case 27:
-                for (int i = 0; i < 4; i++) {
-                    eta etaVar = eta.a0[i];
-                    if (etaVar != null && etaVar.getUserConfig().o()) {
-                        etaVar.v("sim event: " + u4.q(a.b));
-                        if (etaVar.R.f()) {
-                            if (etaVar.W != null) {
-                                Utilities.d.a(etaVar.W);
-                            }
-                            etaVar.W = new zsa(etaVar, (byte) 6);
-                            Utilities.d.c(etaVar.W, 5000L);
-                        }
-                        if (etaVar.r()) {
-                            etaVar.E(5000L, "subscription_changed", false);
-                        } else if (!etaVar.s()) {
-                            Utilities.d.c(new zsa(etaVar, (byte) 7), 5000L);
-                        }
-                    }
-                }
-                return;
-            case 28:
-                return;
-            default:
-                e T2 = LaunchActivity.T();
-                if ((T2 instanceof gff) && (k0 = ((gff) T2).k0()) != null) {
-                    T2 = k0;
-                }
-                if (T2 != null) {
-                    Y = u41.b0(T2);
-                } else {
-                    Y = u41.Y();
-                }
-                n41 Q = Y.Q(2131624068, 36, ki6.M0(2131750094, null));
-                Q.u = true;
-                Q.j();
-                return;
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (!isEnabled()) {
+            return true;
         }
+        return super.dispatchTouchEvent(motionEvent);
     }
 
-    public yt6(byte b) {
-        this.a = b;
+    public long getSize() {
+        return this.d;
     }
 
-    public yt6(Object obj, byte b) {
-        this.a = b;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        if (fj6.a0) {
+            M = 0.0f;
+        } else {
+            M = nm.M(20.0f);
+        }
+        float f = M;
+        float measuredHeight = getMeasuredHeight() - 1;
+        int measuredWidth = getMeasuredWidth();
+        if (fj6.a0) {
+            i = nm.M(20.0f);
+        } else {
+            i = 0;
+        }
+        canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, yle.h0);
     }
 
-    private final void a() {
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (!isEnabled()) {
+            return true;
+        }
+        return super.onInterceptTouchEvent(motionEvent);
     }
 
-    private final void b() {
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(80.0f), 1073741824));
+        setMeasuredDimension(View.MeasureSpec.getSize(i), nm.M(80.0f));
+        int measuredWidth = getMeasuredWidth() - nm.M(42.0f);
+        TextView textView = this.b;
+        textView.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(nm.M(30.0f), 1073741824));
+        this.a.measure(View.MeasureSpec.makeMeasureSpec(h50.d(8.0f, measuredWidth - textView.getMeasuredWidth(), nm.M(10.0f)), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(30.0f), 1073741824));
+        this.c.measure(nu8.g(20.0f, getMeasuredWidth(), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(30.0f), 1073741824));
     }
 
-    private final void c() {
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!isEnabled()) {
+            return true;
+        }
+        return super.onTouchEvent(motionEvent);
     }
 
-    private final void d() {
+    public void setSize(long j) {
+        float max;
+        float f;
+        float f2;
+        this.d = j;
+        this.b.setText(fj6.a0("AutodownloadSizeLimitUpTo", null, 2131753726, nm.j0(j, false, false)));
+        long j2 = j - 512000;
+        if (j2 < 536576) {
+            f2 = Math.max(0.0f, ((float) j2) / 536576.0f) * 0.25f;
+        } else {
+            long j3 = j - 1048576;
+            if (j3 < 9437184) {
+                f2 = (Math.max(0.0f, ((float) j3) / 9437184.0f) * 0.25f) + 0.25f;
+            } else {
+                long j4 = j - 10485760;
+                if (j4 < 94371840) {
+                    max = Math.max(0.0f, ((float) j4) / 9.437184E7f) * 0.25f;
+                    f = 0.5f;
+                } else {
+                    max = Math.max(0.0f, ((float) (j - 104857600)) / 1.9922944E9f) * 0.25f;
+                    f = 0.75f;
+                }
+                f2 = max + f;
+            }
+        }
+        this.c.setProgress(Math.min(1.0f, f2));
+    }
+
+    public void setText(String str) {
+        this.a.setText(str);
     }
 }

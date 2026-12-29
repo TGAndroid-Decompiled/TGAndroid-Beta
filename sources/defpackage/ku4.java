@@ -1,66 +1,53 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Typeface;
-import android.text.TextUtils;
-import android.widget.TextView;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.FragmentContextView;
-public final class ku4 extends d40 {
-    public final byte H;
-    public final Context I;
-    public final FragmentContextView J;
+public final class ku4 implements Runnable {
+    public final byte a;
+    public final FragmentContextView b;
 
-    public ku4(FragmentContextView fragmentContextView, Context context, Context context2, byte b) {
-        super(context);
-        this.H = b;
-        this.J = fragmentContextView;
-        this.I = context2;
+    public ku4(FragmentContextView fragmentContextView, byte b) {
+        this.a = b;
+        this.b = fragmentContextView;
     }
 
     @Override
-    public final TextView a() {
-        byte b = this.H;
-        FragmentContextView fragmentContextView = this.J;
-        Context context = this.I;
+    public final void run() {
+        String k0;
+        byte b = this.a;
+        FragmentContextView fragmentContextView = this.b;
         switch (b) {
             case 0:
-                TextView textView = new TextView(context);
-                textView.setMaxLines(1);
-                textView.setLines(1);
-                textView.setSingleLine(true);
-                textView.setEllipsize(TextUtils.TruncateAt.END);
-                textView.setTextSize(1, 15.0f);
-                textView.setGravity(19);
-                wie wieVar = fragmentContextView.t0;
-                int i = fragmentContextView.a0;
-                if (i != 0 && i != 2) {
-                    if (i == 4) {
-                        textView.setGravity(51);
-                        cke.X(textView, aje.n7, wieVar);
-                        textView.setTypeface(nm.o());
-                        textView.setTextSize(1, 15.0f);
-                    } else if (i == 1 || i == 3) {
-                        textView.setGravity(19);
-                        cke.X(textView, aje.u7, wieVar);
-                        textView.setTypeface(nm.o());
-                        textView.setTextSize(1, 14.0f);
+                e eVar = fragmentContextView.h;
+                if (fragmentContextView.j0 != null && (eVar instanceof yv1)) {
+                    oe2 groupCall = fragmentContextView.n.getGroupCall();
+                    if (groupCall != null && groupCall.k()) {
+                        int currentTime = groupCall.b.schedule_date - eVar.getConnectionsManager().getCurrentTime();
+                        if (currentTime >= 86400) {
+                            k0 = fj6.G(Math.round(currentTime / 86400.0f), "Days", new Object[0]);
+                        } else {
+                            k0 = nm.k0(currentTime);
+                        }
+                        uo uoVar = fragmentContextView.m0;
+                        if (!fragmentContextView.l0) {
+                            k0 = fj6.M0(2131742850, null);
+                        }
+                        uoVar.t(k0, true, true);
+                        nm.i3(fragmentContextView.p0, 1000L);
+                        fragmentContextView.r.invalidate();
+                        return;
                     }
-                } else {
-                    textView.setGravity(19);
-                    textView.setTypeface(Typeface.DEFAULT);
-                    textView.setTextSize(1, 15.0f);
+                    fragmentContextView.k0 = false;
+                    fragmentContextView.o0 = false;
+                    return;
                 }
-                return textView;
+                fragmentContextView.o0 = false;
+                return;
             default:
-                TextView textView2 = new TextView(context);
-                textView2.setMaxLines(1);
-                textView2.setLines(1);
-                textView2.setSingleLine(true);
-                textView2.setEllipsize(TextUtils.TruncateAt.END);
-                textView2.setGravity(3);
-                textView2.setTextSize(1, 13.0f);
-                cke.X(textView2, aje.r7, fragmentContextView.t0);
-                return textView2;
+                float[] fArr = FragmentContextView.Z0;
+                fragmentContextView.f();
+                nm.i3(fragmentContextView.w0, 1000L);
+                return;
         }
     }
 }

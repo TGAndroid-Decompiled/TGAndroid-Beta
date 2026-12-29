@@ -38,14 +38,14 @@ public final class yu0 {
             this.g = true;
             ?? tLMethod = new TLMethod();
             int i = this.a;
-            tLMethod.peer = gj7.w1(i).n1(this.b);
+            tLMethod.peer = mk7.w1(i).n1(this.b);
             tLMethod.limit = 20;
             ArrayList arrayList = this.e;
             if (!arrayList.isEmpty()) {
-                qxb qxbVar = (qxb) h50.g(1, arrayList);
+                yzb yzbVar = (yzb) h50.g(1, arrayList);
                 tLMethod.flags |= 4;
-                tLMethod.offset_date = qxbVar.date;
-                tLMethod.offset_link = qxbVar.url;
+                tLMethod.offset_date = yzbVar.date;
+                tLMethod.offset_link = yzbVar.url;
             }
             this.i = ConnectionsManager.getInstance(i).sendRequest(tLMethod, new fg(this, (byte) 6));
         }

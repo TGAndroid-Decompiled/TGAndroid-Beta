@@ -1,103 +1,36 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.Components.Crop.CropAreaView;
-import org.telegram.ui.PhotoViewer;
-public final class fi8 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final PhotoViewer b;
+import android.graphics.Path;
+import android.graphics.RectF;
+public class fi8 extends Path {
+    public int a;
+    public int b;
+    public int c;
 
-    public fi8(PhotoViewer photoViewer, byte b) {
-        this.a = b;
-        this.b = photoViewer;
-    }
-
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        PhotoViewer photoViewer = this.b;
-        switch (b) {
-            case 0:
-                Drawable[] drawableArr = PhotoViewer.i9;
-                photoViewer.l3.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 1:
-                Drawable[] drawableArr2 = PhotoViewer.i9;
-                CropAreaView cropAreaView = photoViewer.G1.b.a;
-                float V1 = nm.V1(photoViewer.c6, photoViewer.g6, photoViewer.n6);
-                float V12 = nm.V1(photoViewer.Z5, photoViewer.e6, photoViewer.n6);
-                float V13 = nm.V1(photoViewer.a6, photoViewer.f6, photoViewer.n6);
-                cropAreaView.r0 = 0.0f;
-                cropAreaView.s0 = V1;
-                cropAreaView.t0 = V12;
-                cropAreaView.u0 = V13;
-                cropAreaView.invalidate();
-                return;
-            case 2:
-                Drawable[] drawableArr3 = PhotoViewer.i9;
-                photoViewer.P1.p0(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 3:
-                Drawable[] drawableArr4 = PhotoViewer.i9;
-                photoViewer.P1.setOffsetTranslationX(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 4:
-                Drawable[] drawableArr5 = PhotoViewer.i9;
-                photoViewer.E2();
-                return;
-            case 5:
-                Drawable[] drawableArr6 = PhotoViewer.i9;
-                photoViewer.o6 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                return;
-            case 6:
-                Drawable[] drawableArr7 = PhotoViewer.i9;
-                rk8 rk8Var = photoViewer.P1;
-                if (rk8Var != null) {
-                    rk8Var.H0.invalidate();
-                    return;
-                }
-                return;
-            case 7:
-                Drawable[] drawableArr8 = PhotoViewer.i9;
-                photoViewer.P1.p0(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 8:
-                Drawable[] drawableArr9 = PhotoViewer.i9;
-                photoViewer.P1.setOffsetTranslationX(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 9:
-                Drawable[] drawableArr10 = PhotoViewer.i9;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                photoViewer.b6 = floatValue;
-                rk8 rk8Var2 = photoViewer.P1;
-                if (rk8Var2 != null && Math.abs(floatValue - rk8Var2.C1) > 0.1f) {
-                    rk8Var2.C1 = floatValue;
-                    rk8Var2.r0(rk8Var2.m0, rk8Var2.n0, rk8Var2.o0, rk8Var2.r0, rk8Var2.s0);
-                }
-                photoViewer.i0.invalidate();
-                return;
-            case 10:
-                Drawable[] drawableArr11 = PhotoViewer.i9;
-                photoViewer.o6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                photoViewer.I0();
-                return;
-            case 11:
-                Drawable[] drawableArr12 = PhotoViewer.i9;
-                photoViewer.o6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                return;
-            case 12:
-                Drawable[] drawableArr13 = PhotoViewer.i9;
-                photoViewer.o6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                return;
-            case 13:
-                Drawable[] drawableArr14 = PhotoViewer.i9;
-                photoViewer.a1[0].e(1, ((Float) valueAnimator.getAnimatedValue()).floatValue(), false);
-                return;
-            default:
-                Drawable[] drawableArr15 = PhotoViewer.i9;
-                photoViewer.o6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                return;
+    public final void a(int i, int i2, int i3) {
+        if (this.a == i && this.b == i2 && this.c == i3) {
+            return;
         }
+        rewind();
+        RectF rectF = nm.P;
+        float f = i - i3;
+        float f2 = i2 + i3;
+        rectF.set(f, i2 - i3, i + i3, f2);
+        arcTo(rectF, -180.0f, 270.0f, false);
+        float f3 = i3 / 81.0f;
+        float f4 = i;
+        float f5 = f2 - (3.0f * f3);
+        cubicTo(f4 - (13.0f * f3), f2, f4 - (25.0f * f3), f5, f4 - (36.0f * f3), f2 - (8.42f * f3));
+        float f6 = f2 - f3;
+        cubicTo(f4 - (52.0f * f3), f6, f4 - (56.5f * f3), f6, f4 - (78.02f * f3), f6);
+        cubicTo(f4 - (80.0f * f3), f6, f4 - (81.0f * f3), f5, f4 - (79.52f * f3), f2 - (4.5f * f3));
+        float f7 = f4 - (63.73f * f3);
+        cubicTo(f4 - (78.0f * f3), f2 - (6.0f * f3), f7, f2 - (15.0f * f3), f7, f2 - (31.0f * f3));
+        float f8 = i2;
+        cubicTo(f4 - (74.5f * f3), f2 - (44.75f * f3), f, (f3 * 18.87f) + f8, f, f8);
+        close();
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 }

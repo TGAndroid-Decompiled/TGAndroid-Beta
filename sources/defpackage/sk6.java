@@ -1,85 +1,41 @@
 package defpackage;
 
-import sun.misc.Unsafe;
-public class sk6 {
-    public static final long a = ny.a.objectFieldOffset(sk6.class.getDeclaredField("_cur$volatile"));
-    private volatile Object _cur$volatile = new uk6(8, false);
+import android.location.Location;
+import org.telegram.messenger.Utilities;
+public final class sk6 implements pv2 {
+    public final byte a;
+    public final zk6 b;
 
-    public final boolean a(Runnable runnable) {
-        sk6 sk6Var;
-        while (true) {
-            Unsafe unsafe = ny.a;
-            long j = a;
-            uk6 uk6Var = (uk6) unsafe.getObjectVolatile(this, j);
-            int a2 = uk6Var.a(runnable);
-            if (a2 == 0) {
-                return true;
-            }
-            if (a2 != 1) {
-                if (a2 != 2) {
-                    sk6Var = this;
-                } else {
-                    return false;
-                }
-            } else {
-                uk6 c = uk6Var.c();
-                while (true) {
-                    Unsafe unsafe2 = ny.a;
-                    sk6Var = this;
-                    if (!unsafe2.compareAndSwapObject(sk6Var, a, uk6Var, c) && unsafe2.getObjectVolatile(sk6Var, j) == uk6Var) {
-                        this = sk6Var;
-                    }
-                }
-            }
-            this = sk6Var;
-        }
+    public sk6(zk6 zk6Var, byte b) {
+        this.a = b;
+        this.b = zk6Var;
     }
 
-    public final void b() {
-        sk6 sk6Var;
-        while (true) {
-            Unsafe unsafe = ny.a;
-            long j = a;
-            uk6 uk6Var = (uk6) unsafe.getObjectVolatile(this, j);
-            if (uk6Var.b()) {
+    @Override
+    public final void accept(Object obj) {
+        byte b = this.a;
+        zk6 zk6Var = this.b;
+        switch (b) {
+            case 0:
+                zk6Var.m((Location) obj);
                 return;
-            }
-            uk6 c = uk6Var.c();
-            while (true) {
-                sk6Var = this;
-                if (!ny.a.compareAndSwapObject(sk6Var, a, uk6Var, c) && ny.a.getObjectVolatile(sk6Var, j) == uk6Var) {
-                    this = sk6Var;
+            default:
+                Integer num = (Integer) obj;
+                zk6Var.getClass();
+                int intValue = num.intValue();
+                if (intValue != 0) {
+                    if (intValue != 1) {
+                        if (intValue == 2) {
+                            Utilities.d.b(new qk6(zk6Var, (byte) 3));
+                            return;
+                        }
+                        return;
+                    }
+                    Utilities.d.b(new tk6(zk6Var, num, (byte) 0));
+                    return;
                 }
-            }
-            this = sk6Var;
-        }
-    }
-
-    public final int c() {
-        uk6 uk6Var = (uk6) ny.a.getObjectVolatile(this, a);
-        uk6Var.getClass();
-        long longVolatile = ny.a.getLongVolatile(uk6Var, uk6.g);
-        return (((int) ((longVolatile & 1152921503533105152L) >> 30)) - ((int) (1073741823 & longVolatile))) & 1073741823;
-    }
-
-    public final Object d() {
-        sk6 sk6Var;
-        while (true) {
-            Unsafe unsafe = ny.a;
-            long j = a;
-            uk6 uk6Var = (uk6) unsafe.getObjectVolatile(this, j);
-            Object d = uk6Var.d();
-            if (d != uk6.e) {
-                return d;
-            }
-            uk6 c = uk6Var.c();
-            while (true) {
-                sk6Var = this;
-                if (!ny.a.compareAndSwapObject(sk6Var, a, uk6Var, c) && ny.a.getObjectVolatile(sk6Var, j) == uk6Var) {
-                    this = sk6Var;
-                }
-            }
-            this = sk6Var;
+                Utilities.d.b(new s9f(zk6Var, true, (byte) 26));
+                return;
         }
     }
 }

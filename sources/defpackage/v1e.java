@@ -1,35 +1,33 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class v1e extends TLMethod {
-    private int flags;
-    public ArrayList<Integer> id;
-    public p5c peer;
-    public boolean push;
+    public int id;
+    public g8c peer;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+        TLObject tLObject;
+        if (649453030 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (ffd) TLObject.TLdeserialize("messages.messageEditData", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.reportMessagesDelivery";
+        return "messages.getMessageEditData";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1517122453);
-        int flag = TLObject.setFlag(this.flags, 1, this.push);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(-39416522);
         this.peer.serializeToStream(outputSerializedData);
-        Vector.serializeInt(outputSerializedData, this.id);
+        outputSerializedData.writeInt32(this.id);
     }
 }

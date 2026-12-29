@@ -1,83 +1,60 @@
 package defpackage;
-public final class sx9 {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public final float[] h = new float[4];
-    public float i;
 
-    public final void a(float f, float f2, float[] fArr) {
-        float f3 = this.a;
-        float f4 = f3 * f;
-        float f5 = this.b;
-        float f6 = f5 * f2;
-        float f7 = this.c;
-        float f8 = f * f7;
-        float f9 = this.d;
-        float f10 = f2 * f9;
-        if (f3 > 0.0f) {
-            f4 += 2.0f;
-        }
-        if (f5 > 0.0f) {
-            f6 += 2.0f;
-        }
-        if (f7 < 1.0f) {
-            f8 -= 2.0f;
-        }
-        if (f9 < 1.0f) {
-            f10 -= 2.0f;
-        }
-        float z = emb.z(f10, f6, f8 - f4, 0.001f);
-        fArr[0] = ((f4 + f8) - z) / 2.0f;
-        fArr[1] = ((f6 + f10) - z) / 2.0f;
-        fArr[2] = z;
-    }
-
-    public final boolean b(sx9 sx9Var) {
-        if (this.a == sx9Var.a && this.b == sx9Var.b && this.c == sx9Var.c && this.d == sx9Var.d && this.e == sx9Var.e && this.f == sx9Var.f && this.g == sx9Var.g && this.i == sx9Var.i) {
-            int i = 0;
-            while (true) {
-                float[] fArr = this.h;
-                if (i < fArr.length) {
-                    if (fArr[i] != sx9Var.h[i]) {
-                        break;
-                    }
-                    i++;
-                } else {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    public final void c(sx9 sx9Var) {
-        this.a = sx9Var.a;
-        this.b = sx9Var.b;
-        this.c = sx9Var.c;
-        this.d = sx9Var.d;
-        this.e = sx9Var.e;
-        this.f = sx9Var.f;
-        this.g = sx9Var.g;
-        float[] fArr = sx9Var.h;
-        float[] fArr2 = this.h;
-        System.arraycopy(fArr, 0, fArr2, 0, fArr2.length);
-        this.i = sx9Var.i;
-    }
-
-    public final void d(float f, float[] fArr) {
-        float f2;
-        for (int i = 0; i < 4; i++) {
-            if (i == 0) {
-                f2 = 1.0f - f;
+import android.os.Handler;
+import android.os.HandlerThread;
+import java.io.File;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.atomic.AtomicBoolean;
+public abstract class sx9 {
+    public static File a(dc7 dc7Var, File file, AtomicBoolean atomicBoolean, ubf ubfVar) {
+        int i;
+        qz9 qz9Var;
+        qz9 qz9Var2;
+        if (dc7Var != null && dc7Var.u4() && dc7Var.p2() != null && file.exists()) {
+            long[] d = lwh.d(file);
+            if (d != null) {
+                i = (int) d[0];
             } else {
-                f2 = 0.0f;
+                i = 0;
             }
-            this.h[i] = (fArr[i] * f) + f2;
+            if (i > 0) {
+                b4d p2 = dc7Var.p2();
+                if (i <= 0) {
+                    i = 30;
+                }
+                b1c V1 = dc7.V1(dc7Var.I0());
+                if (p2 != null && V1 != null) {
+                    qz9Var2 = qz9.c(p2, V1.w, V1.h, i);
+                } else {
+                    qz9Var2 = null;
+                }
+                qz9Var = qz9Var2;
+            } else {
+                qz9Var = null;
+            }
+            if (qz9Var != null) {
+                File file2 = new File(nm.F0(), "round_export_" + dc7Var.I0().id + "_" + System.nanoTime() + ".mp4");
+                HandlerThread handlerThread = new HandlerThread("RoundVideoExport");
+                handlerThread.start();
+                Handler handler = new Handler(handlerThread.getLooper());
+                CountDownLatch countDownLatch = new CountDownLatch(1);
+                boolean[] zArr = new boolean[1];
+                h1f[] h1fVarArr = new h1f[1];
+                handler.post(new sb5(file, qz9Var, h1fVarArr, handlerThread, zArr, countDownLatch, file2, handler, new qx9(h1fVarArr, countDownLatch, atomicBoolean, ubfVar, new Object(), handler), (byte) 4));
+                try {
+                    countDownLatch.await();
+                } catch (InterruptedException unused) {
+                    handler.post(new um9(h1fVarArr, (byte) 14));
+                    Thread.currentThread().interrupt();
+                }
+                handlerThread.quitSafely();
+                if (!zArr[0]) {
+                    file2.delete();
+                    return null;
+                }
+                return file2;
+            }
         }
+        return null;
     }
 }

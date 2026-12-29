@@ -1,70 +1,42 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.View;
-public final class dr1 implements View.OnTouchListener {
-    public final byte a;
-    public final int[] b;
-    public final Rect c;
-    public final Object d;
+import android.content.Context;
+import android.text.TextUtils;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
+public final class dr1 extends va7 {
+    public final yv1 f;
 
-    public dr1(mg5 mg5Var, Rect rect) {
-        this.a = (byte) 1;
-        this.d = mg5Var;
-        this.c = rect;
-        this.b = new int[2];
-    }
-
-    @Override
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        tf5 tf5Var;
-        byte b = this.a;
-        Object obj = this.d;
-        int[] iArr = this.b;
-        Rect rect = this.c;
-        switch (b) {
-            case 0:
-                yv1 yv1Var = (yv1) obj;
-                if (motionEvent.getActionMasked() == 0) {
-                    m8 m8Var = yv1Var.p9;
-                    if (m8Var != null && m8Var.isShowing()) {
-                        View contentView = yv1Var.p9.getContentView();
-                        contentView.getLocationInWindow(iArr);
-                        int i = iArr[0];
-                        rect.set(i, iArr[1], contentView.getMeasuredWidth() + i, contentView.getMeasuredHeight() + iArr[1]);
-                        if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                            yv1Var.T5(true);
-                        }
-                    }
-                } else if (motionEvent.getActionMasked() == 4) {
-                    yv1Var.T5(true);
-                }
-                return false;
-            default:
-                mg5 mg5Var = (mg5) obj;
-                if (motionEvent.getActionMasked() == 0) {
-                    tf5 tf5Var2 = mg5Var.T4;
-                    if (tf5Var2 != null && tf5Var2.isShowing()) {
-                        View contentView2 = mg5Var.T4.getContentView();
-                        contentView2.getLocationInWindow(iArr);
-                        int i2 = iArr[0];
-                        rect.set(i2, iArr[1], contentView2.getMeasuredWidth() + i2, contentView2.getMeasuredHeight() + iArr[1]);
-                        if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                            mg5Var.T4.dismiss();
-                        }
-                    }
-                } else if (motionEvent.getActionMasked() == 4 && (tf5Var = mg5Var.T4) != null && tf5Var.isShowing()) {
-                    mg5Var.T4.dismiss();
-                }
-                return false;
+    public dr1(yv1 yv1Var, Context context, int i, dc7 dc7Var) {
+        super(context);
+        this.f = yv1Var;
+        this.a = null;
+        if (!dc7Var.u4()) {
+            dc7Var.d5();
         }
-    }
-
-    public dr1(yv1 yv1Var, Rect rect) {
-        this.a = (byte) 0;
-        this.d = yv1Var;
-        this.c = rect;
-        this.b = new int[2];
+        lp4 lp4Var = new lp4(context, null);
+        this.c = lp4Var;
+        lp4Var.e(yle.A8, yle.c6, -1);
+        lp4Var.setViewType(13);
+        lp4Var.setIsSingleCell(false);
+        addView(lp4Var, euh.c(-1.0f, -2));
+        od6 od6Var = new od6(context, null);
+        this.b = od6Var;
+        od6Var.setTextSize(1, 14.0f);
+        od6Var.setGravity(19);
+        ane.X(od6Var, yle.y8, null);
+        ane.G(od6Var, yle.Rc, null);
+        od6Var.setEllipsize(TextUtils.TruncateAt.END);
+        od6Var.setSingleLine();
+        od6Var.setLines(1);
+        od6Var.setMaxLines(1);
+        addView(od6Var, euh.d(-1, -2.0f, 19, 12.0f, 0.0f, 12.0f, 0.0f));
+        ?? tLMethod = new TLMethod();
+        tLMethod.channel = mk7.w1(i).j1(-dc7.E0(dc7Var.k));
+        tLMethod.id = dc7Var.j1();
+        od6Var.setAlpha(0.0f);
+        ConnectionsManager.getInstance(i).sendRequest(tLMethod, new j32(this, i, (byte) 3));
+        setBackground(yle.W(yle.v0(null, yle.C5, false), 6, 0));
+        setEnabled(false);
     }
 }

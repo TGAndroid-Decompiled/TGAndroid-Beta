@@ -18,10 +18,10 @@ public final class hx1 implements Runnable {
         switch (b) {
             case 0:
                 float f = ChatActivityEnterView.s9;
-                oz1 oz1Var = chatActivityEnterView.Y0;
-                if (oz1Var != null) {
+                pz1 pz1Var = chatActivityEnterView.Y0;
+                if (pz1Var != null) {
                     if (chatActivityEnterView.d9 == null) {
-                        oz1Var.getLayoutParams().height = chatActivityEnterView.v4;
+                        pz1Var.getLayoutParams().height = chatActivityEnterView.v4;
                     }
                     chatActivityEnterView.Y0.setLayerType(0, null);
                     return;
@@ -41,9 +41,9 @@ public final class hx1 implements Runnable {
                 return;
             case 3:
                 float f4 = ChatActivityEnterView.s9;
-                yz1 yz1Var = chatActivityEnterView.R3;
-                if (yz1Var != null) {
-                    yz1Var.i(0.0f);
+                zz1 zz1Var = chatActivityEnterView.R3;
+                if (zz1Var != null) {
+                    zz1Var.i(0.0f);
                 }
                 chatActivityEnterView.requestLayout();
                 return;
@@ -69,7 +69,7 @@ public final class hx1 implements Runnable {
                 return;
             case 8:
                 float f8 = ChatActivityEnterView.s9;
-                u41.b0(chatActivityEnterView.H3).T(ki6.M0(2131752654, null)).j();
+                v41.b0(chatActivityEnterView.H3).T(fj6.M0(2131752654, null)).j();
                 return;
             case 9:
                 float f9 = ChatActivityEnterView.s9;
@@ -80,17 +80,17 @@ public final class hx1 implements Runnable {
                 return;
             case 10:
                 float f10 = ChatActivityEnterView.s9;
-                uy1 uy1Var = chatActivityEnterView.I0;
-                if (uy1Var != null) {
-                    uy1Var.setText("");
+                vy1 vy1Var = chatActivityEnterView.I0;
+                if (vy1Var != null) {
+                    vy1Var.setText("");
                     return;
                 }
                 return;
             case 11:
                 float f11 = ChatActivityEnterView.s9;
-                uy1 uy1Var2 = chatActivityEnterView.I0;
-                if (uy1Var2 != null) {
-                    uy1Var2.setText("");
+                vy1 vy1Var2 = chatActivityEnterView.I0;
+                if (vy1Var2 != null) {
+                    vy1Var2.setText("");
                 }
                 chatActivityEnterView.Q(true);
                 return;
@@ -98,48 +98,48 @@ public final class hx1 implements Runnable {
                 float f12 = ChatActivityEnterView.s9;
                 yv1 yv1Var2 = chatActivityEnterView.H3;
                 if (yv1Var2 == null || yv1Var2.isLastFragment()) {
-                    chatActivityEnterView.W();
+                    chatActivityEnterView.X();
                 }
                 chatActivityEnterView.i7 = null;
                 return;
             case 13:
                 float f13 = ChatActivityEnterView.s9;
-                vc7 vc7Var = chatActivityEnterView.P0;
-                if (vc7Var != null) {
-                    vc7Var.f(false);
+                be7 be7Var = chatActivityEnterView.P0;
+                if (be7Var != null) {
+                    be7Var.f(false);
                     chatActivityEnterView.P0 = null;
                 }
                 nm.i3(new lw1(chatActivityEnterView, (byte) 2), 120L);
                 return;
             case 14:
                 float f14 = ChatActivityEnterView.s9;
-                qk.I(chatActivityEnterView.G3, chatActivityEnterView.H3.a(), new hy1(chatActivityEnterView), chatActivityEnterView.N4);
+                qk.I(chatActivityEnterView.G3, chatActivityEnterView.H3.a(), new iy1(chatActivityEnterView), chatActivityEnterView.N4);
                 return;
             case 15:
                 float f15 = ChatActivityEnterView.s9;
                 ChatActivityEnterView chatActivityEnterView2 = this.b;
                 chatActivityEnterView2.L1(true, 2147483646, 0, 0L, true);
-                vc7 vc7Var2 = chatActivityEnterView2.P0;
-                if (vc7Var2 != null) {
-                    vc7Var2.f(false);
+                be7 be7Var2 = chatActivityEnterView2.P0;
+                if (be7Var2 != null) {
+                    be7Var2.f(false);
                     chatActivityEnterView2.P0 = null;
                     return;
                 }
                 return;
             case 16:
                 float f16 = ChatActivityEnterView.s9;
-                vc7 vc7Var3 = chatActivityEnterView.P0;
-                if (vc7Var3 != null) {
-                    vc7Var3.f(false);
+                be7 be7Var3 = chatActivityEnterView.P0;
+                if (be7Var3 != null) {
+                    be7Var3.f(false);
                     chatActivityEnterView.P0 = null;
                 }
                 nm.i3(new lw1(chatActivityEnterView, (byte) 6), 600L);
                 return;
             case 17:
                 float f17 = ChatActivityEnterView.s9;
-                vc7 vc7Var4 = chatActivityEnterView.P0;
-                if (vc7Var4 != null) {
-                    vc7Var4.f(false);
+                be7 be7Var4 = chatActivityEnterView.P0;
+                if (be7Var4 != null) {
+                    be7Var4.f(false);
                     chatActivityEnterView.P0 = null;
                 }
                 od.e(chatActivityEnterView.U, chatActivityEnterView.n(), null);
@@ -149,19 +149,19 @@ public final class hx1 implements Runnable {
             case 18:
                 float f18 = ChatActivityEnterView.s9;
                 yv1 yv1Var3 = chatActivityEnterView.H3;
-                ylc ylcVar = chatActivityEnterView.w2;
-                if (ylcVar != null && chatActivityEnterView.I0 != null && yv1Var3 != null) {
-                    gj7.w1(chatActivityEnterView.U);
-                    boolean z = y21.a;
-                    xo9 xo9Var = new xo9(ylcVar);
-                    xo9Var.e = true;
-                    xo9Var.setResourceProvider(chatActivityEnterView.N4);
-                    xo9Var.N = yv1Var3;
-                    xo9Var.s = yv1Var3.Y;
-                    xo9Var.w = yv1Var3.e0;
-                    xo9Var.P = new hx1(chatActivityEnterView, (byte) 24);
-                    xo9Var.O = new hx1(chatActivityEnterView, (byte) 25);
-                    yv1Var3.presentFragment(xo9Var);
+                qoc qocVar = chatActivityEnterView.w2;
+                if (qocVar != null && chatActivityEnterView.I0 != null && yv1Var3 != null) {
+                    mk7.w1(chatActivityEnterView.U);
+                    boolean z = z21.a;
+                    qq9 qq9Var = new qq9(qocVar);
+                    qq9Var.e = true;
+                    qq9Var.setResourceProvider(chatActivityEnterView.N4);
+                    qq9Var.N = yv1Var3;
+                    qq9Var.s = yv1Var3.Y;
+                    qq9Var.w = yv1Var3.e0;
+                    qq9Var.P = new hx1(chatActivityEnterView, (byte) 24);
+                    qq9Var.O = new hx1(chatActivityEnterView, (byte) 25);
+                    yv1Var3.presentFragment(qq9Var);
                     return;
                 }
                 return;
@@ -169,7 +169,7 @@ public final class hx1 implements Runnable {
                 float f19 = ChatActivityEnterView.s9;
                 yv1 yv1Var4 = chatActivityEnterView.H3;
                 if (yv1Var4 != null) {
-                    yv1Var4.showDialog(new lt8((e) yv1Var4, 43, true));
+                    yv1Var4.showDialog(new dv8((e) yv1Var4, 43, true));
                     return;
                 }
                 return;
@@ -195,17 +195,17 @@ public final class hx1 implements Runnable {
                 return;
             case 24:
                 float f24 = ChatActivityEnterView.s9;
-                uy1 uy1Var3 = chatActivityEnterView.I0;
-                if (uy1Var3 != null) {
-                    uy1Var3.setText("");
+                vy1 vy1Var3 = chatActivityEnterView.I0;
+                if (vy1Var3 != null) {
+                    vy1Var3.setText("");
                     return;
                 }
                 return;
             case 25:
                 float f25 = ChatActivityEnterView.s9;
-                uy1 uy1Var4 = chatActivityEnterView.I0;
-                if (uy1Var4 != null) {
-                    uy1Var4.setText("");
+                vy1 vy1Var4 = chatActivityEnterView.I0;
+                if (vy1Var4 != null) {
+                    vy1Var4.setText("");
                 }
                 chatActivityEnterView.Q(true);
                 return;

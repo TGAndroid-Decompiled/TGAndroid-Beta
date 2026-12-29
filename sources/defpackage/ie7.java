@@ -1,19 +1,55 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-public final class ie7 implements RequestDelegate {
-    public final byte a;
-    public final gj7 b;
-    public final int c;
+import android.content.Context;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class ie7 extends LinearLayout {
+    public static final int d = 0;
+    public final TextView[] a;
+    public final TextView[] b;
+    public final je7 c;
 
-    public ie7(gj7 gj7Var, int i, byte b) {
-        this.a = b;
-        this.b = gj7Var;
-        this.c = i;
+    public ie7(je7 je7Var, Context context) {
+        super(context);
+        float f;
+        this.c = je7Var;
+        this.a = new TextView[4];
+        this.b = new TextView[4];
+        setOrientation(1);
+        setPadding(nm.M(16.0f), 0, nm.M(16.0f), nm.M(16.0f));
+        for (int i = 0; i < 2; i++) {
+            LinearLayout j = y69.j(context, 0);
+            for (int i2 = 0; i2 < 2; i2++) {
+                LinearLayout j2 = y69.j(context, 1);
+                LinearLayout j3 = y69.j(context, 0);
+                int i3 = (i << 1) + i2;
+                this.a[i3] = new TextView(context);
+                this.b[i3] = new TextView(context);
+                this.a[i3].setTypeface(nm.o());
+                this.a[i3].setTextSize(1, 17.0f);
+                this.b[i3].setTextSize(1, 13.0f);
+                this.b[i3].setGravity(3);
+                j3.addView(this.a[i3]);
+                j2.addView(j3);
+                j2.addView(this.b[i3]);
+                j.addView(j2, euh.l(1.0f, -1, -2));
+            }
+            if (i == 0) {
+                f = 16.0f;
+            } else {
+                f = 0.0f;
+            }
+            addView(j, euh.d(-1, -2.0f, 0, 0.0f, 0.0f, 0.0f, f));
+        }
     }
 
-    @Override
-    public final void run(org.telegram.tgnet.TLObject r22, org.telegram.tgnet.TLRPC.TL_error r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ie7.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
+    public final void a() {
+        for (int i = 0; i < 4; i++) {
+            TextView textView = this.a[i];
+            int i2 = yle.A6;
+            je7 je7Var = this.c;
+            textView.setTextColor(yle.u0(i2, je7Var.getResourceProvider()));
+            this.b[i].setTextColor(yle.u0(yle.t6, je7Var.getResourceProvider()));
+        }
     }
 }

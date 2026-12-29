@@ -1,24 +1,21 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class ghd extends TLObject {
-    public grc votes_graph;
+public abstract class ghd extends TLObject {
+    public int period;
 
-    @Override
-    public final String getName() {
-        return "stats.pollStats";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.votes_graph = grc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(697941741);
-        this.votes_graph.serializeToStream(outputSerializedData);
+    public static ghd a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -1189515689) {
+            if (i != 71908351) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            tLObject = new TLObject();
+        }
+        return (ghd) TLObject.TLdeserialize("messages.WidgetPublicData", tLObject, inputSerializedData, i, z);
     }
 }

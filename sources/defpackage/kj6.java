@@ -1,17 +1,43 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class kj6 extends m8 {
-    public final qj6 p;
+import android.os.LocaleList;
+import java.util.Locale;
+public final class kj6 implements jj6 {
+    public final LocaleList a;
 
-    public kj6(qj6 qj6Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
-        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
-        this.p = qj6Var;
+    public kj6(Object obj) {
+        this.a = (LocaleList) obj;
     }
 
     @Override
-    public final void dismiss() {
-        d(true);
-        this.p.S0 = null;
+    public final String a() {
+        return this.a.toLanguageTags();
+    }
+
+    @Override
+    public final Object b() {
+        return this.a;
+    }
+
+    public final boolean equals(Object obj) {
+        return this.a.equals(((jj6) obj).b());
+    }
+
+    @Override
+    public final Locale get(int i) {
+        return this.a.get(i);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    @Override
+    public final int size() {
+        return this.a.size();
+    }
+
+    public final String toString() {
+        return this.a.toString();
     }
 }

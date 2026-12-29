@@ -16,16 +16,16 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.m;
-public final class iy0 implements kw0 {
+public final class iy0 implements lw0 {
     public boolean a;
     public final Context b;
-    public final wie c;
+    public final ule c;
     public final ny0 d;
 
-    public iy0(ny0 ny0Var, Context context, wie wieVar) {
+    public iy0(ny0 ny0Var, Context context, ule uleVar) {
         this.d = ny0Var;
         this.b = context;
-        this.c = wieVar;
+        this.c = uleVar;
     }
 
     @Override
@@ -41,7 +41,7 @@ public final class iy0 implements kw0 {
 
     @Override
     public final void H() {
-        x0();
+        y0();
     }
 
     @Override
@@ -88,17 +88,17 @@ public final class iy0 implements kw0 {
     }
 
     @Override
-    public final void Y(boolean z) {
+    public final void Z(boolean z) {
         this.d.t(z);
     }
 
     @Override
     public final void g() {
         ny0 ny0Var = this.d;
-        qzc b2 = gj7.w1(ny0Var.L).b2(Long.valueOf(ny0Var.M));
-        v37 v37Var = new v37((byte) 10, false);
-        v37Var.b = new gy0(this, (byte) 0);
-        n41 V = new u41(ny0Var.u0, ny0Var.J).V(Arrays.asList(b2), nm.X2(ki6.a0(null, null, 2131753042, n6f.r(b2))), null, v37Var);
+        k2d b2 = mk7.w1(ny0Var.L).b2(Long.valueOf(ny0Var.M));
+        c57 c57Var = new c57((byte) 10, false);
+        c57Var.b = new gy0(this, (byte) 0);
+        o41 V = new v41(ny0Var.u0, ny0Var.J).V(Arrays.asList(b2), nm.X2(fj6.a0(null, null, 2131753042, faf.r(b2))), null, c57Var);
         V.j = 5000;
         V.k(true);
     }
@@ -166,34 +166,34 @@ public final class iy0 implements kw0 {
     }
 
     @Override
-    public final void k(l4c l4cVar, String str, TLObject tLObject) {
+    public final void k(c7c c7cVar, String str, TLObject tLObject) {
         ny0 ny0Var = this.d;
         ey0 ey0Var = ny0Var.x;
         my0 my0Var = ny0Var.f;
         e lastFragment = ((LaunchActivity) ny0Var.p0).O().getLastFragment();
         m mVar = null;
-        if (tLObject instanceof bfd) {
+        if (tLObject instanceof vhd) {
             nm.x1(my0Var);
             ze zeVar = new ze(3, null, ny0Var.getContext());
             zeVar.r(150L);
-            o5b.v(ny0Var.L, false).X(null, l4cVar, (bfd) tLObject, new ce(zeVar, (byte) 4), new x0(this, str, (byte) 9));
+            h7b.v(ny0Var.L, false).X(null, c7cVar, (vhd) tLObject, new ce(zeVar, (byte) 4), new x0(this, str, (byte) 9));
             return;
         }
-        if (tLObject instanceof yed) {
-            yed yedVar = (yed) tLObject;
-            gj7.w1(ny0Var.L).q4(yedVar.users, false);
-            mVar = new m(yedVar, null, str, lastFragment);
-        } else if (tLObject instanceof cfd) {
-            mVar = new m((cfd) tLObject);
+        if (tLObject instanceof shd) {
+            shd shdVar = (shd) tLObject;
+            mk7.w1(ny0Var.L).o4(shdVar.users, false);
+            mVar = new m(shdVar, null, str, lastFragment);
+        } else if (tLObject instanceof whd) {
+            mVar = new m((whd) tLObject);
         }
         if (mVar != null) {
             ey0Var.d(ey0Var.getTopActionBarOffsetY() + (-ey0Var.getOffsetY()));
             nm.x1(my0Var);
-            g38 g38Var = new g38(this.b);
-            g38Var.show();
-            mVar.d1 = new ag(this, g38Var, str, (byte) 7);
+            x48 x48Var = new x48(this.b);
+            x48Var.show();
+            mVar.d1 = new ag(this, x48Var, str, (byte) 7);
             mVar.c1 = this.c;
-            g38Var.c(mVar);
+            x48Var.c(mVar);
         }
     }
 
@@ -215,16 +215,16 @@ public final class iy0 implements kw0 {
     }
 
     @Override
-    public final void m(TLRPC.Document document) {
-        ny0 ny0Var = this.d;
-        new u41(ny0Var.u0, ny0Var.J).q(document, ki6.M0(2131753030, null)).k(true);
-    }
-
-    @Override
-    public final void m0(int i, int i2, boolean z) {
+    public final void l0(int i, int i2, boolean z) {
         ny0 ny0Var = this.d;
         ny0Var.z0 = i;
         ny0Var.y(i2, z, true);
+    }
+
+    @Override
+    public final void m(TLRPC.Document document) {
+        ny0 ny0Var = this.d;
+        new v41(ny0Var.u0, ny0Var.J).q(document, fj6.M0(2131753030, null)).k(true);
     }
 
     @Override
@@ -233,7 +233,7 @@ public final class iy0 implements kw0 {
         if (!ny0Var.o() && ny0Var.O == 0 && !this.a) {
             this.a = true;
             ?? tLMethod = new TLMethod();
-            tLMethod.bot = gj7.w1(ny0Var.L).s1(ny0Var.M);
+            tLMethod.bot = mk7.w1(ny0Var.L).s1(ny0Var.M);
             tLMethod.random_id = Utilities.b.nextLong();
             tLMethod.button_text = ny0Var.R;
             tLMethod.data = str;
@@ -242,44 +242,20 @@ public final class iy0 implements kw0 {
     }
 
     @Override
-    public final void p0(boolean z) {
-        ny0 ny0Var = this.d;
-        wie wieVar = ny0Var.J;
-        FrameLayout frameLayout = ny0Var.u0;
-        qzc b2 = gj7.w1(ny0Var.L).b2(Long.valueOf(ny0Var.M));
-        if (z) {
-            v37 v37Var = new v37((byte) 10, false);
-            ki6.M0(2131743334, null);
-            v37Var.b = new gy0(this, (byte) 1);
-            n41 V = new u41(frameLayout, wieVar).V(Arrays.asList(b2), nm.X2(ki6.a0(null, null, 2131753000, n6f.r(b2))), null, v37Var);
-            V.j = 5000;
-            V.k(true);
-            return;
-        }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        ss6.v(null, null, 2131753002, new Object[]{n6f.r(b2)}, spannableStringBuilder);
-        spannableStringBuilder.append((CharSequence) " ");
-        spannableStringBuilder.append((CharSequence) nm.I2(nm.m2(ki6.M0(2131753001, null), new gy0(this, (byte) 2)), true));
-        n41 P = new u41(frameLayout, wieVar).P(2131624012, spannableStringBuilder);
-        P.j = 5000;
-        P.k(true);
-    }
-
-    @Override
     public final void s(ArrayList arrayList) {
         String G;
         int size = arrayList.size();
         ny0 ny0Var = this.d;
         if (size == 1) {
-            G = ki6.a0(null, null, 2131752916, gj7.w1(ny0Var.L).E1(((Long) arrayList.get(0)).longValue(), false));
+            G = fj6.a0(null, null, 2131752916, mk7.w1(ny0Var.L).E1(((Long) arrayList.get(0)).longValue(), false));
         } else {
-            G = ki6.G(arrayList.size(), "BotSharedToMany", new Object[0]);
+            G = fj6.G(arrayList.size(), "BotSharedToMany", new Object[0]);
         }
-        new u41(ny0Var.u0, ny0Var.J).Q(2131624029, 36, nm.X2(G)).k(true);
+        new v41(ny0Var.u0, ny0Var.J).Q(2131624029, 36, nm.X2(G)).k(true);
     }
 
     @Override
-    public final void u(qzc qzcVar, String str, ArrayList arrayList) {
+    public final void u(k2d k2dVar, String str, ArrayList arrayList) {
         boolean isEmpty = arrayList.isEmpty();
         ny0 ny0Var = this.d;
         if (isEmpty) {
@@ -287,8 +263,8 @@ public final class iy0 implements kw0 {
             if (activity instanceof LaunchActivity) {
                 e lastFragment = ((LaunchActivity) activity).O().getLastFragment();
                 if (lastFragment instanceof yv1) {
-                    rs1 rs1Var = ((yv1) lastFragment).e0;
-                    rs1Var.setFieldText("@" + n6f.p(qzcVar) + " " + str);
+                    ts1 ts1Var = ((yv1) lastFragment).e0;
+                    ts1Var.setFieldText("@" + faf.p(k2dVar) + " " + str);
                     ny0Var.m(false);
                     return;
                 }
@@ -305,17 +281,36 @@ public final class iy0 implements kw0 {
         bundle.putBoolean("allowUsers", arrayList.contains("users"));
         bundle.putBoolean("allowChannels", arrayList.contains("channels"));
         bundle.putBoolean("allowBots", arrayList.contains("bots"));
-        zm3 zm3Var = new zm3(bundle);
+        an3 an3Var = new an3(bundle);
         nm.x1(ny0Var.f);
-        g38 g38Var = new g38(this.b);
-        zm3Var.H2 = new yu((Object) this, (Object) qzcVar, (Object) g38Var, str, (byte) 2);
-        g38Var.show();
-        g38Var.c(zm3Var);
+        x48 x48Var = new x48(this.b);
+        an3Var.H2 = new yu((Object) this, (Object) k2dVar, (Object) x48Var, str, (byte) 2);
+        x48Var.show();
+        x48Var.c(an3Var);
     }
 
     @Override
-    public final void u0(int i) {
-        i0(i);
+    public final void u0(boolean z) {
+        ny0 ny0Var = this.d;
+        ule uleVar = ny0Var.J;
+        FrameLayout frameLayout = ny0Var.u0;
+        k2d b2 = mk7.w1(ny0Var.L).b2(Long.valueOf(ny0Var.M));
+        if (z) {
+            c57 c57Var = new c57((byte) 10, false);
+            fj6.M0(2131743300, null);
+            c57Var.b = new gy0(this, (byte) 1);
+            o41 V = new v41(frameLayout, uleVar).V(Arrays.asList(b2), nm.X2(fj6.a0(null, null, 2131753000, faf.r(b2))), null, c57Var);
+            V.j = 5000;
+            V.k(true);
+            return;
+        }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        zt6.v(null, null, 2131753002, new Object[]{faf.r(b2)}, spannableStringBuilder);
+        spannableStringBuilder.append((CharSequence) " ");
+        spannableStringBuilder.append((CharSequence) nm.I2(nm.m2(fj6.M0(2131753001, null), new gy0(this, (byte) 2)), true));
+        o41 P = new v41(frameLayout, uleVar).P(2131624012, spannableStringBuilder);
+        P.j = 5000;
+        P.k(true);
     }
 
     @Override
@@ -333,7 +328,12 @@ public final class iy0 implements kw0 {
     }
 
     @Override
-    public final void v0(boolean z) {
+    public final void v0(int i) {
+        i0(i);
+    }
+
+    @Override
+    public final void w0(boolean z) {
         ey0 ey0Var = this.d.x;
         if (ey0Var != null) {
             ey0Var.setAllowSwipes(z);
@@ -344,7 +344,7 @@ public final class iy0 implements kw0 {
     public final boolean x() {
         ny0 ny0Var = this.d;
         if (!ny0Var.o()) {
-            if (sy6.e0(ny0Var.L).m(ny0Var.M) || gj7.w1(ny0Var.L).Y3.contains(Long.valueOf(ny0Var.M))) {
+            if (zz6.e0(ny0Var.L).m(ny0Var.M) || mk7.w1(ny0Var.L).Y3.contains(Long.valueOf(ny0Var.M))) {
                 return true;
             }
             return false;
@@ -353,7 +353,7 @@ public final class iy0 implements kw0 {
     }
 
     @Override
-    public final void x0() {
+    public final void y0() {
         this.d.m(false);
     }
 
@@ -377,6 +377,6 @@ public final class iy0 implements kw0 {
     }
 
     @Override
-    public final void W(int i, boolean z) {
+    public final void X(int i, boolean z) {
     }
 }

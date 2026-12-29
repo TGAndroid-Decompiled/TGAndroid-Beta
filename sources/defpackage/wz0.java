@@ -21,7 +21,7 @@ public final class wz0 {
     public final float[] h;
     public float i;
     public ValueAnimator j;
-    public final l61 k;
+    public final m61 k;
     public final Paint l;
     public final RectF m;
     private final Path n;
@@ -47,7 +47,7 @@ public final class wz0 {
         this.b = xz0Var;
         this.c = nz0Var;
         this.d = lz0Var;
-        this.k = new l61(xz0Var);
+        this.k = new m61(xz0Var);
         paint.setColor(nz0Var.r);
     }
 
@@ -65,7 +65,7 @@ public final class wz0 {
         if (i < 0) {
             nm.n(valueAnimator2, 285.0d, 20.0d);
         } else {
-            valueAnimator2.setInterpolator(h63.h);
+            valueAnimator2.setInterpolator(i63.h);
         }
         this.j.start();
     }
@@ -87,7 +87,7 @@ public final class wz0 {
         Paint paint2 = this.l;
         if (z) {
             paint2.setColor(0);
-            paint2.setShadowLayer(nm.M(30.0f), 0.0f, nm.M(10.0f), aje.q1(f2 * i * 1.0f, 536870912));
+            paint2.setShadowLayer(nm.M(30.0f), 0.0f, nm.M(10.0f), yle.q1(f2 * i * 1.0f, 536870912));
             canvas.drawRoundRect(rectF, Y1, Y1, paint2);
             paint.setAlpha((int) (i * 255.0f));
             canvas.drawRoundRect(rectF, Y1, Y1, paint);
@@ -98,7 +98,7 @@ public final class wz0 {
         this.n.addRoundRect(rectF, Y1, Y1, Path.Direction.CW);
         canvas.save();
         paint2.setColor(0);
-        paint2.setShadowLayer(nm.M(30.0f), 0.0f, nm.M(10.0f), aje.q1(i * f2 * 1.0f, 536870912));
+        paint2.setShadowLayer(nm.M(30.0f), 0.0f, nm.M(10.0f), yle.q1(i * f2 * 1.0f, 536870912));
         canvas.drawPath(this.n, paint2);
         canvas.clipPath(this.n);
         float f5 = i * 255.0f * f2;
@@ -106,7 +106,7 @@ public final class wz0 {
         paint.setAlpha(i2);
         canvas.drawRoundRect(rectF, Y1, Y1, paint);
         canvas.save();
-        canvas.translate(rectF.left, du2.i(nm.M(50.0f), V1, rectF.top, currentActionBarHeight));
+        canvas.translate(rectF.left, eu2.i(nm.M(50.0f), V1, rectF.top, currentActionBarHeight));
         canvas.scale(1.0f, nm.V1(1.0f, 1.25f, f4));
         nz0 nz0Var = this.c;
         if (nz0Var != null && nz0Var.m != null) {

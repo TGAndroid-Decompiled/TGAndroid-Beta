@@ -1,44 +1,63 @@
 package defpackage;
 
-import java.io.BufferedInputStream;
-import java.io.IOException;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.SerializedData;
-public abstract class ik9 {
-    public static final long[] a;
+import android.graphics.SurfaceTexture;
+import android.view.TextureView;
+public final class ik9 implements TextureView.SurfaceTextureListener {
+    public final tn0 a;
+    public final mk9 b;
 
-    static {
-        try {
-            BufferedInputStream bufferedInputStream = new BufferedInputStream(a.b.getResources().getAssets().open("lottie_meta.bin"));
-            try {
-                int available = bufferedInputStream.available();
-                if (available % 8 == 0) {
-                    int i = available / 8;
-                    long[] jArr = new long[i];
-                    SerializedData serializedData = new SerializedData(bufferedInputStream);
-                    for (int i2 = 0; i2 < i; i2++) {
-                        jArr[i2] = serializedData.readInt64(true);
-                    }
-                    bufferedInputStream.close();
-                    a = jArr;
-                    return;
+    public ik9(mk9 mk9Var, tn0 tn0Var) {
+        this.b = mk9Var;
+        this.a = tn0Var;
+    }
+
+    @Override
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        if (surfaceTexture != null) {
+            mk9 mk9Var = this.b;
+            if (mk9Var.d == null) {
+                kk9 kk9Var = new kk9(mk9Var, surfaceTexture, this.a);
+                mk9Var.d = kk9Var;
+                kk9Var.n = i;
+                kk9Var.r = i2;
+                mk9Var.i();
+                mk9Var.post(new hk9(this, (byte) 1));
+                a88 a88Var = mk9Var.c;
+                if (a88Var.v) {
+                    a88Var.f.f(new y78(a88Var, a88Var.w, (byte) 0));
+                    a88Var.w = null;
+                    a88Var.v = false;
                 }
-                throw new IllegalStateException("lottie_meta.bin has invalid size: " + available);
-            } catch (Throwable th) {
-                try {
-                    bufferedInputStream.close();
-                } catch (Throwable th2) {
-                    th.addSuppressed(th2);
-                }
-                throw th;
             }
-        } catch (IOException e) {
-            wte.i("Unable to load lottie_meta.bin", e);
-        } catch (RuntimeException e2) {
-            if (y21.a) {
-                tg4.e("Unable to load lottie_meta.bin", e2);
-            }
-            throw e2;
         }
+    }
+
+    @Override
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        mk9 mk9Var = this.b;
+        if (mk9Var.d != null && !mk9Var.H) {
+            a88 a88Var = mk9Var.c;
+            a88Var.f.f(new lv7(a88Var, new hk9(this, (byte) 2), (byte) 20));
+        }
+        return true;
+    }
+
+    @Override
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        mk9 mk9Var = this.b;
+        kk9 kk9Var = mk9Var.d;
+        if (kk9Var == null) {
+            return;
+        }
+        kk9Var.n = i;
+        kk9Var.r = i2;
+        mk9Var.i();
+        kk9 kk9Var2 = mk9Var.d;
+        kk9Var2.postRunnable(kk9Var2.x);
+        mk9Var.d.postRunnable(new hk9(this, (byte) 0));
+    }
+
+    @Override
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
     }
 }

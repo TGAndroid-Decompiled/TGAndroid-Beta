@@ -1,171 +1,131 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.os.Build;
-import android.view.View;
-import android.view.WindowInsets;
-import android.view.animation.Interpolator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.TextUtils;
 import android.widget.FrameLayout;
-import j$.util.Objects;
-import java.util.WeakHashMap;
-public final class mzf implements View.OnApplyWindowInsetsListener {
-    public final ezf a;
-    public g0g b;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+public final class mzf extends FrameLayout {
+    public static final int f = 0;
+    public final ule a;
+    public final al9 b;
+    public final RectF c;
+    public final RectF d;
+    private final Path e;
 
-    public mzf(FrameLayout frameLayout, ezf ezfVar) {
-        g0g g0gVar;
-        wzf szfVar;
-        this.a = ezfVar;
-        WeakHashMap weakHashMap = fef.a;
-        g0g a = ydf.a(frameLayout);
-        if (a != null) {
-            int i = Build.VERSION.SDK_INT;
-            if (i >= 34) {
-                szfVar = new vzf(a);
-            } else if (i >= 30) {
-                szfVar = new uzf(a);
-            } else if (i >= 29) {
-                szfVar = new tzf(a);
-            } else {
-                szfVar = new szf(a);
-            }
-            g0gVar = szfVar.b();
-        } else {
-            g0gVar = null;
-        }
-        this.b = g0gVar;
+    public mzf(Context context, ule uleVar) {
+        super(context);
+        al9 al9Var = new al9(this);
+        this.b = al9Var;
+        this.c = new RectF();
+        this.d = new RectF();
+        this.e = new Path();
+        setWillNotDraw(false);
+        this.a = uleVar;
+        int u0 = yle.u0(yle.Rl, uleVar);
+        al9Var.B = u0;
+        al9Var.A = u0;
+        al9Var.z = u0;
+        al9Var.x = yle.q1(0.1f, u0);
+        al9Var.j = false;
+        al9Var.i = false;
+        al9Var.k();
     }
 
     @Override
-    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
-        Interpolator interpolator;
-        long j;
-        int[] iArr;
+    public final void onDraw(Canvas canvas) {
+        RectF rectF = this.c;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        al9 al9Var = this.b;
+        float[] fArr = al9Var.e;
+        float M = nm.M(10.0f);
+        fArr[7] = M;
+        fArr[6] = M;
+        fArr[1] = M;
+        fArr[0] = M;
+        float[] fArr2 = al9Var.e;
+        float M2 = nm.M(10.0f);
+        fArr2[5] = M2;
+        fArr2[4] = M2;
+        fArr2[3] = M2;
+        fArr2[2] = M2;
+        this.e.rewind();
+        this.e.addRoundRect(rectF, fArr2, Path.Direction.CW);
+        canvas.save();
+        canvas.clipPath(this.e);
+        this.b.e(canvas, rectF, 1.0f, false, false);
+        RectF rectF2 = this.d;
+        rectF2.set(0.0f, 0.0f, nm.M(3.0f), getHeight());
+        al9Var.f(canvas, rectF2, 1.0f);
+        canvas.restore();
+    }
+
+    public void setWebPage(d5d d5dVar) {
         boolean z;
-        boolean z2;
-        if (!view.isLaidOut()) {
-            this.b = g0g.h(view, windowInsets);
-            if (view.getTag(2131296689) != null) {
-                return windowInsets;
-            }
-            return view.onApplyWindowInsets(windowInsets);
-        }
-        g0g h = g0g.h(view, windowInsets);
-        d0g d0gVar = h.a;
-        g0g g0gVar = this.b;
-        if (g0gVar == null) {
-            WeakHashMap weakHashMap = fef.a;
-            g0gVar = ydf.a(view);
-            this.b = g0gVar;
-        }
-        if (g0gVar == null) {
-            this.b = h;
-            if (view.getTag(2131296689) == null) {
-                return view.onApplyWindowInsets(windowInsets);
-            }
+        float f2;
+        removeAllViews();
+        if (d5dVar.photo != null) {
+            z = true;
         } else {
-            ezf i = nzf.i(view);
-            if (i != null && Objects.equals(i.a, h)) {
-                if (view.getTag(2131296689) == null) {
-                    return view.onApplyWindowInsets(windowInsets);
-                }
-            } else {
-                int[] iArr2 = new int[1];
-                int[] iArr3 = new int[1];
-                g0g g0gVar2 = this.b;
-                int i2 = 1;
-                while (i2 <= 512) {
-                    dx5 f = d0gVar.f(i2);
-                    dx5 f2 = g0gVar2.a.f(i2);
-                    int i3 = f.a;
-                    int i4 = f.d;
-                    int i5 = f.c;
-                    int i6 = f.b;
-                    int i7 = f2.a;
-                    int i8 = f2.d;
-                    int i9 = f2.c;
-                    int i10 = f2.b;
-                    if (i3 <= i7 && i6 <= i10 && i5 <= i9 && i4 <= i8) {
-                        iArr = iArr2;
-                        z = false;
-                    } else {
-                        iArr = iArr2;
-                        z = true;
-                    }
-                    if (i3 >= i7 && i6 >= i10 && i5 >= i9 && i4 >= i8) {
-                        z2 = false;
-                    } else {
-                        z2 = true;
-                    }
-                    if (z != z2) {
-                        if (z) {
-                            iArr[0] = iArr[0] | i2;
-                        } else {
-                            iArr3[0] = iArr3[0] | i2;
-                        }
-                    }
-                    i2 <<= 1;
-                    iArr2 = iArr;
-                }
-                int i11 = iArr2[0];
-                int i12 = iArr3[0];
-                int i13 = i11 | i12;
-                if (i13 == 0) {
-                    this.b = h;
-                    if (view.getTag(2131296689) == null) {
-                        return view.onApplyWindowInsets(windowInsets);
-                    }
-                } else {
-                    g0g g0gVar3 = this.b;
-                    if ((i11 & 8) != 0) {
-                        interpolator = nzf.e;
-                    } else if ((i12 & 8) != 0) {
-                        interpolator = nzf.f;
-                    } else if ((i11 & 519) != 0) {
-                        interpolator = nzf.g;
-                    } else if ((i12 & 519) != 0) {
-                        interpolator = nzf.h;
-                    } else {
-                        interpolator = null;
-                    }
-                    if ((i13 & 8) != 0) {
-                        j = 160;
-                    } else {
-                        j = 250;
-                    }
-                    rzf rzfVar = new rzf(i13, interpolator, j);
-                    rzfVar.a.d(0.0f);
-                    ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(rzfVar.a.a());
-                    dx5 f3 = d0gVar.f(i13);
-                    dx5 f4 = g0gVar3.a.f(i13);
-                    int min = Math.min(f3.a, f4.a);
-                    int i14 = f3.b;
-                    int i15 = f4.b;
-                    int min2 = Math.min(i14, i15);
-                    int i16 = f3.c;
-                    int i17 = f4.c;
-                    int min3 = Math.min(i16, i17);
-                    int i18 = f3.d;
-                    int i19 = f4.d;
-                    ck9 ck9Var = new ck9(dx5.b(min, min2, min3, Math.min(i18, i19)), dx5.b(Math.max(f3.a, f4.a), Math.max(i14, i15), Math.max(i16, i17), Math.max(i18, i19)), false, (byte) 15);
-                    nzf.f(view, rzfVar, h, false);
-                    duration.addUpdateListener(new lzf(rzfVar, h, g0gVar3, i13, view));
-                    duration.addListener(new e98((Object) rzfVar, view, (byte) 28));
-                    te1 te1Var = new te1(view, rzfVar, ck9Var, duration, (byte) 1);
-                    if (view != null) {
-                        k28 k28Var = new k28(view, te1Var);
-                        view.getViewTreeObserver().addOnPreDrawListener(k28Var);
-                        view.addOnAttachStateChangeListener(k28Var);
-                    } else {
-                        i1g.h("view == null");
-                    }
-                    this.b = h;
-                    if (view.getTag(2131296689) == null) {
-                        return view.onApplyWindowInsets(windowInsets);
-                    }
-                }
-            }
+            z = false;
         }
-        return windowInsets;
+        LinearLayout linearLayout = new LinearLayout(getContext());
+        linearLayout.setOrientation(1);
+        String str = d5dVar.site_name;
+        ule uleVar = this.a;
+        if (str != null) {
+            TextView textView = new TextView(getContext());
+            textView.setTypeface(nm.o());
+            textView.setText(d5dVar.site_name);
+            textView.setTextSize(1, 14.0f);
+            ane.X(textView, yle.Rl, uleVar);
+            textView.setSingleLine(true);
+            textView.setEllipsize(TextUtils.TruncateAt.END);
+            linearLayout.addView(textView, euh.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
+        }
+        if (d5dVar.title != null) {
+            TextView textView2 = new TextView(getContext());
+            textView2.setTypeface(nm.o());
+            textView2.setText(d5dVar.title);
+            textView2.setTextSize(1, 14.0f);
+            ane.X(textView2, yle.d5, uleVar);
+            textView2.setSingleLine(true);
+            textView2.setEllipsize(TextUtils.TruncateAt.END);
+            linearLayout.addView(textView2, euh.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
+        }
+        if (d5dVar.description != null) {
+            TextView textView3 = new TextView(getContext());
+            textView3.setText(d5dVar.description);
+            textView3.setTextSize(1, 13.0f);
+            ane.X(textView3, yle.d5, uleVar);
+            textView3.setMaxLines(4);
+            textView3.setEllipsize(TextUtils.TruncateAt.END);
+            linearLayout.addView(textView3, euh.o(-1, -2));
+        }
+        if (z) {
+            f2 = 56.0f;
+        } else {
+            f2 = 0.0f;
+        }
+        addView(linearLayout, euh.d(-1, -2.0f, 51, 0.0f, 0.0f, f2, 0.0f));
+        if (z) {
+            cg0 cg0Var = new cg0(getContext());
+            cg0Var.setRoundRadius(nm.M(6.0f));
+            int M = nm.M(6.0f);
+            int i = yle.d5;
+            ShapeDrawable Z = yle.Z(M, yle.q1(0.08f, yle.u0(i, uleVar)));
+            wme K = ane.K(0.08f, i);
+            cg0Var.setBackground(Z);
+            ane.j(cg0Var, Z, K, null, uleVar);
+            addView(cg0Var, euh.d(48, 48.0f, 53, 0.0f, 5.0f, 0.0f, 1.0f));
+            TLRPC.PhotoSize y = pg4.y(d5dVar.photo.sizes, 40, false, null, false);
+            cg0Var.h(1, 0L, au5.f(pg4.y(d5dVar.photo.sizes, nm.M(36.0f), false, y, true), d5dVar.photo), au5.f(y, d5dVar.photo), d5dVar, "48_48", "48_48_b", null);
+        }
+        setPadding(nm.M(10.0f), nm.M(2.0f), nm.M(7.0f), nm.M(6.0f));
     }
 }

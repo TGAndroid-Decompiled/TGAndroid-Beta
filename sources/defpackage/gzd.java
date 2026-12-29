@@ -5,27 +5,25 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class gzd extends TLMethod {
-    public p5c peer;
+    public int msg_id;
+    public byte[] option;
+    public g8c peer;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (-264117680 != i) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
-        }
-        return (kwb) TLObject.TLdeserialize("chatOnlines", tLObject, inputSerializedData, i, z);
+        return y1d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.getOnlines";
+        return "messages.deletePollAnswer";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1848369232);
+        outputSerializedData.writeInt32(-1400568411);
         this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.msg_id);
+        outputSerializedData.writeByteArray(this.option);
     }
 }

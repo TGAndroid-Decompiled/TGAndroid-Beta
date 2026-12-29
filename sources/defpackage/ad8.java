@@ -1,34 +1,71 @@
 package defpackage;
 
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnection;
-import org.webrtc.SdpObserver;
-import org.webrtc.SessionDescription;
-public final class ad8 implements NativeLifecycleLock.NativeRunnable {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import org.telegram.ui.m;
+public final class ad8 extends AnimatorListenerAdapter {
     public final byte a;
-    public final PeerConnection b;
-    public final SdpObserver c;
-    public final SessionDescription d;
+    public final boolean b;
+    public final m c;
 
-    public ad8(PeerConnection peerConnection, SdpObserver sdpObserver, SessionDescription sessionDescription, byte b) {
+    public ad8(m mVar, boolean z, byte b) {
         this.a = b;
-        this.b = peerConnection;
-        this.c = sdpObserver;
-        this.d = sessionDescription;
+        this.c = mVar;
+        this.b = z;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationCancel(Animator animator) {
         byte b = this.a;
-        SessionDescription sessionDescription = this.d;
-        SdpObserver sdpObserver = this.c;
-        PeerConnection peerConnection = this.b;
+        m mVar = this.c;
         switch (b) {
             case 0:
-                peerConnection.lambda$setLocalDescription$7(sdpObserver, sessionDescription);
+                AnimatorSet animatorSet = mVar.w;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    mVar.w = null;
+                    return;
+                }
                 return;
             default:
-                peerConnection.lambda$setRemoteDescription$8(sdpObserver, sessionDescription);
+                AnimatorSet animatorSet2 = mVar.w;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    mVar.w = null;
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        boolean z = this.b;
+        m mVar = this.c;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = mVar.w;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    if (!z) {
+                        mVar.r.setVisibility(4);
+                        return;
+                    } else {
+                        mVar.n.getContentView().setVisibility(4);
+                        return;
+                    }
+                }
+                return;
+            default:
+                AnimatorSet animatorSet2 = mVar.w;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    if (!z) {
+                        mVar.s.setVisibility(4);
+                        return;
+                    } else {
+                        mVar.Y.setVisibility(4);
+                        return;
+                    }
+                }
                 return;
         }
     }

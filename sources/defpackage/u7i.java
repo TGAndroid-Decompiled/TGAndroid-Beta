@@ -1,34 +1,26 @@
 package defpackage;
-public final class u7i extends vgi {
-    private static final u7i zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
+public abstract class u7i {
+    public static s4i a;
 
-    static {
-        ?? vgiVar = new vgi();
-        zzb = vgiVar;
-        vgi.e(u7i.class, vgiVar);
+    public static synchronized a7i a(e6i e6iVar) {
+        a7i a7iVar;
+        synchronized (u7i.class) {
+            s4i s4iVar = a;
+            if (s4iVar == null) {
+                s4iVar = new s4i((byte) 1);
+                a = s4iVar;
+            }
+            a7iVar = (a7i) s4iVar.c(e6iVar);
+        }
+        return a7iVar;
     }
 
-    @Override
-    public final Object h(int i, vgi vgiVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new ugi(zzb);
-                }
-                return new vgi();
+    public static void b(int i, Object[] objArr) {
+        for (int i2 = 0; i2 < i; i2++) {
+            if (objArr[i2] == null) {
+                i3g.j(mob.j(i2, "at index "));
+                return;
             }
-            return new sii(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002᠌\u0001", new Object[]{"zzd", "zze", egi.r, "zzf", k4i.r});
         }
-        return (byte) 1;
     }
 }

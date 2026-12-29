@@ -1,28 +1,53 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-public class k2c extends h2c {
-    public int msg_id;
-    public p5c peer;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_ephemeral;
+public abstract class k2c extends TLObject {
+    public int anchor_msg_id;
+    public long chat_instance;
+    public int date;
+    public ArrayList<TLRPC.MessageEntity> entities;
+    public int flags;
+    public ukc from_id;
+    public int id;
+    public boolean invert_media;
+    public TLRPC.MessageMedia media;
+    public String message;
+    public boolean noforwards;
+    public boolean out;
+    public ukc peer_id;
+    public long receiver_id;
+    public TLRPC.ReplyMarkup reply_markup;
+    public TLRPC.MessageReplyHeader reply_to;
+    public qoc rich_message;
+    public int top_msg_id;
+    public boolean transcribed;
+    public ArrayList<qvc> transcription_timestamps;
+    public long via_bot_id;
+    public boolean welcome;
 
-    @Override
-    public final String getName() {
-        return "inputChannelFromMessage";
-    }
-
-    @Override
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.peer = p5c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.msg_id = inputSerializedData.readInt32(z);
-        this.channel_id = inputSerializedData.readInt64(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1536380829);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.msg_id);
-        outputSerializedData.writeInt64(this.channel_id);
+    public static k2c TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tL_ephemeralMessage_layer229_old;
+        switch (i) {
+            case -1896618863:
+                tL_ephemeralMessage_layer229_old = new TL_ephemeral.TL_ephemeralMessage_layer229_old();
+                break;
+            case -641278950:
+                tL_ephemeralMessage_layer229_old = new TLObject();
+                break;
+            case -584597783:
+                tL_ephemeralMessage_layer229_old = new TLObject();
+                break;
+            case -73705384:
+                tL_ephemeralMessage_layer229_old = new TLObject();
+                break;
+            default:
+                tL_ephemeralMessage_layer229_old = null;
+                break;
+        }
+        return (k2c) TLObject.TLdeserialize("EphemeralMessage", tL_ephemeralMessage_layer229_old, inputSerializedData, i, z);
     }
 }

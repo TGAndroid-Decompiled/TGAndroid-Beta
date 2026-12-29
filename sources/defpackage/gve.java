@@ -1,46 +1,36 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class gve extends Drawable {
-    public final Paint a = new Paint(1);
-    public final RectF b = new RectF();
-    public final int c;
-    public final nve d;
+import androidx.appcompat.widget.Toolbar;
+public final class gve implements Runnable {
+    public final byte a;
+    public final Toolbar b;
 
-    public gve(nve nveVar, int i) {
-        this.d = nveVar;
-        this.c = i;
+    public gve(Toolbar toolbar, byte b) {
+        this.a = b;
+        this.b = toolbar;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        RectF rectF = this.b;
-        rectF.set(bounds);
-        float f = this.c;
-        rectF.inset(f, f);
-        float height = rectF.height() / 2.0f;
-        int u0 = aje.u0(aje.I5, this.d.e);
-        Paint paint = this.a;
-        paint.setColor(u0);
-        canvas.drawRoundRect(rectF, height, height, paint);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void run() {
+        t97 t97Var;
+        byte b = this.a;
+        Toolbar toolbar = this.b;
+        switch (b) {
+            case 0:
+                ive iveVar = toolbar.i0;
+                if (iveVar == null) {
+                    t97Var = null;
+                } else {
+                    t97Var = iveVar.b;
+                }
+                if (t97Var != null) {
+                    t97Var.collapseActionView();
+                    return;
+                }
+                return;
+            default:
+                toolbar.m();
+                return;
+        }
     }
 }

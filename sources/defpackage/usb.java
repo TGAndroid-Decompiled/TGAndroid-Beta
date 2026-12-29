@@ -1,28 +1,32 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
-public final class usb extends esb {
-    public ArrayList<String> new_value;
-    public ArrayList<String> prev_value;
+import org.telegram.tgnet.TLObject;
+public class usb extends tsb {
+    int flags;
 
     @Override
     public final String getName() {
-        return "channelAdminLogEventActionChangeUsernames";
+        return "botCommand";
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.prev_value = Vector.deserializeString(inputSerializedData, z);
-        this.new_value = Vector.deserializeString(inputSerializedData, z);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.ephemeral = TLObject.hasFlag(readInt32, 1);
+        this.command = inputSerializedData.readString(z);
+        this.description = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-263212119);
-        Vector.serializeString(outputSerializedData, this.prev_value);
-        Vector.serializeString(outputSerializedData, this.new_value);
+        outputSerializedData.writeInt32(-1739401518);
+        int flag = TLObject.setFlag(this.flags, 1, this.ephemeral);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeString(this.command);
+        outputSerializedData.writeString(this.description);
     }
 }

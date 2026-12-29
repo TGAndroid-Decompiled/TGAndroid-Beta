@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class llh {
-    public static final java.lang.Object a(defpackage.jme r4, defpackage.x93 r5, java.lang.Throwable r6, defpackage.uy2 r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.llh.a(jme, x93, java.lang.Throwable, uy2):java.lang.Object");
+public final class llh implements s08 {
+    public static final llh a = new Object();
+
+    static {
+        zkg.l(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, new cpg(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

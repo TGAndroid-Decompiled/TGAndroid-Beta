@@ -2,7 +2,7 @@ package defpackage;
 
 import org.webrtc.NativeLifecycleLock;
 import org.webrtc.PeerConnectionFactory;
-public final class ln0 implements mn0, we6, c47, nv2, NativeLifecycleLock.NativePointerCallable {
+public final class ln0 implements mn0, af6, k57, ov2, NativeLifecycleLock.NativePointerCallable {
     public final byte a;
     public final int b;
     public final int c;
@@ -17,17 +17,17 @@ public final class ln0 implements mn0, we6, c47, nv2, NativeLifecycleLock.Native
     public final void accept(Object obj) {
         switch (this.a) {
             case 4:
-                ((ap8) obj).J(this.b, this.c);
+                ((sq8) obj).J(this.b, this.c);
                 return;
             default:
-                ((ap8) obj).s0(this.b, this.c);
+                ((sq8) obj).s0(this.b, this.c);
                 return;
         }
     }
 
     @Override
-    public final void c(b37 b37Var, int i) {
-        b37Var.c(i, this.b, this.c);
+    public final void c(i47 i47Var, int i) {
+        i47Var.c(i, this.b, this.c);
     }
 
     @Override
@@ -38,7 +38,7 @@ public final class ln0 implements mn0, we6, c47, nv2, NativeLifecycleLock.Native
     }
 
     @Override
-    public final int e(wie wieVar, boolean z) {
+    public final int e(ule uleVar, boolean z) {
         if (z) {
             return this.b;
         }
@@ -49,10 +49,10 @@ public final class ln0 implements mn0, we6, c47, nv2, NativeLifecycleLock.Native
     public final void invoke(Object obj) {
         switch (this.a) {
             case 1:
-                ((no8) obj).N(this.b, this.c);
+                ((fq8) obj).N(this.b, this.c);
                 return;
             default:
-                ((no8) obj).N(this.b, this.c);
+                ((fq8) obj).N(this.b, this.c);
                 return;
         }
     }

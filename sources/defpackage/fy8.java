@@ -1,51 +1,39 @@
 package defpackage;
 
-import android.graphics.RectF;
-import j$.util.function.Consumer$CC;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.function.Consumer;
-import org.telegram.ui.ProfileActivity;
-public final class fy8 implements Consumer {
-    public final byte a;
-    public final Object b;
+import android.animation.ValueAnimator;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+public final class fy8 extends GestureDetector.SimpleOnGestureListener {
+    public boolean a;
+    public boolean b;
+    public final flf c;
 
-    public fy8(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public fy8(flf flfVar) {
+        this.c = flfVar;
     }
 
     @Override
-    public final void accept(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                ProfileActivity profileActivity = (ProfileActivity) obj2;
-                RectF rectF = ProfileActivity.o7;
-                HashSet hashSet = profileActivity.w5;
-                ArrayList arrayList = new ArrayList((HashSet) obj);
-                int i = 0;
-                while (i < arrayList.size()) {
-                    if (profileActivity.getMessagesController().m4.g(profileActivity.i1, ((Integer) arrayList.get(i)).intValue()) == null) {
-                        arrayList.remove(i);
-                        i--;
-                    }
-                    i++;
-                }
-                hashSet.clear();
-                hashSet.addAll(arrayList);
-                profileActivity.y4(true);
-                return;
-            default:
-                nm.h3(new r0b((sdb) obj2, (List) obj, (byte) 22));
-                return;
-        }
+    public final boolean onDown(MotionEvent motionEvent) {
+        this.a = true;
+        return super.onDown(motionEvent);
     }
 
-    public final Consumer andThen(Consumer consumer) {
-        byte b = this.a;
-        return Consumer$CC.$default$andThen(this, consumer);
+    @Override
+    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        float x = motionEvent.getX() - motionEvent2.getX();
+        float y = motionEvent.getY() - motionEvent2.getY();
+        if (Math.abs(x) > nm.d1(true, 0.4f) && Math.abs(x) / 3.0f > y && this.a && !this.b) {
+            this.a = false;
+            su suVar = new su(this, x, (byte) 4);
+            flf flfVar = this.c;
+            ValueAnimator valueAnimator = flfVar.b0;
+            if (valueAnimator != null) {
+                this.b = true;
+                nm.i3(suVar, (valueAnimator.getDuration() - flfVar.b0.getCurrentPlayTime()) + 50);
+            } else {
+                suVar.run();
+            }
+        }
+        return super.onScroll(motionEvent, motionEvent2, f, f2);
     }
 }

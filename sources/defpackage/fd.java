@@ -8,10 +8,10 @@ import android.graphics.Paint;
 import android.graphics.RuntimeShader;
 import android.graphics.Shader;
 import android.os.Build;
-public abstract class fd implements jtf {
+public abstract class fd implements exf {
     public final Paint a;
     public final RuntimeShader b;
-    public final wka c;
+    public final rma c;
     public final float[] d;
     public final Matrix e;
     public final Matrix f;
@@ -20,7 +20,7 @@ public abstract class fd implements jtf {
     public fd(String str) {
         Paint paint = new Paint();
         this.a = paint;
-        this.c = new wka(Shader.TileMode.REPEAT);
+        this.c = new rma(Shader.TileMode.REPEAT);
         this.d = new float[4];
         this.e = new Matrix();
         this.f = new Matrix();
@@ -29,59 +29,59 @@ public abstract class fd implements jtf {
         paint.setShader(b);
     }
 
-    public final void a(Canvas canvas, xsf xsfVar) {
-        int i = xsfVar.a;
+    public final void a(Canvas canvas, rwf rwfVar) {
+        int i = rwfVar.a;
         Paint paint = this.a;
         if (i >= 255) {
             paint.setXfermode(ld.a);
             paint.setAlpha(255);
         } else {
             paint.setXfermode(null);
-            paint.setAlpha(xsfVar.a);
+            paint.setAlpha(rwfVar.a);
         }
-        canvas.drawRect(xsfVar.b, paint);
+        canvas.drawRect(rwfVar.b, paint);
     }
 
-    public final boolean b(xsf xsfVar) {
+    public final boolean b(rwf rwfVar) {
         boolean z = this.h;
         Matrix matrix = this.f;
-        if (z && matrix.equals(xsfVar.c)) {
+        if (z && matrix.equals(rwfVar.c)) {
             return false;
         }
         this.h = true;
-        matrix.set(xsfVar.c);
+        matrix.set(rwfVar.c);
         return true;
     }
 
-    public final void c(String str, wka wkaVar, Bitmap bitmap, Matrix matrix, boolean z) {
-        if (!wkaVar.c(bitmap) && !z) {
+    public final void c(String str, rma rmaVar, Bitmap bitmap, Matrix matrix, boolean z) {
+        if (!rmaVar.c(bitmap) && !z) {
             return;
         }
-        wkaVar.d.setLocalMatrix(matrix);
-        this.b.setInputBuffer(str, wkaVar.d);
+        rmaVar.d.setLocalMatrix(matrix);
+        this.b.setInputBuffer(str, rmaVar.d);
     }
 
-    public final void d(xsf xsfVar) {
-        Bitmap bitmap = xsfVar.k;
-        Matrix matrix = xsfVar.d;
-        wka wkaVar = this.c;
-        boolean c = wkaVar.c(bitmap);
+    public final void d(rwf rwfVar) {
+        Bitmap bitmap = rwfVar.k;
+        Matrix matrix = rwfVar.d;
+        rma rmaVar = this.c;
+        boolean c = rmaVar.c(bitmap);
         Matrix matrix2 = this.e;
         if (!c && matrix2.equals(matrix)) {
             return;
         }
         matrix2.set(matrix);
-        wkaVar.d.setLocalMatrix(matrix);
+        rmaVar.d.setLocalMatrix(matrix);
         float[] fArr = this.d;
-        wka.d(matrix, fArr);
+        rma.d(matrix, fArr);
         boolean z = false;
         int i = 1;
-        if (wka.a(fArr[0]) && wka.a(fArr[1])) {
+        if (rma.a(fArr[0]) && rma.a(fArr[1])) {
             z = true;
         }
-        if (wkaVar.c != z) {
-            wkaVar.c = z;
-            BitmapShader bitmapShader = wkaVar.d;
+        if (rmaVar.c != z) {
+            rmaVar.c = z;
+            BitmapShader bitmapShader = rmaVar.d;
             if (bitmapShader != null && Build.VERSION.SDK_INT >= 33) {
                 if (!z) {
                     i = 2;
@@ -89,6 +89,6 @@ public abstract class fd implements jtf {
                 bitmapShader.setFilterMode(i);
             }
         }
-        this.b.setInputBuffer("shaderPattern", wkaVar.d);
+        this.b.setInputBuffer("shaderPattern", rmaVar.d);
     }
 }

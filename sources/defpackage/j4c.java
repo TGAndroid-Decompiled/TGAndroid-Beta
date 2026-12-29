@@ -2,20 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class j4c extends h4c {
+public final class j4c extends i4c {
+    public String tone;
+
     @Override
     public final String getName() {
-        return "inputGroupCallInviteMessage";
+        return "inputAiComposeToneDefault";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.msg_id = inputSerializedData.readInt32(z);
+        this.tone = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1945083841);
-        outputSerializedData.writeInt32(this.msg_id);
+        outputSerializedData.writeInt32(535407039);
+        outputSerializedData.writeString(this.tone);
     }
 }

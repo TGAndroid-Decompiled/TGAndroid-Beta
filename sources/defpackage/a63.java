@@ -1,72 +1,99 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-public final class a63 implements Drawable.Callback {
-    public final byte a;
-    public final b63 b;
+public final class a63 extends Drawable {
+    public final Drawable a;
+    public final RectF b = new RectF();
+    public final Paint c;
+    public final Paint d;
+    public int e;
+    public final int f;
+    public float g;
+    public boolean h;
+    public float i;
+    public float j;
+    public float k;
+    public ColorFilter l;
 
-    public a63(b63 b63Var, byte b) {
-        this.a = b;
-        this.b = b63Var;
+    public a63(Context context, int i) {
+        Paint paint = new Paint(1);
+        this.c = paint;
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        this.a = context.getDrawable(i);
+        this.f = -1;
+        Paint.Style style = Paint.Style.STROKE;
+        oq1.r(paint, style, 1.7f);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint2.setColor(-16777216);
+        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        paint2.setStyle(style);
+        paint2.setStrokeWidth(nm.O(2.5f));
     }
 
-    @Override
-    public final void invalidateDrawable(Drawable drawable) {
-        byte b = this.a;
-        b63 b63Var = this.b;
-        switch (b) {
-            case 0:
-                if (b63Var.c < 1.0f) {
-                    b63Var.invalidateSelf();
-                    return;
+    public final void a(boolean z, boolean z2) {
+        if (this.h != z) {
+            this.h = z;
+            float f = 0.0f;
+            if (!z2) {
+                if (z) {
+                    f = 1.0f;
                 }
-                return;
-            default:
-                if (b63Var.c > 0.0f) {
-                    b63Var.invalidateSelf();
-                    return;
+                this.g = f;
+            } else {
+                if (!z) {
+                    f = 1.0f;
                 }
-                return;
+                this.g = f;
+            }
+            invalidateSelf();
         }
     }
 
     @Override
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
-        byte b = this.a;
-        b63 b63Var = this.b;
-        switch (b) {
-            case 0:
-                if (b63Var.c < 1.0f) {
-                    b63Var.scheduleSelf(runnable, j);
-                    return;
-                }
-                return;
-            default:
-                if (b63Var.c > 0.0f) {
-                    b63Var.scheduleSelf(runnable, j);
-                    return;
-                }
-                return;
-        }
+    public final void draw(android.graphics.Canvas r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.a63.draw(android.graphics.Canvas):void");
     }
 
     @Override
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-        byte b = this.a;
-        b63 b63Var = this.b;
-        switch (b) {
-            case 0:
-                if (b63Var.c < 1.0f) {
-                    b63Var.unscheduleSelf(runnable);
-                    return;
-                }
-                return;
-            default:
-                if (b63Var.c > 0.0f) {
-                    b63Var.unscheduleSelf(runnable);
-                    return;
-                }
-                return;
+    public final int getIntrinsicHeight() {
+        return this.a.getIntrinsicHeight();
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return this.a.getIntrinsicWidth();
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        super.setBounds(i, i2, i3, i4);
+        this.a.setBounds(i, i2, i3, i4);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        if (this.f >= 0) {
+            return;
         }
+        this.l = colorFilter;
+        this.a.setColorFilter(colorFilter);
+        this.c.setColorFilter(colorFilter);
+        invalidateSelf();
+    }
+
+    @Override
+    public final void setAlpha(int i) {
     }
 }

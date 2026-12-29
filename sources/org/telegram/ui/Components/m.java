@@ -4,7 +4,7 @@ import android.graphics.Rect;
 import android.graphics.RectF;
 import java.util.ArrayList;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class m extends za4 {
+public final class m extends ab4 {
     public final int[] o;
     public final ChatActivityEnterView.RecordCircle p;
 
@@ -64,13 +64,13 @@ public final class m extends za4 {
         ChatActivityEnterView chatActivityEnterView = ChatActivityEnterView.this;
         if (i == 1) {
             v4Var.h(chatActivityEnterView.K4);
-            v4Var.o(ki6.M0(2131745196, "Send"));
+            v4Var.o(fj6.M0(2131745163, "Send"));
         } else if (i == 2) {
             Rect rect2 = chatActivityEnterView.L4;
             RectF rectF = chatActivityEnterView.J4;
             rect2.set((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
             v4Var.h(chatActivityEnterView.L4);
-            v4Var.o(ki6.M0(2131744294, null));
+            v4Var.o(fj6.M0(2131744261, null));
         } else if (i == 3 && chatActivityEnterView.F2 != null) {
             ChatActivityEnterView.SlideTextView slideTextView = chatActivityEnterView.c2;
             if (slideTextView != null && (rect = slideTextView.L) != null) {
@@ -84,7 +84,7 @@ public final class m extends za4 {
                 rect3.offset(-iArr[0], -iArr[1]);
                 v4Var.h(rect3);
             }
-            v4Var.o(ki6.M0(2131752532, "Cancel"));
+            v4Var.o(fj6.M0(2131752532, "Cancel"));
         }
     }
 }

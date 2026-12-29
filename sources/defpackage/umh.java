@@ -1,42 +1,47 @@
 package defpackage;
+public final class umh extends noh {
+    public final int e;
+    public final int f;
 
-import android.content.Context;
-import android.content.Intent;
-import android.os.Looper;
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-public abstract class umh {
-    public static hf4 a(Context context, GoogleSignInOptions googleSignInOptions) {
-        dvh.h(googleSignInOptions);
-        return new t75(context, s60.a, googleSignInOptions, new s75(new kl2((byte) 14), Looper.getMainLooper()));
+    public umh(byte[] bArr, int i, int i2) {
+        super(bArr);
+        noh.l(i, i + i2, bArr.length);
+        this.e = i;
+        this.f = i2;
     }
 
-    public static Task b(Intent intent) {
-        r85 r85Var;
-        GoogleSignInAccount googleSignInAccount;
-        lj0 lj0Var = t6g.a;
-        Status status = Status.h;
-        if (intent == null) {
-            r85Var = new r85(null, status);
-        } else {
-            Status status2 = (Status) intent.getParcelableExtra("googleSignInStatus");
-            GoogleSignInAccount googleSignInAccount2 = (GoogleSignInAccount) intent.getParcelableExtra("googleSignInAccount");
-            if (googleSignInAccount2 == null) {
-                if (status2 != null) {
-                    status = status2;
-                }
-                r85Var = new r85(null, status);
-            } else {
-                r85Var = new r85(googleSignInAccount2, Status.e);
+    @Override
+    public final byte c(int i) {
+        int i2 = this.f;
+        if (((i2 - (i + 1)) | i) < 0) {
+            if (i < 0) {
+                StringBuilder sb = new StringBuilder(22);
+                sb.append("Index < 0: ");
+                sb.append(i);
+                throw new ArrayIndexOutOfBoundsException(sb.toString());
             }
+            StringBuilder sb2 = new StringBuilder(40);
+            sb2.append("Index > length: ");
+            sb2.append(i);
+            sb2.append(", ");
+            sb2.append(i2);
+            throw new ArrayIndexOutOfBoundsException(sb2.toString());
         }
-        Status status3 = r85Var.a;
-        if (status3.b() && (googleSignInAccount = r85Var.b) != null) {
-            return Tasks.forResult(googleSignInAccount);
-        }
-        return Tasks.forException(bpg.a(status3));
+        return this.b[this.e + i];
+    }
+
+    @Override
+    public final int g() {
+        return this.f;
+    }
+
+    @Override
+    public final byte k(int i) {
+        return this.b[this.e + i];
+    }
+
+    @Override
+    public final int m() {
+        return this.e;
     }
 }

@@ -5,31 +5,32 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class jbe extends TLMethod {
-    public int limit;
-    public r9c location;
-    public int offset;
+    private int flags;
+    public byte[] g_a_hash;
+    public ulc protocol;
+    public int random_id;
+    public sbc user_id;
+    public boolean video;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (568808380 != i) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
-        }
-        return (rid) TLObject.TLdeserialize("upload.webFile", tLObject, inputSerializedData, i, z);
+        return ojd.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "upload.getWebFile";
+        return "phone.requestCall";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(619086221);
-        this.location.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.offset);
-        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(1124046573);
+        int flag = TLObject.setFlag(this.flags, 1, this.video);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.user_id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.random_id);
+        outputSerializedData.writeByteArray(this.g_a_hash);
+        this.protocol.serializeToStream(outputSerializedData);
     }
 }

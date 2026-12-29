@@ -1,25 +1,37 @@
 package defpackage;
-public final class ne7 implements Runnable {
-    public final byte a;
-    public final gj7 b;
-    public final long c;
-    public final int d;
-    public final boolean e;
-    public final int f;
-    public final int h;
 
-    public ne7(gj7 gj7Var, long j, int i, boolean z, int i2, int i3, byte b) {
-        this.a = b;
-        this.b = gj7Var;
-        this.c = j;
-        this.d = i;
-        this.e = z;
-        this.f = i2;
-        this.h = i3;
+import org.telegram.tgnet.TLObject;
+public final class ne7 {
+    public final uk a;
+    public final long b;
+
+    public ne7(uk ukVar, long j) {
+        this.a = ukVar;
+        this.b = j;
     }
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ne7.run():void");
+    public static ne7 a() {
+        return new ne7(uk.h(0L, vk.a), 0L);
+    }
+
+    public static ne7 b(zuc zucVar) {
+        if (zucVar == null) {
+            return a();
+        }
+        return new ne7(uk.m(zucVar.price), zucVar.schedule_date);
+    }
+
+    public final zuc c() {
+        ?? tLObject = new TLObject();
+        uk ukVar = this.a;
+        if (ukVar != null && !ukVar.l()) {
+            tLObject.price = ukVar.q();
+        }
+        long j = this.b;
+        if (j > 0) {
+            tLObject.schedule_date = (int) j;
+            tLObject.flags |= 1;
+        }
+        return tLObject;
     }
 }

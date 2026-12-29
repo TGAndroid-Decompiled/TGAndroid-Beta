@@ -1,17 +1,17 @@
 package defpackage;
-public final class pzg implements mz7 {
-    public static final pzg a = new Object();
-
-    static {
-        fhg.l(fhg.i(qmg.class, new ilg(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
+public abstract class pzg {
+    public static final boolean a(char c, char c2, boolean z) {
+        if (c == c2) {
+            return true;
         }
-        throw new ClassCastException();
+        if (!z) {
+            return false;
+        }
+        char upperCase = Character.toUpperCase(c);
+        char upperCase2 = Character.toUpperCase(c2);
+        if (upperCase == upperCase2 || Character.toLowerCase(upperCase) == Character.toLowerCase(upperCase2)) {
+            return true;
+        }
+        return false;
     }
 }

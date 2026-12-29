@@ -1,16 +1,17 @@
 package defpackage;
+public final class nw7 extends ff9 {
+    public static final nw7 c;
 
-import android.app.Notification;
-public abstract class nw7 {
-    public static Notification.MessagingStyle a(Notification.MessagingStyle messagingStyle, Notification.MessagingStyle.Message message) {
-        return messagingStyle.addMessage(message);
+    static {
+        ?? exc = new Exception();
+        c = exc;
+        exc.setStackTrace(ff9.b);
     }
 
-    public static Notification.MessagingStyle b(CharSequence charSequence) {
-        return new Notification.MessagingStyle(charSequence);
-    }
-
-    public static Notification.MessagingStyle c(Notification.MessagingStyle messagingStyle, CharSequence charSequence) {
-        return messagingStyle.setConversationTitle(charSequence);
+    public static nw7 a() {
+        if (ff9.a) {
+            return new Exception();
+        }
+        return c;
     }
 }

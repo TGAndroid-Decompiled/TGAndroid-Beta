@@ -5,7 +5,7 @@ import android.content.res.Resources;
 import android.graphics.drawable.Drawable;
 import java.util.ArrayList;
 public final class xo extends Drawable.ConstantState {
-    public f9f a;
+    public wcf a;
     public AnimatorSet b;
     public ArrayList c;
     public bu d;

@@ -1,16 +1,39 @@
 package defpackage;
 
-import java.io.IOException;
-public interface e67 {
-    void O(int i, a67 a67Var, eh6 eh6Var, rz6 rz6Var, int i2);
+import android.os.Build;
+import android.text.TextUtils;
+public final class e67 {
+    public h67 a;
 
-    void b(int i, a67 a67Var, rz6 rz6Var);
+    public e67(String str, int i, int i2) {
+        if (str != null) {
+            if (!TextUtils.isEmpty(str)) {
+                if (Build.VERSION.SDK_INT >= 28) {
+                    this.a = new h67(str, i, i2);
+                    return;
+                } else {
+                    this.a = new h67(str, i, i2);
+                    return;
+                }
+            }
+            ej6.j("packageName should be nonempty");
+            throw null;
+        }
+        i3g.j("package shouldn't be null");
+        throw null;
+    }
 
-    void d(int i, a67 a67Var, rz6 rz6Var);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof e67)) {
+            return false;
+        }
+        return this.a.equals(((e67) obj).a);
+    }
 
-    void s(int i, a67 a67Var, eh6 eh6Var, rz6 rz6Var);
-
-    void u(int i, a67 a67Var, eh6 eh6Var, rz6 rz6Var);
-
-    void w(int i, a67 a67Var, eh6 eh6Var, rz6 rz6Var, IOException iOException, boolean z);
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
 }

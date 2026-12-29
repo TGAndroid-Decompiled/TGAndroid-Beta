@@ -1,12 +1,12 @@
 package defpackage;
 public interface vy {
-    void a(bb4 bb4Var);
+    void a(cb4 cb4Var);
 
     void c(int i);
 
-    x0a d(dt4 dt4Var);
+    q2a d(et4 et4Var);
 
     void f(long j);
 
-    boolean g(int i, dt4 dt4Var);
+    boolean g(int i, et4 et4Var);
 }

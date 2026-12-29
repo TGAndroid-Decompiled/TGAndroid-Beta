@@ -1,18 +1,18 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class vig {
-    public static final int a = 0;
+import com.google.android.gms.common.api.Status;
+public final class vig implements do9 {
+    public final byte a;
+    public final Status b;
 
-    static {
-        vig.class.getClassLoader();
+    public vig(Status status, byte b) {
+        this.a = b;
+        this.b = status;
     }
 
-    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() == 0) {
-            return null;
-        }
-        return (Parcelable) creator.createFromParcel(parcel);
+    @Override
+    public final Status a() {
+        byte b = this.a;
+        return this.b;
     }
 }

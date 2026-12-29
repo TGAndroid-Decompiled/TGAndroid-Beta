@@ -6,23 +6,27 @@ import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class kod extends TLMethod {
-    public String phone_code_hash;
-    public String phone_number;
+    public String message;
+    public g8c peer;
+    public v8c photo_id;
+    public foc reason;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override
     public final String getName() {
-        return "auth.cancelCode";
+        return "account.reportProfilePhoto";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(520357240);
-        outputSerializedData.writeString(this.phone_number);
-        outputSerializedData.writeString(this.phone_code_hash);
+        outputSerializedData.writeInt32(-91437323);
+        this.peer.serializeToStream(outputSerializedData);
+        this.photo_id.serializeToStream(outputSerializedData);
+        this.reason.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.message);
     }
 }

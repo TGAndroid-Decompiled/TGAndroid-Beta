@@ -6,7 +6,7 @@ import android.graphics.drawable.Drawable;
 import android.util.AttributeSet;
 import android.view.ViewTreeObserver;
 import android.widget.ListAdapter;
-public final class or extends ne6 implements qr {
+public final class or extends re6 implements qr {
     public CharSequence W;
     public lr X;
     public final Rect Y;
@@ -46,18 +46,18 @@ public final class or extends ne6 implements qr {
         s();
         zqVar.setInputMethodMode(2);
         g();
-        kv3 kv3Var = this.c;
-        kv3Var.setChoiceMode(1);
-        ir.d(kv3Var, i);
-        ir.c(kv3Var, i2);
+        lv3 lv3Var = this.c;
+        lv3Var.setChoiceMode(1);
+        ir.d(lv3Var, i);
+        ir.c(lv3Var, i2);
         rr rrVar = this.a0;
         int selectedItemPosition = rrVar.getSelectedItemPosition();
-        kv3 kv3Var2 = this.c;
-        if (zqVar.isShowing() && kv3Var2 != null) {
-            kv3Var2.setListSelectionHidden(false);
-            kv3Var2.setSelection(selectedItemPosition);
-            if (kv3Var2.getChoiceMode() != 0) {
-                kv3Var2.setItemChecked(selectedItemPosition, true);
+        lv3 lv3Var2 = this.c;
+        if (zqVar.isShowing() && lv3Var2 != null) {
+            lv3Var2.setListSelectionHidden(false);
+            lv3Var2.setSelection(selectedItemPosition);
+            if (lv3Var2.getChoiceMode() != 0) {
+                lv3Var2.setItemChecked(selectedItemPosition, true);
             }
         }
         if (!isShowing && (viewTreeObserver = rrVar.getViewTreeObserver()) != null) {
@@ -82,7 +82,7 @@ public final class or extends ne6 implements qr {
         Rect rect = rrVar.n;
         if (background != null) {
             background.getPadding(rect);
-            if (dgf.a(rrVar)) {
+            if (akf.a(rrVar)) {
                 i = rect.right;
             } else {
                 i = -rect.left;
@@ -108,7 +108,7 @@ public final class or extends ne6 implements qr {
         } else {
             r(i3);
         }
-        if (dgf.a(rrVar)) {
+        if (akf.a(rrVar)) {
             i2 = (((width - paddingRight) - this.e) - this.Z) + i;
         } else {
             i2 = paddingLeft + this.Z + i;

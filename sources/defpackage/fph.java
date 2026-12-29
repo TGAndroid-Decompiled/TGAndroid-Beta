@@ -1,17 +1,6 @@
 package defpackage;
-public final class fph implements mz7 {
-    public static final fph a = new Object();
-
-    static {
-        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public abstract class fph {
+    public static final java.io.Serializable a(defpackage.fr4 r4, defpackage.gr4 r5, defpackage.wy2 r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fph.a(fr4, gr4, wy2):java.io.Serializable");
     }
 }

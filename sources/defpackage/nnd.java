@@ -5,21 +5,21 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class nnd extends TLMethod {
-    public String username;
+    public long hash;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return qzc.TLdeserialize(inputSerializedData, i, z);
+        return z1c.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "account.updateUsername";
+        return "account.getDefaultProfilePhotoEmojis";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1040964988);
-        outputSerializedData.writeString(this.username);
+        outputSerializedData.writeInt32(-495647960);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

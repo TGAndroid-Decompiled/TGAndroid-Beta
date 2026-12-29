@@ -1,215 +1,149 @@
 package defpackage;
 
+import android.os.StatFs;
+import android.text.TextUtils;
 import android.util.LongSparseArray;
-import android.view.View;
-import android.widget.FrameLayout;
-import androidx.recyclerview.widget.RecyclerView;
+import java.io.File;
 import java.util.ArrayList;
-import java.util.Iterator;
-import org.telegram.ui.ActionBar.e;
-public final class x71 implements re, h46, isa, ze9, kc4 {
+import java.util.Collections;
+public final class x71 implements Runnable {
     public final byte a;
-    public final s81 b;
+    public final t81 b;
 
-    public x71(s81 s81Var, byte b) {
+    public x71(t81 t81Var, byte b) {
         this.a = b;
-        this.b = s81Var;
+        this.b = t81Var;
     }
 
     @Override
-    public final void G(int i, float f, float f2, lc4 lc4Var) {
-        byte b = this.a;
-        s81 s81Var = this.b;
-        switch (b) {
-            case 4:
-                s81Var.A0(f);
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                t81 t81Var = this.b;
+                t81Var.resumeDelayedFragmentAnimation();
+                t81Var.O = false;
+                t81Var.I0(true);
+                t81Var.G0();
+                return;
+            case 1:
+                t81 t81Var2 = this.b;
+                t81Var2.getFileLoader().d.c();
+                x81 x81Var = new x81(false);
+                LongSparseArray longSparseArray = new LongSparseArray();
+                t81Var2.s0(pg4.k(4), 6, longSparseArray, x81Var);
+                t81Var2.s0(pg4.k(0), 0, longSparseArray, x81Var);
+                t81Var2.s0(pg4.k(100), 0, longSparseArray, x81Var);
+                t81Var2.s0(pg4.k(2), 1, longSparseArray, x81Var);
+                t81Var2.s0(pg4.k(101), 1, longSparseArray, x81Var);
+                t81Var2.s0(pg4.k(1), 4, longSparseArray, x81Var);
+                t81Var2.s0(pg4.k(6), 6, longSparseArray, x81Var);
+                t81Var2.s0(pg4.k(3), 2, longSparseArray, x81Var);
+                t81Var2.s0(pg4.k(5), 2, longSparseArray, x81Var);
+                ArrayList arrayList = new ArrayList();
+                ArrayList arrayList2 = new ArrayList();
+                ArrayList arrayList3 = new ArrayList();
+                for (int i = 0; i < longSparseArray.size(); i++) {
+                    m81 m81Var = (m81) longSparseArray.valueAt(i);
+                    arrayList.add(m81Var);
+                    if (t81Var2.getMessagesController().f2(((m81) arrayList.get(i)).a) == null) {
+                        long j = m81Var.a;
+                        if (j > 0) {
+                            arrayList2.add(Long.valueOf(j));
+                        } else {
+                            arrayList3.add(Long.valueOf(j));
+                        }
+                    }
+                }
+                Collections.sort(x81Var.d, new ua((byte) 14));
+                Collections.sort(x81Var.e, new ua((byte) 14));
+                Collections.sort(x81Var.f, new ua((byte) 14));
+                Collections.sort(x81Var.g, new ua((byte) 14));
+                Collections.sort(x81Var.h, new ua((byte) 14));
+                t81Var2.getMessagesStorage().a.b(new z71(t81Var2, arrayList2, arrayList3, arrayList, x81Var, (byte) 0));
                 return;
             default:
-                s81Var.H0();
-                s81Var.fragmentView.invalidate();
-                return;
-        }
-    }
-
-    @Override
-    public final void a(int i) {
-        nm.a4(this.b.b);
-    }
-
-    @Override
-    public final void a0(float f, int i) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final int b() {
-        return this.b.V;
-    }
-
-    @Override
-    public final void e(float f, float f2, int i, View view) {
-        ie0 ie0Var;
-        s81 s81Var = this.b;
-        ArrayList arrayList = s81Var.j0;
-        if (s81Var.getParentActivity() != null && i >= 0 && i < arrayList.size()) {
-            n81 n81Var = (n81) arrayList.get(i);
-            int i2 = 0;
-            if (n81Var.a == 11 && (view instanceof ni2)) {
-                int i3 = n81Var.f;
-                if (i3 < 0) {
-                    s81Var.P = !s81Var.P;
-                    s81Var.I0(true);
-                    s81Var.G0();
-                    return;
-                }
-                boolean[] zArr = s81Var.d;
-                if (i3 < 0) {
-                    s81Var.E0(view);
-                    return;
-                }
-                if (zArr[i3]) {
-                    int i4 = 0;
-                    for (int i5 = 0; i5 < 10; i5++) {
-                        if (zArr[i5] && s81Var.D0(i5) > 0) {
-                            i4++;
+                t81 t81Var3 = this.b;
+                t81Var3.f = t81.v0(pg4.k(4), 5);
+                if (!t81.l0) {
+                    t81Var3.n = t81.v0(pg4.k(4), 4);
+                    if (!t81.l0) {
+                        long v0 = t81.v0(pg4.k(0), 0);
+                        t81Var3.y = v0;
+                        t81Var3.y = t81.v0(pg4.k(100), 0) + v0;
+                        if (!t81.l0) {
+                            long v02 = t81.v0(pg4.k(2), 0);
+                            t81Var3.H = v02;
+                            t81Var3.H = t81.v0(pg4.k(101), 0) + v02;
+                            if (!t81.l0) {
+                                t81Var3.I = t81.v0(nm.R0(), 1);
+                                boolean z = z21.a;
+                                if (!t81.l0) {
+                                    long v03 = t81.v0(pg4.k(3), 1);
+                                    t81Var3.r = v03;
+                                    t81Var3.r = t81.v0(pg4.k(5), 1) + v03;
+                                    if (!t81.l0) {
+                                        long v04 = t81.v0(pg4.k(3), 2);
+                                        t81Var3.x = v04;
+                                        t81Var3.x = t81.v0(pg4.k(5), 2) + v04;
+                                        if (!t81.l0) {
+                                            t81Var3.J = t81.v0(new File(pg4.k(4), "acache"), 0);
+                                            if (!t81.l0) {
+                                                t81Var3.h = t81.v0(pg4.k(4), 3);
+                                                if (!t81.l0) {
+                                                    t81Var3.J += t81Var3.h;
+                                                    t81Var3.s = t81.v0(pg4.k(1), 0);
+                                                    t81Var3.w = t81.v0(pg4.k(6), 0);
+                                                    if (!t81.l0) {
+                                                        long j2 = t81Var3.f + t81Var3.n + t81Var3.H + t81Var3.I + t81Var3.s + t81Var3.y + t81Var3.r + t81Var3.x + t81Var3.w + t81Var3.J;
+                                                        t81.n0 = Long.valueOf(j2);
+                                                        t81Var3.K = j2;
+                                                        t81.m0 = System.currentTimeMillis();
+                                                        ArrayList g1 = nm.g1();
+                                                        File file = (File) g1.get(0);
+                                                        file.getAbsolutePath();
+                                                        if (!TextUtils.isEmpty(apa.c0)) {
+                                                            int size = g1.size();
+                                                            for (int i2 = 0; i2 < size; i2++) {
+                                                                File file2 = (File) g1.get(i2);
+                                                                if (file2.getAbsolutePath().startsWith(apa.c0)) {
+                                                                    file = file2;
+                                                                }
+                                                            }
+                                                        }
+                                                        try {
+                                                            StatFs statFs = new StatFs(file.getPath());
+                                                            long blockSizeLong = statFs.getBlockSizeLong();
+                                                            long availableBlocksLong = statFs.getAvailableBlocksLong();
+                                                            t81Var3.L = statFs.getBlockCountLong() * blockSizeLong;
+                                                            t81Var3.M = availableBlocksLong * blockSizeLong;
+                                                        } catch (Exception e) {
+                                                            ug4.g(e, true);
+                                                        }
+                                                        nm.h3(new x71(t81Var3, (byte) 0));
+                                                        ch4 ch4Var = t81Var3.getFileLoader().d;
+                                                        ch4Var.d();
+                                                        ch4Var.a.b(new x71(t81Var3, (byte) 1));
+                                                        return;
+                                                    }
+                                                    return;
+                                                }
+                                                return;
+                                            }
+                                            return;
+                                        }
+                                        return;
+                                    }
+                                    return;
+                                }
+                                return;
+                            }
+                            return;
                         }
-                    }
-                    if (i4 <= 1) {
-                        oy0.APP_ERROR.a();
-                        nm.F3(-3.0f, view, null);
                         return;
                     }
+                    return;
                 }
-                int i6 = n81Var.f;
-                boolean z = !zArr[i6];
-                zArr[i6] = z;
-                ((ni2) view).c(z, true);
-                if (n81Var.i) {
-                    while (true) {
-                        if (i2 >= s81Var.b.getChildCount()) {
-                            break;
-                        }
-                        View childAt = s81Var.b.getChildAt(i2);
-                        if (childAt instanceof ni2) {
-                            s81Var.b.getClass();
-                            int U = RecyclerView.U(childAt);
-                            if (U >= 0 && U < arrayList.size() && ((n81) arrayList.get(U)).f < 0) {
-                                ((ni2) childAt).c(s81Var.w0(), true);
-                                break;
-                            }
-                        }
-                        i2++;
-                    }
-                }
-                s81Var.G0();
-            } else if (n81Var.c >= 0) {
-                k46 k46Var = new k46(s81Var, view.getContext());
-                m8 N = qk.N(s81Var, k46Var, view, f, f2);
-                int i7 = ((n81) arrayList.get(i)).c;
-                k46Var.g0 = i7;
-                FrameLayout frameLayout = k46Var.l0;
-                a8 a8Var = k46Var.c0;
-                kd6 kd6Var = k46Var.a0;
-                j46 j46Var = k46Var.f0;
-                a8 a8Var2 = k46Var.d0;
-                if (i7 == 3) {
-                    a8Var2.setVisibility(0);
-                    a8Var.setVisibility(8);
-                    frameLayout.setVisibility(8);
-                    j46Var.setVisibility(8);
-                    kd6Var.setVisibility(8);
-                } else {
-                    a8Var2.setVisibility(8);
-                    a8Var.setVisibility(0);
-                    frameLayout.setVisibility(0);
-                    j46Var.setVisibility(0);
-                    kd6Var.setVisibility(0);
-                }
-                ArrayList d = k46Var.h0.d(i7);
-                k46Var.j0 = d;
-                boolean isEmpty = d.isEmpty();
-                e eVar = k46Var.k0;
-                if (isEmpty) {
-                    hua huaVar = j46Var.a;
-                    ie0 ie0Var2 = j46Var.b;
-                    huaVar.l(ki6.M0(2131754468, null), false);
-                    j46Var.a.setRightPadding(nm.M(8.0f));
-                    ie0Var2.b(0, eVar.getCurrentAccount(), null);
-                    ie0Var2.b(1, eVar.getCurrentAccount(), null);
-                    ie0Var2.b(2, eVar.getCurrentAccount(), null);
-                    ie0Var2.a(false);
-                } else {
-                    int min = Math.min(3, k46Var.j0.size());
-                    j46Var.a.setRightPadding(nm.M((Math.max(0, min - 1) * 12) + 64));
-                    j46Var.a.l(ki6.G(k46Var.j0.size(), "ExceptionShort", Integer.valueOf(k46Var.j0.size())), false);
-                    int i8 = 0;
-                    while (true) {
-                        ie0Var = j46Var.b;
-                        if (i8 >= min) {
-                            break;
-                        }
-                        ie0Var.b(i8, eVar.getCurrentAccount(), eVar.getMessagesController().f2(((n71) k46Var.j0.get(i8)).a));
-                        i8++;
-                    }
-                    ie0Var.a(false);
-                }
-                k46Var.b0.setVisibility(8);
-                kd6Var.setVisibility(8);
-                k46Var.g();
-                k46Var.setParentWindow(N);
-                k46Var.setCallback(new x71(s81Var, (byte) 1));
-            }
+                return;
         }
-    }
-
-    @Override
-    public final void u(ze zeVar, int i) {
-        s81 s81Var = this.b;
-        w81 w81Var = s81Var.h0;
-        LongSparseArray longSparseArray = w81Var.c;
-        l81 l81Var = new l81(0L);
-        Iterator it = w81Var.j.iterator();
-        while (it.hasNext()) {
-            v81 v81Var = (v81) it.next();
-            l81Var.a(v81Var, v81Var.d);
-            l81 l81Var2 = (l81) longSparseArray.get(v81Var.b);
-            if (l81Var2 != null) {
-                l81Var2.b(v81Var);
-                if (l81Var2.c <= 0) {
-                    longSparseArray.remove(v81Var.b);
-                    w81Var.b.remove(l81Var2);
-                }
-                ArrayList e = w81Var.e(v81Var.d);
-                if (e != null) {
-                    e.remove(v81Var);
-                }
-            }
-        }
-        if (l81Var.c > 0) {
-            s81Var.n0(l81Var, null, null);
-        }
-        s81Var.h0.d();
-        d81 d81Var = s81Var.Q;
-        if (d81Var != null) {
-            d81Var.d();
-            s81Var.Q.f(false);
-        }
-        s81Var.I0(true);
-        s81Var.G0();
-    }
-
-    @Override
-    public final boolean z(View view) {
-        return false;
-    }
-
-    private final void c(float f, int i) {
-    }
-
-    private final void d(float f, int i) {
-    }
-
-    @Override
-    public final void r(View view, float f, float f2) {
     }
 }

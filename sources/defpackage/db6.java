@@ -1,20 +1,11 @@
 package defpackage;
+public final class db6 extends eb6 {
+    public final int g;
+    public final boolean h;
 
-import android.content.Context;
-import org.telegram.ui.Components.Premium.LimitPreviewView;
-public final class db6 extends LimitPreviewView {
-    public final eb6 t0;
-
-    public db6(eb6 eb6Var, Context context, int i, int i2, int i3, float f, wie wieVar) {
-        super(context, i, i2, i3, f, wieVar);
-        this.t0 = eb6Var;
-    }
-
-    @Override
-    public final void invalidate() {
-        if (this.t0.e.Z1) {
-            return;
-        }
-        super.invalidate();
+    public db6(int i, boolean z) {
+        super(-1, -1, -1, null, null);
+        this.g = i;
+        this.h = z;
     }
 }

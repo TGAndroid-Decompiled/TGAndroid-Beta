@@ -24,7 +24,7 @@ public final class xu0 implements DialogInterface.OnCancelListener {
                 ConnectionsManager.getInstance(((bv0) obj).a).cancelRequest(i, true);
                 return;
             case 1:
-                ((mg1) obj).p0(i);
+                ((ng1) obj).p0(i);
                 return;
             case 2:
                 ((kv1) obj).a.getConnectionsManager().cancelRequest(i, true);
@@ -34,30 +34,30 @@ public final class xu0 implements DialogInterface.OnCancelListener {
                 ((ChatActivityEnterView) obj).H3.getConnectionsManager().cancelRequest(i, true);
                 return;
             case 4:
-                ab2 ab2Var = (ab2) obj;
-                ab2Var.S0 = false;
-                ab2Var.b = null;
-                ab2Var.getConnectionsManager().cancelRequest(i, true);
+                bb2 bb2Var = (bb2) obj;
+                bb2Var.S0 = false;
+                bb2Var.b = null;
+                bb2Var.getConnectionsManager().cancelRequest(i, true);
                 return;
             case 5:
-                ConnectionsManager.getInstance(((u44) ((r44) obj).c.b).J.g1).cancelRequest(i, true);
+                ConnectionsManager.getInstance(((v44) ((s44) obj).c.b).J.g1).cancelRequest(i, true);
                 return;
             case 6:
-                ConnectionsManager.getInstance(((mg5) obj).m1.a).cancelRequest(i, true);
+                ConnectionsManager.getInstance(((og5) obj).m1.a).cancelRequest(i, true);
                 return;
             case 7:
-                ((qj6) obj).getConnectionsManager().cancelRequest(i, true);
+                ((lk6) obj).getConnectionsManager().cancelRequest(i, true);
                 return;
             case 8:
-                ((y5a) obj).getConnectionsManager().cancelRequest(i, true);
+                ((t7a) obj).getConnectionsManager().cancelRequest(i, true);
                 return;
             case 9:
-                ((zle) obj).l0(i);
+                ((yoe) obj).l0(i);
                 return;
             default:
-                d7f d7fVar = (d7f) obj;
-                d7fVar.p = false;
-                ConnectionsManager.getInstance(d7fVar.b).cancelRequest(i, true);
+                waf wafVar = (waf) obj;
+                wafVar.p = false;
+                ConnectionsManager.getInstance(wafVar.b).cancelRequest(i, true);
                 return;
         }
     }

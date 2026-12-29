@@ -1,65 +1,47 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class e88 extends c3f {
-    public static final int b = 0;
+import java.io.Serializable;
+public final class e88 implements Serializable {
+    public final Object a;
+    public final Object b;
 
-    static {
-        c3f.h(new c3f());
+    public e88(Object obj, Object obj2) {
+        this.a = obj;
+        this.b = obj2;
     }
 
-    @Override
-    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
-        f88 f88Var = (f88) view;
-        uhc uhcVar = (uhc) d3fVar.H;
-        View.OnClickListener onClickListener = d3fVar.E;
-        wie wieVar = f88Var.d;
-        FrameLayout frameLayout = f88Var.e;
-        cg0 cg0Var = f88Var.f;
-        f88Var.w = uhcVar.id;
-        long j = uhcVar.software_emoji_id;
-        if (j != 0) {
-            cg0Var.setAnimatedEmojiDrawable(cn.m(f88Var.c, j, null, 3));
-            frameLayout.setBackground(null);
-            cg0Var.setColorFilter(null);
-            f88Var.a = false;
-            cg0Var.setScaleX(1.0f);
-            cg0Var.setScaleY(1.0f);
-        } else {
-            int M = nm.M(4.0f);
-            int i = aje.A6;
-            cke.B(frameLayout, aje.Z(M, aje.q1(0.04f, aje.u0(i, wieVar))), cke.K(0.04f, i), wieVar);
-            f88Var.a();
-            cg0Var.setImageResource(2131232047);
-            cg0Var.setScaleX(0.666f);
-            cg0Var.setScaleY(0.666f);
-            cg0Var.setAnimatedEmojiDrawable(null);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        boolean isEmpty = TextUtils.isEmpty(uhcVar.name);
-        TextView textView = f88Var.h;
-        if (isEmpty) {
-            textView.setText(ki6.M0(2131747193, null));
-        } else {
-            textView.setText(uhcVar.name);
+        if (!(obj instanceof e88)) {
+            return false;
         }
-        int i2 = uhcVar.last_usage_date;
-        TextView textView2 = f88Var.n;
-        if (i2 != 0) {
-            textView2.setText(ki6.a0(null, null, 2131747199, ki6.x(i2, false)));
-        } else {
-            textView2.setText(ki6.a0(null, null, 2131747212, ki6.x(uhcVar.date, false)));
+        e88 e88Var = (e88) obj;
+        if (vy5.a(this.a, e88Var.a) && vy5.a(this.b, e88Var.b)) {
+            return true;
         }
-        f88Var.r.setOnClickListener(onClickListener);
-        f88Var.s = z;
-        f88Var.setWillNotDraw(!z);
+        return false;
     }
 
-    @Override
-    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
-        return new f88(i, wieVar, context);
+    public final int hashCode() {
+        int hashCode;
+        int i = 0;
+        Object obj = this.a;
+        if (obj == null) {
+            hashCode = 0;
+        } else {
+            hashCode = obj.hashCode();
+        }
+        int i2 = hashCode * 31;
+        Object obj2 = this.b;
+        if (obj2 != null) {
+            i = obj2.hashCode();
+        }
+        return i2 + i;
+    }
+
+    public final String toString() {
+        return "(" + this.a + ", " + this.b + ')';
     }
 }

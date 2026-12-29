@@ -8,7 +8,7 @@ import android.text.TextUtils;
 import android.view.View;
 import java.util.HashSet;
 import org.telegram.messenger.ImageReceiver;
-public final class td extends View implements tie {
+public final class td extends View implements rle {
     public final ImageReceiver a;
     public final String b;
     public final String c;
@@ -20,10 +20,10 @@ public final class td extends View implements tie {
     public StaticLayout r;
     public float s;
     public float w;
-    public final wie x;
+    public final ule x;
 
-    public td(android.content.Context r9, defpackage.uu6 r10, java.lang.String r11, int r12, defpackage.wie r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.td.<init>(android.content.Context, uu6, java.lang.String, int, wie):void");
+    public td(android.content.Context r9, defpackage.bw6 r10, java.lang.String r11, int r12, defpackage.ule r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.td.<init>(android.content.Context, bw6, java.lang.String, int, ule):void");
     }
 
     @Override
@@ -116,13 +116,13 @@ public final class td extends View implements tie {
     public final void updateColors() {
         TextPaint textPaint = this.n;
         try {
-            int u0 = aje.u0(aje.y8, this.x);
+            int u0 = yle.u0(yle.y8, this.x);
             this.d.setColor(u0);
             textPaint.setColor(u0);
             textPaint.setAlpha(102);
             invalidate();
         } catch (Exception e) {
-            tg4.g(e, true);
+            ug4.g(e, true);
         }
     }
 

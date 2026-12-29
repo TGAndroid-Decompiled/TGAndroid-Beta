@@ -1,29 +1,25 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class l7e extends TLMethod {
-    public h4c call;
-    public ArrayList<Integer> sources = new ArrayList<>();
+    public String slug;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserializeInt(inputSerializedData, i, z);
+        return y1d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "phone.checkGroupCall";
+        return "payments.applyGiftCode";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1248003721);
-        this.call.serializeToStream(outputSerializedData);
-        Vector.serializeInt(outputSerializedData, this.sources);
+        outputSerializedData.writeInt32(-152934316);
+        outputSerializedData.writeString(this.slug);
     }
 }

@@ -1,7 +1,23 @@
 package defpackage;
 
-import android.util.SparseArray;
-public final class fye {
-    public final SparseArray a = new SparseArray();
-    public int b = -1;
+import android.view.View;
+import java.util.ArrayList;
+public final class fye implements ubf {
+    public final byte a;
+
+    @Override
+    public final void a(Object obj) {
+        switch (this.a) {
+            case 0:
+                View view = (View) obj;
+                if (view instanceof pye) {
+                    ((pye) view).a(true);
+                    return;
+                }
+                return;
+            default:
+                ArrayList arrayList = (ArrayList) obj;
+                return;
+        }
+    }
 }

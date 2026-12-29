@@ -1,118 +1,160 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.PointF;
-import android.view.ViewGroup;
-public final class nuf extends n74 {
-    public final hk6 v0;
-    public boolean w0;
-    public int x0;
-    public int y0;
-    public final kuf z0;
+import android.os.SystemClock;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+public final class nuf extends FrameLayout {
+    public final ImageView a;
+    public final zpf b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public int h;
+    public float n;
+    public float r;
+    public boolean s;
+    public ValueAnimator w;
+    public sza x;
 
-    public nuf(Context context, PointF pointF, int i, kuf kufVar, float f, int i2) {
-        super(context, pointF);
-        hk6 hk6Var = new hk6(context, f);
-        this.v0 = hk6Var;
-        hk6Var.setMaxWidth(i2);
-        hk6Var.e(0, this.x0);
-        this.z0 = kufVar;
-        String str = kufVar.c;
-        String a = kufVar.a();
-        hk6Var.d(i, str);
-        hk6Var.setText(a);
-        m();
-        addView(hk6Var, nqh.e(-2, -2, 51));
+    public nuf(Context context) {
+        super(context);
+        this.e = 1.0f;
+        this.h = -1;
         setClipChildren(false);
-        setClipToPadding(false);
-        k();
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        imageView.setImageResource(2131231971);
+        imageView.setScaleX(0.7407407f);
+        imageView.setScaleY(0.7407407f);
+        addView(imageView, euh.c(-1.0f, -1));
+        zpf zpfVar = new zpf(this, context, new zff(this, (byte) 27));
+        this.b = zpfVar;
+        addView(zpfVar, euh.c(-1.0f, -1));
     }
 
-    @Override
-    public final m74 a() {
-        return new muf(this, getContext());
-    }
-
-    public int getColor() {
-        return this.x0;
-    }
-
-    @Override
-    public float getMaxScale() {
-        return 1.5f;
-    }
-
-    @Override
-    public ie9 getSelectionBounds() {
-        ViewGroup viewGroup = (ViewGroup) getParent();
-        if (viewGroup == null) {
-            return new Object();
+    public final void a(float f) {
+        if (this.x == null) {
+            sza szaVar = new sza(new pp4(this.e));
+            this.x = szaVar;
+            tza tzaVar = new tza(f);
+            tzaVar.a(0.55f);
+            tzaVar.b(280.0f);
+            szaVar.m = tzaVar;
+            this.x.f(0.001f);
+            this.x.b(new j30(this, (byte) 19));
         }
-        float scaleX = viewGroup.getScaleX();
-        float scale = getScale();
-        float M = (nm.M(64.0f) / scaleX) + (scale * getMeasuredWidth());
-        float scale2 = getScale();
-        float M2 = (nm.M(64.0f) / scaleX) + (scale2 * getMeasuredHeight());
-        float u = g59.u(M, 2.0f, getPositionX(), scaleX);
-        return new ie9(u, g59.u(M2, 2.0f, getPositionY(), scaleX), ((M * scaleX) + u) - u, M2 * scaleX);
+        this.x.c(f);
+    }
+
+    public final void b() {
+        this.h = -1;
+        if (getParent() != null) {
+            getParent().requestDisallowInterceptTouchEvent(false);
+        }
+        this.f = (float) Math.IEEEremainder((this.f + this.c) - c(), 6.283185307179586d);
+        this.s = true;
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.w = ofFloat;
+        ofFloat.setDuration(350L);
+        this.w.setInterpolator(i63.h);
+        this.w.addUpdateListener(new bo1(this, (float) Math.IEEEremainder(this.d, 6.283185307179586d), (byte) 10));
+        this.w.start();
+        a(1.0f);
+    }
+
+    public final float c() {
+        return ((float) (((SystemClock.uptimeMillis() / 1000.0d) * 0.5961171984672546d) % 6.283185307179586d)) + this.f;
     }
 
     @Override
-    public float getStickyPaddingBottom() {
-        return this.v0.N;
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.b.setPaused(false);
     }
 
     @Override
-    public float getStickyPaddingLeft() {
-        return this.v0.M;
+    public final void onDetachedFromWindow() {
+        this.b.setPaused(true);
+        ValueAnimator valueAnimator = this.w;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        sza szaVar = this.x;
+        if (szaVar != null) {
+            szaVar.d();
+        }
+        super.onDetachedFromWindow();
     }
 
     @Override
-    public float getStickyPaddingRight() {
-        return this.v0.M;
-    }
-
-    @Override
-    public float getStickyPaddingTop() {
-        return this.v0.N;
-    }
-
-    public int getType() {
-        return this.y0;
-    }
-
-    public int getTypesCount() {
-        return this.v0.getTypesCount() - (!this.w0 ? 1 : 0);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        k();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        k();
-    }
-
-    public void setColor(int i) {
-        this.w0 = true;
-        this.x0 = i;
-    }
-
-    @Override
-    public void setIsVideo(boolean z) {
-        this.v0.setIsVideo(true);
-    }
-
-    public void setMaxWidth(int i) {
-        this.v0.setMaxWidth(i);
-    }
-
-    public void setType(int i) {
-        this.y0 = i;
-        this.v0.e(i, this.x0);
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        zpf zpfVar = this.b;
+        int i = 0;
+        if (zpfVar.n && zpfVar.getVisibility() == 0) {
+            int actionMasked = motionEvent.getActionMasked();
+            if (actionMasked != 0) {
+                if (actionMasked != 1) {
+                    if (actionMasked != 2) {
+                        if (actionMasked != 3) {
+                            if (actionMasked != 6) {
+                                if (this.h != -1) {
+                                }
+                            } else if (motionEvent.getPointerId(motionEvent.getActionIndex()) == this.h) {
+                                if (motionEvent.getActionIndex() == 0) {
+                                    i = 1;
+                                }
+                                this.h = motionEvent.getPointerId(i);
+                                this.n = motionEvent.getX(i);
+                                this.r = motionEvent.getY(i);
+                                return true;
+                            }
+                            return true;
+                        }
+                    } else {
+                        int i2 = this.h;
+                        if (i2 != -1) {
+                            int findPointerIndex = motionEvent.findPointerIndex(i2);
+                            if (findPointerIndex < 0) {
+                                b();
+                                return true;
+                            }
+                            float f = 0.013962634f / nm.p;
+                            this.c = sh4.z(motionEvent.getX(findPointerIndex), this.n, f, this.c);
+                            this.d = sh4.z(motionEvent.getY(findPointerIndex), this.r, f, this.d);
+                            this.n = motionEvent.getX(findPointerIndex);
+                            this.r = motionEvent.getY(findPointerIndex);
+                            return true;
+                        }
+                    }
+                }
+                if (this.h != -1) {
+                    b();
+                }
+                return true;
+            }
+            if (!this.s && this.e <= 1.001f) {
+                this.c = c();
+                this.d = 0.0f;
+            }
+            ValueAnimator valueAnimator = this.w;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.w = null;
+            }
+            this.s = false;
+            this.h = motionEvent.getPointerId(0);
+            this.n = motionEvent.getX();
+            this.r = motionEvent.getY();
+            if (getParent() != null) {
+                getParent().requestDisallowInterceptTouchEvent(true);
+            }
+            a(3.0f);
+            return true;
+        }
+        return false;
     }
 }

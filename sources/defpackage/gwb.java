@@ -2,20 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class gwb extends dwb {
+public final class gwb extends mub {
+    public boolean new_value;
+
     @Override
     public final String getName() {
-        return "chatInviteAlready";
+        return "channelAdminLogEventActionToggleForum";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.chat = tub.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.new_value = inputSerializedData.readBool(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1516793212);
-        this.chat.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(46949251);
+        outputSerializedData.writeBool(this.new_value);
     }
 }

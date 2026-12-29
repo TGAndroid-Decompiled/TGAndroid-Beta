@@ -1,275 +1,205 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.util.SparseIntArray;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
+import android.os.Bundle;
+import android.util.Pair;
+import j$.util.Objects;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class j04 extends of9 {
-    public final h8c I;
-    public TLRPC.TL_messages_stickerSet J;
-    public TLRPC.TL_messages_stickerSet K;
-    public String L;
-    public String M;
-    public String[] N;
-    public int O;
-    public final k04 R;
-    public int c;
-    public boolean x;
-    public final HashMap d = new HashMap();
-    public final HashMap e = new HashMap();
-    public final HashMap f = new HashMap();
-    public final ArrayList h = new ArrayList();
-    public final ArrayList n = new ArrayList();
-    public final ArrayList r = new ArrayList();
-    public final ArrayList s = new ArrayList();
-    public final ArrayList w = new ArrayList();
-    public int y = 0;
-    public final SparseIntArray H = new SparseIntArray();
-    public final HashSet P = new HashSet();
-    public final wy3 Q = new wy3(this, (byte) 6);
+import org.telegram.tgnet.Vector;
+import org.telegram.ui.FiltersSetupActivity;
+import org.telegram.ui.LaunchActivity;
+public final class j04 implements RequestDelegate {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public j04(k04 k04Var) {
-        this.R = k04Var;
-        ?? tLObject = new TLObject();
-        this.I = tLObject;
-        tLObject.short_name = "StaticEmoji";
-    }
-
-    public final void D(java.lang.String r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.j04.D(java.lang.String):void");
+    public j04(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final int b() {
-        return this.y;
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        if (this.x && i == this.y - 1) {
-            return 3;
-        }
-        if (this.H.get(i, -1) >= 0) {
-            return 1;
-        }
-        if (i >= 0) {
-            ArrayList arrayList = this.s;
-            if (i < arrayList.size() && arrayList.get(i) == this.R.s.m1) {
-                return 4;
-            }
-            return 2;
-        }
-        return 2;
-    }
-
-    @Override
-    public final void t(kg9 kg9Var, int i) {
-        TLRPC.Document document;
-        long longValue;
-        boolean z;
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         String str;
-        TLRPC.StickerSet stickerSet;
-        k04 k04Var = this.R;
-        v04 v04Var = k04Var.s;
-        int i2 = kg9Var.f;
-        View view = kg9Var.a;
-        if (i2 == 0) {
-            view.setTag(34);
-            view.setLayoutParams(new wf9(-1, (int) v04Var.q1));
-            return;
-        }
-        boolean z2 = false;
-        int i3 = 1;
-        if (i2 == 1) {
-            int i4 = this.H.get(i);
-            if (i4 >= 0) {
-                ArrayList arrayList = this.n;
-                if (i4 < arrayList.size()) {
-                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) arrayList.get(i4);
-                    if (tL_messages_stickerSet != null && (stickerSet = tL_messages_stickerSet.set) != null) {
-                        str = stickerSet.title;
-                    } else {
-                        str = "";
+        int i;
+        switch (this.a) {
+            case 0:
+                nm.h3(new ex2((k04) this.b, (String) this.c, tLObject, (byte) 19));
+                return;
+            case 1:
+                tg tgVar = (tg) this.b;
+                ArrayList arrayList = (ArrayList) this.c;
+                if (tL_error != null) {
+                    str = tL_error.text;
+                    i = tL_error.code;
+                } else {
+                    str = null;
+                    i = 0;
+                }
+                boolean d = mob.d(psb.boolTrue, tLObject);
+                int i2 = -3;
+                if (str == null) {
+                    if (d) {
+                        i2 = -1;
                     }
-                    String str2 = str;
-                    vbb vbbVar = (vbb) view;
-                    if (this.M == null) {
-                        vbbVar.a(0, str2);
-                        return;
+                } else if (str.equals("ACCESS_DENIED")) {
+                    i2 = -2;
+                } else {
+                    if (i == 420) {
+                        try {
+                            i2 = Math.max(0, Integer.parseInt(str.substring(str.lastIndexOf(95) + 1)));
+                        } catch (NumberFormatException unused) {
+                        }
                     }
-                    int indexOf = str2.toLowerCase().indexOf(this.M.toLowerCase());
-                    if (indexOf < 0) {
-                        vbbVar.a(0, str2);
-                        return;
-                    } else {
-                        vbbVar.b(str2, 0, null, indexOf, this.M.length());
-                        return;
+                    if (i < 0 || i >= 500 || str.contains("TIMEOUT") || str.equals("ENGINE_SWITCHED") || str.equals("TL_VERIFICATION_ERROR")) {
+                        i2 = -4;
                     }
                 }
+                ve4.e.postRunnable(new qm7(tgVar, i2, arrayList, (byte) 25), 0L);
                 return;
-            }
-            return;
-        }
-        int i5 = 3;
-        if (i2 == 2) {
-            ArrayList arrayList2 = this.s;
-            if (i >= arrayList2.size()) {
-                document = null;
-            } else {
-                document = (TLRPC.Document) arrayList2.get(i);
-            }
-            zz3 zz3Var = (zz3) view;
-            if (document == v04Var.n1) {
-                zz3Var.setSticker(null);
-                vo2 vo2Var = zz3Var.a;
-                if (vo2Var == null) {
-                    ShapeDrawable Z = aje.Z(nm.M(28.0f), -1);
-                    int i6 = aje.yf;
-                    yje K = cke.K(0.12f, i6);
-                    cke.k(zz3Var, Z, K.a, -1, 2, K.d, v04Var.K0, PorterDuff.Mode.SRC_IN);
-                    Drawable mutate = k04Var.getResources().getDrawable(2131231086).mutate();
-                    cke.x(zz3Var, mutate, i6, v04Var.K0, PorterDuff.Mode.MULTIPLY);
-                    vo2Var = new vo2(Z, mutate);
-                    int M = nm.M(56.0f);
-                    int M2 = nm.M(56.0f);
-                    vo2Var.h = M;
-                    vo2Var.n = M2;
-                    int M3 = nm.M(24.0f);
-                    int M4 = nm.M(24.0f);
-                    vo2Var.e = M3;
-                    vo2Var.f = M4;
-                    vo2Var.r = true;
-                    zz3Var.a = vo2Var;
+            case 2:
+                nm.h3(new c04((dj4) this.b, (ze) this.c, (byte) 29));
+                return;
+            case 3:
+                nm.h3(new nj4((ik4) this.b, (ze) this.c, (byte) 3));
+                return;
+            case 4:
+                nm.h3(new oj4((ck4) this.b, tL_error, (bk4) this.c, (byte) 2));
+                return;
+            case 5:
+                FiltersSetupActivity filtersSetupActivity = (FiltersSetupActivity) this.b;
+                filtersSetupActivity.getClass();
+                nm.h3(new nj4(filtersSetupActivity, (p6e) this.c, (byte) 7));
+                return;
+            case 6:
+                nm.h3(new qp1((js4) this.b, tL_error, tLObject, (ubf) this.c, false, (byte) 18));
+                return;
+            case 7:
+                nm.h3(new nj4((js4) this.b, (Pair) this.c, (byte) 17));
+                return;
+            case 8:
+                nm.h3(new oj4((cz4) this.b, tLObject, (mk7) this.c));
+                return;
+            case 9:
+                nm.h3(new oj4((a45) this.b, (String) this.c, tLObject, (byte) 11));
+                return;
+            case 10:
+                nm.h3(new me5((zf5) this.b, tL_error, tLObject, (String) this.c, (byte) 2));
+                return;
+            case 11:
+                ak5 ak5Var = (ak5) this.b;
+                if (Objects.equals(ak5Var.a.e, (String) this.c)) {
+                    nm.h3(new va5(ak5Var, tLObject, (byte) 9));
+                    return;
                 }
-                zz3Var.setDrawable(vo2Var);
                 return;
-            }
-            ArrayList arrayList3 = this.w;
-            if (i >= arrayList3.size()) {
-                longValue = 0;
-            } else {
-                longValue = ((Long) arrayList3.get(i)).longValue();
-            }
-            if (document != null || longValue != 0) {
-                int i7 = k04Var.a;
-                if (i7 == 0) {
-                    if (document != null) {
-                        zz3Var.setSticker(null);
-                        if (k04Var.a == 1) {
-                            z2 = true;
-                        }
-                        zz3Var.a(document, z2);
-                        return;
-                    }
-                    zz3Var.setSticker(null);
-                    if (k04Var.a == 1) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    if (zz3Var.h != longValue) {
-                        cn cnVar = zz3Var.d;
-                        if (cnVar != null) {
-                            cnVar.o(zz3Var);
-                        }
-                        if (longValue != 0) {
-                            zz3Var.b = true;
-                            zz3Var.h = longValue;
-                            int i8 = zz3Var.c;
-                            if (!z) {
-                                i3 = 16388;
-                            }
-                            if (!crh.e(i3)) {
-                                i5 = 13;
-                            }
-                            cn m = cn.m(i8, longValue, null, i5);
-                            zz3Var.d = m;
-                            if (zz3Var.s) {
-                                m.b(zz3Var);
-                                return;
-                            }
+            case 12:
+                nm.h3(new me5((ik5) this.b, tL_error, tLObject, (utd) this.c, (byte) 5));
+                return;
+            case 13:
+                bz5 bz5Var = (bz5) this.b;
+                String str2 = (String) this.c;
+                if (tLObject instanceof Vector) {
+                    Vector vector = (Vector) tLObject;
+                    if (!vector.objects.isEmpty()) {
+                        gdc gdcVar = (gdc) vector.objects.get(0);
+                        if (gdcVar instanceof hdc) {
+                            nm.h3(new oj4(bz5Var, (hdc) gdcVar, str2, (byte) 29));
                             return;
                         }
-                        zz3Var.b = false;
-                        zz3Var.h = 0L;
-                        zz3Var.d = null;
                         return;
                     }
                     return;
                 }
-                if (i7 == 1) {
-                    z2 = true;
+                return;
+            case 14:
+                String str3 = LaunchActivity.I1;
+                nm.h3(new me5((ze) this.b, tLObject, (v8) this.c, tL_error, (byte) 8));
+                return;
+            case 15:
+                String str4 = LaunchActivity.I1;
+                nm.h3(new hz5((LaunchActivity) this.b, tLObject, (xle) this.c, (byte) 6));
+                return;
+            case 16:
+                nm.h3(new me5((jc6) this.b, (o2c) this.c, tL_error, tLObject, (byte) 10));
+                return;
+            case 17:
+                nm.h3(new hz5((dd6) this.b, tLObject, (String) this.c, (byte) 15));
+                return;
+            case 18:
+                nm.h3(new hz5((bd6) this.b, tLObject, (k2d) this.c, (byte) 18));
+                return;
+            case 19:
+                nm.h3(new me5((bd6) this.b, tLObject, (HashSet) this.c, tL_error));
+                return;
+            case 20:
+                kp6 kp6Var = (kp6) this.b;
+                Bundle bundle = (Bundle) this.c;
+                if (tLObject != null && !(((l8d) tLObject).type instanceof q8d)) {
+                    nm.h3(new hz5(kp6Var, bundle, tLObject, (byte) 27));
+                    return;
+                } else {
+                    nm.h3(new am6(kp6Var, (byte) 2));
+                    return;
                 }
-                zz3Var.a(null, z2);
-                zz3Var.setSticker(document);
-            }
-        } else if (i2 == 3) {
-            g04 g04Var = (g04) view;
-            int i9 = this.O;
-            if (g04Var.b != i9) {
-                g04Var.b = i9;
-                v9a.C(b6f.w0, g04Var.a);
-            }
+            case 21:
+                nm.h3(new me5((pn6) this.b, tLObject, (String) this.c, tL_error));
+                return;
+            case 22:
+                nm.h3(new un6((po6) this.b, tL_error, (smd) this.c, (byte) 2));
+                return;
+            case 23:
+                nm.h3(new un6((jp6) this.b, tLObject, (HashMap) this.c, (byte) 7));
+                return;
+            case 24:
+                nm.h3(new me5((jp6) this.b, tL_error, tLObject, (String) this.c, (byte) 21));
+                return;
+            case 25:
+                ds6 ds6Var = (ds6) this.b;
+                bs6 bs6Var = (bs6) this.c;
+                synchronized (ds6Var) {
+                    if (tLObject instanceof Vector) {
+                        ds6Var.a(((Vector) tLObject).objects);
+                    } else {
+                        ds6Var.k = false;
+                    }
+                    ds6Var.h(bs6Var);
+                }
+                return;
+            case 26:
+                zz6 zz6Var = (zz6) this.b;
+                i5e i5eVar = (i5e) this.c;
+                if (tL_error != null && rh4.r(tL_error.text)) {
+                    zz6Var.getFileRefController().u(new Object[]{i5eVar}, "gif");
+                    return;
+                }
+                return;
+            case 27:
+                nm.h3(new un6((zz6) this.b, tLObject, (TLRPC.Document) this.c, (byte) 13));
+                return;
+            case 28:
+                zz6 zz6Var2 = (zz6) this.b;
+                j35 j35Var = (j35) this.c;
+                int currentTimeMillis = (int) (System.currentTimeMillis() / 1000);
+                if (tLObject instanceof fsb) {
+                    zz6Var2.y1(null, 0L, currentTimeMillis, false);
+                } else if (tLObject instanceof esb) {
+                    esb esbVar = (esb) tLObject;
+                    zz6Var2.y1(esbVar, esbVar.hash, currentTimeMillis, false);
+                }
+                if (j35Var != null) {
+                    nm.h3(j35Var);
+                    return;
+                }
+                return;
+            default:
+                nm.h3(new un6((d97) this.b, (String) this.c, tLObject, (byte) 21));
+                return;
         }
-    }
-
-    @Override
-    public final kg9 x(ViewGroup viewGroup, int i) {
-        t04 t04Var;
-        boolean z;
-        int i2;
-        k04 k04Var = this.R;
-        v04 v04Var = k04Var.s;
-        if (i == 0) {
-            t04Var = new View(k04Var.getContext());
-        } else if (i == 1) {
-            Context context = k04Var.getContext();
-            int i3 = v04.B1;
-            t04Var = new vbb(context, true, false, v04Var.K0, false);
-        } else if (i == 3) {
-            Context context2 = k04Var.getContext();
-            if (k04Var.a == 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            ?? frameLayout = new FrameLayout(context2);
-            frameLayout.b = -1;
-            cg0 cg0Var = new cg0(context2);
-            frameLayout.a = cg0Var;
-            frameLayout.addView(cg0Var, nqh.e(36, 36, 17));
-            TextView textView = new TextView(context2);
-            textView.setTextSize(1, 14.0f);
-            textView.setTextColor(-8553090);
-            if (z) {
-                i2 = 2131747782;
-            } else {
-                i2 = 2131747718;
-            }
-            textView.setText(ki6.M0(i2, null));
-            frameLayout.addView(textView, nqh.d(-2, -2.0f, 17, 0.0f, 34.0f, 0.0f, 0.0f));
-            t04Var = frameLayout;
-        } else if (i == 4) {
-            t04 t04Var2 = new t04(v04Var, k04Var.getContext());
-            v04Var.A1.add(t04Var2);
-            t04Var2.e = new sz3(v04Var, (byte) 2);
-            t04Var = t04Var2;
-        } else {
-            t04Var = new zz3(k04Var.getContext(), k04Var.b);
-        }
-        return new kg9(t04Var);
     }
 }

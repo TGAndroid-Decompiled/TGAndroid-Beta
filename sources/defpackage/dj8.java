@@ -1,76 +1,64 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import android.view.ViewPropertyAnimator;
-import org.telegram.ui.PhotoViewer;
-public final class dj8 implements rg8 {
-    public final PhotoViewer a;
+import android.view.KeyEvent;
+import android.view.View;
+public final class dj8 implements re, ok, sg9, k8 {
+    public final byte a;
+    public final kj8 b;
 
-    public dj8(PhotoViewer photoViewer) {
-        this.a = photoViewer;
+    public dj8(kj8 kj8Var, byte b) {
+        this.a = b;
+        this.b = kj8Var;
     }
 
-    public final void a() {
-        boolean z;
-        int i;
-        zfb zfbVar;
-        Drawable[] drawableArr = PhotoViewer.i9;
-        PhotoViewer photoViewer = this.a;
-        if (photoViewer.s7 == null) {
-            return;
+    @Override
+    public final void C(int i, int i2, boolean z) {
+        byte b = this.a;
+        kj8 kj8Var = this.b;
+        switch (b) {
+            case 1:
+                kj8Var.r0(i, z);
+                return;
+            default:
+                kj8Var.r0(i, z);
+                return;
         }
-        ecf ecfVar = photoViewer.o7;
-        boolean z2 = false;
-        if (ecfVar != null && (zfbVar = ecfVar.b) != null && zfbVar.f != null) {
-            z = true;
+    }
+
+    @Override
+    public final boolean f(int i, View view) {
+        kj8 kj8Var = this.b;
+        if (kj8Var.c0) {
+            kj8Var.n0(view, kj8Var.N.e.get(i));
+            return true;
+        } else if (view instanceof ei8) {
+            gi9 gi9Var = kj8Var.Z;
+            boolean z = !((ei8) view).d();
+            kj8Var.b0 = z;
+            gi9Var.d(i, view, z);
+            return false;
         } else {
-            z = false;
+            return false;
         }
-        if (z && ecfVar.d) {
-            z2 = true;
+    }
+
+    @Override
+    public final void n(KeyEvent keyEvent) {
+        kj8 kj8Var;
+        m8 m8Var;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (m8Var = (kj8Var = this.b).q0) != null && m8Var.isShowing()) {
+            kj8Var.q0.d(true);
         }
-        photoViewer.s0.Q(126, z);
-        photoViewer.t7.a(z2, true);
-        a8 a8Var = photoViewer.s7;
-        if (z2) {
-            i = 2131743035;
+    }
+
+    @Override
+    public final void u(ze zeVar, int i) {
+        kj8 kj8Var = this.b;
+        jj8 jj8Var = kj8Var.x0;
+        if (jj8Var != null) {
+            jj8Var.b();
         } else {
-            i = 2131743036;
+            kj8Var.k0();
         }
-        a8Var.setSubtext(ki6.M0(i, null));
-    }
-
-    public final void b(boolean z) {
-        float f;
-        boolean z2 = !z;
-        Drawable[] drawableArr = PhotoViewer.i9;
-        PhotoViewer photoViewer = this.a;
-        if (photoViewer.Z0.isClickable() != z2) {
-            photoViewer.Z0.setClickable(z2);
-            photoViewer.Z0.setVisibility(0);
-            photoViewer.Z0.clearAnimation();
-            ViewPropertyAnimator animate = photoViewer.Z0.animate();
-            if (!z) {
-                f = 1.0f;
-            } else {
-                f = 0.0f;
-            }
-            animate.alpha(f).setInterpolator(h63.f).setDuration(150L).withEndAction(new dc8(photoViewer, z2, (byte) 1));
-        }
-    }
-
-    public final void c() {
-        PhotoViewer photoViewer = this.a;
-        ccf ccfVar = photoViewer.J2;
-        if (ccfVar == null) {
-            return;
-        }
-        ccfVar.o0(((float) ccfVar.U()) * photoViewer.G8);
-        photoViewer.J2.f0();
-        photoViewer.c8.setProgress(photoViewer.G8);
-        photoViewer.n();
-        hh8 hh8Var = new hh8(this, (byte) 8);
-        photoViewer.L2 = hh8Var;
-        nm.i3(hh8Var, 860L);
     }
 }

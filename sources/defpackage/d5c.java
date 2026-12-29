@@ -1,33 +1,10 @@
 package defpackage;
 
-import org.telegram.tgnet.OutputSerializedData;
-public final class d5c extends c5c {
-    public final byte a;
-
+import org.telegram.tgnet.InputSerializedData;
+public final class d5c extends z4c {
     @Override
-    public final String getName() {
-        switch (this.a) {
-            case 0:
-                return "inputNotifyBroadcasts";
-            case 1:
-                return "inputNotifyChats";
-            default:
-                return "inputNotifyUsers";
-        }
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        switch (this.a) {
-            case 0:
-                outputSerializedData.writeInt32(-1311015810);
-                return;
-            case 1:
-                outputSerializedData.writeInt32(1251338318);
-                return;
-            default:
-                outputSerializedData.writeInt32(423314455);
-                return;
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.channel_id = inputSerializedData.readInt32(z);
+        this.access_hash = inputSerializedData.readInt64(z);
     }
 }

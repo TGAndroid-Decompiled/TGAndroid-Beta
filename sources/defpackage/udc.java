@@ -1,14 +1,10 @@
 package defpackage;
 
-import org.telegram.tgnet.OutputSerializedData;
-public final class udc extends ibc {
+import org.telegram.tgnet.InputSerializedData;
+public final class udc extends tdc {
     @Override
-    public final String getName() {
-        return "messageActionScreenshotTaken";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1200788123);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.coordinates = ndc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.geo = k3c.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 }

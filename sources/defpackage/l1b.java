@@ -1,43 +1,45 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.widget.LinearLayout;
-public final class l1b extends LinearLayout {
-    public final byte a;
-    public final c3b b;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class l1b implements RequestDelegate {
+    public final byte a = 1;
+    public final v4b b;
+    public final long c;
+    public final long d;
+    public final long e;
+    public final Object f;
 
-    public l1b(c3b c3bVar, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = c3bVar;
+    public l1b(v4b v4bVar, long j, long j2, ubf ubfVar, long j3) {
+        this.b = v4bVar;
+        this.c = j;
+        this.d = j2;
+        this.f = ubfVar;
+        this.e = j3;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        c3b c3bVar = this.b;
+        Object obj = this.f;
         switch (b) {
             case 0:
-                if (!c3bVar.c3.c(0)) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
-            case 1:
-                if (!c3bVar.c3.c(1)) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
-            case 2:
-                if (!c3bVar.c3.c(2)) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
+                v4b v4bVar = this.b;
+                v4bVar.getClass();
+                nm.h3(new d2b(v4bVar, (ze) obj, tLObject, this.c, this.d, this.e, tL_error));
+                return;
             default:
-                if (!c3bVar.c3.c(3)) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
+                nm.h3(new d2b(this.b, tLObject, this.c, this.d, (ubf) obj, tL_error, this.e));
+                return;
         }
+    }
+
+    public l1b(v4b v4bVar, ze zeVar, long j, long j2, long j3) {
+        this.b = v4bVar;
+        this.f = zeVar;
+        this.c = j;
+        this.d = j2;
+        this.e = j3;
     }
 }

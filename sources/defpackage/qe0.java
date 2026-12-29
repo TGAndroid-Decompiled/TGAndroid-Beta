@@ -7,11 +7,11 @@ public class qe0 {
     public int c;
 
     public qe0(String str, String str2) {
-        int n = nw9.n(35633, str);
+        int n = hy9.n(35633, str);
         this.b = n;
-        int n2 = nw9.n(35632, str2);
+        int n2 = hy9.n(35632, str2);
         this.c = n2;
-        int m = nw9.m(n, n2);
+        int m = hy9.m(n, n2);
         this.a = m;
         int glGetUniformLocation = GLES20.glGetUniformLocation(m, "sTexture");
         GLES20.glUseProgram(m);

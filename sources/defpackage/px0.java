@@ -1,5 +1,5 @@
 package defpackage;
-public final class px0 implements d8f {
+public final class px0 implements ubf {
     public final byte a;
     public final ny0 b;
 
@@ -28,7 +28,7 @@ public final class px0 implements d8f {
                 }
                 return;
             default:
-                nm.h3(new j20(ny0Var, (rzc) obj, (byte) 23));
+                nm.h3(new j20(ny0Var, (l2d) obj, (byte) 23));
                 return;
         }
     }

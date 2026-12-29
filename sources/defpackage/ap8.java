@@ -1,757 +1,688 @@
 package defpackage;
 
-import android.os.Looper;
-import android.os.SystemClock;
-import android.view.SurfaceHolder;
-import java.util.IdentityHashMap;
-import java.util.List;
-public final class ap8 implements po8 {
-    public final po8 a;
-    public final IdentityHashMap b = new IdentityHashMap();
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Color;
+import android.text.TextUtils;
+import java.io.BufferedInputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.util.EnumMap;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Locale;
+import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import org.json.JSONArray;
+import org.json.JSONObject;
+public final class ap8 {
+    public static final Pattern e = Pattern.compile("^(?:([A-Za-z0-9_-]{1,24})\\.lproj/)?(icon|logo|strip|thumbnail|background|footer)(@[23]x)?\\.png$");
+    public static final Pattern f = Pattern.compile("^([A-Za-z0-9_-]{1,24})\\.lproj/pass\\.strings$");
+    public static final Pattern g = Pattern.compile("^(\\d{4})-(\\d{2})-(\\d{2})(?:[T ](\\d{2}):(\\d{2})(?::(\\d{2}))?(?:\\.\\d{1,9})?)?\\s*(Z|[+-]\\d{2}(?::?\\d{2})?)?$");
+    public static final Pattern h = Pattern.compile("^rgba?\\(\\s*(\\d{1,3})\\s*,\\s*(\\d{1,3})\\s*,\\s*(\\d{1,3})\\s*(?:,\\s*[0-9.]+\\s*)?\\)$");
+    public final String a;
+    public final float b;
+    public final HashMap c = new HashMap();
+    public final HashMap d = new HashMap();
 
-    public ap8(po8 po8Var) {
-        this.a = po8Var;
+    public ap8(String str, float f2) {
+        String lowerCase;
+        if (str == null) {
+            lowerCase = "en";
+        } else {
+            lowerCase = str.toLowerCase(Locale.ROOT);
+        }
+        this.a = lowerCase;
+        this.b = f2;
     }
 
-    @Override
-    public final int A() {
-        V0();
-        return this.a.A();
+    public static String a(String str) {
+        if (str == null) {
+            return null;
+        }
+        if (str.length() > 512) {
+            return str.substring(0, 512);
+        }
+        return str;
     }
 
-    @Override
-    public final void A0(int i, nz6 nz6Var) {
-        V0();
-        this.a.A0(i, nz6Var);
-    }
-
-    @Override
-    public final edf B() {
-        V0();
-        return this.a.B();
-    }
-
-    @Override
-    public final Looper B0() {
-        return this.a.B0();
-    }
-
-    @Override
-    public final void C() {
-        V0();
-        this.a.C();
-    }
-
-    @Override
-    public final void C0() {
-        V0();
-        this.a.C0();
-    }
-
-    @Override
-    public final float D() {
-        V0();
-        return this.a.D();
-    }
-
-    @Override
-    public final void D0(nz6 nz6Var) {
-        V0();
-        this.a.D0(nz6Var);
-    }
-
-    @Override
-    public final void E() {
-        V0();
-        this.a.E();
-    }
-
-    @Override
-    public final void E0() {
-        V0();
-        this.a.E0();
-    }
-
-    @Override
-    public final n10 F() {
-        V0();
-        return this.a.F();
-    }
-
-    @Override
-    public final boolean F0() {
-        V0();
-        return this.a.F0();
-    }
-
-    @Override
-    public final void G(int i, boolean z) {
-        V0();
-        this.a.G(i, z);
-    }
-
-    @Override
-    public final fxe G0() {
-        V0();
-        return this.a.G0();
-    }
-
-    @Override
-    public final hi3 H() {
-        V0();
-        return this.a.H();
-    }
-
-    @Override
-    public final long H0() {
-        V0();
-        return this.a.H0();
-    }
-
-    @Override
-    public final void I() {
-        V0();
-        this.a.I();
-    }
-
-    @Override
-    public final void I0(int i) {
-        V0();
-        this.a.I0(i);
-    }
-
-    @Override
-    public final void J(int i, int i2) {
-        V0();
-        this.a.J(i, i2);
-    }
-
-    @Override
-    public final void J0() {
-        V0();
-        this.a.J0();
-    }
-
-    @Override
-    public final void K(int i) {
-        V0();
-        this.a.K(i);
-    }
-
-    @Override
-    public final void K0() {
-        V0();
-        this.a.K0();
-    }
-
-    @Override
-    public final int L() {
-        V0();
-        return this.a.L();
-    }
-
-    @Override
-    public final void L0() {
-        V0();
-        this.a.L0();
-    }
-
-    @Override
-    public final void M(fxe fxeVar) {
-        V0();
-        this.a.M(fxeVar);
-    }
-
-    @Override
-    public final vz6 M0() {
-        V0();
-        return this.a.M0();
-    }
-
-    @Override
-    public final boolean N() {
-        return this.a.N();
-    }
-
-    @Override
-    public final void N0(List list) {
-        V0();
-        this.a.N0(list);
-    }
-
-    @Override
-    public final void O(int i) {
-        V0();
-        this.a.O(i);
-    }
-
-    @Override
-    public final long O0() {
-        V0();
-        return this.a.O0();
-    }
-
-    @Override
-    public final void P(int i, int i2) {
-        V0();
-        this.a.P(i, i2);
-    }
-
-    @Override
-    public final boolean P0() {
-        V0();
-        return this.a.P0();
-    }
-
-    @Override
-    public final void Q(SurfaceHolder surfaceHolder) {
-        V0();
-        this.a.Q(surfaceHolder);
-    }
-
-    public final oo8 Q0() {
+    public static to8 e(File file, String str, float f2) {
         int i;
-        boolean z;
         int i2;
-        boolean z2;
-        nz6 nz6Var;
-        long j;
-        long j2;
         int i3;
+        JSONObject jSONObject;
         int i4;
-        boolean z3;
-        boolean m0 = m0(16);
-        boolean m02 = m0(17);
-        boolean z4 = false;
-        if (m02) {
-            i = l0();
-        } else {
-            i = 0;
-        }
-        if (i >= 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        evh.q(z);
-        if (m02) {
-            i2 = A();
-        } else {
-            i2 = 0;
-        }
-        if (i2 >= 0) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        evh.q(z2);
-        if (m02) {
-            cne y0 = y0();
-            if (!y0.p()) {
-                if (i < y0.o()) {
-                    z3 = true;
-                } else {
-                    z3 = false;
+        int i5;
+        ah0 ah0Var;
+        z4g z4gVar;
+        int i6;
+        String str2;
+        int i7;
+        int i8;
+        int i9;
+        if (file.isFile()) {
+            if (file.length() <= 2097152) {
+                ap8 ap8Var = new ap8(str, f2);
+                try {
+                    BufferedInputStream bufferedInputStream = new BufferedInputStream(new FileInputStream(file));
+                    ap8Var.h(bufferedInputStream);
+                    bufferedInputStream.close();
+                    HashMap hashMap = ap8Var.c;
+                    byte[] bArr = (byte[]) hashMap.get("pass.json");
+                    if (bArr != null) {
+                        Iterator it = hashMap.keySet().iterator();
+                        String str3 = null;
+                        int i10 = Integer.MAX_VALUE;
+                        String str4 = null;
+                        while (true) {
+                            i = 0;
+                            i2 = 1;
+                            if (!it.hasNext()) {
+                                break;
+                            }
+                            String str5 = (String) it.next();
+                            Matcher matcher = f.matcher(str5);
+                            if (matcher.matches()) {
+                                String replace = matcher.group(1).toLowerCase(Locale.ROOT).replace('_', '-');
+                                String str6 = ap8Var.a;
+                                if (!replace.equals(str6)) {
+                                    if (replace.startsWith(str6 + "-")) {
+                                        i = 1;
+                                    } else if (replace.equals("en")) {
+                                        i = 2;
+                                    } else if (replace.startsWith("en-")) {
+                                        i = 3;
+                                    } else {
+                                        i = 4;
+                                    }
+                                }
+                                if (i < i10) {
+                                    str4 = str5;
+                                    i10 = i;
+                                }
+                            }
+                        }
+                        int i11 = 2048;
+                        if (str4 != null) {
+                            byte[] bArr2 = (byte[]) hashMap.get(str4);
+                            if (bArr2.length >= 2 && (bArr2[0] & 255) == 255 && (bArr2[1] & 255) == 254) {
+                                str2 = new String(bArr2, 2, bArr2.length - 2, Charset.forName("UTF-16LE"));
+                            } else if (bArr2.length >= 2 && (bArr2[0] & 255) == 254 && (bArr2[1] & 255) == 255) {
+                                str2 = new String(bArr2, 2, bArr2.length - 2, Charset.forName("UTF-16BE"));
+                            } else if (bArr2.length >= 2 && bArr2[1] == 0) {
+                                str2 = new String(bArr2, Charset.forName("UTF-16LE"));
+                            } else if (bArr2.length >= 2 && bArr2[0] == 0) {
+                                str2 = new String(bArr2, Charset.forName("UTF-16BE"));
+                            } else {
+                                str2 = new String(bArr2, StandardCharsets.UTF_8);
+                                if (str2.length() > 0 && str2.charAt(0) == 65279) {
+                                    str2 = str2.substring(1);
+                                }
+                            }
+                            int length = str2.length();
+                            StringBuilder sb = new StringBuilder();
+                            StringBuilder sb2 = new StringBuilder();
+                            int i12 = 0;
+                            while (i12 < length) {
+                                HashMap hashMap2 = ap8Var.d;
+                                if (hashMap2.size() < i11) {
+                                    char charAt = str2.charAt(i12);
+                                    if (charAt == '/' && (i9 = i12 + 1) < length && str2.charAt(i9) == '*') {
+                                        int indexOf = str2.indexOf("*/", i12 + 2);
+                                        if (indexOf >= 0) {
+                                            i7 = indexOf + 2;
+                                            i12 = i7;
+                                        }
+                                    } else if (charAt == '/' && (i8 = i12 + 1) < length && str2.charAt(i8) == '/') {
+                                        int indexOf2 = str2.indexOf(10, i12 + 2);
+                                        if (indexOf2 >= 0) {
+                                            i7 = indexOf2 + 1;
+                                            i12 = i7;
+                                        }
+                                    } else if (charAt == '\"') {
+                                        int i13 = i(i12, 4096, str2, sb);
+                                        if (i13 >= 0) {
+                                            i12 = i13;
+                                            while (i12 < str2.length() && Character.isWhitespace(str2.charAt(i12))) {
+                                                i12++;
+                                            }
+                                            if (i12 < length && str2.charAt(i12) == '=') {
+                                                do {
+                                                    i12++;
+                                                    if (i12 >= str2.length()) {
+                                                        break;
+                                                    }
+                                                } while (Character.isWhitespace(str2.charAt(i12)));
+                                                if (i12 < length && str2.charAt(i12) == '\"') {
+                                                    i7 = i(i12, 8192, str2, sb2);
+                                                    if (i7 >= 0) {
+                                                        hashMap2.put(sb.toString(), sb2.toString());
+                                                        i12 = i7;
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    } else {
+                                        i12++;
+                                    }
+                                    i11 = 2048;
+                                }
+                            }
+                        }
+                        try {
+                            JSONObject g2 = g(bArr);
+                            ?? obj = new Object();
+                            byte[] bArr3 = (byte[]) hashMap.get("manifest.json");
+                            if (bArr3 != null) {
+                                try {
+                                    JSONObject g3 = g(bArr3);
+                                    MessageDigest messageDigest = MessageDigest.getInstance("SHA-1");
+                                    for (Map.Entry entry : hashMap.entrySet()) {
+                                        if (!"manifest.json".equals(entry.getKey())) {
+                                            String optString = g3.optString((String) entry.getKey(), str3);
+                                            if (optString == null) {
+                                                break;
+                                            }
+                                            messageDigest.reset();
+                                            byte[] digest = messageDigest.digest((byte[]) entry.getValue());
+                                            StringBuilder sb3 = new StringBuilder(digest.length << i2);
+                                            for (byte b : digest) {
+                                                sb3.append(Character.forDigit((b >> 4) & 15, 16));
+                                                sb3.append(Character.forDigit(b & 15, 16));
+                                            }
+                                            if (!optString.equalsIgnoreCase(sb3.toString())) {
+                                                break;
+                                            }
+                                            str3 = null;
+                                            i2 = 1;
+                                        }
+                                    }
+                                } catch (Exception unused) {
+                                }
+                            }
+                            ap8Var.j("organizationName", g2);
+                            ap8Var.j("description", g2);
+                            obj.e = ap8Var.j("logoText", g2);
+                            g2.optBoolean("voided", false);
+                            obj.b = f(-1, g2.optString("backgroundColor", null));
+                            obj.c = f(-16777216, g2.optString("foregroundColor", null));
+                            obj.d = f((obj.c & 16777215) | (-1728053248), g2.optString("labelColor", null));
+                            String[] strArr = {"boardingPass", "eventTicket", "coupon", "storeCard", "generic"};
+                            int[] iArr = {1, 2, 3, 4, 0};
+                            int i14 = 0;
+                            JSONObject jSONObject2 = null;
+                            while (true) {
+                                if (i14 >= 5) {
+                                    break;
+                                }
+                                jSONObject2 = g2.optJSONObject(strArr[i14]);
+                                if (jSONObject2 != null) {
+                                    obj.a = iArr[i14];
+                                    break;
+                                }
+                                i14++;
+                            }
+                            if (jSONObject2 != null) {
+                                jSONObject2.optString("transitType", null);
+                                obj.f = ap8Var.b(jSONObject2.optJSONArray("headerFields"));
+                                obj.g = ap8Var.b(jSONObject2.optJSONArray("primaryFields"));
+                                obj.h = ap8Var.b(jSONObject2.optJSONArray("secondaryFields"));
+                                obj.i = ap8Var.b(jSONObject2.optJSONArray("auxiliaryFields"));
+                                ap8Var.b(jSONObject2.optJSONArray("backFields"));
+                                obj.j = ap8Var.c(160, "icon");
+                                obj.k = ap8Var.c(480, "logo");
+                                obj.l = ap8Var.c(1200, "strip");
+                                obj.m = ap8Var.c(360, "thumbnail");
+                                obj.n = ap8Var.c(480, "background");
+                                obj.o = ap8Var.c(1200, "footer");
+                                String str7 = "ISO-8859-1";
+                                JSONArray optJSONArray = g2.optJSONArray("barcodes");
+                                if (optJSONArray != null) {
+                                    int i15 = 0;
+                                    jSONObject = null;
+                                    while (true) {
+                                        i3 = i;
+                                        if (i15 < Math.min(optJSONArray.length(), 8) && jSONObject == null) {
+                                            JSONObject optJSONObject = optJSONArray.optJSONObject(i15);
+                                            if (optJSONObject != null) {
+                                                String optString2 = optJSONObject.optString("format", "");
+                                                optString2.getClass();
+                                                switch (optString2.hashCode()) {
+                                                    case -714226307:
+                                                        if (optString2.equals("PKBarcodeFormatQR")) {
+                                                            i6 = i3;
+                                                            break;
+                                                        }
+                                                        i6 = -1;
+                                                        break;
+                                                    case -649575634:
+                                                        if (optString2.equals("PKBarcodeFormatCode128")) {
+                                                            i6 = 1;
+                                                            break;
+                                                        }
+                                                        i6 = -1;
+                                                        break;
+                                                    case -261397443:
+                                                        if (optString2.equals("PKBarcodeFormatAztec")) {
+                                                            i6 = 2;
+                                                            break;
+                                                        }
+                                                        i6 = -1;
+                                                        break;
+                                                    case 864762020:
+                                                        if (optString2.equals("PKBarcodeFormatPDF417")) {
+                                                            i6 = 3;
+                                                            break;
+                                                        }
+                                                        i6 = -1;
+                                                        break;
+                                                    default:
+                                                        i6 = -1;
+                                                        break;
+                                                }
+                                                switch (i6) {
+                                                    case 0:
+                                                    case 1:
+                                                    case 2:
+                                                    case 3:
+                                                        jSONObject = optJSONObject;
+                                                        continue;
+                                                }
+                                            }
+                                            i15++;
+                                            i = i3;
+                                        }
+                                    }
+                                } else {
+                                    i3 = 0;
+                                    jSONObject = null;
+                                }
+                                if (jSONObject == null) {
+                                    jSONObject = g2.optJSONObject("barcode");
+                                }
+                                if (jSONObject != null) {
+                                    String optString3 = jSONObject.optString("format", "");
+                                    optString3.getClass();
+                                    switch (optString3.hashCode()) {
+                                        case -714226307:
+                                            if (optString3.equals("PKBarcodeFormatQR")) {
+                                                i4 = i3;
+                                                break;
+                                            }
+                                            i4 = -1;
+                                            break;
+                                        case -649575634:
+                                            if (optString3.equals("PKBarcodeFormatCode128")) {
+                                                i4 = 1;
+                                                break;
+                                            }
+                                            i4 = -1;
+                                            break;
+                                        case -261397443:
+                                            if (optString3.equals("PKBarcodeFormatAztec")) {
+                                                i4 = 2;
+                                                break;
+                                            }
+                                            i4 = -1;
+                                            break;
+                                        case 864762020:
+                                            if (optString3.equals("PKBarcodeFormatPDF417")) {
+                                                i4 = 3;
+                                                break;
+                                            }
+                                            i4 = -1;
+                                            break;
+                                        default:
+                                            i4 = -1;
+                                            break;
+                                    }
+                                    switch (i4) {
+                                        case 0:
+                                            i5 = 1;
+                                            break;
+                                        case 1:
+                                            i5 = 4;
+                                            break;
+                                        case 2:
+                                            i5 = 3;
+                                            break;
+                                        case 3:
+                                            i5 = 2;
+                                            break;
+                                        default:
+                                            i5 = i3;
+                                            break;
+                                    }
+                                    String optString4 = jSONObject.optString("message", null);
+                                    if (i5 != 0 && !TextUtils.isEmpty(optString4) && optString4.length() <= 2048) {
+                                        String optString5 = jSONObject.optString("messageEncoding", "iso-8859-1");
+                                        try {
+                                            if (Charset.isSupported(optString5)) {
+                                                str7 = optString5;
+                                            }
+                                        } catch (Exception unused2) {
+                                        }
+                                        EnumMap enumMap = new EnumMap(o64.class);
+                                        enumMap.put((EnumMap) o64.c, (o64) Integer.valueOf(i3));
+                                        o64 o64Var = o64.b;
+                                        enumMap.put((EnumMap) o64Var, (o64) str7);
+                                        if (i5 != 1) {
+                                            if (i5 != 2) {
+                                                if (i5 != 3) {
+                                                    Object obj2 = new Object();
+                                                    enumMap.remove(o64Var);
+                                                    ah0Var = ah0.b;
+                                                    z4gVar = obj2;
+                                                } else {
+                                                    z4g d5iVar = new d5i((byte) 14);
+                                                    ah0Var = ah0.a;
+                                                    z4gVar = d5iVar;
+                                                }
+                                            } else {
+                                                z4g ll2Var = new ll2((byte) 24);
+                                                ah0Var = ah0.c;
+                                                z4gVar = ll2Var;
+                                            }
+                                        } else {
+                                            z4g yjiVar = new yji((byte) 25);
+                                            enumMap.put((EnumMap) o64.a, (o64) "M");
+                                            ah0Var = ah0.d;
+                                            z4gVar = yjiVar;
+                                        }
+                                        try {
+                                            ol0 L0 = z4gVar.L0(optString4, ah0Var, enumMap);
+                                            int i16 = L0.a;
+                                            int i17 = L0.b;
+                                            if (i16 > 0 && i17 > 0 && i16 <= 1024 && i17 <= 1024) {
+                                                Bitmap createBitmap = Bitmap.createBitmap(i16, i17, Bitmap.Config.ALPHA_8);
+                                                int rowBytes = createBitmap.getRowBytes();
+                                                byte[] bArr4 = new byte[rowBytes * i17];
+                                                for (int i18 = i3; i18 < i17; i18++) {
+                                                    for (int i19 = i3; i19 < i16; i19++) {
+                                                        if (L0.b(i19, i18)) {
+                                                            bArr4[(i18 * rowBytes) + i19] = -1;
+                                                        }
+                                                    }
+                                                }
+                                                createBitmap.copyPixelsFromBuffer(ByteBuffer.wrap(bArr4));
+                                                obj.q = createBitmap;
+                                                obj.p = i5;
+                                                obj.r = a(jSONObject.optString("altText", null));
+                                            }
+                                        } catch (Throwable th) {
+                                            ug4.g(th, true);
+                                        }
+                                    }
+                                }
+                                hashMap.clear();
+                                return obj;
+                            }
+                            throw new Exception("no pass style");
+                        } catch (zo8 e2) {
+                            throw e2;
+                        } catch (Exception unused3) {
+                            throw new Exception("bad pass.json");
+                        }
+                    }
+                    throw new Exception("no pass.json");
+                } catch (IOException e3) {
+                    throw new Exception("bad archive: " + e3.getMessage());
                 }
-                evh.q(z3);
-                bne m = y0.m(i, new bne(), 0L);
-                if (i2 == t7f.j(i2, m.m, m.n)) {
-                    z4 = true;
+            }
+            throw new Exception("archive too large");
+        }
+        throw new Exception("no file");
+    }
+
+    public static int f(int i, String str) {
+        if (!TextUtils.isEmpty(str)) {
+            String trim = str.trim();
+            Matcher matcher = h.matcher(trim);
+            if (matcher.matches()) {
+                return Color.rgb(Math.min(255, Integer.parseInt(matcher.group(1))), Math.min(255, Integer.parseInt(matcher.group(2))), Math.min(255, Integer.parseInt(matcher.group(3))));
+            }
+            if (trim.startsWith("#")) {
+                if (trim.length() == 7 || trim.length() == 4) {
+                    try {
+                        if (trim.length() == 4) {
+                            trim = "#" + trim.charAt(1) + trim.charAt(1) + trim.charAt(2) + trim.charAt(2) + trim.charAt(3) + trim.charAt(3);
+                        }
+                        return Integer.parseInt(trim.substring(1), 16) | (-16777216);
+                    } catch (NumberFormatException unused) {
+                        return i;
+                    }
                 }
-                evh.q(z4);
+                return i;
+            }
+            return i;
+        }
+        return i;
+    }
+
+    public static JSONObject g(byte[] bArr) {
+        String str = new String(bArr, StandardCharsets.UTF_8);
+        if (str.length() > 0 && str.charAt(0) == 65279) {
+            str = str.substring(1);
+        }
+        if (!j0i.a(32, str)) {
+            return new JSONObject(str);
+        }
+        throw new Exception("json too deep");
+    }
+
+    public static int i(int i, int i2, String str, StringBuilder sb) {
+        sb.setLength(0);
+        int length = str.length();
+        int i3 = i + 1;
+        while (true) {
+            int i4 = -1;
+            if (i3 >= length) {
+                break;
+            }
+            int i5 = i3 + 1;
+            char charAt = str.charAt(i3);
+            if (charAt == '\"') {
+                return i5;
+            }
+            if (sb.length() >= i2) {
+                break;
+            } else if (charAt == '\\' && i5 < length) {
+                int i6 = i3 + 2;
+                char charAt2 = str.charAt(i5);
+                if (charAt2 != 'U') {
+                    if (charAt2 != 'n') {
+                        if (charAt2 != 'r') {
+                            if (charAt2 != 't') {
+                                if (charAt2 != 'u') {
+                                    sb.append(charAt2);
+                                }
+                            } else {
+                                sb.append('\t');
+                            }
+                        } else {
+                            sb.append('\r');
+                        }
+                    } else {
+                        sb.append('\n');
+                    }
+                    i3 = i6;
+                }
+                i3 += 6;
+                if (i3 <= length) {
+                    int i7 = 0;
+                    int i8 = 0;
+                    while (true) {
+                        if (i7 < 4) {
+                            int digit = Character.digit(str.charAt(i6 + i7), 16);
+                            if (digit < 0) {
+                                break;
+                            }
+                            i8 = (i8 << 4) | digit;
+                            i7++;
+                        } else {
+                            i4 = i8;
+                            break;
+                        }
+                    }
+                    if (i4 >= 0) {
+                        sb.append((char) i4);
+                    }
+                }
+                sb.append(charAt2);
+                i3 = i6;
+            } else {
+                sb.append(charAt);
+                i3 = i5;
             }
         }
-        if (m0) {
-            nz6Var = u();
-        } else {
-            nz6Var = null;
-        }
-        nz6 nz6Var2 = nz6Var;
-        if (m0) {
-            long k = k();
-            long Y = Y();
-            int k0 = k0();
-            i4 = L();
-            j = k;
-            j2 = Y;
-            i3 = k0;
-        } else {
-            j = 0;
-            j2 = 0;
-            i3 = -1;
-            i4 = -1;
-        }
-        return new oo8(null, i, nz6Var2, null, i2, j, j2, i3, i4);
+        return -1;
     }
 
-    @Override
-    public final void R(float f) {
-        V0();
-        this.a.R(f);
+    public final defpackage.so8[] b(org.json.JSONArray r32) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ap8.b(org.json.JSONArray):so8[]");
     }
 
-    public final jia R0() {
-        boolean z;
-        long j;
-        long j2;
-        long j3;
-        long j4;
-        int i;
-        boolean z2;
-        long j5;
-        long j6;
-        long j7;
-        boolean m0 = m0(16);
-        oo8 Q0 = Q0();
-        if (m0 && m()) {
-            z = true;
+    public final Bitmap c(int i, String str) {
+        String[] strArr;
+        byte[] bArr;
+        char c;
+        float f2 = this.b;
+        if (f2 >= 2.5f) {
+            strArr = new String[]{"@3x", "@2x", ""};
         } else {
-            z = false;
+            strArr = f2 >= 1.5f ? new String[]{"@2x", "@3x", ""} : new String[]{"", "@2x", "@3x"};
         }
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (m0) {
-            long duration = getDuration();
-            long b0 = b0();
-            int w = w();
-            j3 = o();
-            j = n();
-            j2 = z();
-            j4 = H0();
-            i = w;
-            z2 = z;
-            j5 = elapsedRealtime;
-            j6 = duration;
-            j7 = b0;
-        } else {
-            j = -9223372036854775807L;
-            j2 = -9223372036854775807L;
-            j3 = 0;
-            j4 = 0;
-            i = 0;
-            z2 = z;
-            j5 = elapsedRealtime;
-            j6 = -9223372036854775807L;
-            j7 = 0;
+        HashMap hashMap = this.c;
+        char c2 = 65535;
+        String str2 = null;
+        for (String str3 : hashMap.keySet()) {
+            Matcher matcher = e.matcher(str3);
+            if (matcher.matches() && matcher.group(1) != null && str.equals(matcher.group(2))) {
+                String replace = matcher.group(1).toLowerCase(Locale.ROOT).replace('_', '-');
+                String str4 = this.a;
+                if (replace.equals(str4)) {
+                    c = 0;
+                } else {
+                    if (replace.startsWith(str4 + "-")) {
+                        c = 1;
+                    } else if (replace.equals("en")) {
+                        c = 2;
+                    } else if (replace.startsWith("en-")) {
+                        c = 3;
+                    } else {
+                        c = 4;
+                    }
+                }
+                if (c < c2) {
+                    str2 = matcher.group(1);
+                    c2 = c;
+                }
+            }
         }
-        return new jia(Q0, z2, j5, j6, j7, i, j3, j, j2, j4);
-    }
-
-    @Override
-    public final void S() {
-        V0();
-        this.a.S();
-    }
-
-    public final nz6 S0() {
-        if (m0(16)) {
-            return u();
+        int length = strArr.length;
+        int i2 = 0;
+        while (true) {
+            if (i2 < length) {
+                String str5 = strArr[i2];
+                if (str2 != null && (bArr = (byte[]) hashMap.get(h50.j(str2, ".lproj/", str, str5, ".png"))) != null) {
+                    break;
+                }
+                i2++;
+            } else {
+                int length2 = strArr.length;
+                int i3 = 0;
+                while (true) {
+                    if (i3 < length2) {
+                        byte[] bArr2 = (byte[]) hashMap.get(str + strArr[i3] + ".png");
+                        if (bArr2 != null) {
+                            bArr = bArr2;
+                            break;
+                        }
+                        i3++;
+                    } else {
+                        bArr = null;
+                        break;
+                    }
+                }
+            }
+        }
+        if (bArr != null) {
+            try {
+                BitmapFactory.Options options = new BitmapFactory.Options();
+                options.inJustDecodeBounds = true;
+                BitmapFactory.decodeByteArray(bArr, 0, bArr.length, options);
+                int i4 = options.outWidth;
+                int i5 = options.outHeight;
+                if (i4 > 0 && i5 > 0 && i4 * i5 <= 16777216) {
+                    int i6 = 1;
+                    while (true) {
+                        int i7 = i6 << 1;
+                        if (Math.max(i4, i5) / i7 < i) {
+                            break;
+                        }
+                        i6 = i7;
+                    }
+                    BitmapFactory.Options options2 = new BitmapFactory.Options();
+                    options2.inSampleSize = i6;
+                    Bitmap decodeByteArray = BitmapFactory.decodeByteArray(bArr, 0, bArr.length, options2);
+                    if (decodeByteArray != null) {
+                        int max = Math.max(decodeByteArray.getWidth(), decodeByteArray.getHeight());
+                        if (max > i) {
+                            float f3 = i / max;
+                            Bitmap createScaledBitmap = Bitmap.createScaledBitmap(decodeByteArray, Math.max(1, Math.round(decodeByteArray.getWidth() * f3)), Math.max(1, Math.round(decodeByteArray.getHeight() * f3)), true);
+                            if (createScaledBitmap != decodeByteArray) {
+                                decodeByteArray.recycle();
+                            }
+                            return createScaledBitmap;
+                        }
+                        return decodeByteArray;
+                    }
+                }
+            } catch (Throwable th) {
+                ug4.g(th, true);
+                return null;
+            }
         }
         return null;
     }
 
-    @Override
-    public final void T(List list, int i, long j) {
-        V0();
-        this.a.T(list, i, j);
-    }
-
-    public final cne T0() {
-        if (m0(17)) {
-            return y0();
+    public final boolean d(String str) {
+        if (str == null) {
+            return true;
         }
-        if (S0() != null) {
-            return new zo8(this);
+        String replace = str.toLowerCase(Locale.ROOT).replace('_', '-');
+        String str2 = this.a;
+        if (!replace.equals(str2)) {
+            if (!replace.startsWith(str2 + "-") && !replace.equals("en") && !replace.startsWith("en-") && !replace.equals("base")) {
+                return false;
+            }
         }
-        return cne.a;
+        return true;
     }
 
-    @Override
-    public final n94 U() {
-        V0();
-        return this.a.U();
+    public final void h(java.io.BufferedInputStream r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ap8.h(java.io.BufferedInputStream):void");
     }
 
-    public final vz6 U0() {
-        if (m0(18)) {
-            return M0();
-        }
-        return vz6.M;
-    }
-
-    @Override
-    public final void V(boolean z) {
-        V0();
-        this.a.V(z);
-    }
-
-    public final void V0() {
-        boolean z;
-        if (Looper.myLooper() == this.a.B0()) {
-            z = true;
+    public final String j(String str, JSONObject jSONObject) {
+        Object opt = jSONObject.opt(str);
+        if (opt instanceof String) {
+            String str2 = (String) opt;
+            String str3 = (String) this.d.get(str2);
+            if (str3 != null) {
+                str2 = str3;
+            }
+            return a(str2);
+        } else if (opt instanceof Number) {
+            return a(String.valueOf(opt));
         } else {
-            z = false;
+            return null;
         }
-        evh.q(z);
-    }
-
-    @Override
-    public final void W(int i) {
-        V0();
-        this.a.W(i);
-    }
-
-    @Override
-    public final long X() {
-        V0();
-        return this.a.X();
-    }
-
-    @Override
-    public final long Y() {
-        V0();
-        return this.a.Y();
-    }
-
-    @Override
-    public final void Z(int i, List list) {
-        V0();
-        this.a.Z(i, list);
-    }
-
-    @Override
-    public final void a() {
-        V0();
-        this.a.a();
-    }
-
-    @Override
-    public final void a0() {
-        V0();
-        this.a.a0();
-    }
-
-    @Override
-    public final void b() {
-        V0();
-        this.a.b();
-    }
-
-    @Override
-    public final long b0() {
-        V0();
-        return this.a.b0();
-    }
-
-    @Override
-    public final void c(zn8 zn8Var) {
-        V0();
-        this.a.c(zn8Var);
-    }
-
-    @Override
-    public final boolean c0() {
-        V0();
-        return this.a.c0();
-    }
-
-    @Override
-    public final void d(long j) {
-        V0();
-        this.a.d(j);
-    }
-
-    @Override
-    public final void d0() {
-        V0();
-        this.a.d0();
-    }
-
-    @Override
-    public final void e(float f) {
-        V0();
-        this.a.e(f);
-    }
-
-    @Override
-    public final void e0(int i) {
-        V0();
-        this.a.e0(i);
-    }
-
-    @Override
-    public final boolean f() {
-        V0();
-        return this.a.f();
-    }
-
-    @Override
-    public final ixe f0() {
-        V0();
-        return this.a.f0();
-    }
-
-    @Override
-    public final boolean g() {
-        V0();
-        return this.a.g();
-    }
-
-    @Override
-    public final vz6 g0() {
-        V0();
-        return this.a.g0();
-    }
-
-    @Override
-    public final long getDuration() {
-        V0();
-        return this.a.getDuration();
-    }
-
-    @Override
-    public final int h() {
-        V0();
-        return this.a.h();
-    }
-
-    @Override
-    public final k63 h0() {
-        V0();
-        return this.a.h0();
-    }
-
-    @Override
-    public final void i() {
-        V0();
-        this.a.i();
-    }
-
-    @Override
-    public final void i0(n10 n10Var, boolean z) {
-        this.a.i0(n10Var, z);
-    }
-
-    @Override
-    public final zn8 j() {
-        V0();
-        return this.a.j();
-    }
-
-    @Override
-    public final void j0(vz6 vz6Var) {
-        V0();
-        this.a.j0(vz6Var);
-    }
-
-    @Override
-    public final long k() {
-        V0();
-        return this.a.k();
-    }
-
-    @Override
-    public final int k0() {
-        V0();
-        return this.a.k0();
-    }
-
-    @Override
-    public final int l() {
-        V0();
-        return this.a.l();
-    }
-
-    @Override
-    public final int l0() {
-        V0();
-        return this.a.l0();
-    }
-
-    @Override
-    public final boolean m() {
-        V0();
-        return this.a.m();
-    }
-
-    @Override
-    public final boolean m0(int i) {
-        V0();
-        return this.a.m0(i);
-    }
-
-    @Override
-    public final long n() {
-        V0();
-        return this.a.n();
-    }
-
-    @Override
-    public final void n0(int i) {
-        V0();
-        this.a.n0(i);
-    }
-
-    @Override
-    public final long o() {
-        V0();
-        return this.a.o();
-    }
-
-    @Override
-    public final void o0(boolean z) {
-        V0();
-        this.a.o0(z);
-    }
-
-    @Override
-    public final void p(int i, long j) {
-        V0();
-        this.a.p(i, j);
-    }
-
-    @Override
-    public final void p0(no8 no8Var) {
-        V0();
-        synchronized (this.b) {
-            no8 no8Var2 = (no8) this.b.remove(no8Var);
-            po8 po8Var = this.a;
-            if (no8Var2 != null) {
-                no8Var = no8Var2;
-            }
-            po8Var.p0(no8Var);
-        }
-    }
-
-    @Override
-    public final lo8 q() {
-        V0();
-        return this.a.q();
-    }
-
-    @Override
-    public final void q0(nz6 nz6Var) {
-        V0();
-        this.a.q0(nz6Var);
-    }
-
-    @Override
-    public final void r(nz6 nz6Var, long j) {
-        V0();
-        this.a.r(nz6Var, j);
-    }
-
-    @Override
-    public final void r0(List list, int i, int i2) {
-        V0();
-        this.a.r0(list, i, i2);
-    }
-
-    @Override
-    public final boolean s() {
-        V0();
-        return this.a.s();
-    }
-
-    @Override
-    public final void s0(int i, int i2) {
-        V0();
-        this.a.s0(i, i2);
-    }
-
-    @Override
-    public final void stop() {
-        V0();
-        this.a.stop();
-    }
-
-    @Override
-    public final void t() {
-        V0();
-        this.a.t();
-    }
-
-    @Override
-    public final void t0(int i, int i2, int i3) {
-        V0();
-        this.a.t0(i, i2, i3);
-    }
-
-    @Override
-    public final nz6 u() {
-        V0();
-        return this.a.u();
-    }
-
-    @Override
-    public final boolean u0() {
-        V0();
-        return this.a.u0();
-    }
-
-    @Override
-    public final void v(boolean z) {
-        V0();
-        this.a.v(z);
-    }
-
-    @Override
-    public final int v0() {
-        V0();
-        return this.a.v0();
-    }
-
-    @Override
-    public final int w() {
-        V0();
-        return this.a.w();
-    }
-
-    @Override
-    public final void w0(List list) {
-        V0();
-        this.a.w0(list);
-    }
-
-    @Override
-    public final long x() {
-        V0();
-        return this.a.x();
-    }
-
-    @Override
-    public final int x0() {
-        V0();
-        return this.a.x0();
-    }
-
-    @Override
-    public final void y(no8 no8Var) {
-        V0();
-        synchronized (this.b) {
-            ot4 ot4Var = (ot4) this.b.get(no8Var);
-            if (ot4Var == null) {
-                ot4Var = new ot4(this, no8Var);
-            }
-            this.a.y(ot4Var);
-            this.b.put(no8Var, ot4Var);
-        }
-    }
-
-    @Override
-    public final cne y0() {
-        V0();
-        return this.a.y0();
-    }
-
-    @Override
-    public final long z() {
-        V0();
-        return this.a.z();
-    }
-
-    @Override
-    public final boolean z0() {
-        V0();
-        return this.a.z0();
     }
 }

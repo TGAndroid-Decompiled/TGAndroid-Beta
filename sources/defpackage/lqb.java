@@ -1,23 +1,23 @@
 package defpackage;
+public abstract class lqb extends xy2 implements vx4 {
+    private final int arity;
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-public abstract class lqb extends TLObject {
-    public String command;
-    public String description;
-    public boolean ephemeral;
+    public lqb(int i, wy2 wy2Var) {
+        super(wy2Var);
+        this.arity = i;
+    }
 
-    public static lqb a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -1739401518) {
-            if (i != -1032140601) {
-                tLObject = null;
-            } else {
-                tLObject = new TLObject();
-            }
-        } else {
-            tLObject = new TLObject();
+    @Override
+    public int getArity() {
+        return this.arity;
+    }
+
+    @Override
+    public String toString() {
+        if (getCompletion() == null) {
+            pi9.a.getClass();
+            return qi9.a(this);
         }
-        return (lqb) TLObject.TLdeserialize("BotCommand", tLObject, inputSerializedData, i, z);
+        return super.toString();
     }
 }

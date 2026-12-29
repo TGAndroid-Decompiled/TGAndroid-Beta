@@ -1,73 +1,53 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
-public final class dk1 implements Runnable {
-    public final byte a;
-    public final yk1 b;
+import android.view.View;
+import java.io.Serializable;
+public final class dk1 implements bua, re, sbf {
+    public final zk1 a;
 
-    public dk1(yk1 yk1Var, byte b) {
-        this.a = b;
-        this.b = yk1Var;
+    public dk1(zk1 zk1Var) {
+        this.a = zk1Var;
     }
 
     @Override
-    public final void run() {
-        boolean z;
-        byte b = this.a;
-        boolean z2 = false;
-        yk1 yk1Var = this.b;
-        switch (b) {
-            case 0:
-                e21.u(yk1Var.getContext(), ki6.M0(2131748038, null));
-                return;
-            case 1:
-                e21.u(yk1Var.getContext(), ki6.M0(2131748004, null));
-                return;
-            case 2:
-                t4f t4fVar = yk1Var.a1;
-                if (t4fVar != null) {
-                    boolean z3 = yk1Var.i0;
-                    if (yk1Var.U0 != -1) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    o4f o4fVar = t4fVar.j3;
-                    if (z == yk1Var.d1.a()) {
-                        z2 = true;
-                    }
-                    o4fVar.O(z2);
-                    if (z3 && yk1Var.U0 != -1) {
-                        yk1Var.a();
-                        return;
-                    }
+    public final int b() {
+        return this.a.U0;
+    }
+
+    @Override
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        View view = (View) obj2;
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        zk1 zk1Var = this.a;
+        ek1 ek1Var = zk1Var.v1;
+        int i = zk1Var.r0;
+        long j = zk1Var.s0;
+        int i2 = ((v6f) obj).d;
+        if (i2 == 1) {
+            if (zk1Var.u0 < mk7.w1(i).r4.l2.f()) {
+                if (zk1Var.t0 != null) {
+                    sbb sbbVar = zk1Var.p0;
+                    kb6 kb6Var = new kb6(30, zk1Var.r0, zk1Var.q0, zk1Var.getContext(), sbbVar);
+                    kb6Var.o1(j);
+                    kb6Var.m1(zk1Var.t0, true);
+                    mk7.w1(i).I0().b(j, zk1Var.t0, new x0(zk1Var, kb6Var, (byte) 18));
                     return;
                 }
                 return;
-            case 3:
-                yk1Var.n1 = yk1Var.m1;
-                return;
-            case 4:
-                yk1Var.b1.setVisibility(8);
-                return;
-            case 5:
-                yk1Var.M0.setLoading(false);
-                return;
-            case 6:
-                yk1Var.b1.setVisibility(8);
-                return;
-            default:
-                int i = yk1Var.r0;
-                nm.r(yk1Var.v1);
-                if (yk1Var.m1 != yk1Var.n1) {
-                    ?? tLMethod = new TLMethod();
-                    tLMethod.channel = gj7.w1(i).j1(-yk1Var.s0);
-                    tLMethod.restricted = yk1Var.m1;
-                    ConnectionsManager.getInstance(i).sendRequest(tLMethod, new hk1(yk1Var, (byte) 0));
-                    return;
-                }
-                return;
+            }
+            zk1Var.m1 = !zk1Var.m1;
+            nm.r(ek1Var);
+            nm.i3(ek1Var, 1000L);
+            zk1Var.a1.j3.O(true);
+        } else if (i2 == 4) {
+            zk1Var.p0.presentFragment(new bi1(j));
         }
+    }
+
+    @Override
+    public final void u(ze zeVar, int i) {
+        this.a.p0.presentFragment(new i6f(6, null));
     }
 }

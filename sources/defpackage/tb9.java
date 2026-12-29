@@ -1,345 +1,498 @@
 package defpackage;
 
 import android.graphics.Canvas;
+import android.graphics.CornerPathEffect;
 import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
 import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.TextureView;
+import android.text.Layout;
+import android.text.StaticLayout;
 import android.view.View;
-import android.widget.FrameLayout;
-import java.io.Serializable;
+import android.view.ViewParent;
 import java.util.ArrayList;
-import java.util.function.IntSupplier;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.MediaController;
-import org.telegram.tgnet.tl.TL_iv;
-import org.webrtc.FrameDecryptor;
-import org.webrtc.FrameEncryptor;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.RtpParameters;
-import org.webrtc.RtpReceiver;
-import org.webrtc.RtpSender;
-import org.webrtc.RtpTransceiver;
-public final class tb9 implements af9, b8f, lx3, mn9, tm3, re, w6a, vt9, bi0, mn0, du5, NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativeDisposer, c08, zi9 {
-    public final byte a;
-    public final Object b;
+import org.telegram.messenger.Utilities;
+public class tb9 extends Path {
+    public static final int v = 0;
+    public final pd2 a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final boolean e;
+    public final boolean f;
+    public final byte[] g;
+    public int h;
+    public final Paint i;
+    public final gz2 j;
+    public final sn k;
+    public final ArrayList l;
+    public final ArrayList m;
+    public final float n;
+    public final float o;
+    public final float p;
+    public sb9 q;
+    public final int r;
+    public final ike s;
+    public final int t;
+    public final ArrayList u;
 
-    public tb9(ii3 ii3Var, kh9 kh9Var) {
-        this.a = (byte) 2;
-        this.b = ii3Var;
-    }
-
-    @Override
-    public final void A(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        mz9 mz9Var = (mz9) this.b;
-        if (z && !z2) {
-            mz9Var.a();
-        }
-    }
-
-    @Override
-    public final boolean K() {
-        byte b = this.a;
-        return false;
-    }
-
-    public final void a(int i) {
-        an9 an9Var = (an9) this.b;
-        an9Var.c = i;
-        an9Var.e(i);
-    }
-
-    @Override
-    public final g16 b(do9 do9Var) {
-        return g16.K((xo9) ((q19) this.b).b, do9Var);
-    }
-
-    public final void c(Canvas canvas) {
-        jz9 jz9Var = (jz9) this.b;
-        Paint paint = jz9Var.N;
-        RectF rectF = jz9Var.d;
-        jz9Var.d(canvas);
-        kz9 kz9Var = jz9Var.S;
-        FrameLayout frameLayout = kz9Var.h;
-        TextureView textureView = kz9Var.n;
-        if (frameLayout.getVisibility() == 0 && frameLayout.getWidth() > 0) {
-            canvas.save();
-            canvas.translate(frameLayout.getLeft(), frameLayout.getTop());
-            canvas.concat(frameLayout.getMatrix());
-            float M = (1.0f - kz9Var.X) * nm.M(12.0f);
-            rectF.set(0.0f, 0.0f, frameLayout.getWidth(), frameLayout.getHeight());
-            canvas.clipRect(rectF);
-            paint.setColor(-16777216);
-            canvas.drawRoundRect(rectF, M, M, paint);
-            if (textureView.isAvailable() && textureView.isAttachedToWindow()) {
-                canvas.translate(textureView.getLeft(), textureView.getTop());
-                canvas.concat(textureView.getMatrix());
-                textureView.draw(canvas);
+    public tb9(final View view, final ViewParent viewParent, int i, ArrayList<zb7> arrayList, int i2, int i3, float f) {
+        int i4;
+        float f2;
+        int M;
+        Paint paint = new Paint(1);
+        this.i = paint;
+        this.j = new gz2();
+        this.l = new ArrayList();
+        this.m = new ArrayList();
+        this.t = 1;
+        this.u = new ArrayList();
+        this.a = null;
+        this.k = new sn(0.0f, new Runnable() {
+            @Override
+            public final void run() {
+                byte b = r3;
+                ViewParent viewParent2 = viewParent;
+                View view2 = view;
+                switch (b) {
+                    case 0:
+                        int i5 = tb9.v;
+                        if (view2 != null) {
+                            view2.invalidate();
+                        }
+                        if (viewParent2 instanceof View) {
+                            ((View) viewParent2).invalidate();
+                            return;
+                        }
+                        return;
+                    default:
+                        int i6 = tb9.v;
+                        if (view2 != null) {
+                            view2.invalidate();
+                        }
+                        if (viewParent2 instanceof View) {
+                            ((View) viewParent2).invalidate();
+                            return;
+                        }
+                        return;
+                }
             }
-            canvas.restore();
-        }
-    }
-
-    @Override
-    public final Object call(long j) {
-        Boolean lambda$setParameters$4;
-        Boolean lambda$setDirection$5;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 21:
-                lambda$setParameters$4 = RtpSender.lambda$setParameters$4((RtpParameters) obj, j);
-                return lambda$setParameters$4;
-            default:
-                lambda$setDirection$5 = RtpTransceiver.lambda$setDirection$5((RtpTransceiver.RtpTransceiverDirection) obj, j);
-                return lambda$setDirection$5;
-        }
-    }
-
-    @Override
-    public final void dispose(long j) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 22:
-                ((RtpSender) obj).lambda$dispose$8(j);
-                return;
-            default:
-                ((RtpTransceiver) obj).lambda$dispose$10(j);
-                return;
-        }
-    }
-
-    @Override
-    public final int e(wie wieVar, boolean z) {
-        return ((IntSupplier) this.b).getAsInt();
-    }
-
-    @Override
-    public final boolean f(int i, View view) {
-        cc9 cc9Var;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                dc9 dc9Var = (dc9) obj;
-                ArrayList arrayList = dc9Var.n;
-                if (dc9Var.f.d(i) == 0 && (cc9Var = dc9Var.J) != null) {
-                    cc9Var.e(xa7.G1(((kfc) arrayList.get(i)).peer_id), (kfc) arrayList.get(i));
-                }
-                return true;
-            case 25:
-                e4a e4aVar = (e4a) obj;
-                vc vcVar = e4aVar.c;
-                xa7 E = vcVar.E(i);
-                e4a e4aVar2 = (e4a) vcVar.d;
-                if (E == null) {
-                    return false;
-                }
-                if (!e4aVar.M.q()) {
-                    e4aVar.M.g();
-                    vcVar.m(0, e4aVar2.r);
-                }
-                if (!e4aVar.M.q()) {
-                    return true;
-                }
-                e4aVar.M.i(E, view, 0);
-                if (!e4aVar.M.q()) {
-                    vcVar.m(0, e4aVar2.r);
-                }
-                nl4 nl4Var = e4aVar.N;
-                int j1 = E.j1();
-                nl4Var.a = xa7.E0(E.k);
-                nl4Var.b = j1;
-                return true;
-            default:
-                return ((laa) obj).V0(i, view);
-        }
-    }
-
-    @Override
-    public final void g(float f) {
-        xa7 xa7Var = ((as9) this.b).c0;
-        if (xa7Var == null) {
+        }, 350L, 420L, i63.h);
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = false;
+        this.f = false;
+        if (arrayList == null) {
             return;
         }
-        xa7Var.b0 = f;
-        MediaController.x().f0(xa7Var, f);
+        int M2 = nm.M(4.0f);
+        this.h = M2;
+        paint.setPathEffect(new CornerPathEffect(M2));
+        boolean z = false;
+        for (int i5 = 0; i5 < arrayList.size(); i5++) {
+            zb7 zb7Var = arrayList.get(i5);
+            if (zb7Var != null && i2 <= zb7Var.r && i3 >= (i4 = zb7Var.n)) {
+                int max = Math.max(0, i2 - i4);
+                int i6 = zb7Var.n;
+                int min = Math.min(i3 - i6, zb7Var.r - i6);
+                float f3 = -f;
+                this.n = f3;
+                if (zb7Var.L && !zb7Var.M) {
+                    if (zb7Var.Y) {
+                        M = nm.M(14.0f);
+                    } else {
+                        M = nm.M(10.0f);
+                    }
+                    this.n = f3 + M;
+                }
+                this.o = zb7Var.r(arrayList) + zb7Var.f;
+                if (zb7Var.M) {
+                    f2 = nm.M(10.0f);
+                } else {
+                    f2 = 0.0f;
+                }
+                this.p = f2;
+                if (!z && !nm.N1(zb7Var.e.getText())) {
+                    z = false;
+                } else {
+                    z = true;
+                }
+                StaticLayout staticLayout = zb7Var.e;
+                if (z) {
+                    staticLayout.getSelectionPath(max, min, this);
+                } else {
+                    e(staticLayout, max, min);
+                }
+                if (zb7Var.N && zb7Var.h()) {
+                    this.m.add(Integer.valueOf(zb7Var.c));
+                }
+            }
+        }
+        d();
+    }
+
+    public static void b(gz2 gz2Var, sb9 sb9Var, float f, float f2, Rect rect, float f3) {
+        ike ikeVar;
+        float f4;
+        ike ikeVar2;
+        float f5;
+        float f6;
+        float f7 = 0.0f;
+        if (sb9Var.j != null) {
+            f4 = ikeVar.getX() - sb9Var.k;
+        } else {
+            f4 = 0.0f;
+        }
+        if (sb9Var.j != null) {
+            f7 = ikeVar2.getY() - sb9Var.l;
+        }
+        float V1 = nm.V1(rect.left - f, sb9Var.a + f4, f3);
+        if (sb9Var.e) {
+            f5 = rect.top - f2;
+        } else {
+            f5 = sb9Var.g + f7;
+        }
+        float V12 = nm.V1(f5, sb9Var.c + f7, f3);
+        float V13 = nm.V1(rect.right - f, sb9Var.b + f4, f3);
+        if (sb9Var.f) {
+            f6 = rect.bottom - f2;
+        } else {
+            f6 = sb9Var.h + f7;
+        }
+        gz2Var.addRect(V1, V12, V13, nm.V1(f6, sb9Var.d + f7, f3), Path.Direction.CW);
+    }
+
+    public final void a(float f, float f2, float f3, float f4) {
+        if (f >= f3) {
+            return;
+        }
+        float f5 = this.p;
+        float max = Math.max(f5, f);
+        float max2 = Math.max(f5, f3);
+        float f6 = this.n;
+        float f7 = max + f6;
+        float f8 = this.o;
+        float f9 = f2 + f8;
+        float f10 = max2 + f6;
+        ?? obj = new Object();
+        obj.a = f7 - nm.M(3.0f);
+        obj.b = f10 + nm.M(3.0f);
+        obj.c = f9;
+        obj.d = f4 + f8;
+        obj.i = this.r;
+        ike ikeVar = this.s;
+        obj.j = ikeVar;
+        if (ikeVar != null) {
+            obj.k = ikeVar.getX();
+            obj.l = ikeVar.getY();
+        }
+        sb9 sb9Var = this.q;
+        if (sb9Var != null) {
+            float f11 = sb9Var.d;
+            sb9Var.h = (f11 + f9) / 2.0f;
+            obj.g = (f11 + f9) / 2.0f;
+        }
+        this.l.add(obj);
+        this.q = obj;
     }
 
     @Override
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        byte b = this.a;
-        Object obj3 = this.b;
-        switch (b) {
-            case 1:
-                ((kf9) obj3).V0(((Float) number).floatValue(), ((Float) serializable).floatValue(), ((Float) serializable2).floatValue(), (Canvas) obj, (RectF) obj2);
-                return;
-            case 2:
-            default:
-                d3f d3fVar = (d3f) obj;
-                View view = (View) obj2;
-                Integer num = (Integer) number;
-                Float f = (Float) serializable;
-                Float f2 = (Float) serializable2;
-                if (((mq9[]) obj3)[0] != null && (view instanceof hu9)) {
-                    ((hu9) view).A();
-                    return;
+    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
+        a(f, f2, f3, f4);
+    }
+
+    public final void c(Canvas canvas, float f, float f2, Rect rect, float f3) {
+        gz2 gz2Var;
+        ArrayList arrayList;
+        Rect rect2 = rect;
+        int i = 0;
+        float f4 = this.k.f(false, 1.0f);
+        canvas.save();
+        boolean z = this.f;
+        gz2 gz2Var2 = this.j;
+        pd2 pd2Var = this.a;
+        Paint paint = this.i;
+        if (z) {
+            int Y1 = nm.Y1(f4, nm.M(4.0f), 0);
+            if (this.h != Y1) {
+                this.h = Y1;
+                paint.setPathEffect(new CornerPathEffect(Y1));
+            }
+            gz2Var2.rewind();
+            int e2 = pd2Var.e2(this.g);
+            RectF rectF = nm.P;
+            rectF.set(pd2Var.getBackgroundDrawableLeft(), pd2Var.d2(e2), pd2Var.getBackgroundDrawableRight(), pd2Var.c2(e2));
+            nm.b2(rect2, rectF, f4, rectF);
+            gz2Var2.addRect(rectF, Path.Direction.CW);
+            gz2Var2.a();
+        } else if (this.e) {
+            int Y12 = nm.Y1(f4, nm.M(4.0f), 0);
+            if (this.h != Y12) {
+                this.h = Y12;
+                paint.setPathEffect(new CornerPathEffect(Y12));
+            }
+            gz2Var2.rewind();
+            int l2 = pd2Var.l2(-this.c);
+            RectF rectF2 = nm.P;
+            rectF2.set(pd2Var.getBackgroundDrawableLeft(), pd2Var.d2(l2), pd2Var.getBackgroundDrawableRight(), pd2Var.c2(l2));
+            nm.b2(rect2, rectF2, f4, rectF2);
+            gz2Var2.addRect(rectF2, Path.Direction.CW);
+            gz2Var2.a();
+        } else {
+            int i2 = this.t;
+            ArrayList arrayList2 = this.l;
+            if (i2 > 1) {
+                canvas.translate(f, f2);
+                gz2 gz2Var3 = null;
+                int i3 = -1;
+                int i4 = 0;
+                while (true) {
+                    int size = arrayList2.size();
+                    arrayList = this.u;
+                    if (i4 >= size) {
+                        break;
+                    }
+                    sb9 sb9Var = (sb9) arrayList2.get(i4);
+                    if (gz2Var3 != null) {
+                        if (sb9Var.e) {
+                            gz2Var3.a();
+                        }
+                        gz2 gz2Var4 = gz2Var3;
+                        float f5 = f4;
+                        Rect rect3 = rect2;
+                        b(gz2Var4, sb9Var, f, f2, rect3, f5);
+                        gz2Var3 = gz2Var4;
+                        rect2 = rect3;
+                        f4 = f5;
+                        i4++;
+                    }
+                    i3++;
+                    if (i3 >= arrayList.size()) {
+                        arrayList.add(new gz2());
+                    }
+                    gz2Var3 = (gz2) arrayList.get(i3);
+                    gz2Var3.rewind();
+                    gz2 gz2Var42 = gz2Var3;
+                    float f52 = f4;
+                    Rect rect32 = rect2;
+                    b(gz2Var42, sb9Var, f, f2, rect32, f52);
+                    gz2Var3 = gz2Var42;
+                    rect2 = rect32;
+                    f4 = f52;
+                    i4++;
                 }
-                return;
-            case 3:
-                tj9 tj9Var = (tj9) obj3;
-                d3f d3fVar2 = (d3f) obj;
-                View view2 = (View) obj2;
-                Integer num2 = (Integer) number;
-                Float f3 = (Float) serializable;
-                Float f4 = (Float) serializable2;
-                uj9 uj9Var = tj9Var.w;
-                if (d3fVar2.a == 30) {
-                    r6d r6dVar = tj9Var.b;
-                    if (r6dVar != null) {
-                        cpc cpcVar = r6dVar.options.get(d3fVar2.d);
-                        if (cpcVar != null) {
-                            String str = cpcVar.text;
-                            byte[] bArr = cpcVar.option;
-                            int i = uj9.u1;
-                            uj9Var.G0(str, bArr, null);
-                            return;
-                        }
-                        return;
-                    }
-                    qlc qlcVar = tj9Var.c;
-                    if (qlcVar != null) {
-                        yfc yfcVar = qlcVar.options.get(d3fVar2.d);
-                        if (yfcVar != null) {
-                            String str2 = yfcVar.text;
-                            byte[] bArr2 = yfcVar.option;
-                            int i2 = uj9.u1;
-                            uj9Var.G0(str2, bArr2, null);
-                            return;
-                        }
-                        return;
-                    }
-                    plc plcVar = tj9Var.d;
-                    if (plcVar != null) {
-                        byte[] bArr3 = plcVar.option;
-                        if (bArr3 != null) {
-                            int i3 = uj9.u1;
-                            uj9Var.G0(null, bArr3, null);
-                            return;
-                        }
-                        return;
-                    }
-                    CharSequence charSequence = d3fVar2.m;
-                    int i4 = uj9.u1;
-                    uj9Var.G0(charSequence, null, null);
-                    return;
+                if (gz2Var3 != null) {
+                    gz2Var3.a();
                 }
+                int alpha = paint.getAlpha();
+                canvas.saveLayerAlpha(rect2.left - f, rect2.top - f2, rect2.right - f, rect2.bottom - f2, (int) (alpha * f3), 31);
+                paint.setAlpha(255);
+                while (i <= i3) {
+                    canvas.drawPath((Path) arrayList.get(i), paint);
+                    i++;
+                }
+                paint.setAlpha(alpha);
+                canvas.restore();
+                canvas.restore();
                 return;
+            }
+            canvas.translate(f, f2);
+            gz2Var2.rewind();
+            while (i < arrayList2.size()) {
+                gz2 gz2Var5 = gz2Var2;
+                b(gz2Var5, (sb9) arrayList2.get(i), f, f2, rect2, f4);
+                i++;
+                rect2 = rect;
+                gz2Var2 = gz2Var5;
+            }
+            gz2Var = gz2Var2;
+            gz2Var.a();
+            int alpha2 = paint.getAlpha();
+            paint.setAlpha((int) (alpha2 * f3));
+            canvas.drawPath(gz2Var, paint);
+            paint.setAlpha(alpha2);
+            canvas.restore();
+        }
+        gz2Var = gz2Var2;
+        int alpha22 = paint.getAlpha();
+        paint.setAlpha((int) (alpha22 * f3));
+        canvas.drawPath(gz2Var, paint);
+        paint.setAlpha(alpha22);
+        canvas.restore();
+    }
+
+    public final void d() {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.l;
+            if (i < arrayList.size()) {
+                sb9 sb9Var = (sb9) arrayList.get(i);
+                if (i == 0 || ((sb9) arrayList.get(i - 1)).i != sb9Var.i) {
+                    sb9Var.e = true;
+                    sb9Var.c -= nm.M(0.66f);
+                }
+                if (i == arrayList.size() - 1 || ((sb9) arrayList.get(i + 1)).i != sb9Var.i) {
+                    sb9Var.f = true;
+                    sb9Var.d += nm.M(0.66f);
+                }
+                i++;
+            } else {
+                return;
+            }
         }
     }
 
-    @Override
-    public final void l() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 5:
-                rn9 rn9Var = (rn9) obj;
-                do9 do9Var = rn9Var.d;
-                nm0 nm0Var = rn9Var.f;
-                if (nm0Var != null) {
-                    nm0Var.s = true;
-                    nm0Var.r = do9Var.u2;
+    public final void e(Layout layout, int i, int i2) {
+        float lineLeft;
+        float lineRight;
+        if (i != i2) {
+            if (i2 < i) {
+                i2 = i;
+                i = i2;
+            }
+            int lineForOffset = layout.getLineForOffset(i);
+            int lineForOffset2 = layout.getLineForOffset(i2);
+            for (int i3 = lineForOffset; i3 <= lineForOffset2; i3++) {
+                int lineStart = layout.getLineStart(i3);
+                int lineEnd = layout.getLineEnd(i3);
+                if (lineEnd != lineStart && (lineStart + 1 != lineEnd || !Character.isWhitespace(layout.getText().charAt(lineStart)))) {
+                    if (i3 == lineForOffset && i > lineStart) {
+                        lineLeft = layout.getPrimaryHorizontal(i);
+                    } else {
+                        lineLeft = layout.getLineLeft(i3);
+                    }
+                    if (i3 == lineForOffset2 && i2 < lineEnd) {
+                        lineRight = layout.getPrimaryHorizontal(i2);
+                    } else {
+                        lineRight = layout.getLineRight(i3);
+                    }
+                    a(Math.min(lineLeft, lineRight), layout.getLineTop(i3), Math.max(lineLeft, lineRight), layout.getLineBottom(i3));
                 }
-                if (nm0Var != null) {
-                    TL_iv.PageBlock pageBlock = nm0Var.b;
-                    if (pageBlock instanceof TL_iv.pageBlockDetails) {
-                        ((TL_iv.pageBlockDetails) pageBlock).title = ju9.f(do9Var.getText());
+            }
+        }
+    }
+
+    public tb9(pd2 pd2Var, int i, byte[] bArr) {
+        Paint paint = new Paint(1);
+        this.i = paint;
+        this.j = new gz2();
+        this.l = new ArrayList();
+        this.m = new ArrayList();
+        this.t = 1;
+        this.u = new ArrayList();
+        this.a = pd2Var;
+        this.k = new sn(0.0f, new xc2(pd2Var, (byte) 14), 350L, 420L, i63.h);
+        this.b = i;
+        this.g = bArr;
+        this.c = 0;
+        this.d = 0;
+        this.e = false;
+        this.f = true;
+        int M = nm.M(4.0f);
+        this.h = M;
+        paint.setPathEffect(new CornerPathEffect(M));
+    }
+
+    public tb9(pd2 pd2Var, int i, int i2) {
+        Paint paint = new Paint(1);
+        this.i = paint;
+        this.j = new gz2();
+        this.l = new ArrayList();
+        this.m = new ArrayList();
+        this.t = 1;
+        this.u = new ArrayList();
+        this.a = pd2Var;
+        this.k = new sn(0.0f, new xc2(pd2Var, (byte) 13), 350L, 420L, i63.h);
+        this.b = i;
+        int i3 = -i2;
+        this.c = i3;
+        this.d = i3;
+        this.e = true;
+        this.f = false;
+        int M = nm.M(4.0f);
+        this.h = M;
+        paint.setPathEffect(new CornerPathEffect(M));
+    }
+
+    public tb9(final View view, final ViewParent viewParent, int i, xu9 xu9Var, int i2, int i3) {
+        Paint paint = new Paint(1);
+        this.i = paint;
+        this.j = new gz2();
+        this.l = new ArrayList();
+        this.m = new ArrayList();
+        this.t = 1;
+        this.u = new ArrayList();
+        this.a = null;
+        this.k = new sn(0.0f, new Runnable() {
+            @Override
+            public final void run() {
+                byte b = r3;
+                ViewParent viewParent2 = viewParent;
+                View view2 = view;
+                switch (b) {
+                    case 0:
+                        int i5 = tb9.v;
+                        if (view2 != null) {
+                            view2.invalidate();
+                        }
+                        if (viewParent2 instanceof View) {
+                            ((View) viewParent2).invalidate();
+                            return;
+                        }
+                        return;
+                    default:
+                        int i6 = tb9.v;
+                        if (view2 != null) {
+                            view2.invalidate();
+                        }
+                        if (viewParent2 instanceof View) {
+                            ((View) viewParent2).invalidate();
+                            return;
+                        }
+                        return;
+                }
+            }
+        }, 350L, 420L, i63.h);
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = false;
+        this.f = false;
+        if (xu9Var == null) {
+            return;
+        }
+        ArrayList arrayList = xu9Var.n;
+        int M = nm.M(4.0f);
+        this.h = M;
+        paint.setPathEffect(new CornerPathEffect(M));
+        this.p = -3.4028235E38f;
+        for (int i4 = 0; i4 < arrayList.size(); i4++) {
+            ike ikeVar = (ike) arrayList.get(i4);
+            Layout a = ikeVar == null ? null : ikeVar.a();
+            if (a != null && a.getText() != null) {
+                int intValue = ((Integer) xu9Var.o.get(i4)).intValue();
+                int length = a.getText().length();
+                int j = Utilities.j(i2 - intValue, length, 0);
+                int j2 = Utilities.j(i3 - intValue, length, 0);
+                if (j < j2) {
+                    this.n = ikeVar.getX();
+                    this.o = ikeVar.getY();
+                    this.s = ikeVar;
+                    this.q = null;
+                    int size = this.l.size();
+                    if (nm.N1(a.getText())) {
+                        a.getSelectionPath(j, j2, this);
+                    } else {
+                        e(a, j, j2);
+                    }
+                    if (this.l.size() > size) {
+                        this.r++;
                     }
                 }
-                vp9 vp9Var = rn9Var.h;
-                if (vp9Var != null && rn9Var.f != null) {
-                    vp9Var.a.f4();
-                    return;
-                }
-                return;
-            case 11:
-                ((nt9) obj).g();
-                return;
-            default:
-                ut9 ut9Var = (ut9) obj;
-                nm0 nm0Var2 = ut9Var.a;
-                if (nm0Var2 != null) {
-                    nm0Var2.s = true;
-                    nm0Var2.r = ut9Var.r.u2;
-                }
-                ut9Var.w();
-                up9 up9Var = ut9Var.I;
-                if (up9Var != null && ut9Var.a != null) {
-                    up9Var.a.f4();
-                    return;
-                }
-                return;
+            }
         }
-    }
-
-    @Override
-    public final g0g q1(View view, g0g g0gVar) {
-        dx5 J0 = nm.J0(g0gVar, false);
-        ((u6a) this.b).setPadding(J0.a, J0.b, J0.c, J0.d);
-        return g0g.b;
-    }
-
-    @Override
-    public final void run(long j) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 19:
-                RtpReceiver.lambda$setFrameDecryptor$5((FrameDecryptor) obj, j);
-                return;
-            default:
-                RtpSender.lambda$setFrameEncryptor$7((FrameEncryptor) obj, j);
-                return;
-        }
-    }
-
-    @Override
-    public final void s(long j, z68 z68Var) {
-        lug.a(j, z68Var, ((w7a) this.b).c);
-    }
-
-    @Override
-    public final boolean t(defpackage.zm3 r24, java.util.ArrayList r25, java.lang.CharSequence r26, boolean r27, boolean r28, int r29, int r30, defpackage.uue r31) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tb9.t(zm3, java.util.ArrayList, java.lang.CharSequence, boolean, boolean, int, int, uue):boolean");
-    }
-
-    @Override
-    public final void u(ze zeVar, int i) {
-        ((ki7) this.b).run();
-    }
-
-    @Override
-    public final boolean w(zm3 zm3Var) {
-        byte b = this.a;
-        return false;
-    }
-
-    public tb9(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override
-    public final void i(float f) {
-    }
-
-    @Override
-    public final void p(ImageReceiver imageReceiver) {
-    }
-
-    @Override
-    public final void J(int i, Drawable drawable) {
+        this.t = Math.max(1, this.r);
+        d();
     }
 }

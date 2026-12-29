@@ -1,26 +1,32 @@
 package defpackage;
-public final class qda implements Runnable {
-    public final byte a;
-    public final vfa b;
-    public final ezc c;
 
-    public qda(vfa vfaVar, ezc ezcVar, byte b) {
+import android.content.Context;
+import android.view.View;
+public final class qda extends View {
+    public final byte a;
+    public final sda b;
+
+    public qda(sda sdaVar, Context context, byte b) {
+        super(context);
         this.a = b;
-        this.b = vfaVar;
-        this.c = ezcVar;
+        this.b = sdaVar;
     }
 
     @Override
-    public final void run() {
+    public final void onMeasure(int i, int i2) {
         byte b = this.a;
-        ezc ezcVar = this.c;
-        vfa vfaVar = this.b;
+        sda sdaVar = this.b;
         switch (b) {
             case 0:
-                vfaVar.getMessagesController().f4(ezcVar, false);
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(sdaVar.d.e), 1073741824));
                 return;
             default:
-                vfaVar.getMessagesController().f4(ezcVar, false);
+                wda wdaVar = sdaVar.d;
+                int i3 = wdaVar.y.J;
+                if (i3 >= wdaVar.r.getPaddingTop() && !wdaVar.V) {
+                    i3 = 0;
+                }
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(i3, 1073741824));
                 return;
         }
     }

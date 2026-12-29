@@ -1,13 +1,17 @@
 package defpackage;
-public abstract class d4i {
-    public static void a(Object obj, Object obj2) {
-        if (obj != null) {
-            if (obj2 != null) {
-                return;
-            }
-            i1g.h(ss6.o("null value in entry: ", obj.toString(), "=null"));
-            return;
+public final class d4i implements s08 {
+    public static final d4i a = new Object();
+
+    static {
+        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
         }
-        i1g.h("null key in entry: null=".concat(String.valueOf(obj2)));
+        throw new ClassCastException();
     }
 }

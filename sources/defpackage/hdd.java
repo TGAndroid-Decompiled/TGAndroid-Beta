@@ -1,34 +1,41 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public abstract class hdd extends TLObject {
-    public static hdd a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -1071681560) {
-            if (i != -130358751) {
-                if (i != 1153080793) {
-                    tLObject = null;
-                } else {
-                    ?? tLObject2 = new TLObject();
-                    tLObject2.dialogs = new ArrayList<>();
-                    tLObject2.messages = new ArrayList<>();
-                    tLObject2.chats = new ArrayList<>();
-                    tLObject2.users = new ArrayList<>();
-                    tLObject = tLObject2;
-                }
-            } else {
-                ?? tLObject3 = new TLObject();
-                tLObject3.dialogs = new ArrayList<>();
-                tLObject3.messages = new ArrayList<>();
-                tLObject3.chats = new ArrayList<>();
-                tLObject3.users = new ArrayList<>();
-                tLObject = tLObject3;
-            }
-        } else {
-            tLObject = new TLObject();
+public final class hdd extends TLObject {
+    private int flags;
+    public String result;
+
+    @Override
+    public final String getName() {
+        return "messages.botWidgetQueryAnswer";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        if (TLObject.hasFlag(readInt32, 1)) {
+            this.result = inputSerializedData.readString(z);
         }
-        return (hdd) TLObject.TLdeserialize("messages.SavedDialogs", tLObject, inputSerializedData, i, z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(-1783156701);
+        int i = this.flags;
+        if (this.result != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.result);
+        }
     }
 }

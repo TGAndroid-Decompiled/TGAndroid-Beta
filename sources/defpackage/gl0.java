@@ -12,18 +12,18 @@ public final class gl0 {
         String str;
         boolean z;
         if (!TextUtils.isEmpty(this.a)) {
-            if (rqg.c(this.d)) {
+            if (lug.c(this.d)) {
                 byte b = this.d;
                 if (b != 0) {
-                    z = rqg.b(b);
+                    z = lug.b(b);
                 } else {
                     z = false;
                 }
                 if (TextUtils.isEmpty(this.c) && !z) {
-                    ji6.l("Negative text must be set and non-empty.");
+                    ej6.j("Negative text must be set and non-empty.");
                     return null;
                 } else if (!TextUtils.isEmpty(this.c) && z) {
-                    ji6.l("Negative text must not be set if device credential authentication is allowed.");
+                    ej6.j("Negative text must not be set if device credential authentication is allowed.");
                     return null;
                 } else {
                     String str2 = this.a;
@@ -66,7 +66,7 @@ public final class gl0 {
             sb.append(str);
             throw new IllegalArgumentException(sb.toString());
         }
-        ji6.l("Title must be set and non-empty.");
+        ej6.j("Title must be set and non-empty.");
         return null;
     }
 }

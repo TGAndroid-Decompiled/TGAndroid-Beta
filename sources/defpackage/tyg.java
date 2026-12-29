@@ -1,17 +1,28 @@
 package defpackage;
-public final class tyg implements mz7 {
-    public static final tyg a = new Object();
 
-    static {
-        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)), 3)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class tyg extends c4 {
+    public static final Parcelable.Creator<tyg> CREATOR = new pvg((byte) 11);
+    public final int a;
+    public final boolean b;
+    public final boolean c;
+
+    public tyg(int i, boolean z, boolean z2) {
+        this.a = i;
+        this.b = z;
+        this.c = z2;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = n0i.r(parcel, 20293);
+        n0i.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        n0i.q(parcel, 3, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        n0i.q(parcel, 4, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        n0i.s(parcel, r);
     }
 }

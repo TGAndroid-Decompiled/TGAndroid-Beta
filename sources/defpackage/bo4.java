@@ -1,29 +1,27 @@
 package defpackage;
 
+import android.app.Application;
 import android.content.Context;
-import java.io.File;
-public final class bo4 implements uw4 {
-    public final byte a;
-    public final Context b;
+import android.util.Log;
+public final class bo4 {
+    public final en4 a;
+    public final cla b;
 
-    public bo4(Context context, byte b) {
-        this.a = b;
-        this.b = context;
-    }
-
-    @Override
-    public final Object invoke() {
-        byte b = this.a;
-        Context context = this.b;
-        switch (b) {
-            case 0:
-                File a = lgh.a(context, "firebaseSessions/sessionConfigsDataStore.data");
-                co4.b(a);
-                return a;
-            default:
-                File a2 = lgh.a(context, "firebaseSessions/sessionDataStore.data");
-                co4.b(a2);
-                return a2;
+    public bo4(en4 en4Var, cla claVar, jz2 jz2Var, ala alaVar) {
+        en4Var.getClass();
+        claVar.getClass();
+        jz2Var.getClass();
+        alaVar.getClass();
+        this.a = en4Var;
+        this.b = claVar;
+        Log.d("FirebaseSessions", "Initializing Firebase Sessions 3.0.8.");
+        en4Var.a();
+        Context applicationContext = en4Var.a.getApplicationContext();
+        if (applicationContext instanceof Application) {
+            ((Application) applicationContext).registerActivityLifecycleCallbacks(alaVar);
+            uwg.b(pih.a(jz2Var), new ao4(this, alaVar, null, (byte) 0));
+            return;
         }
+        Log.e("FirebaseSessions", "Failed to register lifecycle callbacks, unexpected context " + applicationContext.getClass() + '.');
     }
 }

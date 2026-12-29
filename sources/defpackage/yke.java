@@ -1,197 +1,109 @@
 package defpackage;
 
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.q;
-public final class yke implements do2 {
-    public final ple a;
+import android.opengl.GLES20;
+import java.util.ArrayDeque;
+import java.util.Iterator;
+public final class yke {
+    public final ArrayDeque a;
+    public final ArrayDeque b;
+    public final byte c;
+    public final boolean d;
 
-    public yke(ple pleVar) {
-        this.a = pleVar;
+    public yke(int i, boolean z) {
+        this.d = z;
+        this.c = i;
+        this.a = new ArrayDeque(i);
+        this.b = new ArrayDeque(i);
     }
 
-    @Override
-    public final void a(boolean z) {
-        int i;
-        int i2;
-        ple pleVar = this.a;
-        yie yieVar = pleVar.w;
-        if (z) {
-            if (yieVar.r == null) {
-                pleVar.finishFragment();
-                i2 = ((e) pleVar).currentAccount;
-                gj7.w1(i2).Q4(yieVar.b, yieVar);
-                yv7.e().k(yv7.B4, yieVar.b, yieVar);
+    public final void a(g55 g55Var, int i, int i2) {
+        int i3;
+        g55 g55Var2;
+        int i4;
+        int i5;
+        ArrayDeque arrayDeque = this.a;
+        wyh.q(arrayDeque.isEmpty());
+        wyh.q(this.b.isEmpty());
+        for (int i6 = 0; i6 < this.c; i6++) {
+            if (this.d) {
+                agg.a(i, i2);
+                int[] iArr = new int[1];
+                GLES20.glGenTextures(1, iArr, 0);
+                agg.d();
+                i3 = iArr[0];
+                agg.b(3553, i3, 9729);
+                i4 = i;
+                i5 = i2;
+                GLES20.glTexImage2D(3553, 0, 34842, i4, i5, 0, 6408, 5131, null);
+                agg.d();
+                g55Var2 = g55Var;
+            } else {
+                agg.a(i, i2);
+                int[] iArr2 = new int[1];
+                GLES20.glGenTextures(1, iArr2, 0);
+                agg.d();
+                i3 = iArr2[0];
+                agg.b(3553, i3, 9729);
+                GLES20.glTexImage2D(3553, 0, 6408, i, i2, 0, 6408, 5121, null);
+                agg.d();
+                g55Var2 = g55Var;
+                i4 = i;
+                i5 = i2;
+            }
+            arrayDeque.add(g55Var2.j(i3, i4, i5));
+        }
+    }
+
+    public final void b() {
+        Iterator e = e();
+        while (true) {
+            s16 s16Var = (s16) e;
+            if (s16Var.hasNext()) {
+                ((n55) s16Var.next()).a();
+            } else {
+                this.a.clear();
+                this.b.clear();
                 return;
             }
-            StringBuilder sb = new StringBuilder("https://");
-            i = ((e) pleVar).currentAccount;
-            sb.append(gj7.w1(i).S2);
-            sb.append("/addtheme/");
-            sb.append(yieVar.r.slug);
-            String sb2 = sb.toString();
-            pleVar.showDialog(new rma(pleVar.getParentActivity(), null, sb2, false, sb2, false, null));
-            return;
-        }
-        qk.T(pleVar, 1, null, null);
-    }
-
-    @Override
-    public final void b() {
-        ple pleVar = this.a;
-        if (pleVar.getParentActivity() != null) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(pleVar.getParentActivity());
-            String M0 = ki6.M0(2131751407, null);
-            ze zeVar = alertDialog$Builder.a;
-            zeVar.V = M0;
-            zeVar.X = ki6.M0(2131751408, null);
-            alertDialog$Builder.j(ki6.M0(2131751521, null), new uce(this, (byte) 4));
-            alertDialog$Builder.g(ki6.M0(2131752532, null), null);
-            pleVar.showDialog(zeVar);
-            TextView textView = (TextView) zeVar.d(-1);
-            if (textView != null) {
-                cke.X(textView, aje.k7, pleVar.a);
-            }
         }
     }
 
-    @Override
-    public final void c(int i, int i2, boolean z) {
-        ple pleVar = this.a;
-        if (pleVar.b == 2) {
-            pleVar.n1(i, i2, true);
+    public final void c(g55 g55Var, int i, int i2) {
+        if (!((s16) e()).hasNext()) {
+            a(g55Var, i, i2);
             return;
         }
-        Runnable runnable = pleVar.d0;
-        yie yieVar = pleVar.w;
-        if (i2 == -1) {
-            int i3 = pleVar.n;
-            if (i3 == 1 || i3 == 2) {
-                long j = pleVar.N;
-                if (j != 0) {
-                    yieVar.j = j;
-                } else {
-                    yieVar.j = 0L;
-                }
-                long j2 = pleVar.O;
-                if (j2 != 0) {
-                    yieVar.k = j2;
-                } else {
-                    yieVar.k = 0L;
-                }
-                long j3 = pleVar.P;
-                if (j3 != 0) {
-                    yieVar.l = j3;
-                } else {
-                    yieVar.l = 0L;
-                }
-                long j4 = pleVar.Q;
-                if (j4 != 0) {
-                    yieVar.m = j4;
-                } else {
-                    yieVar.m = 0L;
-                }
-                yieVar.n = pleVar.T;
-                if (i3 == 2) {
-                    int C0 = aje.C0(aje.ye);
-                    int C02 = aje.C0(aje.ze);
-                    int C03 = aje.C0(aje.Ae);
-                    int C04 = aje.C0(aje.Be);
-                    int i4 = (int) yieVar.k;
-                    int i5 = (int) yieVar.l;
-                    int i6 = (int) yieVar.m;
-                    int i7 = (int) yieVar.j;
-                    q qVar = pleVar.a0;
-                    if (i6 != 0) {
-                        C04 = i6;
-                    }
-                    qVar.e(C04, 3);
-                    q qVar2 = pleVar.a0;
-                    if (i5 != 0) {
-                        C03 = i5;
-                    }
-                    qVar2.e(C03, 2);
-                    q qVar3 = pleVar.a0;
-                    if (i4 != 0) {
-                        C02 = i4;
-                    }
-                    qVar3.e(C02, 1);
-                    q qVar4 = pleVar.a0;
-                    if (i7 != 0) {
-                        C0 = i7;
-                    }
-                    qVar4.e(C0, 0);
-                }
-            }
-            int i8 = pleVar.n;
-            if (i8 == 1 || i8 == 3) {
-                int i9 = pleVar.I;
-                if (i9 != 0) {
-                    yieVar.e = i9;
-                } else {
-                    yieVar.e = 0;
-                }
-                int i10 = pleVar.J;
-                if (i10 != 0) {
-                    yieVar.f = i10;
-                } else {
-                    yieVar.f = 0;
-                }
-                int i11 = pleVar.K;
-                if (i11 != 0) {
-                    yieVar.g = i11;
-                } else {
-                    yieVar.g = 0;
-                }
-                int i12 = pleVar.L;
-                if (i12 != 0) {
-                    yieVar.h = i12;
-                } else {
-                    yieVar.h = 0;
-                    i12 = 0;
-                }
-                if (i8 == 3) {
-                    pleVar.a0.e(i12, 3);
-                    pleVar.a0.e(yieVar.g, 2);
-                    pleVar.a0.e(yieVar.f, 1);
-                    q qVar5 = pleVar.a0;
-                    int i13 = yieVar.e;
-                    if (i13 == 0) {
-                        i13 = yieVar.c;
-                    }
-                    qVar5.e(i13, 0);
-                }
-            }
-            aje.s1(false, false);
-            pleVar.z0.n1();
+        n55 n55Var = (n55) ((s16) e()).next();
+        if (n55Var.c == i && n55Var.d == i2) {
             return;
         }
-        int i14 = pleVar.c0;
-        if (i14 != -1 && i14 != i2) {
-            runnable.run();
-        }
-        pleVar.b0 = i;
-        pleVar.c0 = i2;
-        if (z) {
-            runnable.run();
-        } else if (!pleVar.e0) {
-            pleVar.e0 = true;
-            pleVar.fragmentView.postDelayed(runnable, 16L);
-        }
+        b();
+        a(g55Var, i, i2);
     }
 
-    @Override
-    public final int d(int i) {
-        yie yieVar;
-        ple pleVar = this.a;
-        if (pleVar.n == 3) {
-            zie zieVar = pleVar.j0;
-            if (zieVar.W && i == 0 && (yieVar = (yie) zieVar.e0.get(aje.n)) != null) {
-                return yieVar.e;
-            }
-            return 0;
+    public final int d() {
+        if (!((s16) e()).hasNext()) {
+            return this.c;
         }
-        return 0;
+        return this.a.size();
+    }
+
+    public final Iterator e() {
+        Iterable[] iterableArr = {this.a, this.b};
+        for (int i = 0; i < 2; i++) {
+            iterableArr[i].getClass();
+        }
+        return new zr4(iterableArr).iterator();
+    }
+
+    public final n55 f() {
+        ArrayDeque arrayDeque = this.a;
+        if (!arrayDeque.isEmpty()) {
+            n55 n55Var = (n55) arrayDeque.remove();
+            this.b.add(n55Var);
+            return n55Var;
+        }
+        rfe.b("Textures are all in use. Please release in-use textures before calling useTexture.");
+        return null;
     }
 }

@@ -1,10 +1,34 @@
 package defpackage;
+public enum pte extends wue {
+    public pte() {
+        super("AfterAttributeValue_quoted", 40);
+    }
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class pte implements RequestDelegate {
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void c(gse gseVar, yl1 yl1Var) {
+        char d = yl1Var.d();
+        hte hteVar = wue.a0;
+        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
+            if (d != '/') {
+                rse rseVar = wue.a;
+                if (d != '>') {
+                    if (d != 65535) {
+                        gseVar.m(this);
+                        yl1Var.q();
+                        gseVar.c = hteVar;
+                        return;
+                    }
+                    gseVar.l(this);
+                    gseVar.c = rseVar;
+                    return;
+                }
+                gseVar.k();
+                gseVar.c = rseVar;
+                return;
+            }
+            gseVar.c = wue.i0;
+            return;
+        }
+        gseVar.c = hteVar;
     }
 }

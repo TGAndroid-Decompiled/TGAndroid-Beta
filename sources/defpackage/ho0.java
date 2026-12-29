@@ -1,7 +1,7 @@
 package defpackage;
-public final class ho0 implements d46 {
+public final class ho0 implements e46 {
     public static final ho0 a = new Object();
-    public static final cv8 b = new cv8("kotlin.Boolean", bv8.b);
+    public static final vw8 b = new vw8("kotlin.Boolean", uw8.b);
 
     @Override
     public final void b(d50 d50Var, Object obj) {
@@ -9,64 +9,64 @@ public final class ho0 implements d46 {
         if (d50Var.a) {
             d50Var.k(String.valueOf(booleanValue));
         } else {
-            ((ll1) ((e51) d50Var.b).c).c(String.valueOf(booleanValue));
+            ((ml1) ((f51) d50Var.b).c).c(String.valueOf(booleanValue));
         }
     }
 
     @Override
-    public final Object c(iii iiiVar) {
+    public final Object c(cmi cmiVar) {
         boolean z;
         boolean z2;
-        gxe gxeVar = (gxe) iiiVar.d;
-        int w = gxeVar.w();
-        String str = (String) gxeVar.f;
-        if (w != str.length()) {
-            if (str.charAt(w) == '\"') {
-                w++;
+        fs6 fs6Var = (fs6) cmiVar.d;
+        int z3 = fs6Var.z();
+        String str = (String) fs6Var.f;
+        if (z3 != str.length()) {
+            if (str.charAt(z3) == '\"') {
+                z3++;
                 z = true;
             } else {
                 z = false;
             }
-            int s = gxeVar.s(w);
-            if (s < str.length() && s != -1) {
-                int i = s + 1;
-                int charAt = str.charAt(s) | ' ';
+            int v = fs6Var.v(z3);
+            if (v < str.length() && v != -1) {
+                int i = v + 1;
+                int charAt = str.charAt(v) | ' ';
                 if (charAt != 102) {
                     if (charAt == 116) {
-                        gxeVar.g(i, "rue");
+                        fs6Var.g(i, "rue");
                         z2 = true;
                     } else {
-                        gxe.n(gxeVar, "Expected valid boolean literal prefix, but had '" + gxeVar.l() + '\'', 0, 6);
+                        fs6.n(fs6Var, "Expected valid boolean literal prefix, but had '" + fs6Var.l() + '\'', 0, 6);
                         throw null;
                     }
                 } else {
-                    gxeVar.g(i, "alse");
+                    fs6Var.g(i, "alse");
                     z2 = false;
                 }
                 if (z) {
-                    if (gxeVar.b != str.length()) {
-                        if (str.charAt(gxeVar.b) == '\"') {
-                            gxeVar.b++;
+                    if (fs6Var.b != str.length()) {
+                        if (str.charAt(fs6Var.b) == '\"') {
+                            fs6Var.b++;
                         } else {
-                            gxe.n(gxeVar, "Expected closing quotation mark", 0, 6);
+                            fs6.n(fs6Var, "Expected closing quotation mark", 0, 6);
                             throw null;
                         }
                     } else {
-                        gxe.n(gxeVar, "EOF", 0, 6);
+                        fs6.n(fs6Var, "EOF", 0, 6);
                         throw null;
                     }
                 }
                 return Boolean.valueOf(z2);
             }
-            gxe.n(gxeVar, "EOF", 0, 6);
+            fs6.n(fs6Var, "EOF", 0, 6);
             throw null;
         }
-        gxe.n(gxeVar, "EOF", 0, 6);
+        fs6.n(fs6Var, "EOF", 0, 6);
         throw null;
     }
 
     @Override
-    public final uga d() {
+    public final oia d() {
         return b;
     }
 }

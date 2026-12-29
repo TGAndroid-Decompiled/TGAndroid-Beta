@@ -1,12 +1,13 @@
 package defpackage;
-public final class rrg {
-    public final frg a;
-    public final Integer b;
-    public final urh c;
-
-    public rrg(y7g y7gVar) {
-        this.a = (frg) y7gVar.b;
-        this.b = (Integer) y7gVar.c;
-        this.c = (urh) y7gVar.d;
+public abstract class rrg {
+    public static void a(int i, int i2, int i3) {
+        if (i >= 0 && i2 <= i3) {
+            if (i <= i2) {
+                return;
+            }
+            ej6.j(h50.h(i, i2, "fromIndex: ", " > toIndex: "));
+            return;
+        }
+        ej6.h(i3, eu2.p("fromIndex: ", i, ", toIndex: ", i2, ", size: "));
     }
 }

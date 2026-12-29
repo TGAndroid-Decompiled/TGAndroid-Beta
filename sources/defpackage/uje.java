@@ -1,61 +1,55 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.graphics.Bitmap;
-public final class uje extends AnimatorListenerAdapter {
-    public final byte a;
-    public final vje b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+public final class uje extends FrameLayout {
+    public final ImageView a;
+    public final bwa b;
+    public final ule c;
+    public boolean d;
 
-    public uje(vje vjeVar, byte b) {
-        this.a = b;
-        this.b = vjeVar;
+    public uje(Context context, ule uleVar) {
+        super(context);
+        this.c = uleVar;
+        bwa bwaVar = new bwa(context);
+        this.b = bwaVar;
+        ane.W(bwaVar, yle.d5, uleVar);
+        bwaVar.setTextSize(16);
+        bwaVar.setGravity(19);
+        addView(bwaVar, euh.d(-1, 48.0f, 16, 22.0f, 0.0f, 56.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        ane.s(imageView, yle.w6, uleVar, PorterDuff.Mode.SRC_IN);
+        addView(imageView, euh.d(24, 24.0f, 8388629, 0.0f, 0.0f, 16.0f, 0.0f));
+        int i = yle.b5;
+        int i2 = qle.a;
+        int v0 = yle.v0(null, i, false);
+        setBackground(qle.d(v0, qle.b(v0), new float[0]));
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        vje vjeVar = this.b;
-        switch (b) {
-            case 0:
-                if (vjeVar.H == animator) {
-                    vjeVar.H = null;
-                    Bitmap bitmap = vjeVar.n;
-                    if (bitmap != null) {
-                        bitmap.recycle();
-                        vjeVar.n = null;
-                    }
-                    if (vjeVar.w >= 0) {
-                        vjeVar.w = -1;
-                        vjeVar.requestLayout();
-                    }
-                    vjeVar.invalidate();
-                    return;
-                }
-                return;
-            default:
-                if (vjeVar.h == animator) {
-                    vjeVar.h = null;
-                    ule uleVar = vjeVar.a;
-                    if (uleVar.J != null) {
-                        uleVar.J = null;
-                        vf0 vf0Var = uleVar.b;
-                        if (vf0Var != null) {
-                            vf0Var.dispose();
-                            uleVar.b = null;
-                        }
-                        uleVar.d = null;
-                        uleVar.h = false;
-                        uleVar.invalidate();
-                    }
-                    if (vjeVar.w >= 0) {
-                        vjeVar.w = -1;
-                        vjeVar.requestLayout();
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        Paint paint;
+        super.dispatchDraw(canvas);
+        if (this.d) {
+            ule uleVar = this.c;
+            if (uleVar != null) {
+                paint = uleVar.c("paintDivider");
+            } else {
+                paint = null;
+            }
+            if (paint == null) {
+                paint = yle.h0;
+            }
+            canvas.drawLine(nm.M(22.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, paint);
         }
+    }
+
+    public void setDivider(boolean z) {
+        this.d = z;
     }
 }

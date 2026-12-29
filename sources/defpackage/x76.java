@@ -1,25 +1,33 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
+import org.telegram.ui.LaunchActivity;
 public final class x76 implements Runnable {
     public final byte a;
-    public final TLObject b;
-    public final int c;
+    public final yv1 b;
+    public final long c;
+    public final bxb d;
 
-    public x76(int i, TLObject tLObject) {
-        this.a = (byte) 2;
-        this.c = i;
-        this.b = tLObject;
+    public x76(yv1 yv1Var, long j, bxb bxbVar, byte b) {
+        this.a = b;
+        this.b = yv1Var;
+        this.c = j;
+        this.d = bxbVar;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.x76.run():void");
-    }
-
-    public x76(TLObject tLObject, int i, byte b) {
-        this.a = b;
-        this.b = tLObject;
-        this.c = i;
+        byte b = this.a;
+        bxb bxbVar = this.d;
+        long j = this.c;
+        yv1 yv1Var = this.b;
+        switch (b) {
+            case 0:
+                String str = LaunchActivity.I1;
+                v41.b0(yv1Var).I(2131624237, fj6.M0(2131744414, null), nm.X2(fj6.G((int) j, "StarsSubscriptionCompletedText", bxbVar.title))).k(true);
+                return;
+            default:
+                v41.b0(yv1Var).I(2131624237, fj6.M0(2131744414, null), nm.X2(fj6.G((int) j, "StarsSubscriptionCompletedText", bxbVar.title))).k(true);
+                return;
+        }
     }
 }

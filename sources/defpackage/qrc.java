@@ -6,34 +6,28 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
 public final class qrc extends TLObject {
-    public ArrayList<Long> documents = new ArrayList<>();
-    public String emoticon;
-
-    public static qrc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        qrc qrcVar;
-        if (313694676 != i) {
-            qrcVar = null;
-        } else {
-            qrcVar = new qrc();
-        }
-        return (qrc) TLObject.TLdeserialize("stickerPack", qrcVar, inputSerializedData, i, z);
-    }
+    public static final int a = 0;
+    public String id;
+    public ArrayList<ddc> prices = new ArrayList<>();
+    public String title;
 
     @Override
     public final String getName() {
-        return "stickerPack";
+        return "shippingOption";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.emoticon = inputSerializedData.readString(z);
-        this.documents = Vector.deserializeLong(inputSerializedData, z);
+        this.id = inputSerializedData.readString(z);
+        this.title = inputSerializedData.readString(z);
+        this.prices = Vector.deserialize(inputSerializedData, new nfe((byte) 15), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(313694676);
-        outputSerializedData.writeString(this.emoticon);
-        Vector.serializeLong(outputSerializedData, this.documents);
+        outputSerializedData.writeInt32(-1239335713);
+        outputSerializedData.writeString(this.id);
+        outputSerializedData.writeString(this.title);
+        Vector.serialize(outputSerializedData, this.prices);
     }
 }

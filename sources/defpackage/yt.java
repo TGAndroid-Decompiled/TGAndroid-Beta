@@ -52,7 +52,7 @@ public final class yt implements Iterator {
             this.c = true;
             return f;
         }
-        ua5.n();
+        wa5.o();
         return null;
     }
 
@@ -78,7 +78,7 @@ public final class yt implements Iterator {
             this.c = false;
             return;
         }
-        vce.b("Call next() before removing an element.");
+        rfe.b("Call next() before removing an element.");
     }
 
     public yt(du duVar) {

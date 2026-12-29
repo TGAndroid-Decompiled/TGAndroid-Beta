@@ -26,8 +26,8 @@ public class OutputSurface implements SurfaceTexture.OnFrameAvailableListener {
     private EGLSurface mEGLSurface = null;
     private final Object mFrameSyncObject = new Object();
 
-    public OutputSurface(wu6 wu6Var, String str, String str2, String str3, ArrayList<baf> arrayList, nu6 nu6Var, int i, int i2, int i3, int i4, int i5, float f, boolean z, Integer num, Integer num2, jgb jgbVar, MediaCodecVideoConvertor.ConvertVideoParams convertVideoParams) {
-        TextureRenderer textureRenderer = new TextureRenderer(wu6Var, str, str2, str3, arrayList, nu6Var, i, i2, i3, i4, i5, f, z, num, num2, jgbVar, convertVideoParams);
+    public OutputSurface(dw6 dw6Var, String str, String str2, String str3, ArrayList<wdf> arrayList, tv6 tv6Var, int i, int i2, int i3, int i4, int i5, float f, boolean z, Integer num, Integer num2, eib eibVar, MediaCodecVideoConvertor.ConvertVideoParams convertVideoParams) {
+        TextureRenderer textureRenderer = new TextureRenderer(dw6Var, str, str2, str3, arrayList, tv6Var, i, i2, i3, i4, i5, f, z, num, num2, eibVar, convertVideoParams);
         this.mTextureRender = textureRenderer;
         textureRenderer.surfaceCreated();
         this.mSurfaceTexture = new SurfaceTexture(this.mTextureRender.getTextureId());
@@ -42,7 +42,7 @@ public class OutputSurface implements SurfaceTexture.OnFrameAvailableListener {
         if (EGL14.eglGetError() == 12288) {
             return;
         }
-        fn4.g(h50.i("EGL error encountered (see log) at: ", str));
+        gn4.h(h50.i("EGL error encountered (see log) at: ", str));
     }
 
     public void awaitNewImage() {
@@ -79,7 +79,7 @@ public class OutputSurface implements SurfaceTexture.OnFrameAvailableListener {
     public void onFrameAvailable(SurfaceTexture surfaceTexture) {
         synchronized (this.mFrameSyncObject) {
             if (this.mFrameAvailable) {
-                tg4.d("mFrameAvailable already set, frame could be dropped");
+                ug4.d("mFrameAvailable already set, frame could be dropped");
             }
             this.mFrameAvailable = true;
             this.mFrameSyncObject.notifyAll();
@@ -110,7 +110,7 @@ public class OutputSurface implements SurfaceTexture.OnFrameAvailableListener {
         try {
             return GLES20.glGetString(7939).contains("GL_EXT_YUV_target");
         } catch (Exception e) {
-            tg4.g(e, true);
+            ug4.g(e, true);
             return false;
         }
     }

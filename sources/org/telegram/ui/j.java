@@ -22,7 +22,7 @@ public final class j extends hx0 {
                 rx rxVar = kVar.e;
                 lx lxVar = new lx(kVar.getContext());
                 kVar.r = lxVar;
-                rxVar.addView(lxVar, nqh.c(-1.0f, -1));
+                rxVar.addView(lxVar, euh.c(-1.0f, -1));
                 kVar.r.h.setOnClickListener(new j1(kVar, (byte) 13));
                 nm.Y3(kVar.r, kVar.n, 1.0f, true, false);
             }
@@ -33,24 +33,24 @@ public final class j extends hx0 {
                 str2 = null;
             }
             TextView textView = lxVar2.e;
-            lxVar2.d.setText(ki6.M0(2131742268, null));
+            lxVar2.d.setText(fj6.M0(2131742233, null));
             String r = hx0.r(str2);
             if (r != null && Uri.parse(r) != null && Uri.parse(r).getAuthority() != null) {
-                M0 = ki6.a0(null, null, 2131742269, Uri.parse(r).getAuthority());
+                M0 = fj6.a0(null, null, 2131742234, Uri.parse(r).getAuthority());
             } else {
-                M0 = ki6.M0(2131742271, null);
+                M0 = fj6.M0(2131742236, null);
             }
-            textView.setText(nz3.m(nm.X2(M0), textView.getPaint().getFontMetricsInt(), false, null, 0));
+            textView.setText(oz3.m(nm.X2(M0), textView.getPaint().getFontMetricsInt(), false, null, 0));
             lxVar2.f.setText(str);
             lx lxVar3 = kVar.r;
-            int i = aje.yl;
-            if (nm.B(aje.v0(null, i, false)) <= 0.721f) {
+            int i = yle.yl;
+            if (nm.B(yle.v0(null, i, false)) <= 0.721f) {
                 z2 = true;
             } else {
                 z2 = false;
             }
             lxVar3.b(z2, false);
-            cke.h(i, null, kVar.r);
+            ane.h(i, null, kVar.r);
         }
         lx lxVar4 = kVar.r;
         kVar.n = z;
@@ -120,16 +120,16 @@ public final class j extends hx0 {
     }
 
     @Override
-    public final void H(cx0 cx0Var) {
-        this.X0.e.setWebView(cx0Var);
+    public final void H(dx0 dx0Var) {
+        this.X0.e.setWebView(dx0Var);
     }
 
     @Override
     public final void S(String str, boolean z) {
-        hvf hvfVar;
+        dzf dzfVar;
         k kVar = this.X0;
         l lVar = kVar.P;
-        if (lVar.l0 != null && kVar == lVar.y0[0] && (hvfVar = kVar.I) != null && hvfVar.b() == null) {
+        if (lVar.l0 != null && kVar == lVar.y0[0] && (dzfVar = kVar.I) != null && dzfVar.b() == null) {
             kVar.I.d(getWebView());
         }
         super.S(str, z);

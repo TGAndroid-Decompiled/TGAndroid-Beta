@@ -1,15 +1,18 @@
 package defpackage;
-public final class kmg {
-    public static final kmg a;
-    public static final kmg[] b;
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class kmg {
+    public static final int a = 0;
 
     static {
-        ?? r0 = new Enum("DEFAULT", 0);
-        a = r0;
-        b = new kmg[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
+        kmg.class.getClassLoader();
     }
 
-    public static kmg[] values() {
-        return (kmg[]) b.clone();
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
+        }
+        return (Parcelable) creator.createFromParcel(parcel);
     }
 }

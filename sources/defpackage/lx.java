@@ -12,7 +12,7 @@ public final class lx extends FrameLayout {
     public final TextView d;
     public final TextView e;
     public final TextView f;
-    public final v61 h;
+    public final w61 h;
     public ValueAnimator n;
     public boolean r;
 
@@ -25,37 +25,37 @@ public final class lx extends FrameLayout {
         linearLayout.setPadding(nm.M(32.0f), nm.M(24.0f), nm.M(32.0f), nm.M(24.0f));
         linearLayout.setOrientation(1);
         linearLayout.setGravity(3);
-        addView(linearLayout, nqh.e(-2, -2, 17));
+        addView(linearLayout, euh.e(-2, -2, 17));
         cg0 cg0Var = new cg0(context);
         this.c = cg0Var;
-        linearLayout.addView(cg0Var, nqh.o(100, 100));
+        linearLayout.addView(cg0Var, euh.o(100, 100));
         TextView textView = new TextView(context);
         this.d = textView;
         textView.setTextSize(1, 19.0f);
         textView.setTypeface(nm.o());
         textView.setTextColor(-1);
-        TextView l = g59.l(linearLayout, textView, nqh.t(-2, -2, 3, 0, 4, 0, 2), context);
+        TextView l = y69.l(linearLayout, textView, euh.t(-2, -2, 3, 0, 4, 0, 2), context);
         this.e = l;
         l.setTextSize(1, 15.0f);
         l.setTextColor(-1);
         l.setSingleLine(false);
         l.setMaxLines(3);
-        TextView l2 = g59.l(linearLayout, l, nqh.t(-2, -2, 3, 0, 0, 0, 1), context);
+        TextView l2 = y69.l(linearLayout, l, euh.t(-2, -2, 3, 0, 0, 0, 1), context);
         this.f = l2;
         l2.setTextSize(1, 12.0f);
         l2.setTextColor(-1);
         l2.setAlpha(0.4f);
-        linearLayout.addView(l2, nqh.r(-2, -2, 3));
-        v61 v61Var = new v61(null, context, true);
-        this.h = v61Var;
-        v61Var.setMinWidth(nm.M(140.0f));
-        v61Var.i(ki6.M0(2131745904, null), false, true);
-        linearLayout.addView(v61Var, nqh.t(-2, 40, 3, 0, 12, 0, 0));
+        linearLayout.addView(l2, euh.r(-2, -2, 3));
+        w61 w61Var = new w61(null, context, true);
+        this.h = w61Var;
+        w61Var.setMinWidth(nm.M(140.0f));
+        w61Var.i(fj6.M0(2131745871, null), false, true);
+        linearLayout.addView(w61Var, euh.t(-2, 40, 3, 0, 12, 0, 0));
     }
 
     public final void a(String str, String str2) {
-        this.d.setText(ki6.M0(2131742268, null));
-        g59.q(null, null, 2131742270, new Object[]{str}, this.e);
+        this.d.setText(fj6.M0(2131742233, null));
+        y69.q(null, null, 2131742235, new Object[]{str}, this.e);
         this.f.setText(str2);
     }
 
@@ -107,7 +107,7 @@ public final class lx extends FrameLayout {
         super.setVisibility(i);
         if (i == 0 && !this.b) {
             this.b = true;
-            sy6.e0(b6f.w0).g2(this.c, "tg_placeholders_android", "🧐", "100_100");
+            zz6.e0(t9f.w0).g2(this.c, "tg_placeholders_android", "🧐", "100_100");
         }
     }
 }

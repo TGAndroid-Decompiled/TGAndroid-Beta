@@ -1,43 +1,32 @@
 package defpackage;
-
-import org.telegram.ui.UserInfoActivity;
-public final class d6f implements d8f {
+public final class d6f implements Runnable {
     public final byte a;
-    public final UserInfoActivity b;
+    public final i6f b;
+    public final byte[] c;
 
-    public d6f(UserInfoActivity userInfoActivity, byte b) {
+    public d6f(i6f i6fVar, byte[] bArr, byte b) {
         this.a = b;
-        this.b = userInfoActivity;
+        this.b = i6fVar;
+        this.c = bArr;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
         byte b = this.a;
-        UserInfoActivity userInfoActivity = this.b;
+        byte[] bArr = this.c;
+        i6f i6fVar = this.b;
         switch (b) {
             case 0:
-                userInfoActivity.N = (gqb) obj;
-                xa xaVar = userInfoActivity.y;
-                if (xaVar != null) {
-                    xaVar.j3.O(true);
-                }
-                userInfoActivity.n0(true);
+                i6fVar.u0(bArr);
                 return;
             default:
-                tub tubVar = (tub) obj;
-                if (userInfoActivity.O != tubVar) {
-                    userInfoActivity.O = tubVar;
-                    if (tubVar != null) {
-                        du2.v(null, 2131751156, u41.b0(userInfoActivity), 2131623990, 36);
-                    }
-                    userInfoActivity.n0(true);
-                    xa xaVar2 = userInfoActivity.y;
-                    if (xaVar2 != null) {
-                        xaVar2.j3.O(true);
-                        return;
-                    }
-                    return;
-                }
+                i6fVar.E0();
+                i6fVar.Y = bArr;
+                i6fVar.getMessagesController().A4(0L, "VALIDATE_PASSWORD");
+                i6f i6fVar2 = new i6f(9, i6fVar.X);
+                i6fVar2.N = i6fVar.N;
+                i6fVar2.M = i6fVar.M;
+                i6fVar.presentFragment(i6fVar2, true);
                 return;
         }
     }

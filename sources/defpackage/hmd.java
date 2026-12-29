@@ -1,27 +1,29 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-public final class hmd extends TLMethod {
-    public String hash;
-    public lxb settings;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return r5d.a(inputSerializedData, i, z);
+import org.telegram.tgnet.tl.TL_keyboard;
+public abstract class hmd {
+    public static TL_keyboard.ButtonTypeProto a(TL_keyboard.KeyboardButtonProto keyboardButtonProto, Class cls) {
+        if (keyboardButtonProto != null) {
+            TL_keyboard.ButtonTypeProto type = keyboardButtonProto.getType();
+            if (cls.isInstance(type)) {
+                return (TL_keyboard.ButtonTypeProto) cls.cast(type);
+            }
+            return null;
+        }
+        return null;
     }
 
-    @Override
-    public final String getName() {
-        return "account.sendConfirmPhoneCode";
+    public static boolean b(TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+        if (!c(keyboardButtonProto, TL_keyboard.TL_inlineButtonTypeWebView.class) && !c(keyboardButtonProto, TL_keyboard.TL_buttonTypeSimpleWebView.class)) {
+            return false;
+        }
+        return true;
     }
 
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(457157256);
-        outputSerializedData.writeString(this.hash);
-        this.settings.serializeToStream(outputSerializedData);
+    public static boolean c(TL_keyboard.KeyboardButtonProto keyboardButtonProto, Class cls) {
+        if (a(keyboardButtonProto, cls) != null) {
+            return true;
+        }
+        return false;
     }
 }

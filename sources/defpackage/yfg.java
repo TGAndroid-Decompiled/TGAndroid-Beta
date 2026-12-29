@@ -1,48 +1,32 @@
 package defpackage;
-public final class yfg extends jcg {
-    public static final yfg r = new yfg(0, new Object[0]);
-    public final transient Object[] h;
-    public final transient int n;
 
-    public yfg(int i, Object[] objArr) {
-        super((byte) 0);
-        this.h = objArr;
-        this.n = i;
+import android.content.Context;
+public final class yfg implements Runnable {
+    public final byte a;
+    public final ugg b;
+
+    public yfg(ugg uggVar, byte b) {
+        this.a = b;
+        this.b = uggVar;
     }
 
     @Override
-    public final int c(Object[] objArr) {
-        Object[] objArr2 = this.h;
-        int i = this.n;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override
-    public final int g() {
-        return this.n;
-    }
-
-    @Override
-    public final Object get(int i) {
-        l8i.a(i, this.n);
-        Object obj = this.h[i];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override
-    public final int h() {
-        return 0;
-    }
-
-    @Override
-    public final Object[] k() {
-        return this.h;
-    }
-
-    @Override
-    public final int size() {
-        return this.n;
+    public final void run() {
+        byte b = this.a;
+        ugg uggVar = this.b;
+        switch (b) {
+            case 0:
+                ul9 ul9Var = uggVar.e;
+                x37 x37Var = (x37) ul9Var.c;
+                if (x37Var == null) {
+                    x37Var = x37.d((Context) ul9Var.b);
+                    ul9Var.c = x37Var;
+                }
+                x37Var.h(uggVar);
+                return;
+            default:
+                uggVar.n();
+                return;
+        }
     }
 }

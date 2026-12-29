@@ -1,17 +1,26 @@
 package defpackage;
-public final class ukg implements mz7 {
-    public static final ukg a = new Object();
 
-    static {
-        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)), 3)), 4)));
+import java.io.Serializable;
+import java.util.Arrays;
+public final class ukg implements Serializable {
+    public final Object a;
+
+    public ukg(Object obj) {
+        this.a = obj;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
+    public final boolean equals(Object obj) {
+        if (obj instanceof ukg) {
+            return n7i.a(this.a, ((ukg) obj).a);
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
+    }
+
+    public final String toString() {
+        return zt6.o("Suppliers.ofInstance(", this.a.toString(), ")");
     }
 }

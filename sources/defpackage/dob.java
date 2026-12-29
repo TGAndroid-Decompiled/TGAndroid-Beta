@@ -1,23 +1,27 @@
 package defpackage;
-public abstract class dob extends vy2 implements ux4 {
-    private final int arity;
+public final class dob extends IllegalStateException {
+    public final byte a;
+    public final int b;
 
-    public dob(int i, uy2 uy2Var) {
-        super(uy2Var);
-        this.arity = i;
+    public dob(int r3, int r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dob.<init>(int, int):void");
     }
 
-    @Override
-    public int getArity() {
-        return this.arity;
-    }
-
-    @Override
-    public String toString() {
-        if (getCompletion() == null) {
-            xg9.a.getClass();
-            return yg9.a(this);
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && dob.class == obj.getClass()) {
+                dob dobVar = (dob) obj;
+                if (this.a == dobVar.a && this.b == dobVar.b) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
-        return super.toString();
+        return true;
+    }
+
+    public final int hashCode() {
+        return ((527 + this.a) * 31) + this.b;
     }
 }

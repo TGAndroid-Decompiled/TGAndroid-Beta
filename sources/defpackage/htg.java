@@ -1,18 +1,15 @@
 package defpackage;
 
-import android.content.Intent;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.Parcelable;
-public abstract class htg {
-    public static Object a(Bundle bundle) {
-        if (Build.VERSION.SDK_INT >= 34) {
-            return t4.h(bundle);
-        }
-        Parcelable parcelable = bundle.getParcelable("RESULT_DATA");
-        if (Intent.class.isInstance(parcelable)) {
-            return parcelable;
-        }
-        return null;
+import java.lang.ref.PhantomReference;
+import java.lang.ref.ReferenceQueue;
+import java.util.Set;
+public final class htg extends PhantomReference {
+    public final Set a;
+    public final bx b;
+
+    public htg(kk2 kk2Var, ReferenceQueue referenceQueue, Set set, bx bxVar) {
+        super(kk2Var, referenceQueue);
+        this.a = set;
+        this.b = bxVar;
     }
 }

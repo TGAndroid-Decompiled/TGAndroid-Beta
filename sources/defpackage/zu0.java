@@ -41,7 +41,7 @@ public final class zu0 {
             this.h = true;
             ?? tLMethod = new TLMethod();
             int i = this.a;
-            tLMethod.peer = gj7.w1(i).n1(this.b);
+            tLMethod.peer = mk7.w1(i).n1(this.b);
             tLMethod.limit = 20;
             int i2 = this.g;
             if (i2 == 3) {

@@ -80,10 +80,10 @@ public final class x30 extends FrameLayout {
             RectF rectF = this.a;
             if (!z && f2 != 1.0f) {
                 f3 = 20.0f;
-                aje.q0.setColor(aje.u0(aje.b5, j40Var.K0));
+                yle.q0.setColor(yle.u0(yle.b5, j40Var.K0));
                 f4 = 4.0f;
                 rectF.set(j40Var.v0, j40Var.u0 + i4, getMeasuredWidth() - j40Var.v0, nm.M(24.0f) + j40Var.u0 + i4);
-                canvas.drawRoundRect(rectF, nm.M(12.0f) * f2, nm.M(12.0f) * f2, aje.q0);
+                canvas.drawRoundRect(rectF, nm.M(12.0f) * f2, nm.M(12.0f) * f2, yle.q0);
             } else {
                 f3 = 20.0f;
                 f4 = 4.0f;
@@ -91,16 +91,16 @@ public final class x30 extends FrameLayout {
             if (!z && f2 != 0.0f) {
                 int M5 = nm.M(36.0f);
                 rectF.set((getMeasuredWidth() - M5) / 2, i5, (getMeasuredWidth() + M5) / 2, nm.M(f4) + i5);
-                int u0 = aje.u0(aje.rj, j40Var.K0);
+                int u0 = yle.u0(yle.rj, j40Var.K0);
                 int alpha = Color.alpha(u0);
-                aje.q0.setColor(u0);
-                aje.q0.setAlpha((int) (alpha * 1.0f * f2));
-                canvas.drawRoundRect(rectF, nm.M(2.0f), nm.M(2.0f), aje.q0);
+                yle.q0.setColor(u0);
+                yle.q0.setAlpha((int) (alpha * 1.0f * f2));
+                canvas.drawRoundRect(rectF, nm.M(2.0f), nm.M(2.0f), yle.q0);
             }
             if (z) {
                 y30Var.setVisibility(0);
                 int i6 = (i4 - nm.m) - j40Var.u0;
-                float max = Math.max(0.0f, rh4.z(1.0f, j40Var.J2, nm.M(6.0f), nm.M(f3) + i6) - y30Var.getTop());
+                float max = Math.max(0.0f, sh4.z(1.0f, j40Var.J2, nm.M(6.0f), nm.M(f3) + i6) - y30Var.getTop());
                 y30Var.setTranslationY(max);
                 j40Var.m1.setTranslationY(max);
             }

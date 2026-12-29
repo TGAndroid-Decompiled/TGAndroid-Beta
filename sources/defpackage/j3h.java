@@ -1,18 +1,17 @@
 package defpackage;
-public enum j3h implements cqh {
-    RESULT_UNKNOWN(0),
-    RESULT_SUCCESS(1),
-    RESULT_FAIL(2),
-    RESULT_SKIPPED(3);
-    
-    public final byte a;
+public final class j3h implements s08 {
+    public static final j3h a = new Object();
 
-    j3h(int i) {
-        this.a = i;
+    static {
+        zkg.l(zkg.i(kqg.class, new cpg(1)));
     }
 
     @Override
-    public final String toString() {
-        return "<" + j3h.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -49,6 +49,6 @@ public final class gc0 {
     }
 
     public final String toString() {
-        return ss6.r(new StringBuilder("LogResponse{nextRequestWaitMillis="), this.a, "}");
+        return zt6.r(new StringBuilder("LogResponse{nextRequestWaitMillis="), this.a, "}");
     }
 }

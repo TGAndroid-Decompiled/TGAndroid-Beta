@@ -1,19 +1,19 @@
 package defpackage;
-public final class p80 implements mz7 {
+public final class p80 implements s08 {
     public static final p80 a = new Object();
-    public static final kf4 b = kf4.c("rolloutVariant");
-    public static final kf4 c = kf4.c("parameterKey");
-    public static final kf4 d = kf4.c("parameterValue");
-    public static final kf4 e = kf4.c("templateVersion");
+    public static final lf4 b = lf4.c("rolloutVariant");
+    public static final lf4 c = lf4.c("parameterKey");
+    public static final lf4 d = lf4.c("parameterValue");
+    public static final lf4 e = lf4.c("templateVersion");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        r13 r13Var = (r13) obj;
-        nz7 nz7Var = (nz7) obj2;
-        nz7Var.a(b, ((kb0) r13Var).a);
-        kb0 kb0Var = (kb0) r13Var;
-        nz7Var.a(c, kb0Var.b);
-        nz7Var.a(d, kb0Var.c);
-        nz7Var.g(e, kb0Var.d);
+        s13 s13Var = (s13) obj;
+        t08 t08Var = (t08) obj2;
+        t08Var.a(b, ((kb0) s13Var).a);
+        kb0 kb0Var = (kb0) s13Var;
+        t08Var.a(c, kb0Var.b);
+        t08Var.a(d, kb0Var.c);
+        t08Var.g(e, kb0Var.d);
     }
 }

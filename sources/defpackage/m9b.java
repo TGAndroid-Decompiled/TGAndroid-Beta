@@ -1,35 +1,31 @@
 package defpackage;
+public final class m9b implements Runnable {
+    public final byte a;
+    public final cab b;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
-public final class m9b {
-    public boolean a;
-    public String b;
-    public long c;
-    public dm1 d;
-    public dm1 e;
-    public String f;
-    public String g;
-    public boolean h;
-    public final byte i;
-    public final String j;
-    public boolean k;
-    public boolean l;
-    public boolean m;
-    public boolean n;
-    public boolean o;
-
-    public m9b(String str, int i) {
-        this.j = str;
-        this.i = i;
+    public m9b(cab cabVar, byte b) {
+        this.a = b;
+        this.b = cabVar;
     }
 
-    public final void a(int i, int i2, int i3, v7f v7fVar) {
-        if (!this.k) {
-            this.k = true;
-            ?? tLMethod = new TLMethod();
-            tLMethod.token = this.f;
-            ConnectionsManager.getInstance(i).bindRequestToGuid(ConnectionsManager.getInstance(i).sendRequest(tLMethod, new ata(this, v7fVar, (byte) 7), null, null, 0, i3, 1, true), i2);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        cab cabVar = this.b;
+        switch (b) {
+            case 0:
+                cabVar.M1 = true;
+                cabVar.A0(null);
+                nm.i3(new m9b(cabVar, (byte) 1), 240L);
+                return;
+            case 1:
+                cabVar.dismiss();
+                return;
+            default:
+                r9b r9bVar = cabVar.r1;
+                r9bVar.J = false;
+                r9bVar.invalidate();
+                return;
         }
     }
 }

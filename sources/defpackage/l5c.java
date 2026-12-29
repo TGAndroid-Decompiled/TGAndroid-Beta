@@ -1,9 +1,23 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-public abstract class l5c extends TLObject {
-    public vxb data;
-    public String id;
-    public boolean save;
-    public byte[] tmp_password;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class l5c extends i5c {
+    public String slug;
+
+    @Override
+    public final String getName() {
+        return "inputChatThemeUniqueGift";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.slug = inputSerializedData.readString(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-2014978076);
+        outputSerializedData.writeString(this.slug);
+    }
 }

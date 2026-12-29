@@ -1,30 +1,20 @@
 package defpackage;
 
-import android.opengl.GLES20;
-public final class m55 {
-    public static final m55 e = new m55(-1, -1, -1, -1);
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
+import java.util.concurrent.Executor;
+public interface m55 {
+    void b();
 
-    public m55(int i, int i2, int i3, int i4) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-    }
+    void c(g55 g55Var, n55 n55Var, long j);
 
-    public final void a() {
-        int i = this.a;
-        if (i != -1) {
-            GLES20.glDeleteTextures(1, new int[]{i}, 0);
-            ncg.d();
-        }
-        int i2 = this.b;
-        if (i2 != -1) {
-            GLES20.glDeleteFramebuffers(1, new int[]{i2}, 0);
-            ncg.d();
-        }
-    }
+    void d(n55 n55Var);
+
+    void e(Executor executor, pg3 pg3Var);
+
+    void f(d57 d57Var);
+
+    void flush();
+
+    void g(k55 k55Var);
+
+    void release();
 }

@@ -1,3 +1,4 @@
 package defpackage;
-public final class tz2 extends Error {
+public interface tz2 {
+    tz2 getCallerFrame();
 }

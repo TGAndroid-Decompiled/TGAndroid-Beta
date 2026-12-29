@@ -2,30 +2,25 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class rmd extends TLMethod {
-    public dlc settings;
+    public String code;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (1910827608 != i) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
-        }
-        return (dlc) TLObject.TLdeserialize("reactionsNotifySettings", tLObject, inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override
     public final String getName() {
-        return "account.setReactionsNotifySettings";
+        return "account.confirmPasswordEmail";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(829220168);
-        this.settings.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-1881204448);
+        outputSerializedData.writeString(this.code);
     }
 }

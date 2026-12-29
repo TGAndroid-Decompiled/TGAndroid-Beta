@@ -1,50 +1,48 @@
 package defpackage;
 
-import android.view.View;
-public final class il3 extends ep {
-    public final byte b;
-    public final zm3 c;
+import android.content.Context;
+import android.widget.FrameLayout;
+import org.telegram.ui.Components.FragmentContextView;
+public final class il3 extends FragmentContextView {
+    public final byte a1;
+    public final an3 b1;
 
-    public il3(zm3 zm3Var, byte b) {
-        super("animationValue", (byte) 0);
-        this.b = b;
+    public il3(an3 an3Var, Context context, an3 an3Var2, byte b) {
+        super(context, an3Var2, true);
+        this.a1 = b;
         switch (b) {
             case 1:
-                this.c = zm3Var;
-                super("viewPagerTranslation", (byte) 0);
+                this.b1 = an3Var;
+                super(context, an3Var2, false);
                 return;
             default:
-                this.c = zm3Var;
+                this.b1 = an3Var;
                 return;
         }
     }
 
     @Override
-    public final void c(Object obj, float f) {
-        switch (this.b) {
-            case 0:
-                ((zm3) obj).e5(f);
-                return;
-            default:
-                zm3 zm3Var = this.c;
-                zm3Var.M0 = f;
-                ((View) obj).setTranslationY(zm3Var.N0 + f);
-                zm3Var.i3();
-                return;
-        }
-    }
-
-    @Override
-    public final Object get(Object obj) {
-        byte b = this.b;
-        zm3 zm3Var = this.c;
+    public final void setVisibility(int i) {
+        byte b = this.a1;
+        boolean z = false;
+        an3 an3Var = this.b1;
         switch (b) {
             case 0:
-                zm3 zm3Var2 = (zm3) obj;
-                return Float.valueOf(zm3Var.R);
+                dn3 dn3Var = an3Var.O1;
+                FrameLayout frameLayout = an3Var.L1;
+                if (i == 0) {
+                    z = true;
+                }
+                dn3Var.j(frameLayout, z, true);
+                return;
             default:
-                View view = (View) obj;
-                return Float.valueOf(zm3Var.M0);
+                dn3 dn3Var2 = an3Var.O1;
+                FrameLayout frameLayout2 = an3Var.N1;
+                if (i == 0) {
+                    z = true;
+                }
+                dn3Var2.j(frameLayout2, z, true);
+                return;
         }
     }
 }

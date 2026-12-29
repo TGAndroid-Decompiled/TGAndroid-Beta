@@ -1,22 +1,22 @@
 package defpackage;
 public final class gi0 implements fi0 {
-    public final nsa a;
+    public final gua a;
 
-    public gi0(nsa nsaVar) {
-        this.a = nsaVar;
+    public gi0(gua guaVar) {
+        this.a = guaVar;
     }
 
     @Override
-    public final void a(vu2 vu2Var) {
-        boolean d = vu2Var.d();
-        nsa nsaVar = this.a;
+    public final void a(wu2 wu2Var) {
+        boolean d = wu2Var.d();
+        gua guaVar = this.a;
         if (d) {
-            nsaVar.j(null, nsaVar.E);
+            guaVar.j(null, guaVar.E);
             return;
         }
-        x6b x6bVar = nsaVar.u;
-        if (x6bVar != null) {
-            ((x75) x6bVar.b).onConnectionFailed(vu2Var);
+        q8b q8bVar = guaVar.u;
+        if (q8bVar != null) {
+            ((y75) q8bVar.b).onConnectionFailed(wu2Var);
         }
     }
 }

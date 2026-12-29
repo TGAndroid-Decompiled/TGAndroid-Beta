@@ -1,79 +1,89 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class jxb extends tub {
-    @Override
-    public final String getName() {
-        return "community";
-    }
-
+import org.telegram.tgnet.Vector;
+public final class jxb extends exb {
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
+        int readInt32 = inputSerializedData.readInt32(z) & (-2013265921);
         this.flags = readInt32;
-        this.creator = TLObject.hasFlag(readInt32, 1);
-        this.left = TLObject.hasFlag(this.flags, 4);
-        this.min = TLObject.hasFlag(this.flags, 4096);
-        int readInt322 = inputSerializedData.readInt32(z);
-        this.flags2 = readInt322;
-        this.collapsed_in_dialogs = TLObject.hasFlag(readInt322, 1048576);
-        this.id = inputSerializedData.readInt64(z);
-        if (TLObject.hasFlag(this.flags, 8192)) {
-            this.access_hash = inputSerializedData.readInt64(z);
+        this.can_view_participants = TLObject.hasFlag(readInt32, 8);
+        this.can_set_username = TLObject.hasFlag(this.flags, 64);
+        this.can_set_stickers = TLObject.hasFlag(this.flags, 128);
+        this.hidden_prehistory = TLObject.hasFlag(this.flags, 1024);
+        this.can_set_location = TLObject.hasFlag(this.flags, 65536);
+        this.has_scheduled = TLObject.hasFlag(this.flags, 524288);
+        this.can_view_stats = TLObject.hasFlag(this.flags, 1048576);
+        this.blocked = TLObject.hasFlag(this.flags, 4194304);
+        this.id = inputSerializedData.readInt32(z);
+        this.about = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.participants_count = inputSerializedData.readInt32(z);
         }
-        this.title = inputSerializedData.readString(z);
-        this.photo = TLRPC.ChatPhoto.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.date = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.admins_count = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.kicked_count = inputSerializedData.readInt32(z);
+            this.banned_count = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 8192)) {
+            this.online_count = inputSerializedData.readInt32(z);
+        }
+        this.read_inbox_max_id = inputSerializedData.readInt32(z);
+        this.read_outbox_max_id = inputSerializedData.readInt32(z);
+        this.unread_count = inputSerializedData.readInt32(z);
+        this.chat_photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.notify_settings = zkc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 8388608)) {
+            this.exported_invite = o2c.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        this.bot_info = Vector.deserialize(inputSerializedData, new nfe((byte) 2), z);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.migrated_from_chat_id = inputSerializedData.readInt32(z);
+            this.migrated_from_max_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.pinned_msg_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 256)) {
+            this.stickerset = TLRPC.StickerSet.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 512)) {
+            this.available_min_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 2048)) {
+            this.folder_id = inputSerializedData.readInt32(z);
+        }
         if (TLObject.hasFlag(this.flags, 16384)) {
-            this.admin_rights = TLRPC.TL_chatAdminRights.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.linked_chat_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 32768)) {
+            this.location = qwb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 131072)) {
+            this.slowmode_seconds = inputSerializedData.readInt32(z);
         }
         if (TLObject.hasFlag(this.flags, 262144)) {
-            this.default_banned_rights = TLRPC.TL_chatBannedRights.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.slowmode_next_send_date = inputSerializedData.readInt32(z);
         }
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(1710221652);
-        boolean z2 = true;
-        int flag = TLObject.setFlag(this.flags, 1, this.creator);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 4, this.left);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 4096, this.min);
-        this.flags = flag3;
-        if (this.admin_rights != null) {
-            z = true;
-        } else {
-            z = false;
+        if (TLObject.hasFlag(this.flags, 4096)) {
+            this.stats_dc = inputSerializedData.readInt32(z);
         }
-        int flag4 = TLObject.setFlag(flag3, 16384, z);
-        this.flags = flag4;
-        if (this.default_banned_rights == null) {
-            z2 = false;
+        this.pts = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 2097152)) {
+            this.call = y6c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        int flag5 = TLObject.setFlag(flag4, 262144, z2);
-        this.flags = flag5;
-        outputSerializedData.writeInt32(flag5);
-        int flag6 = TLObject.setFlag(this.flags2, 1048576, this.collapsed_in_dialogs);
-        this.flags2 = flag6;
-        outputSerializedData.writeInt32(flag6);
-        outputSerializedData.writeInt64(this.id);
-        if (TLObject.hasFlag(this.flags, 8192)) {
-            outputSerializedData.writeInt64(this.access_hash);
+        if (TLObject.hasFlag(this.flags, 16777216)) {
+            this.ttl_period = inputSerializedData.readInt32(z);
         }
-        outputSerializedData.writeString(this.title);
-        this.photo.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.date);
-        if (TLObject.hasFlag(this.flags, 16384)) {
-            this.admin_rights.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 33554432)) {
+            this.pending_suggestions = Vector.deserializeString(inputSerializedData, z);
         }
-        if (TLObject.hasFlag(this.flags, 262144)) {
-            this.default_banned_rights.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 67108864)) {
+            this.groupcall_default_join_as = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
     }
 }

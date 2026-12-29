@@ -1,97 +1,58 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.ObjectAnimator;
-import android.view.View;
-import android.widget.ImageView;
+import android.widget.FrameLayout;
+import java.io.File;
+import org.telegram.messenger.camera.CameraController;
+import org.telegram.messenger.camera.CameraSessionWrapper;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class p62 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final ChatAttachAlertPhotoLayout b;
+import org.telegram.ui.Components.ShutterButton;
+public final class p62 implements yta {
+    public File a;
+    public boolean b;
+    public final ule c;
+    public final FrameLayout d;
+    public final ChatAttachAlertPhotoLayout e;
 
-    public p62(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, byte b) {
-        this.a = b;
-        this.b = chatAttachAlertPhotoLayout;
+    public p62(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, ule uleVar, FrameLayout frameLayout) {
+        this.e = chatAttachAlertPhotoLayout;
+        this.c = uleVar;
+        this.d = frameLayout;
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        int i;
-        byte b = this.a;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.b;
-        switch (b) {
-            case 0:
-                ImageView imageView = chatAttachAlertPhotoLayout.G0;
-                b72 b72Var = chatAttachAlertPhotoLayout.h0;
-                if (b72Var != null && b72Var.isFrontface()) {
-                    i = 2131230933;
+    public final void a() {
+        c72 c72Var;
+        boolean z;
+        boolean z2;
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.e;
+        w22 w22Var = chatAttachAlertPhotoLayout.d;
+        ShutterButton shutterButton = chatAttachAlertPhotoLayout.z0;
+        if (!chatAttachAlertPhotoLayout.H0 && (c72Var = chatAttachAlertPhotoLayout.h0) != null && c72Var.getCameraSession() != null) {
+            if (shutterButton.getState() == zta.b) {
+                chatAttachAlertPhotoLayout.K0();
+                CameraController.getInstance().stopVideoRecording(chatAttachAlertPhotoLayout.h0.getCameraSession(), false);
+                shutterButton.a(zta.a);
+            } else if (!chatAttachAlertPhotoLayout.M0) {
+                mob.w(null, 2131749201, new v41(chatAttachAlertPhotoLayout.h0, this.c), null);
+            } else {
+                e eVar = w22Var.n1;
+                if ((eVar instanceof yv1) && ((yv1) eVar).C()) {
+                    z = true;
                 } else {
-                    i = 2131230934;
+                    z = false;
                 }
-                imageView.setImageResource(i);
-                ObjectAnimator.ofFloat(imageView, View.SCALE_X, 1.0f).setDuration(100L).start();
-                return;
-            case 1:
-                chatAttachAlertPhotoLayout.B0 = null;
-                return;
-            case 2:
-                chatAttachAlertPhotoLayout.D1.e();
-                chatAttachAlertPhotoLayout.s0 = false;
-                b72 b72Var2 = chatAttachAlertPhotoLayout.h0;
-                if (b72Var2 != null) {
-                    b72Var2.invalidateOutline();
-                    chatAttachAlertPhotoLayout.h0.invalidate();
+                File r0 = nm.r0(null, z);
+                boolean isSameTakePictureOrientation = chatAttachAlertPhotoLayout.h0.getCameraSession().isSameTakePictureOrientation();
+                CameraSessionWrapper cameraSession = chatAttachAlertPhotoLayout.h0.getCameraSession();
+                if (!(w22Var.n1 instanceof yv1) && w22Var.c2 != 2) {
+                    z2 = false;
+                } else {
+                    z2 = true;
                 }
-                if (chatAttachAlertPhotoLayout.q0) {
-                    chatAttachAlertPhotoLayout.d.g3.B0();
-                }
-                b72 b72Var3 = chatAttachAlertPhotoLayout.h0;
-                if (b72Var3 != null) {
-                    b72Var3.setSystemUiVisibility(1028);
-                }
-                q62 q62Var = chatAttachAlertPhotoLayout.T;
-                if (q62Var != null) {
-                    q62Var.invalidate();
-                    return;
-                }
-                return;
-            default:
-                k1g k1gVar = chatAttachAlertPhotoLayout.A0;
-                chatAttachAlertPhotoLayout.D1.e();
-                chatAttachAlertPhotoLayout.K1 = false;
-                chatAttachAlertPhotoLayout.setAlertKeepScreenOn(false);
-                chatAttachAlertPhotoLayout.setCameraOpenProgress(0.0f);
-                chatAttachAlertPhotoLayout.s0 = false;
-                q62 q62Var2 = chatAttachAlertPhotoLayout.T;
-                if (q62Var2 != null) {
-                    q62Var2.invalidate();
-                }
-                b72 b72Var4 = chatAttachAlertPhotoLayout.h0;
-                if (b72Var4 != null) {
-                    b72Var4.invalidateOutline();
-                    chatAttachAlertPhotoLayout.h0.invalidate();
-                }
-                chatAttachAlertPhotoLayout.q0 = false;
-                ie ieVar = chatAttachAlertPhotoLayout.y0;
-                if (ieVar != null) {
-                    ieVar.setVisibility(8);
-                }
-                if (k1gVar != null) {
-                    k1gVar.setVisibility(8);
-                    k1gVar.setTag(null);
-                }
-                q62 q62Var3 = chatAttachAlertPhotoLayout.N;
-                if (q62Var3 != null) {
-                    q62Var3.setVisibility(8);
-                }
-                b72 b72Var5 = chatAttachAlertPhotoLayout.h0;
-                if (b72Var5 != null) {
-                    b72Var5.setFpsLimit(30);
-                    chatAttachAlertPhotoLayout.h0.setSystemUiVisibility(1024);
-                    return;
-                }
-                return;
+                cameraSession.setFlipFront(z2);
+                chatAttachAlertPhotoLayout.H0 = CameraController.getInstance().takePicture(r0, false, chatAttachAlertPhotoLayout.h0.getCameraSessionObject(), new n62(this, r0, isSameTakePictureOrientation, (byte) 0));
+                chatAttachAlertPhotoLayout.h0.startTakePictureAnimation(true);
+            }
         }
     }
 }

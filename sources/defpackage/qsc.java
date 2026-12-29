@@ -1,24 +1,16 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class qsc extends TLObject {
-    public long event_id;
-
-    @Override
-    public final String getName() {
-        return "tonConnectNextEventId";
-    }
-
+import org.telegram.tgnet.TLRPC;
+public final class qsc extends psc {
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.event_id = inputSerializedData.readInt64(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1478780131);
-        outputSerializedData.writeInt64(this.event_id);
+        this.name = inputSerializedData.readString(z);
+        this.document = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        ?? tLObject = new TLObject();
+        tLObject.permille = readInt32;
+        this.rarity = tLObject;
     }
 }

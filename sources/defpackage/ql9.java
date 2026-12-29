@@ -1,41 +1,73 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public enum ql9 implements Parcelable {
-    RESIDENT_KEY_DISCOURAGED("discouraged"),
-    RESIDENT_KEY_PREFERRED("preferred"),
-    RESIDENT_KEY_REQUIRED("required");
-    
-    public static final Parcelable.Creator<ql9> CREATOR = new sbg((byte) 5);
-    public final String a;
+import android.os.SystemClock;
+import android.util.Log;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+public final class ql9 {
+    public final double a;
+    public final double b;
+    public final long c;
+    public final long d;
+    public final int e;
+    public final ArrayBlockingQueue f;
+    public final ThreadPoolExecutor g;
+    public final g4f h;
+    public final ey3 i;
+    public int j;
+    public long k;
 
-    ql9(String str) {
-        this.a = str;
+    public ql9(g4f g4fVar, ila ilaVar, ey3 ey3Var) {
+        double d = ilaVar.d;
+        double d2 = ilaVar.e;
+        this.a = d;
+        this.b = d2;
+        this.c = ilaVar.f * 1000;
+        this.h = g4fVar;
+        this.i = ey3Var;
+        this.d = SystemClock.elapsedRealtime();
+        int i = (int) d;
+        this.e = i;
+        ArrayBlockingQueue arrayBlockingQueue = new ArrayBlockingQueue(i);
+        this.f = arrayBlockingQueue;
+        this.g = new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS, arrayBlockingQueue);
+        this.j = 0;
+        this.k = 0L;
     }
 
-    public static ql9 a(String str) {
-        ql9[] values;
-        for (ql9 ql9Var : values()) {
-            if (str.equals(ql9Var.a)) {
-                return ql9Var;
-            }
+    public final int a() {
+        int max;
+        if (this.k == 0) {
+            this.k = System.currentTimeMillis();
         }
-        throw new Exception(ss6.o("Resident key requirement ", str, " not supported"));
+        int currentTimeMillis = (int) ((System.currentTimeMillis() - this.k) / this.c);
+        int size = this.f.size();
+        int i = this.j;
+        if (size == this.e) {
+            max = Math.min(100, i + currentTimeMillis);
+        } else {
+            max = Math.max(0, i - currentTimeMillis);
+        }
+        if (this.j != max) {
+            this.j = max;
+            this.k = System.currentTimeMillis();
+        }
+        return max;
     }
 
-    @Override
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override
-    public final String toString() {
-        return this.a;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
+    public final void b(fa0 fa0Var, TaskCompletionSource taskCompletionSource) {
+        boolean z;
+        String str = "Sending report through Google DataTransport: " + fa0Var.b;
+        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+            Log.d("FirebaseCrashlytics", str, null);
+        }
+        if (SystemClock.elapsedRealtime() - this.d < 2000) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.h.a(new rb0(null, fa0Var.a, ww8.c, null), new rh(this, taskCompletionSource, z, fa0Var, (byte) 6));
     }
 }

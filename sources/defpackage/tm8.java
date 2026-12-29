@@ -1,14 +1,10 @@
 package defpackage;
-public final class tm8 {
-    public final byte a;
-    public final int b;
-    public final String c;
-    public final boolean d;
 
-    public tm8(int i, int i2, String str, boolean z) {
-        this.a = i;
-        this.b = i2;
-        this.c = str;
-        this.d = z;
-    }
+import android.view.animation.DecelerateInterpolator;
+public final class tm8 {
+    public static final tm8 e = new tm8();
+    public DecelerateInterpolator b;
+    public short a = 200;
+    public boolean c = true;
+    public boolean d = true;
 }

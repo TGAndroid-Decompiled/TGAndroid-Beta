@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.Map;
-public final class c20 implements cs8 {
+public final class c20 implements ut8 {
     public final byte a;
 
     public c20(byte b) {
@@ -24,29 +24,29 @@ public final class c20 implements cs8 {
                 }
                 return true;
             case 3:
-                if (((db4) obj).b == null) {
+                if (((eb4) obj).b == null) {
                     return false;
                 }
                 return true;
             case 4:
-                if (((db4) obj).c == null) {
+                if (((eb4) obj).c == null) {
                     return false;
                 }
                 return true;
             case 5:
-                qy5 qy5Var = (qy5) obj;
-                if (!qy5Var.b.equals("com.apple.iTunes") || !qy5Var.c.equals("iTunSMPB")) {
+                ry5 ry5Var = (ry5) obj;
+                if (!ry5Var.b.equals("com.apple.iTunes") || !ry5Var.c.equals("iTunSMPB")) {
                     return false;
                 }
                 return true;
             case 6:
-                return pph.a(((ky3) obj).a, new c20((byte) 9));
+                return gth.a(((ly3) obj).a, new c20((byte) 9));
             case 7:
-                return pph.a(((ky3) obj).a, new c20((byte) 8));
+                return gth.a(((ly3) obj).a, new c20((byte) 8));
             case 8:
-                return !((jy3) obj).f.b.isEmpty();
+                return !((ky3) obj).f.b.isEmpty();
             default:
-                return !((jy3) obj).f.a.isEmpty();
+                return !((ky3) obj).f.a.isEmpty();
         }
     }
 }

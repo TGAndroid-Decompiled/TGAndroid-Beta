@@ -1,147 +1,172 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.a;
-public final class jn3 extends FrameLayout {
-    public boolean a;
-    public final kn3 b;
+import j$.util.Objects;
+import java.util.HashMap;
+import org.telegram.messenger.support.LongSparseIntArray;
+public final class jn3 extends la {
+    public final g0c c;
+    public final xnc d;
+    public final zzb e;
+    public final boolean f;
+    public final boolean g;
+    public final boolean h;
+    public final q9d i;
+    public final int j;
+    public final int k;
+    public final String l;
+    public final bxb m;
+    public final k2d n;
 
-    public jn3(kn3 kn3Var, Context context) {
-        super(context);
-        this.b = kn3Var;
+    public jn3(ln3 ln3Var, int i, g0c g0cVar) {
+        super(i, true);
+        char c;
+        LongSparseIntArray longSparseIntArray = ln3Var.b0;
+        boolean z = true;
+        this.c = g0cVar;
+        if (g0cVar != null) {
+            int i2 = longSparseIntArray.get(g0cVar.id, -1);
+            if (i2 >= 0) {
+                this.k = i2;
+            } else {
+                int i3 = ln3Var.a0;
+                ln3Var.a0 = i3 + 1;
+                this.k = i3;
+                longSparseIntArray.put(g0cVar.id, i3);
+            }
+        } else if (i == 19) {
+            this.k = 5;
+        } else {
+            int i4 = ln3Var.a0;
+            ln3Var.a0 = i4 + 1;
+            this.k = i4;
+        }
+        if (g0cVar != null) {
+            int i5 = ln3Var.h;
+            int i6 = ln3Var.J;
+            if (i5 != 7 && i5 != 8) {
+                this.g = g0cVar.pinned;
+            } else {
+                sj7[] sj7VarArr = mk7.w1(i6).Q;
+                if (ln3Var.h == 8) {
+                    c = 1;
+                } else {
+                    c = 0;
+                }
+                sj7 sj7Var = sj7VarArr[c];
+                this.g = (sj7Var == null || sj7Var.j.indexOfKey(g0cVar.id) < 0) ? false : z;
+            }
+            this.h = g0cVar.isFolder;
+            this.f = mk7.w1(i6).z2(g0cVar.id);
+        }
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        boolean z;
-        int i3;
-        int i4;
-        float f;
-        int i5;
-        int i6;
-        float f2;
-        kn3 kn3Var = this.b;
-        int size = kn3Var.Q.size();
-        int i7 = kn3Var.r;
-        int i8 = 0;
-        if (i7 == 0 && kn3Var.h == 0 && gj7.w1(kn3Var.J).W.f(2305843009213693953L) != null) {
-            z = true;
+    public final int hashCode() {
+        return Objects.hash(this.c, this.m, this.d, this.e, this.l);
+    }
+
+    public jn3(ln3 ln3Var, String str) {
+        super(22, false);
+        HashMap hashMap = ln3Var.c0;
+        Integer num = (Integer) hashMap.get(str);
+        if (num != null) {
+            this.k = num.intValue();
         } else {
-            z = false;
+            int i = ln3Var.a0;
+            ln3Var.a0 = i + 1;
+            this.k = i;
+            hashMap.put(str, Integer.valueOf(i));
         }
-        View view = (View) getParent();
-        if (view instanceof sn0) {
-            i3 = ((sn0) view).i3;
+        this.l = str;
+    }
+
+    public jn3(ln3 ln3Var, k2d k2dVar) {
+        super(23, false);
+        this.n = k2dVar;
+        long j = k2dVar.id;
+        LongSparseIntArray longSparseIntArray = ln3Var.b0;
+        int i = longSparseIntArray.get(j, -1);
+        if (i >= 0) {
+            this.k = i;
+            return;
+        }
+        int i2 = ln3Var.a0;
+        ln3Var.a0 = i2 + 1;
+        this.k = i2;
+        longSparseIntArray.put(k2dVar.id, i2);
+    }
+
+    public jn3(ln3 ln3Var, bxb bxbVar) {
+        super(23, false);
+        this.m = bxbVar;
+        long j = bxbVar.id;
+        LongSparseIntArray longSparseIntArray = ln3Var.b0;
+        int i = longSparseIntArray.get(-j, -1);
+        if (i >= 0) {
+            this.k = i;
+            return;
+        }
+        int i2 = ln3Var.a0;
+        ln3Var.a0 = i2 + 1;
+        this.k = i2;
+        longSparseIntArray.put(-bxbVar.id, i2);
+    }
+
+    public jn3(ln3 ln3Var, q9d q9dVar) {
+        super(17, true);
+        this.i = q9dVar;
+        int i = ln3Var.a0;
+        ln3Var.a0 = i + 1;
+        this.k = i;
+    }
+
+    public jn3(ln3 ln3Var, xnc xncVar) {
+        super(4, true);
+        this.d = xncVar;
+        int i = ln3Var.a0;
+        ln3Var.a0 = i + 1;
+        this.k = i;
+    }
+
+    public jn3(ln3 ln3Var, int i) {
+        super(i, true);
+        this.j = i;
+        if (i == 10) {
+            this.k = 1;
+        } else if (i == 19) {
+            this.k = 5;
         } else {
-            i3 = 0;
+            int i2 = ln3Var.a0;
+            ln3Var.a0 = i2 + 1;
+            this.k = i2;
         }
-        boolean z2 = kn3Var.N;
-        int paddingTop = view.getPaddingTop();
-        int paddingBottom = view.getPaddingBottom();
-        int i9 = paddingTop - i3;
-        if (i7 == 1 && size == 1 && ((in3) kn3Var.Q.get(0)).a == 19) {
-            i4 = View.MeasureSpec.getSize(i2);
-            if (i4 == 0) {
-                i4 = view.getMeasuredHeight();
+    }
+
+    public jn3(ln3 ln3Var, int i, int i2) {
+        super(5, true);
+        this.j = i;
+        int i3 = ln3Var.a0;
+        ln3Var.a0 = i3 + 1;
+        this.k = i3;
+    }
+
+    public jn3(ln3 ln3Var, zzb zzbVar) {
+        super(6, true);
+        LongSparseIntArray longSparseIntArray = ln3Var.b0;
+        this.e = zzbVar;
+        if (zzbVar != null) {
+            int i = longSparseIntArray.get(zzbVar.user_id, -1);
+            if (i > 0) {
+                this.k = i;
+                return;
             }
-            if (i4 == 0) {
-                i4 = (nm.q.y - a.getCurrentActionBarHeight()) - nm.m;
-            }
-            if (kn3Var.V.O) {
-                i4 += nm.M(81.0f);
-            }
-        } else {
-            if (size != 0 && (i9 != 0 || z)) {
-                int size2 = View.MeasureSpec.getSize(i2);
-                if (size2 == 0) {
-                    size2 = view.getMeasuredHeight();
-                }
-                if (size2 == 0) {
-                    size2 = (nm.q.y - a.getCurrentActionBarHeight()) - nm.m;
-                }
-                int i10 = size2 - i3;
-                if (fna.l1) {
-                    f = 76.0f;
-                } else {
-                    f = 70.0f;
-                }
-                int M = nm.M(f);
-                int i11 = 0;
-                for (int i12 = 0; i12 < size; i12++) {
-                    int i13 = ((in3) kn3Var.Q.get(i12)).a;
-                    ArrayList arrayList = kn3Var.Q;
-                    if (i13 == 0) {
-                        if (((in3) arrayList.get(i12)).f && !z2) {
-                            if (fna.l1) {
-                                f2 = 86.0f;
-                            } else {
-                                f2 = 91.0f;
-                            }
-                            i11 += nm.M(f2);
-                        }
-                        i11 += M;
-                    } else {
-                        if (((in3) arrayList.get(i12)).a != 1) {
-                        }
-                        i11 += M;
-                    }
-                }
-                int i14 = (size - 1) + i11;
-                ArrayList arrayList2 = kn3Var.d;
-                if (arrayList2 != null) {
-                    i14 = g59.v(52.0f, (kn3Var.d.size() - 1) + (nm.M(58.0f) * arrayList2.size()), i14);
-                }
-                if (z) {
-                    i5 = M + 1;
-                } else {
-                    i5 = 0;
-                }
-                if (i14 < i10) {
-                    i4 = ((i10 - i14) + i5) - paddingBottom;
-                    if (i9 != 0) {
-                        i4 -= nm.m;
-                        if (!z2) {
-                            if (!kn3Var.W) {
-                                i4 -= a.getCurrentActionBarHeight();
-                                if (getParent() instanceof vm3) {
-                                    i6 = ((vm3) getParent()).D3;
-                                    i4 -= i6;
-                                }
-                            }
-                        }
-                        i4 -= i9;
-                    }
-                } else {
-                    int i15 = i14 - i10;
-                    if (i15 < i5) {
-                        i4 = (i5 - i15) - paddingBottom;
-                        if (i9 != 0) {
-                            i4 -= nm.m;
-                            if (!z2) {
-                                if (!kn3Var.W) {
-                                    i4 -= a.getCurrentActionBarHeight();
-                                    if (getParent() instanceof vm3) {
-                                        i6 = ((vm3) getParent()).D3;
-                                        i4 -= i6;
-                                    }
-                                }
-                            }
-                            i4 -= i9;
-                        }
-                    }
-                }
-            }
-            i4 = 0;
+            int i2 = ln3Var.a0;
+            ln3Var.a0 = i2 + 1;
+            this.k = i2;
+            longSparseIntArray.put(zzbVar.user_id, i2);
+            return;
         }
-        if (i4 >= 0) {
-            i8 = i4;
-        }
-        if (kn3Var.W) {
-            i8 += nm.M(1000.0f);
-        }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(i8, 1073741824));
+        int i3 = ln3Var.a0;
+        ln3Var.a0 = i3 + 1;
+        this.k = i3;
     }
 }

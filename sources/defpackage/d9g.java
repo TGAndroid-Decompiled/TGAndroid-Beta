@@ -1,46 +1,38 @@
 package defpackage;
-public final class d9g extends j9g {
-    public final transient int r;
-    public final transient int s;
-    public final j9g w;
 
-    public d9g(j9g j9gVar, int i, int i2) {
-        super((byte) 3);
-        this.w = j9gVar;
-        this.r = i;
-        this.s = i2;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class d9g extends d7g {
+    public final byte c;
+    public final TaskCompletionSource d;
+
+    public d9g(if4 if4Var, TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 0);
+        this.c = b;
+        this.d = taskCompletionSource;
     }
 
     @Override
-    public final Object get(int i) {
-        d9i.a(i, this.s);
-        return this.w.get(i + this.r);
+    public final void T(Status status, oo7 oo7Var) {
+        switch (this.c) {
+            case 0:
+                o3i.b(status, oo7Var, this.d);
+                return;
+            default:
+                super.T(status, oo7Var);
+                return;
+        }
     }
 
     @Override
-    public final Object[] r() {
-        return this.w.r();
-    }
-
-    @Override
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final int t() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override
-    public final j9g subList(int i, int i2) {
-        d9i.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public final void V(Status status, qo7 qo7Var) {
+        switch (this.c) {
+            case 1:
+                o3i.b(status, qo7Var, this.d);
+                return;
+            default:
+                super.V(status, qo7Var);
+                return;
+        }
     }
 }

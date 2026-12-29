@@ -2,303 +2,161 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Typeface;
-import android.os.SystemClock;
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.view.View;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class h02 extends View {
-    public StaticLayout H;
-    public float I;
-    public TextPaint J;
-    public final float K;
-    public float L;
-    public StaticLayout M;
-    public String N;
-    public int O;
-    public final ChatActivityEnterView P;
-    public boolean a;
-    public boolean b;
-    public String c;
-    public long d;
-    public long e;
-    public long f;
-    public long h;
-    public long n;
-    public boolean r;
-    public final SpannableStringBuilder s;
-    public final SpannableStringBuilder w;
-    public SpannableStringBuilder x;
-    public StaticLayout y;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import org.telegram.messenger.Utilities;
+public final class h02 extends an5 {
+    public final RectF o1;
+    private final Path p1;
+    private final Path q1;
+    public float r1;
+    public float s1;
+    public float t1;
+    public float u1;
+    public int v1;
+    public float w1;
+    public final Paint x1;
 
-    public h02(ChatActivityEnterView chatActivityEnterView, Context context) {
-        super(context);
-        this.P = chatActivityEnterView;
-        this.s = new SpannableStringBuilder();
-        this.w = new SpannableStringBuilder();
-        this.x = new SpannableStringBuilder();
-        this.K = nm.M(15.0f);
+    public h02(Context context) {
+        super(context, 2);
+        this.o1 = new RectF();
+        this.p1 = new Path();
+        this.q1 = new Path();
+        this.r1 = -1.0f;
+        this.s1 = -1.0f;
+        this.t1 = -1.0f;
+        this.v1 = -1;
+        this.w1 = nm.O(7.0f);
+        this.x1 = new Paint(1);
+        this.H = nm.O(8.0f);
+        this.I = nm.O(7.0f);
     }
 
-    public final StaticLayout a() {
-        String spannableStringBuilder = this.x.toString();
-        if (this.M == null || this.O != getMeasuredWidth() || !spannableStringBuilder.equals(this.N)) {
-            this.N = spannableStringBuilder;
-            this.O = getMeasuredWidth();
-            this.M = new StaticLayout(spannableStringBuilder, this.J, this.O, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-        }
-        return this.M;
-    }
-
-    public final void b(long j) {
-        this.a = true;
-        long currentTimeMillis = System.currentTimeMillis() - j;
-        this.d = currentTimeMillis;
-        this.h = j;
-        this.f = currentTimeMillis;
-        invalidate();
-    }
-
-    public final void c() {
-        if (this.a) {
-            this.a = false;
-            if (this.d > 0) {
-                this.e = System.currentTimeMillis();
-            }
-            invalidate();
-        }
-        this.f = 0L;
-    }
-
-    public float getLeftProperty() {
-        return this.L;
+    public static void C(Path path, float f, float f2, float f3, float f4, float f5, float f6, float f7) {
+        double acos = Math.acos(Utilities.i((f4 * f6) + (f3 * f5), 1.0f, -1.0f));
+        float tan = (float) (Math.tan(acos / 2.0d) * f7);
+        float tan2 = ((float) (Math.tan(acos / 4.0d) * 1.3333333333333333d)) * f7;
+        float f8 = f - (f3 * tan);
+        float f9 = f2 - (f4 * tan);
+        float f10 = (f5 * tan) + f;
+        float f11 = (tan * f6) + f2;
+        path.lineTo(f8, f9);
+        path.cubicTo((f3 * tan2) + f8, (f4 * tan2) + f9, f10 - (f5 * tan2), f11 - (f6 * tan2), f10, f11);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        long j;
-        long j2;
-        SpannableStringBuilder spannableStringBuilder;
-        long min;
-        String str;
-        int threadMessageId;
-        int i;
-        int i2;
-        TextPaint textPaint = this.J;
-        ChatActivityEnterView chatActivityEnterView = this.P;
-        if (textPaint == null) {
-            TextPaint textPaint2 = new TextPaint(1);
-            this.J = textPaint2;
-            textPaint2.setTextSize(nm.M(14.0f));
-            this.J.setTypeface(nm.o());
-            this.J.setFontFeatureSettings("tnum");
-            TextPaint textPaint3 = this.J;
-            int i3 = aje.A6;
-            float f = ChatActivityEnterView.s9;
-            textPaint3.setColor(chatActivityEnterView.M0(i3));
+    public final void c(Canvas canvas, float f) {
+        float O;
+        Paint paint;
+        if (-1 != this.v1) {
+            this.v1 = -1;
+            this.L.u(-1);
+            this.N.setColor(-1);
         }
-        long currentTimeMillis = System.currentTimeMillis();
-        if (this.a) {
-            if (this.r) {
-                j = this.h;
-            } else {
-                j = currentTimeMillis - this.d;
-            }
+        Path path = this.I0;
+        RectF rectF = this.o1;
+        path.computeBounds(rectF, true);
+        rectF.right -= this.w1;
+        if (rectF.height() < nm.O(44.0f)) {
+            O = Math.round(rectF.height() * 0.36f);
         } else {
-            j = this.e - this.d;
+            O = nm.O(7.0f);
         }
-        long j3 = j / 1000;
-        int i4 = ((int) (j % 1000)) / 10;
-        long j4 = 0;
-        if (chatActivityEnterView.g1 && j >= 59500 && !this.b) {
-            chatActivityEnterView.v3 = -1.0f;
-            if (chatActivityEnterView.o3()) {
-                chatActivityEnterView.T2(true);
-            }
-            yz1 yz1Var = chatActivityEnterView.R3;
-            if (chatActivityEnterView.S) {
-                i2 = Integer.MAX_VALUE;
-            } else {
-                i2 = 0;
-            }
-            yz1Var.h1(3, 0, i2, chatActivityEnterView.G8, 0L, true);
-            cy1 cy1Var = chatActivityEnterView.N0;
-            chatActivityEnterView.G8 = 0L;
-            cy1Var.setEffect(0L);
-            this.b = true;
-        }
-        if (this.a && currentTimeMillis > this.f + 5000) {
-            this.f = currentTimeMillis;
-            gj7 w1 = gj7.w1(chatActivityEnterView.U);
-            long j5 = chatActivityEnterView.I3;
-            threadMessageId = chatActivityEnterView.getThreadMessageId();
-            long j6 = threadMessageId;
-            if (chatActivityEnterView.g1) {
-                i = 7;
-            } else {
-                i = 1;
-            }
-            w1.W4(i, 0, j5, j6, null);
-        }
-        long j7 = (int) j3;
-        Typeface typeface = nm.a;
-        StringBuilder sb = new StringBuilder();
-        long j8 = j7 / 60;
-        if (j8 >= 60) {
-            sb.append(j8 / 60);
-            sb.append(":");
-            nm.s2(j8 % 60, sb);
-            sb.append(":");
-            nm.s2(j7 % 60, sb);
-            sb.append(",");
-            sb.append(i4 / 10);
-        } else {
-            sb.append(j8);
-            sb.append(":");
-            nm.s2(j7 % 60, sb);
-            sb.append(",");
-            sb.append(i4 / 10);
-        }
-        String sb2 = sb.toString();
-        if (sb2.length() >= 3 && (str = this.c) != null && str.length() >= 3 && sb2.length() == this.c.length() && sb2.charAt(sb2.length() - 3) != this.c.charAt(sb2.length() - 3)) {
-            int length = sb2.length();
-            SpannableStringBuilder spannableStringBuilder2 = this.s;
-            spannableStringBuilder2.clear();
-            SpannableStringBuilder spannableStringBuilder3 = this.w;
-            spannableStringBuilder3.clear();
-            this.x.clear();
-            spannableStringBuilder2.append((CharSequence) sb2);
-            spannableStringBuilder3.append((CharSequence) this.c);
-            this.x.append((CharSequence) sb2);
-            int i5 = -1;
-            int i6 = -1;
-            int i7 = 0;
-            int i8 = 0;
-            int i9 = 0;
-            while (true) {
-                j2 = j4;
-                if (i7 >= length - 1) {
-                    break;
-                }
-                if (this.c.charAt(i7) != sb2.charAt(i7)) {
-                    if (i9 == 0) {
-                        i6 = i7;
-                    }
-                    i9++;
-                    if (i8 != 0) {
-                        a03 a03Var = new a03((byte) 1);
-                        if (i7 == length - 2) {
-                            i8++;
-                        }
-                        int i10 = i8 + i5;
-                        spannableStringBuilder2.setSpan(a03Var, i5, i10, 33);
-                        spannableStringBuilder3.setSpan(a03Var, i5, i10, 33);
-                        i8 = 0;
-                    }
-                } else {
-                    if (i8 == 0) {
-                        i5 = i7;
-                    }
-                    i8++;
-                    if (i9 != 0) {
-                        this.x.setSpan(new a03((byte) 1), i6, i9 + i6, 33);
-                        i9 = 0;
-                    }
-                }
-                i7++;
-                j4 = j2;
-            }
-            if (i8 != 0) {
-                a03 a03Var2 = new a03((byte) 1);
-                int i11 = i8 + i5 + 1;
-                spannableStringBuilder2.setSpan(a03Var2, i5, i11, 33);
-                spannableStringBuilder3.setSpan(a03Var2, i5, i11, 33);
-            }
-            if (i9 != 0) {
-                this.x.setSpan(new a03((byte) 1), i6, i9 + i6, 33);
-            }
-            TextPaint textPaint4 = this.J;
-            int measuredWidth = getMeasuredWidth();
-            Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
-            this.y = new StaticLayout(spannableStringBuilder2, textPaint4, measuredWidth, alignment, 1.0f, 0.0f, false);
-            this.H = new StaticLayout(spannableStringBuilder3, this.J, getMeasuredWidth(), alignment, 1.0f, 0.0f, false);
-            this.I = 1.0f;
-        } else {
-            j2 = 0;
-            SpannableStringBuilder spannableStringBuilder4 = this.x;
-            if (spannableStringBuilder4 == null) {
-                spannableStringBuilder4 = new SpannableStringBuilder(sb2);
-                this.x = spannableStringBuilder4;
-            }
-            if (spannableStringBuilder4.length() != 0 && this.x.length() == sb2.length()) {
-                this.x.replace(spannableStringBuilder.length() - 1, this.x.length(), (CharSequence) sb2, (sb2.length() - 1) - (sb2.length() - this.x.length()), sb2.length());
-            } else {
-                this.x.clear();
-                this.x.append((CharSequence) sb2);
-            }
-        }
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j9 = this.n;
-        if (j9 == j2) {
-            min = 16;
-        } else {
-            min = Math.min(50L, elapsedRealtime - j9);
-        }
-        this.n = elapsedRealtime;
-        float f2 = this.I;
-        if (f2 != 0.0f) {
-            float f3 = f2 - (((float) min) / 116.0f);
-            this.I = f3;
-            if (f3 < 0.0f) {
-                this.I = 0.0f;
-            }
-        }
-        float measuredHeight = getMeasuredHeight() / 2;
-        if (this.I == 0.0f) {
-            this.x.clearSpans();
-            StaticLayout a = a();
-            canvas.save();
-            g59.m(a.getHeight(), 2.0f, measuredHeight, 0.0f, canvas);
-            a.draw(canvas);
-            canvas.restore();
-            this.L = a.getLineWidth(0) + 0.0f;
-        } else {
-            StaticLayout staticLayout = this.y;
-            float f4 = this.K;
-            if (staticLayout != null) {
-                canvas.save();
-                this.J.setAlpha((int) ((1.0f - this.I) * 255.0f));
-                canvas.translate(0.0f, (measuredHeight - (this.y.getHeight() / 2.0f)) - (this.I * f4));
-                this.y.draw(canvas);
-                canvas.restore();
-            }
-            if (this.H != null) {
-                canvas.save();
-                this.J.setAlpha((int) (this.I * 255.0f));
-                canvas.translate(0.0f, rh4.z(1.0f, this.I, f4, measuredHeight - (this.H.getHeight() / 2.0f)));
-                this.H.draw(canvas);
-                canvas.restore();
-            }
-            canvas.save();
-            this.J.setAlpha(255);
-            StaticLayout a2 = a();
-            g59.m(a2.getHeight(), 2.0f, measuredHeight, 0.0f, canvas);
-            a2.draw(canvas);
-            canvas.restore();
-            this.L = a2.getLineWidth(0) + 0.0f;
-        }
-        this.c = sb2;
-        if ((this.a || this.I != 0.0f) && !this.r) {
+        if (Math.abs(O - this.w1) > 0.5f) {
+            this.w1 = O;
+            float f2 = O / nm.p;
+            this.H = nm.O(8.0f);
+            this.I = nm.O(f2);
+            q(0.0f, this.u1 + 0.01f);
+            this.r1 = -1.0f;
             invalidate();
+            return;
         }
+        float i = Utilities.i(this.u1, rectF.bottom - nm.O(8.0f), nm.O(8.0f) + rectF.top) - rectF.top;
+        if (Math.abs(rectF.width() - this.r1) > 0.5f || Math.abs(rectF.height() - this.s1) > 0.5f || Math.abs(i - this.t1) > 0.5f) {
+            float width = rectF.width();
+            float height = rectF.height();
+            this.r1 = width;
+            this.s1 = height;
+            this.t1 = i;
+            if (height < nm.O(44.0f)) {
+                float f3 = height / 2.0f;
+                float f4 = this.w1;
+                float O2 = nm.O(7.0f);
+                float O3 = nm.O(4.0f);
+                double d = f3;
+                double d2 = O3;
+                float O4 = ((f4 + width) - nm.O(2.0f)) + ((float) ((d2 / Math.sin(Math.atan2(f4, d))) - d2));
+                float f5 = O4 - width;
+                float hypot = (float) Math.hypot(f5, d);
+                float f6 = f5 / hypot;
+                float f7 = f3 / hypot;
+                Path path2 = this.p1;
+                path2.rewind();
+                path2.moveTo(f3, 0.0f);
+                C(path2, width, 0.0f, 1.0f, 0.0f, f6, f7, O2);
+                float f8 = -f6;
+                C(path2, O4, f3, f6, f7, f8, f7, O3);
+                C(path2, width, height, f8, f7, -1.0f, 0.0f, O2);
+                path2.lineTo(f3, height);
+                path2.arcTo(0.0f, 0.0f, f3 * 2.0f, height, 90.0f, 180.0f, false);
+                path2.close();
+            } else {
+                float O5 = nm.O(8.0f);
+                float O6 = nm.O(7.0f);
+                float min = Math.min(height / 2.0f, nm.O(18.0f));
+                float f9 = i - O5;
+                float max = Math.max(nm.O(4.0f), Math.min(min, Math.min(f9, (height - i) - O5)));
+                Path path3 = this.p1;
+                path3.rewind();
+                path3.moveTo(min, 0.0f);
+                float f10 = width - max;
+                path3.lineTo(f10, 0.0f);
+                path3.quadTo(width, 0.0f, width, max);
+                float max2 = Math.max(max, f9);
+                float f11 = height - max;
+                float min2 = Math.min(f11, i + O5);
+                path3.lineTo(width, max2);
+                float O7 = nm.O(2.0f);
+                float O8 = nm.O(1.5f);
+                double d3 = O7;
+                float O9 = ((O6 + width) - nm.O(2.0f)) + ((float) ((d3 / Math.sin(Math.atan2(O5, O6))) - d3));
+                float f12 = O9 - width;
+                double d4 = f12;
+                float f13 = i - max2;
+                float hypot2 = (float) Math.hypot(d4, f13);
+                float f14 = f12 / hypot2;
+                float f15 = f13 / hypot2;
+                float f16 = min2 - i;
+                float hypot3 = (float) Math.hypot(d4, f16);
+                float f17 = (-f12) / hypot3;
+                float f18 = f16 / hypot3;
+                C(path3, width, max2, 0.0f, 1.0f, f14, f15, O8);
+                C(path3, O9, i, f14, f15, f17, f18, O7);
+                C(path3, width, min2, f17, f18, 0.0f, 1.0f, O8);
+                path3.lineTo(width, f11);
+                path3.quadTo(width, height, f10, height);
+                path3.lineTo(min, height);
+                float f19 = min * 2.0f;
+                path3.arcTo(0.0f, height - f19, f19, height, 90.0f, 90.0f, false);
+                path3.lineTo(0.0f, min);
+                path3.arcTo(0.0f, 0.0f, f19, f19, 180.0f, 90.0f, false);
+                path3.close();
+            }
+        }
+        this.p1.offset(rectF.left, rectF.top, this.q1);
+        int color = this.J.getColor();
+        Paint paint2 = this.x1;
+        paint2.setColor(color);
+        paint2.setAlpha((int) (Color.alpha(paint.getColor()) * f));
+        canvas.drawPath(this.q1, paint2);
     }
 
-    public void setExternalFrameClock(boolean z) {
-        this.r = z;
-        this.n = SystemClock.elapsedRealtime();
-        invalidate();
+    @Override
+    public final void q(float f, float f2) {
+        this.u1 = f2;
+        super.q(f, f2);
     }
 }

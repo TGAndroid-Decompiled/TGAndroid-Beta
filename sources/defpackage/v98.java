@@ -1,35 +1,49 @@
 package defpackage;
-public final class v98 implements g2f {
-    public final byte a;
-    public final int b;
-    public final e8f c;
-    public final ew0 d;
-    public final aa8 e;
-    public final y7f f;
-    public final boolean h;
-    public final boolean n;
-    public final h64 r;
 
-    public v98(int i, e8f e8fVar, ew0 ew0Var, aa8 aa8Var, y7f y7fVar, boolean z, boolean z2, h64 h64Var, byte b) {
+import java.util.ArrayList;
+import org.telegram.ui.PasskeysActivity;
+public final class v98 implements nbf {
+    public final byte a;
+    public final PasskeysActivity b;
+
+    public v98(PasskeysActivity passkeysActivity, byte b) {
         this.a = b;
-        this.b = i;
-        this.c = e8fVar;
-        this.d = ew0Var;
-        this.e = aa8Var;
-        this.f = y7fVar;
-        this.h = z;
-        this.n = z2;
-        this.r = h64Var;
+        this.b = passkeysActivity;
     }
 
     @Override
-    public final void f(y2c y2cVar) {
-        switch (this.a) {
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        PasskeysActivity passkeysActivity = this.b;
+        switch (b) {
             case 0:
-                ba8.a(this.b, this.c, this.d, y2cVar, this.e, this.f, this.h, this.n, this.r);
+                ArrayList arrayList = (ArrayList) obj;
+                f8f f8fVar = (f8f) obj2;
+                ArrayList arrayList2 = passkeysActivity.b;
+                passkeysActivity.addPasskeyRow = -1;
+                String M0 = fj6.M0(2131747161, null);
+                v6f v6fVar = new v6f(2);
+                v6fVar.m = M0;
+                v6fVar.k = 2131624134;
+                arrayList.add(v6fVar);
+                for (int i = 0; i < arrayList2.size(); i++) {
+                    cr6 cr6Var = new cr6(passkeysActivity, (byte) 13);
+                    int i2 = w98.b;
+                    v6f M = v6f.M(w98.class);
+                    M.H = (mkc) arrayList2.get(i);
+                    M.E = cr6Var;
+                    arrayList.add(M);
+                }
+                if (arrayList2.size() + 1 <= passkeysActivity.getMessagesController().r4.M.f()) {
+                    passkeysActivity.addPasskeyRow = arrayList.size();
+                    v6f c = v6f.c(-1, 2131231858, fj6.M0(2131747182, null));
+                    c.r = true;
+                    arrayList.add(c);
+                }
+                arrayList.add(v6f.E(nm.I2(nm.S2(fj6.M0(2131747167, null), -1, 0, new kv7(passkeysActivity, (byte) 17), null), true)));
                 return;
             default:
-                ba8.a(this.b, this.c, this.d, y2cVar, this.e, this.f, this.h, this.n, this.r);
+                passkeysActivity.j0((mkc) obj, (String) obj2);
                 return;
         }
     }

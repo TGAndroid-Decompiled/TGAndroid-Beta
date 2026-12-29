@@ -1,31 +1,82 @@
 package defpackage;
 
-import android.content.Context;
+import android.view.TextureView;
 import android.view.View;
-import android.widget.TextView;
-import java.util.HashSet;
+import android.view.ViewGroup;
 import org.telegram.ui.ProfileActivity;
-public final class u09 extends TextView implements tie {
+public final class u09 implements do8, jlb {
     public final ProfileActivity a;
 
-    public u09(ProfileActivity profileActivity, Context context) {
-        super(context);
+    public u09(ProfileActivity profileActivity) {
         this.a = profileActivity;
-        updateColors();
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(aje.A6));
+    public final TextureView M() {
+        return null;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    public final nlb a(long j) {
+        float f;
+        ProfileActivity profileActivity = this.a;
+        if (j == profileActivity.a()) {
+            profileActivity.i0.setRoundRadiusForExpand((int) nm.V1(profileActivity.C2(), 0.0f, profileActivity.o2));
+            p09 p09Var = profileActivity.i0;
+            boolean c0 = qe2.c0(profileActivity.I2);
+            if (p09Var != null && p09Var.getRootView() != null) {
+                float scaleX = ((View) p09Var.getParent()).getScaleX();
+                float f2 = p09Var.getImageReceiver().Q0 * scaleX;
+                if (c0) {
+                    f = 0.32f * f2;
+                } else {
+                    f = f2;
+                }
+                llb llbVar = new llb(p09Var, (byte) 0);
+                int[] iArr = new int[2];
+                float[] fArr = new float[2];
+                p09Var.getRootView().getLocationOnScreen(iArr);
+                nm.t1(p09Var, (ViewGroup) p09Var.getRootView(), fArr);
+                float f3 = (p09Var.getImageReceiver().O0 * scaleX) + iArr[0] + fArr[0];
+                float f4 = (p09Var.getImageReceiver().P0 * scaleX) + iArr[1] + fArr[1];
+                llbVar.c.set(f3, f4, f3 + f2, f2 + f4);
+                llbVar.e = p09Var.getImageReceiver();
+                llbVar.b = f;
+                return llbVar;
+            }
+            return null;
+        }
+        return null;
     }
 
     @Override
-    public final void updateColors() {
-        setTextColor(aje.u0(aje.A6, this.a.D0));
+    public final void b(long j, xy9 xy9Var) {
+        ProfileActivity profileActivity = this.a;
+        profileActivity.i0.setHasStories(profileActivity.j3());
+        if (j == profileActivity.a() && profileActivity.s2 && profileActivity.o2 > 0.0f) {
+            profileActivity.c.g1(0, profileActivity.r2() - profileActivity.a.getPaddingTop());
+            profileActivity.a.post(new zc6(profileActivity, (byte) 17));
+        }
+        nm.i3(xy9Var, 30L);
+    }
+
+    @Override
+    public final void f0(dc7 dc7Var) {
+        a39 a39Var = this.a.q0;
+        if (a39Var != null && a39Var.a) {
+            a39Var.O.f(true, 0.0f);
+            a39Var.invalidate();
+        }
+    }
+
+    @Override
+    public final void i(dc7 dc7Var) {
+        ProfileActivity profileActivity = this.a;
+        profileActivity.a.P0(true);
+        e09 e09Var = profileActivity.R;
+        if (e09Var != null && e09Var.getCurrentListView() != null) {
+            profileActivity.R.getCurrentListView().P0(true);
+        }
+        profileActivity.g1.setBackgroundColor(so2.f(0.1f, profileActivity.l2(profileActivity.h5.f), yle.u0(yle.U6, profileActivity.D0)));
     }
 }

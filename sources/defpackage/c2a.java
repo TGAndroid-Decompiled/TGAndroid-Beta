@@ -1,43 +1,69 @@
 package defpackage;
+public final class c2a extends xy2 implements gr4 {
+    public final gr4 a;
+    public final jz2 b;
+    public final int c;
+    public jz2 d;
+    public wy2 e;
 
-import android.app.Application;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.InvocationTargetException;
-import java.util.Arrays;
-import java.util.List;
-public abstract class c2a {
-    public static final List a = nn2.b(Application.class, t1a.class);
-    public static final List b = nn2.a(t1a.class);
+    public c2a(gr4 gr4Var, jz2 jz2Var) {
+        super(ur2.c, a64.a);
+        this.a = gr4Var;
+        this.b = jz2Var;
+        this.c = ((Number) jz2Var.fold(0, new uo2((byte) 5))).intValue();
+    }
 
-    public static final Constructor a(Class cls, List list) {
-        list.getClass();
-        Constructor<?>[] constructors = cls.getConstructors();
-        constructors.getClass();
-        for (Constructor<?> constructor : constructors) {
-            Class<?>[] parameterTypes = constructor.getParameterTypes();
-            parameterTypes.getClass();
-            List h = eu.h(parameterTypes);
-            if (list.equals(h)) {
-                return constructor;
+    @Override
+    public final Object c(Object obj, wy2 wy2Var) {
+        try {
+            Object d = d(wy2Var, obj);
+            if (d == sz2.a) {
+                return d;
             }
-            if (list.size() == h.size() && h.containsAll(list)) {
-                throw new UnsupportedOperationException("Class " + cls.getSimpleName() + " must have parameters in the proper order: " + list);
-            }
+            return a8f.a;
+        } catch (Throwable th) {
+            this.d = new ku3(wy2Var.getContext(), th);
+            throw th;
+        }
+    }
+
+    public final java.lang.Object d(defpackage.wy2 r14, java.lang.Object r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.c2a.d(wy2, java.lang.Object):java.lang.Object");
+    }
+
+    @Override
+    public final tz2 getCallerFrame() {
+        wy2 wy2Var = this.e;
+        if (wy2Var instanceof tz2) {
+            return (tz2) wy2Var;
         }
         return null;
     }
 
-    public static final kef b(Class cls, Constructor constructor, Object... objArr) {
-        try {
-            return (kef) constructor.newInstance(Arrays.copyOf(objArr, objArr.length));
-        } catch (IllegalAccessException e) {
-            dm9.d("Failed to access ", cls, e);
-            return null;
-        } catch (InstantiationException e2) {
-            throw new RuntimeException("A " + cls + " cannot be instantiated.", e2);
-        } catch (InvocationTargetException e3) {
-            wte.i("An exception happened in constructor of " + cls, e3.getCause());
-            return null;
+    @Override
+    public final jz2 getContext() {
+        jz2 jz2Var = this.d;
+        if (jz2Var == null) {
+            return a64.a;
         }
+        return jz2Var;
+    }
+
+    @Override
+    public final StackTraceElement getStackTraceElement() {
+        return null;
+    }
+
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        Throwable a = co9.a(obj);
+        if (a != null) {
+            this.d = new ku3(getContext(), a);
+        }
+        wy2 wy2Var = this.e;
+        if (wy2Var != null) {
+            wy2Var.resumeWith(obj);
+        }
+        return sz2.a;
     }
 }

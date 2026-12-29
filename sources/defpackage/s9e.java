@@ -6,21 +6,26 @@ import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class s9e extends TLMethod {
-    public String short_name;
+    private int flags;
+    public w9c stargift;
+    public boolean unsave;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override
     public final String getName() {
-        return "stickers.checkShortName";
+        return "payments.saveStarGift";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(676017721);
-        outputSerializedData.writeString(this.short_name);
+        outputSerializedData.writeInt32(707422588);
+        int flag = TLObject.setFlag(this.flags, 1, this.unsave);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.stargift.serializeToStream(outputSerializedData);
     }
 }

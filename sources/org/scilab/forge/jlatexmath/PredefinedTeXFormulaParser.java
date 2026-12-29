@@ -28,7 +28,7 @@ public class PredefinedTeXFormulaParser {
         if (!attribute.equals("")) {
             return attribute;
         }
-        hc3.c("PredefinedTeXFormulas.xml", element.getTagName(), str, null);
+        ic3.d("PredefinedTeXFormulas.xml", element.getTagName(), str, null);
         return null;
     }
 

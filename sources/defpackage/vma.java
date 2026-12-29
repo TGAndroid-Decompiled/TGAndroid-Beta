@@ -1,91 +1,44 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.ColorFilter;
-import android.graphics.drawable.Drawable;
-public final class vma extends Drawable {
-    public long a = 0;
-    public final float[] b = {0.0f, -0.5f};
-    public final Drawable c;
-    public final Drawable d;
-    public final Drawable e;
-    public final byte f;
+import android.graphics.RectF;
+public final class vma {
+    public final n21 a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
+    public float i;
+    public float j;
+    public float k;
+    public boolean l;
 
-    public vma(Context context, int i) {
-        this.f = i;
-        if (i == 4) {
-            this.c = h50.e(context, 2131231112);
-            this.d = h50.e(context, 2131232766);
-            this.e = h50.e(context, 2131232767);
-        } else if (i == 5) {
-            this.c = h50.e(context, 2131231179);
-            this.d = h50.e(context, 2131232766);
-            this.e = h50.e(context, 2131232767);
-        } else if (i == 1) {
-            this.c = h50.e(context, 2131232765);
-            this.d = h50.e(context, 2131232766);
-            this.e = h50.e(context, 2131232767);
+    public vma(n21 n21Var) {
+        this.a = n21Var;
+    }
+
+    public final void a(RectF rectF) {
+        n21 n21Var = this.a;
+        if (n21Var.n() == 4) {
+            float f = this.b;
+            float f2 = this.k;
+            float f3 = this.c;
+            rectF.set(f - f2, f3 - f2, f + f2, f3 + f2);
+            rectF.union(this.d, this.e);
+            rectF.union(this.i, this.j);
         } else {
-            this.c = h50.e(context, 2131230872);
-            this.d = h50.e(context, 2131230873);
-            this.e = h50.e(context, 2131230874);
+            float max = Math.max(Math.abs(this.d), Math.abs(this.e));
+            float f4 = this.b;
+            float f5 = max * 1.42f;
+            float f6 = this.c;
+            rectF.set(f4 - f5, f6 - f5, f4 + f5, f6 + f5);
+            if (n21Var.n() == 3) {
+                rectF.union(this.i, this.j);
+            }
         }
-    }
-
-    @Override
-    public final void draw(android.graphics.Canvas r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vma.draw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        byte b = this.f;
-        if (b != 4 && b != 5) {
-            if (b == 3) {
-                return nm.M(100.0f);
-            }
-            if (b == 2) {
-                return nm.M(74.0f);
-            }
-            if (b == 1) {
-                return nm.M(40.0f);
-            }
-            return nm.M(180.0f);
-        }
-        return nm.M(42.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        byte b = this.f;
-        if (b != 4 && b != 5) {
-            if (b == 3) {
-                return nm.M(100.0f);
-            }
-            if (b == 2) {
-                return nm.M(74.0f);
-            }
-            if (b == 1) {
-                return nm.M(40.0f);
-            }
-            return nm.M(120.0f);
-        }
-        return nm.M(42.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.c.setColorFilter(colorFilter);
-        this.d.setColorFilter(colorFilter);
-        this.e.setColorFilter(colorFilter);
-    }
-
-    @Override
-    public final void setAlpha(int i) {
+        float f7 = (-this.f) - 3.0f;
+        rectF.inset(f7, f7);
     }
 }

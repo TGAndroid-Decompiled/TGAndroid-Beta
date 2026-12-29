@@ -1,23 +1,25 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.ViewGroup;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class oz1 extends t54 {
-    public final ChatActivityEnterView X2;
+import android.os.Bundle;
+public final class oz1 extends yv1 {
+    public boolean je;
+    public final k2d ke;
+    public final k2d le;
+    public final long me;
 
-    public oz1(ChatActivityEnterView chatActivityEnterView, e eVar, boolean z, Context context, vub vubVar, ViewGroup viewGroup, boolean z2, wie wieVar, boolean z3, boolean z4) {
-        super(eVar, z, true, true, context, true, vubVar, viewGroup, z2, wieVar, z3, z4);
-        this.X2 = chatActivityEnterView;
+    public oz1(Bundle bundle, k2d k2dVar, k2d k2dVar2, long j) {
+        super(bundle);
+        this.ke = k2dVar;
+        this.le = k2dVar2;
+        this.me = j;
     }
 
     @Override
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        ChatActivityEnterView chatActivityEnterView = this.X2;
-        if (chatActivityEnterView.Z0 != null && chatActivityEnterView.g4 == 0) {
-            chatActivityEnterView.R3.i(f);
+    public final void onBecomeFullyVisible() {
+        super.onBecomeFullyVisible();
+        if (!this.je) {
+            this.je = true;
+            v41.b0(this).I(2131623990, fj6.a0(null, null, 2131751662, faf.r(this.ke)), nm.S2(fj6.a0(null, null, 2131751663, faf.r(this.le)), -1, 0, new tu(this, this.me, (byte) 6), null)).j();
         }
     }
 }

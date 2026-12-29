@@ -2,30 +2,35 @@ package defpackage;
 
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
-public final class juc extends zsc {
-    public ArrayList<Integer> messages = new ArrayList<>();
-    public int pts;
-    public int pts_count;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public abstract class juc extends TLObject {
+    public TLRPC.Document cover;
+    public ArrayList<TLRPC.Document> covers = new ArrayList<>();
+    public TLRPC.StickerSet set;
 
-    @Override
-    public final String getName() {
-        return "updateDeleteMessages";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.messages = Vector.deserializeInt(inputSerializedData, z);
-        this.pts = inputSerializedData.readInt32(z);
-        this.pts_count = inputSerializedData.readInt32(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1576161051);
-        Vector.serializeInt(outputSerializedData, this.messages);
-        outputSerializedData.writeInt32(this.pts);
-        outputSerializedData.writeInt32(this.pts_count);
+    public static juc TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tL_stickerSetFullCovered_layer146;
+        switch (i) {
+            case 451763941:
+                tL_stickerSetFullCovered_layer146 = new TLRPC.TL_stickerSetFullCovered_layer146();
+                break;
+            case 872932635:
+                tL_stickerSetFullCovered_layer146 = new juc();
+                break;
+            case 1087454222:
+                tL_stickerSetFullCovered_layer146 = new luc();
+                break;
+            case 1678812626:
+                tL_stickerSetFullCovered_layer146 = new juc();
+                break;
+            case 2008112412:
+                tL_stickerSetFullCovered_layer146 = new juc();
+                break;
+            default:
+                tL_stickerSetFullCovered_layer146 = null;
+                break;
+        }
+        return (juc) TLObject.TLdeserialize("StickerSetCovered", tL_stickerSetFullCovered_layer146, inputSerializedData, i, z);
     }
 }

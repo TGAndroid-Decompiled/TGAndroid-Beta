@@ -1,18 +1,29 @@
 package defpackage;
-public final class jxf {
-    public CharSequence c;
-    public long a = 0;
-    public long b = 0;
-    public byte d = 2;
-    public float e = -3.4028235E38f;
-    public boolean f = true;
-    public int g = 0;
-    public float h = -3.4028235E38f;
-    public int i = Integer.MIN_VALUE;
-    public float j = 1.0f;
-    public int k = Integer.MIN_VALUE;
 
-    public final defpackage.i63 a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jxf.a():i63");
+import org.telegram.tgnet.ConnectionsManager;
+public final class jxf implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+
+    public jxf(int[] iArr, ConnectionsManager connectionsManager) {
+        this.a = (byte) 3;
+        this.c = iArr;
+        this.b = connectionsManager;
+    }
+
+    private final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jxf.a():void");
+    }
+
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jxf.run():void");
+    }
+
+    public jxf(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 }

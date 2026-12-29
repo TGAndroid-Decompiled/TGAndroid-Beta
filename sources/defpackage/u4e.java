@@ -6,38 +6,21 @@ import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class u4e extends TLMethod {
-    public Boolean canceled;
-    private int flags;
-    public p5c peer;
-    public String subscription_id;
+    public g8c peer;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override
     public final String getName() {
-        return "payments.changeStarsSubscription";
+        return "messages.reportNotSpam";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(-948500360);
-        int i = this.flags;
-        if (this.canceled != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 1, z);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(-876570693);
         this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.subscription_id);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeBool(this.canceled.booleanValue());
-        }
     }
 }

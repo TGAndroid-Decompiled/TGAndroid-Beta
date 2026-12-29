@@ -1,29 +1,36 @@
 package defpackage;
 public final class sf4 implements Runnable {
     public final byte a;
-    public final zf4 b;
-    public final yf4 c;
+    public final ag4 b;
+    public final int c;
 
-    public sf4(zf4 zf4Var, yf4 yf4Var, byte b) {
+    public sf4(ag4 ag4Var, int i, byte b) {
         this.a = b;
-        this.b = zf4Var;
-        this.c = yf4Var;
+        this.b = ag4Var;
+        this.c = i;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        yf4 yf4Var = this.c;
-        zf4 zf4Var = this.b;
+        int i = this.c;
+        ag4 ag4Var = this.b;
         switch (b) {
             case 0:
-                zf4Var.n(yf4Var, null);
-                yf4Var.f.freeResources();
+                ng4 ng4Var = ag4Var.f0;
+                if (ng4Var != null) {
+                    ng4Var.b(ag4Var, i);
+                }
+                ag4Var.i();
+                return;
+            case 1:
+                ag4Var.C0.add(Integer.valueOf(i));
+                return;
+            case 2:
+                ag4Var.C0.remove(Integer.valueOf(i));
                 return;
             default:
-                yf4Var.m = null;
-                zf4Var.E0.remove(yf4Var);
-                yf4Var.l = true;
+                ag4Var.C0.remove(Integer.valueOf(i));
                 return;
         }
     }

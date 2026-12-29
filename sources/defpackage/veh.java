@@ -1,20 +1,17 @@
 package defpackage;
-public abstract class veh {
-    public static final void a(hz2 hz2Var, Throwable th) {
-        try {
-            kl klVar = (kl) hz2Var.get(gn7.a);
-            if (klVar != null) {
-                klVar.d(th);
-            } else {
-                oeh.a(hz2Var, th);
-            }
-        } catch (Throwable th2) {
-            if (th != th2) {
-                RuntimeException runtimeException = new RuntimeException("Exception while trying to handle coroutine exception", th2);
-                dkh.a(runtimeException, th);
-                th = runtimeException;
-            }
-            oeh.a(hz2Var, th);
+public final class veh implements s08 {
+    public static final veh a = new Object();
+
+    static {
+        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

@@ -1,69 +1,110 @@
 package defpackage;
 
-import android.app.KeyguardManager;
-import android.graphics.Typeface;
-import android.security.keystore.KeyPermanentlyInvalidatedException;
-import java.security.KeyPairGenerator;
-import java.security.KeyStore;
-import java.security.KeyStoreException;
-import javax.crypto.Cipher;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-public abstract class ykh {
-    public static KeyStore a;
-    public static KeyPairGenerator b;
-    public static Boolean c;
+import java.io.IOException;
+import java.util.Arrays;
+import java.util.LinkedHashMap;
+import java.util.Map;
+public final class ykh extends nlh {
+    public final int a;
+    public final npg b;
 
-    public static boolean a() {
-        Boolean bool = c;
-        if (bool != null) {
-            return bool.booleanValue();
-        }
-        try {
-            Cipher.getInstance("RSA/ECB/OAEPWithSHA-256AndMGF1Padding").init(2, a.getKey("tmessages_passcode", null));
-            c = Boolean.FALSE;
-            return false;
-        } catch (KeyPermanentlyInvalidatedException unused) {
-            c = Boolean.TRUE;
-            return true;
-        } catch (Exception e) {
-            tg4.g(e, true);
-            c = Boolean.FALSE;
-            return false;
-        }
-    }
-
-    public static void b(boolean z) {
-        if (!d()) {
-            Typeface typeface = nm.a;
-            if (((KeyguardManager) a.b.getSystemService("keyguard")).isKeyguardSecure() && ym4.b(a.b) && ym4.a(a.b)) {
-                Utilities.e.b(new ip3((byte) 1, z));
+    public ykh(npg npgVar) {
+        npgVar.getClass();
+        this.b = npgVar;
+        s8f u = npgVar.entrySet().u();
+        int i = 0;
+        while (u.hasNext()) {
+            Map.Entry entry = (Map.Entry) u.next();
+            int a = ((nlh) entry.getKey()).a();
+            i = i < a ? a : i;
+            int a2 = ((nlh) entry.getValue()).a();
+            if (i < a2) {
+                i = a2;
             }
         }
+        int i2 = i + 1;
+        this.a = i2;
+        if (i2 <= 8) {
+            return;
+        }
+        throw new IOException("Exceeded cutoff limit for max depth of cbor value");
     }
 
-    public static KeyStore c() {
-        KeyStore keyStore = a;
-        if (keyStore != null) {
-            return keyStore;
+    @Override
+    public final int a() {
+        return this.a;
+    }
+
+    @Override
+    public final int compareTo(Object obj) {
+        int compareTo;
+        nlh nlhVar = (nlh) obj;
+        int zza = nlhVar.zza();
+        int c = nlh.c((byte) -96);
+        if (c != zza) {
+            return c - nlhVar.zza();
         }
+        npg npgVar = ((ykh) nlhVar).b;
+        npg npgVar2 = this.b;
+        if (npgVar2.d.size() != npgVar.d.size()) {
+            return npgVar2.d.size() - npgVar.d.size();
+        }
+        s8f u = npgVar2.entrySet().u();
+        s8f u2 = npgVar.entrySet().u();
+        do {
+            if (!u.hasNext() && !u2.hasNext()) {
+                return 0;
+            }
+            Map.Entry entry = (Map.Entry) u.next();
+            Map.Entry entry2 = (Map.Entry) u2.next();
+            int compareTo2 = ((nlh) entry.getKey()).compareTo((nlh) entry2.getKey());
+            if (compareTo2 != 0) {
+                return compareTo2;
+            }
+            compareTo = ((nlh) entry.getValue()).compareTo((nlh) entry2.getValue());
+        } while (compareTo == 0);
+        return compareTo;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || ykh.class != obj.getClass()) {
+            return false;
+        }
+        return this.b.equals(((ykh) obj).b);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(nlh.c((byte) -96)), this.b});
+    }
+
+    public final String toString() {
+        npg npgVar = this.b;
+        if (npgVar.isEmpty()) {
+            return "{}";
+        }
+        LinkedHashMap linkedHashMap = new LinkedHashMap();
+        s8f u = npgVar.entrySet().u();
+        while (u.hasNext()) {
+            Map.Entry entry = (Map.Entry) u.next();
+            linkedHashMap.put(((nlh) entry.getKey()).toString().replace("\n", "\n  "), ((nlh) entry.getValue()).toString().replace("\n", "\n  "));
+        }
+        vgf vgfVar = new vgf((byte) 2);
+        StringBuilder sb = new StringBuilder("{\n  ");
         try {
-            KeyStore keyStore2 = KeyStore.getInstance("AndroidKeyStore");
-            a = keyStore2;
-            keyStore2.load(null);
-            return a;
-        } catch (Exception e) {
-            tg4.g(e, true);
+            k7i.a(sb, linkedHashMap.entrySet().iterator(), vgfVar);
+            sb.append("\n}");
+            return sb.toString();
+        } catch (IOException e) {
+            dn7.j(e);
             return null;
         }
     }
 
-    public static boolean d() {
-        try {
-            return c().containsAlias("tmessages_passcode");
-        } catch (KeyStoreException e) {
-            tg4.g(e, true);
-            return false;
-        }
+    @Override
+    public final int zza() {
+        return nlh.c((byte) -96);
     }
 }

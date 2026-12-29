@@ -6,25 +6,21 @@ import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class fpd extends TLMethod {
-    public b9c bot;
-    public String file_name;
-    public String url;
+    public rrb ttl;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override
     public final String getName() {
-        return "bots.checkDownloadFileParams";
+        return "account.setAccountTTL";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1342666121);
-        this.bot.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.file_name);
-        outputSerializedData.writeString(this.url);
+        outputSerializedData.writeInt32(608323678);
+        this.ttl.serializeToStream(outputSerializedData);
     }
 }

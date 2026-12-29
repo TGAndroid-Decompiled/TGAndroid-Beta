@@ -1,62 +1,46 @@
 package defpackage;
-public final class qu2 implements Runnable {
-    public final byte a;
-    public final d47 b;
-    public final c37 c;
 
-    public qu2(d47 d47Var, c37 c37Var, byte b) {
-        this.a = b;
-        this.b = d47Var;
-        this.c = c37Var;
+import java.util.ArrayList;
+public final class qu2 extends k0g {
+    public final byte b;
+
+    public qu2(String str, e0g e0gVar, int i, byte b) {
+        super(str, e0gVar, i);
+        this.b = b;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        c37 c37Var = this.c;
-        d47 d47Var = this.b;
+    public final void a() {
+        byte b = this.b;
+        e0g e0gVar = this.a;
         switch (b) {
             case 0:
-                if (!d47Var.i()) {
-                    if (d47Var.x) {
-                        if (!d47.j(c37Var)) {
-                            if (d47Var.h(c37Var)) {
-                                d47Var.x = false;
+                try {
+                    e0gVar.b();
+                    return;
+                } catch (f0g e) {
+                    tm4 tm4Var = e0gVar.d;
+                    tm4Var.e(e);
+                    ArrayList arrayList = (ArrayList) tm4Var.u();
+                    int size = arrayList.size();
+                    int i = 0;
+                    while (i < size) {
+                        Object obj = arrayList.get(i);
+                        i++;
+                        ob5 ob5Var = (ob5) obj;
+                        try {
+                            try {
+                                nm.h3(new ww6(ob5Var.c, (e0g) tm4Var.c, ob5Var.a, "connect error: ".concat(pb5.b(e)), (byte) 25));
+                            } catch (Throwable unused) {
                             }
-                        } else {
-                            return;
+                        } catch (Throwable unused2) {
+                            ob5Var.getClass();
                         }
                     }
-                    d47Var.e.getClass();
                     return;
                 }
-                return;
-            case 1:
-                d47Var.g.S(c37Var, Integer.MIN_VALUE, 1, x57.X(new j57((byte) 12)));
-                return;
-            case 2:
-                d47Var.g.S(c37Var, Integer.MIN_VALUE, 9, x57.X(new j57((byte) 17)));
-                return;
-            case 3:
-                d47Var.g.S(c37Var, Integer.MIN_VALUE, 7, x57.X(new j57((byte) 14)));
-                return;
-            case 4:
-                d47Var.g.S(c37Var, Integer.MIN_VALUE, 12, x57.X(new j57((byte) 16)));
-                return;
-            case 5:
-                d47Var.g.S(c37Var, Integer.MIN_VALUE, 11, x57.X(new j57((byte) 13)));
-                return;
-            case 6:
-                d47Var.g.S(c37Var, Integer.MIN_VALUE, 3, x57.X(new j57((byte) 18)));
-                return;
-            case 7:
-                d47Var.g.S(c37Var, Integer.MIN_VALUE, 1, x57.X(new j57((byte) 12)));
-                return;
-            case 8:
-                d47Var.g.Q(c37Var, Integer.MIN_VALUE);
-                return;
             default:
-                d47Var.g.Q(c37Var, Integer.MIN_VALUE);
+                e0gVar.d();
                 return;
         }
     }

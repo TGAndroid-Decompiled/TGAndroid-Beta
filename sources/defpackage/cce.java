@@ -7,21 +7,33 @@ import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
 public final class cce extends TLMethod {
-    public ArrayList<String> msg_hash;
+    public int flags;
+    public g8c peer;
+    public ArrayList<Integer> slots;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ljd.a(inputSerializedData, i, z);
+        vjd vjdVar;
+        if (-1696454430 != i) {
+            vjdVar = null;
+        } else {
+            vjdVar = new vjd();
+        }
+        return (vjd) TLObject.TLdeserialize("premium.myBoosts", vjdVar, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "wallet.getTransactionsByMsgHash";
+        return "premium.applyBoost";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1497663139);
-        Vector.serializeString(outputSerializedData, this.msg_hash);
+        outputSerializedData.writeInt32(1803396934);
+        outputSerializedData.writeInt32(this.flags);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            Vector.serializeInt(outputSerializedData, this.slots);
+        }
+        this.peer.serializeToStream(outputSerializedData);
     }
 }

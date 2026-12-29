@@ -1,12 +1,23 @@
 package defpackage;
-public final class eob {
-    public final float a;
-    public final float b;
-    public final float c;
+public final class eob extends lob {
+    public final String c;
+    public final lob[] d;
 
-    public eob(float f, float f2, float f3) {
-        this.a = f;
-        this.b = f2;
-        this.c = f3;
+    public eob(String str, lob[] lobVarArr) {
+        this.c = str;
+        this.d = lobVarArr;
+    }
+
+    @Override
+    public final java.lang.Object c(defpackage.m25 r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.eob.c(m25):java.lang.Object");
+    }
+
+    public final Object i(m25 m25Var, int i) {
+        lob[] lobVarArr = this.d;
+        if (i < lobVarArr.length) {
+            return lobVarArr[i].c(m25Var);
+        }
+        return null;
     }
 }

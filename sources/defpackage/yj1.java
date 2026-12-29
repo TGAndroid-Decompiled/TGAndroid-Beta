@@ -1,146 +1,147 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-public final class yj1 extends dh0 {
-    public av5 i;
-    public av5 j;
+import java.util.ArrayList;
+public final class yj1 implements yx4 {
+    public final jz2 a;
+    public final int b;
+    public final r21 c;
+    public final byte d;
+    public final Object e;
+
+    public yj1(Object obj, jz2 jz2Var, int i, r21 r21Var, byte b) {
+        this.d = b;
+        this.a = jz2Var;
+        this.b = i;
+        this.c = r21Var;
+        this.e = obj;
+    }
+
+    public final Object a(gr4 gr4Var, wy2 wy2Var) {
+        Object b = pih.b(new wj1(gr4Var, this, null, (byte) 0), wy2Var);
+        if (b == sz2.a) {
+            return b;
+        }
+        return a8f.a;
+    }
+
+    public final String b() {
+        ArrayList arrayList = new ArrayList(4);
+        a64 a64Var = a64.a;
+        jz2 jz2Var = this.a;
+        if (jz2Var != a64Var) {
+            arrayList.add("context=" + jz2Var);
+        }
+        int i = this.b;
+        if (i != -3) {
+            arrayList.add("capacity=" + i);
+        }
+        r21 r21Var = r21.a;
+        r21 r21Var2 = this.c;
+        if (r21Var2 != r21Var) {
+            arrayList.add("onBufferOverflow=" + r21Var2);
+        }
+        return getClass().getSimpleName() + '[' + nn2.f(arrayList, ", ", null, null, null, 62) + ']';
+    }
 
     @Override
-    public final m40 a(m40 m40Var) {
-        boolean z;
-        boolean z2;
-        av5 av5Var = this.i;
-        if (av5Var == null) {
-            return m40.e;
-        }
-        int i = m40Var.c;
-        int i2 = m40Var.b;
-        if (t7f.P(i)) {
-            int i3 = av5Var.b;
-            if (i2 != i3) {
-                z = true;
-            } else {
-                z = false;
-            }
-            for (int i4 = 0; i4 < i3; i4++) {
-                int b = av5Var.b(i4);
-                if (b < i2) {
-                    if (b != i4) {
-                        z2 = true;
+    public final Object f(gr4 gr4Var, wy2 wy2Var) {
+        Object a;
+        jz2 a2;
+        switch (this.d) {
+            case 1:
+                int i = this.b;
+                sz2 sz2Var = sz2.a;
+                a8f a8fVar = a8f.a;
+                if (i == -3) {
+                    jz2 context = wy2Var.getContext();
+                    Boolean bool = Boolean.FALSE;
+                    uo2 uo2Var = new uo2((byte) 2);
+                    jz2 jz2Var = this.a;
+                    if (!((Boolean) jz2Var.fold(bool, uo2Var)).booleanValue()) {
+                        a2 = context.plus(jz2Var);
                     } else {
-                        z2 = false;
+                        a2 = qhh.a(context, jz2Var, false);
                     }
-                    z |= z2;
-                } else {
-                    throw new p40("Channel map (" + av5Var + ") trying to access non-existent input channel.", m40Var);
-                }
-            }
-            if (z) {
-                return new m40(m40Var.a, i3, m40Var.c);
-            }
-            return m40.e;
-        }
-        throw new p40(m40Var);
-    }
-
-    @Override
-    public final void b() {
-        this.j = this.i;
-    }
-
-    @Override
-    public final void f(ByteBuffer byteBuffer) {
-        int i;
-        boolean z;
-        int i2;
-        int i3;
-        av5 av5Var = this.j;
-        av5Var.getClass();
-        int position = byteBuffer.position();
-        int limit = byteBuffer.limit();
-        ByteBuffer l = l(((limit - position) / this.b.d) * this.c.d);
-        while (position < limit) {
-            for (int i4 = 0; i4 < av5Var.b; i4++) {
-                int w = (t7f.w(this.b.c) * av5Var.b(i4)) + position;
-                int i5 = this.b.c;
-                if (i5 != 2) {
-                    if (i5 != 3) {
-                        if (i5 != 4) {
-                            if (i5 != 21) {
-                                if (i5 != 22) {
-                                    if (i5 != 268435456) {
-                                        if (i5 != 1342177280) {
-                                            if (i5 != 1610612736) {
-                                                if (i5 != 1879048192) {
-                                                    if (i5 != 1895825408) {
-                                                        if (i5 != 1912602624) {
-                                                            i1g.f(this.b.c, "Unexpected encoding: ");
-                                                            return;
-                                                        }
-                                                    }
-                                                }
-                                                l.putDouble(byteBuffer.getDouble(w));
-                                            }
-                                        }
-                                    }
-                                }
-                                l.putInt(byteBuffer.getInt(w));
-                            }
-                            ByteOrder order = byteBuffer.order();
-                            ByteOrder byteOrder = ByteOrder.BIG_ENDIAN;
-                            if (order == byteOrder) {
-                                i = w;
-                            } else {
-                                i = w + 2;
-                            }
-                            byte b = byteBuffer.get(i);
-                            byte b2 = byteBuffer.get(w + 1);
-                            if (byteBuffer.order() == byteOrder) {
-                                w += 2;
-                            }
-                            int i6 = ((((b << 24) & (-16777216)) | ((b2 << 16) & 16711680)) | ((byteBuffer.get(w) << 8) & 65280)) >> 8;
-                            boolean z2 = true;
-                            if (((-16777216) & i6) != 0 && (i6 & (-8388608)) != -8388608) {
-                                z = false;
-                            } else {
-                                z = true;
-                            }
-                            evh.h(z, "Value out of range of 24-bit integer: %s", Integer.toHexString(i6));
-                            if (l.remaining() < 3) {
-                                z2 = false;
-                            }
-                            evh.f(z2);
-                            if (l.order() == byteOrder) {
-                                i2 = (i6 & 16711680) >> 16;
-                            } else {
-                                i2 = i6 & 255;
-                            }
-                            byte b3 = (byte) i2;
-                            byte b4 = (byte) ((65280 & i6) >> 8);
-                            if (l.order() == byteOrder) {
-                                i3 = i6 & 255;
-                            } else {
-                                i3 = (i6 & 16711680) >> 16;
-                            }
-                            l.put(b3).put(b4).put((byte) i3);
+                    if (vy5.a(a2, context)) {
+                        a = ((fr4) this.e).f(gr4Var, wy2Var);
+                        if (a != sz2Var) {
+                            a = a8fVar;
                         }
-                        l.putFloat(byteBuffer.getFloat(w));
+                        if (a != sz2Var) {
+                            return a8fVar;
+                        }
                     } else {
-                        l.put(byteBuffer.get(w));
+                        fm5 fm5Var = fm5.b;
+                        if (vy5.a(a2.get(fm5Var), context.get(fm5Var))) {
+                            jz2 context2 = wy2Var.getContext();
+                            if (!(gr4Var instanceof aia)) {
+                                gr4Var = new rr4(gr4Var, context2);
+                            }
+                            a = gyg.a(a2, gr4Var, ojg.b(a2), new xj1(this, null, (byte) 1), wy2Var);
+                            if (a != sz2Var) {
+                                return a8fVar;
+                            }
+                        }
                     }
+                    return a;
                 }
-                l.putShort(byteBuffer.getShort(w));
-            }
-            position += this.b.d;
+                a = a(gr4Var, wy2Var);
+                if (a != sz2Var) {
+                    return a8fVar;
+                }
+                return a;
+            default:
+                return a(gr4Var, wy2Var);
         }
-        byteBuffer.position(limit);
-        l.flip();
     }
 
     @Override
-    public final void k() {
-        this.j = null;
-        this.i = null;
+    public final fr4 l(int i, r21 r21Var) {
+        r21 r21Var2;
+        jz2 jz2Var = this.a;
+        jz2Var.getClass();
+        r21 r21Var3 = r21.a;
+        r21 r21Var4 = this.c;
+        int i2 = this.b;
+        if (r21Var != r21Var3) {
+            r21Var2 = r21Var;
+        } else {
+            if (i2 != -3) {
+                if (i != -3) {
+                    if (i2 != -2) {
+                        if (i != -2) {
+                            i += i2;
+                            if (i < 0) {
+                                i = Integer.MAX_VALUE;
+                            }
+                        }
+                    }
+                }
+                i = i2;
+            }
+            r21Var2 = r21Var4;
+        }
+        if (jz2Var.equals(jz2Var) && i == i2 && r21Var2 == r21Var4) {
+            return this;
+        }
+        byte b = this.d;
+        Object obj = this.e;
+        switch (b) {
+            case 0:
+                return new yj1((ba3) obj, jz2Var, i, r21Var2, (byte) 0);
+            default:
+                return new yj1((fr4) obj, jz2Var, i, r21Var2, (byte) 1);
+        }
+    }
+
+    public final String toString() {
+        byte b = this.d;
+        Object obj = this.e;
+        switch (b) {
+            case 0:
+                return "block[" + ((ba3) obj) + "] -> " + b();
+            default:
+                return ((fr4) obj) + " -> " + b();
+        }
     }
 }

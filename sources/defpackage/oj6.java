@@ -1,78 +1,106 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class oj6 extends zua implements xr7 {
-    public final b99 a0;
-    public boolean b0;
-    public final qj6 c0;
+import android.os.Bundle;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class oj6 implements Runnable {
+    public final byte a;
+    public final long b;
+    public final Object c;
+    public final Object d;
 
-    public oj6(qj6 qj6Var, Context context) {
-        super(context, null);
-        this.c0 = qj6Var;
-        this.b0 = true;
-        this.a0 = new b99((byte) 3);
+    public oj6(Object obj, long j, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = j;
+        this.d = obj2;
     }
 
-    @Override
-    public final void k(int i, View view) {
-        this.a0.b = 0;
+    private final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.oj6.a():void");
     }
 
-    @Override
-    public final void l(View view, int i, int i2, int i3, int i4, int i5, int[] iArr) {
-        jj6 jj6Var;
-        qj6 qj6Var = this.c0;
-        try {
-            if (view == qj6Var.U && (jj6Var = qj6Var.U0) != null && jj6Var.isAttachedToWindow()) {
-                kf9 currentListView = qj6Var.U0.getCurrentListView();
-                int top = qj6Var.U0.getTop();
-                if (currentListView != null && top == 0) {
-                    iArr[1] = i4;
-                    currentListView.scrollBy(0, i4);
+    private final void b() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.oj6.b():void");
+    }
+
+    private final void c() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.oj6.c():void");
+    }
+
+    private final void d() {
+        ns8 ns8Var = (ns8) this.c;
+        e eVar = (e) this.d;
+        Bundle bundle = new Bundle();
+        long j = this.b;
+        if (j > 0) {
+            bundle.putLong("user_id", j);
+        } else {
+            bundle.putLong("chat_id", -j);
+        }
+        eVar.presentFragment(new ProfileActivity(bundle, null));
+        ns8Var.b(false);
+    }
+
+    private final void e() {
+        xm9 xm9Var = (xm9) this.c;
+        TLObject tLObject = (TLObject) this.d;
+        long j = xm9Var.l;
+        long j2 = this.b;
+        if (j == j2) {
+            xm9Var.l = 0L;
+        }
+        if (tLObject instanceof TL_stars.resaleStarGifts) {
+            TL_stars.resaleStarGifts resalestargifts = (TL_stars.resaleStarGifts) tLObject;
+            if (!resalestargifts.attributes.isEmpty()) {
+                int i = xm9Var.a;
+                ArrayList<xrc> arrayList = resalestargifts.attributes;
+                long j3 = resalestargifts.attributes_hash;
+                xm9.l(i).put(Long.valueOf(j2), new vm9(arrayList, j3));
+                cn7 c0 = cn7.c0(i);
+                c0.a.b(new p50(arrayList, c0, j2, j3, (byte) 13));
+                if (xm9Var.m() == j2) {
+                    xm9Var.z();
+                    ubf ubfVar = xm9Var.d;
+                    if (ubfVar != null) {
+                        ubfVar.a(Boolean.FALSE);
+                    }
                 }
             }
-        } catch (Throwable th) {
-            tg4.g(th, true);
-            nm.h3(new xy5(this, (byte) 17));
+        }
+    }
+
+    private final void f() {
+        long j;
+        px9 px9Var = (px9) this.c;
+        long j2 = this.b;
+        qz9 W1 = ((dc7) this.d).W1(pz9.a(j2));
+        long[] jArr = (long[]) pz9.a.get(Long.valueOf(j2));
+        if (jArr != null) {
+            j = jArr[1];
+        } else {
+            j = 0;
+        }
+        if (W1 != null) {
+            px9Var.a = W1;
+        }
+        if (j > 0 && px9Var.b > 0) {
+            px9Var.b = j;
         }
     }
 
     @Override
-    public final boolean n(View view, View view2, int i, int i2) {
-        if (this.c0.U0 != null && i == 2) {
-            return true;
-        }
-        return false;
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.oj6.run():void");
     }
 
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        qj6 qj6Var = this.c0;
-        if (z) {
-            qj6Var.v0(this.b0);
-            this.b0 = false;
-            return;
-        }
-        qj6Var.V0(true);
-    }
-
-    @Override
-    public final void q(View view, View view2, int i, int i2) {
-        this.a0.b = i;
-    }
-
-    @Override
-    public final void r(android.view.View r5, int r6, int r7, int[] r8, int r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.oj6.r(android.view.View, int, int, int[], int):void");
-    }
-
-    @Override
-    public final void onStopNestedScroll(View view) {
-    }
-
-    @Override
-    public final void m(View view, int i, int i2, int i3, int i4, int i5) {
+    public oj6(Object obj, Object obj2, long j, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = j;
     }
 }

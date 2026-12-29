@@ -2,118 +2,88 @@ package defpackage;
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
-import android.graphics.Bitmap;
-import android.widget.ImageView;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 import org.telegram.ui.Components.ChatActivityEnterView;
 public final class px1 extends AnimatorListenerAdapter {
     public final byte a;
-    public boolean b;
-    public final ChatActivityEnterView c;
+    public final byte b;
+    public final FrameLayout c;
 
-    public px1(ChatActivityEnterView chatActivityEnterView, boolean z, byte b) {
+    public px1(FrameLayout frameLayout, int i, byte b) {
         this.a = b;
-        this.c = chatActivityEnterView;
-        this.b = z;
-    }
-
-    @Override
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 2:
-                this.b = true;
-                return;
-            case 3:
-                ChatActivityEnterView chatActivityEnterView = this.c;
-                if (animator.equals(chatActivityEnterView.k3)) {
-                    chatActivityEnterView.k3 = null;
-                    return;
-                }
-                return;
-            default:
-                super.onAnimationCancel(animator);
-                return;
-        }
+        this.c = frameLayout;
+        this.b = i;
     }
 
     @Override
     public final void onAnimationEnd(Animator animator) {
-        dy1 dy1Var;
+        int i;
+        int i2;
         byte b = this.a;
-        int i = 0;
-        float f = 0.0f;
-        ChatActivityEnterView chatActivityEnterView = this.c;
+        int i3 = 0;
+        byte b2 = this.b;
+        FrameLayout frameLayout = this.c;
         switch (b) {
             case 0:
-                if (this.b) {
-                    f = 1.0f;
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) frameLayout;
+                if (b2 == 0) {
+                    chatActivityEnterView.s3 = 0;
                 }
-                chatActivityEnterView.A0 = f;
-                oz1 oz1Var = chatActivityEnterView.Y0;
-                if (oz1Var != null) {
-                    oz1Var.Y();
-                    return;
+                chatActivityEnterView.Z0 = null;
+                chatActivityEnterView.z2.setTranslationY(0.0f);
+                chatActivityEnterView.z2.setVisibility(8);
+                chatActivityEnterView.C4.e();
+                zz1 zz1Var = chatActivityEnterView.R3;
+                if (zz1Var != null) {
+                    zz1Var.i(0.0f);
                 }
+                chatActivityEnterView.requestLayout();
                 return;
             case 1:
-                if (chatActivityEnterView.o9) {
-                    ImageView imageView = chatActivityEnterView.o2;
-                    if (!this.b) {
-                        i = 8;
-                    }
-                    imageView.setVisibility(i);
-                    return;
+                n44 n44Var = (n44) frameLayout;
+                uu8 uu8Var = n44Var.r;
+                if (b2 == 1) {
+                    i = 0;
+                } else {
+                    i = 8;
                 }
-                return;
-            case 2:
-                if (!this.b) {
-                    float f2 = ChatActivityEnterView.s9;
-                    chatActivityEnterView.u(1.0f);
+                uu8Var.setVisibility(i);
+                TextView textView = n44Var.h;
+                if (b2 == 2) {
+                    i2 = 0;
+                } else {
+                    i2 = 8;
                 }
-                chatActivityEnterView.U0.setRotation(0.0f);
-                chatActivityEnterView.a6 = false;
-                h02 h02Var = chatActivityEnterView.c1;
-                if (h02Var != null) {
-                    h02Var.setScaleX(1.0f);
-                    chatActivityEnterView.c1.setScaleY(1.0f);
+                textView.setVisibility(i2);
+                TextView textView2 = n44Var.n;
+                if (b2 != 3) {
+                    i3 = 8;
                 }
-                ChatActivityEnterView.RecordCircle recordCircle = chatActivityEnterView.F2;
-                if (recordCircle != null) {
-                    recordCircle.S = false;
-                    recordCircle.invalidate();
-                }
-                r3b r3bVar = chatActivityEnterView.O5;
-                if (r3bVar != null) {
-                    r3bVar.a();
-                }
-                Bitmap bitmap = chatActivityEnterView.R5;
-                if (bitmap != null) {
-                    bitmap.recycle();
-                    chatActivityEnterView.R5 = null;
-                    return;
-                }
-                return;
-            case 3:
-                if (animator.equals(chatActivityEnterView.k3)) {
-                    chatActivityEnterView.h2.setVisibility(8);
-                    if (this.b && (dy1Var = chatActivityEnterView.B2) != null) {
-                        dy1Var.setVisibility(8);
-                    }
-                    chatActivityEnterView.k3 = null;
-                    return;
-                }
+                textView2.setVisibility(i3);
                 return;
             default:
-                chatActivityEnterView.E2 = null;
-                if (!this.b) {
-                    chatActivityEnterView.B2.setVisibility(8);
-                    return;
+                ui5 ui5Var = (ui5) frameLayout;
+                if (!ui5Var.c()) {
+                    ui5Var.b(b2);
                 }
+                ui5Var.h0 = null;
                 return;
         }
     }
 
-    public px1(ChatActivityEnterView chatActivityEnterView) {
-        this.a = (byte) 2;
-        this.c = chatActivityEnterView;
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 1:
+                n44 n44Var = (n44) this.c;
+                n44Var.r.setVisibility(0);
+                n44Var.h.setVisibility(0);
+                n44Var.n.setVisibility(0);
+                return;
+            default:
+                super.onAnimationStart(animator);
+                return;
+        }
     }
 }

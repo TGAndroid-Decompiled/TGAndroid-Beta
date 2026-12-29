@@ -1,28 +1,23 @@
 package defpackage;
 
-import java.lang.ref.WeakReference;
-public final class o2h extends WeakReference {
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class o2h extends c4 {
+    public static final Parcelable.Creator<o2h> CREATOR = new pvg((byte) 27);
     public final int a;
+    public final weh b;
 
-    public o2h(Exception exc) {
-        super(exc, null);
-        this.a = System.identityHashCode(exc);
+    public o2h(int i, weh wehVar) {
+        this.a = i;
+        this.b = wehVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj != null && obj.getClass() == o2h.class) {
-            if (this == obj) {
-                return true;
-            }
-            o2h o2hVar = (o2h) obj;
-            if (this.a == o2hVar.a && get() == o2hVar.get()) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a;
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = n0i.r(parcel, 20293);
+        n0i.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        n0i.k(parcel, 3, this.b, i);
+        n0i.s(parcel, r);
     }
 }

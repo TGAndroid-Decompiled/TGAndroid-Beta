@@ -1,45 +1,17 @@
 package defpackage;
+public final class rqg implements s08 {
+    public static final rqg a = new Object();
 
-import android.os.Build;
-public abstract class rqg {
-    public static int a(gl0 gl0Var, fl0 fl0Var) {
-        byte b = gl0Var.d;
-        if (b != 0) {
-            return b;
-        }
-        if (fl0Var != null) {
-            return 15;
-        }
-        return 255;
+    static {
+        zkg.l(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, new edg(1)), 2)), 3)));
     }
 
-    public static boolean b(int i) {
-        if ((i & 32768) != 0) {
-            return true;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    public static boolean c(int i) {
-        if (i != 15 && i != 255) {
-            if (i != 32768) {
-                if (i != 32783) {
-                    if (i != 33023 && i != 0) {
-                        return false;
-                    }
-                    return true;
-                }
-                int i2 = Build.VERSION.SDK_INT;
-                if (i2 >= 28 && i2 <= 29) {
-                    return false;
-                }
-                return true;
-            } else if (Build.VERSION.SDK_INT < 30) {
-                return false;
-            } else {
-                return true;
-            }
-        }
-        return true;
+        throw new ClassCastException();
     }
 }

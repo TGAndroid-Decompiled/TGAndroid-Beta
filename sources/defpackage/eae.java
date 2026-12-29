@@ -5,65 +5,37 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
 public final class eae extends TLMethod {
-    public String caption;
-    public int flags;
-    public int id;
-    public TLRPC.InputMedia media;
-    public h3c music;
-    public p5c peer;
-    public ArrayList<uac> media_areas = new ArrayList<>();
-    public ArrayList<TLRPC.MessageEntity> entities = new ArrayList<>();
-    public ArrayList<h6c> privacy_rules = new ArrayList<>();
+    private int flags;
+    public skc info;
+    public c7c invoice;
+    public boolean save;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
+        TLObject tLObject;
+        if (-784000893 != i) {
+            tLObject = null;
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.shipping_options = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (gjd) TLObject.TLdeserialize("payments.validatedRequestedInfo", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "stories.editStory";
+        return "payments.validateRequestedInfo";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(744728363);
-        int i = this.flags;
-        boolean z2 = false;
-        if (this.media != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 1, z);
+        outputSerializedData.writeInt32(-1228345045);
+        int flag = TLObject.setFlag(this.flags, 1, this.save);
         this.flags = flag;
-        if (this.music != null) {
-            z2 = true;
-        }
-        int flag2 = TLObject.setFlag(flag, 16, z2);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.id);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.media.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            Vector.serialize(outputSerializedData, this.media_areas);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeString(this.caption);
-            Vector.serialize(outputSerializedData, this.entities);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            Vector.serialize(outputSerializedData, this.privacy_rules);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.music.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(flag);
+        this.invoice.serializeToStream(outputSerializedData);
+        this.info.serializeToStream(outputSerializedData);
     }
 }

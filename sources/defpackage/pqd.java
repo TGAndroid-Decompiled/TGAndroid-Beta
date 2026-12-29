@@ -5,23 +5,23 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class pqd extends TLMethod {
-    public h2c channel;
-    public String title;
+    public String key;
+    public String provider;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
+        return y7d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "channels.editTitle";
+        return "agent.connect";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1450044624);
-        this.channel.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.title);
+        outputSerializedData.writeInt32(-14388756);
+        outputSerializedData.writeString(this.provider);
+        outputSerializedData.writeString(this.key);
     }
 }

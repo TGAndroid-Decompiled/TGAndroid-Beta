@@ -1,29 +1,25 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.messenger.voip.VoIPService;
-public final class az9 implements re, c08 {
-    public final kz9 a;
+import android.content.Context;
+import java.io.File;
+public final class az9 {
+    public final Context a;
+    public final sx5 b;
+    public File c;
+    public cz9 d;
+    public gz9 e;
+    public dz9 f;
+    public ez9 g;
+    public int h;
+    public boolean i = true;
+    public boolean j;
+    public boolean k;
+    public nk4 l;
+    public cie m;
+    public mx5 n;
 
-    public az9(kz9 kz9Var) {
-        this.a = kz9Var;
-    }
-
-    @Override
-    public final g0g q1(View view, g0g g0gVar) {
-        dx5 g = g0gVar.a.g(647);
-        kz9 kz9Var = this.a;
-        kz9Var.U = g;
-        kz9Var.f.requestLayout();
-        return g0g.b;
-    }
-
-    @Override
-    public final void u(ze zeVar, int i) {
-        if (VoIPService.getSharedInstance() != null) {
-            VoIPService.getSharedInstance().hangUp(1);
-        }
-        this.a.dismiss();
-        yv7.e().k(yv7.w2, new Object[0]);
+    public az9(Context context, sx5 sx5Var) {
+        this.a = context;
+        this.b = sx5Var;
     }
 }

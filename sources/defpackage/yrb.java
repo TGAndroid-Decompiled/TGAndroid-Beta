@@ -1,48 +1,52 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 public final class yrb extends TLObject {
-    public String description;
-    public int flags;
-    public TLRPC.Document sticker;
-    public String title;
+    public ArrayList<zrb> colors;
+    private int flags;
+    public TLRPC.Document icon;
+    public String name;
 
     public static yrb a(InputSerializedData inputSerializedData, int i, boolean z) {
         TLObject tLObject;
-        if (1510606445 != i) {
+        if (-1297663893 != i) {
             tLObject = null;
         } else {
-            tLObject = new TLObject();
+            ?? tLObject2 = new TLObject();
+            tLObject2.colors = new ArrayList<>();
+            tLObject = tLObject2;
         }
-        return (yrb) TLObject.TLdeserialize("businessIntro", tLObject, inputSerializedData, i, z);
+        return (yrb) TLObject.TLdeserialize("attachMenuBotIcon", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "businessIntro";
+        return "attachMenuBotIcon";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
         this.flags = inputSerializedData.readInt32(z);
-        this.title = inputSerializedData.readString(z);
-        this.description = inputSerializedData.readString(z);
+        this.name = inputSerializedData.readString(z);
+        this.icon = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         if (TLObject.hasFlag(this.flags, 1)) {
-            this.sticker = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.colors = Vector.deserialize(inputSerializedData, new xrb((byte) 0), z);
         }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1510606445);
+        outputSerializedData.writeInt32(-1297663893);
         outputSerializedData.writeInt32(this.flags);
-        outputSerializedData.writeString(this.title);
-        outputSerializedData.writeString(this.description);
+        outputSerializedData.writeString(this.name);
+        this.icon.serializeToStream(outputSerializedData);
         if (TLObject.hasFlag(this.flags, 1)) {
-            this.sticker.serializeToStream(outputSerializedData);
+            Vector.serialize(outputSerializedData, this.colors);
         }
     }
 }

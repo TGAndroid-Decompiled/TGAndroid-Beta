@@ -11,7 +11,7 @@ public abstract class w1 implements Parcelable {
         if (parcelable != null) {
             this.a = parcelable == b ? null : parcelable;
         } else {
-            ji6.l("superState must not be null");
+            ej6.j("superState must not be null");
             throw null;
         }
     }

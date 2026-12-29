@@ -1,23 +1,28 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public abstract class h3c extends TLObject {
-    public long access_hash;
-    public byte[] file_reference;
-    public long id;
+public final class h3c extends TLObject {
+    public static final int a = 0;
+    public int folder_id;
+    public ukc peer;
 
-    public static h3c a(InputSerializedData inputSerializedData, int i, boolean z) {
-        i3c i3cVar;
-        if (i != 448771445) {
-            if (i != 1928391342) {
-                i3cVar = null;
-            } else {
-                i3cVar = new i3c((byte) 1);
-            }
-        } else {
-            i3cVar = new i3c((byte) 0);
-        }
-        return (h3c) TLObject.TLdeserialize("InputDocument", i3cVar, inputSerializedData, i, z);
+    @Override
+    public final String getName() {
+        return "folderPeer";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.peer = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.folder_id = inputSerializedData.readInt32(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-373643672);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.folder_id);
     }
 }

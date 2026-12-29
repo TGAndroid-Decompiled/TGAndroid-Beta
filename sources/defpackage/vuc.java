@@ -1,23 +1,37 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-public final class vuc extends zsc {
-    public tzb message;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public abstract class vuc extends TLObject {
+    public int forwards_count;
+    public boolean has_viewers;
+    public int reactions_count;
+    public int views_count;
+    public ArrayList<TLRPC.ReactionCount> reactions = new ArrayList<>();
+    public ArrayList<lic> top_reactors = new ArrayList<>();
+    public ArrayList<Long> recent_viewers = new ArrayList<>();
 
-    @Override
-    public final String getName() {
-        return "updateEditEphemeralMessage";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.message = tzb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1270583041);
-        this.message.serializeToStream(outputSerializedData);
+    public static vuc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject vucVar;
+        switch (i) {
+            case -1923523370:
+                vucVar = new vuc();
+                break;
+            case -968094825:
+                vucVar = new xuc((byte) 1);
+                break;
+            case -748199729:
+                vucVar = new xuc((byte) 0);
+                break;
+            case 526971393:
+                vucVar = new vuc();
+                break;
+            default:
+                vucVar = null;
+                break;
+        }
+        return (vuc) TLObject.TLdeserialize("StoryViews", vucVar, inputSerializedData, i, z);
     }
 }

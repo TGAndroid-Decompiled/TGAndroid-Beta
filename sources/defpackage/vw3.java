@@ -1,53 +1,31 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class vw3 {
-    public final byte a;
-    public final Object b;
-
-    public vw3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+import android.content.Context;
+import android.util.AttributeSet;
+import android.widget.EdgeEffect;
+public abstract class vw3 {
+    public static EdgeEffect a(Context context, AttributeSet attributeSet) {
+        try {
+            return new EdgeEffect(context, attributeSet);
+        } catch (Throwable unused) {
+            return new EdgeEffect(context);
+        }
     }
 
-    public final void a(int i, boolean z) {
-        xa xaVar;
-        byte b = this.a;
-        int i2 = 1;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = ((xw3) obj).b;
-                int size = arrayList.size();
-                int i3 = 0;
-                while (i3 < size) {
-                    Object obj2 = arrayList.get(i3);
-                    i3++;
-                    ((vw3) obj2).a(i, z);
-                }
-                return;
-            case 1:
-                c65 c65Var = (c65) obj;
-                c65Var.h++;
-                int i4 = c65Var.j;
-                if (!z) {
-                    i2 = -1;
-                }
-                c65Var.j = i4 + i2;
-                return;
-            case 2:
-                ((Runnable) obj).run();
-                return;
-            default:
-                cof cofVar = (cof) obj;
-                uaa uaaVar = cofVar.w;
-                if ((i == 1 || i == 3) && (xaVar = cofVar.a) != null) {
-                    cofVar.s = z;
-                    xaVar.removeCallbacks(uaaVar);
-                    uaaVar.run();
-                    return;
-                }
-                return;
+    public static float b(EdgeEffect edgeEffect) {
+        try {
+            return edgeEffect.getDistance();
+        } catch (Throwable unused) {
+            return 0.0f;
+        }
+    }
+
+    public static float c(EdgeEffect edgeEffect, float f, float f2) {
+        try {
+            return edgeEffect.onPullDistance(f, f2);
+        } catch (Throwable unused) {
+            edgeEffect.onPull(f, f2);
+            return 0.0f;
         }
     }
 }

@@ -1,15 +1,13 @@
 package defpackage;
-public final class rmb implements Comparable {
-    public final long a;
-    public final byte[] b;
+public final class rmb implements oe0 {
+    public final et4 a;
 
-    public rmb(long j, byte[] bArr) {
-        this.a = j;
-        this.b = bArr;
+    public rmb(et4 et4Var) {
+        this.a = et4Var;
     }
 
     @Override
-    public final int compareTo(Object obj) {
-        return Long.compare(this.a, ((rmb) obj).a);
+    public final int getType() {
+        return 1718776947;
     }
 }

@@ -1,5 +1,5 @@
 package defpackage;
-public final class fr extends nt4 {
+public final class fr extends ot4 {
     public final or s;
     public final rr w;
 
@@ -10,7 +10,7 @@ public final class fr extends nt4 {
     }
 
     @Override
-    public final csa b() {
+    public final vta b() {
         return this.s;
     }
 

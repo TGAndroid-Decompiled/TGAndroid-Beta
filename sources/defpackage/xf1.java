@@ -1,28 +1,23 @@
 package defpackage;
-public final class xf1 implements Runnable {
+public final class xf1 implements lef {
     public final byte a;
-    public final zf1 b;
+    public final m55 b;
 
-    public xf1(zf1 zf1Var, byte b) {
+    public xf1(m55 m55Var, byte b) {
         this.a = b;
-        this.b = zf1Var;
+        this.b = m55Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        zf1 zf1Var = this.b;
+        m55 m55Var = this.b;
         switch (b) {
             case 0:
-                yf1 yf1Var = zf1Var.a;
-                if (yf1Var != null) {
-                    yf1Var.d.requestFocus();
-                    nm.J3(zf1Var.a.d);
-                    return;
-                }
+                m55Var.flush();
                 return;
             default:
-                zf1Var.h0();
+                m55Var.b();
                 return;
         }
     }

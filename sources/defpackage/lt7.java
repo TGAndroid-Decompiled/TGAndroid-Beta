@@ -1,52 +1,24 @@
 package defpackage;
+public final class lt7 implements Runnable {
+    public final byte a;
+    public final qt7 b;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class lt7 extends Drawable {
-    public final Paint a;
-    public final RectF b;
-    public final float c;
-    public float d;
-    public final float e;
-
-    public lt7(float f, float f2, int i) {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new RectF();
-        paint.setColor(i);
-        this.c = f;
-        this.e = f2;
+    public lt7(qt7 qt7Var, byte b) {
+        this.a = b;
+        this.b = qt7Var;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        RectF rectF = this.b;
-        rectF.set(bounds);
-        float M = nm.M(4.0f) / this.e;
-        int q1 = aje.q1(this.d, 318767104);
-        Paint paint = this.a;
-        paint.setShadowLayer(M, 0.0f, 0.0f, q1);
-        float f = this.d;
-        float f2 = this.c;
-        canvas.drawRoundRect(rectF, f2 * f, f2 * f, paint);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.d = i / 255.0f;
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void run() {
+        byte b = this.a;
+        qt7 qt7Var = this.b;
+        switch (b) {
+            case 0:
+                nm.x1(qt7Var.k1);
+                return;
+            default:
+                nm.J3(qt7Var.l1.getEditText());
+                return;
+        }
     }
 }

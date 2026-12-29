@@ -1,321 +1,379 @@
 package defpackage;
-
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.view.View;
 public final class xd5 {
-    public final kf9 a;
-    public final td5 b;
-    public final wd5 c;
-    public boolean d;
-    public final float[] e = new float[2];
-    public final float[] f = new float[4];
-    public final float[] g = new float[3];
-    private Path h;
-    public int i;
-    public Paint j;
-    public Paint k;
+    public int A;
+    public float B;
+    public float C;
+    public float D;
+    public float E;
+    public float F;
+    public float G;
+    public float H;
+    public float I;
+    public final int a;
+    public final int b;
+    public final int[] c;
+    public final int[] d;
+    public final int[] e;
+    public final int[] f;
+    public final int[] g;
+    public final int[] h;
+    public final int[] i;
+    public boolean j;
+    public boolean k;
+    public int l;
+    public int m;
+    public int n;
+    public boolean o;
+    public float p;
+    public float q;
+    public float r;
+    public float s;
+    public int t;
+    public float u;
+    public int v = -1;
+    public int w = -1;
+    public float x;
+    public float y;
+    public int z;
 
-    public xd5(kf9 kf9Var, td5 td5Var, wd5 wd5Var) {
-        this.a = kf9Var;
-        this.b = td5Var;
-        this.c = wd5Var;
+    public xd5(int[] iArr) {
+        if (iArr.length >= 2) {
+            for (int i = 1; i < iArr.length; i++) {
+                int i2 = iArr[i];
+                int i3 = iArr[i - 1];
+                if (i2 <= i3 || i3 < 1) {
+                    ej6.j("counts ascend from 1");
+                    throw null;
+                }
+            }
+            this.c = (int[]) iArr.clone();
+            this.a = iArr[0];
+            int i4 = iArr[iArr.length - 1];
+            this.b = i4;
+            int i5 = i4 + 1;
+            this.d = new int[i5];
+            this.e = new int[i5];
+            this.f = new int[i5];
+            this.g = new int[i5];
+            this.h = new int[i5];
+            this.i = new int[i5];
+            return;
+        }
+        ej6.j("two counts at least");
+        throw null;
     }
 
-    public final void a(Canvas canvas, RectF rectF, long j) {
-        float f;
-        int i;
+    public static float i(float f, float f2, float f3) {
+        return sh4.z(f2, f, f3, f);
+    }
+
+    public final float a(int i) {
+        float f = this.I;
+        if (i == 0) {
+            return (this.z * this.F) + f;
+        }
+        return f;
+    }
+
+    public final float b(float f, int i) {
         int i2;
+        float f2 = this.q;
+        if (i < 1) {
+            i2 = 0;
+        } else {
+            boolean z = this.k;
+            i2 = ((((q(i) ? 1 : 0) + (((z ? 1 : 0) + this.l) + (this.j ? 1 : 0))) + i) - 1) / i;
+        }
+        float n = f2 - (((n(i) * i2) + this.i[i]) + this.n);
+        if (f < n) {
+            f = n;
+        }
+        float f3 = this.p;
+        if (f > f3) {
+            return f3;
+        }
+        return f;
+    }
+
+    public final int c(int i) {
+        if (i == 0) {
+            return this.v;
+        }
+        return this.w;
+    }
+
+    public final int d(int r7, int r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xd5.d(int, int):int");
+    }
+
+    public final void e(int i, float[] fArr) {
+        int i2;
+        float f = this.H;
+        int i3 = 0;
+        if (i == 0) {
+            i2 = this.A;
+        } else {
+            i2 = 0;
+        }
+        float f2 = (i2 * this.E) + f;
+        fArr[0] = f2;
+        float f3 = this.I;
+        if (i == 0) {
+            i3 = this.z;
+        }
+        fArr[1] = (i3 * this.F) + f3;
+        fArr[2] = ((c(i) * this.E) + f2) - this.D;
+    }
+
+    public final float f() {
+        int i = this.v;
+        int[] iArr = this.g;
+        return i(iArr[i], iArr[this.w], this.G);
+    }
+
+    public final int g(int i) {
+        int i2 = 0;
+        while (true) {
+            int[] iArr = this.c;
+            if (i2 < iArr.length) {
+                if (iArr[i2] == i) {
+                    return i2;
+                }
+                i2++;
+            } else {
+                return -1;
+            }
+        }
+    }
+
+    public final boolean h(float r13, int[] r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xd5.h(float, int[]):boolean");
+    }
+
+    public final int j(float f) {
+        int[] iArr = this.c;
+        int i = this.a;
+        float f2 = Float.MAX_VALUE;
+        for (int i2 : iArr) {
+            float abs = Math.abs((float) Math.log(f / this.d[i2]));
+            if (abs < f2) {
+                i = i2;
+                f2 = abs;
+            }
+        }
+        return i;
+    }
+
+    public final int k(int i, int i2) {
+        boolean z = this.k;
+        int max = Math.max(0, Math.min(((q(i) ? 1 : 0) + (((z ? 1 : 0) + this.l) + (this.j ? 1 : 0))) - 1, i2));
+        if (q(i)) {
+            if (max == i) {
+                return 0;
+            }
+            if (max > i) {
+                return max - 1;
+            }
+            return max;
+        }
+        return max;
+    }
+
+    public final boolean l(int i, int i2, float[] fArr) {
         int i3;
         int i4;
+        int i5 = 0;
+        if (i2 == -2) {
+            if (this.m <= 0) {
+                return false;
+            }
+            fArr[0] = f();
+            float f = this.I;
+            if (i == 0) {
+                i5 = this.z;
+            }
+            fArr[1] = ((i5 * this.F) + f) - this.m;
+            return true;
+        }
+        int c = c(i);
+        int m = m(c, i2);
+        if (m < 0) {
+            return false;
+        }
+        int i6 = m / c;
+        int i7 = m % c;
+        if (i == 0) {
+            i3 = this.z;
+            i4 = this.A;
+        } else {
+            i3 = 0;
+            i4 = 0;
+        }
+        fArr[0] = ((i7 + i4) * this.E) + this.H;
+        fArr[1] = ((i6 + i3) * this.F) + this.I;
+        return true;
+    }
+
+    public final int m(int r3, int r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xd5.m(int, int):int");
+    }
+
+    public final float n(int i) {
+        return this.e[i] + this.f[i];
+    }
+
+    public final void o(float f) {
+        int[] iArr;
+        int[] iArr2;
         float f2;
-        char c;
         float f3;
         float f4;
+        int g;
+        int i;
+        int i2;
+        int round;
+        int i3;
+        int i4;
+        int i5;
         float f5;
         float f6;
-        wd5 wd5Var;
-        float f7;
-        float height;
-        Canvas canvas2;
-        int i5;
         int i6;
-        int i7;
-        char c2;
-        float f8;
-        float f9;
-        float f10;
-        xd5 xd5Var = this;
-        RectF rectF2 = rectF;
-        td5 td5Var = xd5Var.b;
-        vd5 vd5Var = td5Var.c;
-        if (td5Var.g()) {
-            td5Var.n();
-            int i8 = 0;
-            int i9 = 0;
-            while (true) {
-                int i10 = 1;
-                if (i9 <= 1) {
-                    int i11 = 1;
-                    while (i11 <= 3) {
-                        vd5Var.getClass();
-                        if (i11 != i10) {
-                            if (i11 != 2) {
-                                if (i11 != 3) {
-                                    f = 0.0f;
-                                } else {
-                                    f = vd5Var.G;
-                                }
-                            } else {
-                                f = 1.0f - vd5Var.G;
-                            }
-                        } else {
-                            f = 1.0f;
-                        }
-                        if (f > 0.0f) {
-                            float f11 = vd5Var.B;
-                            float f12 = vd5Var.C;
-                            boolean z = vd5Var.j;
-                            float[] fArr = xd5Var.e;
-                            if (z && vd5Var.d(i9, -1) == i11 && vd5Var.l(i9, -1, fArr)) {
-                                f3 = fArr[i8];
-                                f5 = fArr[i10];
-                                f4 = f3 + f11;
-                                f2 = 1.0f;
-                                c = 2;
-                                f6 = (vd5Var.C * 2.0f) + vd5Var.D + f5;
-                            } else {
-                                f2 = 1.0f;
-                                c = 2;
-                                f3 = Float.MAX_VALUE;
-                                f4 = -3.4028235E38f;
-                                f5 = Float.MAX_VALUE;
-                                f6 = -3.4028235E38f;
-                            }
-                            kf9 kf9Var = xd5Var.a;
-                            int i12 = i8;
-                            int childCount = kf9Var.getChildCount();
-                            float f13 = f5;
-                            boolean z2 = i10;
-                            float f14 = f13;
-                            float f15 = f;
-                            float f16 = f4;
-                            int i13 = i12;
-                            while (true) {
-                                wd5Var = xd5Var.c;
-                                if (i13 >= childCount) {
-                                    break;
-                                }
-                                float f17 = f11;
-                                View childAt = kf9Var.getChildAt(i13);
-                                int d = wd5Var.d(childAt);
-                                if (d != Integer.MIN_VALUE && d != -1 && vd5Var.d(i9, d) == i11 && vd5Var.l(i9, d, fArr)) {
-                                    if (d == -2) {
-                                        c2 = z2 ? 1 : 0;
-                                    } else {
-                                        c2 = i12;
-                                    }
-                                    if (c2 != 0) {
-                                        f8 = 0.0f;
-                                    } else {
-                                        f8 = fArr[i12];
-                                    }
-                                    float min = Math.min(f3, f8);
-                                    f14 = Math.min(f14, fArr[z2 ? 1 : 0]);
-                                    if (c2 != 0) {
-                                        f9 = kf9Var.getWidth();
-                                    } else {
-                                        f9 = fArr[i12] + f17;
-                                    }
-                                    f16 = Math.max(f16, f9);
-                                    float f18 = fArr[z2 ? 1 : 0];
-                                    if (c2 != 0) {
-                                        f10 = childAt.getHeight();
-                                    } else {
-                                        f10 = f12;
-                                    }
-                                    f6 = Math.max(f6, f18 + f10);
-                                    f3 = min;
-                                }
-                                i13++;
-                                f11 = f17;
-                            }
-                            float max = Math.max(f3, 0.0f);
-                            float[] fArr2 = xd5Var.f;
-                            fArr2[i12] = max;
-                            if (rectF2 != null) {
-                                f7 = rectF2.top;
-                            } else {
-                                f7 = 0.0f;
-                            }
-                            fArr2[z2 ? 1 : 0] = Math.max(f14, f7);
-                            fArr2[c] = Math.min(f16, kf9Var.getWidth());
-                            if (rectF2 != null) {
-                                height = rectF2.bottom;
-                            } else {
-                                height = kf9Var.getHeight();
-                            }
-                            float min2 = Math.min(f6, height);
-                            fArr2[3] = min2;
-                            if (fArr2[i12] < fArr2[c] && fArr2[z2 ? 1 : 0] < min2) {
-                                int saveCount = canvas.getSaveCount();
-                                if (f15 < f2) {
-                                    canvas2 = canvas;
-                                    canvas2.saveLayerAlpha(fArr2[i12], fArr2[z2 ? 1 : 0], fArr2[c], fArr2[3], (int) (255.0f * f15));
-                                    i2 = i9;
-                                    i4 = i11;
-                                    xd5Var.c(canvas2, j, i2, i4, rectF2);
-                                    xd5Var.b(canvas2, z2, i2);
-                                    i3 = z2 ? 1 : 0;
-                                } else {
-                                    canvas2 = canvas;
-                                    int i14 = i9;
-                                    i4 = i11;
-                                    if (wd5Var.l() == 0) {
-                                        int g0 = wd5Var.g0();
-                                        if (g0 > 0) {
-                                            float[] fArr3 = xd5Var.g;
-                                            vd5Var.e(i14, fArr3);
-                                            float f19 = fArr3[z2 ? 1 : 0];
-                                            float f20 = fArr2[3];
-                                            if (f19 < f20) {
-                                                float f21 = fArr2[z2 ? 1 : 0];
-                                                if (g0 + f19 > f21) {
-                                                    float max2 = Math.max(f21, f19);
-                                                    float min3 = Math.min(f20, fArr3[z2 ? 1 : 0] + wd5Var.g0());
-                                                    if (f21 >= max2) {
-                                                        i5 = i14;
-                                                    } else {
-                                                        canvas2.save();
-                                                        canvas2.clipRect(fArr2[i12], f21, fArr2[c], max2);
-                                                        i5 = i14;
-                                                        xd5Var.c(canvas2, j, i5, i4, rectF);
-                                                        canvas2.restore();
-                                                    }
-                                                    if (min3 >= f20) {
-                                                        i6 = i5;
-                                                        i7 = i4;
-                                                    } else {
-                                                        canvas2.save();
-                                                        canvas2.clipRect(fArr2[i12], min3, fArr2[c], f20);
-                                                        c(canvas2, j, i5, i4, rectF);
-                                                        i6 = i5;
-                                                        i7 = i4;
-                                                        canvas2.restore();
-                                                    }
-                                                    int save = canvas2.save();
-                                                    canvas2.clipRect(fArr2[i12], max2, fArr2[c], min3);
-                                                    canvas.saveLayerAlpha(fArr2[i12], max2, fArr2[c], min3, 255);
-                                                    canvas2 = canvas;
-                                                    i2 = i6;
-                                                    i4 = i7;
-                                                    xd5Var = this;
-                                                    xd5Var.c(canvas2, j, i2, i4, rectF);
-                                                    i3 = 1;
-                                                    xd5Var.b(canvas2, true, i2);
-                                                    canvas2.restoreToCount(save);
-                                                }
-                                            }
-                                        }
-                                        i2 = i14;
-                                        i3 = z2 ? 1 : 0;
-                                    } else {
-                                        i3 = z2 ? 1 : 0;
-                                        i2 = i14;
-                                    }
-                                    xd5Var.c(canvas2, j, i2, i4, rectF);
-                                    i = i12;
-                                    xd5Var.b(canvas2, i, i2);
-                                    canvas2.restoreToCount(saveCount);
-                                }
-                                i = i12;
-                                canvas2.restoreToCount(saveCount);
-                            } else {
-                                i2 = i9;
-                                i4 = i11;
-                                i3 = z2 ? 1 : 0;
-                                i = i12;
-                            }
-                        } else {
-                            i = i8;
-                            i2 = i9;
-                            i3 = i10;
-                            i4 = i11;
-                        }
-                        i11 = i4 + 1;
-                        i8 = i;
-                        i9 = i2;
-                        i10 = i3;
-                        rectF2 = rectF;
-                    }
-                    i9++;
-                    rectF2 = rectF;
-                } else {
-                    return;
+        int[] iArr3 = this.d;
+        int i7 = this.b;
+        int i8 = this.a;
+        float max = Math.max(iArr3[i7], Math.min(iArr3[i8], f));
+        this.B = max;
+        while (true) {
+            int i9 = this.v;
+            int[] iArr4 = this.f;
+            iArr = this.g;
+            if (i9 < 0) {
+                int i10 = this.t;
+                int i11 = (max > iArr3[i10] ? 1 : (max == iArr3[i10] ? 0 : -1));
+                int[] iArr5 = this.c;
+                if ((i11 > 0 || i10 == i7) && (g = g(i10)) > 0) {
+                    i10 = iArr5[g - 1];
                 }
+                this.v = i10;
+                int g2 = g(i10);
+                if (g2 >= 0 && (i6 = g2 + 1) < iArr5.length) {
+                    i = iArr5[i6];
+                } else {
+                    i = i10;
+                }
+                this.w = i;
+                if (this.t == i10) {
+                    i2 = i;
+                } else {
+                    i2 = i10;
+                }
+                if (this.j) {
+                    round = 0;
+                } else {
+                    round = Math.round(zt6.z(this.r - iArr[i10], Math.max(1, this.h[i10]), 1.0f, 0.0f) * (i - i10));
+                }
+                this.A = round;
+                if (this.o) {
+                    this.z = 0;
+                    f5 = this.u;
+                    iArr2 = iArr4;
+                } else {
+                    float max2 = Math.max(0.0f, (this.s - this.u) / n(this.t));
+                    int floor = (int) Math.floor(max2);
+                    iArr2 = iArr4;
+                    int max3 = Math.max(0, Math.min(this.t - 1, (int) Math.floor((this.r - iArr[i3]) / (iArr3[i3] + iArr4[i3]))));
+                    int i12 = this.t;
+                    int k = k(i12, (floor * i12) + max3);
+                    if (q(i2) && k >= i2) {
+                        k++;
+                    }
+                    int i13 = k / i2;
+                    if (this.t == i10) {
+                        i5 = i13;
+                        i4 = floor;
+                    } else {
+                        i4 = i13;
+                        i5 = floor;
+                    }
+                    this.z = i5 - i4;
+                    float n = this.s - (n(i2) * ((max2 - floor) + i13));
+                    float b = b(n, i2);
+                    if (b != n) {
+                        int i14 = this.t;
+                        float f7 = this.u;
+                        if (i14 == i10) {
+                            f6 = f7;
+                            f7 = b;
+                        } else {
+                            f6 = b;
+                        }
+                        this.z = Math.round(((f6 - f7) * 2.0f) / (n(i) + n(i10)));
+                    }
+                    f5 = b;
+                }
+                if (this.t == i10) {
+                    this.x = this.u;
+                    this.y = f5;
+                } else {
+                    this.x = f5;
+                    this.y = this.u;
+                }
+            } else {
+                iArr2 = iArr4;
+            }
+            int i15 = this.v;
+            f2 = iArr3[i15];
+            if (max > f2 && i15 > i8) {
+                this.t = i15;
+                this.u = this.x;
+                this.v = -1;
+            } else {
+                int i16 = this.w;
+                f3 = iArr3[i16];
+                if (max >= f3 || i16 >= i7) {
+                    break;
+                }
+                this.t = i16;
+                this.u = this.y;
+                this.v = -1;
             }
         }
-    }
-
-    public final void b(Canvas canvas, boolean z, int i) {
-        Paint paint;
-        wd5 wd5Var = this.c;
-        int g0 = wd5Var.g0();
-        if (g0 > 0) {
-            vd5 vd5Var = this.b.c;
-            float[] fArr = this.g;
-            vd5Var.e(i, fArr);
-            float f = fArr[1];
-            float f2 = g0;
-            if (f + f2 >= 0.0f && f <= this.a.getHeight()) {
-                if (this.h == null || this.i != g0) {
-                    this.i = g0;
-                    Path path = new Path();
-                    this.h = path;
-                    path.moveTo(0.0f, 0.0f);
-                    this.h.lineTo(f2, 0.0f);
-                    float f3 = g0 << 1;
-                    this.h.arcTo(new RectF(0.0f, 0.0f, f3, f3), 270.0f, -90.0f, false);
-                    this.h.close();
-                }
-                if (z) {
-                    if (this.k == null) {
-                        Paint paint2 = new Paint(1);
-                        this.k = paint2;
-                        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-                    }
-                    paint = this.k;
-                } else {
-                    paint = this.j;
-                    if (paint == null) {
-                        paint = new Paint(1);
-                        this.j = paint;
-                    }
-                    paint.setColor(wd5Var.l());
-                }
-                float f4 = vd5Var.f();
-                int[] iArr = vd5Var.h;
-                float i2 = vd5.i(iArr[vd5Var.v], iArr[vd5Var.w], vd5Var.G) + f4;
-                float max = Math.max(fArr[0], f4);
-                float min = Math.min(fArr[2], i2);
-                canvas.save();
-                canvas.translate(max, f);
-                canvas.drawPath(this.h, paint);
-                canvas.restore();
-                canvas.save();
-                canvas.translate(min, f);
-                canvas.scale(-1.0f, 1.0f);
-                canvas.drawPath(this.h, paint);
-                canvas.restore();
-            }
+        if (f2 > f3) {
+            f4 = Math.max(0.0f, Math.min(1.0f, (f2 - max) / (f2 - f3)));
+        } else {
+            f4 = 0.0f;
         }
+        this.G = f4;
+        this.D = i(iArr2[this.v], iArr2[this.w], f4);
+        int i17 = this.v;
+        int[] iArr6 = this.e;
+        float i18 = i(iArr6[i17], iArr6[this.w], this.G);
+        this.C = i18;
+        float f8 = this.D;
+        this.E = max + f8;
+        this.F = i18 + f8;
+        int i19 = this.v;
+        this.H = i(iArr[i19] - ((iArr3[i19] + iArr2[i19]) * this.A), iArr[this.w], this.G);
+        this.I = i(this.x - (n(this.v) * this.z), this.y, this.G);
     }
 
-    public final void c(android.graphics.Canvas r26, long r27, int r29, int r30, android.graphics.RectF r31) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xd5.c(android.graphics.Canvas, long, int, int, android.graphics.RectF):void");
+    public final void p(int i, int i2, int i3, int i4, int i5, int i6, int i7) {
+        this.d[i] = i2;
+        this.e[i] = i3;
+        this.f[i] = i4;
+        this.g[i] = i5;
+        this.h[i] = i6;
+        this.i[i] = i7;
+    }
+
+    public final boolean q(int i) {
+        if (this.j) {
+            boolean z = this.k;
+            if ((z ? 1 : 0) + this.l + 1 > i) {
+                return true;
+            }
+            return false;
+        }
+        return false;
     }
 }

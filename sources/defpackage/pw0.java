@@ -1,38 +1,49 @@
 package defpackage;
-public final class pw0 implements Runnable {
-    public final byte a;
-    public final qw0 b;
 
-    public pw0(qw0 qw0Var, byte b) {
-        this.a = b;
-        this.b = qw0Var;
+import android.view.View;
+import android.webkit.WebView;
+public final class pw0 implements View.OnLongClickListener {
+    public final dx0 a;
+
+    public pw0(dx0 dx0Var) {
+        this.a = dx0Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        qw0 qw0Var = this.b;
-        switch (b) {
-            case 0:
-                cx0 cx0Var = qw0Var.e;
-                hx0 hx0Var = cx0Var.U;
-                if (hx0Var != null) {
-                    cx0Var.h = false;
-                    hx0Var.B(false, null);
-                    return;
+    public final boolean onLongClick(View view) {
+        WebView.HitTestResult hitTestResult = this.a.getHitTestResult();
+        if (hitTestResult.getType() == 7) {
+            final String extra = hitTestResult.getExtra();
+            nm.h3(new Runnable(this) {
+                public final pw0 b;
+
+                {
+                    this.b = this;
                 }
-                return;
-            case 1:
-                cx0 cx0Var2 = qw0Var.e;
-                hx0 hx0Var2 = cx0Var2.U;
-                if (hx0Var2 != null) {
-                    hx0Var2.G(!cx0Var2.canGoBack(), !cx0Var2.canGoForward());
-                    return;
+
+                @Override
+                public final void run() {
+                    throw new UnsupportedOperationException("Method not decompiled: defpackage.nw0.run():void");
                 }
-                return;
-            default:
-                e21.u(qw0Var.e.getContext(), "https://play.google.com/store/apps/details?id=com.google.android.webview");
-                return;
+            });
+            return true;
+        } else if (hitTestResult.getType() != 5) {
+            return false;
+        } else {
+            final String extra2 = hitTestResult.getExtra();
+            nm.h3(new Runnable(this) {
+                public final pw0 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void run() {
+                    throw new UnsupportedOperationException("Method not decompiled: defpackage.nw0.run():void");
+                }
+            });
+            return true;
         }
     }
 }

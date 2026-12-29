@@ -1,61 +1,48 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.ViewGroup;
-import java.lang.reflect.Method;
-import org.telegram.ui.SecretMediaViewer;
-public final class d6a extends AnimatorListenerAdapter {
-    public final byte a;
-    public final vk8 b;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+public final class d6a extends FrameLayout implements rle {
+    private final Path a;
+    public in0 b;
 
-    public d6a(vk8 vk8Var, byte b) {
-        this.a = b;
-        this.b = vk8Var;
+    public d6a(Activity activity) {
+        super(activity);
+        this.a = new Path();
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        vk8 vk8Var = this.b;
-        switch (b) {
-            case 0:
-                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) vk8Var.b;
-                secretMediaViewer.b0.getNextView().setText((CharSequence) null);
-                sk8 sk8Var = secretMediaViewer.c0;
-                sk8Var.o0 = false;
-                if (sk8Var.p0 >= 0) {
-                    ((ViewGroup.MarginLayoutParams) sk8Var.r0.getLayoutParams()).topMargin = sk8Var.p0;
-                    sk8Var.p0 = -1;
-                    sk8Var.requestLayout();
-                    return;
-                }
-                return;
-            default:
-                ((SecretMediaViewer) vk8Var.b).b0.setTranslationY(0.0f);
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.clipPath(this.a);
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        this.a.rewind();
+        this.a.addRoundRect(nm.M(9.0f), nm.M(9.0f), i - nm.M(9.0f), i2 - nm.M(9.0f), nm.M(16.0f), nm.M(16.0f), Path.Direction.CW);
+    }
+
+    public void setBlurredBackground(in0 in0Var) {
+        this.b = in0Var;
+        setBackground(in0Var);
+    }
+
+    @Override
+    public final void updateColors() {
+        in0 in0Var = this.b;
+        if (in0Var != null) {
+            in0Var.updateColors();
         }
     }
 
     @Override
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                sk8 sk8Var = ((SecretMediaViewer) this.b.b).c0;
-                Method method = sk8Var.i0;
-                if (method != null) {
-                    try {
-                        method.invoke(sk8Var, null);
-                        return;
-                    } catch (Exception e) {
-                        tg4.g(e, true);
-                        return;
-                    }
-                }
-                return;
-            default:
-                super.onAnimationStart(animator);
-                return;
-        }
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

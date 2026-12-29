@@ -1,67 +1,38 @@
 package defpackage;
-public final class s8f implements l7a {
-    public final long[] a;
-    public final long[] b;
-    public final long c;
-    public final long d;
-    public final long e;
-    public final int f;
 
-    public s8f(long[] jArr, long[] jArr2, long j, long j2, long j3) {
-        this.a = jArr;
-        this.b = jArr2;
-        this.c = j;
-        this.d = j2;
-        this.e = j3;
-        this.f = rsh.a(j3 - j2, j);
-    }
+import java.util.Iterator;
+public abstract class s8f implements Iterator {
+    public final byte a;
 
     @Override
-    public final long a() {
-        return this.e;
-    }
-
-    @Override
-    public final long b(long j) {
-        return this.a[t7f.f(this.b, j, true)];
-    }
-
-    @Override
-    public final long c() {
-        return this.d;
-    }
-
-    @Override
-    public final boolean d() {
-        return true;
-    }
-
-    @Override
-    public final boolean e() {
-        return false;
-    }
-
-    @Override
-    public final e7a f(long j) {
-        long[] jArr = this.a;
-        int f = t7f.f(jArr, j, true);
-        long j2 = jArr[f];
-        long[] jArr2 = this.b;
-        h7a h7aVar = new h7a(j2, jArr2[f]);
-        if (j2 < j && f != jArr.length - 1) {
-            int i = f + 1;
-            return new e7a(h7aVar, new h7a(jArr[i], jArr2[i]));
+    public final void remove() {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                throw new UnsupportedOperationException();
+            case 3:
+                throw new UnsupportedOperationException();
+            case 4:
+                throw new UnsupportedOperationException();
+            case 5:
+                throw new UnsupportedOperationException();
+            case 6:
+                throw new UnsupportedOperationException();
+            case 7:
+                throw new UnsupportedOperationException();
+            case 8:
+                throw new UnsupportedOperationException();
+            case 9:
+                throw new UnsupportedOperationException();
+            case 10:
+                throw new UnsupportedOperationException();
+            case 11:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
         }
-        return new e7a(h7aVar, h7aVar);
-    }
-
-    @Override
-    public final int g() {
-        return this.f;
-    }
-
-    @Override
-    public final long h() {
-        return this.c;
     }
 }

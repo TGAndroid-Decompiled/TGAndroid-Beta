@@ -1,203 +1,145 @@
 package defpackage;
 
-import android.os.Build;
-import android.util.Log;
-import android.window.OnBackInvokedCallback;
-import android.window.OnBackInvokedDispatcher;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.ListIterator;
-public final class k08 {
-    public final Runnable a;
-    public final vt b = new vt();
-    public tu4 c;
-    public final OnBackInvokedCallback d;
-    public OnBackInvokedDispatcher e;
-    public boolean f;
-    public boolean g;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.Wallet.c;
+public final class k08 implements ubf {
+    public final byte a = 1;
+    public final Context b;
+    public final int c;
+    public final ule d;
+    public final Object e;
+    public final TLObject f;
+    public final Object g;
+    public final Object h;
 
-    public k08(Runnable runnable) {
-        OnBackInvokedCallback a;
-        this.a = runnable;
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 33) {
-            if (i >= 34) {
-                a = h08.a.a(new d08(this, (byte) 0), new d08(this, (byte) 1), new e08(this, (byte) 0), new e08(this, (byte) 1));
-            } else {
-                a = f08.a.a(new e08(this, (byte) 2));
-            }
-            this.d = a;
-        }
+    public k08(Context context, int i, vgc vgcVar, mid midVar, na5 na5Var, ule uleVar, v41 v41Var) {
+        this.b = context;
+        this.c = i;
+        this.e = vgcVar;
+        this.f = midVar;
+        this.g = na5Var;
+        this.d = uleVar;
+        this.h = v41Var;
     }
 
-    public final void a() {
-        ?? r2;
-        tu4 tu4Var = this.c;
-        if (tu4Var == null) {
-            vt vtVar = this.b;
-            ListIterator listIterator = vtVar.listIterator(vtVar.c);
-            while (true) {
-                if (listIterator.hasPrevious()) {
-                    r2 = listIterator.previous();
-                    if (((tu4) r2).a) {
-                        break;
-                    }
-                } else {
-                    r2 = 0;
-                    break;
+    @Override
+    public final void a(Object obj) {
+        byte b;
+        String a0;
+        String M0;
+        byte b2 = this.a;
+        Object obj2 = this.h;
+        Object obj3 = this.g;
+        TLObject tLObject = this.f;
+        Object obj4 = this.e;
+        switch (b2) {
+            case 0:
+                String str = (String) obj;
+                ze zeVar = new ze(3, null, this.b);
+                zeVar.r(200L);
+                ?? tLMethod = new TLMethod();
+                ((String[]) obj4)[0] = str;
+                tLMethod.match_code = str;
+                tLMethod.url = ((e5e) tLObject).url;
+                ConnectionsManager.getInstance(this.c).sendRequestTyped(tLMethod, new lc((byte) 0), new ew0(zeVar, (sb5) obj3, (String) obj2, this.d, (byte) 14));
+                return;
+            default:
+                final vgc vgcVar = (vgc) obj4;
+                mid midVar = (mid) tLObject;
+                final na5 na5Var = (na5) obj3;
+                final v41 v41Var = (v41) obj2;
+                final long longValue = ((Long) obj).longValue();
+                long j = midVar.fine;
+                if (j <= 0) {
+                    j = 0;
                 }
-            }
-            tu4Var = r2;
-        }
-        this.c = null;
-        if (tu4Var != null) {
-            bv4 bv4Var = tu4Var.d;
-            if (bv4.K(3)) {
-                Log.d("FragmentManager", "handleOnBackPressed. PREDICTIVE_BACK = true fragment manager " + bv4Var);
-            }
-            tu4 tu4Var2 = bv4Var.j;
-            ArrayList arrayList = bv4Var.n;
-            bv4Var.i = true;
-            bv4Var.A(true);
-            int i = 0;
-            bv4Var.i = false;
-            if (bv4Var.h != null) {
-                if (!arrayList.isEmpty()) {
-                    LinkedHashSet linkedHashSet = new LinkedHashSet(bv4.F(bv4Var.h));
-                    int size = arrayList.size();
-                    int i2 = 0;
-                    while (i2 < size) {
-                        Object obj = arrayList.get(i2);
-                        i2++;
-                        if (obj == null) {
-                            Iterator it = linkedHashSet.iterator();
-                            if (it.hasNext()) {
-                                zt4 zt4Var = (zt4) it.next();
-                                throw null;
-                            }
-                        } else {
-                            wte.g();
+                long max = Math.max(0L, vgcVar.amount - j);
+                int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+                if (i > 0) {
+                    b = 0;
+                    a0 = fj6.a0(null, null, 2131749411, v38.n(j), v38.n(max));
+                } else {
+                    b = 0;
+                    a0 = fj6.a0(null, null, 2131749409, v38.n(max));
+                }
+                SpannableStringBuilder X2 = nm.X2(a0);
+                if (i > 0) {
+                    String n = v38.n(j);
+                    Object[] objArr = new Object[1];
+                    objArr[b] = n;
+                    M0 = fj6.a0(null, null, 2131749410, objArr);
+                } else {
+                    M0 = fj6.M0(2131749413, null);
+                }
+                TL_wallet.walletOnchainGiftActionOfferCancel walletonchaingiftactionoffercancel = new TL_wallet.walletOnchainGiftActionOfferCancel();
+                walletonchaingiftactionoffercancel.offer_address = vgcVar.offer_address;
+                int i2 = walletonchaingiftactionoffercancel.flags;
+                walletonchaingiftactionoffercancel.flags = i2 | 2;
+                walletonchaingiftactionoffercancel.price = vgcVar.amount;
+                walletonchaingiftactionoffercancel.refund_amount = max;
+                long j2 = midVar.fine;
+                if (j2 > 0) {
+                    walletonchaingiftactionoffercancel.flags = i2 | 6;
+                    walletonchaingiftactionoffercancel.fine = j2;
+                }
+                TL_stars.StarGift starGift = vgcVar.gift;
+                na5Var.h = walletonchaingiftactionoffercancel;
+                na5Var.i = starGift;
+                final long j3 = vgcVar.offer_id;
+                final boolean[] zArr = new boolean[1];
+                d38.j(j3, Long.MAX_VALUE);
+                final ule uleVar = this.d;
+                final Context context = this.b;
+                byte b3 = b;
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(b3, uleVar, context);
+                y28 y28Var = new y28(zArr, j3, b3);
+                ze zeVar2 = alertDialog$Builder.a;
+                zeVar2.setOnDismissListener(y28Var);
+                zeVar2.V = fj6.M0(2131749407, null);
+                zeVar2.X = X2;
+                alertDialog$Builder.g(fj6.M0(2131752532, null), null);
+                final int i3 = this.c;
+                alertDialog$Builder.j(M0, new re() {
+                    @Override
+                    public final void u(ze zeVar3, int i4) {
+                        na5 na5Var2 = na5Var;
+                        Context context2 = context;
+                        int i5 = i3;
+                        ule uleVar2 = uleVar;
+                        if (!u28.U0(context2, i5, uleVar2, na5Var2.b + longValue, 2131749476)) {
                             return;
                         }
+                        e21 h = zeVar3.h(i4, true, true);
+                        h.d();
+                        s28 s28Var = new s28(new boolean[1], h, zeVar3, (byte) 1);
+                        zArr[0] = true;
+                        HashSet hashSet = d38.b;
+                        long j4 = j3;
+                        hashSet.add(Long.valueOf(j4));
+                        d38.j(j4, 300000L);
+                        c.F(i5).w0(na5Var2, new oh1(j4, s28Var, context2, i5, uleVar2, v41Var), new i3f(s28Var, j4, vgcVar, (byte) 5), new tu(j4, s28Var, (byte) 23));
                     }
-                }
-                ArrayList arrayList2 = bv4Var.h.a;
-                int size2 = arrayList2.size();
-                int i3 = 0;
-                while (i3 < size2) {
-                    Object obj2 = arrayList2.get(i3);
-                    i3++;
-                    zt4 zt4Var2 = ((rv4) obj2).b;
-                    if (zt4Var2 != null) {
-                        zt4Var2.y = false;
-                    }
-                }
-                Iterator it2 = bv4Var.f(0, 1, new ArrayList(Collections.singletonList(bv4Var.h))).iterator();
-                while (it2.hasNext()) {
-                    nf3 nf3Var = (nf3) it2.next();
-                    ArrayList arrayList3 = nf3Var.c;
-                    if (bv4.K(3)) {
-                        Log.d("FragmentManager", "SpecialEffectsController: Completing Back ");
-                    }
-                    nf3Var.d(arrayList3);
-                    ArrayList arrayList4 = new ArrayList();
-                    int size3 = arrayList3.size();
-                    int i4 = 0;
-                    while (i4 < size3) {
-                        Object obj3 = arrayList3.get(i4);
-                        i4++;
-                        ((rwa) obj3).getClass();
-                        sn2.d(null, arrayList4);
-                    }
-                    List k = mn2.k(mn2.m(arrayList4));
-                    int size4 = k.size();
-                    for (int i5 = 0; i5 < size4; i5++) {
-                        ((qwa) k.get(i5)).a(nf3Var.a);
-                    }
-                    int size5 = arrayList3.size();
-                    for (int i6 = 0; i6 < size5; i6++) {
-                        ((rwa) arrayList3.get(i6)).getClass();
-                    }
-                    List k2 = mn2.k(arrayList3);
-                    if (k2.size() > 0) {
-                        ((rwa) k2.get(0)).getClass();
-                        throw null;
-                    }
-                }
-                ArrayList arrayList5 = bv4Var.h.a;
-                int size6 = arrayList5.size();
-                while (i < size6) {
-                    Object obj4 = arrayList5.get(i);
-                    i++;
-                    zt4 zt4Var3 = ((rv4) obj4).b;
-                    if (zt4Var3 != null && zt4Var3.Z == null) {
-                        bv4Var.g(zt4Var3).j();
-                    }
-                }
-                bv4Var.h = null;
-                bv4Var.h0();
-                if (bv4.K(3)) {
-                    Log.d("FragmentManager", "Op is being set to null");
-                    Log.d("FragmentManager", "OnBackPressedCallback enabled=" + tu4Var2.a + " for  FragmentManager " + bv4Var);
-                    return;
-                }
+                });
+                alertDialog$Builder.o();
                 return;
-            } else if (tu4Var2.a) {
-                if (bv4.K(3)) {
-                    Log.d("FragmentManager", "Calling popBackStackImmediate via onBackPressed callback");
-                }
-                bv4Var.S();
-                return;
-            } else {
-                if (bv4.K(3)) {
-                    Log.d("FragmentManager", "Calling onBackPressed via onBackPressed callback");
-                }
-                bv4Var.g.a();
-                return;
-            }
-        }
-        this.a.run();
-    }
-
-    public final void b(boolean z) {
-        OnBackInvokedCallback onBackInvokedCallback;
-        OnBackInvokedDispatcher onBackInvokedDispatcher = this.e;
-        if (onBackInvokedDispatcher != null && (onBackInvokedCallback = this.d) != null) {
-            boolean z2 = this.f;
-            f08 f08Var = f08.a;
-            if (z) {
-                if (!z2) {
-                    f08Var.b(onBackInvokedDispatcher, 0, onBackInvokedCallback);
-                    this.f = true;
-                }
-            } else if (z2) {
-                f08Var.c(onBackInvokedDispatcher, onBackInvokedCallback);
-                this.f = false;
-            }
         }
     }
 
-    public final void c() {
-        boolean z = this.g;
-        boolean z2 = false;
-        vt vtVar = this.b;
-        if (vtVar == null || !vtVar.isEmpty()) {
-            Iterator it = vtVar.iterator();
-            while (true) {
-                if (!it.hasNext()) {
-                    break;
-                } else if (((tu4) it.next()).a) {
-                    z2 = true;
-                    break;
-                }
-            }
-        }
-        this.g = z2;
-        if (z2 != z && Build.VERSION.SDK_INT >= 33) {
-            b(z2);
-        }
+    public k08(Context context, String[] strArr, e5e e5eVar, int i, sb5 sb5Var, String str, ule uleVar) {
+        this.b = context;
+        this.e = strArr;
+        this.f = e5eVar;
+        this.c = i;
+        this.g = sb5Var;
+        this.h = str;
+        this.d = uleVar;
     }
 }

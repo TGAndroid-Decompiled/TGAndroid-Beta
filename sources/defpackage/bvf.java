@@ -1,78 +1,69 @@
 package defpackage;
 
-import android.webkit.ValueCallback;
-import android.webkit.WebView;
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.ui.web.a;
-public final class bvf implements ValueCallback {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.GradientDrawable;
+import android.view.MotionEvent;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class bvf extends EditTextBoldCursor {
+    public final sn Q1;
+    public final sn R1;
+    public float S1;
+    public float T1;
+    public final fvf U1;
 
-    public bvf(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
+    public bvf(fvf fvfVar, Context context) {
+        super(context);
+        this.U1 = fvfVar;
+        this.Q1 = new sn(180L, this, i63.h);
+        this.R1 = new sn(320L, this, fvf.W);
+        this.S1 = 1.0f;
     }
 
     @Override
-    public final void onReceiveValue(Object obj) {
-        switch (this.a) {
-            case 0:
-                jvf jvfVar = (jvf) this.b;
-                cx0 cx0Var = (cx0) this.c;
-                File file = (File) this.d;
-                String str = (String) obj;
-                cx0Var.saveWebArchive(file.getAbsolutePath(), false, new bvf(jvfVar, cx0Var, file, (a) this.e, (byte) 1));
-                return;
-            case 1:
-                jvf jvfVar2 = (jvf) this.b;
-                File file2 = (File) this.d;
-                a aVar = (a) this.e;
-                String str2 = (String) obj;
-                ((cx0) this.c).evaluateJavascript(nm.z2(null, 2131624130).replace("$OPEN$", "false"), new Object());
-                try {
-                    fha fhaVar = new fha(file2);
-                    jvfVar2.b = fhaVar;
-                    if (!((ArrayList) fhaVar.c).isEmpty()) {
-                        aVar.a(((lp6) ((ArrayList) jvfVar2.b.c).get(0)).a());
-                        return;
-                    }
-                } catch (Exception e) {
-                    tg4.g(e, true);
-                }
-                aVar.a(null);
-                return;
-            default:
-                iwf iwfVar = (iwf) this.b;
-                WebView webView = (WebView) this.d;
-                f26 f26Var = (f26) this.e;
-                String str3 = (String) obj;
-                nm.r((ocf) this.c);
-                synchronized (iwfVar.a) {
-                    if (!iwfVar.u && iwfVar.o == webView && iwfVar.p == f26Var && !iwfVar.r) {
-                        if (!"true".equals(str3)) {
-                            tg4.d("WEB proxy: Base64 bridge installation failed; transport stopped");
-                            iwfVar.q();
-                            return;
-                        } else if (!iwfVar.j(webView)) {
-                            iwfVar.h();
-                            return;
-                        } else {
-                            iwfVar.s = false;
-                            iwfVar.r = true;
-                            tg4.b("WEB proxy: Base64 bridge ready");
-                            iwfVar.n(16, 0, new byte[]{1});
-                            return;
-                        }
-                    }
-                    return;
-                }
+    public final void n(Canvas canvas, GradientDrawable gradientDrawable) {
+        gradientDrawable.setCornerRadius(nm.O(1.5f));
+        int lineBaseline = getLayout().getLineBaseline(0);
+        Rect bounds = gradientDrawable.getBounds();
+        float f = lineBaseline;
+        int round = Math.round(((bounds.top - lineBaseline) * this.S1) + f);
+        int round2 = Math.round(((bounds.bottom - lineBaseline) * this.S1) + f);
+        int i = bounds.left;
+        int width = bounds.width();
+        if (this.T1 > 0.0f) {
+            float f2 = i;
+            i = Math.round((((((((getWidth() + getScrollX()) - getCompoundPaddingLeft()) - getCompoundPaddingRight()) - getPaint().measureText("0")) - width) - f2) * this.T1) + f2);
         }
+        gradientDrawable.setBounds(i, round, width + i, round2);
+        gradientDrawable.draw(canvas);
+    }
+
+    @Override
+    public final void onDraw(android.graphics.Canvas r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bvf.onDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void onSelectionChanged(int i, int i2) {
+        super.onSelectionChanged(i, i2);
+        if (i != i2) {
+            this.U1.b();
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        boolean z;
+        if (motionEvent.getActionMasked() == 0) {
+            this.U1.b();
+            if (length() == 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            this.R1.a(z);
+        }
+        return super.onTouchEvent(motionEvent);
     }
 }

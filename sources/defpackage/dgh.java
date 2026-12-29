@@ -1,55 +1,17 @@
 package defpackage;
+public final class dgh implements s08 {
+    public static final dgh a = new Object();
 
-import java.util.Arrays;
-public final class dgh extends thh {
-    public final boolean a;
-
-    public dgh(boolean z) {
-        this.a = z;
+    static {
+        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)));
     }
 
     @Override
-    public final int compareTo(Object obj) {
-        int i;
-        thh thhVar = (thh) obj;
-        int zza = thhVar.zza();
-        int c = thh.c((byte) -32);
-        if (c != zza) {
-            return c - thhVar.zza();
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
         }
-        dgh dghVar = (dgh) thhVar;
-        int i2 = 21;
-        if (true != this.a) {
-            i = 20;
-        } else {
-            i = 21;
-        }
-        if (true != dghVar.a) {
-            i2 = 20;
-        }
-        return i - i2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && dgh.class == obj.getClass() && this.a == ((dgh) obj).a) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(thh.c((byte) -32)), Boolean.valueOf(this.a)});
-    }
-
-    public final String toString() {
-        return Boolean.toString(this.a);
-    }
-
-    @Override
-    public final int zza() {
-        return thh.c((byte) -32);
+        throw new ClassCastException();
     }
 }

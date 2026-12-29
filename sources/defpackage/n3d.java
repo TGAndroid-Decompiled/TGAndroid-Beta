@@ -2,23 +2,20 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class n3d extends TLObject {
-    public vxb options;
-
+public final class n3d extends h3d {
     @Override
     public final String getName() {
-        return "account.passkeyRegistrationOptions";
+        return "userStatusOffline";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.options = vxb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.expires = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-513057567);
-        this.options.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(9203775);
+        outputSerializedData.writeInt32(this.expires);
     }
 }

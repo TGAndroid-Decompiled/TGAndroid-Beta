@@ -4,22 +4,27 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 public final class gyd extends TLMethod {
-    public int hash;
+    public byte[] g_b;
+    public long key_fingerprint;
+    public a6c peer;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return nbd.a(inputSerializedData, i, z);
+        return TLRPC.EncryptedChat.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.getEmojiStatusGroups";
+        return "messages.acceptEncryption";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(785209037);
-        outputSerializedData.writeInt32(this.hash);
+        outputSerializedData.writeInt32(1035731989);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeByteArray(this.g_b);
+        outputSerializedData.writeInt64(this.key_fingerprint);
     }
 }

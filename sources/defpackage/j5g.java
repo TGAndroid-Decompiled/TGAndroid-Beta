@@ -1,38 +1,38 @@
 package defpackage;
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class j5g extends j3g {
-    public final byte c;
-    public final TaskCompletionSource d;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.RemoteException;
+import java.util.ArrayList;
+public final class j5g extends w6g {
+    public final IBinder h;
+    public final wia n;
 
-    public j5g(hf4 hf4Var, TaskCompletionSource taskCompletionSource, byte b) {
-        super((byte) 0);
-        this.c = b;
-        this.d = taskCompletionSource;
+    public j5g(wia wiaVar, IBinder iBinder) {
+        this.h = iBinder;
+        this.n = wiaVar;
     }
 
     @Override
-    public final void T(Status status, jn7 jn7Var) {
-        switch (this.c) {
-            case 0:
-                wzh.b(status, jn7Var, this.d);
-                return;
-            default:
-                super.T(status, jn7Var);
-                return;
+    public final void b() {
+        l5g l5gVar = (l5g) this.n.b;
+        l5gVar.n = (IInterface) l5gVar.i.a(this.h);
+        u6g u6gVar = l5gVar.b;
+        int i = 0;
+        u6gVar.b("linkToDeath", new Object[0]);
+        try {
+            l5gVar.n.asBinder().linkToDeath(l5gVar.k, 0);
+        } catch (RemoteException e) {
+            u6gVar.a(e, "linkToDeath failed", new Object[0]);
         }
-    }
-
-    @Override
-    public final void V(Status status, ln7 ln7Var) {
-        switch (this.c) {
-            case 1:
-                wzh.b(status, ln7Var, this.d);
-                return;
-            default:
-                super.V(status, ln7Var);
-                return;
+        l5gVar.g = false;
+        ArrayList arrayList = l5gVar.d;
+        int size = arrayList.size();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((Runnable) obj).run();
         }
+        l5gVar.d.clear();
     }
 }

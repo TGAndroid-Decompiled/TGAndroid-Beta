@@ -10,13 +10,13 @@ public final class n extends View {
     public float b;
     public float c;
     public boolean d;
-    public final ep1 e;
+    public final jp1 e;
     public final ChatActivityEnterView f;
 
     public n(ChatActivityEnterView chatActivityEnterView, Context context) {
         super(context);
         this.f = chatActivityEnterView;
-        this.e = new ep1(this, (byte) 20);
+        this.e = new jp1(this, (byte) 20);
     }
 
     public final void a() {
@@ -39,34 +39,34 @@ public final class n extends View {
         float min;
         if (this.d && (recordCircle = (chatActivityEnterView = this.f).F2) != null && recordCircle.getVisibility() == 0 && chatActivityEnterView.F2.isAttachedToWindow()) {
             a();
-            nbf nbfVar = chatActivityEnterView.T7;
-            if (nbfVar == null) {
-                nbfVar = new nbf();
-                chatActivityEnterView.T7 = nbfVar;
+            jff jffVar = chatActivityEnterView.T7;
+            if (jffVar == null) {
+                jffVar = new jff();
+                chatActivityEnterView.T7 = jffVar;
             }
-            nbf nbfVar2 = nbfVar;
+            jff jffVar2 = jffVar;
             float f = chatActivityEnterView.F2.b;
             long uptimeMillis = SystemClock.uptimeMillis();
-            long j = nbfVar2.h;
+            long j = jffVar2.h;
             if (j == 0) {
                 min = 0.016f;
             } else {
                 min = Math.min(0.05f, ((float) (uptimeMillis - j)) / 1000.0f);
             }
-            nbfVar2.h = uptimeMillis;
+            jffVar2.h = uptimeMillis;
             float max = Math.max(0.0f, Math.min(1.0f, f));
-            float f2 = nbfVar2.g;
-            float f3 = nbfVar2.f;
+            float f2 = jffVar2.g;
+            float f3 = jffVar2.f;
             float f4 = ((((max - f3) * 631.6547f) - (50.265484f * f2)) * min) + f2;
-            nbfVar2.g = f4;
-            nbfVar2.f = (f4 * min) + f3;
+            jffVar2.g = f4;
+            jffVar2.f = (f4 * min) + f3;
             float height = getHeight() / 2.0f;
             float f5 = this.c;
-            nbfVar2.a(getWidth() / 2.0f, height, f5, Math.min(1.0f, f5), chatActivityEnterView.M0(aje.Je), canvas);
-            ep1 ep1Var = this.e;
-            removeCallbacks(ep1Var);
+            jffVar2.a(getWidth() / 2.0f, height, f5, Math.min(1.0f, f5), chatActivityEnterView.M0(yle.Je), canvas);
+            jp1 jp1Var = this.e;
+            removeCallbacks(jp1Var);
             if (chatActivityEnterView.b2) {
-                postDelayed(ep1Var, 50L);
+                postDelayed(jp1Var, 50L);
             } else {
                 invalidate();
             }

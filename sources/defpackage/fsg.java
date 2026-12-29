@@ -1,9 +1,17 @@
 package defpackage;
+public final class fsg implements s08 {
+    public static final fsg a = new Object();
 
-import android.graphics.Canvas;
-public abstract class fsg {
-    public abstract void b(Canvas canvas, u65 u65Var);
+    static {
+        zkg.l(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, new edg(1)), 2)), 3)));
+    }
 
-    public void a() {
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

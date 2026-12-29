@@ -1,11 +1,17 @@
 package defpackage;
-public final class okh {
-    public static final t9 a;
+public final class okh implements s08 {
+    public static final okh a = new Object();
 
     static {
-        int i = skg.r;
-        Object[] objArr = aog.I;
-        new epg("FIDO");
-        a = new t9(Boolean.FALSE);
+        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

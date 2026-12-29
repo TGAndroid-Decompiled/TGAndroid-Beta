@@ -1,15 +1,33 @@
 package defpackage;
-public final class yo9 {
-    public static final yo9 e = new yo9(-1, 0, 0, -1);
-    public final long a;
-    public final int b;
-    public final int c;
-    public final int d;
 
-    public yo9(int i, int i2, int i3, long j) {
-        this.a = j;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
+import android.content.Context;
+import android.view.View;
+public final class yo9 extends u6f {
+    public static final int b = 0;
+
+    static {
+        u6f.h(new u6f());
+    }
+
+    @Override
+    public final void b(View view, v6f v6fVar, boolean z, f8f f8fVar, l8f l8fVar) {
+        zo9 zo9Var = (zo9) view;
+        nm0 nm0Var = (nm0) v6fVar.H;
+        zo9Var.a = nm0Var;
+        zo9Var.I = (xo9) v6fVar.I;
+        zo9Var.c(nm0Var);
+        zo9Var.i();
+    }
+
+    @Override
+    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
+        zo9 zo9Var = new zo9(i, uleVar, context);
+        zo9Var.setBackground(new nq9(yle.u0(yle.X5, uleVar)));
+        return zo9Var;
+    }
+
+    @Override
+    public final boolean f() {
+        return false;
     }
 }

@@ -1,104 +1,62 @@
 package defpackage;
+public final class bn9 implements Runnable {
+    public final byte a;
+    public final fn9 b;
 
-import android.graphics.Rect;
-import android.text.Layout;
-import android.text.StaticLayout;
-public final class bn9 implements mhe {
-    public final byte a = 0;
-    public final Object b;
-    public final Object c;
-
-    public bn9(StaticLayout staticLayout, Rect rect) {
-        this.b = staticLayout;
-        this.c = rect;
+    public bn9(fn9 fn9Var, byte b) {
+        this.a = b;
+        this.b = fn9Var;
     }
 
     @Override
-    public final Layout a() {
+    public final void run() {
         byte b = this.a;
-        Object obj = this.b;
+        fn9 fn9Var = this.b;
         switch (b) {
             case 0:
-                return (StaticLayout) obj;
-            default:
-                zyf zyfVar = (zyf) obj;
-                azf azfVar = zyfVar.h;
-                if (azfVar == null) {
-                    azf azfVar2 = new azf(zyfVar);
-                    zyfVar.h = azfVar2;
-                    return azfVar2;
+                xm9 xm9Var = fn9Var.d;
+                if (!xm9Var.m.isEmpty()) {
+                    xm9Var.m.clear();
+                    xm9Var.s();
+                    return;
                 }
-                return azfVar;
-        }
-    }
-
-    @Override
-    public final Rect c() {
-        switch (this.a) {
-            case 0:
-                return (Rect) this.c;
-            default:
-                return null;
-        }
-    }
-
-    @Override
-    public final CharSequence getPrefix() {
-        byte b = this.a;
-        return null;
-    }
-
-    @Override
-    public final int getRow() {
-        switch (this.a) {
-            case 0:
-                return 0;
-            default:
-                return ((ku9) this.c).a0;
-        }
-    }
-
-    @Override
-    public final CharSequence getText() {
-        switch (this.a) {
-            case 0:
-                StaticLayout staticLayout = (StaticLayout) this.b;
-                if (staticLayout == null) {
-                    return null;
+                return;
+            case 1:
+                xm9 xm9Var2 = fn9Var.d;
+                if (!xm9Var2.n.isEmpty()) {
+                    xm9Var2.n.clear();
+                    xm9Var2.s();
+                    return;
                 }
-                return staticLayout.getText();
-            default:
-                Layout a = a();
-                if (a == null) {
-                    return null;
+                return;
+            case 2:
+                xm9 xm9Var3 = fn9Var.d;
+                if (!xm9Var3.o.isEmpty()) {
+                    xm9Var3.o.clear();
+                    xm9Var3.s();
+                    return;
                 }
-                return a.getText();
-        }
-    }
-
-    @Override
-    public final int getX() {
-        switch (this.a) {
-            case 0:
-                return 0;
+                return;
+            case 3:
+                fn9Var.d.x(wm9.b);
+                return;
+            case 4:
+                fn9Var.d.x(wm9.d);
+                return;
+            case 5:
+                fn9Var.d.x(wm9.e);
+                return;
             default:
-                ku9 ku9Var = (ku9) this.c;
-                return (ku9Var.Y - ku9Var.p0) + ((zyf) this.b).b;
+                ka5 ka5Var = fn9Var.e;
+                if (ka5Var != null && !ka5Var.g && !ka5Var.i) {
+                    ka5Var.f();
+                }
+                cn9 cn9Var = fn9Var.h;
+                if (cn9Var != null) {
+                    cn9Var.run();
+                    return;
+                }
+                return;
         }
-    }
-
-    @Override
-    public final int getY() {
-        switch (this.a) {
-            case 0:
-                return 0;
-            default:
-                return ((ku9) this.c).Z + ((zyf) this.b).c;
-        }
-    }
-
-    public bn9(ku9 ku9Var, zyf zyfVar) {
-        this.c = ku9Var;
-        this.b = zyfVar;
     }
 }

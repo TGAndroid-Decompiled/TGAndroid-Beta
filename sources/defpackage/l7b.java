@@ -1,21 +1,46 @@
 package defpackage;
+public final class l7b implements lc4, bua {
+    public final byte a;
+    public final l9b b;
 
-import android.content.Context;
-import android.view.View;
-public final class l7b extends c3f {
-    public static final int b = 0;
-
-    static {
-        c3f.h(new c3f());
+    public l7b(l9b l9bVar, byte b) {
+        this.a = b;
+        this.b = l9bVar;
     }
 
     @Override
-    public final void b(android.view.View r32, defpackage.d3f r33, boolean r34, defpackage.o4f r35, defpackage.t4f r36) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.l7b.b(android.view.View, d3f, boolean, o4f, t4f):void");
+    public final void G(int i, float f, float f2, mc4 mc4Var) {
+        byte b = this.a;
+        l9b l9bVar = this.b;
+        switch (b) {
+            case 0:
+                l9bVar.A1();
+                return;
+            case 1:
+                l9bVar.A1();
+                return;
+            default:
+                l9bVar.a0.setAlpha(f);
+                return;
+        }
     }
 
     @Override
-    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
-        return new m7b(i, wieVar, context);
+    public final void V(float f, int i) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final int b() {
+        return this.b.e0;
+    }
+
+    private final void a(float f, int i) {
+    }
+
+    private final void c(float f, int i) {
+    }
+
+    private final void d(float f, int i) {
     }
 }

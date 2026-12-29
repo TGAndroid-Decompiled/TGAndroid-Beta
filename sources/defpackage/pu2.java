@@ -1,47 +1,43 @@
 package defpackage;
+public final class pu2 extends t21 {
+    public final r21 J;
 
-import java.util.ArrayList;
-public final class pu2 extends pwf {
-    public final byte b;
+    public pu2(int i, r21 r21Var) {
+        super(i);
+        this.J = r21Var;
+        if (r21Var != r21.a) {
+            if (i >= 1) {
+                return;
+            }
+            xha.n(sh4.p(i, "Buffered channel capacity must be at least 1, but ", " was specified"));
+            throw null;
+        }
+        String b = pi9.a(t21.class).b();
+        throw new IllegalArgumentException(("This implementation does not support suspension for senders, use " + b + " instead").toString());
+    }
 
-    public pu2(String str, jwf jwfVar, int i, byte b) {
-        super(str, jwfVar, i);
-        this.b = b;
+    public final java.lang.Object G(java.lang.Object r16, boolean r17) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pu2.G(java.lang.Object, boolean):java.lang.Object");
     }
 
     @Override
-    public final void a() {
-        byte b = this.b;
-        jwf jwfVar = this.a;
-        switch (b) {
-            case 0:
-                try {
-                    jwfVar.b();
-                    return;
-                } catch (kwf e) {
-                    sm4 sm4Var = jwfVar.d;
-                    sm4Var.e(e);
-                    ArrayList arrayList = (ArrayList) sm4Var.u();
-                    int size = arrayList.size();
-                    int i = 0;
-                    while (i < size) {
-                        Object obj = arrayList.get(i);
-                        i++;
-                        mb5 mb5Var = (mb5) obj;
-                        try {
-                            try {
-                                nm.h3(new qv6(mb5Var.c, (jwf) sm4Var.c, mb5Var.a, "connect error: ".concat(nb5.b(e)), (byte) 25));
-                            } catch (Throwable unused) {
-                            }
-                        } catch (Throwable unused2) {
-                            mb5Var.getClass();
-                        }
-                    }
-                    return;
-                }
-            default:
-                jwfVar.d();
-                return;
+    public final Object a(wy2 wy2Var, Object obj) {
+        if (!(G(obj, true) instanceof dl1)) {
+            return a8f.a;
         }
+        throw n();
+    }
+
+    @Override
+    public final Object d(Object obj) {
+        return G(obj, false);
+    }
+
+    @Override
+    public final boolean u() {
+        if (this.J == r21.b) {
+            return true;
+        }
+        return false;
     }
 }

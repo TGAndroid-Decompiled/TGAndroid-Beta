@@ -1,27 +1,33 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 public final class fhd extends TLObject {
-    public grc reactions_by_emotion_graph;
-    public grc views_graph;
+    public ArrayList<bxb> chats;
+    public TLRPC.MessageMedia media;
+    public ArrayList<k2d> users;
 
     @Override
     public final String getName() {
-        return "stats.messageStats";
+        return "messages.webPagePreview";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.views_graph = grc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.reactions_by_emotion_graph = grc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.media = TLRPC.MessageMedia.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.chats = Vector.deserialize(inputSerializedData, new nfe((byte) 12), z);
+        this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2145983508);
-        this.views_graph.serializeToStream(outputSerializedData);
-        this.reactions_by_emotion_graph.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-1936029524);
+        this.media.serializeToStream(outputSerializedData);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

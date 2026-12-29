@@ -1,39 +1,32 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class i9e extends TLMethod {
-    public h2c channel;
-    public boolean dark;
     private int flags;
+    public boolean missing_balance;
+    public String offset;
+    public g8c peer;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (963421692 != i) {
-            tLObject = null;
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.recent_posts_interactions = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (chd) TLObject.TLdeserialize("stats.broadcastStats", tLObject, inputSerializedData, i, z);
+        return ajd.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "stats.getBroadcastStats";
+        return "payments.getStarsSubscriptions";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1421720550);
-        int flag = TLObject.setFlag(this.flags, 1, this.dark);
+        outputSerializedData.writeInt32(52761285);
+        int flag = TLObject.setFlag(this.flags, 1, this.missing_balance);
         this.flags = flag;
         outputSerializedData.writeInt32(flag);
-        this.channel.serializeToStream(outputSerializedData);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.offset);
     }
 }

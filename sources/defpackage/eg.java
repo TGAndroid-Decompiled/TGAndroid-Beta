@@ -23,13 +23,13 @@ public final class eg implements Runnable {
                 if (zeVar != null) {
                     zeVar.dismiss();
                 }
-                e21.u(context, ki6.M0(2131752838, null));
+                f21.u(context, fj6.M0(2131752838, null));
                 return;
             case 1:
                 if (zeVar != null) {
                     zeVar.dismiss();
                 }
-                e21.u(context, ki6.M0(2131752838, null));
+                f21.u(context, fj6.M0(2131752838, null));
                 return;
             default:
                 if (!((Activity) context).isFinishing()) {
@@ -37,7 +37,7 @@ public final class eg implements Runnable {
                         zeVar.dismiss();
                         return;
                     } catch (Exception e) {
-                        tg4.g(e, true);
+                        ug4.g(e, true);
                         return;
                     }
                 }

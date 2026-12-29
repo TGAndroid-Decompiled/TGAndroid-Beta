@@ -1,30 +1,44 @@
 package defpackage;
 
-import android.text.TextUtils;
-import android.view.View;
+import android.content.Context;
+import android.graphics.Paint;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class ty1 implements ye9 {
-    public final ChatActivityEnterView a;
+public final class ty1 extends wq0 {
+    public boolean s;
+    public final ChatActivityEnterView w;
 
-    public ty1(ChatActivityEnterView chatActivityEnterView) {
-        this.a = chatActivityEnterView;
+    public ty1(ChatActivityEnterView chatActivityEnterView, Context context) {
+        super(context);
+        this.w = chatActivityEnterView;
+        this.a = null;
+        Paint paint = new Paint(1);
+        this.d = paint;
+        this.f = true;
+        this.b = new ua9((byte) 3);
+        ov ovVar = new ov((byte) 1, context, this);
+        this.c = ovVar;
+        ovVar.setOverScrollMode(2);
+        ovVar.setClipToPadding(false);
+        ovVar.setClipToOutline(true);
+        ovVar.l(new x(this, (byte) 8));
+        addView(ovVar);
+        paint.setColor(yle.v0(null, yle.rj, false));
+        in0 in0Var = this.r;
+        if (in0Var != null) {
+            in0Var.updateColors();
+        }
+        invalidate();
+        setClipChildren(false);
+        this.s = false;
     }
 
     @Override
-    public final void f(int i, View view) {
-        if (view instanceof yq0) {
-            String command = ((yq0) view).getCommand();
-            if (!TextUtils.isEmpty(command)) {
-                ChatActivityEnterView chatActivityEnterView = this.a;
-                if (chatActivityEnterView.e()) {
-                    qk.I(chatActivityEnterView.G3, chatActivityEnterView.I3, new y11(this, command, (byte) 21), chatActivityEnterView.N4);
-                    return;
-                }
-                yv1 yv1Var = chatActivityEnterView.H3;
-                if (yv1Var == null || !yv1Var.x5(view)) {
-                    qk.X(chatActivityEnterView.U, chatActivityEnterView.I3, 1, new av1(this, command, (byte) 2));
-                }
-            }
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (!this.s) {
+            this.s = true;
+            float f = ChatActivityEnterView.s9;
+            this.w.B2();
         }
     }
 }

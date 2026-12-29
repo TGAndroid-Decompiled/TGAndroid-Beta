@@ -2,41 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public class ufc extends tfc {
-    public static final int constructor = 1269016922;
+public final class ufc extends aec {
+    public long new_creator_id;
 
     @Override
-    public String getName() {
-        return "messageReactor";
+    public final String getName() {
+        return "messageActionNewCreatorPending";
     }
 
     @Override
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.top = TLObject.hasFlag(readInt32, 1);
-        this.my = TLObject.hasFlag(this.flags, 2);
-        this.anonymous = TLObject.hasFlag(this.flags, 4);
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.peer_id = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        this.count = inputSerializedData.readInt32(z);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.new_creator_id = inputSerializedData.readInt64(z);
     }
 
     @Override
-    public void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1269016922);
-        int flag = TLObject.setFlag(this.flags, 1, this.top);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.my);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 4, this.anonymous);
-        this.flags = flag3;
-        outputSerializedData.writeInt32(flag3);
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.peer_id.serializeToStream(outputSerializedData);
-        }
-        outputSerializedData.writeInt32(this.count);
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1333866363);
+        outputSerializedData.writeInt64(this.new_creator_id);
     }
 }

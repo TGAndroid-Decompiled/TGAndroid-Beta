@@ -1,26 +1,33 @@
 package defpackage;
-public final class t1f {
-    public final String a;
-    public final float b;
-    public final float c;
-    public final int d;
-    public final int e;
-    public final float f;
-    public final float g;
-    public final int h;
-    public final float i;
-    public final int j;
+public final class t1f implements Runnable {
+    public final byte a;
+    public final nbf b;
+    public final String c;
 
-    public t1f(String str, float f, float f2, int i, int i2, float f3, float f4, int i3, float f5, int i4) {
-        this.a = str;
-        this.b = f;
-        this.c = f2;
-        this.d = i;
-        this.e = i2;
-        this.f = f3;
-        this.g = f4;
-        this.h = i3;
-        this.i = f5;
-        this.j = i4;
+    public t1f(nbf nbfVar, String str, byte b) {
+        this.a = b;
+        this.b = nbfVar;
+        this.c = str;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        String str = this.c;
+        nbf nbfVar = this.b;
+        switch (b) {
+            case 0:
+                nbfVar.a(str, Boolean.FALSE);
+                return;
+            case 1:
+                nbfVar.a(null, str);
+                return;
+            case 2:
+                nbfVar.a(null, str);
+                return;
+            default:
+                nbfVar.a(null, str);
+                return;
+        }
     }
 }

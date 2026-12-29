@@ -1,39 +1,17 @@
 package defpackage;
+public final class oog implements s08 {
+    public static final oog a = new Object();
 
-import java.io.Serializable;
-public final class oog extends qng implements Serializable {
-    public final qng a;
-
-    public oog(qng qngVar) {
-        this.a = qngVar;
+    static {
+        zkg.l(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, new icg(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final qng a() {
-        return this.a;
-    }
-
-    @Override
-    public final int compare(Object obj, Object obj2) {
-        return this.a.compare(obj2, obj);
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
         }
-        if (obj instanceof oog) {
-            return this.a.equals(((oog) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return -this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString().concat(".reverse()");
+        throw new ClassCastException();
     }
 }

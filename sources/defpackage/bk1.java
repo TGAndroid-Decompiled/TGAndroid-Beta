@@ -1,87 +1,121 @@
 package defpackage;
-public final class bk1 {
-    public final int a;
-    public final int b;
-    public final float[] c;
-    public final boolean d;
-    public final boolean e;
 
-    public bk1(int i, int i2, float[] fArr) {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        boolean z5 = false;
-        if (i > 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        evh.e("Input channel count must be positive.", z);
-        if (i2 > 0) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        evh.e("Output channel count must be positive.", z2);
-        if (fArr.length == i * i2) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        evh.e("Coefficient array length is invalid.", z3);
-        this.a = i;
-        this.b = i2;
-        for (int i3 = 0; i3 < fArr.length; i3++) {
-            if (fArr[i3] < 0.0f) {
-                ji6.l(rh4.p(i3, "Coefficient at index ", " is negative."));
-                throw null;
-            }
-        }
-        this.c = fArr;
-        boolean z6 = true;
-        boolean z7 = true;
-        boolean z8 = true;
-        for (int i4 = 0; i4 < i; i4++) {
-            for (int i5 = 0; i5 < i2; i5++) {
-                float f = this.c[(this.b * i4) + i5];
-                if (i4 == i5) {
-                    z4 = true;
-                } else {
-                    z4 = false;
-                }
-                if (f != 1.0f && z4) {
-                    z8 = false;
-                }
-                if (f != 0.0f) {
-                    z6 = false;
-                    if (!z4) {
-                        z7 = false;
-                    }
-                }
-            }
-        }
-        this.d = z6;
-        if (this.a == this.b && z7 && z8) {
-            z5 = true;
-        }
-        this.e = z5;
+import android.util.SparseArray;
+import java.util.concurrent.locks.ReentrantLock;
+public final class bk1 extends dh0 {
+    public final byte i;
+    public final Object j;
+
+    public bk1() {
+        this.i = (byte) 0;
+        this.j = new SparseArray();
     }
 
-    public static bk1 a(int i, int i2) {
-        float[] fArr;
-        if (i == i2) {
-            fArr = new float[i2 * i2];
-            for (int i3 = 0; i3 < i2; i3++) {
-                fArr[(i2 * i3) + i3] = 1.0f;
-            }
-        } else if (i == 1 && i2 == 2) {
-            fArr = new float[]{1.0f, 1.0f};
-        } else if (i == 2 && i2 == 1) {
-            fArr = new float[]{0.5f, 0.5f};
-        } else {
-            throw new UnsupportedOperationException("Default channel mixing coefficients for " + i + "->" + i2 + " are not yet implemented.");
+    @Override
+    public final m40 a(m40 m40Var) {
+        switch (this.i) {
+            case 0:
+                boolean a = dug.a(m40Var);
+                int i = m40Var.b;
+                if (a) {
+                    ck1 ck1Var = (ck1) ((SparseArray) this.j).get(i);
+                    if (ck1Var != null) {
+                        if (ck1Var.e) {
+                            return m40.e;
+                        }
+                        return new m40(m40Var.a, ck1Var.b, m40Var.c);
+                    }
+                    throw new p40(sh4.p(i, "No mixing matrix set for input channel count=", ". Please call putChannelMixingMatrix() with the appropriate matrix."), m40Var);
+                }
+                throw new p40(m40Var);
+            default:
+                return m40Var;
         }
-        return new bk1(i, i2, fArr);
+    }
+
+    @Override
+    public final void b() {
+        switch (this.i) {
+            case 1:
+                m();
+                return;
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final void f(java.nio.ByteBuffer r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bk1.f(java.nio.ByteBuffer):void");
+    }
+
+    @Override
+    public final void j() {
+        switch (this.i) {
+            case 1:
+                m();
+                return;
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final void k() {
+        switch (this.i) {
+            case 1:
+                m();
+                return;
+            default:
+                return;
+        }
+    }
+
+    public final void m() {
+        if (isActive()) {
+            m40 m40Var = this.b;
+            int i = m40Var.a;
+            int i2 = m40Var.b;
+            int i3 = m40Var.c;
+            d59 d59Var = ((yff) ((cw9) this.j).f).P;
+            if (d59Var != null) {
+                ReentrantLock reentrantLock = d59Var.a;
+                reentrantLock.lock();
+                try {
+                    c59 c59Var = d59Var.f;
+                    if (c59Var != null && d59Var.c == i) {
+                        c59Var.b = 0;
+                        c59Var.i = 0;
+                        c59Var.j = false;
+                        c59Var.p = 0.0f;
+                        c59Var.o = 0.0f;
+                        c59Var.q = false;
+                        c59Var.w = 0;
+                        c59Var.x = null;
+                        c59Var.z = Double.NEGATIVE_INFINITY;
+                    } else {
+                        d59Var.f = new c59(i / 512.0d);
+                    }
+                    d59Var.c = i;
+                    d59Var.d = Math.max(1, i2);
+                    d59Var.e = i3;
+                    d59Var.g = 0L;
+                    d59Var.k = 0;
+                    d59Var.l = 0;
+                    d59Var.m = 0.0d;
+                    d59Var.i = Double.NaN;
+                    int i4 = d59Var.h + 1;
+                    d59Var.h = i4;
+                    nm.h3(new yl7(d59Var, i4, (byte) 13));
+                } finally {
+                    reentrantLock.unlock();
+                }
+            }
+        }
+    }
+
+    public bk1(cw9 cw9Var) {
+        this.i = (byte) 1;
+        this.j = cw9Var;
     }
 }

@@ -1,51 +1,18 @@
 package defpackage;
 
-import android.util.Property;
-import android.view.View;
-public final class qy1 extends Property {
-    public final byte a;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class qy1 extends m8 {
+    public final ChatActivityEnterView p;
 
-    public qy1(Class cls, String str, byte b) {
-        super(cls, str);
-        this.a = b;
+    public qy1(ChatActivityEnterView chatActivityEnterView, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.p = chatActivityEnterView;
     }
 
     @Override
-    public final Object get(Object obj) {
-        switch (this.a) {
-            case 0:
-                return Integer.valueOf(Math.round(((View) obj).getTranslationY()));
-            case 1:
-                return Float.valueOf(((od2) obj).le);
-            case 2:
-                return Float.valueOf(((tl8) obj).a);
-            case 3:
-                return Float.valueOf(((vc9) obj).w);
-            default:
-                return Float.valueOf(((vle) obj).h);
-        }
-    }
-
-    @Override
-    public final void set(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                ((View) obj).setTranslationY(((Integer) obj2).intValue());
-                return;
-            case 1:
-                ((od2) obj).setAnimationOffsetX(((Float) obj2).floatValue());
-                return;
-            case 2:
-                ((tl8) obj).b(((Float) obj2).floatValue());
-                return;
-            case 3:
-                ((vc9) obj).setTransitionProgress(((Float) obj2).floatValue());
-                return;
-            default:
-                vle vleVar = (vle) obj;
-                vleVar.h = ((Float) obj2).floatValue();
-                vleVar.invalidate();
-                return;
-        }
+    public final void dismiss() {
+        d(true);
+        this.p.N0.invalidate();
     }
 }

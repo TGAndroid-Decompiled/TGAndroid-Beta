@@ -17,15 +17,15 @@ public final class ri implements View.OnClickListener {
     public final Object n;
     public final Object r;
 
-    public ri(FrameLayout frameLayout, wie wieVar, dz0 dz0Var, FrameLayout frameLayout2, int[] iArr, String[] strArr, int[] iArr2, cf7 cf7Var) {
+    public ri(FrameLayout frameLayout, ule uleVar, dz0 dz0Var, FrameLayout frameLayout2, int[] iArr, String[] strArr, int[] iArr2, jg7 jg7Var) {
         this.c = frameLayout;
-        this.d = wieVar;
+        this.d = uleVar;
         this.e = dz0Var;
         this.f = frameLayout2;
         this.b = iArr;
         this.h = strArr;
         this.n = iArr2;
-        this.r = cf7Var;
+        this.r = jg7Var;
     }
 
     @Override
@@ -41,47 +41,47 @@ public final class ri implements View.OnClickListener {
         Object obj5 = this.c;
         switch (b) {
             case 0:
-                lv3 lv3Var = (lv3) obj2;
-                i75 i75Var = (i75) obj;
+                mv3 mv3Var = (mv3) obj2;
+                j75 j75Var = (j75) obj;
                 ((boolean[]) obj5)[0] = false;
                 int i = iArr[0];
-                nx3 nx3Var = (nx3) lv3Var.c;
-                int i2 = lv3Var.a;
-                int i3 = lv3Var.b;
-                Editable text = nx3Var.getText();
+                ox3 ox3Var = (ox3) mv3Var.c;
+                int i2 = mv3Var.a;
+                int i3 = mv3Var.b;
+                Editable text = ox3Var.getText();
                 ?? obj6 = new Object();
                 obj6.a |= 128;
                 obj6.b = i2;
                 obj6.c = i3;
                 TLRPC.TL_messageEntityFormattedDate tL_messageEntityFormattedDate = new TLRPC.TL_messageEntityFormattedDate();
-                tL_messageEntityFormattedDate.date = (int) (qk.c(null, (wy7) obj4, (wy7) callback, (wy7) viewGroup, (wy7) obj3) / 1000);
+                tL_messageEntityFormattedDate.date = (int) (qk.c(null, (c08) obj4, (c08) callback, (c08) viewGroup, (c08) obj3) / 1000);
                 tL_messageEntityFormattedDate.flags = i;
                 tL_messageEntityFormattedDate.applyFlags();
                 try {
-                    text.setSpan(new gt4(text.subSequence(i2, i3).toString(), obj6, tL_messageEntityFormattedDate), i2, i3, 33);
+                    text.setSpan(new ht4(text.subSequence(i2, i3).toString(), obj6, tL_messageEntityFormattedDate), i2, i3, 33);
                 } catch (Exception unused) {
                 }
-                lx3 lx3Var = nx3Var.X1;
-                if (lx3Var != null) {
-                    lx3Var.l();
+                mx3 mx3Var = ox3Var.X1;
+                if (mx3Var != null) {
+                    mx3Var.l();
                 }
-                ((dz0) i75Var.b).z0.run();
+                ((dz0) j75Var.b).z0.run();
                 return;
             default:
                 FrameLayout frameLayout = (FrameLayout) obj5;
-                wie wieVar = (wie) obj4;
+                ule uleVar = (ule) obj4;
                 dz0 dz0Var = (dz0) callback;
                 FrameLayout frameLayout2 = (FrameLayout) viewGroup;
                 String[] strArr = (String[]) obj3;
                 int[] iArr2 = (int[]) obj2;
-                cf7 cf7Var = (cf7) obj;
-                if (!b6f.h(b6f.w0).p()) {
-                    new u41(frameLayout, wieVar).Q(2131624228, 36, nm.S2(ki6.M0(2131748136, null), -1, 2, new sd((byte) 1), null)).j();
+                jg7 jg7Var = (jg7) obj;
+                if (!t9f.h(t9f.w0).p()) {
+                    new v41(frameLayout, uleVar).Q(2131624228, 36, nm.S2(fj6.M0(2131748103, null), -1, 2, new sd((byte) 1), null)).j();
                     return;
                 }
-                g16 I = g16.I(dz0Var.c, wieVar, frameLayout2);
+                h16 I = h16.I(dz0Var.c, uleVar, frameLayout2);
                 for (int i4 = 0; i4 < iArr.length; i4++) {
-                    I.b(0, strArr[i4], new ll7(iArr2, iArr[i4], cf7Var, (byte) 2), false);
+                    I.b(0, strArr[i4], new qm7(iArr2, iArr[i4], jg7Var, (byte) 2), false);
                 }
                 I.i = (byte) 1;
                 I.c0();
@@ -89,14 +89,14 @@ public final class ri implements View.OnClickListener {
         }
     }
 
-    public ri(boolean[] zArr, wy7 wy7Var, wy7 wy7Var2, wy7 wy7Var3, wy7 wy7Var4, lv3 lv3Var, int[] iArr, i75 i75Var) {
+    public ri(boolean[] zArr, c08 c08Var, c08 c08Var2, c08 c08Var3, c08 c08Var4, mv3 mv3Var, int[] iArr, j75 j75Var) {
         this.c = zArr;
-        this.d = wy7Var;
-        this.e = wy7Var2;
-        this.f = wy7Var3;
-        this.h = wy7Var4;
-        this.n = lv3Var;
+        this.d = c08Var;
+        this.e = c08Var2;
+        this.f = c08Var3;
+        this.h = c08Var4;
+        this.n = mv3Var;
         this.b = iArr;
-        this.r = i75Var;
+        this.r = j75Var;
     }
 }

@@ -1,31 +1,27 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class bae extends TLMethod {
-    public p5c peer;
-    public ArrayList<Integer> stories;
-    public String title;
+    public long amount;
+    public String slug;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return xrc.a(inputSerializedData, i, z);
+        return pid.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "stories.createAlbum";
+        return "payments.updateStarGiftOnchainPrice";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1553754395);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.title);
-        Vector.serializeInt(outputSerializedData, this.stories);
+        outputSerializedData.writeInt32(-1035934769);
+        outputSerializedData.writeString(this.slug);
+        outputSerializedData.writeInt64(this.amount);
     }
 }

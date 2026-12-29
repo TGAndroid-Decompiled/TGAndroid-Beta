@@ -1,115 +1,125 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
-import android.content.pm.ResolveInfo;
-import android.util.Log;
-import java.util.List;
-public final class im7 {
-    public byte a;
-    public int b;
-    public String c;
-    public Object d;
-    public Object e;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.SQLite.SQLiteException;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.TLRPC;
+public final class im7 implements Runnable {
+    public final byte a;
+    public final cn7 b;
+    public final ArrayList c;
+    public final long d;
 
-    public static String b(dn4 dn4Var) {
-        dn4Var.a();
-        sn4 sn4Var = dn4Var.c;
-        String str = sn4Var.e;
-        if (str != null) {
-            return str;
-        }
-        dn4Var.a();
-        String str2 = sn4Var.b;
-        if (!str2.startsWith("1:")) {
-            return str2;
-        }
-        String[] split = str2.split(":");
-        if (split.length < 2) {
-            return null;
-        }
-        String str3 = split[1];
-        if (str3.isEmpty()) {
-            return null;
-        }
-        return str3;
+    public im7(cn7 cn7Var, long j, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = cn7Var;
+        this.d = j;
+        this.c = arrayList;
     }
 
-    public final synchronized String a() {
-        if (this.c == null) {
-            f();
-        }
-        return this.c;
-    }
-
-    public final synchronized int c() {
-        PackageInfo d;
-        if (this.b == 0 && (d = d("com.google.android.gms")) != null) {
-            this.b = d.versionCode;
-        }
-        return this.b;
-    }
-
-    public final PackageInfo d(String str) {
+    private final void a() {
+        cn7 cn7Var = this.b;
+        ArrayList arrayList = this.c;
+        long j = this.d;
         try {
-            return ((Context) this.d).getPackageManager().getPackageInfo(str, 0);
-        } catch (PackageManager.NameNotFoundException e) {
-            Log.w("FirebaseMessaging", "Failed to find package " + e);
-            return null;
-        }
-    }
-
-    public final boolean e() {
-        byte b;
-        synchronized (this) {
-            b = this.a;
-            if (b == 0) {
-                PackageManager packageManager = ((Context) this.d).getPackageManager();
-                if (packageManager.checkPermission("com.google.android.c2dm.permission.SEND", "com.google.android.gms") == -1) {
-                    Log.e("FirebaseMessaging", "Google Play services missing or without correct permission.");
-                    b = 0;
-                } else {
-                    if (!suh.a()) {
-                        Intent intent = new Intent("com.google.android.c2dm.intent.REGISTER");
-                        intent.setPackage("com.google.android.gms");
-                        List<ResolveInfo> queryIntentServices = packageManager.queryIntentServices(intent, 0);
-                        if (queryIntentServices != null && queryIntentServices.size() > 0) {
-                            this.a = (byte) 1;
-                            b = 1;
-                        }
-                    }
-                    Intent intent2 = new Intent("com.google.iid.TOKEN_REQUEST");
-                    intent2.setPackage("com.google.android.gms");
-                    List<ResolveInfo> queryBroadcastReceivers = packageManager.queryBroadcastReceivers(intent2, 0);
-                    if (queryBroadcastReceivers != null && queryBroadcastReceivers.size() > 0) {
-                        this.a = (byte) 2;
-                        b = 2;
-                    } else {
-                        Log.w("FirebaseMessaging", "Failed to resolve IID implementation package, falling back");
-                        if (suh.a()) {
-                            this.a = (byte) 2;
-                            b = 2;
-                        } else {
-                            this.a = (byte) 1;
-                            b = 1;
-                        }
-                    }
-                }
+            String join = TextUtils.join(", ", arrayList);
+            SQLiteDatabase sQLiteDatabase = cn7Var.b;
+            Locale locale = Locale.US;
+            sQLiteDatabase.executeFast("DELETE FROM topics WHERE did = " + j + " AND topic_id IN (" + join + ")").stepThis().dispose();
+            try {
+                SQLiteDatabase sQLiteDatabase2 = cn7Var.b;
+                sQLiteDatabase2.executeFast("DELETE FROM messages_v2 WHERE uid = " + j + " AND mid IN (SELECT mid FROM messages_topics WHERE uid = " + j + " AND topic_id IN (" + join + "))").stepThis().dispose();
+            } catch (SQLiteException e) {
+                e.printStackTrace();
             }
+            SQLiteDatabase sQLiteDatabase3 = cn7Var.b;
+            Locale locale2 = Locale.US;
+            sQLiteDatabase3.executeFast("DELETE FROM messages_topics WHERE uid = " + j + " AND topic_id IN (" + join + ")").stepThis().dispose();
+        } catch (SQLiteException e2) {
+            e2.printStackTrace();
         }
-        if (b != 0) {
-            return true;
-        }
-        return false;
     }
 
-    public final synchronized void f() {
-        PackageInfo d = d(((Context) this.d).getPackageName());
-        if (d != null) {
-            this.c = Integer.toString(d.versionCode);
-            this.e = d.versionName;
+    private final void b() {
+        Exception exc;
+        Throwable th;
+        SQLitePreparedStatement executeFast;
+        cn7 cn7Var = this.b;
+        long j = this.d;
+        ArrayList arrayList = this.c;
+        long j2 = -j;
+        SQLitePreparedStatement sQLitePreparedStatement = null;
+        try {
+            try {
+                cn7Var.b.executeFast("DELETE FROM channel_users_v2 WHERE did = " + j2).stepThis().dispose();
+                cn7Var.b.beginTransaction();
+                executeFast = cn7Var.b.executeFast("REPLACE INTO channel_users_v2 VALUES(?, ?, ?, ?)");
+            } catch (Throwable th2) {
+                th = th2;
+            }
+        } catch (Exception e) {
+            exc = e;
         }
+        try {
+            int currentTimeMillis = (int) (System.currentTimeMillis() / 1000);
+            for (int i = 0; i < arrayList.size(); i++) {
+                TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) arrayList.get(i);
+                executeFast.requery();
+                executeFast.bindLong(1, j2);
+                executeFast.bindLong(2, dc7.G1(channelParticipant.peer));
+                executeFast.bindInteger(3, currentTimeMillis);
+                NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(channelParticipant.getObjectSize());
+                channelParticipant.serializeToStream(nativeByteBuffer);
+                executeFast.bindByteBuffer(4, nativeByteBuffer);
+                executeFast.step();
+                nativeByteBuffer.reuse();
+                currentTimeMillis--;
+            }
+            executeFast.dispose();
+            cn7Var.b.commitTransaction();
+            cn7Var.J0(j, true, null, false, true, 0);
+            SQLiteDatabase sQLiteDatabase = cn7Var.b;
+            if (sQLiteDatabase != null) {
+                sQLiteDatabase.commitTransaction();
+            }
+        } catch (Exception e2) {
+            exc = e2;
+            sQLitePreparedStatement = executeFast;
+            cn7Var.p(exc, true);
+            SQLiteDatabase sQLiteDatabase2 = cn7Var.b;
+            if (sQLiteDatabase2 != null) {
+                sQLiteDatabase2.commitTransaction();
+            }
+            if (sQLitePreparedStatement != null) {
+                sQLitePreparedStatement.dispose();
+            }
+        } catch (Throwable th3) {
+            th = th3;
+            sQLitePreparedStatement = executeFast;
+            SQLiteDatabase sQLiteDatabase3 = cn7Var.b;
+            if (sQLiteDatabase3 != null) {
+                sQLiteDatabase3.commitTransaction();
+            }
+            if (sQLitePreparedStatement != null) {
+                sQLitePreparedStatement.dispose();
+            }
+            throw th;
+        }
+    }
+
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.im7.run():void");
+    }
+
+    public im7(cn7 cn7Var, ArrayList arrayList, long j, byte b) {
+        this.a = b;
+        this.b = cn7Var;
+        this.c = arrayList;
+        this.d = j;
     }
 }

@@ -1,16 +1,20 @@
 package defpackage;
 
-import java.util.Set;
-public final class hxf {
-    public final String a;
-    public final int b;
-    public final String c;
-    public final Set d;
+import org.telegram.ui.WallpapersListActivity;
+public final class hxf implements re, noe {
+    public final WallpapersListActivity a;
 
-    public hxf(String str, int i, String str2, Set set) {
-        this.b = i;
-        this.a = str;
-        this.c = str2;
-        this.d = set;
+    public hxf(WallpapersListActivity wallpapersListActivity) {
+        this.a = wallpapersListActivity;
+    }
+
+    @Override
+    public final void a(m4d m4dVar) {
+        this.a.removeSelfFromStack();
+    }
+
+    @Override
+    public final void u(ze zeVar, int i) {
+        this.a.K0();
     }
 }

@@ -1,41 +1,64 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VoIPService;
-public final class kif implements Runnable {
-    public final byte a;
-    public final VoIPService b;
-    public final int c;
+import android.app.Application;
+import java.lang.reflect.InvocationTargetException;
+public final class kif extends mif {
+    public static kif d;
+    public static final jif e = new Object();
+    public final Application c;
 
-    public kif(VoIPService voIPService, int i, byte b) {
-        this.a = b;
-        this.b = voIPService;
-        this.c = i;
+    public kif(Application application) {
+        super((byte) 0);
+        this.c = application;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        VoIPService voIPService = this.b;
-        switch (b) {
-            case 0:
-                voIPService.lambda$startGroupCall$28(i);
-                return;
-            case 1:
-                voIPService.lambda$onSignalBarCountChanged$119(i);
-                return;
-            case 2:
-                voIPService.lambda$onConnectionStateChanged$116(i);
-                return;
-            case 3:
-                voIPService.lambda$startConferenceGroupCall$39(i);
-                return;
-            case 4:
-                voIPService.lambda$startScreenCapture$60(i);
-                return;
-            default:
-                voIPService.lambda$updateConnectionState$78(i);
-                return;
+    public final hif M0(Class cls, a43 a43Var) {
+        a43Var.getClass();
+        if (this.c != null) {
+            return a(cls);
         }
+        Application application = (Application) a43Var.b(e);
+        if (application != null) {
+            return b(cls, application);
+        }
+        if (!om.class.isAssignableFrom(cls)) {
+            return tth.a(cls);
+        }
+        ej6.j("CreationExtras must have an application by `APPLICATION_KEY`");
+        return null;
+    }
+
+    @Override
+    public final hif a(Class cls) {
+        Application application = this.c;
+        if (application != null) {
+            return b(cls, application);
+        }
+        xwf.c("AndroidViewModelFactory constructed with empty constructor works only with create(modelClass: Class<T>, extras: CreationExtras).");
+        return null;
+    }
+
+    public final hif b(Class cls, Application application) {
+        if (om.class.isAssignableFrom(cls)) {
+            try {
+                hif hifVar = (hif) cls.getConstructor(Application.class).newInstance(application);
+                hifVar.getClass();
+                return hifVar;
+            } catch (IllegalAccessException e2) {
+                yu9.d("Cannot create an instance of ", cls, e2);
+                return null;
+            } catch (InstantiationException e3) {
+                yu9.d("Cannot create an instance of ", cls, e3);
+                return null;
+            } catch (NoSuchMethodException e4) {
+                yu9.d("Cannot create an instance of ", cls, e4);
+                return null;
+            } catch (InvocationTargetException e5) {
+                yu9.d("Cannot create an instance of ", cls, e5);
+                return null;
+            }
+        }
+        return tth.a(cls);
     }
 }

@@ -1,30 +1,37 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-public final class xuc extends zsc {
-    public TLRPC.Message message;
-    public int pts;
-    public int pts_count;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class xuc extends wuc {
+    public final byte a;
 
-    @Override
-    public final String getName() {
-        return "updateEditMessage";
+    public xuc(byte b) {
+        this.a = b;
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.message = TLRPC.Message.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.pts = inputSerializedData.readInt32(z);
-        this.pts_count = inputSerializedData.readInt32(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-469536605);
-        this.message.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.pts);
-        outputSerializedData.writeInt32(this.pts_count);
+        switch (this.a) {
+            case 0:
+                this.flags = inputSerializedData.readInt32(z) & (-63);
+                this.views_count = inputSerializedData.readInt32(z);
+                if (TLObject.hasFlag(this.flags, 1)) {
+                    this.recent_viewers = Vector.deserializeLong(inputSerializedData, z);
+                    return;
+                }
+                return;
+            default:
+                int readInt32 = (inputSerializedData.readInt32(z) & (-45)) | 16;
+                this.flags = readInt32;
+                this.has_viewers = TLObject.hasFlag(readInt32, 2);
+                this.views_count = inputSerializedData.readInt32(z);
+                this.reactions_count = inputSerializedData.readInt32(z);
+                if (TLObject.hasFlag(this.flags, 1)) {
+                    this.recent_viewers = Vector.deserializeLong(inputSerializedData, z);
+                    return;
+                }
+                return;
+        }
     }
 }

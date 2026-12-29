@@ -1,164 +1,82 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public class mf9 extends tff {
-    public final msa c0;
-    public boolean d0;
-    public View e0;
-    public View f0;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class mf9 implements nbf {
+    public final byte a;
+    public final rf9 b;
 
-    public mf9(Context context, wie wieVar, msa msaVar) {
-        super(context, wieVar);
-        this.c0 = msaVar;
-        setClipChildren(false);
-        setClipToPadding(false);
+    public mf9(rf9 rf9Var, byte b) {
+        this.a = b;
+        this.b = rf9Var;
     }
 
     @Override
-    public final void A(int i) {
-        msa msaVar = this.c0;
-        msaVar.g("PAGER_TAB_END");
-        msaVar.s();
-    }
-
-    @Override
-    public final boolean B(MotionEvent motionEvent) {
-        boolean z = this.L;
-        boolean B = super.B(motionEvent);
-        if (z && !this.L && motionEvent != null && motionEvent.getActionMasked() == 2) {
-            View[] viewPages = getViewPages();
-            View view = viewPages[0];
-            View view2 = viewPages[1];
-            if (view != null && view2 != null && view.getTranslationX() == 0.0f && view.getMeasuredWidth() > 0 && Math.abs(view2.getTranslationX()) >= view.getMeasuredWidth()) {
-                this.e0 = view;
-                this.f0 = view2;
-                msa msaVar = this.c0;
-                msaVar.g("PAGER_DRAG_ABORTED");
-                msaVar.s();
-            }
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        int i = 0;
+        boolean z = false;
+        rf9 rf9Var = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = (ArrayList) obj;
+                f8f f8fVar = (f8f) obj2;
+                arrayList.clear();
+                ArrayList arrayList2 = rf9Var.j;
+                int size = arrayList2.size();
+                while (i < size) {
+                    Object obj3 = arrayList2.get(i);
+                    i++;
+                    eic eicVar = (eic) obj3;
+                    long n = gj3.n(eicVar.peer);
+                    TLObject f2 = mk7.w1(rf9Var.a).f2(n);
+                    int i2 = eicVar.date;
+                    l00 l00Var = new l00(rf9Var, n, (byte) 5);
+                    int i3 = of9.b;
+                    v6f M = v6f.M(of9.class);
+                    M.H = f2;
+                    M.C = n;
+                    M.A = i2;
+                    M.E = l00Var;
+                    arrayList.add(M);
+                }
+                if (!rf9Var.h) {
+                    if (arrayList2.isEmpty()) {
+                        int i4 = pf9.b;
+                        arrayList.add(v6f.M(pf9.class));
+                        arrayList.add(v6f.M(pf9.class));
+                        arrayList.add(v6f.M(pf9.class));
+                        arrayList.add(v6f.M(pf9.class));
+                        arrayList.add(v6f.M(pf9.class));
+                        return;
+                    }
+                    int i5 = qf9.b;
+                    arrayList.add(v6f.M(qf9.class));
+                    return;
+                }
+                return;
+            default:
+                dhd dhdVar = (dhd) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                int i6 = rf9Var.a;
+                rf9Var.i = false;
+                if (dhdVar != null) {
+                    mk7.w1(i6).o4(dhdVar.users, false);
+                    mk7.w1(i6).h4(dhdVar.chats, false);
+                    String str = dhdVar.next_offset;
+                    rf9Var.g = str;
+                    if (str == null) {
+                        z = true;
+                    }
+                    rf9Var.h = z;
+                    rf9Var.j.addAll(dhdVar.votes);
+                    rf9Var.e.run();
+                    return;
+                }
+                rf9Var.g = null;
+                rf9Var.h = true;
+                return;
         }
-        return B;
-    }
-
-    @Override
-    public final void F(View view, float f) {
-        if (view.getTranslationX() == f) {
-            return;
-        }
-        super.F(view, f);
-        invalidate();
-    }
-
-    public final void L(View view) {
-        this.e0 = null;
-        this.f0 = null;
-        msa msaVar = this.c0;
-        msaVar.f("PAGE_BOUND", view, 0, 0, true);
-        if (msaVar.S == null) {
-            return;
-        }
-        if (msaVar.h0) {
-            msaVar.i("page_bound");
-        }
-        RecyclerView i = msaVar.S.i(view);
-        msaVar.b(i);
-        msaVar.S.n(i);
-        msaVar.s();
-    }
-
-    public final void M(MotionEvent motionEvent) {
-        String str;
-        if (motionEvent != null && motionEvent.getActionMasked() == 0) {
-            float x = motionEvent.getX();
-            float y = motionEvent.getY();
-            msa msaVar = this.c0;
-            boolean o = msaVar.o(x, y);
-            this.d0 = o;
-            if (o) {
-                str = "PAGER_DOWN_COMMON";
-            } else {
-                str = "PAGER_DOWN_PAGE";
-            }
-            msaVar.g(str);
-        }
-    }
-
-    @Override
-    public final boolean d(MotionEvent motionEvent) {
-        if (!this.d0 && this.c0.c()) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        int save = canvas.save();
-        float x = view.getX();
-        msa msaVar = this.c0;
-        canvas.clipRect(x, -msaVar.getTopBleed(), view.getX() + view.getWidth(), msaVar.getBottomBleed() + getHeight());
-        boolean drawChild = super.drawChild(canvas, view, j);
-        canvas.restoreToCount(save);
-        return drawChild;
-    }
-
-    @Override
-    public float getAvailableTranslationX() {
-        return Math.max(1, getMeasuredWidth());
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        M(motionEvent);
-        if (!this.d0 && super.onInterceptTouchEvent(motionEvent)) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        String str;
-        msa msaVar = this.c0;
-        if (motionEvent == null) {
-            msaVar.g("PAGER_CANCEL_NULL");
-            this.d0 = false;
-            return B(null);
-        }
-        M(motionEvent);
-        if (motionEvent.getActionMasked() == 1 || motionEvent.getActionMasked() == 3) {
-            if (motionEvent.getActionMasked() == 1) {
-                str = "PAGER_UP";
-            } else {
-                str = "PAGER_CANCEL";
-            }
-            msaVar.g(str);
-        }
-        if (this.d0 || !B(motionEvent)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final void u() {
-        msa msaVar = this.c0;
-        msaVar.g("PAGER_SCROLL_END");
-        msaVar.s();
-    }
-
-    @Override
-    public final void v() {
-        this.e0 = null;
-        this.f0 = null;
-    }
-
-    @Override
-    public final void w(boolean z) {
-        this.c0.s();
     }
 }

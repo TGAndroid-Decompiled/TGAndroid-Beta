@@ -1,12 +1,27 @@
 package defpackage;
 
-import java.io.IOException;
-public final class bng extends IOException {
-    public static bng a() {
-        return new IOException("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
+import android.os.BadParcelableException;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class bng {
+    public static final int a = 0;
+
+    static {
+        bng.class.getClassLoader();
     }
 
-    public static bng b() {
-        return new IOException("Failed to parse the message.");
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
+        }
+        return (Parcelable) creator.createFromParcel(parcel);
+    }
+
+    public static void b(Parcel parcel) {
+        int dataAvail = parcel.dataAvail();
+        if (dataAvail <= 0) {
+            return;
+        }
+        throw new BadParcelableException(mob.j(dataAvail, "Parcel data not fully consumed, unread size: "));
     }
 }

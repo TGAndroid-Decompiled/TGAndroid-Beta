@@ -1,20 +1,20 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class tkb extends hk6 {
-    public final ukb V;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class tkb extends AnimatorListenerAdapter {
+    public final byte a;
+    public final byte b;
+    public final rlb c;
 
-    public tkb(ukb ukbVar, Context context, float f) {
-        super(context, f);
-        this.V = ukbVar;
+    public tkb(rlb rlbVar, int i, int i2) {
+        this.c = rlbVar;
+        this.a = i;
+        this.b = i2;
     }
 
     @Override
-    public final void invalidate() {
-        View view = this.V.c;
-        if (view != null) {
-            view.invalidate();
-        }
+    public final void onAnimationEnd(Animator animator) {
+        this.c.M(this.a, this.b);
     }
 }

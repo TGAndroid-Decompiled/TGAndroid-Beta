@@ -9,26 +9,26 @@ import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.LaunchActivity;
-public final class xw1 implements d8f {
+public final class xw1 implements ubf {
     public final byte a;
     public final boolean b;
     public final Object c;
     public final Object d;
     public final Object e;
 
-    public xw1(fe8 fe8Var, boolean z, id9 id9Var, View view) {
+    public xw1(xf8 xf8Var, boolean z, af9 af9Var, View view) {
         this.a = (byte) 2;
-        this.c = fe8Var;
+        this.c = xf8Var;
         this.b = z;
-        this.d = id9Var;
+        this.d = af9Var;
         this.e = view;
     }
 
     @Override
     public final void a(Object obj) {
-        ed9 ed9Var;
+        we9 we9Var;
         TLRPC.Document document;
-        u41 u41Var;
+        v41 v41Var;
         int i;
         int i2;
         String M0;
@@ -43,142 +43,142 @@ public final class xw1 implements d8f {
                 ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj4;
                 float f = ChatActivityEnterView.s9;
                 ((ze) obj3).dismiss();
-                w45 w45Var = new w45(chatActivityEnterView.getContext(), chatActivityEnterView.U, ((qzc) obj2).id, mp0.d(mp0.c(1, (List) obj)), null);
-                w45Var.W0(z);
-                w45Var.show();
+                x45 x45Var = new x45(chatActivityEnterView.getContext(), chatActivityEnterView.U, ((k2d) obj2).id, mp0.d(mp0.c(1, (List) obj)), null);
+                x45Var.W0(z);
+                x45Var.show();
                 return;
             case 1:
                 LaunchActivity launchActivity = (LaunchActivity) obj4;
-                d21 d21Var = (d21) obj3;
+                e21 e21Var = (e21) obj3;
                 int[] iArr = (int[]) obj2;
                 Long l = (Long) obj;
                 String str = LaunchActivity.I1;
-                if (d21Var != null) {
-                    d21Var.b();
+                if (e21Var != null) {
+                    e21Var.b();
                 }
                 if (l != null) {
-                    tLObject = gj7.w1(launchActivity.S).f2(l.longValue());
+                    tLObject = mk7.w1(launchActivity.S).f2(l.longValue());
                 }
                 if (tLObject == null) {
                     e R = LaunchActivity.R();
                     if (R != null && (R instanceof yv1)) {
-                        ((yv1) R).ec();
+                        ((yv1) R).gc();
                         return;
                     }
                     return;
                 }
-                w45 w45Var2 = new w45(launchActivity, iArr[0], l.longValue(), null, null);
+                x45 x45Var2 = new x45(launchActivity, iArr[0], l.longValue(), null, null);
                 if (z) {
-                    w45Var2.o2 = true;
-                    w45Var2.S1.O(false);
+                    x45Var2.o2 = true;
+                    x45Var2.S1.O(false);
                 }
-                w45Var2.show();
+                x45Var2.show();
                 return;
             case 2:
-                fe8 fe8Var = (fe8) obj4;
-                id9 id9Var = (id9) obj3;
+                xf8 xf8Var = (xf8) obj4;
+                af9 af9Var = (af9) obj3;
                 View view = (View) obj2;
                 Long l2 = (Long) obj;
-                bf8 bf8Var = fe8Var.a;
-                if (z && id9Var.f != null) {
+                tg8 tg8Var = xf8Var.a;
+                if (z && af9Var.f != null) {
                     try {
-                        bf8Var.performHapticFeedback(0);
+                        tg8Var.performHapticFeedback(0);
                     } catch (Exception unused) {
                     }
-                    ed9Var = new ed9(view.getContext(), null, bf8Var.J1, null, view, bf8Var.getMeasuredWidth() / 2.0f, bf8Var.getMeasuredHeight() / 2.0f, id9Var, bf8Var.g2, 0, true);
+                    we9Var = new we9(view.getContext(), null, tg8Var.J1, null, view, tg8Var.getMeasuredWidth() / 2.0f, tg8Var.getMeasuredHeight() / 2.0f, af9Var, tg8Var.g2, 0, true);
                 } else {
-                    ed9Var = new ed9(view.getContext(), null, bf8Var.J1, null, view, bf8Var.getMeasuredWidth() / 2.0f, bf8Var.getMeasuredHeight() / 2.0f, id9Var, bf8Var.g2, 2, true);
-                    id9Var = id9Var;
+                    we9Var = new we9(view.getContext(), null, tg8Var.J1, null, view, tg8Var.getMeasuredWidth() / 2.0f, tg8Var.getMeasuredHeight() / 2.0f, af9Var, tg8Var.g2, 2, true);
+                    af9Var = af9Var;
                 }
-                ed9.B = ed9Var;
-                bd9 bd9Var = ed9Var.i;
-                bd9Var.setTag(2131296593, 1);
-                bf8Var.addView(bd9Var);
-                af8 af8Var = bf8Var.s1;
-                ed9Var.s = true;
-                ed9Var.y = System.currentTimeMillis();
-                String str2 = id9Var.f;
-                int i3 = bf8Var.g2;
+                we9.B = we9Var;
+                te9 te9Var = we9Var.i;
+                te9Var.setTag(2131296593, 1);
+                tg8Var.addView(te9Var);
+                sg8 sg8Var = tg8Var.s1;
+                we9Var.s = true;
+                we9Var.y = System.currentTimeMillis();
+                String str2 = af9Var.f;
+                int i3 = tg8Var.g2;
                 if (str2 != null) {
-                    document = sy6.e0(i3).W(id9Var.f);
-                    tfa a = tfa.a(bf8Var.f1, id9Var.f);
-                    a.H = af8Var.a;
+                    document = zz6.e0(i3).W(af9Var.f);
+                    mha a = mha.a(tg8Var.f1, af9Var.f);
+                    a.H = sg8Var.a;
                     a.S = l2.longValue();
-                    vfa.B(bf8Var.g2).q0(a);
+                    oha.B(tg8Var.g2).q0(a);
                 } else {
-                    TLRPC.Document e = cn.e(i3, id9Var.g);
-                    String W = xa7.W(e, null, null);
+                    TLRPC.Document e = cn.e(i3, af9Var.g);
+                    String W = dc7.W(e, null, null);
                     if (W == null) {
-                        if (bf8Var.J1.getReactionsWindow() != null) {
-                            bf8Var.J1.getReactionsWindow().e();
+                        if (tg8Var.J1.getReactionsWindow() != null) {
+                            tg8Var.J1.getReactionsWindow().e();
                         }
-                        bf8Var.c0();
+                        tg8Var.c0();
                         return;
                     }
-                    tfa a2 = tfa.a(bf8Var.f1, W);
+                    mha a2 = mha.a(tg8Var.f1, W);
                     a2.w = new ArrayList();
                     TLRPC.TL_messageEntityCustomEmoji tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntityCustomEmoji();
-                    tL_messageEntityCustomEmoji.document_id = id9Var.g;
+                    tL_messageEntityCustomEmoji.document_id = af9Var.g;
                     tL_messageEntityCustomEmoji.offset = 0;
                     tL_messageEntityCustomEmoji.length = W.length();
                     a2.w.add(tL_messageEntityCustomEmoji);
-                    a2.H = af8Var.a;
+                    a2.H = sg8Var.a;
                     a2.S = l2.longValue();
-                    vfa.B(bf8Var.g2).q0(a2);
+                    oha.B(tg8Var.g2).q0(a2);
                     document = e;
                 }
                 if (l2.longValue() <= 0) {
-                    n41 r = new u41(bf8Var.G0, bf8Var.f0).r(document, ki6.M0(2131745953, null), ki6.M0(2131742998, null), new su7(fe8Var, (byte) 25));
+                    o41 r = new v41(tg8Var.G0, tg8Var.f0).r(document, fj6.M0(2131745920, null), fj6.M0(2131742963, null), new kv7(xf8Var, (byte) 27));
                     r.j = 5000;
                     r.j();
                 }
-                if (bf8Var.J1.getReactionsWindow() != null) {
-                    bf8Var.J1.getReactionsWindow().e();
+                if (tg8Var.J1.getReactionsWindow() != null) {
+                    tg8Var.J1.getReactionsWindow().e();
                 }
-                bf8Var.c0();
+                tg8Var.c0();
                 return;
             default:
                 TL_stories.StoryItem storyItem = (TL_stories.StoryItem) obj3;
-                x73 x73Var = (x73) obj2;
-                bf8 bf8Var2 = ((we8) obj4).x;
-                ie8 ie8Var = bf8Var2.G0;
+                y73 y73Var = (y73) obj2;
+                tg8 tg8Var2 = ((og8) obj4).x;
+                ag8 ag8Var = tg8Var2.G0;
                 if (((Boolean) obj).booleanValue()) {
                     storyItem.pinned = z;
                     i = 2131623980;
                     int i4 = 2131623990;
-                    if (bf8Var2.g1) {
-                        u41 u41Var2 = new u41(ie8Var, x73Var);
+                    if (tg8Var2.g1) {
+                        v41 v41Var2 = new v41(ag8Var, y73Var);
                         if (z) {
-                            M0 = ki6.M0(2131744032, null);
+                            M0 = fj6.M0(2131743998, null);
                         } else {
                             i4 = 2131623980;
-                            M0 = ki6.M0(2131744180, null);
+                            M0 = fj6.M0(2131744147, null);
                         }
-                        u41Var2.Q(i4, 36, M0).j();
+                        v41Var2.Q(i4, 36, M0).j();
                         return;
                     } else if (z) {
-                        new u41(ie8Var, x73Var).I(2131623990, ki6.M0(2131744034, null), ki6.M0(2131744033, null)).j();
+                        new v41(ag8Var, y73Var).I(2131623990, fj6.M0(2131744000, null), fj6.M0(2131743999, null)).j();
                         return;
                     } else {
-                        u41Var = new u41(ie8Var, x73Var);
-                        i2 = 2131743904;
+                        v41Var = new v41(ag8Var, y73Var);
+                        i2 = 2131743870;
                     }
                 } else {
-                    u41Var = new u41(ie8Var, x73Var);
+                    v41Var = new v41(ag8Var, y73Var);
                     i = 2131624012;
-                    i2 = 2131743328;
+                    i2 = 2131743294;
                 }
-                du2.v(null, i2, u41Var, i, 36);
+                eu2.v(null, i2, v41Var, i, 36);
                 return;
         }
     }
 
-    public xw1(we8 we8Var, TL_stories.StoryItem storyItem, boolean z, x73 x73Var) {
+    public xw1(og8 og8Var, TL_stories.StoryItem storyItem, boolean z, y73 y73Var) {
         this.a = (byte) 3;
-        this.c = we8Var;
+        this.c = og8Var;
         this.d = storyItem;
         this.b = z;
-        this.e = x73Var;
+        this.e = y73Var;
     }
 
     public xw1(Object obj, Object obj2, Object obj3, boolean z, byte b) {

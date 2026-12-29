@@ -1,60 +1,81 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import org.telegram.ui.NotificationsSettingsActivity;
-public final class jy7 implements Runnable {
-    public final NotificationsSettingsActivity a;
-    public final byte b;
-    public final boolean c;
-    public final kx7 d;
-    public final int e;
+import android.app.AppOpsManager;
+import android.app.Notification;
+import android.app.NotificationManager;
+import android.content.Context;
+import android.content.pm.ApplicationInfo;
+import android.os.Build;
+import android.os.Bundle;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.util.HashSet;
+public final class jy7 {
+    public static String d;
+    public static iy7 g;
+    public final Context a;
+    public final NotificationManager b;
+    public static final Object c = new Object();
+    public static HashSet e = new HashSet();
+    public static final Object f = new Object();
 
-    public jy7(NotificationsSettingsActivity notificationsSettingsActivity, int i, boolean z, kx7 kx7Var, int i2) {
-        this.a = notificationsSettingsActivity;
-        this.b = i;
-        this.c = z;
-        this.d = kx7Var;
-        this.e = i2;
+    public jy7(Context context) {
+        this.a = context;
+        this.b = (NotificationManager) context.getSystemService("notification");
     }
 
-    @Override
-    public final void run() {
-        int i;
-        NotificationsSettingsActivity notificationsSettingsActivity = this.a;
-        notificationsSettingsActivity.getClass();
-        byte b = this.b;
-        boolean z = this.c;
-        if (b == 3) {
-            SharedPreferences.Editor edit = notificationsSettingsActivity.getNotificationsSettings().edit();
-            if (z) {
-                edit.remove("EnableAllStories");
-            } else {
-                edit.putBoolean("EnableAllStories", true);
-            }
-            edit.apply();
-            notificationsSettingsActivity.getNotificationsController().b0(b);
-        } else if (b != 4 && b != 5) {
-            xx7 notificationsController = notificationsSettingsActivity.getNotificationsController();
-            if (!z) {
-                i = 0;
-            } else {
-                i = Integer.MAX_VALUE;
-            }
-            notificationsController.U(b, i);
-        } else {
-            SharedPreferences.Editor edit2 = notificationsSettingsActivity.getNotificationsSettings().edit();
-            if (z) {
-                edit2.putBoolean("EnableReactionsMessages", false);
-                edit2.putBoolean("EnableReactionsStories", false);
-            } else {
-                edit2.putBoolean("EnableReactionsMessages", true);
-                edit2.putBoolean("EnableReactionsStories", true);
-            }
-            edit2.apply();
-            notificationsSettingsActivity.getNotificationsController().b0(b);
-            notificationsSettingsActivity.getNotificationsController().g(b);
+    public static jy7 c(Context context) {
+        return new jy7(context);
+    }
+
+    public final boolean a() {
+        Method method;
+        Integer num;
+        if (Build.VERSION.SDK_INT >= 24) {
+            return kj0.a(this.b);
         }
-        this.d.e.b(0, !z, true);
-        notificationsSettingsActivity.c.g(this.e);
+        Context context = this.a;
+        AppOpsManager appOpsManager = (AppOpsManager) context.getSystemService("appops");
+        ApplicationInfo applicationInfo = context.getApplicationInfo();
+        String packageName = context.getApplicationContext().getPackageName();
+        int i = applicationInfo.uid;
+        try {
+            Class<?> cls = Class.forName(AppOpsManager.class.getName());
+            Class<?> cls2 = Integer.TYPE;
+            method = cls.getMethod("checkOpNoThrow", cls2, cls2, String.class);
+            num = (Integer) cls.getDeclaredField("OP_POST_NOTIFICATION").get(Integer.class);
+            num.getClass();
+        } catch (ClassNotFoundException | IllegalAccessException | NoSuchFieldException | NoSuchMethodException | RuntimeException | InvocationTargetException unused) {
+        }
+        if (((Integer) method.invoke(appOpsManager, num, Integer.valueOf(i), packageName)).intValue() == 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void b(int i, String str) {
+        this.b.cancel(str, i);
+    }
+
+    public final void d(int i, Notification notification) {
+        e(null, i, notification);
+    }
+
+    public final void e(String str, int i, Notification notification) {
+        Bundle bundle = notification.extras;
+        if (bundle != null && bundle.getBoolean("android.support.useSideChannel")) {
+            fy7 fy7Var = new fy7(this.a.getPackageName(), i, str, notification);
+            synchronized (f) {
+                iy7 iy7Var = g;
+                if (iy7Var == null) {
+                    iy7Var = new iy7(this.a.getApplicationContext());
+                    g = iy7Var;
+                }
+                iy7Var.b.obtainMessage(0, fy7Var).sendToTarget();
+            }
+            this.b.cancel(str, i);
+            return;
+        }
+        this.b.notify(str, i, notification);
     }
 }

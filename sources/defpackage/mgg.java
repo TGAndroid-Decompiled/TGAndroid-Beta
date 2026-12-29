@@ -1,11 +1,34 @@
 package defpackage;
 public abstract class mgg {
-    public static final sc4 a;
-    public static final sc4[] b;
+    public static final Class a;
+    public static final boolean b;
 
     static {
-        sc4 sc4Var = new sc4("moduleinstall", 7L);
-        a = sc4Var;
-        b = new sc4[]{sc4Var};
+        Class<?> cls;
+        boolean z;
+        Class<?> cls2 = null;
+        try {
+            cls = Class.forName("libcore.io.Memory");
+        } catch (Throwable unused) {
+            cls = null;
+        }
+        a = cls;
+        try {
+            cls2 = Class.forName("org.robolectric.Robolectric");
+        } catch (Throwable unused2) {
+        }
+        if (cls2 != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        b = z;
+    }
+
+    public static boolean a() {
+        if (a != null && !b) {
+            return true;
+        }
+        return false;
     }
 }

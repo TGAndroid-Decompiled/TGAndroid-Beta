@@ -1,34 +1,14 @@
 package defpackage;
+public abstract class akg {
+    public static final tc4 a;
+    public static final tc4[] b;
 
-import j$.util.Objects;
-import java.util.AbstractMap;
-public final class akg extends khg {
-    public final hkg c;
-
-    public akg(hkg hkgVar) {
-        this.c = hkgVar;
-    }
-
-    @Override
-    public final Object get(int i) {
-        hkg hkgVar = this.c;
-        t3i.a(i, hkgVar.e);
-        Object[] objArr = hkgVar.d;
-        int i2 = i << 1;
-        Object obj = objArr[i2];
-        Objects.requireNonNull(obj);
-        Object obj2 = objArr[i2 + 1];
-        Objects.requireNonNull(obj2);
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
-    }
-
-    @Override
-    public final boolean l() {
-        return true;
-    }
-
-    @Override
-    public final int size() {
-        return this.c.e;
+    static {
+        tc4 tc4Var = new tc4("fpnv_exchange_credential_response_for_phone_number_api", -1, 1L, true);
+        tc4 tc4Var2 = new tc4("fpnv_get_consent_screen_intent", -1, 1L, true);
+        tc4 tc4Var3 = new tc4("fpnv_get_digital_credential_payload_api", -1, 1L, true);
+        tc4 tc4Var4 = new tc4("fpnv_get_verification_support_info", -1, 1L, true);
+        a = tc4Var4;
+        b = new tc4[]{tc4Var, tc4Var2, tc4Var3, tc4Var4, new tc4("fpnv_test_sessions", -1, 1L, true), new tc4("fpnv_verify_phone_number", -1, 1L, true)};
     }
 }

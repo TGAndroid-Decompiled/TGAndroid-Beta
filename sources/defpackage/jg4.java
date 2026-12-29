@@ -1,31 +1,36 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
 public final class jg4 implements Runnable {
     public final byte a;
-    public final og4 b;
-    public final TLRPC.Document c;
-    public final boolean d;
+    public final pg4 b;
 
-    public jg4(og4 og4Var, TLRPC.Document document, boolean z, byte b) {
+    public jg4(pg4 pg4Var, byte b) {
         this.a = b;
-        this.b = og4Var;
-        this.c = document;
-        this.d = z;
+        this.b = pg4Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        boolean z = this.d;
-        TLRPC.Document document = this.c;
-        og4 og4Var = this.b;
+        pg4 pg4Var = this.b;
         switch (b) {
             case 0:
-                og4Var.g0(document, z);
+                rg4[] rg4VarArr = pg4Var.c;
+                rg4[] rg4VarArr2 = pg4Var.b;
+                for (int i = 0; i < rg4VarArr2.length; i++) {
+                    if (((ArrayList) rg4VarArr2[i].d).size() > 0 || ((ArrayList) rg4VarArr[i].d).size() > 0) {
+                        ug4.b("download queue: dc" + (i + 1) + " account=" + pg4Var.currentAccount + " small_operations=" + ((ArrayList) rg4VarArr2[i].d).size() + " large_operations=" + ((ArrayList) rg4VarArr[i].d).size());
+                    }
+                }
+                if (z21.a) {
+                    pg4.N.a(pg4Var.L);
+                    pg4.N.c(pg4Var.L, 10000L);
+                    return;
+                }
                 return;
             default:
-                og4Var.d0(document, z);
+                pg4Var.getNotificationCenter().k(314, new Object[0]);
                 return;
         }
     }

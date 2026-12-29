@@ -1,5 +1,5 @@
 package defpackage;
-public final class ma0 extends c13 {
+public final class ma0 extends d13 {
     public final na0 a;
 
     public ma0(na0 na0Var) {
@@ -10,8 +10,8 @@ public final class ma0 extends c13 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof c13) {
-            return this.a.equals(((ma0) ((c13) obj)).a);
+        if (obj instanceof d13) {
+            return this.a.equals(((ma0) ((d13) obj)).a);
         }
         return false;
     }

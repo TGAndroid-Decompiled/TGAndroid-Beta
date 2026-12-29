@@ -1,25 +1,26 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
 public final class o6c extends h6c {
-    public ArrayList<Long> chats = new ArrayList<>();
+    public oac stickerset;
+    public int thumb_version;
 
     @Override
     public final String getName() {
-        return "inputPrivacyValueDisallowChatParticipants";
+        return "inputStickerSetThumb";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.chats = Vector.deserializeLong(inputSerializedData, z);
+        this.stickerset = oac.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.thumb_version = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-380694650);
-        Vector.serializeLong(outputSerializedData, this.chats);
+        outputSerializedData.writeInt32(-1652231205);
+        this.stickerset.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.thumb_version);
     }
 }

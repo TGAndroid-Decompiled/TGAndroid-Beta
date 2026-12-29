@@ -1,5 +1,5 @@
 package defpackage;
-public final class wb0 extends rb4 {
+public final class wb0 extends sb4 {
     public final Integer a;
 
     public wb0(Integer num) {
@@ -10,11 +10,11 @@ public final class wb0 extends rb4 {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof rb4)) {
+        if (!(obj instanceof sb4)) {
             return false;
         }
         Integer num = this.a;
-        wb0 wb0Var = (wb0) ((rb4) obj);
+        wb0 wb0Var = (wb0) ((sb4) obj);
         if (num == null) {
             if (wb0Var.a == null) {
                 return true;

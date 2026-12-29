@@ -4,7 +4,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.PopupWindow;
 import java.util.WeakHashMap;
-public final class dq extends bgf {
+public final class dq extends yjf {
     public final byte a;
     public final Object b;
 
@@ -25,8 +25,8 @@ public final class dq extends bgf {
                 nq nqVar = (nq) obj;
                 nqVar.H.setVisibility(0);
                 if (nqVar.H.getParent() instanceof View) {
-                    WeakHashMap weakHashMap = fef.a;
-                    vdf.c((View) nqVar.H.getParent());
+                    WeakHashMap weakHashMap = cif.a;
+                    shf.c((View) nqVar.H.getParent());
                     return;
                 }
                 return;
@@ -53,21 +53,21 @@ public final class dq extends bgf {
                 nqVar2.K = null;
                 return;
             default:
-                nq nqVar3 = (nq) ((v37) obj).c;
+                nq nqVar3 = (nq) ((c57) obj).c;
                 nqVar3.H.setVisibility(8);
                 PopupWindow popupWindow = nqVar3.I;
                 if (popupWindow != null) {
                     popupWindow.dismiss();
                 } else if (nqVar3.H.getParent() instanceof View) {
-                    WeakHashMap weakHashMap = fef.a;
-                    vdf.c((View) nqVar3.H.getParent());
+                    WeakHashMap weakHashMap = cif.a;
+                    shf.c((View) nqVar3.H.getParent());
                 }
                 nqVar3.H.e();
                 nqVar3.K.d(null);
                 nqVar3.K = null;
                 ViewGroup viewGroup = nqVar3.N;
-                WeakHashMap weakHashMap2 = fef.a;
-                vdf.c(viewGroup);
+                WeakHashMap weakHashMap2 = cif.a;
+                shf.c(viewGroup);
                 return;
         }
     }

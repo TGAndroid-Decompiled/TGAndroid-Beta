@@ -1,12 +1,12 @@
 package defpackage;
 
-import java.util.Date;
+import android.content.res.Configuration;
+import android.os.Build;
 public abstract class mgh {
-    public static long a(Date date) {
-        return (date.getTime() / 1000) + 2082844800;
-    }
-
-    public static Date b(long j) {
-        return new Date((j - 2082844800) * 1000);
+    public static hj6 a(Configuration configuration) {
+        if (Build.VERSION.SDK_INT >= 24) {
+            return new hj6(new kj6(kj0.j(configuration)));
+        }
+        return hj6.a(configuration.locale);
     }
 }

@@ -1,36 +1,45 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
+import java.util.HashMap;
+import org.telegram.tgnet.TLMethod;
 public final class ffa implements Runnable {
     public final byte a;
-    public final vfa b;
-    public final ezc c;
-    public final TLRPC.Message d;
-    public final boolean e;
+    public final oha b;
+    public final TLMethod c;
+    public final dc7 d;
+    public final String e;
+    public final aha f;
+    public final boolean h;
+    public final aha n;
+    public final Object r;
+    public final HashMap s;
+    public final boolean w;
 
-    public ffa(vfa vfaVar, ezc ezcVar, TLRPC.Message message, boolean z, byte b) {
+    public ffa(oha ohaVar, TLMethod tLMethod, dc7 dc7Var, String str, aha ahaVar, boolean z, aha ahaVar2, Object obj, HashMap hashMap, boolean z2, byte b) {
         this.a = b;
-        this.b = vfaVar;
-        this.c = ezcVar;
-        this.d = message;
-        this.e = z;
+        this.b = ohaVar;
+        this.c = tLMethod;
+        this.d = dc7Var;
+        this.e = str;
+        this.f = ahaVar;
+        this.h = z;
+        this.n = ahaVar2;
+        this.r = obj;
+        this.s = hashMap;
+        this.w = z2;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        boolean z = this.e;
-        TLRPC.Message message = this.d;
-        ezc ezcVar = this.c;
-        vfa vfaVar = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                vfaVar.getMessagesController().f4(ezcVar, false);
-                nm.h3(new zda(vfaVar, message, z, (byte) 0));
+                this.b.N(this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w);
+                return;
+            case 1:
+                this.b.N(this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w);
                 return;
             default:
-                vfaVar.getMessagesController().f4(ezcVar, false);
-                nm.h3(new zda(vfaVar, message, z, (byte) 1));
+                this.b.N(this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w);
                 return;
         }
     }

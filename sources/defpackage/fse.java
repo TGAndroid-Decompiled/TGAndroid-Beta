@@ -1,36 +1,48 @@
 package defpackage;
 
-import androidx.appcompat.widget.Toolbar;
-public final class fse implements Runnable {
-    public final byte a;
-    public final Toolbar b;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class fse extends c4 {
+    public static final Parcelable.Creator<fse> CREATOR = new mfg((byte) 9);
+    public final dse a;
+    public final String b;
 
-    public fse(Toolbar toolbar, byte b) {
-        this.a = b;
-        this.b = toolbar;
+    static {
+        new fse("supported", null);
+        new fse("not-supported", null);
+    }
+
+    public fse(String str, String str2) {
+        ryh.h(str);
+        try {
+            this.a = dse.a(str);
+            this.b = str2;
+        } catch (ese e) {
+            throw new IllegalArgumentException(e);
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof fse)) {
+            return false;
+        }
+        fse fseVar = (fse) obj;
+        if (!n7i.a(this.a, fseVar.a) || !n7i.a(this.b, fseVar.b)) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
     }
 
     @Override
-    public final void run() {
-        n87 n87Var;
-        byte b = this.a;
-        Toolbar toolbar = this.b;
-        switch (b) {
-            case 0:
-                hse hseVar = toolbar.i0;
-                if (hseVar == null) {
-                    n87Var = null;
-                } else {
-                    n87Var = hseVar.b;
-                }
-                if (n87Var != null) {
-                    n87Var.collapseActionView();
-                    return;
-                }
-                return;
-            default:
-                toolbar.m();
-                return;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = n0i.r(parcel, 20293);
+        n0i.l(parcel, 2, this.a.a);
+        n0i.l(parcel, 3, this.b);
+        n0i.s(parcel, r);
     }
 }

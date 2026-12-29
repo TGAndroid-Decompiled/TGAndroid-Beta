@@ -1,40 +1,12 @@
 package defpackage;
 
-import java.nio.charset.Charset;
-import java.nio.charset.UnsupportedCharsetException;
-public abstract class glb {
-    public static final Charset a = Charset.defaultCharset();
-    public static final Charset b;
-    public static final Charset c;
-    public static final boolean d;
+import android.app.Activity;
+import android.widget.FrameLayout;
+public final class glb extends fn2 {
+    public final rlb B0;
 
-    static {
-        Charset charset;
-        Charset charset2;
-        boolean z;
-        Charset charset3 = null;
-        try {
-            charset = Charset.forName("SJIS");
-        } catch (UnsupportedCharsetException unused) {
-            charset = null;
-        }
-        b = charset;
-        try {
-            charset2 = Charset.forName("GB2312");
-        } catch (UnsupportedCharsetException unused2) {
-            charset2 = null;
-        }
-        c = charset2;
-        try {
-            charset3 = Charset.forName("EUC_JP");
-        } catch (UnsupportedCharsetException unused3) {
-        }
-        Charset charset4 = b;
-        if ((charset4 != null && charset4.equals(a)) || (charset3 != null && charset3.equals(a))) {
-            z = true;
-        } else {
-            z = false;
-        }
-        d = z;
+    public glb(rlb rlbVar, Activity activity, tn0 tn0Var, FrameLayout frameLayout, y73 y73Var) {
+        super(activity, tn0Var, frameLayout, y73Var);
+        this.B0 = rlbVar;
     }
 }

@@ -1,65 +1,48 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.TextPaint;
+import android.os.SystemClock;
+import android.text.StaticLayout;
 import android.view.View;
-import java.io.File;
 import java.util.ArrayList;
-import java.util.WeakHashMap;
-public abstract class m92 {
-    public static volatile int c;
-    public static boolean d;
-    public static long e;
-    public static TextPaint f;
-    public static Paint g;
-    public static final ArrayList a = new ArrayList(2);
-    public static final WeakHashMap b = new WeakHashMap();
-    public static final RectF h = new RectF();
+public final class m92 {
+    public final View a;
+    public final String b;
+    public uhb c;
+    public ArrayList d;
+    public boolean e;
+    public boolean f;
+    public long g;
+    public long h;
+    public float i;
+    public String j;
+    public float k;
+    public StaticLayout l;
+    public float m;
+    public long n;
+    public StaticLayout o;
+    public long p;
+    public long q;
+    public long r;
+    public boolean s;
 
-    public static void a(android.view.View r32, android.graphics.Canvas r33, int r34, defpackage.xa7 r35, defpackage.rn r36, org.telegram.messenger.ImageReceiver r37, int r38) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.m92.a(android.view.View, android.graphics.Canvas, int, xa7, rn, org.telegram.messenger.ImageReceiver, int):void");
+    public m92(View view, String str) {
+        this.a = view;
+        this.b = str;
+        long uptimeMillis = SystemClock.uptimeMillis();
+        this.h = uptimeMillis;
+        this.n = uptimeMillis;
     }
 
-    public static boolean b(File file) {
-        if (file != null && file.exists() && file.length() > 0) {
-            String name = file.getName();
-            if (!name.endsWith(".temp") && !name.endsWith(".preload")) {
-                return true;
-            }
+    public final void a() {
+        uhb uhbVar = this.c;
+        if (uhbVar != null) {
+            uhbVar.f();
+            this.c = null;
         }
-        return false;
-    }
-
-    public static void c(boolean z) {
-        int i = c;
-        if (z) {
-            c = i + 1;
-        } else {
-            c = Math.max(0, i - 1);
-        }
-    }
-
-    public static void d() {
-        b.clear();
-        ArrayList arrayList = a;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            l92 l92Var = (l92) arrayList.remove(size);
-            l92Var.a();
-            View view = l92Var.a;
-            if (view.isAttachedToWindow()) {
-                view.invalidate();
-            }
-        }
-    }
-
-    public static void e(View view) {
-        b.remove(view);
-        ArrayList arrayList = a;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            if (((l92) arrayList.get(size)).a == view) {
-                ((l92) arrayList.remove(size)).a();
-            }
-        }
+        this.d = null;
+        this.e = false;
+        this.l = null;
+        this.j = null;
+        this.o = null;
     }
 }

@@ -1,20 +1,12 @@
 package defpackage;
 
-import android.view.View;
-public final class mp8 implements View.OnAttachStateChangeListener {
-    public final np8 a;
+import android.media.MediaRouter;
+public final class mp8 {
+    public final v37 a;
+    public final MediaRouter.UserRouteInfo b;
 
-    public mp8(np8 np8Var) {
-        this.a = np8Var;
-    }
-
-    @Override
-    public final void onViewAttachedToWindow(View view) {
-        this.a.c.d();
-    }
-
-    @Override
-    public final void onViewDetachedFromWindow(View view) {
-        this.a.c.e();
+    public mp8(v37 v37Var, MediaRouter.UserRouteInfo userRouteInfo) {
+        this.a = v37Var;
+        this.b = userRouteInfo;
     }
 }

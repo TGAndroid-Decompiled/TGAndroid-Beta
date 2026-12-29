@@ -1,36 +1,27 @@
 package defpackage;
 
-import android.view.animation.Interpolator;
-public abstract class qzf {
-    public final int a;
-    public float b;
-    public final Interpolator c;
-    public final short d;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class qzf extends AnimatorListenerAdapter {
+    public final byte a;
+    public final rzf b;
 
-    public qzf(int i, Interpolator interpolator, long j) {
-        this.a = i;
-        this.c = interpolator;
-        this.d = (int) j;
+    public qzf(rzf rzfVar, byte b) {
+        this.a = b;
+        this.b = rzfVar;
     }
 
-    public long a() {
-        return this.d;
-    }
-
-    public float b() {
-        float f = this.b;
-        Interpolator interpolator = this.c;
-        if (interpolator != null) {
-            return interpolator.getInterpolation(f);
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        rzf rzfVar = this.b;
+        switch (b) {
+            case 0:
+                rzfVar.H = null;
+                return;
+            default:
+                rzfVar.H = null;
+                return;
         }
-        return f;
-    }
-
-    public int c() {
-        return this.a;
-    }
-
-    public void d(float f) {
-        this.b = f;
     }
 }

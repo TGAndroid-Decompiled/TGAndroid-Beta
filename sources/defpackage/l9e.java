@@ -1,38 +1,47 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class l9e extends TLMethod {
-    public h2c channel;
-    public boolean dark;
     private int flags;
-    public int msg_id;
+    public int limit;
+    public String offset;
+    public boolean order_by_date;
+    public boolean order_by_revenue;
+    public g8c peer;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
         TLObject tLObject;
-        if (2145983508 != i) {
+        if (-1261053863 != i) {
             tLObject = null;
         } else {
-            tLObject = new TLObject();
+            ?? tLObject2 = new TLObject();
+            tLObject2.suggested_bots = new ArrayList<>();
+            tLObject2.users = new ArrayList<>();
+            tLObject = tLObject2;
         }
-        return (fhd) TLObject.TLdeserialize("stats.messageStats", tLObject, inputSerializedData, i, z);
+        return (cjd) TLObject.TLdeserialize("payments.suggestedStarRefBots", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "stats.getMessageStats";
+        return "payments.getSuggestedStarRefBots";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1226791947);
-        int flag = TLObject.setFlag(this.flags, 1, this.dark);
+        outputSerializedData.writeInt32(225134839);
+        int flag = TLObject.setFlag(this.flags, 1, this.order_by_revenue);
         this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.channel.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.msg_id);
+        int flag2 = TLObject.setFlag(flag, 2, this.order_by_date);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.offset);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

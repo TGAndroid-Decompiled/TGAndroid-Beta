@@ -16,28 +16,28 @@ public final class h30 implements Runnable {
     @Override
     public final void run() {
         FrameLayout frameLayout;
-        wie wieVar;
+        ule uleVar;
         byte b = this.a;
         TLRPC.TL_error tL_error = this.c;
         j40 j40Var = this.b;
         switch (b) {
             case 0:
                 frameLayout = (FrameLayout) j40Var.b;
-                wieVar = j40Var.K0;
+                uleVar = j40Var.K0;
                 break;
             case 1:
                 frameLayout = (FrameLayout) j40Var.b;
-                wieVar = j40Var.K0;
+                uleVar = j40Var.K0;
                 break;
             case 2:
                 frameLayout = (FrameLayout) j40Var.b;
-                wieVar = j40Var.K0;
+                uleVar = j40Var.K0;
                 break;
             default:
                 frameLayout = (FrameLayout) j40Var.b;
-                wieVar = j40Var.K0;
+                uleVar = j40Var.K0;
                 break;
         }
-        vs8.v(frameLayout, wieVar, tL_error, false);
+        nu8.v(frameLayout, uleVar, tL_error, false);
     }
 }

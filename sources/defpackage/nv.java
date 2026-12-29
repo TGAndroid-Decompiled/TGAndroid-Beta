@@ -22,14 +22,14 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.l;
-public final class nv extends FrameLayout implements bhe, tie {
+public final class nv extends FrameLayout implements xje, rle {
     public AnimatorSet H;
     public final boolean I;
     public TL_iv.pageBlockChannel J;
     public int a;
-    public final kp5 b;
+    public final mp5 b;
     public final my c;
-    public final ry2 d;
+    public final ty2 d;
     public final TextView e;
     public final ImageView f;
     public byte h;
@@ -40,11 +40,11 @@ public final class nv extends FrameLayout implements bhe, tie {
     public int x;
     public final Paint y;
 
-    public nv(Context context, kp5 kp5Var, my myVar, int i) {
+    public nv(Context context, mp5 mp5Var, my myVar, int i) {
         super(context);
         this.s = nm.M(18.0f);
         this.w = nm.M(11.0f);
-        this.b = kp5Var;
+        this.b = mp5Var;
         this.c = myVar;
         setWillNotDraw(false);
         this.y = new Paint();
@@ -53,18 +53,18 @@ public final class nv extends FrameLayout implements bhe, tie {
         this.e = textView;
         textView.setTextSize(1, 14.0f);
         textView.setTypeface(nm.o());
-        textView.setText(ki6.M0(2131752328, null));
+        textView.setText(fj6.M0(2131752328, null));
         textView.setGravity(19);
-        addView(textView, nqh.e(-2, 39, 53));
-        textView.setOnClickListener(new s(this, kp5Var, (byte) 18));
+        addView(textView, euh.e(-2, 39, 53));
+        textView.setOnClickListener(new s(this, mp5Var, (byte) 18));
         ImageView imageView = new ImageView(context);
         this.f = imageView;
         imageView.setImageResource(2131231632);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, nqh.e(39, 39, 53));
-        ry2 ry2Var = new ry2(context, 0);
-        this.d = ry2Var;
-        addView(ry2Var, nqh.e(39, 39, 53));
+        addView(imageView, euh.e(39, 39, 53));
+        ty2 ty2Var = new ty2(context, 0);
+        this.d = ty2Var;
+        addView(ty2Var, euh.e(39, 39, 53));
     }
 
     public final void a(int i, boolean z) {
@@ -92,7 +92,7 @@ public final class nv extends FrameLayout implements bhe, tie {
         }
         this.h = i;
         ImageView imageView = this.f;
-        ry2 ry2Var = this.d;
+        ty2 ty2Var = this.d;
         TextView textView = this.e;
         if (z) {
             AnimatorSet animatorSet2 = new AnimatorSet();
@@ -125,19 +125,19 @@ public final class nv extends FrameLayout implements bhe, tie {
             } else {
                 f13 = 0.0f;
             }
-            ObjectAnimator ofFloat4 = ObjectAnimator.ofFloat(ry2Var, property, f13);
+            ObjectAnimator ofFloat4 = ObjectAnimator.ofFloat(ty2Var, property, f13);
             if (i == 1) {
                 f14 = 1.0f;
             } else {
                 f14 = 0.1f;
             }
-            ObjectAnimator ofFloat5 = ObjectAnimator.ofFloat(ry2Var, property2, f14);
+            ObjectAnimator ofFloat5 = ObjectAnimator.ofFloat(ty2Var, property2, f14);
             if (i == 1) {
                 f15 = 1.0f;
             } else {
                 f15 = 0.1f;
             }
-            ObjectAnimator ofFloat6 = ObjectAnimator.ofFloat(ry2Var, property3, f15);
+            ObjectAnimator ofFloat6 = ObjectAnimator.ofFloat(ty2Var, property3, f15);
             if (i == 2) {
                 f16 = 1.0f;
             } else {
@@ -183,19 +183,19 @@ public final class nv extends FrameLayout implements bhe, tie {
         } else {
             f4 = 0.0f;
         }
-        ry2Var.setAlpha(f4);
+        ty2Var.setAlpha(f4);
         if (i == 1) {
             f5 = 1.0f;
         } else {
             f5 = 0.1f;
         }
-        ry2Var.setScaleX(f5);
+        ty2Var.setScaleX(f5);
         if (i == 1) {
             f6 = 1.0f;
         } else {
             f6 = 0.1f;
         }
-        ry2Var.setScaleY(f6);
+        ty2Var.setScaleY(f6);
         if (i == 2) {
             f7 = 1.0f;
         } else {
@@ -218,9 +218,9 @@ public final class nv extends FrameLayout implements bhe, tie {
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(aje.G6));
-        hashSet.add(Integer.valueOf(aje.D6));
-        hashSet.add(Integer.valueOf(aje.s6));
+        hashSet.add(Integer.valueOf(yle.G6));
+        hashSet.add(Integer.valueOf(yle.D6));
+        hashSet.add(Integer.valueOf(yle.s6));
     }
 
     @Override
@@ -314,7 +314,7 @@ public final class nv extends FrameLayout implements bhe, tie {
             String str = pageblockchannel.channel.title;
             int M = (size - nm.M(52.0f)) - this.r;
             TL_iv.pageBlockChannel pageblockchannel2 = this.J;
-            Layout.Alignment[] alignmentArr = t8b.a;
+            Layout.Alignment[] alignmentArr = mab.a;
             if (alignmentArr.length >= 5) {
                 alignment = alignmentArr[3];
             } else {
@@ -355,29 +355,29 @@ public final class nv extends FrameLayout implements bhe, tie {
         ImageView imageView = this.f;
         Paint paint = this.y;
         TextView textView = this.e;
-        kp5 kp5Var = this.b;
+        mp5 mp5Var = this.b;
         if (!z) {
-            int i = aje.G6;
-            l lVar = (l) kp5Var;
+            int i = yle.G6;
+            l lVar = (l) mp5Var;
             lVar.getClass();
-            int v0 = aje.v0(null, i, false);
+            int v0 = yle.v0(null, i, false);
             int red = Color.red(v0);
             int green = Color.green(v0);
             int blue = Color.blue(v0);
             lVar.getClass();
-            textView.setTextColor(aje.v0(null, aje.D6, false));
+            textView.setTextColor(yle.v0(null, yle.D6, false));
             paint.setColor(Color.argb(34, red, green, blue));
             lVar.getClass();
-            this.a = aje.v0(null, aje.s6, false);
+            this.a = yle.v0(null, yle.s6, false);
             imageView.setColorFilter(new PorterDuffColorFilter(this.a, PorterDuff.Mode.MULTIPLY));
         } else {
             textView.setTextColor(-1);
             paint.setColor(2130706432);
             imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.MULTIPLY));
         }
-        tub O0 = gj7.w1(((l) kp5Var).b0).O0(Long.valueOf(pageblockchannel.channel.id));
+        bxb O0 = mk7.w1(((l) mp5Var).b0).O0(Long.valueOf(pageblockchannel.channel.id));
         if (O0 != null && !O0.min) {
-            kp5Var.n = O0;
+            mp5Var.n = O0;
             if (O0.left && !O0.kicked) {
                 a(0, false);
             } else {
@@ -385,14 +385,14 @@ public final class nv extends FrameLayout implements bhe, tie {
             }
             nvVar = this;
         } else {
-            tub tubVar = pageblockchannel.channel;
-            if (!kp5Var.r && pe2.t0(tubVar)) {
-                kp5Var.r = true;
-                int i2 = ((l) kp5Var).b0;
+            bxb bxbVar = pageblockchannel.channel;
+            if (!mp5Var.r && qe2.t0(bxbVar)) {
+                mp5Var.r = true;
+                int i2 = ((l) mp5Var).b0;
                 ?? tLMethod = new TLMethod();
-                tLMethod.username = tubVar.username;
+                tLMethod.username = bxbVar.username;
                 nvVar = this;
-                ConnectionsManager.getInstance(i2).sendRequest(tLMethod, new vi(kp5Var, this.c, i2, nvVar, (byte) 1));
+                ConnectionsManager.getInstance(i2).sendRequest(tLMethod, new vi(mp5Var, this.c, i2, nvVar, (byte) 1));
             } else {
                 nvVar = this;
             }
@@ -408,10 +408,10 @@ public final class nv extends FrameLayout implements bhe, tie {
         Paint paint;
         try {
             if (!this.I && this.J != null && this.b != null && (textView = this.e) != null && (imageView = this.f) != null && (paint = this.y) != null) {
-                int v0 = aje.v0(null, aje.G6, false);
-                textView.setTextColor(aje.v0(null, aje.D6, false));
+                int v0 = yle.v0(null, yle.G6, false);
+                textView.setTextColor(yle.v0(null, yle.D6, false));
                 paint.setColor(Color.argb(34, Color.red(v0), Color.green(v0), Color.blue(v0)));
-                int v02 = aje.v0(null, aje.s6, false);
+                int v02 = yle.v0(null, yle.s6, false);
                 if (v02 != this.a) {
                     this.a = v02;
                     imageView.setColorFilter(new PorterDuffColorFilter(v02, PorterDuff.Mode.MULTIPLY));
@@ -419,7 +419,7 @@ public final class nv extends FrameLayout implements bhe, tie {
                 invalidate();
             }
         } catch (Exception e) {
-            tg4.g(e, true);
+            ug4.g(e, true);
         }
     }
 }

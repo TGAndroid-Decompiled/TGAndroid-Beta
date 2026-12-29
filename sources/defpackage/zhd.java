@@ -1,24 +1,19 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class zhd extends TLObject {
-    public vxb response;
-
-    @Override
-    public final String getName() {
-        return "toncenter.apiResponse";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.response = vxb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1399980519);
-        this.response.serializeToStream(outputSerializedData);
+public abstract class zhd extends TLObject {
+    public static zhd a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -666824391) {
+            if (i != 1314881805) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            tLObject = new TLObject();
+        }
+        return (zhd) TLObject.TLdeserialize("payments.PaymentResult", tLObject, inputSerializedData, i, z);
     }
 }

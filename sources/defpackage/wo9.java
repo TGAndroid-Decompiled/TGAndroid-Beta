@@ -1,112 +1,70 @@
 package defpackage;
 
-import android.graphics.ColorFilter;
-import android.graphics.Outline;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class wo9 extends Drawable implements Drawable.Callback {
-    public final Drawable a;
-    public final Paint b;
-    private final Path c;
-    public final RectF d;
-    public final Outline e;
-    public boolean f;
-    public final boolean h;
-    public boolean n;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_keyboard;
+public final class wo9 extends View {
+    public final ut9 a;
+    public final int b;
+    public boolean c;
+    public boolean d;
+    public final yl7 e;
+    public final zo9 f;
 
-    public wo9(Drawable drawable) {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.c = new Path();
-        this.d = new RectF();
-        this.e = new Outline();
-        this.f = true;
-        this.a = drawable;
-        drawable.setCallback(this);
-        paint.setColor(0);
-        this.h = true;
-        a(aje.I.o());
-    }
-
-    public final void a(boolean z) {
-        float f;
-        this.n = z;
-        float M = nm.M(12.0f);
-        float M2 = nm.M(4.0f);
-        if (z) {
-            f = 0.3f;
-        } else {
-            f = 0.1f;
-        }
-        this.b.setShadowLayer(M, 0.0f, M2, aje.q1(f, -16777216));
+    public wo9(zo9 zo9Var, Context context, TL_keyboard.PageButton pageButton, int i) {
+        super(context);
+        this.f = zo9Var;
+        this.b = i;
+        int i2 = zo9Var.n;
+        int d = h50.d(32.0f, nm.q.x, nm.M(240.0f));
+        ule uleVar = zo9Var.r;
+        um9 um9Var = new um9(this, (byte) 3);
+        xu9 xu9Var = new xu9(i2, d, uleVar);
+        SpannableStringBuilder l = xu9Var.l(pageButton.text, xu9.Q(16, 13));
+        TL_keyboard.InlineButtonType inlineButtonType = pageButton.type;
+        ut9 ut9Var = new ut9(xu9Var, d, l, pageButton, inlineButtonType, pageButton.style, inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeDisabled, false, false, false, false, Boolean.FALSE, um9Var);
+        this.a = ut9Var;
+        this.e = new yl7(this, i, (byte) 18);
+        ut9Var.e = ut9Var.h();
+        setContentDescription(dw9.l(pageButton.text));
+        setClickable(true);
+        setLongClickable(true);
     }
 
     @Override
-    public final void draw(android.graphics.Canvas r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wo9.draw(android.graphics.Canvas):void");
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.a.k(this);
     }
 
     @Override
-    public final int getOpacity() {
-        return -3;
+    public final void onDetachedFromWindow() {
+        nm.r(this.e);
+        this.a.a.h(this);
+        super.onDetachedFromWindow();
     }
 
     @Override
-    public final void invalidateDrawable(Drawable drawable) {
-        invalidateSelf();
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        canvas.save();
+        int height = getHeight();
+        ut9 ut9Var = this.a;
+        canvas.translate(0.0f, (height - ut9Var.c()) / 2.0f);
+        ut9Var.a(canvas);
+        canvas.restore();
     }
 
     @Override
-    public final boolean isStateful() {
-        return this.a.isStateful();
+    public final void onMeasure(int i, int i2) {
+        ut9 ut9Var = this.a;
+        setMeasuredDimension(ut9Var.e, nm.M(8.0f) + ut9Var.c());
     }
 
     @Override
-    public final void jumpToCurrentState() {
-        this.a.jumpToCurrentState();
-    }
-
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        this.a.setBounds(rect);
-        this.f = true;
-    }
-
-    @Override
-    public final boolean onStateChange(int[] iArr) {
-        return this.a.setState(iArr);
-    }
-
-    @Override
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
-        scheduleSelf(runnable, j);
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
-    }
-
-    @Override
-    public final void setHotspot(float f, float f2) {
-        this.a.setHotspot(f, f2);
-    }
-
-    @Override
-    public final void setHotspotBounds(int i, int i2, int i3, int i4) {
-        this.a.setHotspotBounds(i, i2, i3, i4);
-    }
-
-    @Override
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-        unscheduleSelf(runnable);
+    public final boolean onTouchEvent(android.view.MotionEvent r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wo9.onTouchEvent(android.view.MotionEvent):boolean");
     }
 }

@@ -1,40 +1,38 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class wud extends TLMethod {
-    public int hash;
-    public String lang_code;
+    public long background_emoji_id;
+    public y4c channel;
+    public int color;
+    public int flags;
+    public boolean for_profile;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -2016381538) {
-            if (i != -1815339214) {
-                tLObject = null;
-            } else {
-                tLObject = new TLObject();
-            }
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.countries = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (q8d) TLObject.TLdeserialize("help.CountriesList", tLObject, inputSerializedData, i, z);
+        return y1d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "help.getCountriesList";
+        return "channels.updateColor";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1935116200);
-        outputSerializedData.writeString(this.lang_code);
-        outputSerializedData.writeInt32(this.hash);
+        outputSerializedData.writeInt32(-659933583);
+        int flag = TLObject.setFlag(this.flags, 2, this.for_profile);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.channel.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeInt32(this.color);
+        }
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt64(this.background_emoji_id);
+        }
     }
 }

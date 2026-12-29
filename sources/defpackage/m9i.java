@@ -1,187 +1,47 @@
 package defpackage;
-
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.ServiceConnection;
-import android.os.Handler;
-import android.os.IBinder;
-import android.os.Looper;
-import android.os.Messenger;
-import android.util.Log;
-import android.util.SparseArray;
-import java.util.ArrayDeque;
-import java.util.Iterator;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.TimeUnit;
-public final class m9i implements ServiceConnection {
-    public byte a = 0;
-    public final Messenger b;
-    public uyh c;
-    public final ArrayDeque d;
-    public final SparseArray e;
-    public final iii f;
-
-    public m9i(iii iiiVar) {
-        this.f = iiiVar;
-        Handler handler = new Handler(Looper.getMainLooper(), new h7i(this, (byte) 0));
-        Looper.getMainLooper();
-        this.b = new Messenger(handler);
-        this.d = new ArrayDeque();
-        this.e = new SparseArray();
-    }
-
-    public final synchronized boolean a(edi ediVar) {
-        Throwable th;
-        m9i m9iVar;
-        boolean z;
-        i75 A;
-        iii iiiVar;
-        Context context;
-        try {
-            try {
-                byte b = this.a;
-                try {
-                    if (b != 0) {
-                        if (b != 1) {
-                            if (b != 2) {
-                                return false;
-                            }
-                            this.d.add(ediVar);
-                            ((ScheduledExecutorService) this.f.c).execute(new uoh(this, (byte) 1));
-                            return true;
-                        }
-                        this.d.add(ediVar);
-                        return true;
-                    }
-                    this.d.add(ediVar);
-                    if (this.a == 0) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    dvh.k(z);
-                    if (Log.isLoggable("MessengerIpcClient", 2)) {
-                        Log.v("MessengerIpcClient", "Starting bind to GmsCore");
-                    }
-                    this.a = (byte) 1;
-                    Intent intent = new Intent("com.google.android.c2dm.intent.REGISTER");
-                    intent.setPackage("com.google.android.gms");
-                    try {
-                        A = i75.A();
-                        iiiVar = this.f;
-                        try {
-                            context = (Context) iiiVar.b;
-                            m9iVar = this;
-                        } catch (Throwable th2) {
-                            th = th2;
-                            m9iVar = this;
-                        }
-                    } catch (SecurityException e) {
-                        e = e;
-                        m9iVar = this;
-                    }
-                    try {
-                        try {
-                            if (!A.R(context, context.getClass().getName(), intent, m9iVar, 1)) {
-                                m9iVar.b("Unable to bind to service");
-                            } else {
-                                ((ScheduledExecutorService) iiiVar.c).schedule(new uoh(m9iVar, (byte) 0), 30L, TimeUnit.SECONDS);
-                            }
-                        } catch (SecurityException e2) {
-                            e = e2;
-                            m9iVar.c("Unable to bind to service", e);
-                            return true;
-                        }
-                        return true;
-                    } catch (Throwable th3) {
-                        th = th3;
-                        th = th;
-                        throw th;
-                    }
-                } catch (Throwable th4) {
-                    th = th4;
-                    m9iVar = this;
-                }
-            } catch (Throwable th5) {
-                th = th5;
-                m9iVar = this;
-                th = th;
-                throw th;
-            }
-        } catch (Throwable th6) {
-            th = th6;
+public abstract class m9i {
+    public static void a(int i, int i2) {
+        String a;
+        if (i >= 0 && i < i2) {
+            return;
         }
-    }
-
-    public final synchronized void b(String str) {
-        c(str, null);
-    }
-
-    public final synchronized void c(String str, SecurityException securityException) {
-        if (Log.isLoggable("MessengerIpcClient", 3)) {
-            Log.d("MessengerIpcClient", "Disconnected: ".concat(String.valueOf(str)));
-        }
-        byte b = this.a;
-        if (b != 0) {
-            if (b != 1 && b != 2) {
-                if (b != 3) {
-                    return;
-                }
-                this.a = (byte) 4;
+        if (i >= 0) {
+            if (i2 < 0) {
+                ej6.j(mob.j(i2, "negative size: "));
                 return;
             }
-            if (Log.isLoggable("MessengerIpcClient", 2)) {
-                Log.v("MessengerIpcClient", "Unbinding service");
-            }
-            this.a = (byte) 4;
-            i75.A().Q((Context) this.f.b, this);
-            ?? exc = new Exception(str, securityException);
-            ArrayDeque arrayDeque = this.d;
-            Iterator it = arrayDeque.iterator();
-            while (it.hasNext()) {
-                ((edi) it.next()).c(exc);
-            }
-            arrayDeque.clear();
-            int i = 0;
-            while (true) {
-                SparseArray sparseArray = this.e;
-                if (i < sparseArray.size()) {
-                    ((edi) sparseArray.valueAt(i)).c(exc);
-                    i++;
-                } else {
-                    sparseArray.clear();
-                    return;
-                }
+            a = jai.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+        } else {
+            a = jai.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+        }
+        throw new IndexOutOfBoundsException(a);
+    }
+
+    public static void b(int i, int i2, int i3) {
+        String c;
+        if (i >= 0 && i2 >= i && i2 <= i3) {
+            return;
+        }
+        if (i >= 0 && i <= i3) {
+            if (i2 >= 0 && i2 <= i3) {
+                c = jai.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
+            } else {
+                c = c(i2, i3, "end index");
             }
         } else {
-            throw new IllegalStateException();
+            c = c(i, i3, "start index");
         }
+        throw new IndexOutOfBoundsException(c);
     }
 
-    public final synchronized void d() {
-        if (this.a == 2 && this.d.isEmpty() && this.e.size() == 0) {
-            if (Log.isLoggable("MessengerIpcClient", 2)) {
-                Log.v("MessengerIpcClient", "Finished handling requests, unbinding");
-            }
-            this.a = (byte) 3;
-            i75.A().Q((Context) this.f.b, this);
+    public static String c(int i, int i2, String str) {
+        if (i < 0) {
+            return jai.a("%s (%s) must not be negative", str, Integer.valueOf(i));
         }
-    }
-
-    @Override
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        if (Log.isLoggable("MessengerIpcClient", 2)) {
-            Log.v("MessengerIpcClient", "Service connected");
+        if (i2 >= 0) {
+            return jai.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
         }
-        ((ScheduledExecutorService) this.f.c).execute(new zng(this, iBinder, (byte) 19));
-    }
-
-    @Override
-    public final void onServiceDisconnected(ComponentName componentName) {
-        if (Log.isLoggable("MessengerIpcClient", 2)) {
-            Log.v("MessengerIpcClient", "Service disconnected");
-        }
-        ((ScheduledExecutorService) this.f.c).execute(new uoh(this, (byte) 2));
+        ej6.j(mob.j(i2, "negative size: "));
+        return null;
     }
 }

@@ -9,7 +9,7 @@ import android.view.View;
 import android.view.animation.AccelerateInterpolator;
 import android.view.animation.DecelerateInterpolator;
 import java.util.HashSet;
-public class RadialProgressView extends View implements tie {
+public class RadialProgressView extends View implements rle {
     public float H;
     public float I;
     public int J;
@@ -17,7 +17,7 @@ public class RadialProgressView extends View implements tie {
     public boolean L;
     public float M;
     public boolean N;
-    public final wie O;
+    public final ule O;
     public int P;
     public int Q;
     public long a;
@@ -34,15 +34,15 @@ public class RadialProgressView extends View implements tie {
     public final Paint x;
     public int y;
 
-    public RadialProgressView(Context context, wie wieVar) {
+    public RadialProgressView(Context context, ule uleVar) {
         super(context);
         this.f = new RectF();
         this.N = true;
-        int i = aje.b6;
+        int i = yle.b6;
         this.P = i;
-        this.O = wieVar;
+        this.O = uleVar;
         this.y = nm.M(40.0f);
-        this.r = aje.u0(i, wieVar);
+        this.r = yle.u0(i, uleVar);
         this.s = new DecelerateInterpolator();
         this.w = new AccelerateInterpolator();
         Paint paint = new Paint(1);
@@ -221,7 +221,7 @@ public class RadialProgressView extends View implements tie {
 
     public void setProgressColorKey(int i) {
         this.P = i;
-        setProgressColor(aje.u0(i, this.O));
+        setProgressColor(yle.u0(i, this.O));
         this.Q = this.r;
     }
 
@@ -244,7 +244,7 @@ public class RadialProgressView extends View implements tie {
         if (paint != null) {
             try {
                 if (this.r == this.Q) {
-                    int u0 = aje.u0(this.P, this.O);
+                    int u0 = yle.u0(this.P, this.O);
                     this.Q = u0;
                     if (u0 != this.r) {
                         int alpha = paint.getAlpha();
@@ -257,7 +257,7 @@ public class RadialProgressView extends View implements tie {
                     }
                 }
             } catch (Exception e) {
-                tg4.g(e, true);
+                ug4.g(e, true);
             }
         }
     }

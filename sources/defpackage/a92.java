@@ -1,41 +1,60 @@
 package defpackage;
+public final class a92 implements Runnable {
+    public final byte a;
+    public final i92 b;
 
-import android.text.Editable;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-public final class a92 implements y52, c32 {
-    public final h92 a;
-    public final v22 b;
-
-    public a92(h92 h92Var, v22 v22Var) {
-        this.a = h92Var;
-        this.b = v22Var;
+    public a92(i92 i92Var, byte b) {
+        this.a = b;
+        this.b = i92Var;
     }
 
     @Override
-    public final void c(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
-        v22 v22Var = this.b;
-        if (messageMedia != null && messageMedia.geo != null) {
-            TL_iv.pageBlockMap pageblockmap = new TL_iv.pageBlockMap();
-            pageblockmap.geo = messageMedia.geo;
-            pageblockmap.zoom = 15;
-            pageblockmap.w = 600;
-            pageblockmap.h = 400;
-            h92 h92Var = this.a;
-            h92Var.N.W1(pageblockmap);
-            h92Var.s0(true);
-            v22Var.V(true);
-            return;
+    public final void run() {
+        byte b = this.a;
+        i92 i92Var = this.b;
+        switch (b) {
+            case 0:
+                i92 i92Var2 = this.b;
+                i92Var2.X(true, 2147483646, 0, 0L, false);
+                be7 be7Var = i92Var2.o0;
+                if (be7Var != null) {
+                    be7Var.f(false);
+                    i92Var2.o0 = null;
+                    return;
+                }
+                return;
+            case 1:
+                i92 i92Var3 = this.b;
+                i92Var3.X(false, 0, 0, 0L, false);
+                be7 be7Var2 = i92Var3.o0;
+                if (be7Var2 != null) {
+                    be7Var2.f(true);
+                    i92Var3.o0 = null;
+                    return;
+                }
+                return;
+            case 2:
+                if (!t9f.h(i92Var.M).p()) {
+                    new dv8(i92Var.d.n1, i92Var.getContext(), i92Var.M, 43, true).show();
+                    return;
+                }
+                return;
+            case 3:
+                if (i92Var.d0 && i92Var.f0 == null && i92Var.g0 == 0) {
+                    i92Var.q0();
+                    return;
+                }
+                return;
+            case 4:
+                ks9 ks9Var = i92Var.O;
+                if (ks9Var != null) {
+                    ks9Var.setSendEnabled(i92Var.N.R3());
+                    return;
+                }
+                return;
+            default:
+                i92Var.y0();
+                return;
         }
-        v22Var.V(true);
-    }
-
-    @Override
-    public final void d(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
-        if (!arrayList.isEmpty()) {
-            this.a.N.f2((xa7) arrayList.get(0));
-        }
-        this.b.V(true);
     }
 }

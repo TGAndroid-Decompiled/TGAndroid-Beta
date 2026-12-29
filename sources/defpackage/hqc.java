@@ -1,30 +1,31 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class hqc extends TLObject {
-    public int center_color;
-    public int edge_color;
-    public int text_color;
+import org.telegram.tgnet.Vector;
+public final class hqc extends ypc {
+    public ArrayList<byte[]> file_hash;
+    public String text;
+    public jqc type;
 
     @Override
     public final String getName() {
-        return "starGiftBackground";
+        return "secureValueErrorTranslationFiles";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.center_color = inputSerializedData.readInt32(z);
-        this.edge_color = inputSerializedData.readInt32(z);
-        this.text_color = inputSerializedData.readInt32(z);
+        this.type = jqc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.file_hash = Vector.deserializeByteArray(inputSerializedData, z);
+        this.text = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1342872680);
-        outputSerializedData.writeInt32(this.center_color);
-        outputSerializedData.writeInt32(this.edge_color);
-        outputSerializedData.writeInt32(this.text_color);
+        outputSerializedData.writeInt32(878931416);
+        this.type.serializeToStream(outputSerializedData);
+        Vector.serializeByteArray(outputSerializedData, this.file_hash);
+        outputSerializedData.writeString(this.text);
     }
 }

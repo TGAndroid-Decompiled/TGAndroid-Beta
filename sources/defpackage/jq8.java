@@ -1,210 +1,92 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.TextUtils;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.ui.Components.Switch;
-public final class jq8 extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
-    public final ImageView c;
-    public final Switch d;
-    public boolean e;
-    public boolean f;
-    public final wie h;
+import android.os.Handler;
+public final class jq8 implements e0f {
+    public final w2a a;
+    public final ey3 b = new ey3((byte) 9, false);
+    public final qn7 c = new qn7();
+    public long d = -9223372036854775807L;
+    public final kq8 e;
 
-    public jq8(Context context, wie wieVar) {
-        super(context);
-        int i;
-        int i2;
-        int i3;
-        float f;
-        float f2;
-        int i4;
-        int i5;
-        float f3;
-        float f4;
-        this.h = wieVar;
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        imageView.setFocusable(false);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        if (ki6.a0) {
-            i = 5;
-        } else {
-            i = 3;
-        }
-        addView(imageView, nqh.d(28, 28.0f, i | 48, 18.0f, 16.0f, 18.0f, 9.0f));
-        TextView textView = new TextView(context);
-        this.a = textView;
-        cke.X(textView, aje.A6, wieVar);
-        vs8.x(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        if (ki6.a0) {
-            i2 = 5;
-        } else {
-            i2 = 3;
-        }
-        textView.setGravity(i2 | 16);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        boolean z = ki6.a0;
-        if (z) {
-            i3 = 5;
-        } else {
-            i3 = 3;
-        }
-        int i6 = i3 | 48;
-        if (z) {
-            f = 66.0f;
-        } else {
-            f = 64.0f;
-        }
-        if (z) {
-            f2 = 64.0f;
-        } else {
-            f2 = 66.0f;
-        }
-        addView(textView, nqh.d(-1, -2.0f, i6, f, 8.0f, f2, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        cke.X(textView2, aje.t6, wieVar);
-        textView2.setTextSize(1, 13.0f);
-        if (ki6.a0) {
-            i4 = 5;
-        } else {
-            i4 = 3;
-        }
-        textView2.setGravity(i4);
-        textView2.setLines(0);
-        textView2.setMaxLines(0);
-        textView2.setSingleLine(false);
-        textView2.setEllipsize(null);
-        textView2.setLineSpacing(nm.M(1.66f), 1.0f);
-        boolean z2 = ki6.a0;
-        if (z2) {
-            i5 = 5;
-        } else {
-            i5 = 3;
-        }
-        int i7 = i5 | 48;
-        if (z2) {
-            f3 = 66.0f;
-        } else {
-            f3 = 64.0f;
-        }
-        if (z2) {
-            f4 = 64.0f;
-        } else {
-            f4 = 66.0f;
-        }
-        addView(textView2, nqh.d(-2, -2.0f, i7, f3, 31.0f, f4, 10.0f));
-        Switch r3 = new Switch(context, wieVar);
-        this.d = r3;
-        int i8 = aje.G6;
-        int i9 = aje.H6;
-        int i10 = aje.X5;
-        r3.d(i8, i9, i10, i10);
-        addView(r3, nqh.d(37, 40.0f, (ki6.a0 ? 3 : 5) | 48, 21.0f, 10.0f, 19.0f, 0.0f));
-        r3.setFocusable(false);
-    }
-
-    public final void a(String str, String str2, cs5 cs5Var, int i, boolean z) {
-        boolean o;
-        this.a.setText(str);
-        wie wieVar = this.h;
-        if (wieVar != null) {
-            o = wieVar.a();
-        } else {
-            o = aje.I.o();
-        }
-        rb7 rb7Var = new rb7((byte) 1);
-        rb7Var.b(cs5Var.a, cs5Var.b);
-        rb7Var.b = o;
-        ImageView imageView = this.c;
-        imageView.setBackground(rb7Var);
-        imageView.setImageResource(i);
-        boolean z2 = this.e;
-        Switch r0 = this.d;
-        r0.b(0, z, z2);
-        this.b.setText(str2);
-        r0.setContentDescription(str);
+    public jq8(kq8 kq8Var, cl2 cl2Var) {
+        this.e = kq8Var;
+        this.a = new w2a(cl2Var, null, null);
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        Paint paint;
-        float M;
-        int i;
-        super.dispatchDraw(canvas);
-        if (this.f) {
-            wie wieVar = this.h;
-            if (wieVar != null) {
-                paint = wieVar.c("paintDivider");
+    public final void a(long j, int i, int i2, int i3, d0f d0fVar) {
+        long j2;
+        long j3;
+        this.a.a(j, i, i2, i3, d0fVar);
+        while (this.a.A(false)) {
+            qn7 qn7Var = this.c;
+            qn7Var.clear();
+            if (this.a.F(this.b, qn7Var, 0, false) == -4) {
+                qn7Var.c();
             } else {
-                paint = aje.h0;
+                qn7Var = null;
             }
-            if (paint == null) {
-                paint = aje.h0;
-            }
-            Paint paint2 = paint;
-            if (paint2 != null) {
-                if (ki6.a0) {
-                    M = 0.0f;
-                } else {
-                    M = nm.M(19.0f);
+            if (qn7Var != null) {
+                long j4 = qn7Var.e;
+                on7 a = this.e.c.a(qn7Var);
+                if (a != null) {
+                    m84 m84Var = (m84) a.a[0];
+                    String str = m84Var.a;
+                    String str2 = m84Var.b;
+                    if ("urn:mpeg:dash:event:2012".equals(str) && ("1".equals(str2) || "2".equals(str2) || "3".equals(str2))) {
+                        try {
+                            j3 = lbf.a0(lbf.t(m84Var.e));
+                        } catch (u88 unused) {
+                            j3 = -9223372036854775807L;
+                        }
+                        if (j3 != -9223372036854775807L) {
+                            iq8 iq8Var = new iq8(j4, j3);
+                            Handler handler = this.e.d;
+                            handler.sendMessage(handler.obtainMessage(1, iq8Var));
+                        }
+                    }
                 }
-                float f = M;
-                float measuredHeight = getMeasuredHeight() - 1;
-                int measuredWidth = getMeasuredWidth();
-                if (ki6.a0) {
-                    i = nm.M(19.0f);
-                } else {
-                    i = 0;
-                }
-                canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, paint2);
             }
         }
-    }
-
-    public Switch getCheckBox() {
-        return this.d;
+        w2a w2aVar = this.a;
+        r2a r2aVar = w2aVar.a;
+        synchronized (w2aVar) {
+            int i4 = w2aVar.s;
+            if (i4 == 0) {
+                j2 = -1;
+            } else {
+                j2 = w2aVar.j(i4);
+            }
+        }
+        r2aVar.b(j2);
     }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.Switch");
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.a.getText());
-        TextView textView = this.b;
-        if (textView != null && !TextUtils.isEmpty(textView.getText())) {
-            sb.append("\n");
-            sb.append(textView.getText());
-        }
-        accessibilityNodeInfo.setContentDescription(sb);
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(this.d.h);
+    public final void b(r88 r88Var, int i, int i2) {
+        this.a.b(r88Var, i, 0);
     }
 
-    public void setAnimationsEnabled(boolean z) {
-        this.e = z;
+    @Override
+    public final int c(a93 a93Var, int i, boolean z) {
+        return this.a.c(a93Var, i, z);
     }
 
-    public void setChecked(boolean z) {
-        this.d.b(0, z, true);
+    @Override
+    public final void e(int i, r88 r88Var) {
+        b(r88Var, i, 0);
     }
 
-    public void setDivider(boolean z) {
-        this.f = z;
-        invalidate();
+    @Override
+    public final int f(a93 a93Var, int i, boolean z) {
+        return c(a93Var, i, z);
     }
 
-    public void setValue(CharSequence charSequence) {
-        this.b.setText(charSequence);
+    @Override
+    public final void g(et4 et4Var) {
+        this.a.g(et4Var);
+    }
+
+    @Override
+    public final void d(long j) {
     }
 }

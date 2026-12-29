@@ -1,6 +1,6 @@
 package defpackage;
 public interface mk0 {
-    lk0 a(sd3 sd3Var, long j);
+    lk0 a(td3 td3Var, long j);
 
     void p();
 }

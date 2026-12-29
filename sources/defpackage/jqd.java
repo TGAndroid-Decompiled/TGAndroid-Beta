@@ -4,42 +4,28 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 public final class jqd extends TLMethod {
-    public TLRPC.TL_chatAdminRights admin_rights;
-    public h2c channel;
+    public boolean display_close_button;
     private int flags;
-    public String rank;
-    public b9c user_id;
+    public boolean open_external_browser;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
+        return o7d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "channels.editAdmin";
+        return "account.updateWebBrowserSettings";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(-1701270168);
-        int i = this.flags;
-        if (this.rank != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 1, z);
+        outputSerializedData.writeInt32(-1696627970);
+        int flag = TLObject.setFlag(this.flags, 1, this.open_external_browser);
         this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.channel.serializeToStream(outputSerializedData);
-        this.user_id.serializeToStream(outputSerializedData);
-        this.admin_rights.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.rank);
-        }
+        int flag2 = TLObject.setFlag(flag, 2, this.display_close_button);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
     }
 }

@@ -1,23 +1,17 @@
 package defpackage;
+public final class obh implements s08 {
+    public static final obh a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class obh extends c4 {
-    public static final Parcelable.Creator<obh> CREATOR = new u0h((byte) 14);
-    public final int a;
-    public final tgg b;
-
-    public obh(int i, tgg tggVar) {
-        this.a = i;
-        this.b = tggVar;
+    static {
+        zkg.l(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, new icg(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = wwh.r(parcel, 20293);
-        wwh.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        wwh.k(parcel, 3, this.b, i);
-        wwh.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

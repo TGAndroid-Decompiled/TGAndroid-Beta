@@ -1,40 +1,47 @@
 package defpackage;
+public final class sp7 implements mn7 {
+    public final int a;
 
-import java.util.Collection;
-import java.util.List;
-import java.util.Map;
-import java.util.NavigableMap;
-import java.util.Set;
-import java.util.SortedMap;
-public final class sp7 extends z2 {
-    public transient rp7 h;
-
-    @Override
-    public final Map d() {
-        Map map = this.e;
-        if (map instanceof NavigableMap) {
-            return new g3(this, (NavigableMap) map);
+    public sp7(int i) {
+        boolean z;
+        if (i != 0 && i != 90 && i != 180 && i != 270) {
+            z = false;
+        } else {
+            z = true;
         }
-        if (map instanceof SortedMap) {
-            return new j3(this, (SortedMap) map);
-        }
-        return new e3(this, map, (byte) 0);
+        wyh.e("Unsupported orientation", z);
+        this.a = i;
     }
 
     @Override
-    public final Set f() {
-        Map map = this.e;
-        if (map instanceof NavigableMap) {
-            return new h3(this, (NavigableMap) map);
-        }
-        if (map instanceof SortedMap) {
-            return new k3(this, (SortedMap) map);
-        }
-        return new f3(this, map);
+    public final et4 a() {
+        return null;
     }
 
     @Override
-    public final Collection m() {
-        return (List) this.h.get();
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if ((obj instanceof sp7) && this.a == ((sp7) obj).a) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return 527 + this.a;
+    }
+
+    public final String toString() {
+        return "Orientation= " + this.a;
+    }
+
+    @Override
+    public final void b(a17 a17Var) {
     }
 }

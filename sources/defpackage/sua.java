@@ -1,50 +1,19 @@
 package defpackage;
-public final class sua extends pv5 {
-    public final transient Object d;
 
-    public sua(Object obj) {
-        obj.getClass();
-        this.d = obj;
+import org.telegram.tgnet.RequestDelegate;
+public final class sua implements RequestDelegate {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+
+    public sua(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final dv5 c() {
-        return dv5.u(this.d);
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        return this.d.equals(obj);
-    }
-
-    @Override
-    public final int g(int i, Object[] objArr) {
-        objArr[i] = this.d;
-        return i + 1;
-    }
-
-    @Override
-    public final int hashCode() {
-        return this.d.hashCode();
-    }
-
-    @Override
-    public final boolean m() {
-        return false;
-    }
-
-    @Override
-    public final b5f iterator() {
-        return new t16(this.d);
-    }
-
-    @Override
-    public final int size() {
-        return 1;
-    }
-
-    @Override
-    public final String toString() {
-        return "[" + this.d.toString() + ']';
+    public final void run(org.telegram.tgnet.TLObject r14, org.telegram.tgnet.TLRPC.TL_error r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sua.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
     }
 }

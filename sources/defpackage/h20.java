@@ -33,22 +33,22 @@ public abstract class h20 {
             randomAccessFile.close();
             BufferedInputStream bufferedInputStream = new BufferedInputStream(new FileInputStream(file));
             if (bArr[4] == 102 && bArr[5] == 116 && bArr[6] == 121 && bArr[7] == 112) {
-                return new jp6(bufferedInputStream);
+                return new eq6(bufferedInputStream);
             }
             if (bArr[0] == 102 && bArr[1] == 76 && bArr[2] == 97 && bArr[3] == 99) {
-                c38 c38Var = new c38(file);
-                if (!c38Var.s) {
-                    return c38Var;
+                t48 t48Var = new t48(file);
+                if (!t48Var.s) {
+                    return t48Var;
                 }
                 return null;
             } else if (!file.getAbsolutePath().endsWith("mp3") && (((b = bArr[0]) != 73 || bArr[1] != 68 || bArr[2] != 51) && (b != 84 || bArr[1] != 65 || bArr[2] != 71))) {
-                c38 c38Var2 = new c38(file);
-                if (!c38Var2.s) {
-                    return c38Var2;
+                t48 t48Var2 = new t48(file);
+                if (!t48Var2.s) {
+                    return t48Var2;
                 }
                 return null;
             } else {
-                return new tp6(bufferedInputStream, file.length());
+                return new oq6(bufferedInputStream, file.length());
             }
         } catch (Exception unused) {
             return null;

@@ -1,51 +1,46 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class lwe extends c3f {
-    public static final int b = 0;
+import android.content.SharedPreferences;
+public final class lwe implements Runnable {
+    public final byte a;
+    public final wwe b;
 
-    static {
-        c3f.h(new c3f());
+    public lwe(wwe wweVar, byte b) {
+        this.a = b;
+        this.b = wweVar;
     }
 
     @Override
-    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
-        boolean z2;
-        mwe mweVar = (mwe) view;
-        boolean z3 = false;
-        if (d3fVar.s) {
-            mweVar.e();
-        } else {
-            Object obj = d3fVar.H;
-            if (obj == null) {
-                if (d3fVar.C == -2) {
-                    mweVar.b(d3fVar.r, d3fVar.e);
-                } else {
-                    if ((d3fVar.z & 1) != 0) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
+    public final void run() {
+        byte b = this.a;
+        wwe wweVar = this.b;
+        switch (b) {
+            case 0:
+                ex7 f = ex7.f(wweVar.currentAccount);
+                int i = mk7.A5;
+                f.k(2, 512);
+                return;
+            default:
+                wweVar.a.b();
+                wweVar.b.b();
+                wweVar.d.clear();
+                SharedPreferences.Editor edit = wweVar.getUserConfig().j().edit();
+                for (String str : wweVar.getUserConfig().j().getAll().keySet()) {
+                    if (str.startsWith("topics_load_offset_message_id_")) {
+                        edit.remove(str);
                     }
-                    mweVar.c(z2, d3fVar.r, d3fVar.e);
+                    if (str.startsWith("topics_load_offset_date_")) {
+                        edit.remove(str);
+                    }
+                    if (str.startsWith("topics_load_offset_topic_id_")) {
+                        edit.remove(str);
+                    }
+                    if (str.startsWith("topics_end_reached_")) {
+                        edit.remove(str);
+                    }
                 }
-            } else if (obj instanceof TLRPC.TL_forumTopic) {
-                if (!d3fVar.J) {
-                    mweVar.f((TLRPC.TL_forumTopic) obj, d3fVar.e);
-                } else {
-                    mweVar.a(d3fVar.y, (TLRPC.TL_forumTopic) obj, d3fVar.e);
-                }
-            }
+                edit.apply();
+                return;
         }
-        if (t4fVar != null && t4fVar.n3 && mweVar.I) {
-            z3 = true;
-        }
-        mweVar.setReorder(z3);
-    }
-
-    @Override
-    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
-        return new mwe(i, wieVar, context);
     }
 }

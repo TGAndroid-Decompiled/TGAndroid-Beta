@@ -1,68 +1,34 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-public final class t98 extends FrameLayout {
-    public TextView a;
-    public TextView b;
-    public ImageView c;
-    public boolean d;
+import org.telegram.ui.LaunchActivity;
+public final class t98 extends r98 {
+    public final u98 n0;
 
-    public final void a(String str, boolean z) {
-        this.a.setText(str);
-        this.b.setText("");
-        this.d = z;
-        setWillNotDraw(!z);
+    public t98(u98 u98Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.n0 = u98Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        if (this.d) {
-            if (ki6.a0) {
-                M = 0.0f;
-            } else {
-                M = nm.M(20.0f);
-            }
-            float f = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (ki6.a0) {
-                i = nm.M(20.0f);
-            } else {
-                i = 0;
-            }
-            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, aje.h0);
+    public final void h(float f) {
+        LaunchActivity launchActivity = LaunchActivity.N1;
+        if (launchActivity == null) {
+            return;
         }
+        vu3 vu3Var = launchActivity.B0;
+        vu3Var.setScaleX(nm.V1(1.0f, 1.25f, f));
+        vu3Var.setScaleY(nm.V1(1.0f, 1.25f, f));
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(64.0f) + (this.d ? 1 : 0), 1073741824));
-    }
-
-    public void setChecked(boolean z) {
-        int i;
-        ImageView imageView = this.c;
-        if (z) {
-            i = 0;
-        } else {
-            i = 4;
+    public final void j() {
+        u98.a(this.n0);
+        LaunchActivity launchActivity = LaunchActivity.N1;
+        if (launchActivity == null) {
+            return;
         }
-        imageView.setVisibility(i);
-    }
-
-    public void setNeedDivider(boolean z) {
-        this.d = z;
-        setWillNotDraw(!z);
-        invalidate();
-    }
-
-    public void setValue(CharSequence charSequence) {
-        this.b.setText(charSequence);
+        vu3 vu3Var = launchActivity.B0;
+        vu3Var.setScaleX(1.0f);
+        vu3Var.setScaleY(1.0f);
     }
 }

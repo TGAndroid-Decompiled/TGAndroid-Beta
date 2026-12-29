@@ -1,19 +1,12 @@
 package defpackage;
+public final class nwa {
+    public static final nwa b;
+    public final lj2 a = new lj2((byte) 1);
 
-import android.media.Spatializer;
-import android.media.Spatializer$OnSpatializerStateChangedListener;
-public final class nwa implements Spatializer$OnSpatializerStateChangedListener {
-    public final Runnable a;
-
-    public nwa(Runnable runnable) {
-        this.a = runnable;
-    }
-
-    public final void onSpatializerAvailableChanged(Spatializer spatializer, boolean z) {
-        this.a.run();
-    }
-
-    public final void onSpatializerEnabledChanged(Spatializer spatializer, boolean z) {
-        this.a.run();
+    static {
+        nwa nwaVar = new nwa();
+        synchronized (nwa.class) {
+            b = nwaVar;
+        }
     }
 }

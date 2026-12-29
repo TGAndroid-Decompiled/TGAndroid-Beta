@@ -1,26 +1,46 @@
 package defpackage;
+public final class i56 implements s78 {
+    public final byte a;
+    public final pje b;
+    public final float c;
 
-import android.content.Context;
-public final class i56 extends v04 {
-    public final t56 C1;
-
-    public i56(t56 t56Var, Context context, u46 u46Var) {
-        super(u46Var, context, false, false);
-        this.C1 = t56Var;
+    public i56(pje pjeVar, float f, byte b) {
+        this.a = b;
+        this.b = pjeVar;
+        this.c = f;
     }
 
     @Override
-    public final boolean A0(Integer num) {
-        if (num.intValue() == 6) {
-            vd1 vd1Var = this.C1.E1;
-            if (vd1Var != null && vd1Var.c()) {
-                return true;
-            }
-            return false;
-        } else if (num.intValue() == 2) {
-            return true;
-        } else {
-            return false;
+    public final void I0(float f) {
+        byte b = this.a;
+        float f2 = this.c;
+        pje pjeVar = this.b;
+        switch (b) {
+            case 0:
+                pjeVar.E0 = true;
+                pjeVar.setBaseFontSize((int) (f2 * f));
+                return;
+            default:
+                pjeVar.E0 = true;
+                pjeVar.setBaseFontSize((int) (f2 * f));
+                return;
         }
+    }
+
+    @Override
+    public final float get() {
+        float baseFontSize;
+        float f;
+        switch (this.a) {
+            case 0:
+                baseFontSize = this.b.getBaseFontSize();
+                f = this.c;
+                break;
+            default:
+                baseFontSize = this.b.getBaseFontSize();
+                f = this.c;
+                break;
+        }
+        return baseFontSize / f;
     }
 }

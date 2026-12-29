@@ -1,127 +1,131 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class lg1 extends FrameLayout {
-    public static final int f = 0;
-    public final kd6 a;
-    public final kg1 b;
-    public Integer c;
-    public ValueAnimator d;
-    public final mg1 e;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.TextView;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.Components.UndoView;
+public final class lg1 extends od6 {
+    public final byte P;
+    public final Object Q;
 
-    public lg1(mg1 mg1Var, Activity activity) {
-        super(activity);
-        int i;
-        this.e = mg1Var;
-        mg1Var.J = this;
-        setPadding(nm.M(18.0f), nm.M(10.0f), nm.M(18.0f), nm.M(17.0f));
-        setClipChildren(false);
-        kd6 kd6Var = new kd6(activity, null);
-        this.a = kd6Var;
-        kd6Var.setTextSize(1, 15.0f);
-        int i2 = aje.z6;
-        cke.X(kd6Var, i2, null);
-        if (ki6.a0) {
-            i = 5;
-        } else {
-            i = 3;
-        }
-        kd6Var.setGravity(i);
-        int i3 = aje.D6;
-        cke.G(kd6Var, i3, null);
-        int i4 = aje.E6;
-        cke.C(kd6Var, i4, null);
-        kd6Var.setPadding(nm.M(3.0f), 0, nm.M(3.0f), 0);
-        kg1 kg1Var = new kg1((byte) 0, activity, this);
-        mg1Var.K = kg1Var;
-        this.b = kg1Var;
-        kg1Var.setTextSize(1, 15.0f);
-        cke.X(kg1Var, i2, null);
-        kg1Var.setGravity(ki6.a0 ? 5 : 3);
-        cke.G(kg1Var, i3, null);
-        cke.C(kg1Var, i4, null);
-        kg1Var.setPadding(nm.M(3.0f), 0, nm.M(3.0f), 0);
-        addView(kd6Var, nqh.e(-1, -2, 48));
-        addView(kg1Var, nqh.e(-1, -2, 48));
-        if (mg1Var.y != 0) {
-            String M0 = ki6.M0(2131752881, null);
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M0);
-            int indexOf = M0.indexOf(42);
-            int lastIndexOf = M0.lastIndexOf(42);
-            if (indexOf != -1 && lastIndexOf != -1 && indexOf != lastIndexOf) {
-                spannableStringBuilder.replace(lastIndexOf, lastIndexOf + 1, (CharSequence) "");
-                spannableStringBuilder.replace(indexOf, indexOf + 1, (CharSequence) "");
-                spannableStringBuilder.setSpan(new h3f("https://fragment.com", (she) null), indexOf, lastIndexOf - 1, 33);
-            }
-            kd6Var.setText(spannableStringBuilder);
-            return;
-        }
-        kd6Var.setText(nm.X2(ki6.M0(2131743109, null)));
-    }
-
-    public final void a() {
-        int intValue;
-        int i;
-        float f2;
-        kg1 kg1Var = this.b;
-        if (kg1Var.getVisibility() == 0) {
-            kg1Var.measure(View.MeasureSpec.makeMeasureSpec((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight(), 1073741824), -2137483649);
-        }
-        ValueAnimator valueAnimator = this.d;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        Integer num = this.c;
-        if (num == null) {
-            intValue = getMeasuredHeight();
-        } else {
-            intValue = num.intValue();
-        }
-        final int i2 = intValue;
-        int M = nm.M(27.0f);
-        kd6 kd6Var = this.a;
-        int height = kd6Var.getHeight() + M;
-        if (kg1Var.getVisibility() == 0 && !TextUtils.isEmpty(kg1Var.getText())) {
-            i = nm.M(8.0f) + kg1Var.getMeasuredHeight();
-        } else {
-            i = 0;
-        }
-        final int i3 = height + i;
-        final float translationY = kd6Var.getTranslationY();
-        if (kg1Var.getVisibility() == 0 && !TextUtils.isEmpty(kg1Var.getText())) {
-            f2 = nm.M(8.0f) + kg1Var.getMeasuredHeight();
-        } else {
-            f2 = 0.0f;
-        }
-        final float f3 = f2;
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.d = ofFloat;
-        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
-            @Override
-            public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                float floatValue = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                lg1 lg1Var = lg1.this;
-                lg1Var.a.setTranslationY(nm.V1(translationY, f3, floatValue));
-                lg1Var.c = Integer.valueOf(nm.Y1(floatValue, i2, i3));
-                lg1Var.requestLayout();
-            }
-        });
-        this.d.setDuration(200L);
-        this.d.setInterpolator(h63.h);
-        this.d.start();
+    public lg1(byte b, Context context, Object obj) {
+        super(context, null);
+        this.P = b;
+        this.Q = obj;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        Integer num = this.c;
-        if (num != null) {
-            i2 = View.MeasureSpec.makeMeasureSpec(num.intValue(), 1073741824);
+    public final int a() {
+        switch (this.P) {
+            case 4:
+                return ((UndoView) this.Q).a;
+            default:
+                return super.a();
         }
-        super.onMeasure(i, i2);
+    }
+
+    @Override
+    public final int c() {
+        switch (this.P) {
+            case 3:
+                Integer num = ((fje) this.Q).d;
+                if (num != null) {
+                    return num.intValue();
+                }
+                return super.c();
+            default:
+                return super.c();
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        byte b = this.P;
+        Object obj = this.Q;
+        switch (b) {
+            case 2:
+                super.onDraw(canvas);
+                ((oi2) obj).f();
+                return;
+            case 3:
+                fje fjeVar = (fje) obj;
+                fjeVar.b();
+                super.onDraw(canvas);
+                fjeVar.a();
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
+        }
+    }
+
+    @Override
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        String str;
+        byte b = this.P;
+        Object obj = this.Q;
+        int i = 0;
+        switch (b) {
+            case 0:
+                if (charSequence != 0) {
+                    charSequence = nm.X2(charSequence.toString());
+                    int indexOf = charSequence.toString().indexOf(10);
+                    if (indexOf >= 0) {
+                        charSequence.replace(indexOf, indexOf + 1, " ");
+                        charSequence.setSpan(new bt4(yle.j7, ((mg1) obj).e.getResourceProvider()), 0, indexOf, 33);
+                    }
+                    s6f[] s6fVarArr = (s6f[]) charSequence.getSpans(0, charSequence.length(), s6f.class);
+                    while (i < s6fVarArr.length) {
+                        charSequence.setSpan(new s41(this, (byte) 1), charSequence.getSpanStart(s6fVarArr[i]), charSequence.getSpanEnd(s6fVarArr[i]), 33);
+                        charSequence.removeSpan(s6fVarArr[i]);
+                        i++;
+                    }
+                }
+                super.setText(charSequence, bufferType);
+                return;
+            case 1:
+                vj1 vj1Var = (vj1) obj;
+                if (charSequence != 0) {
+                    charSequence = nm.X2(charSequence.toString());
+                    int indexOf2 = charSequence.toString().indexOf(10);
+                    if (indexOf2 >= 0) {
+                        charSequence.replace(indexOf2, indexOf2 + 1, " ");
+                        charSequence.setSpan(new bt4(yle.j7, vj1Var.getResourceProvider()), 0, indexOf2, 33);
+                    }
+                    s6f[] s6fVarArr2 = (s6f[]) charSequence.getSpans(0, charSequence.length(), s6f.class);
+                    EditTextBoldCursor editTextBoldCursor = vj1Var.x;
+                    if (editTextBoldCursor != null && editTextBoldCursor.getText() != null) {
+                        str = vj1Var.x.getText().toString();
+                    } else {
+                        str = "";
+                    }
+                    while (i < s6fVarArr2.length) {
+                        charSequence.setSpan(new q1((Object) this, str, (byte) 2), charSequence.getSpanStart(s6fVarArr2[i]), charSequence.getSpanEnd(s6fVarArr2[i]), 33);
+                        charSequence.removeSpan(s6fVarArr2[i]);
+                        i++;
+                    }
+                }
+                super.setText(charSequence, bufferType);
+                return;
+            case 2:
+                super.setText(oz3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                return;
+            default:
+                super.setText(charSequence, bufferType);
+                return;
+        }
+    }
+
+    public lg1(fje fjeVar, Context context, ld6 ld6Var, ule uleVar) {
+        super(context, ld6Var, uleVar);
+        this.P = (byte) 3;
+        this.Q = fjeVar;
+    }
+
+    public lg1(UndoView undoView, Context context, ule uleVar) {
+        super(context, uleVar);
+        this.P = (byte) 4;
+        this.Q = undoView;
     }
 }

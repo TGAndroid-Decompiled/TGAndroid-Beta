@@ -1,4 +1,25 @@
 package defpackage;
-public abstract class v0a {
-    public static final mp a = new mp("SafetyNet.API", new ry5((byte) 21), new Object());
+
+import android.view.Surface;
+public final class v0a implements o1a {
+    public final d1a a;
+
+    public v0a(d1a d1aVar) {
+        this.a = d1aVar;
+    }
+
+    @Override
+    public final void a(int i, int i2) {
+        nm.h3(new su(this, i / i2, (byte) 5));
+    }
+
+    @Override
+    public final boolean b() {
+        return true;
+    }
+
+    @Override
+    public final Surface getSurface() {
+        return this.a.u0;
+    }
 }

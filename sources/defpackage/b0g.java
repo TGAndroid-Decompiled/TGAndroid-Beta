@@ -1,36 +1,21 @@
 package defpackage;
 
-import android.view.View;
-import android.view.WindowInsets;
-public class b0g extends a0g {
-    public static final g0g r;
-
-    static {
-        WindowInsets windowInsets;
-        windowInsets = WindowInsets.CONSUMED;
-        r = g0g.h(null, windowInsets);
-    }
-
-    public b0g(g0g g0gVar, WindowInsets windowInsets) {
-        super(g0gVar, windowInsets);
+import j$.util.function.IntUnaryOperator$CC;
+import java.util.function.IntUnaryOperator;
+public final class b0g implements IntUnaryOperator {
+    public final IntUnaryOperator andThen(IntUnaryOperator intUnaryOperator) {
+        return IntUnaryOperator$CC.$default$andThen(this, intUnaryOperator);
     }
 
     @Override
-    public dx5 f(int i) {
-        return dx5.c(this.c.getInsets(e0g.a(i)));
+    public final int applyAsInt(int i) {
+        if (i >= 16777215) {
+            return 1;
+        }
+        return i + 1;
     }
 
-    @Override
-    public dx5 g(int i) {
-        return dx5.c(this.c.getInsetsIgnoringVisibility(e0g.a(i)));
-    }
-
-    @Override
-    public boolean p(int i) {
-        return this.c.isVisible(e0g.a(i));
-    }
-
-    @Override
-    public final void d(View view) {
+    public final IntUnaryOperator compose(IntUnaryOperator intUnaryOperator) {
+        return IntUnaryOperator$CC.$default$compose(this, intUnaryOperator);
     }
 }

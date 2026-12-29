@@ -3,7 +3,7 @@ package defpackage;
 import android.os.Bundle;
 import android.view.View;
 import java.io.Serializable;
-public final class af0 implements b8f, re {
+public final class af0 implements sbf, re {
     public final byte a;
     public final cf0 b;
 
@@ -14,31 +14,31 @@ public final class af0 implements b8f, re {
 
     @Override
     public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        d3f d3fVar = (d3f) obj;
+        v6f v6fVar = (v6f) obj;
         final View view = (View) obj2;
         Integer num = (Integer) number;
         Float f = (Float) serializable;
         Float f2 = (Float) serializable2;
         final cf0 cf0Var = this.b;
-        if (!cf0Var.c.h(d3fVar)) {
-            int i = d3fVar.d;
-            if (i != 2 && d3fVar.a != 17) {
+        if (!cf0Var.c.h(v6fVar)) {
+            int i = v6fVar.d;
+            if (i != 2 && v6fVar.a != 17) {
                 if (i == 1) {
                     cf0Var.r = !cf0Var.r;
                     cf0Var.b.j3.O(true);
                     cf0Var.h0(true);
                     return;
                 } else if (i == 6) {
-                    k61 k61Var = cf0Var.c;
+                    l61 l61Var = cf0Var.c;
                     cf0Var.s = true;
-                    k61Var.h = true;
+                    l61Var.h = true;
                     cf0Var.b.j3.O(true);
                     cf0Var.h0(true);
                     return;
                 } else if (i == 7) {
-                    k61 k61Var2 = cf0Var.c;
+                    l61 l61Var2 = cf0Var.c;
                     cf0Var.s = false;
-                    k61Var2.h = false;
+                    l61Var2.h = false;
                     cf0Var.b.j3.O(true);
                     cf0Var.h0(true);
                     return;
@@ -58,7 +58,7 @@ public final class af0 implements b8f, re {
                     cf0Var.h0(true);
                     return;
                 } else if (i == 8) {
-                    qk.x(cf0Var.getParentActivity(), ki6.M0(2131752766, null), ki6.M0(2131752768, null), cf0Var.I, new ok() {
+                    qk.x(cf0Var.getParentActivity(), fj6.M0(2131752766, null), fj6.M0(2131752768, null), cf0Var.I, new ok() {
                         @Override
                         public final void C(int i2, int i3, boolean z) {
                             byte b = r3;
@@ -67,12 +67,12 @@ public final class af0 implements b8f, re {
                             switch (b) {
                                 case 0:
                                     cf0Var2.I = i2;
-                                    ((tfe) view2).w(ki6.Q(i2), true);
+                                    ((pie) view2).w(fj6.Q(i2), true);
                                     cf0Var2.h0(true);
                                     return;
                                 default:
                                     cf0Var2.J = i2;
-                                    ((tfe) view2).w(ki6.Q(i2), true);
+                                    ((pie) view2).w(fj6.Q(i2), true);
                                     cf0Var2.h0(true);
                                     return;
                             }
@@ -80,7 +80,7 @@ public final class af0 implements b8f, re {
                     });
                     return;
                 } else if (i == 9) {
-                    qk.x(cf0Var.getParentActivity(), ki6.M0(2131752769, null), ki6.M0(2131752768, null), cf0Var.J, new ok() {
+                    qk.x(cf0Var.getParentActivity(), fj6.M0(2131752769, null), fj6.M0(2131752768, null), cf0Var.J, new ok() {
                         @Override
                         public final void C(int i2, int i3, boolean z) {
                             byte b = r3;
@@ -89,12 +89,12 @@ public final class af0 implements b8f, re {
                             switch (b) {
                                 case 0:
                                     cf0Var2.I = i2;
-                                    ((tfe) view2).w(ki6.Q(i2), true);
+                                    ((pie) view2).w(fj6.Q(i2), true);
                                     cf0Var2.h0(true);
                                     return;
                                 default:
                                     cf0Var2.J = i2;
-                                    ((tfe) view2).w(ki6.Q(i2), true);
+                                    ((pie) view2).w(fj6.Q(i2), true);
                                     cf0Var2.h0(true);
                                     return;
                             }
@@ -104,7 +104,7 @@ public final class af0 implements b8f, re {
                 } else if (i == 10) {
                     boolean z = !cf0Var.w;
                     cf0Var.w = z;
-                    ((xfe) view).setChecked(z);
+                    ((tie) view).setChecked(z);
                     cf0Var.h0(true);
                     return;
                 } else {

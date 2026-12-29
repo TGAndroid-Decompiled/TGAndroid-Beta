@@ -2,22 +2,34 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class glc extends flc {
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public class glc extends flc {
+    public static final int constructor = -1707742823;
+
     @Override
-    public final String getName() {
-        return "recentMeUrlChat";
+    public String getName() {
+        return "peerStories";
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.url = inputSerializedData.readString(z);
-        this.chat_id = inputSerializedData.readInt64(z);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.peer = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.max_read_id = inputSerializedData.readInt32(z);
+        }
+        this.stories = Vector.deserialize(inputSerializedData, new rfe((byte) 18), z);
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1294306862);
-        outputSerializedData.writeString(this.url);
-        outputSerializedData.writeInt64(this.chat_id);
+    public void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1707742823);
+        outputSerializedData.writeInt32(this.flags);
+        this.peer.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.max_read_id);
+        }
+        Vector.serialize(outputSerializedData, this.stories);
     }
 }

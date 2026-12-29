@@ -11,7 +11,7 @@ import android.view.animation.OvershootInterpolator;
 import org.telegram.tgnet.TLRPC;
 public class an extends Drawable implements kn {
     public boolean H;
-    public d8b I;
+    public w9b I;
     public Integer J;
     public int K;
     public PorterDuffColorFilter L;
@@ -26,7 +26,7 @@ public class an extends Drawable implements kn {
     public final sn e;
     public final Drawable[] f;
     public View h;
-    public v9a n;
+    public qba n;
     public final boolean r;
     public final int s;
     public int w;
@@ -36,10 +36,10 @@ public class an extends Drawable implements kn {
     public an(int i, int i2, View view, boolean z) {
         this.a = false;
         this.c = new OvershootInterpolator(2.0f);
-        h63 h63Var = h63.g;
-        sn snVar = new sn(300L, (View) null, h63Var);
+        i63 i63Var = i63.g;
+        sn snVar = new sn(300L, (View) null, i63Var);
         this.d = snVar;
-        sn snVar2 = new sn(300L, (View) null, h63Var);
+        sn snVar2 = new sn(300L, (View) null, i63Var);
         this.e = snVar2;
         this.f = new Drawable[2];
         this.w = 255;
@@ -109,21 +109,21 @@ public class an extends Drawable implements kn {
         int i = (e > 0.0f ? 1 : (e == 0.0f ? 0 : -1));
         b1 b1Var = this.P;
         if (i > 0) {
-            d8b d8bVar = this.I;
-            d8bVar.c.set(rect);
-            d8bVar.e();
+            w9b w9bVar = this.I;
+            w9bVar.c.set(rect);
+            w9bVar.e();
             this.I.d();
-            d8b d8bVar2 = this.I;
+            w9b w9bVar2 = this.I;
             Integer num = this.J;
             if (num == null) {
                 intValue = -1;
             } else {
                 intValue = num.intValue();
             }
-            d8bVar2.a(canvas, aje.q1(e, intValue));
-            dj2.e().a(15, b1Var);
+            w9bVar2.a(canvas, yle.q1(e, intValue));
+            ej2.e().a(15, b1Var);
         } else {
-            dj2.e().h(b1Var);
+            ej2.e().h(b1Var);
         }
         Drawable[] drawableArr = this.f;
         Drawable drawable = drawableArr[1];
@@ -306,7 +306,7 @@ public class an extends Drawable implements kn {
                 if (num != null) {
                     i3 = num.intValue();
                 } else {
-                    i3 = b6f.w0;
+                    i3 = t9f.w0;
                 }
                 cn l = cn.l(i3, i, document);
                 drawableArr[0] = l;
@@ -327,7 +327,7 @@ public class an extends Drawable implements kn {
                 if (num2 != null) {
                     i2 = num2.intValue();
                 } else {
-                    i2 = b6f.w0;
+                    i2 = t9f.w0;
                 }
                 drawableArr[0] = cn.l(i2, i, document);
             } else {
@@ -358,9 +358,9 @@ public class an extends Drawable implements kn {
                 this.h.invalidate();
             }
         }
-        v9a v9aVar = this.n;
-        if (v9aVar != null) {
-            v9aVar.invalidate();
+        qba qbaVar = this.n;
+        if (qbaVar != null) {
+            qbaVar.invalidate();
         }
         invalidateSelf();
     }
@@ -389,7 +389,7 @@ public class an extends Drawable implements kn {
             if (num != null) {
                 i2 = num.intValue();
             } else {
-                i2 = b6f.w0;
+                i2 = t9f.w0;
             }
             cn m = cn.m(i2, j, null, b);
             drawableArr[0] = m;
@@ -406,7 +406,7 @@ public class an extends Drawable implements kn {
             if (num2 != null) {
                 i = num2.intValue();
             } else {
-                i = b6f.w0;
+                i = t9f.w0;
             }
             drawableArr[0] = cn.m(i, j, null, b);
             if (z2) {
@@ -458,19 +458,19 @@ public class an extends Drawable implements kn {
         }
         if (z2) {
             if (this.I == null) {
-                this.I = new d8b(1, 8);
+                this.I = new w9b(1, 8);
             }
             this.H = z;
             invalidate();
             return;
         }
         this.H = z;
-        d8b d8bVar = this.I;
+        w9b w9bVar = this.I;
         if (z) {
-            if (d8bVar == null) {
-                this.I = new d8b(1, 8);
+            if (w9bVar == null) {
+                this.I = new w9b(1, 8);
             }
-        } else if (d8bVar != null) {
+        } else if (w9bVar != null) {
             this.I = null;
         }
         this.e.g(z, true);

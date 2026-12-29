@@ -160,7 +160,7 @@ public class TL_wallet {
         public int flags;
         public long monthly_profit;
         public long staked_balance;
-        public ArrayList<zid> stickers = new ArrayList<>();
+        public ArrayList<tld> stickers = new ArrayList<>();
 
         public static card TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
             TLObject card_layer239Var;
@@ -189,7 +189,7 @@ public class TL_wallet {
             int readInt32 = inputSerializedData.readInt32(z);
             this.flags = readInt32;
             if (TLObject.hasFlag(readInt32, 1)) {
-                this.stickers = Vector.deserialize(inputSerializedData, new vce((byte) 23), z);
+                this.stickers = Vector.deserialize(inputSerializedData, new rfe((byte) 22), z);
             }
             if (TLObject.hasFlag(this.flags, 2)) {
                 this.bg_nft_item = nftItem.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -209,7 +209,7 @@ public class TL_wallet {
             boolean z;
             outputSerializedData.writeInt32(545746145);
             int i = this.flags;
-            ArrayList<zid> arrayList = this.stickers;
+            ArrayList<tld> arrayList = this.stickers;
             boolean z2 = false;
             if (arrayList != null && !arrayList.isEmpty()) {
                 z = true;
@@ -274,7 +274,7 @@ public class TL_wallet {
             int readInt32 = inputSerializedData.readInt32(z) & (-13);
             this.flags = readInt32;
             if (TLObject.hasFlag(readInt32, 1)) {
-                this.stickers = Vector.deserialize(inputSerializedData, new vce((byte) 23), z);
+                this.stickers = Vector.deserialize(inputSerializedData, new rfe((byte) 22), z);
             }
             if (TLObject.hasFlag(this.flags, 2)) {
                 this.bg_nft_item = nftItem.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -288,7 +288,7 @@ public class TL_wallet {
             boolean z;
             outputSerializedData.writeInt32(-1898953807);
             int i = this.flags;
-            ArrayList<zid> arrayList = this.stickers;
+            ArrayList<tld> arrayList = this.stickers;
             boolean z2 = false;
             if (arrayList != null && !arrayList.isEmpty()) {
                 z = true;
@@ -343,16 +343,16 @@ public class TL_wallet {
     public static class nftItem extends TLObject {
         public static final int constructor = 389937907;
         public String address;
-        public ArrayList<djd> attributes = new ArrayList<>();
+        public ArrayList<xld> attributes = new ArrayList<>();
         public String collection_address;
-        public f2d content_url;
+        public z4d content_url;
         public String description;
-        public vxb extra;
+        public d0c extra;
         public TL_stars.StarGift gift;
-        public f2d image;
-        public f2d image_small;
+        public z4d image;
+        public z4d image_small;
         public String index;
-        public f2d lottie;
+        public z4d lottie;
         public String name;
         public String owner_address;
 
@@ -369,10 +369,10 @@ public class TL_wallet {
         public boolean isGift() {
             String str;
             String str2;
-            f2d f2dVar = this.content_url;
-            if (f2dVar == null || (str2 = f2dVar.url) == null || !str2.startsWith("https://nft.fragment.com/gift/")) {
-                f2d f2dVar2 = this.image;
-                if (f2dVar2 != null && (str = f2dVar2.url) != null && str.startsWith("https://nft.fragment.com/gift/")) {
+            z4d z4dVar = this.content_url;
+            if (z4dVar == null || (str2 = z4dVar.url) == null || !str2.startsWith("https://nft.fragment.com/gift/")) {
+                z4d z4dVar2 = this.image;
+                if (z4dVar2 != null && (str = z4dVar2.url) != null && str.startsWith("https://nft.fragment.com/gift/")) {
                     return true;
                 }
                 return false;
@@ -383,10 +383,10 @@ public class TL_wallet {
         public boolean isPhoneNumber() {
             String str;
             String str2;
-            f2d f2dVar = this.content_url;
-            if (f2dVar == null || (str2 = f2dVar.url) == null || !str2.startsWith("https://nft.fragment.com/number/")) {
-                f2d f2dVar2 = this.image;
-                if (f2dVar2 != null && (str = f2dVar2.url) != null && str.startsWith("https://nft.fragment.com/number/")) {
+            z4d z4dVar = this.content_url;
+            if (z4dVar == null || (str2 = z4dVar.url) == null || !str2.startsWith("https://nft.fragment.com/number/")) {
+                z4d z4dVar2 = this.image;
+                if (z4dVar2 != null && (str = z4dVar2.url) != null && str.startsWith("https://nft.fragment.com/number/")) {
                     return true;
                 }
                 return false;
@@ -397,10 +397,10 @@ public class TL_wallet {
         public boolean isUsername() {
             String str;
             String str2;
-            f2d f2dVar = this.content_url;
-            if (f2dVar == null || (str2 = f2dVar.url) == null || !str2.startsWith("https://nft.fragment.com/username/")) {
-                f2d f2dVar2 = this.image;
-                if (f2dVar2 != null && (str = f2dVar2.url) != null && str.startsWith("https://nft.fragment.com/username/")) {
+            z4d z4dVar = this.content_url;
+            if (z4dVar == null || (str2 = z4dVar.url) == null || !str2.startsWith("https://nft.fragment.com/username/")) {
+                z4d z4dVar2 = this.image;
+                if (z4dVar2 != null && (str = z4dVar2.url) != null && str.startsWith("https://nft.fragment.com/username/")) {
                     return true;
                 }
                 return false;
@@ -424,22 +424,22 @@ public class TL_wallet {
                 this.description = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(readInt32, 8)) {
-                this.image = f2d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.image = z4d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(readInt32, 16)) {
-                this.image_small = f2d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.image_small = z4d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(readInt32, 32)) {
-                this.content_url = f2d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.content_url = z4d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(readInt32, 64)) {
-                this.lottie = f2d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.lottie = z4d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(readInt32, 128)) {
-                this.attributes = Vector.deserialize(inputSerializedData, new vce((byte) 24), z);
+                this.attributes = Vector.deserialize(inputSerializedData, new rfe((byte) 23), z);
             }
             if (TLObject.hasFlag(readInt32, 256)) {
-                this.extra = vxb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.extra = d0c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(readInt32, 512)) {
                 this.gift = TL_stars.StarGift.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -501,7 +501,7 @@ public class TL_wallet {
                 z7 = false;
             }
             int flag7 = TLObject.setFlag(flag6, 64, z7);
-            ArrayList<djd> arrayList = this.attributes;
+            ArrayList<xld> arrayList = this.attributes;
             if (arrayList != null && !arrayList.isEmpty()) {
                 z8 = true;
             } else {
@@ -1277,7 +1277,7 @@ public class TL_wallet {
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             WalletOnchainGiftAction TLdeserialize = WalletOnchainGiftAction.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.action = TLdeserialize;
-            this.address = e28.a(TLdeserialize);
+            this.address = w38.a(TLdeserialize);
         }
 
         @Override
@@ -1322,29 +1322,29 @@ public class TL_wallet {
 
     public static class walletTransactionPeerStaking extends WalletTransactionPeer {
         public static final int constructor = -1619557385;
-        public z1d action;
+        public t4d action;
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            z1d z1dVar;
+            t4d t4dVar;
             int readInt32 = inputSerializedData.readInt32(z);
             if (readInt32 != 253279603) {
                 if (readInt32 != 887385256) {
                     if (readInt32 != 1438248251) {
-                        z1dVar = null;
+                        t4dVar = null;
                     } else {
-                        z1dVar = z1d.walletStakingActionDeposit;
+                        t4dVar = t4d.walletStakingActionDeposit;
                     }
                 } else {
-                    z1dVar = z1d.walletStakingActionWithdrawPending;
+                    t4dVar = t4d.walletStakingActionWithdrawPending;
                 }
             } else {
-                z1dVar = z1d.walletStakingActionWithdraw;
+                t4dVar = t4d.walletStakingActionWithdraw;
             }
-            if (z1dVar == null) {
+            if (t4dVar == null) {
                 TLParseException.doThrowOrLog(inputSerializedData, "WalletStakingAction", readInt32, z);
             }
-            this.action = z1dVar;
+            this.action = t4dVar;
         }
 
         @Override

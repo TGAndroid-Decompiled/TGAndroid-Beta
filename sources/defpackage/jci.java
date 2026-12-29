@@ -1,20 +1,20 @@
 package defpackage;
-public final class jci extends vgi {
+public final class jci extends pki {
     private static final jci zzb;
     private int zzd;
-    private long zze;
-    private boolean zzf;
-    private long zzg;
-    private boolean zzh;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private xki zzh = lmi.d;
 
     static {
-        ?? vgiVar = new vgi();
-        zzb = vgiVar;
-        vgi.e(jci.class, vgiVar);
+        jci jciVar = new jci();
+        zzb = jciVar;
+        pki.e(jci.class, jciVar);
     }
 
     @Override
-    public final Object h(int i, vgi vgiVar) {
+    public final Object h(int i, pki pkiVar) {
         int i2 = i - 1;
         if (i2 != 0) {
             if (i2 != 2) {
@@ -25,11 +25,11 @@ public final class jci extends vgi {
                         }
                         return zzb;
                     }
-                    return new ugi(zzb);
+                    return new oki(zzb);
                 }
-                return new vgi();
+                return new jci();
             }
-            return new sii(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001ဂ\u0000\u0002ဇ\u0001\u0003ဂ\u0002\u0004ဇ\u0003", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh"});
+            return new mmi(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0001\u0000\u0001င\u0000\u0002င\u0001\u0003င\u0002\u0004\u001b", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", hci.class});
         }
         return (byte) 1;
     }

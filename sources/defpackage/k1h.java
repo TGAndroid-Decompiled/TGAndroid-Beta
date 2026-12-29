@@ -1,10 +1,18 @@
 package defpackage;
-public final class k1h implements mz7 {
+public final class k1h implements s08 {
     public static final k1h a = new Object();
-    public static final kf4 b = new kf4("identifiedLanguage", h50.o(emb.q(rag.class, new k9g(1))));
+    public static final lf4 b = new lf4("errorCode", h50.o(zkg.i(kqg.class, new cpg(1))));
+    public static final lf4 c = new lf4("isColdCall", h50.o(zkg.i(kqg.class, new cpg(2))));
+    public static final lf4 d = new lf4("imageInfo", h50.o(zkg.i(kqg.class, new cpg(3))));
+    public static final lf4 e = new lf4("detectorOptions", h50.o(zkg.i(kqg.class, new cpg(4))));
 
     @Override
     public final void a(Object obj, Object obj2) {
-        ((nz7) obj2).a(b, ((iph) obj).a);
+        avg avgVar = (avg) obj;
+        t08 t08Var = (t08) obj2;
+        t08Var.a(b, avgVar.a);
+        t08Var.a(c, avgVar.b);
+        t08Var.a(d, null);
+        t08Var.a(e, avgVar.c);
     }
 }

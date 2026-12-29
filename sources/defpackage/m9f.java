@@ -1,149 +1,121 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-public abstract class m9f {
-    public final bu a;
-    public final bu b;
-    public final bu c;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.SpannableStringBuilder;
+import android.text.TextPaint;
+import android.text.style.ReplacementSpan;
+import android.view.View;
+import android.widget.TextView;
+public final class m9f extends ReplacementSpan {
+    public View a;
+    public float d;
+    public boolean e;
+    public long f;
+    public boolean n;
+    public boolean r;
+    public int b = 1;
+    public int c = 2;
+    public final i63 h = new i63(0.0f, 0.5f, 0.5f, 1.0f);
 
-    public m9f(bu buVar, bu buVar2, bu buVar3) {
-        this.a = buVar;
-        this.b = buVar2;
-        this.c = buVar3;
-    }
-
-    public abstract n9f a();
-
-    public final Class b(Class cls) {
-        String name = cls.getName();
-        bu buVar = this.c;
-        Class cls2 = (Class) buVar.get(name);
-        if (cls2 == null) {
-            String name2 = cls.getPackage().getName();
-            String simpleName = cls.getSimpleName();
-            Class<?> cls3 = Class.forName(name2 + "." + simpleName + "Parcelizer", false, cls.getClassLoader());
-            buVar.put(cls.getName(), cls3);
-            return cls3;
-        }
-        return cls2;
-    }
-
-    public final Method c(String str) {
-        bu buVar = this.a;
-        Method method = (Method) buVar.get(str);
-        if (method == null) {
-            System.currentTimeMillis();
-            Method declaredMethod = Class.forName(str, true, m9f.class.getClassLoader()).getDeclaredMethod("read", m9f.class);
-            buVar.put(str, declaredMethod);
-            return declaredMethod;
-        }
-        return method;
-    }
-
-    public final Method d(Class cls) {
-        String name = cls.getName();
-        bu buVar = this.b;
-        Method method = (Method) buVar.get(name);
-        if (method == null) {
-            Class b = b(cls);
-            System.currentTimeMillis();
-            Method declaredMethod = b.getDeclaredMethod("write", cls, m9f.class);
-            buVar.put(cls.getName(), declaredMethod);
-            return declaredMethod;
-        }
-        return method;
-    }
-
-    public abstract boolean e(int i);
-
-    public final int f(int i, int i2) {
-        if (!e(i2)) {
-            return i;
-        }
-        return ((n9f) this).e.readInt();
-    }
-
-    public final Parcelable g(Parcelable parcelable, int i) {
-        if (!e(i)) {
-            return parcelable;
-        }
-        return ((n9f) this).e.readParcelable(n9f.class.getClassLoader());
-    }
-
-    public final o9f h() {
-        String readString = ((n9f) this).e.readString();
-        if (readString == null) {
-            return null;
-        }
-        try {
-            return (o9f) c(readString).invoke(null, a());
-        } catch (ClassNotFoundException e) {
-            wte.i("VersionedParcel encountered ClassNotFoundException", e);
-            return null;
-        } catch (IllegalAccessException e2) {
-            wte.i("VersionedParcel encountered IllegalAccessException", e2);
-            return null;
-        } catch (NoSuchMethodException e3) {
-            wte.i("VersionedParcel encountered NoSuchMethodException", e3);
-            return null;
-        } catch (InvocationTargetException e4) {
-            if (!(e4.getCause() instanceof RuntimeException)) {
-                wte.i("VersionedParcel encountered InvocationTargetException", e4);
-                return null;
+    public static CharSequence a(TextView textView, String str) {
+        int i;
+        int i2;
+        SpannableStringBuilder spannableStringBuilder = null;
+        int i3 = 0;
+        while (i3 < str.length()) {
+            if (str.charAt(i3) == 8230) {
+                i2 = 1;
+            } else {
+                i2 = (str.charAt(i3) == '.' && (i = i3 + 2) < str.length() && str.charAt(i3 + 1) == '.' && str.charAt(i) == '.') ? 3 : 3;
+                i3++;
             }
-            throw ((RuntimeException) e4.getCause());
-        }
-    }
-
-    public abstract void i(int i);
-
-    public final void j(int i, int i2) {
-        i(i2);
-        ((n9f) this).e.writeInt(i);
-    }
-
-    public final void k(Parcelable parcelable, int i) {
-        i(i);
-        ((n9f) this).e.writeParcelable(parcelable, 0);
-    }
-
-    public final void l(o9f o9fVar) {
-        if (o9fVar == null) {
-            ((n9f) this).e.writeString(null);
-            return;
-        }
-        try {
-            ((n9f) this).e.writeString(b(o9fVar.getClass()).getName());
-            n9f a = a();
-            try {
-                d(o9fVar.getClass()).invoke(null, o9fVar, a);
-                Parcel parcel = a.e;
-                int i = a.i;
-                if (i >= 0) {
-                    int i2 = a.d.get(i);
-                    int dataPosition = parcel.dataPosition();
-                    parcel.setDataPosition(i2);
-                    parcel.writeInt(dataPosition - i2);
-                    parcel.setDataPosition(dataPosition);
-                }
-            } catch (ClassNotFoundException e) {
-                wte.i("VersionedParcel encountered ClassNotFoundException", e);
-            } catch (IllegalAccessException e2) {
-                wte.i("VersionedParcel encountered IllegalAccessException", e2);
-            } catch (NoSuchMethodException e3) {
-                wte.i("VersionedParcel encountered NoSuchMethodException", e3);
-            } catch (InvocationTargetException e4) {
-                if (!(e4.getCause() instanceof RuntimeException)) {
-                    wte.i("VersionedParcel encountered InvocationTargetException", e4);
-                    return;
-                }
-                throw ((RuntimeException) e4.getCause());
+            if (spannableStringBuilder == null) {
+                spannableStringBuilder = new SpannableStringBuilder(str);
             }
-        } catch (ClassNotFoundException e5) {
-            wte.i(o9fVar.getClass().getSimpleName().concat(" does not have a Parcelizer"), e5);
+            m9f m9fVar = new m9f();
+            m9fVar.a = textView;
+            m9fVar.n = false;
+            spannableStringBuilder.setSpan(m9fVar, i3, i3 + i2, 33);
+            i3 += i2 - 1;
+            i3++;
         }
+        if (spannableStringBuilder == null) {
+            return str;
+        }
+        return spannableStringBuilder;
+    }
+
+    @Override
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        float f2;
+        float f3;
+        float f4;
+        float y;
+        TextPaint textPaint = (TextPaint) paint;
+        float measureText = paint.measureText("…") / 3.0f;
+        if (this.r) {
+            f2 = textPaint.getFontMetrics().ascent;
+        } else {
+            f2 = textPaint.getFontMetrics().top;
+        }
+        float f5 = -f2;
+        float f6 = textPaint.getFontMetrics().bottom - textPaint.getFontMetrics().top;
+        if (this.n) {
+            f3 = 0.05f;
+        } else {
+            f3 = 0.0365f;
+        }
+        float f7 = f6 * f3;
+        float f8 = f5 - f7;
+        if (this.e) {
+            if (System.currentTimeMillis() - this.f > 1000) {
+                this.e = false;
+            }
+        } else {
+            float f9 = this.d + 0.053333335f;
+            this.d = f9;
+            if (f9 > 1.0f) {
+                this.d = 0.0f;
+                int i6 = this.b - 1;
+                this.b = i6;
+                this.c--;
+                if (i6 < 0) {
+                    this.b = 1;
+                    this.c = 2;
+                    this.e = true;
+                    this.f = System.currentTimeMillis();
+                }
+            }
+        }
+        for (int i7 = 0; i7 < 3; i7++) {
+            float f10 = measureText / 2.0f;
+            float f11 = (i7 * measureText) + f + f10;
+            if (i7 == this.b) {
+                f11 = nm.V1(f11, eu2.i(measureText, i7 + 1, f, f10), this.d);
+                float f12 = this.d;
+                if (f12 < 0.5f) {
+                    y = f12 / 0.5f;
+                } else {
+                    y = sh4.y(f12, 0.5f, 0.5f, 1.0f);
+                }
+                f4 = nm.V1(f8, f8 - f10, this.h.getInterpolation(y));
+            } else {
+                if (i7 == this.c) {
+                    f11 = nm.V1(f11, eu2.i(measureText, i7 - 1, f, f10), this.d);
+                }
+                f4 = f8;
+            }
+            canvas.drawCircle(f11, f4, f7, paint);
+        }
+        View view = this.a;
+        if (view != null) {
+            view.invalidate();
+        }
+    }
+
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return (int) paint.measureText("…");
     }
 }

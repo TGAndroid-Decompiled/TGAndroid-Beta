@@ -1,17 +1,54 @@
 package defpackage;
-public final class nng implements mz7 {
-    public static final nng a = new Object();
 
-    static {
-        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)), 3)), 4)));
+import j$.util.Objects;
+public final class nng extends elg {
+    public static final nng e = new nng(0, new Object[0]);
+    public final transient Object[] c;
+    public final transient int d;
+
+    public nng(int i, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final int c(Object[] objArr) {
+        Object[] objArr2 = this.c;
+        int i = this.d;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override
+    public final int g() {
+        return this.d;
+    }
+
+    @Override
+    public final Object get(int i) {
+        l7i.a(i, this.d);
+        Object obj = this.c[i];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
+
+    @Override
+    public final int h() {
+        return 0;
+    }
+
+    @Override
+    public final boolean l() {
+        return false;
+    }
+
+    @Override
+    public final Object[] m() {
+        return this.c;
+    }
+
+    @Override
+    public final int size() {
+        return this.d;
     }
 }

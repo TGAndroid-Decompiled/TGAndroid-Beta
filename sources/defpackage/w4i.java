@@ -1,55 +1,46 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Message;
+import android.app.AppOpsManager;
+import android.content.Context;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
 import android.util.Log;
-import org.telegram.messenger.WearAuthListenerService;
-public final class w4i extends Handler {
-    public boolean a;
-    public final c2i b;
-    public final WearAuthListenerService c;
-
-    public w4i(WearAuthListenerService wearAuthListenerService, Looper looper) {
-        super(looper);
-        this.c = wearAuthListenerService;
-        this.b = new Object();
-    }
-
-    public final synchronized void a(String str) {
-        if (!this.a) {
-            return;
-        }
-        if (Log.isLoggable("WearableLS", 2)) {
-            String valueOf = String.valueOf(this.c.a);
-            Log.v("WearableLS", "unbindService: " + str + ", " + valueOf);
-        }
-        try {
-            this.c.unbindService(this.b);
-        } catch (RuntimeException e) {
-            Log.e("WearableLS", "Exception when unbinding from local service", e);
-        }
-        this.a = false;
-    }
-
-    @Override
-    public final void dispatchMessage(Message message) {
-        synchronized (this) {
-            if (!this.a) {
-                if (Log.isLoggable("WearableLS", 2)) {
-                    Log.v("WearableLS", "bindService: ".concat(String.valueOf(this.c.a)));
+public abstract class w4i {
+    public static boolean a(Context context, int i) {
+        if (b(i, context, "com.google.android.gms")) {
+            try {
+                PackageInfo packageInfo = context.getPackageManager().getPackageInfo("com.google.android.gms", 64);
+                t85 a = t85.a(context);
+                if (packageInfo != null) {
+                    if (!t85.b(packageInfo, false)) {
+                        if (t85.b(packageInfo, true)) {
+                            if (!p85.b(a.a)) {
+                                Log.w("GoogleSignatureVerifier", "Test-keys aren't accepted on this build.");
+                                return false;
+                            }
+                        }
+                    }
+                    return true;
                 }
-                WearAuthListenerService wearAuthListenerService = this.c;
-                wearAuthListenerService.bindService(wearAuthListenerService.d, this.b, 1);
-                this.a = true;
+            } catch (PackageManager.NameNotFoundException unused) {
+                if (Log.isLoggable("UidVerifier", 3)) {
+                    Log.d("UidVerifier", "Package manager can't find google play services package, defaulting to false");
+                }
             }
         }
+        return false;
+    }
+
+    public static boolean b(int i, Context context, String str) {
         try {
-            super.dispatchMessage(message);
-        } finally {
-            if (!hasMessages(0)) {
-                a("dispatch");
+            AppOpsManager appOpsManager = (AppOpsManager) v4g.a(context).a.getSystemService("appops");
+            if (appOpsManager != null) {
+                appOpsManager.checkPackage(i, str);
+                return true;
             }
+            throw new NullPointerException("context.getSystemService(Context.APP_OPS_SERVICE) is null");
+        } catch (SecurityException unused) {
+            return false;
         }
     }
 }

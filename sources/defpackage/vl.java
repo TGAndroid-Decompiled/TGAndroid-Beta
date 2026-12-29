@@ -51,13 +51,13 @@ public final class vl implements PixelCopy.OnPixelCopyFinishedListener {
                 }
                 return;
             default:
-                er6 er6Var = (er6) this.b;
+                es6 es6Var = (es6) this.b;
                 Bitmap bitmap2 = (Bitmap) this.c;
-                er6Var.h = false;
-                if (!er6Var.i && i == 0) {
-                    er6Var.f = er6Var.e;
-                    er6Var.e = bitmap2;
-                    er6Var.a.run();
+                es6Var.h = false;
+                if (!es6Var.i && i == 0) {
+                    es6Var.f = es6Var.e;
+                    es6Var.e = bitmap2;
+                    es6Var.a.run();
                     return;
                 }
                 return;

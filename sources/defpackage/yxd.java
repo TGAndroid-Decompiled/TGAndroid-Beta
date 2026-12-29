@@ -5,33 +5,21 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class yxd extends TLMethod {
-    public int random_length;
-    public int version;
+    public int hash;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -1058912715) {
-            if (i != 740433629) {
-                tLObject = null;
-            } else {
-                tLObject = new TLObject();
-            }
-        } else {
-            tLObject = new TLObject();
-        }
-        return (abd) TLObject.TLdeserialize("messages.DhConfig", tLObject, inputSerializedData, i, z);
+        return mcd.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.getDhConfig";
+        return "help.getTimezonesList";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(651135312);
-        outputSerializedData.writeInt32(this.version);
-        outputSerializedData.writeInt32(this.random_length);
+        outputSerializedData.writeInt32(1236468288);
+        outputSerializedData.writeInt32(this.hash);
     }
 }

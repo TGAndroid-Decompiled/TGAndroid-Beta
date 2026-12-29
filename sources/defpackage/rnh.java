@@ -1,14 +1,3 @@
 package defpackage;
-
-import java.io.Closeable;
-import java.io.IOException;
-public abstract class rnh {
-    public static void a(Closeable closeable) {
-        if (closeable != null) {
-            try {
-                closeable.close();
-            } catch (IOException unused) {
-            }
-        }
-    }
+public final class rnh extends i5g implements byh {
 }

@@ -1,57 +1,73 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PointF;
+import android.graphics.RectF;
 import android.view.View;
-public class tva extends ub6 {
-    public final h63 r;
-    public int s;
-    public float t;
+public final class tva extends sva {
+    public final pva H;
+    public final wh0 I;
+    public float J;
+    public float K;
+    public float L;
+    public View M;
+    public boolean N;
 
-    public tva(Context context) {
-        super(context);
-        this.r = h63.f;
-        this.t = 1.0f;
+    public tva(pva pvaVar, di0 di0Var, ule uleVar, wh0 wh0Var) {
+        super(pvaVar, di0Var, uleVar);
+        this.H = pvaVar;
+        this.I = wh0Var;
     }
 
     @Override
-    public final void g(View view, fg9 fg9Var) {
-        int j = j(o(), view);
-        int k = k(p(), view);
-        int m = m((int) Math.sqrt((k * k) + (j * j)));
-        if (m > 0) {
-            fg9Var.b(-j, -k, m, this.r);
+    public final boolean c(r7 r7Var, RectF rectF) {
+        float height;
+        float width = this.M.getWidth() / 2.0f;
+        float M = nm.M(40.0f) / 2.0f;
+        if (this.N) {
+            height = 0.0f;
+        } else {
+            height = this.M.getHeight() - nm.M(40.0f);
         }
-        nm.i3(new yt6(this, (byte) 28), Math.max(0, m));
+        rectF.set(width - M, height, width + M, nm.M(40.0f) + height);
+        return true;
     }
 
     @Override
-    public final int k(int i, View view) {
-        return super.k(i, view) - this.s;
+    public final int getMenuExtraBelow() {
+        return -nm.M(46.0f);
     }
 
     @Override
-    public final int m(int i) {
-        return Math.round(Math.min(super.m(i), 500) * this.t);
+    public final int getMenuLiftedClipTop() {
+        return ((wrf) this.I.b).Q0().intValue();
     }
 
     @Override
-    public final int n(int i) {
-        return Math.round(Math.min(super.n(i), 150) * this.t);
+    public final View getMenuLiftedView() {
+        return this.M;
     }
 
     @Override
-    public final void q(fg9 fg9Var) {
-        PointF a = a(this.a);
-        if (a != null && (a.x != 0.0f || a.y != 0.0f)) {
-            gg9.b(a);
-            this.k = a;
-            this.o = (int) (a.x * 10000.0f);
-            this.p = (int) (a.y * 10000.0f);
-            fg9Var.b((int) (this.o * 1.2f), (int) (this.p * 1.2f), (int) (n(10000) * 1.2f), this.r);
-            return;
-        }
-        fg9Var.d = this.a;
-        h();
+    public final int getMenuShiftY() {
+        return nm.M(46.0f);
+    }
+
+    @Override
+    public final View getMenuView() {
+        return null;
+    }
+
+    @Override
+    public final float j(RectF rectF) {
+        rectF.set(this.J, this.K, this.M.getWidth() - this.J, this.M.getHeight() - this.K);
+        return this.L;
+    }
+
+    @Override
+    public final boolean k() {
+        return this.N;
+    }
+
+    @Override
+    public final void e(View view, boolean z) {
     }
 }

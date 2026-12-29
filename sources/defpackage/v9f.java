@@ -1,25 +1,43 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VideoCapturerDevice;
-public final class v9f implements Runnable {
+import org.telegram.ui.UserInfoActivity;
+public final class v9f implements ubf {
     public final byte a;
-    public final VideoCapturerDevice b;
+    public final UserInfoActivity b;
 
-    public v9f(VideoCapturerDevice videoCapturerDevice, byte b) {
+    public v9f(UserInfoActivity userInfoActivity, byte b) {
         this.a = b;
-        this.b = videoCapturerDevice;
+        this.b = userInfoActivity;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj) {
         byte b = this.a;
-        VideoCapturerDevice videoCapturerDevice = this.b;
+        UserInfoActivity userInfoActivity = this.b;
         switch (b) {
             case 0:
-                videoCapturerDevice.lambda$onDestroy$8();
+                userInfoActivity.N = (osb) obj;
+                xa xaVar = userInfoActivity.y;
+                if (xaVar != null) {
+                    xaVar.j3.O(true);
+                }
+                userInfoActivity.n0(true);
                 return;
             default:
-                videoCapturerDevice.lambda$onDestroy$9();
+                bxb bxbVar = (bxb) obj;
+                if (userInfoActivity.O != bxbVar) {
+                    userInfoActivity.O = bxbVar;
+                    if (bxbVar != null) {
+                        eu2.v(null, 2131751156, v41.b0(userInfoActivity), 2131623990, 36);
+                    }
+                    userInfoActivity.n0(true);
+                    xa xaVar2 = userInfoActivity.y;
+                    if (xaVar2 != null) {
+                        xaVar2.j3.O(true);
+                        return;
+                    }
+                    return;
+                }
                 return;
         }
     }

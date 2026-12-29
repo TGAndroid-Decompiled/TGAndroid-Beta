@@ -1,67 +1,95 @@
 package defpackage;
 
-import java.util.LinkedHashMap;
-public class hp6 {
-    public final byte a;
-    public final bf3 b;
-    public final k1i c;
-    public int d;
-    public int e;
-    public int f;
+import android.content.Context;
+import android.graphics.Rect;
+import android.view.KeyEvent;
+import android.view.MotionEvent;
+import org.telegram.ui.Components.AnimatedPhoneNumberEditText;
+public final class hp6 extends AnimatedPhoneNumberEditText {
+    public final byte g2;
+    public final jp6 h2;
 
-    public hp6(int i) {
-        this.a = i;
-        if (i > 0) {
-            this.b = new bf3((byte) 18);
-            this.c = new k1i((byte) 22);
-            return;
-        }
-        ji6.l("maxSize <= 0");
-        throw null;
+    public hp6(jp6 jp6Var, Context context, byte b) {
+        super(context);
+        this.g2 = b;
+        this.h2 = jp6Var;
     }
 
-    public final Object a(Object obj) {
-        synchronized (this.c) {
-            Object obj2 = ((LinkedHashMap) this.b.b).get(obj);
-            if (obj2 != null) {
-                this.e++;
-                return obj2;
-            }
-            this.f++;
-            return null;
+    @Override
+    public final void onFocusChanged(boolean z, int i, Rect rect) {
+        byte b = this.g2;
+        float f = 1.0f;
+        jp6 jp6Var = this.h2;
+        switch (b) {
+            case 0:
+                super.onFocusChanged(z, i, rect);
+                w48 w48Var = jp6Var.f;
+                if (!z && !jp6Var.b.isFocused()) {
+                    f = 0.0f;
+                }
+                w48Var.b(f, f, true);
+                if (z) {
+                    jp6Var.m0.c.setEditText(this);
+                    return;
+                }
+                return;
+            default:
+                super.onFocusChanged(z, i, rect);
+                kp6 kp6Var = jp6Var.m0;
+                w48 w48Var2 = jp6Var.f;
+                if (!z && !jp6Var.a.isFocused()) {
+                    f = 0.0f;
+                }
+                w48Var2.b(f, f, true);
+                if (z) {
+                    kp6Var.c.setEditText(this);
+                    kp6Var.c.setDispatchBackWhenEmpty(true);
+                    if (jp6Var.I == 2) {
+                        jp6.n(jp6Var, fj6.M0(2131742170, null));
+                        return;
+                    }
+                    return;
+                } else if (jp6Var.I == 2) {
+                    jp6.n(jp6Var, null);
+                    return;
+                } else {
+                    return;
+                }
         }
     }
 
-    public final Object b(Object obj, Object obj2) {
-        Object put;
-        synchronized (this.c) {
-            this.d++;
-            put = ((LinkedHashMap) this.b.b).put(obj, obj2);
-            if (put != null) {
-                this.d--;
-            }
+    @Override
+    public final boolean onKeyDown(int i, KeyEvent keyEvent) {
+        switch (this.g2) {
+            case 1:
+                jp6 jp6Var = this.h2;
+                hp6 hp6Var = jp6Var.a;
+                if (i == 67 && jp6Var.b.length() == 0) {
+                    hp6Var.requestFocus();
+                    hp6Var.setSelection(hp6Var.length());
+                    hp6Var.dispatchKeyEvent(keyEvent);
+                }
+                return super.onKeyDown(i, keyEvent);
+            default:
+                return super.onKeyDown(i, keyEvent);
         }
-        c(this.a);
-        return put;
     }
 
-    public final void c(int r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hp6.c(int):void");
-    }
-
-    public final String toString() {
-        int i;
-        String str;
-        synchronized (this.c) {
-            int i2 = this.e;
-            int i3 = this.f + i2;
-            if (i3 != 0) {
-                i = (i2 * 100) / i3;
-            } else {
-                i = 0;
-            }
-            str = "LruCache[maxSize=" + ((int) this.a) + ",hits=" + this.e + ",misses=" + this.f + ",hitRate=" + i + "%]";
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.g2) {
+            case 1:
+                if (motionEvent.getAction() == 0) {
+                    kp6 kp6Var = this.h2.m0;
+                    short s = kp6.G0;
+                    if (!kp6Var.d2(this)) {
+                        clearFocus();
+                        requestFocus();
+                    }
+                }
+                return super.onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
         }
-        return str;
     }
 }

@@ -1,57 +1,55 @@
 package defpackage;
+public final class tp7 implements mn7 {
+    public final long a;
+    public final long b;
+    public final long c;
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-public final class tp7 extends r3 {
-    public final r3 e;
-    public final bf3 f;
-
-    public tp7(r3 r3Var, bf3 bf3Var) {
-        r3Var.getClass();
-        this.e = r3Var;
-        this.f = bf3Var;
+    public tp7(long j, long j2) {
+        this.a = j;
+        this.b = j2;
+        this.c = -1L;
     }
 
     @Override
-    public final void b() {
-        this.e.b();
+    public final et4 a() {
+        return null;
     }
 
     @Override
-    public final Map d() {
-        return new nr6(this.e.a(), new vl6(this, (byte) 18));
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof tp7)) {
+            return false;
+        }
+        tp7 tp7Var = (tp7) obj;
+        if (this.a == tp7Var.a && this.b == tp7Var.b && this.c == tp7Var.c) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int b = yuh.b(this.b);
+        return yuh.b(this.c) + ((b + ((yuh.b(this.a) + 527) * 31)) * 31);
+    }
+
+    public final String toString() {
+        return "Mp4Timestamp: creation time=" + this.a + ", modification time=" + this.b + ", timescale=" + this.c;
+    }
+
+    public tp7(long j, long j2, long j3) {
+        this.a = j;
+        this.b = j2;
+        this.c = j3;
     }
 
     @Override
-    public final Collection e() {
-        return new q3(this, (byte) 0);
-    }
-
-    @Override
-    public final Set f() {
-        return this.e.j();
-    }
-
-    @Override
-    public final Iterator h() {
-        return new p16(this.e.g().iterator(), new kr6(this.f));
-    }
-
-    @Override
-    public final Collection i(Object obj) {
-        return zqh.b((List) this.e.i(obj), new ir6(this.f, obj));
-    }
-
-    @Override
-    public final boolean k(Object obj, Object obj2) {
-        return i(obj).remove(obj2);
-    }
-
-    @Override
-    public final int l() {
-        return this.e.l();
+    public final void b(a17 a17Var) {
     }
 }

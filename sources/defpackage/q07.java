@@ -1,84 +1,79 @@
 package defpackage;
 
-import android.media.MediaRoute2Info;
-import android.media.MediaRouter2;
-import android.media.MediaRouter2$TransferCallback;
-import android.text.TextUtils;
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.List;
-public final class q07 extends MediaRouter2$TransferCallback {
-    public final r07 a;
+import android.net.Uri;
+import android.os.Bundle;
+import j$.util.Objects;
+public final class q07 {
+    public static final q07 d = new q07(new cl2((byte) 26, false));
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public final Uri a;
+    public final String b;
+    public final Bundle c;
 
-    public q07(r07 r07Var) {
-        this.a = r07Var;
+    static {
+        String str = lbf.a;
+        e = "0";
+        f = "1";
+        g = "2";
     }
 
-    public final void onStop(MediaRouter2.RoutingController routingController) {
-        r07 r07Var = this.a;
-        f27 f27Var = (f27) r07Var.w.remove(routingController);
-        if (f27Var != null) {
-            m75 m75Var = (m75) r07Var.s.b;
-            if (f27Var == m75Var.e) {
-                o27 c = m75Var.c();
-                if (m75Var.e() != c) {
-                    m75Var.j(c, 2);
-                    return;
-                }
-                return;
-            }
-            int i = m75.F;
-            return;
-        }
-        Log.w("MR2Provider", "onStop: No matching routeController found. routingController=" + routingController);
+    public q07(cl2 cl2Var) {
+        this.a = (Uri) cl2Var.b;
+        this.b = (String) cl2Var.c;
+        this.c = (Bundle) cl2Var.d;
     }
 
-    public final void onTransfer(MediaRouter2.RoutingController routingController, MediaRouter2.RoutingController routingController2) {
-        o27 o27Var;
-        r07 r07Var = this.a;
-        r07Var.w.remove(routingController);
-        if (routingController2 == r07Var.r.getSystemController()) {
-            m75 m75Var = (m75) r07Var.s.b;
-            o27 c = m75Var.c();
-            if (m75Var.e() != c) {
-                m75Var.j(c, 3);
-                return;
-            }
-            return;
+    public final boolean equals(Object obj) {
+        boolean z;
+        boolean z2;
+        if (this == obj) {
+            return true;
         }
-        List<MediaRoute2Info> selectedRoutes = routingController2.getSelectedRoutes();
-        if (selectedRoutes.isEmpty()) {
-            Log.w("MR2Provider", "Selected routes are empty. This shouldn't happen.");
-            return;
+        if (!(obj instanceof q07)) {
+            return false;
         }
-        int i = 0;
-        String id = ji6.f(selectedRoutes.get(0)).getId();
-        r07Var.w.put(routingController2, new n07(r07Var, routingController2, id));
-        m75 m75Var2 = (m75) r07Var.s.b;
-        ArrayList arrayList = m75Var2.j;
-        int size = arrayList.size();
-        while (true) {
-            if (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                o27Var = (o27) obj;
-                if (o27Var.c() == m75Var2.r && TextUtils.equals(id, o27Var.b)) {
-                    break;
-                }
+        q07 q07Var = (q07) obj;
+        if (Objects.equals(this.a, q07Var.a) && Objects.equals(this.b, q07Var.b)) {
+            if (this.c == null) {
+                z = true;
             } else {
-                o27Var = null;
-                break;
+                z = false;
+            }
+            if (q07Var.c == null) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            if (z == z2) {
+                return true;
             }
         }
-        if (o27Var == null) {
-            Log.w("GlobalMediaRouter", "onSelectRoute: The target RouteInfo is not found for descriptorId=" + id);
-        } else {
-            m75Var2.j(o27Var, 3);
-        }
-        r07Var.r(routingController2);
+        return false;
     }
 
-    public final void onTransferFailure(MediaRoute2Info mediaRoute2Info) {
-        Log.w("MR2Provider", "Transfer failed. requestedRoute=" + mediaRoute2Info);
+    public final int hashCode() {
+        int hashCode;
+        int hashCode2;
+        int i = 0;
+        Uri uri = this.a;
+        if (uri == null) {
+            hashCode = 0;
+        } else {
+            hashCode = uri.hashCode();
+        }
+        int i2 = hashCode * 31;
+        String str = this.b;
+        if (str == null) {
+            hashCode2 = 0;
+        } else {
+            hashCode2 = str.hashCode();
+        }
+        int i3 = (i2 + hashCode2) * 31;
+        if (this.c != null) {
+            i = 1;
+        }
+        return i3 + i;
     }
 }

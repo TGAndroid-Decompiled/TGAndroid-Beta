@@ -10,13 +10,13 @@ public interface VoIPServiceState {
 
     int getCallState();
 
-    a1c getGroupCall();
+    r3c getGroupCall();
 
-    ArrayList<d1c> getGroupParticipants();
+    ArrayList<u3c> getGroupParticipants();
 
-    wic getPrivateCall();
+    olc getPrivateCall();
 
-    qzc getUser();
+    k2d getUser();
 
     boolean isCallingVideo();
 

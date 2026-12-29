@@ -1,13 +1,17 @@
 package defpackage;
-public final class opg {
-    public final ovg a;
-    public final w84 b;
-    public final c6i c;
+public final class opg implements s08 {
+    public static final opg a = new Object();
 
-    public opg(ovg ovgVar, w84 w84Var) {
-        c6i c = n7i.c();
-        this.a = ovgVar;
-        this.b = w84Var;
-        this.c = c;
+    static {
+        zkg.l(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, new edg(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -5,23 +5,28 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class lrd extends TLMethod {
-    public int boosts;
-    public h2c channel;
+    public String first_name;
+    private int flags;
+    public String last_name;
+    public boolean no_joined_notifications;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
+        return c8d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "channels.setBoostsToUnblockRestrictions";
+        return "auth.firebasePnvSignUp";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1388733202);
-        this.channel.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.boosts);
+        outputSerializedData.writeInt32(2017422166);
+        int flag = TLObject.setFlag(this.flags, 1, this.no_joined_notifications);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeString(this.first_name);
+        outputSerializedData.writeString(this.last_name);
     }
 }

@@ -1,51 +1,67 @@
 package defpackage;
+public final class lr7 {
+    public int[] a;
+    public int b;
 
-import java.io.Serializable;
-public final class lr7 extends z28 implements Serializable {
-    public static final lr7 b = new lr7((byte) 0);
-    public static final lr7 c = new lr7((byte) 1);
-    public final byte a;
-
-    public lr7(byte b2) {
-        this.a = b2;
-    }
-
-    @Override
-    public final z28 a() {
-        switch (this.a) {
-            case 0:
-                return c;
-            default:
-                return b;
-        }
-    }
-
-    @Override
-    public final int compare(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                Comparable comparable = (Comparable) obj;
-                Comparable comparable2 = (Comparable) obj2;
-                comparable.getClass();
-                comparable2.getClass();
-                return comparable.compareTo(comparable2);
-            default:
-                Comparable comparable3 = (Comparable) obj;
-                Comparable comparable4 = (Comparable) obj2;
-                comparable3.getClass();
-                if (comparable3 == comparable4) {
-                    return 0;
+    public final boolean equals(Object obj) {
+        if (obj instanceof lr7) {
+            lr7 lr7Var = (lr7) obj;
+            int i = lr7Var.b;
+            int i2 = this.b;
+            if (i == i2) {
+                int[] iArr = this.a;
+                int[] iArr2 = lr7Var.a;
+                jy5 a = qzh.a(0, i2);
+                int i3 = a.a;
+                int i4 = a.b;
+                if (i3 <= i4) {
+                    while (iArr[i3] == iArr2[i3]) {
+                        if (i3 != i4) {
+                            i3++;
+                        } else {
+                            return true;
+                        }
+                    }
+                    return false;
                 }
-                return comparable4.compareTo(comparable3);
+                return true;
+            }
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        int[] iArr = this.a;
+        int i = this.b;
+        int i2 = 0;
+        for (int i3 = 0; i3 < i; i3++) {
+            i2 += iArr[i3] * 31;
+        }
+        return i2;
     }
 
     public final String toString() {
-        switch (this.a) {
-            case 0:
-                return "Ordering.natural()";
-            default:
-                return "Ordering.natural().reverse()";
+        StringBuilder sb = new StringBuilder("[");
+        int[] iArr = this.a;
+        int i = this.b;
+        int i2 = 0;
+        while (true) {
+            if (i2 < i) {
+                int i3 = iArr[i2];
+                if (i2 == -1) {
+                    sb.append((CharSequence) "...");
+                    break;
+                }
+                if (i2 != 0) {
+                    sb.append((CharSequence) ", ");
+                }
+                sb.append(i3);
+                i2++;
+            } else {
+                sb.append((CharSequence) "]");
+                break;
+            }
         }
+        return sb.toString();
     }
 }

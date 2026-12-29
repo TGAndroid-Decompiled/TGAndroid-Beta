@@ -1,34 +1,29 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class qe8 implements Runnable {
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
+public final class qe8 implements NativeLifecycleLock.NativeRunnable {
     public final byte a;
-    public final ActionBarPopupWindow$ActionBarPopupWindowLayout b;
-    public final int c;
+    public final PeerConnection b;
+    public final boolean c;
 
-    public qe8(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int i, byte b) {
+    public qe8(PeerConnection peerConnection, boolean z, byte b) {
         this.a = b;
-        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        this.c = i;
+        this.b = peerConnection;
+        this.c = z;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        int i = this.c;
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.b;
+        boolean z = this.c;
+        PeerConnection peerConnection = this.b;
         switch (b) {
             case 0:
-                if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack() != null) {
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().e(i);
-                    return;
-                }
+                peerConnection.lambda$setAudioRecording$11(z);
                 return;
             default:
-                if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack() != null) {
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().e(i);
-                    return;
-                }
+                peerConnection.lambda$setAudioPlayout$10(z);
                 return;
         }
     }

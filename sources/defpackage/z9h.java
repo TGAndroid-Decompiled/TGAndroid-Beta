@@ -1,17 +1,11 @@
 package defpackage;
-public final class z9h implements mz7 {
-    public static final z9h a = new Object();
 
-    static {
-        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)), 3)));
-    }
+import java.io.Serializable;
+public final class z9h extends eah implements Serializable {
+    public final byte[] b;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public z9h(byte[] bArr) {
+        bArr.getClass();
+        this.b = bArr;
     }
 }

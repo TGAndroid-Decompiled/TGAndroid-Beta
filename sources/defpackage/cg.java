@@ -4,7 +4,7 @@ import com.google.android.gms.tasks.Continuation;
 import com.google.android.gms.tasks.Task;
 import com.google.android.gms.tasks.Tasks;
 import org.telegram.tgnet.TLRPC;
-public final class cg implements re, Continuation, ti7 {
+public final class cg implements re, Continuation, yj7 {
     public final byte a;
     public final Runnable b;
 

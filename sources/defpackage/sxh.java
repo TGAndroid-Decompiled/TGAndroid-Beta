@@ -1,15 +1,25 @@
 package defpackage;
-
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import java.util.ArrayList;
-public abstract class sxh {
-    public static ArrayList a(dke dkeVar, int... iArr) {
-        ArrayList arrayList = new ArrayList(iArr.length);
-        for (int i : iArr) {
-            arrayList.add(new eke((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, dkeVar, i));
+public final class sxh extends uwh {
+    @Override
+    public final void a(ith ithVar, ith ithVar2, long j) {
+        fvh fvhVar = (fvh) d6i.l(ithVar, j);
+        fvh fvhVar2 = (fvh) d6i.l(ithVar2, j);
+        int size = fvhVar.size();
+        int size2 = fvhVar2.size();
+        if (size > 0 && size2 > 0) {
+            if (!fvhVar.zza()) {
+                fvhVar = fvhVar.zza(size2 + size);
+            }
+            fvhVar.addAll(fvhVar2);
         }
-        return arrayList;
+        if (size > 0) {
+            fvhVar2 = fvhVar;
+        }
+        d6i.d(j, ithVar, fvhVar2);
+    }
+
+    @Override
+    public final void b(long j, Object obj) {
+        ((fvh) d6i.l(obj, j)).zzb();
     }
 }

@@ -1,19 +1,19 @@
 package defpackage;
-public final class s80 implements mz7 {
+public final class s80 implements s08 {
     public static final s80 a = new Object();
-    public static final kf4 b = kf4.c("platform");
-    public static final kf4 c = kf4.c("version");
-    public static final kf4 d = kf4.c("buildVersion");
-    public static final kf4 e = kf4.c("jailbroken");
+    public static final lf4 b = lf4.c("platform");
+    public static final lf4 c = lf4.c("version");
+    public static final lf4 d = lf4.c("buildVersion");
+    public static final lf4 e = lf4.c("jailbroken");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        u13 u13Var = (u13) obj;
-        nz7 nz7Var = (nz7) obj2;
-        nz7Var.e(b, ((ob0) u13Var).a);
-        ob0 ob0Var = (ob0) u13Var;
-        nz7Var.a(c, ob0Var.b);
-        nz7Var.a(d, ob0Var.c);
-        nz7Var.d(e, ob0Var.d);
+        v13 v13Var = (v13) obj;
+        t08 t08Var = (t08) obj2;
+        t08Var.e(b, ((ob0) v13Var).a);
+        ob0 ob0Var = (ob0) v13Var;
+        t08Var.a(c, ob0Var.b);
+        t08Var.a(d, ob0Var.c);
+        t08Var.d(e, ob0Var.d);
     }
 }

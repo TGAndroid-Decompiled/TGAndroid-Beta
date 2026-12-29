@@ -2,27 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public class r0d extends n0d {
-    int flags;
+public final class r0d extends rvc {
+    public l8d sent_code;
 
     @Override
     public final String getName() {
-        return "userStatusLastWeek";
+        return "updateSentPhoneCode";
     }
 
     @Override
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.by_me = TLObject.hasFlag(readInt32, 1);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.sent_code = l8d.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1410997530);
-        int flag = TLObject.setFlag(this.flags, 1, this.by_me);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(1347068303);
+        this.sent_code.serializeToStream(outputSerializedData);
     }
 }

@@ -1,51 +1,65 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Build;
-import android.telephony.SubscriptionInfo;
-import android.telephony.SubscriptionManager;
-public abstract class xn4 {
-    public static tn4 a;
+import android.os.Bundle;
+import com.google.android.gms.tasks.CancellationToken;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.concurrent.CancellationException;
+import org.json.JSONObject;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
+public final class xn4 implements d43 {
+    public final CancellationToken a;
+    public final TaskCompletionSource b;
+    public final dn6 c;
+    public final int d;
+    public final Runnable[] e;
 
-    public static defpackage.lj0 a(android.content.Context r8, defpackage.j9f r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xn4.a(android.content.Context, j9f):lj0");
+    public xn4(CancellationToken cancellationToken, TaskCompletionSource taskCompletionSource, dn6 dn6Var, int i, Runnable[] runnableArr) {
+        this.a = cancellationToken;
+        this.b = taskCompletionSource;
+        this.c = dn6Var;
+        this.d = i;
+        this.e = runnableArr;
     }
 
-    public static int b(Context context, int i) {
-        try {
-            int i2 = Build.VERSION.SDK_INT;
-            if (i2 >= 34) {
-                return SubscriptionManager.getSubscriptionId(i);
+    @Override
+    public final void onResult(Object obj) {
+        u05 u05Var = (u05) obj;
+        TaskCompletionSource taskCompletionSource = this.b;
+        CancellationToken cancellationToken = this.a;
+        if (!cancellationToken.isCancellationRequested()) {
+            try {
+                String string = new JSONObject(((Bundle) u05Var.a.a).getString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON")).getJSONObject("data").getJSONObject("vp_token").getJSONArray("firebase").getString(0);
+                this.c.run();
+                ?? tLMethod = new TLMethod();
+                tLMethod.google_token = string;
+                int i = this.d;
+                ev2 ev2Var = new ev2(i, ConnectionsManager.getInstance(i).sendRequestTyped(tLMethod, new lc((byte) 0), new kg2(cancellationToken, taskCompletionSource, (byte) 14), 8), (byte) 3);
+                Runnable[] runnableArr = this.e;
+                runnableArr[0] = ev2Var;
+                if (cancellationToken.isCancellationRequested()) {
+                    runnableArr[0].run();
+                }
+            } catch (Exception e) {
+                taskCompletionSource.trySetException(e);
             }
-            boolean z = false;
-            SubscriptionInfo subscriptionInfo = null;
-            int[] iArr = null;
-            if (i2 >= 29) {
-                SubscriptionManager subscriptionManager = (SubscriptionManager) context.getSystemService(SubscriptionManager.class);
-                if (subscriptionManager != null) {
-                    iArr = subscriptionManager.getSubscriptionIds(i);
-                }
-                if (iArr != null && iArr.length > 0) {
-                    return iArr[0];
-                }
-            } else {
-                if (context.checkSelfPermission("android.permission.READ_PHONE_STATE") == 0) {
-                    z = true;
-                }
-                if (z) {
-                    SubscriptionManager subscriptionManager2 = (SubscriptionManager) context.getSystemService("telephony_subscription_service");
-                    if (subscriptionManager2 != null) {
-                        subscriptionInfo = subscriptionManager2.getActiveSubscriptionInfoForSimSlotIndex(i);
-                    }
-                    if (subscriptionInfo != null) {
-                        return subscriptionInfo.getSubscriptionId();
-                    }
-                }
-            }
-            return -1;
-        } catch (Exception e) {
-            tg4.g(e, true);
-            return -1;
+        }
+    }
+
+    @Override
+    public final void r(Object obj) {
+        r05 r05Var = (r05) obj;
+        if (this.a.isCancellationRequested()) {
+            return;
+        }
+        boolean z = r05Var instanceof iw7;
+        TaskCompletionSource taskCompletionSource = this.b;
+        if (z) {
+            taskCompletionSource.trySetException(new Exception("EMPTY"));
+        } else if (!(r05Var instanceof o05) && !(r05Var instanceof s05)) {
+            taskCompletionSource.trySetException(r05Var);
+        } else {
+            taskCompletionSource.trySetException(new CancellationException());
         }
     }
 }

@@ -1,16 +1,20 @@
 package defpackage;
+public final class jpg implements Runnable {
+    public final rug a;
+    public final xsg b;
 
-import android.os.Build;
-public abstract class jpg {
-    public static final int a;
+    public jpg(rug rugVar, xsg xsgVar) {
+        this.a = rugVar;
+        this.b = xsgVar;
+    }
 
-    static {
-        int i;
-        if (Build.VERSION.SDK_INT >= 31) {
-            i = 33554432;
-        } else {
-            i = 0;
+    @Override
+    public final void run() {
+        if (this.a.a == this) {
+            xsg xsgVar = this.b;
+            if (aqg.h.f(this.a, this, rug.h(xsgVar))) {
+                rug.j(this.a);
+            }
         }
-        a = i;
     }
 }

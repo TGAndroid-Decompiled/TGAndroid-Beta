@@ -1,23 +1,24 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public abstract class rrb extends TLObject {
-    public static rrb a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -1007487743) {
-            if (i != -910564679) {
-                if (i != -867328308) {
-                    tLObject = null;
-                } else {
-                    tLObject = new TLObject();
-                }
-            } else {
-                tLObject = new TLObject();
-            }
-        } else {
-            tLObject = new TLObject();
-        }
-        return (rrb) TLObject.TLdeserialize("BusinessAwayMessageSchedule", tLObject, inputSerializedData, i, z);
+public final class rrb extends TLObject {
+    public int days;
+
+    @Override
+    public final String getName() {
+        return "accountDaysTTL";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.days = inputSerializedData.readInt32(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1194283041);
+        outputSerializedData.writeInt32(this.days);
     }
 }

@@ -46,8 +46,8 @@ public final class pt0 implements SensorEventListener {
                     jSONObject.put("alpha", -fArr4[0]);
                     jSONObject.put("beta", -fArr4[1]);
                     jSONObject.put("gamma", fArr4[2]);
-                    cx0 cx0Var = qt0Var.k;
-                    cx0Var.c("window.Telegram.WebView.receiveEvent('device_orientation_changed', " + jSONObject + ");");
+                    dx0 dx0Var = qt0Var.k;
+                    dx0Var.c("window.Telegram.WebView.receiveEvent('device_orientation_changed', " + jSONObject + ");");
                 } catch (Exception unused) {
                 }
             }

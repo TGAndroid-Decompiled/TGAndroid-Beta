@@ -2,25 +2,25 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class eyc extends zsc {
-    public long gift_id;
-    public cqc state;
+public final class eyc extends rvc {
+    public y6c call;
+    public s3c message;
 
     @Override
     public final String getName() {
-        return "updateStarGiftAuctionState";
+        return "updateGroupCallMessage";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.gift_id = inputSerializedData.readInt64(z);
-        this.state = cqc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.call = y6c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.message = s3c.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1222788802);
-        outputSerializedData.writeInt64(this.gift_id);
-        this.state.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-667783411);
+        this.call.serializeToStream(outputSerializedData);
+        this.message.serializeToStream(outputSerializedData);
     }
 }

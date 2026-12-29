@@ -1,29 +1,48 @@
 package defpackage;
 
+import android.view.KeyEvent;
 import android.view.View;
-public final class i6a implements View.OnClickListener {
-    public final byte a;
-    public final n6a b;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+public final class i6a implements TextView.OnEditorActionListener {
+    public final h6a a;
+    public final int b;
+    public final TLRPC.Reaction c;
+    public final ze[] d;
+    public final View e;
 
-    public i6a(n6a n6aVar, byte b) {
-        this.a = b;
-        this.b = n6aVar;
+    public i6a(h6a h6aVar, int i, TLRPC.Reaction reaction, ze[] zeVarArr, View view) {
+        this.a = h6aVar;
+        this.b = i;
+        this.c = reaction;
+        this.d = zeVarArr;
+        this.e = view;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        n6a n6aVar = this.b;
-        switch (b) {
-            case 0:
-                if (n6aVar.d0 == null) {
-                    n6aVar.dismiss();
-                    return;
-                }
-                return;
-            default:
-                n6aVar.dismiss();
-                return;
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        if (i != 6) {
+            return false;
         }
+        h6a h6aVar = this.a;
+        String obj = h6aVar.getText().toString();
+        if (obj.length() > 12) {
+            nm.E3(h6aVar);
+            return true;
+        }
+        mk7.w1(this.b).B4(af9.e(this.c), obj);
+        ze[] zeVarArr = this.d;
+        ze zeVar = zeVarArr[0];
+        if (zeVar != null) {
+            zeVar.dismiss();
+        }
+        if (zeVarArr[0] == m6a.L) {
+            m6a.L = null;
+        }
+        View view = this.e;
+        if (view != null) {
+            view.requestFocus();
+        }
+        return true;
     }
 }

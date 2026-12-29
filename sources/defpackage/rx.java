@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.view.View;
-public final class rx extends o32 {
+public final class rx extends p32 {
     public boolean g0;
 
     @Override

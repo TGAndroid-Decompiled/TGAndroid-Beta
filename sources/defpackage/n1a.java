@@ -1,23 +1,12 @@
 package defpackage;
-public abstract class n1a {
-    public boolean a;
-    public boolean b;
-    public long c = 104857600;
-
-    public final boolean a() {
-        if (!this.a && !this.b) {
-            return false;
-        }
-        return true;
+public final class n1a extends dv6 {
+    @Override
+    public final boolean V0(pu6 pu6Var) {
+        return false;
     }
 
-    public void b() {
-        if (a()) {
-            this.b = false;
-            this.a = false;
-            return;
-        }
-        this.a = true;
-        this.b = true;
+    @Override
+    public final boolean W0(pu6 pu6Var) {
+        return false;
     }
 }

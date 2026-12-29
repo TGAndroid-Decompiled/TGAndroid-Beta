@@ -1,30 +1,19 @@
 package defpackage;
-
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.ActionBar.e;
 public final class e49 implements Runnable {
     public final byte a;
-    public final e b;
-    public final TL_wallet.card c;
+    public final Object b;
+    public final Object c;
+    public final Object d;
 
-    public e49(e eVar, TL_wallet.card cardVar, byte b) {
+    public e49(Object obj, Object obj2, Object obj3, byte b) {
         this.a = b;
-        this.b = eVar;
-        this.c = cardVar;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        TL_wallet.card cardVar = this.c;
-        e eVar = this.b;
-        switch (b) {
-            case 0:
-                eVar.presentFragment(new nrf(eVar.getCurrentAccount(), cardVar.address));
-                return;
-            default:
-                eVar.presentFragment(new nrf(eVar.getCurrentAccount(), cardVar.address));
-                return;
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.e49.run():void");
     }
 }

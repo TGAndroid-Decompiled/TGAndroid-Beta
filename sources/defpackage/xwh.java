@@ -1,15 +1,17 @@
 package defpackage;
+public final class xwh implements s08 {
+    public static final xwh a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class xwh {
-    public static t0a a(byte[] bArr, Parcelable.Creator creator) {
-        dvh.h(creator);
-        Parcel obtain = Parcel.obtain();
-        obtain.unmarshall(bArr, 0, bArr.length);
-        obtain.setDataPosition(0);
-        t0a t0aVar = (t0a) creator.createFromParcel(obtain);
-        obtain.recycle();
-        return t0aVar;
+    static {
+        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

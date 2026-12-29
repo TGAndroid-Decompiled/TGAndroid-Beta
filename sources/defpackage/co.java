@@ -10,15 +10,15 @@ public final class co {
     public static final bo h = new bo("progress", (byte) 0);
     public final TextPaint c;
     public ObjectAnimator d;
-    public final od2 g;
+    public final pd2 g;
     public final ArrayList a = new ArrayList();
     public final ArrayList b = new ArrayList();
     public float e = 0.0f;
     public int f = 1;
 
-    public co(od2 od2Var, TextPaint textPaint) {
+    public co(pd2 pd2Var, TextPaint textPaint) {
         this.c = textPaint;
-        this.g = od2Var;
+        this.g = pd2Var;
     }
 
     public final int a() {

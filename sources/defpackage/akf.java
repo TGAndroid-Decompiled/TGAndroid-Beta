@@ -1,21 +1,39 @@
 package defpackage;
 
-import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.os.Build;
+import android.util.Log;
 import android.view.View;
-public final class akf extends View {
-    public yva a;
-    public boolean b;
+import java.lang.reflect.Method;
+import java.util.WeakHashMap;
+public abstract class akf {
+    public static final Method a;
+    public static final boolean b;
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        yva yvaVar;
-        if (!this.b && (yvaVar = this.a) != null) {
-            yvaVar.b(canvas, this);
+    static {
+        boolean z;
+        if (Build.VERSION.SDK_INT >= 27) {
+            z = true;
+        } else {
+            z = false;
+        }
+        b = z;
+        try {
+            Method declaredMethod = View.class.getDeclaredMethod("computeFitSystemWindows", Rect.class, Rect.class);
+            a = declaredMethod;
+            if (!declaredMethod.isAccessible()) {
+                declaredMethod.setAccessible(true);
+            }
+        } catch (NoSuchMethodException unused) {
+            Log.d("ViewUtils", "Could not find method computeFitSystemWindows. Oh well.");
         }
     }
 
-    public void setState(boolean z) {
-        this.b = z;
-        invalidate();
+    public static boolean a(View view) {
+        WeakHashMap weakHashMap = cif.a;
+        if (view.getLayoutDirection() == 1) {
+            return true;
+        }
+        return false;
     }
 }

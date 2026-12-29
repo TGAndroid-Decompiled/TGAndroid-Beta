@@ -2,28 +2,25 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-public final class sjd extends TLMethod {
-    public String phone_code;
-    public String phone_code_hash;
-    public String phone_number;
-
+import org.telegram.tgnet.Vector;
+public final class sjd extends qjd {
     @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return qzc.TLdeserialize(inputSerializedData, i, z);
+    public final String getName() {
+        return "photos.photosSlice";
     }
 
     @Override
-    public final String getName() {
-        return "account.changePhone";
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.count = inputSerializedData.readInt32(z);
+        this.photos = Vector.deserialize(inputSerializedData, new rfe((byte) 2), z);
+        this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1891839707);
-        outputSerializedData.writeString(this.phone_number);
-        outputSerializedData.writeString(this.phone_code_hash);
-        outputSerializedData.writeString(this.phone_code);
+        outputSerializedData.writeInt32(352657236);
+        outputSerializedData.writeInt32(this.count);
+        Vector.serialize(outputSerializedData, this.photos);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

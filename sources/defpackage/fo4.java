@@ -1,26 +1,41 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-public final class fo4 extends vy2 {
-    public LinkedHashMap a;
-    public Iterator b;
-    public oia c;
-    public LinkedHashMap d;
-    public Object e;
-    public Object f;
-    public final go4 h;
-    public int n;
+import java.util.concurrent.CountDownLatch;
+public final class fo4 {
+    public final CountDownLatch a;
+    public q03 b = null;
 
-    public fo4(go4 go4Var, uy2 uy2Var) {
-        super(uy2Var);
-        this.h = go4Var;
+    public fo4(CountDownLatch countDownLatch) {
+        this.a = countDownLatch;
     }
 
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        this.f = obj;
-        this.n |= Integer.MIN_VALUE;
-        return this.h.b(this);
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof fo4) {
+                fo4 fo4Var = (fo4) obj;
+                if (!this.a.equals(fo4Var.a) || !vy5.a(this.b, fo4Var.b)) {
+                    return false;
+                }
+                return true;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        int hashCode;
+        int hashCode2 = this.a.hashCode() * 31;
+        q03 q03Var = this.b;
+        if (q03Var == null) {
+            hashCode = 0;
+        } else {
+            hashCode = q03Var.hashCode();
+        }
+        return hashCode2 + hashCode;
+    }
+
+    public final String toString() {
+        return "Dependency(latch=" + this.a + ", subscriber=" + this.b + ')';
     }
 }

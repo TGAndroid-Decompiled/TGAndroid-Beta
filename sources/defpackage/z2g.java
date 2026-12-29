@@ -1,19 +1,14 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class z2g extends d2g {
-    @Override
-    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i == 2) {
-            Parcelable.Creator creator = Bundle.CREATOR;
-            i2g.b(parcel);
-            b((Bundle) i2g.a(parcel));
-            return true;
-        }
-        return false;
+import android.view.ActionMode;
+import android.view.SearchEvent;
+import android.view.Window;
+public abstract class z2g {
+    public static boolean a(Window.Callback callback, SearchEvent searchEvent) {
+        return callback.onSearchRequested(searchEvent);
     }
 
-    public abstract void b(Bundle bundle);
+    public static ActionMode b(Window.Callback callback, ActionMode.Callback callback2, int i) {
+        return callback.onWindowStartingActionMode(callback2, i);
+    }
 }

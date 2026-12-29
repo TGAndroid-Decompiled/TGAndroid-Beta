@@ -1,8 +1,50 @@
 package defpackage;
-public interface rj9 {
-    void c();
 
-    void j();
+import com.google.android.gms.cast.MediaError;
+import java.util.ArrayList;
+public abstract class rj9 {
+    public void a() {
+    }
 
-    void k();
+    public void c() {
+    }
+
+    public void d() {
+    }
+
+    public void e() {
+    }
+
+    public void f() {
+    }
+
+    public void g() {
+    }
+
+    public void o() {
+    }
+
+    public void b(MediaError mediaError) {
+    }
+
+    public void i(int[] iArr) {
+    }
+
+    public void k(s17[] s17VarArr) {
+    }
+
+    public void l(int[] iArr) {
+    }
+
+    public void n(int[] iArr) {
+    }
+
+    public void j(int[] iArr, int i) {
+    }
+
+    public void m(ArrayList arrayList, ArrayList arrayList2, int i) {
+    }
+
+    public void h(String str, long j, int i, long j2, long j3) {
+    }
 }

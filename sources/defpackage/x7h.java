@@ -1,8 +1,17 @@
 package defpackage;
-public abstract class x7h {
-    public static final int a = 0;
+public final class x7h implements s08 {
+    public static final x7h a = new Object();
 
     static {
-        kch kchVar = kch.c;
+        zkg.l(mob.p(jdg.class, mob.r(mob.p(jdg.class, new icg(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

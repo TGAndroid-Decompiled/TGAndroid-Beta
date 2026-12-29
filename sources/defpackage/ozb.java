@@ -1,14 +1,9 @@
 package defpackage;
 
-import org.telegram.tgnet.OutputSerializedData;
-public final class ozb extends mzb {
+import org.telegram.tgnet.InputSerializedData;
+public final class ozb extends nzb {
     @Override
-    public final String getName() {
-        return "encryptedFileEmpty";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1038136962);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.id = inputSerializedData.readInt32(z);
     }
 }

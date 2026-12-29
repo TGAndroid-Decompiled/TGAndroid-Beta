@@ -1,39 +1,27 @@
 package defpackage;
+public final class m2b implements Runnable {
+    public final byte a;
+    public final v4b b;
+    public final aid c;
 
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-public final class m2b extends j2b {
-    public final boolean c;
-    public final ImageReceiver d;
-
-    public m2b(View view, tpc tpcVar) {
-        this.a = tpcVar.name;
-        this.b = pzh.a(tpcVar);
-        this.c = true;
-        ImageReceiver imageReceiver = new ImageReceiver(view);
-        this.d = imageReceiver;
-        s7b.m1(imageReceiver, tpcVar.document, 160);
+    public m2b(v4b v4bVar, aid aidVar, byte b) {
+        this.a = b;
+        this.b = v4bVar;
+        this.c = aidVar;
     }
 
     @Override
-    public final void a() {
-        if (this.c) {
-            this.d.J();
+    public final void run() {
+        byte b = this.a;
+        aid aidVar = this.c;
+        v4b v4bVar = this.b;
+        switch (b) {
+            case 0:
+                mk7.w1(v4bVar.a).d4(aidVar.updates, false);
+                return;
+            default:
+                mk7.w1(v4bVar.a).d4(aidVar.updates, false);
+                return;
         }
-    }
-
-    @Override
-    public final boolean b() {
-        if (this.d.x() != null) {
-            return true;
-        }
-        return false;
-    }
-
-    public m2b(cg0 cg0Var, tpc tpcVar) {
-        this.a = tpcVar.name;
-        this.b = pzh.a(tpcVar);
-        this.c = false;
-        this.d = cg0Var.getImageReceiver();
     }
 }

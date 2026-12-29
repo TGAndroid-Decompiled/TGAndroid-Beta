@@ -1,58 +1,62 @@
 package defpackage;
-public abstract class a1a {
-    public final tq7 a;
-    public final int b;
-    public final jm7 c;
-    public boolean d;
 
-    public a1a(dt4 dt4Var, tq7 tq7Var) {
-        this.a = tq7Var;
-        this.c = dt4Var.m;
-        this.b = t0i.b(dt4Var.t);
+import android.graphics.Canvas;
+import android.graphics.RecordingCanvas;
+import android.graphics.RenderEffect;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
+public final class a1a implements v65, jn0 {
+    public final RenderNode a;
+    public final o79 b;
+    public boolean c;
+
+    public a1a(o79 o79Var) {
+        RenderNode renderNode = new RenderNode("rtmpStreamGlass");
+        this.a = renderNode;
+        this.b = o79Var;
+        float max = Math.max(0.0f, ((((nm.O(9.0f) * 0.57735f) + 0.5f) / 5.0f) - 0.5f) / 0.57735f);
+        renderNode.setRenderEffect(RenderEffect.createBlurEffect(max, max, Shader.TileMode.CLAMP));
+        renderNode.setPivotX(0.0f);
+        renderNode.setPivotY(0.0f);
+        renderNode.setScaleX(5.0f);
+        renderNode.setScaleY(5.0f);
     }
 
-    public static String i(dt4 dt4Var, dv5 dv5Var) {
-        String str = dt4Var.t;
-        wn2 wn2Var = dt4Var.L;
-        str.getClass();
-        boolean m = sm7.m(str);
-        ?? wu5Var = new wu5(4);
-        wu5Var.f(str);
-        if (m) {
-            wu5Var.c("video/hevc");
-            wu5Var.c("video/avc");
-        }
-        wu5Var.g(dv5Var);
-        dv5 c = wu5Var.h().c();
-        for (int i = 0; i < c.size(); i++) {
-            String str2 = (String) c.get(i);
-            if (dv5Var.contains(str2)) {
-                if (m && wn2.h(wn2Var)) {
-                    if (!u64.f(str2, wn2Var).isEmpty()) {
-                        return str2;
-                    }
-                } else if (!u64.e(str2).isEmpty()) {
-                    return str2;
-                }
+    public final void a(int i, int i2) {
+        if (!this.c && i > 0 && i2 > 0 && d65.f().a) {
+            int i3 = (i + 4) / 5;
+            int i4 = (i2 + 4) / 5;
+            this.a.setPosition(0, 0, i3, i4);
+            this.c = true;
+            RecordingCanvas beginRecording = this.a.beginRecording(i3, i4);
+            try {
+                beginRecording.scale(0.2f, 0.2f);
+                this.b.c(beginRecording);
+            } finally {
+                this.a.endRecording();
+                this.c = false;
             }
         }
-        return null;
     }
 
-    public abstract hd5 j(jy3 jy3Var, dt4 dt4Var, int i);
-
-    public abstract wb3 k();
-
-    public abstract dt4 l();
-
-    public abstract boolean m();
-
-    public boolean n() {
-        return false;
+    @Override
+    public final in0 b() {
+        return new z0a(this);
     }
 
-    public abstract void p();
+    @Override
+    public final void n(float f, float f2, float f3, float f4, Canvas canvas) {
+        canvas.save();
+        canvas.clipRect(f, f2, f3, f4);
+        if (d65.f().a && canvas.isHardwareAccelerated()) {
+            canvas.drawRenderNode(this.a);
+        } else {
+            canvas.drawColor(-14933463);
+        }
+        canvas.restore();
+    }
 
-    public void o() {
+    @Override
+    public final void c(in0 in0Var) {
     }
 }

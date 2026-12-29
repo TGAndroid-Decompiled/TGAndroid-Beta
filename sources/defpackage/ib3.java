@@ -1,36 +1,32 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public final class ib3 implements DialogInterface.OnClickListener {
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class ib3 implements RequestDelegate {
     public final byte a;
-    public final int b;
+    public final lb3 b;
 
-    public ib3(int i, byte b) {
+    public ib3(lb3 lb3Var, byte b) {
         this.a = b;
-        this.b = i;
+        this.b = lb3Var;
     }
 
     @Override
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        switch (this.a) {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        lb3 lb3Var = this.b;
+        switch (b) {
             case 0:
-                int i2 = 2 - i;
-                if (i2 == this.b) {
-                    fna.v(-1);
-                    return;
-                } else {
-                    fna.v(i2);
-                    return;
-                }
+                ?? tLMethod = new TLMethod();
+                tLMethod.suggestion = "VALIDATE_PASSWORD";
+                tLMethod.peer = new TLObject();
+                lb3Var.getConnectionsManager().sendRequest(tLMethod, new ib3(lb3Var, (byte) 1));
+                return;
             default:
-                int i3 = 2 - i;
-                if (i3 == this.b) {
-                    fna.v(-1);
-                    return;
-                } else {
-                    fna.v(i3);
-                    return;
-                }
+                lb3Var.getMessagesController().c3(true);
+                return;
         }
     }
 }

@@ -2,46 +2,25 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 public final class zsd extends TLMethod {
-    public boolean add_phone_privacy_exception;
-    public String first_name;
-    private int flags;
-    public b9c id;
-    public String last_name;
-    public TLRPC.TL_textWithEntities note;
-    public String phone;
+    public y4c channel;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override
     public final String getName() {
-        return "contacts.addContact";
+        return "channels.deactivateAllUsernames";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-642109868);
-        boolean z = true;
-        int flag = TLObject.setFlag(this.flags, 1, this.add_phone_privacy_exception);
-        this.flags = flag;
-        if (this.note == null) {
-            z = false;
-        }
-        int flag2 = TLObject.setFlag(flag, 2, z);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        this.id.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.first_name);
-        outputSerializedData.writeString(this.last_name);
-        outputSerializedData.writeString(this.phone);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.note.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(170155475);
+        this.channel.serializeToStream(outputSerializedData);
     }
 }

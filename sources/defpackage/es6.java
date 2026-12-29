@@ -1,50 +1,121 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class es6 extends qt4 {
-    public static final Object h = new Object();
-    public final Object f;
-    public final Object g;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
+import android.view.Choreographer;
+import android.view.PixelCopy;
+import android.view.Surface;
+import android.view.SurfaceView;
+import android.view.View;
+import android.view.ViewGroup;
+public final class es6 {
+    public final Runnable a;
+    public SurfaceView d;
+    public Bitmap e;
+    public Bitmap f;
+    public boolean g;
+    public boolean h;
+    public boolean i;
+    public boolean j;
+    public boolean k;
+    public long l;
+    public final Handler b = new Handler(Looper.getMainLooper());
+    public final Paint c = new Paint(2);
+    public final d02 m = new d02(this, (byte) 2);
+    public final yy5 n = new yy5(this, (byte) 28);
 
-    public es6(cne cneVar, Object obj, Object obj2) {
-        super(cneVar);
-        this.f = obj;
-        this.g = obj2;
+    public es6(Runnable runnable) {
+        this.a = runnable;
     }
 
-    @Override
-    public final int b(Object obj) {
-        Object obj2;
-        if (h == obj && (obj2 = this.g) != null) {
-            obj = obj2;
+    public static View b(View view, Class cls) {
+        if (cls.isInstance(view)) {
+            return (View) cls.cast(view);
         }
-        return this.e.b(obj);
+        if (view instanceof ViewGroup) {
+            ViewGroup viewGroup = (ViewGroup) view;
+            for (int i = 0; i < viewGroup.getChildCount(); i++) {
+                View b = b(viewGroup.getChildAt(i), cls);
+                if (b != null) {
+                    return b;
+                }
+            }
+            return null;
+        }
+        return null;
     }
 
-    @Override
-    public final zme f(int i, zme zmeVar, boolean z) {
-        this.e.f(i, zmeVar, z);
-        if (Objects.equals(zmeVar.b, this.g) && z) {
-            zmeVar.b = h;
+    public final void a(Canvas canvas, RectF rectF, float f) {
+        Bitmap bitmap = this.e;
+        if (bitmap != null && !bitmap.isRecycled() && f > 0.0f) {
+            Paint paint = this.c;
+            paint.setAlpha((int) (Math.min(1.0f, f) * 255.0f));
+            canvas.drawBitmap(bitmap, (Rect) null, rectF, paint);
         }
-        return zmeVar;
     }
 
-    @Override
-    public final Object l(int i) {
-        Object l = this.e.l(i);
-        if (Objects.equals(l, this.g)) {
-            return h;
+    public final void c() {
+        this.l = SystemClock.uptimeMillis() + 1500;
+        if (this.k) {
+            this.b.removeCallbacks(this.n);
+            this.k = false;
         }
-        return l;
+        d();
     }
 
-    @Override
-    public final bne m(int i, bne bneVar, long j) {
-        this.e.m(i, bneVar, j);
-        if (Objects.equals(bneVar.a, this.f)) {
-            bneVar.a = bne.p;
+    public final void d() {
+        if (this.g && !this.i && this.d != null && !this.j && !this.k) {
+            if (SystemClock.uptimeMillis() < this.l) {
+                this.j = true;
+                Choreographer.getInstance().postFrameCallback(this.m);
+                return;
+            }
+            this.k = true;
+            this.b.postDelayed(this.n, 400L);
         }
-        return bneVar;
+    }
+
+    public final void e() {
+        Surface surface;
+        if (this.g && !this.i) {
+            if (!this.h) {
+                SurfaceView surfaceView = this.d;
+                if (Build.VERSION.SDK_INT >= 24 && surfaceView != null && surfaceView.isAttachedToWindow() && surfaceView.getWidth() > 0 && surfaceView.getHeight() > 0 && (surface = surfaceView.getHolder().getSurface()) != null && surface.isValid()) {
+                    int max = Math.max(1, surfaceView.getWidth() / 4);
+                    int max2 = Math.max(1, surfaceView.getHeight() / 4);
+                    Bitmap bitmap = this.f;
+                    if (bitmap == null || bitmap.getWidth() != max || this.f.getHeight() != max2) {
+                        this.f = Bitmap.createBitmap(max, max2, Bitmap.Config.ARGB_8888);
+                    }
+                    Bitmap bitmap2 = this.f;
+                    this.h = true;
+                    try {
+                        PixelCopy.request(surfaceView, bitmap2, new vl(this, bitmap2, (byte) 2), this.b);
+                    } catch (Exception e) {
+                        this.h = false;
+                        ug4.g(e, true);
+                    }
+                }
+            }
+            d();
+        }
+    }
+
+    public final void f() {
+        if (this.j) {
+            Choreographer.getInstance().removeFrameCallback(this.m);
+            this.j = false;
+        }
+        if (this.k) {
+            this.b.removeCallbacks(this.n);
+            this.k = false;
+        }
     }
 }

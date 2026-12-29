@@ -3,7 +3,7 @@ package defpackage;
 import android.graphics.Bitmap;
 import android.graphics.drawable.BitmapDrawable;
 import org.telegram.messenger.MediaController;
-public final class x20 implements w7f {
+public final class x20 implements nbf {
     public final byte a;
     public final j40 b;
 

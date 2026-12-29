@@ -1,90 +1,124 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.json.JSONArray;
-import org.json.JSONObject;
+import java.util.Arrays;
+import java.util.HashMap;
 public final class fx8 {
-    public final String a;
-    public final long b;
-    public final String c;
-    public final String d;
-    public final ArrayList e;
-    public final String f;
-    public final xlf g;
+    public static final HashMap b;
+    public final int[] a;
 
-    public fx8(JSONObject jSONObject) {
-        this.a = jSONObject.optString("formattedPrice");
-        this.b = jSONObject.optLong("priceAmountMicros");
-        this.c = jSONObject.optString("priceCurrencyCode");
-        String optString = jSONObject.optString("offerIdToken");
-        xlf xlfVar = null;
-        this.d = true == optString.isEmpty() ? null : optString;
-        jSONObject.optString("offerId").getClass();
-        jSONObject.optString("purchaseOptionId").getClass();
-        jSONObject.optInt("offerType");
-        JSONArray optJSONArray = jSONObject.optJSONArray("offerTags");
-        this.e = new ArrayList();
-        if (optJSONArray != null) {
-            for (int i = 0; i < optJSONArray.length(); i++) {
-                this.e.add(optJSONArray.getString(i));
-            }
-        }
-        if (jSONObject.has("fullPriceMicros")) {
-            jSONObject.optLong("fullPriceMicros");
-        }
-        JSONObject optJSONObject = jSONObject.optJSONObject("discountDisplayInfo");
-        if (optJSONObject != null) {
-            if (optJSONObject.has("percentageDiscount")) {
-                optJSONObject.optInt("percentageDiscount");
-            }
-            JSONObject optJSONObject2 = optJSONObject.optJSONObject("discountAmount");
-            if (optJSONObject2 != null) {
-                optJSONObject2.optString("formattedDiscountAmount");
-                optJSONObject2.optLong("discountAmountMicros");
-                optJSONObject2.optString("discountAmountCurrencyCode");
-            }
-        }
-        JSONObject optJSONObject3 = jSONObject.optJSONObject("validTimeWindow");
-        if (optJSONObject3 != null) {
-            if (optJSONObject3.has("startTimeMillis")) {
-                optJSONObject3.optLong("startTimeMillis");
-            }
-            if (optJSONObject3.has("endTimeMillis")) {
-                optJSONObject3.optLong("endTimeMillis");
-            }
-        }
-        JSONObject optJSONObject4 = jSONObject.optJSONObject("limitedQuantityInfo");
-        if (optJSONObject4 != null) {
-            optJSONObject4.getInt("maximumQuantity");
-            optJSONObject4.getInt("remainingQuantity");
-        }
-        this.f = jSONObject.optString("serializedDocid");
-        JSONObject optJSONObject5 = jSONObject.optJSONObject("preorderDetails");
-        if (optJSONObject5 != null) {
-            optJSONObject5.getLong("preorderReleaseTimeMillis");
-            optJSONObject5.getLong("preorderPresaleEndTimeMillis");
-        }
-        JSONObject optJSONObject6 = jSONObject.optJSONObject("rentalDetails");
-        if (optJSONObject6 != null) {
-            optJSONObject6.getString("rentalPeriod");
-            optJSONObject6.optString("rentalExpirationPeriod").getClass();
-        }
-        JSONObject optJSONObject7 = jSONObject.optJSONObject("autoPayDetails");
-        if (optJSONObject7 != null) {
-            Object obj = new Object();
-            optJSONObject7.getString("type");
-            xlfVar = obj;
-        }
-        this.g = xlfVar;
-        JSONArray optJSONArray2 = jSONObject.optJSONArray("pricingPhases");
-        if (optJSONArray2 != null) {
-            ArrayList arrayList = new ArrayList();
-            for (int i2 = 0; i2 < optJSONArray2.length(); i2++) {
-                JSONObject optJSONObject8 = optJSONArray2.optJSONObject(i2);
-                if (optJSONObject8 != null) {
-                    arrayList.add(new gx8(optJSONObject8));
+    static {
+        HashMap hashMap = new HashMap();
+        a(hashMap, 1, "keyword");
+        a(hashMap, 2, "operator", "entity");
+        a(hashMap, 3, "constant", "boolean");
+        a(hashMap, 4, "string", "string-literal", "char", "template-string");
+        a(hashMap, 5, "number");
+        a(hashMap, 6, "comment", "block-comment", "comment-multiline", "prolog", "doctype", "cdata");
+        a(hashMap, 7, "function", "function-definition", "function-variable", "function-name");
+        a(hashMap, 8, "builtin", "type");
+        a(hashMap, 9, "class-name");
+        a(hashMap, 10, "property");
+        a(hashMap, 11, "attr-name");
+        a(hashMap, 12, "attr-value");
+        a(hashMap, 13, "selector");
+        a(hashMap, 14, "tag");
+        a(hashMap, 15, "symbol");
+        a(hashMap, 16, "regex");
+        a(hashMap, 17, "url");
+        a(hashMap, 18, "atrule");
+        a(hashMap, 19, "inserted");
+        a(hashMap, 20, "deleted");
+        a(hashMap, 21, "punctuation");
+        a(hashMap, 256, "bold");
+        a(hashMap, 512, "italic");
+        a(hashMap, 257, "important");
+        b = hashMap;
+    }
+
+    public fx8(String[] strArr) {
+        this.a = new int[strArr.length];
+        for (int i = 0; i < strArr.length; i++) {
+            int i2 = 0;
+            for (String str : strArr[i].split("\\s+")) {
+                Integer num = (Integer) b.get(str);
+                if (num != null) {
+                    i2 = ((i2 & 255) == 0 ? i2 | (num.intValue() & 255) : i2) | (num.intValue() & (-256));
                 }
             }
+            this.a[i] = i2;
         }
+    }
+
+    public static void a(HashMap hashMap, int i, String... strArr) {
+        for (String str : strArr) {
+            hashMap.put(str, Integer.valueOf(i));
+        }
+    }
+
+    public final int[] b(i96 i96Var) {
+        int i;
+        int[] iArr = (int[]) i96Var.b;
+        int length = iArr.length / 5;
+        if (length == 0) {
+            return new int[0];
+        }
+        int[] iArr2 = new int[length];
+        int[] iArr3 = new int[length];
+        int[] iArr4 = new int[length];
+        ne neVar = new ne((byte) 12, false);
+        neVar.c = new int[48];
+        int i2 = -1;
+        int i3 = 0;
+        int i4 = 0;
+        while (i3 < length) {
+            int i5 = i3 * 5;
+            int i6 = iArr[i5];
+            int i7 = iArr[i5 + 1];
+            while (true) {
+                if (i2 >= 0) {
+                    int i8 = iArr3[i2];
+                    if (i8 <= i6) {
+                        neVar.j(i4, i8, iArr4[i2]);
+                        i4 = iArr3[i2];
+                        i2--;
+                    } else {
+                        neVar.j(i4, i6, iArr4[i2]);
+                        break;
+                    }
+                } else {
+                    break;
+                }
+            }
+            int i9 = iArr[i5 + 4];
+            if (i9 < 0) {
+                i = 0;
+            } else {
+                i = iArr2[i9];
+            }
+            int i10 = iArr[i5 + 2];
+            int[] iArr5 = this.a;
+            int i11 = iArr5[i10];
+            int i12 = iArr5[iArr[i5 + 3]];
+            int i13 = i12 & 255;
+            if (i13 == 0) {
+                i13 = i11 & 255;
+            }
+            if (i13 == 0) {
+                i13 = i & 255;
+            }
+            int i14 = i13 | ((i | i11 | i12) & (-256));
+            iArr2[i3] = i14;
+            i2++;
+            iArr3[i2] = i7;
+            iArr4[i2] = i14;
+            i3++;
+            i4 = i6;
+        }
+        while (i2 >= 0) {
+            neVar.j(i4, iArr3[i2], iArr4[i2]);
+            i4 = iArr3[i2];
+            i2--;
+        }
+        return Arrays.copyOf((int[]) neVar.c, neVar.b);
     }
 }

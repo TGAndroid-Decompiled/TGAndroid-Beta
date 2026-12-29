@@ -5,23 +5,21 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class jrd extends TLMethod {
-    public h2c channel;
-    public boolean restricted;
+    public String google_token;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
+        return c8d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "channels.restrictSponsoredMessages";
+        return "auth.finishFirebasePnvLogin";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1696000743);
-        this.channel.serializeToStream(outputSerializedData);
-        outputSerializedData.writeBool(this.restricted);
+        outputSerializedData.writeInt32(746916172);
+        outputSerializedData.writeString(this.google_token);
     }
 }

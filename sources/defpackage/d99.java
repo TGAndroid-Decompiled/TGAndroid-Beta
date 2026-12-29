@@ -1,4 +1,7 @@
 package defpackage;
-public interface d99 {
-    void b(c99 c99Var, int i);
+public final class d99 extends yb6 {
+    @Override
+    public final int p() {
+        return -1;
+    }
 }

@@ -1,55 +1,36 @@
 package defpackage;
 
-import android.os.Bundle;
-import j$.util.Objects;
-public final class lme extends hb9 {
-    public static final String d;
-    public static final String e;
-    public final boolean b;
-    public final boolean c;
+import android.content.Context;
+import java.util.HashSet;
+import org.telegram.ui.c0;
+public final class lme extends u01 implements rle {
+    public int e;
+    public final c0 f;
 
-    static {
-        String str = t7f.a;
-        d = "1";
-        e = "2";
-    }
-
-    public lme() {
-        this.b = false;
-        this.c = false;
+    public lme(c0 c0Var, Context context) {
+        super(context);
+        this.f = c0Var;
     }
 
     @Override
-    public final boolean b() {
-        return this.b;
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(yle.Ej));
     }
 
     @Override
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(hb9.a, 3);
-        bundle.putBoolean(d, this.b);
-        bundle.putBoolean(e, this.c);
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof lme) {
-            lme lmeVar = (lme) obj;
-            if (this.c == lmeVar.c && this.b == lmeVar.b) {
-                return true;
+    public final void updateColors() {
+        t01 t01Var = this.d;
+        if (t01Var != null) {
+            try {
+                int v0 = yle.v0(null, yle.Ej, false);
+                if (v0 != this.e) {
+                    this.e = v0;
+                    t01Var.setOuterColor(v0);
+                    t01Var.invalidate();
+                }
+            } catch (Exception e) {
+                ug4.g(e, true);
             }
-            return false;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Boolean.valueOf(this.b), Boolean.valueOf(this.c));
-    }
-
-    public lme(boolean z) {
-        this.b = true;
-        this.c = z;
     }
 }

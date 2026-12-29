@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.view.View;
-public final class qp0 implements ok, bva, aa2, d74 {
+public final class qp0 implements ok, wwa, ba2, e74 {
     public final yp0 a;
 
     public qp0(yp0 yp0Var) {
@@ -40,44 +40,44 @@ public final class qp0 implements ok, bva, aa2, d74 {
         int W0 = yp0Var.W0();
         for (int i5 = 0; i5 < ko0Var.f.getChildCount(); i5++) {
             View childAt = ko0Var.f.getChildAt(i5);
-            if (childAt instanceof zmb) {
-                vo voVar = ((zmb) childAt).r;
+            if (childAt instanceof hpb) {
+                vo voVar = ((hpb) childAt).r;
                 if (W0 <= 0) {
                     G = "";
                 } else {
-                    G = ki6.G(W0, "BoostingBoostsCountTitle", Integer.valueOf(W0));
+                    G = fj6.G(W0, "BoostingBoostsCountTitle", Integer.valueOf(W0));
                 }
                 voVar.a();
                 voVar.c(G, true, true);
             }
-            if (childAt instanceof ba2) {
-                ba2 ba2Var = (ba2) childAt;
-                int F = ko0Var.F(ba2Var.getChat());
-                boolean V = pe2.V(ba2Var.x);
-                if (ba2Var.y) {
+            if (childAt instanceof ca2) {
+                ca2 ca2Var = (ca2) childAt;
+                int F = ko0Var.F(ca2Var.getChat());
+                boolean V = qe2.V(ca2Var.x);
+                if (ca2Var.y) {
                     if (F >= 1) {
                         if (V) {
                             str2 = "Subscribers";
                         } else {
                             str2 = "Members";
                         }
-                        M0 = ki6.G(F, str2, new Object[0]);
+                        M0 = fj6.G(F, str2, new Object[0]);
                     } else {
                         if (V) {
                             i2 = 2131751313;
                         } else {
                             i2 = 2131754872;
                         }
-                        M0 = ki6.M0(i2, null);
+                        M0 = fj6.M0(i2, null);
                     }
-                    ba2Var.setSubtitle(M0);
+                    ca2Var.setSubtitle(M0);
                 } else {
                     if (V) {
                         str = "BoostingChannelWillReceiveBoost";
                     } else {
                         str = "BoostingGroupWillReceiveBoost";
                     }
-                    ba2Var.setSubtitle(ki6.G(W0, str, new Object[0]));
+                    ca2Var.setSubtitle(fj6.G(W0, str, new Object[0]));
                 }
             }
         }

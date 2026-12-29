@@ -1,17 +1,19 @@
 package defpackage;
-public final class lnh implements mz7 {
-    public static final lnh a = new Object();
 
-    static {
-        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class lnh extends c4 {
+    public static final Parcelable.Creator<lnh> CREATOR = new mnh((byte) 6);
+    public final byte[] a;
+
+    public lnh(byte[] bArr) {
+        this.a = bArr;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = n0i.r(parcel, 20293);
+        n0i.c(parcel, 2, this.a);
+        n0i.s(parcel, r);
     }
 }

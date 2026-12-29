@@ -35,8 +35,8 @@ public final class mt0 implements SensorEventListener {
                         jSONObject.put("x", -this.c[0]);
                         jSONObject.put("y", -this.c[1]);
                         jSONObject.put("z", -this.c[2]);
-                        cx0 cx0Var = qt0Var.k;
-                        cx0Var.c("window.Telegram.WebView.receiveEvent('accelerometer_changed', " + jSONObject + ");");
+                        dx0 dx0Var = qt0Var.k;
+                        dx0Var.c("window.Telegram.WebView.receiveEvent('accelerometer_changed', " + jSONObject + ");");
                         return;
                     } catch (Exception unused) {
                         return;
@@ -52,8 +52,8 @@ public final class mt0 implements SensorEventListener {
                         jSONObject2.put("x", fArr[0]);
                         jSONObject2.put("y", fArr[1]);
                         jSONObject2.put("z", fArr[2]);
-                        cx0 cx0Var2 = qt0Var.k;
-                        cx0Var2.c("window.Telegram.WebView.receiveEvent('gyroscope_changed', " + jSONObject2 + ");");
+                        dx0 dx0Var2 = qt0Var.k;
+                        dx0Var2.c("window.Telegram.WebView.receiveEvent('gyroscope_changed', " + jSONObject2 + ");");
                     } catch (Exception unused2) {
                     }
                     fArr[0] = 0.0f;

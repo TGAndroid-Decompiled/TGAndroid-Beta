@@ -1,369 +1,314 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.TypedArray;
-import android.os.Build;
-import android.util.AttributeSet;
-import android.util.Log;
-import android.util.SparseArray;
-import android.view.KeyEvent;
-import android.view.View;
-import android.view.ViewParent;
-import android.view.WindowInsets;
-import android.view.accessibility.AccessibilityEvent;
-import android.view.accessibility.AccessibilityManager;
-import java.lang.ref.WeakReference;
-import java.lang.reflect.Field;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.WeakHashMap;
-public abstract class fef {
-    public static WeakHashMap a = null;
-    public static Field b = null;
-    public static boolean c = false;
-    public static final int[] d = {2131296272, 2131296273, 2131296284, 2131296295, 2131296298, 2131296299, 2131296300, 2131296301, 2131296302, 2131296303, 2131296274, 2131296275, 2131296276, 2131296277, 2131296278, 2131296279, 2131296280, 2131296281, 2131296282, 2131296283, 2131296285, 2131296286, 2131296287, 2131296288, 2131296289, 2131296290, 2131296291, 2131296292, 2131296293, 2131296294, 2131296296, 2131296297};
-    public static final sdf e = new Object();
-    public static final udf f = new udf();
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+public final class fef extends Drawable {
+    public static final int[] r = {10, 7, 26, 16, 10, 25};
+    public final Paint a;
+    public final TextPaint b;
+    private Path c;
+    public boolean d;
+    public final boolean e;
+    private Path f;
+    public int g;
+    public float h;
+    public float i;
+    public boolean j;
+    public boolean k;
+    public boolean l;
+    public long m;
+    public eef n;
+    public long o;
+    public String p;
+    public float q;
 
-    public static xff a(View view) {
-        WeakHashMap weakHashMap = a;
-        if (weakHashMap == null) {
-            weakHashMap = new WeakHashMap();
-            a = weakHashMap;
-        }
-        xff xffVar = (xff) weakHashMap.get(view);
-        if (xffVar == null) {
-            xff xffVar2 = new xff(view);
-            a.put(view, xffVar2);
-            return xffVar2;
-        }
-        return xffVar;
-    }
-
-    public static g0g b(View view, g0g g0gVar) {
-        WindowInsets a2;
-        WindowInsets g = g0gVar.g();
-        if (g != null) {
-            if (Build.VERSION.SDK_INT >= 30) {
-                a2 = cef.a(view, g);
-            } else {
-                a2 = vdf.a(view, g);
-            }
-            if (!a2.equals(g)) {
-                return g0g.h(view, a2);
-            }
-        }
-        return g0gVar;
-    }
-
-    public static boolean c(View view, KeyEvent keyEvent) {
-        if (Build.VERSION.SDK_INT < 28) {
-            ArrayList arrayList = eef.d;
-            eef eefVar = (eef) view.getTag(2131296696);
-            eef eefVar2 = eefVar;
-            if (eefVar == null) {
-                ?? obj = new Object();
-                obj.a = null;
-                obj.b = null;
-                obj.c = null;
-                view.setTag(2131296696, obj);
-                eefVar2 = obj;
-            }
-            if (keyEvent.getAction() == 0) {
-                WeakHashMap weakHashMap = eefVar2.a;
-                if (weakHashMap != null) {
-                    weakHashMap.clear();
-                }
-                ArrayList arrayList2 = eef.d;
-                if (!arrayList2.isEmpty()) {
-                    synchronized (arrayList2) {
-                        if (eefVar2.a == null) {
-                            eefVar2.a = new WeakHashMap();
-                        }
-                        for (int size = arrayList2.size() - 1; size >= 0; size--) {
-                            ArrayList arrayList3 = eef.d;
-                            View view2 = (View) ((WeakReference) arrayList3.get(size)).get();
-                            if (view2 == null) {
-                                arrayList3.remove(size);
-                            } else {
-                                eefVar2.a.put(view2, Boolean.TRUE);
-                                for (ViewParent parent = view2.getParent(); parent instanceof View; parent = parent.getParent()) {
-                                    eefVar2.a.put((View) parent, Boolean.TRUE);
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-            View a2 = eefVar2.a(view);
-            if (keyEvent.getAction() == 0) {
-                int keyCode = keyEvent.getKeyCode();
-                if (a2 != null && !KeyEvent.isModifierKey(keyCode)) {
-                    SparseArray sparseArray = eefVar2.b;
-                    if (sparseArray == null) {
-                        sparseArray = new SparseArray();
-                        eefVar2.b = sparseArray;
-                    }
-                    sparseArray.put(keyCode, new WeakReference(a2));
-                }
-            }
-            if (a2 != null) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public static boolean d(View view, KeyEvent keyEvent) {
-        ArrayList arrayList;
-        int size;
-        int indexOfKey;
-        if (Build.VERSION.SDK_INT < 28) {
-            ArrayList arrayList2 = eef.d;
-            eef eefVar = (eef) view.getTag(2131296696);
-            WeakReference weakReference = null;
-            eef eefVar2 = eefVar;
-            if (eefVar == null) {
-                ?? obj = new Object();
-                obj.a = null;
-                obj.b = null;
-                obj.c = null;
-                view.setTag(2131296696, obj);
-                eefVar2 = obj;
-            }
-            WeakReference weakReference2 = eefVar2.c;
-            if (weakReference2 == null || weakReference2.get() != keyEvent) {
-                eefVar2.c = new WeakReference(keyEvent);
-                SparseArray sparseArray = eefVar2.b;
-                if (sparseArray == null) {
-                    sparseArray = new SparseArray();
-                    eefVar2.b = sparseArray;
-                }
-                if (keyEvent.getAction() == 1 && (indexOfKey = sparseArray.indexOfKey(keyEvent.getKeyCode())) >= 0) {
-                    weakReference = (WeakReference) sparseArray.valueAt(indexOfKey);
-                    sparseArray.removeAt(indexOfKey);
-                }
-                if (weakReference == null) {
-                    weakReference = (WeakReference) sparseArray.get(keyEvent.getKeyCode());
-                }
-                if (weakReference != null) {
-                    View view2 = (View) weakReference.get();
-                    if (view2 == null || !view2.isAttachedToWindow() || (arrayList = (ArrayList) view2.getTag(2131296697)) == null || (size = arrayList.size() - 1) < 0) {
-                        return true;
-                    }
-                    arrayList.get(size).getClass();
-                    wte.g();
-                    return false;
-                }
-            }
-        }
-        return false;
-    }
-
-    public static View.AccessibilityDelegate e(View view) {
-        if (Build.VERSION.SDK_INT >= 29) {
-            return bef.a(view);
-        }
-        if (!c) {
-            if (b == null) {
-                try {
-                    Field declaredField = View.class.getDeclaredField("mAccessibilityDelegate");
-                    b = declaredField;
-                    declaredField.setAccessible(true);
-                } catch (Throwable unused) {
-                    c = true;
-                    return null;
-                }
-            }
-            try {
-                Object obj = b.get(view);
-                if (obj instanceof View.AccessibilityDelegate) {
-                    return (View.AccessibilityDelegate) obj;
-                }
-                return null;
-            } catch (Throwable unused2) {
-                c = true;
-                return null;
-            }
-        }
-        return null;
-    }
-
-    public static ArrayList f(nt7 nt7Var) {
-        ArrayList arrayList = (ArrayList) nt7Var.getTag(2131296684);
-        if (arrayList == null) {
-            ArrayList arrayList2 = new ArrayList();
-            nt7Var.setTag(2131296684, arrayList2);
-            return arrayList2;
-        }
-        return arrayList;
-    }
-
-    public static String[] g(tq tqVar) {
-        if (Build.VERSION.SDK_INT >= 31) {
-            return def.a(tqVar);
-        }
-        return (String[]) tqVar.getTag(2131296691);
-    }
-
-    public static void h(int i, View view) {
-        Object tag;
-        boolean z;
-        AccessibilityManager accessibilityManager = (AccessibilityManager) view.getContext().getSystemService("accessibility");
-        if (accessibilityManager.isEnabled()) {
-            int i2 = Build.VERSION.SDK_INT;
-            CharSequence charSequence = null;
-            if (i2 >= 28) {
-                tag = aef.a(view);
-            } else {
-                tag = view.getTag(2131296687);
-                if (!CharSequence.class.isInstance(tag)) {
-                    tag = null;
-                }
-            }
-            if (((CharSequence) tag) != null && view.isShown() && view.getWindowVisibility() == 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int i3 = 32;
-            if (view.getAccessibilityLiveRegion() == 0 && !z) {
-                if (i == 32) {
-                    AccessibilityEvent obtain = AccessibilityEvent.obtain();
-                    view.onInitializeAccessibilityEvent(obtain);
-                    obtain.setEventType(32);
-                    obtain.setContentChangeTypes(i);
-                    obtain.setSource(view);
-                    view.onPopulateAccessibilityEvent(obtain);
-                    List<CharSequence> text = obtain.getText();
-                    if (i2 >= 28) {
-                        charSequence = aef.a(view);
-                    } else {
-                        Object tag2 = view.getTag(2131296687);
-                        if (CharSequence.class.isInstance(tag2)) {
-                            charSequence = tag2;
-                        }
-                    }
-                    text.add(charSequence);
-                    accessibilityManager.sendAccessibilityEvent(obtain);
-                    return;
-                } else if (view.getParent() != null) {
-                    try {
-                        view.getParent().notifySubtreeAccessibilityStateChanged(view, view, i);
-                        return;
-                    } catch (AbstractMethodError e2) {
-                        Log.e("ViewCompat", view.getParent().getClass().getSimpleName().concat(" does not fully implement ViewParent"), e2);
-                        return;
-                    }
+    public fef(boolean z) {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        TextPaint textPaint = new TextPaint(1);
+        this.b = textPaint;
+        this.c = new Path();
+        this.q = 1.0f;
+        this.e = z;
+        paint.setColor(-1);
+        textPaint.setColor(-1);
+        textPaint.setTextSize(nm.M(12.0f));
+        textPaint.setTextAlign(Paint.Align.CENTER);
+        this.c.reset();
+        int i = 0;
+        while (true) {
+            Path path = this.c;
+            if (i < 3) {
+                int[] iArr = r;
+                int i2 = i << 1;
+                if (i == 0) {
+                    path.moveTo(nm.M(iArr[i2]), nm.M(iArr[i2 + 1]));
                 } else {
-                    return;
+                    path.lineTo(nm.M(iArr[i2]), nm.M(iArr[i2 + 1]));
                 }
-            }
-            AccessibilityEvent obtain2 = AccessibilityEvent.obtain();
-            if (!z) {
-                i3 = 2048;
-            }
-            obtain2.setEventType(i3);
-            obtain2.setContentChangeTypes(i);
-            if (z) {
-                List<CharSequence> text2 = obtain2.getText();
-                if (i2 >= 28) {
-                    charSequence = aef.a(view);
-                } else {
-                    Object tag3 = view.getTag(2131296687);
-                    if (CharSequence.class.isInstance(tag3)) {
-                        charSequence = tag3;
-                    }
-                }
-                text2.add(charSequence);
-                if (view.getImportantForAccessibility() == 0) {
-                    view.setImportantForAccessibility(1);
-                }
-            }
-            view.sendAccessibilityEventUnchecked(obtain2);
-        }
-    }
-
-    public static g0g i(View view, g0g g0gVar) {
-        WindowInsets g = g0gVar.g();
-        if (g != null) {
-            WindowInsets b2 = vdf.b(view, g);
-            if (!b2.equals(g)) {
-                return g0g.h(view, b2);
-            }
-        }
-        return g0gVar;
-    }
-
-    public static xx2 j(View view, xx2 xx2Var) {
-        if (Log.isLoggable("ViewCompat", 3)) {
-            Log.d("ViewCompat", "performReceiveContent: " + xx2Var + ", view=" + view.getClass().getSimpleName() + "[" + view.getId() + "]");
-        }
-        if (Build.VERSION.SDK_INT >= 31) {
-            return def.b(view, xx2Var);
-        }
-        whe wheVar = (whe) view.getTag(2131296690);
-        v08 v08Var = e;
-        if (wheVar != null) {
-            xx2 a2 = whe.a(view, xx2Var);
-            if (a2 == null) {
-                return null;
-            }
-            if (view instanceof v08) {
-                v08Var = (v08) view;
-            }
-            return v08Var.a(a2);
-        }
-        if (view instanceof v08) {
-            v08Var = (v08) view;
-        }
-        return v08Var.a(xx2Var);
-    }
-
-    public static void k(View view, Context context, int[] iArr, AttributeSet attributeSet, TypedArray typedArray, int i) {
-        if (Build.VERSION.SDK_INT >= 29) {
-            bef.b(view, context, iArr, attributeSet, typedArray, i, 0);
-        }
-    }
-
-    public static void l(View view, r4 r4Var) {
-        q4 q4Var;
-        if (r4Var == null && (e(view) instanceof q4)) {
-            r4Var = new r4();
-        }
-        if (view.getImportantForAccessibility() == 0) {
-            view.setImportantForAccessibility(1);
-        }
-        if (r4Var == null) {
-            q4Var = null;
-        } else {
-            q4Var = r4Var.b;
-        }
-        view.setAccessibilityDelegate(q4Var);
-    }
-
-    public static void m(View view, CharSequence charSequence) {
-        boolean z;
-        new tdf(2131296687, CharSequence.class, 8, 28, (byte) 1).a(view, charSequence);
-        udf udfVar = f;
-        if (charSequence != null) {
-            WeakHashMap weakHashMap = udfVar.a;
-            if (view.isShown() && view.getWindowVisibility() == 0) {
-                z = true;
+                i++;
             } else {
-                z = false;
-            }
-            weakHashMap.put(view, Boolean.valueOf(z));
-            view.addOnAttachStateChangeListener(udfVar);
-            if (view.isAttachedToWindow()) {
-                view.getViewTreeObserver().addOnGlobalLayoutListener(udfVar);
+                path.close();
                 return;
             }
+        }
+    }
+
+    public final void a() {
+        eef eefVar = this.n;
+        if (eefVar != null) {
+            eefVar.invalidate();
+        } else {
+            invalidateSelf();
+        }
+    }
+
+    public final void b(boolean z) {
+        boolean z2 = this.d;
+        if (z2 == z && this.h >= 1.0f && this.k) {
             return;
         }
-        udfVar.a.remove(view);
-        view.removeOnAttachStateChangeListener(udfVar);
-        view.getViewTreeObserver().removeOnGlobalLayoutListener(udfVar);
+        if (z2 != z) {
+            this.o = 0L;
+            this.p = null;
+        }
+        this.d = z;
+        this.j = true;
+        this.h = 0.0f;
+        invalidateSelf();
+    }
+
+    public final void c(boolean z) {
+        if (this.k != z) {
+            this.k = z;
+            this.p = null;
+            this.o = 0L;
+            this.h = 0.0f;
+        }
+    }
+
+    public final void d(boolean z) {
+        this.l = z;
+        a();
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        int v;
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        Rect bounds = getBounds();
+        int width = ((bounds.width() - nm.M(32.0f)) / 2) + bounds.left;
+        int height = ((bounds.height() - nm.M(32.0f)) / 2) + bounds.top;
+        if (this.d) {
+            v = y69.f(16.0f, bounds.width() / 4, width);
+        } else {
+            v = y69.v(16.0f, bounds.width() / 4, width);
+        }
+        canvas.save();
+        if (this.e) {
+            Path path = this.f;
+            if (path == null) {
+                path = new Path();
+                this.f = path;
+            }
+            int i5 = bounds.left + (bounds.top << 8) + (bounds.bottom << 16) + (bounds.right << 24);
+            if (this.g != i5) {
+                path.reset();
+                RectF rectF = nm.P;
+                rectF.set(bounds);
+                this.f.addOval(rectF, Path.Direction.CCW);
+                this.g = i5;
+            }
+            canvas.clipPath(this.f);
+        } else {
+            canvas.clipRect(bounds.left, bounds.top, bounds.right, bounds.bottom);
+        }
+        boolean z = this.k;
+        TextPaint textPaint = this.b;
+        Paint paint = this.a;
+        if (!z) {
+            paint.setAlpha((int) (this.i * 80.0f));
+            textPaint.setAlpha((int) (this.i * 255.0f));
+        } else {
+            float f = this.h;
+            if (f <= 0.7f) {
+                paint.setAlpha((int) (Math.min(1.0f, f / 0.3f) * 80.0f));
+                textPaint.setAlpha((int) (Math.min(1.0f, this.h / 0.3f) * 255.0f));
+            } else {
+                paint.setAlpha((int) ((1.0f - ((f - 0.7f) / 0.3f)) * 80.0f));
+                textPaint.setAlpha((int) ((1.0f - ((this.h - 0.7f) / 0.3f)) * 255.0f));
+            }
+        }
+        int max = Math.max(bounds.width(), bounds.height()) / 4;
+        int i6 = 1;
+        if (this.d) {
+            i = -1;
+        } else {
+            i = 1;
+        }
+        canvas.drawCircle((max * i) + v, nm.M(16.0f) + height, Math.max(bounds.width(), bounds.height()) / 2, paint);
+        canvas.restore();
+        String str = this.p;
+        if (str != null) {
+            int M = nm.M(32.0f);
+            if (this.d) {
+                i6 = -1;
+            }
+            canvas.drawText(str, (M * i6) + v, nm.M(15.0f) + nm.M(32.0f) + height, textPaint);
+        }
+        canvas.save();
+        float f2 = this.q;
+        float f3 = v;
+        float f4 = height;
+        canvas.scale(f2, f2, f3, (nm.M(32.0f) / 2.0f) + f4);
+        if (this.d) {
+            canvas.rotate(180.0f, f3, (nm.M(32.0f) / 2) + height);
+        }
+        canvas.translate(f3, f4);
+        float f5 = this.h;
+        if (f5 <= 0.6f) {
+            if (f5 < 0.4f) {
+                i4 = Math.min(255, (int) ((f5 * 255.0f) / 0.2f));
+            } else {
+                i4 = (int) ((1.0f - ((f5 - 0.4f) / 0.2f)) * 255.0f);
+            }
+            if (!this.k) {
+                i4 = (int) (i4 * this.i);
+            }
+            paint.setAlpha(i4);
+            canvas.drawPath(this.c, paint);
+        }
+        canvas.translate(nm.M(18.0f), 0.0f);
+        float f6 = this.h;
+        if (f6 >= 0.2f && f6 <= 0.8f) {
+            float f7 = f6 - 0.2f;
+            if (f7 < 0.4f) {
+                i3 = Math.min(255, (int) ((f7 * 255.0f) / 0.2f));
+            } else {
+                i3 = (int) ((1.0f - ((f7 - 0.4f) / 0.2f)) * 255.0f);
+            }
+            if (!this.k) {
+                i3 = (int) (i3 * this.i);
+            }
+            paint.setAlpha(i3);
+            canvas.drawPath(this.c, paint);
+        }
+        canvas.translate(nm.M(18.0f), 0.0f);
+        float f8 = this.h;
+        if (f8 >= 0.4f && f8 <= 1.0f) {
+            float f9 = f8 - 0.4f;
+            if (f9 < 0.4f) {
+                i2 = Math.min(255, (int) ((f9 * 255.0f) / 0.2f));
+            } else {
+                i2 = (int) ((1.0f - ((f9 - 0.4f) / 0.2f)) * 255.0f);
+            }
+            if (!this.k) {
+                i2 = (int) (i2 * this.i);
+            }
+            paint.setAlpha(i2);
+            canvas.drawPath(this.c, paint);
+        }
+        canvas.restore();
+        if (this.j) {
+            long currentTimeMillis = System.currentTimeMillis();
+            long j = currentTimeMillis - this.m;
+            if (j > 17) {
+                j = 17;
+            }
+            this.m = currentTimeMillis;
+            float f10 = this.h;
+            if (f10 < 1.0f) {
+                float f11 = (((float) j) / 800.0f) + f10;
+                this.h = f11;
+                if (!this.k) {
+                    if (f11 >= 1.0f) {
+                        if (this.l) {
+                            this.h = 0.0f;
+                        } else {
+                            this.h = 1.0f;
+                        }
+                    }
+                } else if (f11 >= 1.0f) {
+                    this.h = 0.0f;
+                    this.j = false;
+                    this.o = 0L;
+                    this.p = null;
+                }
+                a();
+            }
+            if (!this.k) {
+                boolean z2 = this.l;
+                float f12 = this.i;
+                if (z2) {
+                    if (f12 != 1.0f) {
+                        this.i = f12 + 0.10666667f;
+                        a();
+                    }
+                } else if (f12 != 0.0f) {
+                    this.i = f12 - 0.10666667f;
+                    a();
+                }
+                float f13 = this.i;
+                if (f13 < 0.0f) {
+                    this.i = 0.0f;
+                } else if (f13 > 1.0f) {
+                    this.i = 1.0f;
+                }
+            }
+        }
+    }
+
+    public final void e(long j) {
+        this.o = j;
+        if (j >= 1000) {
+            this.p = fj6.G((int) (j / 1000), "Seconds", new Object[0]);
+        } else {
+            this.p = null;
+        }
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return nm.M(32.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return nm.M(32.0f);
+    }
+
+    @Override
+    public final int getMinimumHeight() {
+        return nm.M(32.0f);
+    }
+
+    @Override
+    public final int getMinimumWidth() {
+        return nm.M(32.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+        this.b.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

@@ -1,10 +1,15 @@
 package defpackage;
+public final class gif {
+    public static final ne d = new ne(20, (byte) 11);
+    public int a;
+    public ua9 b;
+    public ua9 c;
 
-import android.media.MediaPlayer;
-import org.telegram.messenger.voip.VoIPPreNotificationService;
-public final class gif implements MediaPlayer.OnPreparedListener {
-    @Override
-    public final void onPrepared(MediaPlayer mediaPlayer) {
-        VoIPPreNotificationService.lambda$startRinging$0(mediaPlayer);
+    public static gif a() {
+        gif gifVar = (gif) d.c();
+        if (gifVar == null) {
+            return new Object();
+        }
+        return gifVar;
     }
 }

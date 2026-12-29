@@ -1,26 +1,35 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class y1c extends x1c {
-    public long access_hash;
-    public long id;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class y1c extends TLObject {
+    public int from_version;
+    public ArrayList<v1c> keywords = new ArrayList<>();
+    public String lang_code;
+    public int version;
 
     @Override
     public final String getName() {
-        return "inputBotAppID";
+        return "emojiKeywordsDifference";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.id = inputSerializedData.readInt64(z);
-        this.access_hash = inputSerializedData.readInt64(z);
+        this.lang_code = inputSerializedData.readString(z);
+        this.from_version = inputSerializedData.readInt32(z);
+        this.version = inputSerializedData.readInt32(z);
+        this.keywords = Vector.deserialize(inputSerializedData, new xrb((byte) 6), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1457472134);
-        outputSerializedData.writeInt64(this.id);
-        outputSerializedData.writeInt64(this.access_hash);
+        outputSerializedData.writeInt32(1556570557);
+        outputSerializedData.writeString(this.lang_code);
+        outputSerializedData.writeInt32(this.from_version);
+        outputSerializedData.writeInt32(this.version);
+        Vector.serialize(outputSerializedData, this.keywords);
     }
 }

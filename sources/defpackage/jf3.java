@@ -1,30 +1,14 @@
 package defpackage;
-public final class jf3 extends u84 {
-    public static final jf3 d;
-    public oz2 c;
+public final class jf3 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
 
-    static {
-        int i = bfe.c;
-        int i2 = bfe.d;
-        long j = bfe.e;
-        String str = bfe.a;
-        ?? kz2Var = new kz2();
-        kz2Var.c = new oz2(i, j, str, i2);
-        d = kz2Var;
-    }
-
-    @Override
-    public final void close() {
-        throw new UnsupportedOperationException("Dispatchers.Default cannot be closed");
-    }
-
-    @Override
-    public final void d(hz2 hz2Var, Runnable runnable) {
-        this.c.b(runnable, false);
-    }
-
-    @Override
-    public final String toString() {
-        return "Dispatchers.Default";
+    public jf3(int i, int i2, int i3, int i4) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
     }
 }

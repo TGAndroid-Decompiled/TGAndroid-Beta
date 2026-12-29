@@ -4,20 +4,37 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_wallet;
 public final class zbe extends TLMethod {
+    public sbc bot;
+    public boolean fallback;
+    private int flags;
+    public v8c id;
+
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TL_wallet.walletStakingInfo.TLdeserialize(inputSerializedData, i, z);
+        return pjd.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "wallet.getStakingInfo";
+        return "photos.updateProfilePhoto";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1487040261);
+        outputSerializedData.writeInt32(166207545);
+        boolean z = true;
+        int flag = TLObject.setFlag(this.flags, 1, this.fallback);
+        this.flags = flag;
+        if (this.bot == null) {
+            z = false;
+        }
+        int flag2 = TLObject.setFlag(flag, 2, z);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.bot.serializeToStream(outputSerializedData);
+        }
+        this.id.serializeToStream(outputSerializedData);
     }
 }

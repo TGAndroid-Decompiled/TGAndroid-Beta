@@ -1,17 +1,18 @@
 package defpackage;
-public final class h7h implements mz7 {
-    public static final h7h a = new Object();
+public enum h7h implements wth {
+    LANDMARK_UNKNOWN(0),
+    LANDMARK_NONE(1),
+    LANDMARK_ALL(2),
+    LANDMARK_CONTOUR(3);
+    
+    public final byte a;
 
-    static {
-        fhg.l(emb.p(p9g.class, new o8g(1)));
+    h7h(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final String toString() {
+        return "<" + h7h.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
     }
 }

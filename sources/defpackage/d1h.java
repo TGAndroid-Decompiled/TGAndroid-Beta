@@ -1,15 +1,24 @@
 package defpackage;
-public final class d1h implements mz7 {
-    public static final d1h a = new Object();
-    public static final kf4 b = new kf4("confidence", h50.o(emb.q(rag.class, new k9g(1))));
-    public static final kf4 c = new kf4("languageCode", h50.o(emb.q(rag.class, new k9g(2))));
+
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+public final class d1h extends c4 {
+    public static final Parcelable.Creator<d1h> CREATOR = new pvg((byte) 23);
+    public final int a;
+    public final ArrayList b;
+
+    public d1h(int i, ArrayList arrayList) {
+        this.a = i;
+        this.b = arrayList;
+    }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        foh fohVar = (foh) obj;
-        nz7 nz7Var = (nz7) obj2;
-        fohVar.getClass();
-        nz7Var.a(b, null);
-        nz7Var.a(c, fohVar.a);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = n0i.r(parcel, 20293);
+        n0i.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        n0i.p(parcel, 3, this.b);
+        n0i.s(parcel, r);
     }
 }

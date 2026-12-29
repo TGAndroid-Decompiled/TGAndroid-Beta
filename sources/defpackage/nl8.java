@@ -1,118 +1,46 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-public interface nl8 {
-    void A(int i);
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import org.telegram.ui.PhotoViewer;
+public final class nl8 extends ghf {
+    private final Path w0;
+    public final xn0 x0;
+    public final PhotoViewer y0;
 
-    CharSequence B(int i);
+    public nl8(Context context, PhotoViewer photoViewer) {
+        super(context);
+        this.y0 = photoViewer;
+        this.w0 = new Path();
+        this.x0 = new xn0(photoViewer.f0, this, 0, false);
+    }
 
-    void C();
+    @Override
+    public final void c(Canvas canvas, RectF rectF) {
+        canvas.save();
+        canvas.clipRect(rectF);
+        PhotoViewer photoViewer = this.y0;
+        canvas.translate((-getX()) - photoViewer.f8.getX(), (-getY()) - photoViewer.f8.getY());
+        photoViewer.P(canvas, this.x0, -14803426, 855638016, false, true, false);
+        canvas.restore();
+    }
 
-    int D(int i, daf dafVar);
+    @Override
+    public final void invalidate() {
+        byte b;
+        if (apa.X && ((b = this.y0.p4) == 1 || b == 2 || b == 3)) {
+            return;
+        }
+        super.invalidate();
+    }
 
-    void E(boolean z);
-
-    void F();
-
-    int G();
-
-    boolean H();
-
-    void I();
-
-    boolean J();
-
-    boolean K();
-
-    void L(int i, daf dafVar, boolean z, int i2, int i3, boolean z2);
-
-    ol8 M(xa7 xa7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2);
-
-    boolean N();
-
-    boolean O();
-
-    boolean P();
-
-    boolean Q();
-
-    int R(Object obj);
-
-    int S(int i);
-
-    boolean T();
-
-    boolean U();
-
-    xa7 V();
-
-    void W();
-
-    void X(int i);
-
-    void Y(yv1 yv1Var);
-
-    void Z(int i);
-
-    long a();
-
-    boolean a0();
-
-    boolean b();
-
-    void b0(int i);
-
-    void c(daf dafVar);
-
-    String c0();
-
-    ArrayList d();
-
-    CharSequence d0(int i);
-
-    void e();
-
-    void f(CharSequence charSequence);
-
-    void g(String str, String str2, boolean z);
-
-    boolean h();
-
-    boolean i();
-
-    void j();
-
-    au5 k(int i);
-
-    boolean l();
-
-    void m();
-
-    void n();
-
-    boolean o();
-
-    boolean p();
-
-    boolean q();
-
-    void r();
-
-    boolean s();
-
-    boolean t();
-
-    HashMap u();
-
-    boolean v();
-
-    boolean w(int i);
-
-    int x();
-
-    boolean y();
-
-    boolean z();
+    @Override
+    public final void setTranslationY(float f) {
+        if (getTranslationY() != f) {
+            super.setTranslationY(f);
+            this.y0.i0.invalidate();
+        }
+    }
 }

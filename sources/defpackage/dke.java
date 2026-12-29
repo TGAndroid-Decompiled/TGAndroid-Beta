@@ -1,6 +1,8 @@
 package defpackage;
-public interface dke {
-    void a(float f);
+public final class dke {
+    public final String a;
 
-    void b();
+    public dke(String str) {
+        this.a = str;
+    }
 }

@@ -1,34 +1,28 @@
 package defpackage;
 
-import org.telegram.ui.LaunchActivity;
-public final class b88 extends a88 {
-    public final c88 n0;
+import android.content.Context;
+import android.view.MotionEvent;
+public final class b88 extends by3 {
+    public final byte l2;
 
-    public b88(c88 c88Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.n0 = c88Var;
+    public b88(Context context, byte b) {
+        super(context);
+        this.l2 = b;
     }
 
     @Override
-    public final void h(float f) {
-        LaunchActivity launchActivity = LaunchActivity.N1;
-        if (launchActivity == null) {
-            return;
-        }
-        uu3 uu3Var = launchActivity.B0;
-        uu3Var.setScaleX(nm.V1(1.0f, 1.25f, f));
-        uu3Var.setScaleY(nm.V1(1.0f, 1.25f, f));
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        byte b = this.l2;
+        return false;
     }
 
     @Override
-    public final void j() {
-        c88.a(this.n0);
-        LaunchActivity launchActivity = LaunchActivity.N1;
-        if (launchActivity == null) {
-            return;
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.l2) {
+            case 0:
+                return false;
+            default:
+                return super.onTouchEvent(motionEvent);
         }
-        uu3 uu3Var = launchActivity.B0;
-        uu3Var.setScaleX(1.0f);
-        uu3Var.setScaleY(1.0f);
     }
 }

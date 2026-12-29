@@ -24,20 +24,20 @@ public final class w10 implements AudioManager.OnAudioFocusChangeListener {
                 if (i != -3 && i != -2) {
                     if (i != -1) {
                         if (i != 1) {
-                            vs8.q(i, "Unknown focus change type: ", "AudioFocusManager");
+                            nu8.q(i, "Unknown focus change type: ", "AudioFocusManager");
                             return;
                         }
                         y10Var.b(2);
-                        oa4 oa4Var = y10Var.c;
-                        if (oa4Var != null) {
-                            oa4Var.h.b(33, 1, 0).b();
+                        pa4 pa4Var = y10Var.c;
+                        if (pa4Var != null) {
+                            pa4Var.h.b(33, 1, 0).b();
                             return;
                         }
                         return;
                     }
-                    oa4 oa4Var2 = y10Var.c;
-                    if (oa4Var2 != null) {
-                        oa4Var2.h.b(33, -1, 0).b();
+                    pa4 pa4Var2 = y10Var.c;
+                    if (pa4Var2 != null) {
+                        pa4Var2.h.b(33, -1, 0).b();
                     }
                     y10Var.a();
                     y10Var.b(1);
@@ -46,9 +46,9 @@ public final class w10 implements AudioManager.OnAudioFocusChangeListener {
                     y10Var.b(4);
                     return;
                 } else {
-                    oa4 oa4Var3 = y10Var.c;
-                    if (oa4Var3 != null) {
-                        oa4Var3.h.b(33, 0, 0).b();
+                    pa4 pa4Var3 = y10Var.c;
+                    if (pa4Var3 != null) {
+                        pa4Var3.h.b(33, 0, 0).b();
                     }
                     y10Var.b(3);
                     return;

@@ -1,52 +1,79 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.Shader;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.TouchDelegate;
 import android.view.View;
-public final class v6a extends View {
-    private final Path a;
-    public final Paint b;
-    public final Paint c;
-    public final RectF d;
+import android.view.ViewConfiguration;
+public final class v6a extends TouchDelegate {
+    public final View a;
+    public final Rect b;
+    public final Rect c;
+    public final Rect d;
+    public final int e;
+    public boolean f;
 
-    public v6a(Context context) {
-        super(context);
-        Path path = new Path();
-        this.a = path;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        Paint paint2 = new Paint(1);
-        this.c = paint2;
-        this.d = new RectF();
-        path.moveTo(41.0f, 2.15f);
-        path.quadTo(50.0f, -1.3f, 59.0f, 2.15f);
-        path.lineTo(93.7f, 15.5f);
-        path.quadTo(100.0f, 17.9f, 100.0f, 25.0f);
-        path.lineTo(100.0f, 60.0f);
-        path.cubicTo(100.0f, 82.0f, 66.0f, 112.3f, 50.0f, 112.3f);
-        path.cubicTo(34.0f, 112.3f, 0.0f, 82.0f, 0.0f, 60.0f);
-        path.lineTo(0.0f, 25.0f);
-        path.quadTo(0.0f, 17.9f, 6.3f, 15.5f);
-        path.close();
-        paint.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, 112.6f, -157382, -103875, Shader.TileMode.CLAMP));
-        paint2.setColor(-1);
+    public v6a(Rect rect, Rect rect2, View view) {
+        super(rect, view);
+        int scaledTouchSlop = ViewConfiguration.get(view.getContext()).getScaledTouchSlop();
+        this.e = scaledTouchSlop;
+        Rect rect3 = new Rect();
+        this.b = rect3;
+        Rect rect4 = new Rect();
+        this.d = rect4;
+        Rect rect5 = new Rect();
+        this.c = rect5;
+        rect3.set(rect);
+        rect4.set(rect);
+        int i = -scaledTouchSlop;
+        rect4.inset(i, i);
+        rect5.set(rect2);
+        this.a = view;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        canvas.save();
-        canvas.scale(getWidth() / 100.0f, getHeight() / 112.6f);
-        canvas.drawPath(this.a, this.b);
-        RectF rectF = this.d;
-        rectF.set(43.9f, 22.8f, 56.1f, 65.3f);
-        Paint paint = this.c;
-        canvas.drawRoundRect(rectF, 6.1f, 6.1f, paint);
-        canvas.drawCircle(50.0f, 79.1f, 5.8f, paint);
-        canvas.restore();
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        boolean z;
+        boolean z2;
+        int x = (int) motionEvent.getX();
+        int y = (int) motionEvent.getY();
+        int action = motionEvent.getAction();
+        boolean z3 = true;
+        if (action != 0) {
+            if (action != 1 && action != 2) {
+                if (action == 3) {
+                    z2 = this.f;
+                    this.f = false;
+                }
+                z = true;
+                z3 = false;
+            } else {
+                z2 = this.f;
+                if (z2 && !this.d.contains(x, y)) {
+                    z3 = z2;
+                    z = false;
+                }
+            }
+            z3 = z2;
+            z = true;
+        } else {
+            if (this.b.contains(x, y)) {
+                this.f = true;
+                z = true;
+            }
+            z = true;
+            z3 = false;
+        }
+        if (!z3) {
+            return false;
+        }
+        Rect rect = this.c;
+        View view = this.a;
+        if (z && !rect.contains(x, y)) {
+            motionEvent.setLocation(view.getWidth() / 2, view.getHeight() / 2);
+        } else {
+            motionEvent.setLocation(x - rect.left, y - rect.top);
+        }
+        return view.dispatchTouchEvent(motionEvent);
     }
 }

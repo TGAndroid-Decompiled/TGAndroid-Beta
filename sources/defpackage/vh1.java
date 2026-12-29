@@ -1,124 +1,223 @@
 package defpackage;
 
-import android.app.Activity;
-import android.os.Bundle;
-import android.view.KeyEvent;
-public final class vh1 extends yv1 {
-    public final byte je = 0;
-    public final KeyEvent.Callback ke;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+public final class vh1 extends ClickableSpan {
+    public final byte a = 1;
+    public final int b;
+    public final Object c;
+    public final Object d;
 
-    public vh1(t56 t56Var) {
-        super(null);
-        this.ke = t56Var;
+    public vh1(bi1 bi1Var, int i, zu0 zu0Var) {
+        this.d = bi1Var;
+        this.b = i;
+        this.c = zu0Var;
     }
 
     @Override
-    public final long a() {
-        switch (this.je) {
-            case 2:
-                return 0L;
-            default:
-                return super.a();
-        }
-    }
-
-    @Override
-    public final boolean g8() {
-        switch (this.je) {
-            case 2:
-                return false;
-            default:
-                return super.g8();
-        }
-    }
-
-    @Override
-    public final Activity getParentActivity() {
-        switch (this.je) {
-            case 2:
-                return nm.X(((t56) this.ke).getContext());
-            default:
-                return super.getParentActivity();
-        }
-    }
-
-    @Override
-    public final wie getResourceProvider() {
-        switch (this.je) {
-            case 2:
-                return ((t56) this.ke).v1;
-            default:
-                return super.getResourceProvider();
-        }
-    }
-
-    @Override
-    public final qzc i() {
-        switch (this.je) {
-            case 2:
-                return b6f.h(this.currentAccount).f();
-            default:
-                return super.i();
-        }
-    }
-
-    @Override
-    public final boolean isLightStatusBar() {
-        switch (this.je) {
-            case 2:
-                return false;
-            default:
-                return super.isLightStatusBar();
-        }
-    }
-
-    @Override
-    public final void onFragmentDestroy() {
-        switch (this.je) {
+    public final void onClick(View view) {
+        boolean z;
+        boolean z2;
+        byte b = this.a;
+        Object obj = this.d;
+        switch (b) {
             case 0:
-                super.onFragmentDestroy();
-                dz0 dz0Var = (dz0) this.ke;
-                dz0Var.U(null);
-                dz0Var.show();
+                final zu0 zu0Var = (zu0) this.c;
+                h16 K = h16.K((bi1) obj, view);
+                boolean z3 = true;
+                int i = this.b;
+                if (i == 3) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                K.h(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r2;
+                        zu0 zu0Var2 = zu0Var;
+                        switch (b2) {
+                            case 0:
+                                if (zu0Var2.g != 3) {
+                                    zu0Var2.g = 3;
+                                    zu0Var2.c = 0;
+                                    zu0Var2.d = false;
+                                    zu0Var2.i = false;
+                                    zu0Var2.f = 0L;
+                                    zu0Var2.j = null;
+                                    zu0Var2.h = false;
+                                    zu0Var2.a();
+                                    return;
+                                }
+                                return;
+                            case 1:
+                                if (zu0Var2.g != 2) {
+                                    zu0Var2.g = 2;
+                                    zu0Var2.c = 0;
+                                    zu0Var2.d = false;
+                                    zu0Var2.i = false;
+                                    zu0Var2.f = 0L;
+                                    zu0Var2.j = null;
+                                    zu0Var2.h = false;
+                                    zu0Var2.a();
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (zu0Var2.g != 1) {
+                                    zu0Var2.g = 1;
+                                    zu0Var2.c = 0;
+                                    zu0Var2.d = false;
+                                    zu0Var2.i = false;
+                                    zu0Var2.f = 0L;
+                                    zu0Var2.j = null;
+                                    zu0Var2.h = false;
+                                    zu0Var2.a();
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                }, fj6.M0(2131752415, null), z);
+                if (i == 2) {
+                    z2 = true;
+                } else {
+                    z2 = false;
+                }
+                K.h(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r2;
+                        zu0 zu0Var2 = zu0Var;
+                        switch (b2) {
+                            case 0:
+                                if (zu0Var2.g != 3) {
+                                    zu0Var2.g = 3;
+                                    zu0Var2.c = 0;
+                                    zu0Var2.d = false;
+                                    zu0Var2.i = false;
+                                    zu0Var2.f = 0L;
+                                    zu0Var2.j = null;
+                                    zu0Var2.h = false;
+                                    zu0Var2.a();
+                                    return;
+                                }
+                                return;
+                            case 1:
+                                if (zu0Var2.g != 2) {
+                                    zu0Var2.g = 2;
+                                    zu0Var2.c = 0;
+                                    zu0Var2.d = false;
+                                    zu0Var2.i = false;
+                                    zu0Var2.f = 0L;
+                                    zu0Var2.j = null;
+                                    zu0Var2.h = false;
+                                    zu0Var2.a();
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (zu0Var2.g != 1) {
+                                    zu0Var2.g = 1;
+                                    zu0Var2.c = 0;
+                                    zu0Var2.d = false;
+                                    zu0Var2.i = false;
+                                    zu0Var2.f = 0L;
+                                    zu0Var2.j = null;
+                                    zu0Var2.h = false;
+                                    zu0Var2.a();
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                }, fj6.M0(2131752413, null), z2);
+                if (i != 1) {
+                    z3 = false;
+                }
+                K.h(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r2;
+                        zu0 zu0Var2 = zu0Var;
+                        switch (b2) {
+                            case 0:
+                                if (zu0Var2.g != 3) {
+                                    zu0Var2.g = 3;
+                                    zu0Var2.c = 0;
+                                    zu0Var2.d = false;
+                                    zu0Var2.i = false;
+                                    zu0Var2.f = 0L;
+                                    zu0Var2.j = null;
+                                    zu0Var2.h = false;
+                                    zu0Var2.a();
+                                    return;
+                                }
+                                return;
+                            case 1:
+                                if (zu0Var2.g != 2) {
+                                    zu0Var2.g = 2;
+                                    zu0Var2.c = 0;
+                                    zu0Var2.d = false;
+                                    zu0Var2.i = false;
+                                    zu0Var2.f = 0L;
+                                    zu0Var2.j = null;
+                                    zu0Var2.h = false;
+                                    zu0Var2.a();
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (zu0Var2.g != 1) {
+                                    zu0Var2.g = 1;
+                                    zu0Var2.c = 0;
+                                    zu0Var2.d = false;
+                                    zu0Var2.i = false;
+                                    zu0Var2.f = 0L;
+                                    zu0Var2.j = null;
+                                    zu0Var2.h = false;
+                                    zu0Var2.a();
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                }, fj6.M0(2131752414, null), z3);
+                K.Y(5);
+                K.t = false;
+                K.s = (short) 0;
+                K.d0(nm.M(24.0f), -nm.M(24.0f));
+                K.c0();
                 return;
             default:
-                super.onFragmentDestroy();
+                Runnable runnable = (Runnable) obj;
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
                 return;
         }
     }
 
     @Override
-    public final void setNavigationBarColor(int i) {
-        switch (this.je) {
-            case 1:
+    public final void updateDrawState(TextPaint textPaint) {
+        switch (this.a) {
+            case 0:
+                textPaint.setUnderlineText(false);
+                textPaint.setColor(textPaint.linkColor);
                 return;
             default:
-                super.setNavigationBarColor(i);
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                textPaint.setColor(yle.u0(this.b, (ule) this.c));
                 return;
         }
     }
 
-    @Override
-    public final void va(boolean z) {
-        switch (this.je) {
-            case 1:
-                ((gw1) this.ke).b(z);
-                return;
-            default:
-                return;
-        }
-    }
-
-    public vh1(Bundle bundle, dz0 dz0Var) {
-        super(bundle);
-        this.ke = dz0Var;
-    }
-
-    public vh1(gw1 gw1Var, Bundle bundle) {
-        super(bundle);
-        this.ke = gw1Var;
-    }
-
-    private final void ae(int i) {
+    public vh1(int i, ule uleVar, Runnable runnable) {
+        this.b = i;
+        this.c = uleVar;
+        this.d = runnable;
     }
 }

@@ -10,11 +10,11 @@ public final class bh0 {
     public int c;
     public Object d;
 
-    public bh0(pm2 pm2Var) {
+    public bh0(qm2 qm2Var) {
         this.c = 0;
-        Charset charset = py5.a;
-        this.d = pm2Var;
-        pm2Var.b = this;
+        Charset charset = qy5.a;
+        this.d = qm2Var;
+        qm2Var.b = this;
     }
 
     public static void F(int i) {
@@ -32,17 +32,17 @@ public final class bh0 {
     }
 
     public final void A(int i) {
-        if (((pm2) this.d).b() == i) {
+        if (((qm2) this.d).b() == i) {
             return;
         }
-        throw dz5.e();
+        throw ez5.e();
     }
 
     public final void B(int i) {
         if ((this.a & 7) == i) {
             return;
         }
-        throw dz5.b();
+        throw ez5.b();
     }
 
     public final synchronized void C(int i) {
@@ -60,15 +60,15 @@ public final class bh0 {
 
     public final boolean D() {
         int i;
-        pm2 pm2Var = (pm2) this.d;
-        if (!pm2Var.c() && (i = this.a) != this.b) {
-            return pm2Var.x(i);
+        qm2 qm2Var = (qm2) this.d;
+        if (!qm2Var.c() && (i = this.a) != this.b) {
+            return qm2Var.x(i);
         }
         return false;
     }
 
     public final synchronized void E() {
-        int max = Math.max(0, t7f.g(this.a, 65536) - this.b);
+        int max = Math.max(0, lbf.g(this.a, 65536) - this.b);
         int i = this.c;
         if (max >= i) {
             return;
@@ -109,7 +109,7 @@ public final class bh0 {
             this.a = i;
             this.c = 0;
         } else {
-            i = ((pm2) this.d).u();
+            i = ((qm2) this.d).u();
             this.a = i;
         }
         if (i != 0 && i != this.b) {
@@ -134,11 +134,11 @@ public final class bh0 {
         return bArr;
     }
 
-    public final void e(Object obj, j2a j2aVar, mb4 mb4Var) {
+    public final void e(Object obj, e4a e4aVar, nb4 nb4Var) {
         int i = this.b;
         this.b = ((this.a >>> 3) << 3) | 4;
         try {
-            j2aVar.i(obj, this, mb4Var);
+            e4aVar.i(obj, this, nb4Var);
             if (this.a == this.b) {
                 return;
             }
@@ -148,193 +148,193 @@ public final class bh0 {
         }
     }
 
-    public final void f(Object obj, j2a j2aVar, mb4 mb4Var) {
-        pm2 pm2Var = (pm2) this.d;
-        int v = pm2Var.v();
-        if (pm2Var.a < 100) {
-            int e = pm2Var.e(v);
-            pm2Var.a++;
-            j2aVar.i(obj, this, mb4Var);
-            pm2Var.a(0);
-            pm2Var.a--;
-            pm2Var.d(e);
+    public final void f(Object obj, e4a e4aVar, nb4 nb4Var) {
+        qm2 qm2Var = (qm2) this.d;
+        int v = qm2Var.v();
+        if (qm2Var.a < 100) {
+            int e = qm2Var.e(v);
+            qm2Var.a++;
+            e4aVar.i(obj, this, nb4Var);
+            qm2Var.a(0);
+            qm2Var.a--;
+            qm2Var.d(e);
             return;
         }
         throw new IOException("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
     }
 
-    public final void g(oy5 oy5Var) {
+    public final void g(py5 py5Var) {
         int u;
-        pm2 pm2Var = (pm2) this.d;
+        qm2 qm2Var = (qm2) this.d;
         int i = this.a & 7;
         if (i != 0) {
             if (i == 2) {
-                int b = pm2Var.b() + pm2Var.v();
+                int b = qm2Var.b() + qm2Var.v();
                 do {
-                    oy5Var.add(Boolean.valueOf(pm2Var.f()));
-                } while (pm2Var.b() < b);
+                    py5Var.add(Boolean.valueOf(qm2Var.f()));
+                } while (qm2Var.b() < b);
                 A(b);
                 return;
             }
-            throw dz5.b();
+            throw ez5.b();
         }
         do {
-            oy5Var.add(Boolean.valueOf(pm2Var.f()));
-            if (pm2Var.c()) {
+            py5Var.add(Boolean.valueOf(qm2Var.f()));
+            if (qm2Var.c()) {
                 return;
             }
-            u = pm2Var.u();
+            u = qm2Var.u();
         } while (u == this.a);
         this.c = u;
     }
 
-    public final g71 h() {
+    public final h71 h() {
         B(2);
-        return ((pm2) this.d).g();
+        return ((qm2) this.d).g();
     }
 
-    public final void i(oy5 oy5Var) {
+    public final void i(py5 py5Var) {
         int u;
-        pm2 pm2Var = (pm2) this.d;
+        qm2 qm2Var = (qm2) this.d;
         if ((this.a & 7) == 2) {
             do {
-                oy5Var.add(h());
-                if (pm2Var.c()) {
+                py5Var.add(h());
+                if (qm2Var.c()) {
                     return;
                 }
-                u = pm2Var.u();
+                u = qm2Var.u();
             } while (u == this.a);
             this.c = u;
             return;
         }
-        throw dz5.b();
+        throw ez5.b();
     }
 
-    public final void j(oy5 oy5Var) {
+    public final void j(py5 py5Var) {
         int u;
-        pm2 pm2Var = (pm2) this.d;
+        qm2 qm2Var = (qm2) this.d;
         int i = this.a & 7;
         if (i != 1) {
             if (i == 2) {
-                int v = pm2Var.v();
+                int v = qm2Var.v();
                 G(v);
-                int b = pm2Var.b() + v;
+                int b = qm2Var.b() + v;
                 do {
-                    oy5Var.add(Double.valueOf(pm2Var.h()));
-                } while (pm2Var.b() < b);
+                    py5Var.add(Double.valueOf(qm2Var.h()));
+                } while (qm2Var.b() < b);
                 return;
             }
-            throw dz5.b();
+            throw ez5.b();
         }
         do {
-            oy5Var.add(Double.valueOf(pm2Var.h()));
-            if (pm2Var.c()) {
+            py5Var.add(Double.valueOf(qm2Var.h()));
+            if (qm2Var.c()) {
                 return;
             }
-            u = pm2Var.u();
+            u = qm2Var.u();
         } while (u == this.a);
         this.c = u;
     }
 
-    public final void k(oy5 oy5Var) {
+    public final void k(py5 py5Var) {
         int u;
-        pm2 pm2Var = (pm2) this.d;
+        qm2 qm2Var = (qm2) this.d;
         int i = this.a & 7;
         if (i != 0) {
             if (i == 2) {
-                int b = pm2Var.b() + pm2Var.v();
+                int b = qm2Var.b() + qm2Var.v();
                 do {
-                    oy5Var.add(Integer.valueOf(pm2Var.i()));
-                } while (pm2Var.b() < b);
+                    py5Var.add(Integer.valueOf(qm2Var.i()));
+                } while (qm2Var.b() < b);
                 A(b);
                 return;
             }
-            throw dz5.b();
+            throw ez5.b();
         }
         do {
-            oy5Var.add(Integer.valueOf(pm2Var.i()));
-            if (pm2Var.c()) {
+            py5Var.add(Integer.valueOf(qm2Var.i()));
+            if (qm2Var.c()) {
                 return;
             }
-            u = pm2Var.u();
+            u = qm2Var.u();
         } while (u == this.a);
         this.c = u;
     }
 
-    public final Object l(t0g t0gVar, Class cls, mb4 mb4Var) {
-        pm2 pm2Var = (pm2) this.d;
-        switch (t0gVar.ordinal()) {
+    public final Object l(o4g o4gVar, Class cls, nb4 nb4Var) {
+        qm2 qm2Var = (qm2) this.d;
+        switch (o4gVar.ordinal()) {
             case 0:
                 B(1);
-                return Double.valueOf(pm2Var.h());
+                return Double.valueOf(qm2Var.h());
             case 1:
                 B(5);
-                return Float.valueOf(pm2Var.l());
+                return Float.valueOf(qm2Var.l());
             case 2:
                 B(0);
-                return Long.valueOf(pm2Var.n());
+                return Long.valueOf(qm2Var.n());
             case 3:
                 B(0);
-                return Long.valueOf(pm2Var.w());
+                return Long.valueOf(qm2Var.w());
             case 4:
                 B(0);
-                return Integer.valueOf(pm2Var.m());
+                return Integer.valueOf(qm2Var.m());
             case 5:
                 B(1);
-                return Long.valueOf(pm2Var.k());
+                return Long.valueOf(qm2Var.k());
             case 6:
                 B(5);
-                return Integer.valueOf(pm2Var.j());
+                return Integer.valueOf(qm2Var.j());
             case 7:
                 B(0);
-                return Boolean.valueOf(pm2Var.f());
+                return Boolean.valueOf(qm2Var.f());
             case 8:
                 B(2);
-                return pm2Var.t();
+                return qm2Var.t();
             case 9:
             default:
-                ji6.l("unsupported field type.");
+                ej6.j("unsupported field type.");
                 return null;
             case 10:
                 B(2);
-                j2a a = f59.c.a(cls);
-                b05 a2 = a.a();
-                f(a2, a, mb4Var);
+                e4a a = x69.c.a(cls);
+                c05 a2 = a.a();
+                f(a2, a, nb4Var);
                 a.c(a2);
                 return a2;
             case 11:
                 return h();
             case 12:
                 B(0);
-                return Integer.valueOf(pm2Var.v());
+                return Integer.valueOf(qm2Var.v());
             case 13:
                 B(0);
-                return Integer.valueOf(pm2Var.i());
+                return Integer.valueOf(qm2Var.i());
             case 14:
                 B(5);
-                return Integer.valueOf(pm2Var.o());
+                return Integer.valueOf(qm2Var.o());
             case 15:
                 B(1);
-                return Long.valueOf(pm2Var.p());
+                return Long.valueOf(qm2Var.p());
             case 16:
                 B(0);
-                return Integer.valueOf(pm2Var.q());
+                return Integer.valueOf(qm2Var.q());
             case 17:
                 B(0);
-                return Long.valueOf(pm2Var.r());
+                return Long.valueOf(qm2Var.r());
         }
     }
 
-    public final void m(oy5 oy5Var) {
+    public final void m(py5 py5Var) {
         int u;
-        pm2 pm2Var = (pm2) this.d;
+        qm2 qm2Var = (qm2) this.d;
         int i = this.a & 7;
         if (i != 2) {
             if (i == 5) {
                 do {
-                    oy5Var.add(Integer.valueOf(pm2Var.j()));
-                    if (!pm2Var.c()) {
-                        u = pm2Var.u();
+                    py5Var.add(Integer.valueOf(qm2Var.j()));
+                    if (!qm2Var.c()) {
+                        u = qm2Var.u();
                     } else {
                         return;
                     }
@@ -342,52 +342,52 @@ public final class bh0 {
                 this.c = u;
                 return;
             }
-            throw dz5.b();
+            throw ez5.b();
         }
-        int v = pm2Var.v();
+        int v = qm2Var.v();
         F(v);
-        int b = pm2Var.b() + v;
+        int b = qm2Var.b() + v;
         do {
-            oy5Var.add(Integer.valueOf(pm2Var.j()));
-        } while (pm2Var.b() < b);
+            py5Var.add(Integer.valueOf(qm2Var.j()));
+        } while (qm2Var.b() < b);
     }
 
-    public final void n(oy5 oy5Var) {
+    public final void n(py5 py5Var) {
         int u;
-        pm2 pm2Var = (pm2) this.d;
+        qm2 qm2Var = (qm2) this.d;
         int i = this.a & 7;
         if (i != 1) {
             if (i == 2) {
-                int v = pm2Var.v();
+                int v = qm2Var.v();
                 G(v);
-                int b = pm2Var.b() + v;
+                int b = qm2Var.b() + v;
                 do {
-                    oy5Var.add(Long.valueOf(pm2Var.k()));
-                } while (pm2Var.b() < b);
+                    py5Var.add(Long.valueOf(qm2Var.k()));
+                } while (qm2Var.b() < b);
                 return;
             }
-            throw dz5.b();
+            throw ez5.b();
         }
         do {
-            oy5Var.add(Long.valueOf(pm2Var.k()));
-            if (pm2Var.c()) {
+            py5Var.add(Long.valueOf(qm2Var.k()));
+            if (qm2Var.c()) {
                 return;
             }
-            u = pm2Var.u();
+            u = qm2Var.u();
         } while (u == this.a);
         this.c = u;
     }
 
-    public final void o(oy5 oy5Var) {
+    public final void o(py5 py5Var) {
         int u;
-        pm2 pm2Var = (pm2) this.d;
+        qm2 qm2Var = (qm2) this.d;
         int i = this.a & 7;
         if (i != 2) {
             if (i == 5) {
                 do {
-                    oy5Var.add(Float.valueOf(pm2Var.l()));
-                    if (!pm2Var.c()) {
-                        u = pm2Var.u();
+                    py5Var.add(Float.valueOf(qm2Var.l()));
+                    if (!qm2Var.c()) {
+                        u = qm2Var.u();
                     } else {
                         return;
                     }
@@ -395,76 +395,76 @@ public final class bh0 {
                 this.c = u;
                 return;
             }
-            throw dz5.b();
+            throw ez5.b();
         }
-        int v = pm2Var.v();
+        int v = qm2Var.v();
         F(v);
-        int b = pm2Var.b() + v;
+        int b = qm2Var.b() + v;
         do {
-            oy5Var.add(Float.valueOf(pm2Var.l()));
-        } while (pm2Var.b() < b);
+            py5Var.add(Float.valueOf(qm2Var.l()));
+        } while (qm2Var.b() < b);
     }
 
-    public final void p(oy5 oy5Var) {
+    public final void p(py5 py5Var) {
         int u;
-        pm2 pm2Var = (pm2) this.d;
+        qm2 qm2Var = (qm2) this.d;
         int i = this.a & 7;
         if (i != 0) {
             if (i == 2) {
-                int b = pm2Var.b() + pm2Var.v();
+                int b = qm2Var.b() + qm2Var.v();
                 do {
-                    oy5Var.add(Integer.valueOf(pm2Var.m()));
-                } while (pm2Var.b() < b);
+                    py5Var.add(Integer.valueOf(qm2Var.m()));
+                } while (qm2Var.b() < b);
                 A(b);
                 return;
             }
-            throw dz5.b();
+            throw ez5.b();
         }
         do {
-            oy5Var.add(Integer.valueOf(pm2Var.m()));
-            if (pm2Var.c()) {
+            py5Var.add(Integer.valueOf(qm2Var.m()));
+            if (qm2Var.c()) {
                 return;
             }
-            u = pm2Var.u();
+            u = qm2Var.u();
         } while (u == this.a);
         this.c = u;
     }
 
-    public final void q(oy5 oy5Var) {
+    public final void q(py5 py5Var) {
         int u;
-        pm2 pm2Var = (pm2) this.d;
+        qm2 qm2Var = (qm2) this.d;
         int i = this.a & 7;
         if (i != 0) {
             if (i == 2) {
-                int b = pm2Var.b() + pm2Var.v();
+                int b = qm2Var.b() + qm2Var.v();
                 do {
-                    oy5Var.add(Long.valueOf(pm2Var.n()));
-                } while (pm2Var.b() < b);
+                    py5Var.add(Long.valueOf(qm2Var.n()));
+                } while (qm2Var.b() < b);
                 A(b);
                 return;
             }
-            throw dz5.b();
+            throw ez5.b();
         }
         do {
-            oy5Var.add(Long.valueOf(pm2Var.n()));
-            if (pm2Var.c()) {
+            py5Var.add(Long.valueOf(qm2Var.n()));
+            if (qm2Var.c()) {
                 return;
             }
-            u = pm2Var.u();
+            u = qm2Var.u();
         } while (u == this.a);
         this.c = u;
     }
 
-    public final void r(oy5 oy5Var) {
+    public final void r(py5 py5Var) {
         int u;
-        pm2 pm2Var = (pm2) this.d;
+        qm2 qm2Var = (qm2) this.d;
         int i = this.a & 7;
         if (i != 2) {
             if (i == 5) {
                 do {
-                    oy5Var.add(Integer.valueOf(pm2Var.o()));
-                    if (!pm2Var.c()) {
-                        u = pm2Var.u();
+                    py5Var.add(Integer.valueOf(qm2Var.o()));
+                    if (!qm2Var.c()) {
+                        u = qm2Var.u();
                     } else {
                         return;
                     }
@@ -472,163 +472,163 @@ public final class bh0 {
                 this.c = u;
                 return;
             }
-            throw dz5.b();
+            throw ez5.b();
         }
-        int v = pm2Var.v();
+        int v = qm2Var.v();
         F(v);
-        int b = pm2Var.b() + v;
+        int b = qm2Var.b() + v;
         do {
-            oy5Var.add(Integer.valueOf(pm2Var.o()));
-        } while (pm2Var.b() < b);
+            py5Var.add(Integer.valueOf(qm2Var.o()));
+        } while (qm2Var.b() < b);
     }
 
-    public final void s(oy5 oy5Var) {
+    public final void s(py5 py5Var) {
         int u;
-        pm2 pm2Var = (pm2) this.d;
+        qm2 qm2Var = (qm2) this.d;
         int i = this.a & 7;
         if (i != 1) {
             if (i == 2) {
-                int v = pm2Var.v();
+                int v = qm2Var.v();
                 G(v);
-                int b = pm2Var.b() + v;
+                int b = qm2Var.b() + v;
                 do {
-                    oy5Var.add(Long.valueOf(pm2Var.p()));
-                } while (pm2Var.b() < b);
+                    py5Var.add(Long.valueOf(qm2Var.p()));
+                } while (qm2Var.b() < b);
                 return;
             }
-            throw dz5.b();
+            throw ez5.b();
         }
         do {
-            oy5Var.add(Long.valueOf(pm2Var.p()));
-            if (pm2Var.c()) {
+            py5Var.add(Long.valueOf(qm2Var.p()));
+            if (qm2Var.c()) {
                 return;
             }
-            u = pm2Var.u();
+            u = qm2Var.u();
         } while (u == this.a);
         this.c = u;
     }
 
-    public final void t(oy5 oy5Var) {
+    public final void t(py5 py5Var) {
         int u;
-        pm2 pm2Var = (pm2) this.d;
+        qm2 qm2Var = (qm2) this.d;
         int i = this.a & 7;
         if (i != 0) {
             if (i == 2) {
-                int b = pm2Var.b() + pm2Var.v();
+                int b = qm2Var.b() + qm2Var.v();
                 do {
-                    oy5Var.add(Integer.valueOf(pm2Var.q()));
-                } while (pm2Var.b() < b);
+                    py5Var.add(Integer.valueOf(qm2Var.q()));
+                } while (qm2Var.b() < b);
                 A(b);
                 return;
             }
-            throw dz5.b();
+            throw ez5.b();
         }
         do {
-            oy5Var.add(Integer.valueOf(pm2Var.q()));
-            if (pm2Var.c()) {
+            py5Var.add(Integer.valueOf(qm2Var.q()));
+            if (qm2Var.c()) {
                 return;
             }
-            u = pm2Var.u();
+            u = qm2Var.u();
         } while (u == this.a);
         this.c = u;
     }
 
-    public final void u(oy5 oy5Var) {
+    public final void u(py5 py5Var) {
         int u;
-        pm2 pm2Var = (pm2) this.d;
+        qm2 qm2Var = (qm2) this.d;
         int i = this.a & 7;
         if (i != 0) {
             if (i == 2) {
-                int b = pm2Var.b() + pm2Var.v();
+                int b = qm2Var.b() + qm2Var.v();
                 do {
-                    oy5Var.add(Long.valueOf(pm2Var.r()));
-                } while (pm2Var.b() < b);
+                    py5Var.add(Long.valueOf(qm2Var.r()));
+                } while (qm2Var.b() < b);
                 A(b);
                 return;
             }
-            throw dz5.b();
+            throw ez5.b();
         }
         do {
-            oy5Var.add(Long.valueOf(pm2Var.r()));
-            if (pm2Var.c()) {
+            py5Var.add(Long.valueOf(qm2Var.r()));
+            if (qm2Var.c()) {
                 return;
             }
-            u = pm2Var.u();
+            u = qm2Var.u();
         } while (u == this.a);
         this.c = u;
     }
 
-    public final void v(oy5 oy5Var, boolean z) {
+    public final void v(py5 py5Var, boolean z) {
         String s;
         int u;
-        pm2 pm2Var = (pm2) this.d;
+        qm2 qm2Var = (qm2) this.d;
         if ((this.a & 7) == 2) {
             do {
                 if (z) {
                     B(2);
-                    s = pm2Var.t();
+                    s = qm2Var.t();
                 } else {
                     B(2);
-                    s = pm2Var.s();
+                    s = qm2Var.s();
                 }
-                oy5Var.add(s);
-                if (pm2Var.c()) {
+                py5Var.add(s);
+                if (qm2Var.c()) {
                     return;
                 }
-                u = pm2Var.u();
+                u = qm2Var.u();
             } while (u == this.a);
             this.c = u;
             return;
         }
-        throw dz5.b();
+        throw ez5.b();
     }
 
-    public final void w(oy5 oy5Var) {
+    public final void w(py5 py5Var) {
         int u;
-        pm2 pm2Var = (pm2) this.d;
+        qm2 qm2Var = (qm2) this.d;
         int i = this.a & 7;
         if (i != 0) {
             if (i == 2) {
-                int b = pm2Var.b() + pm2Var.v();
+                int b = qm2Var.b() + qm2Var.v();
                 do {
-                    oy5Var.add(Integer.valueOf(pm2Var.v()));
-                } while (pm2Var.b() < b);
+                    py5Var.add(Integer.valueOf(qm2Var.v()));
+                } while (qm2Var.b() < b);
                 A(b);
                 return;
             }
-            throw dz5.b();
+            throw ez5.b();
         }
         do {
-            oy5Var.add(Integer.valueOf(pm2Var.v()));
-            if (pm2Var.c()) {
+            py5Var.add(Integer.valueOf(qm2Var.v()));
+            if (qm2Var.c()) {
                 return;
             }
-            u = pm2Var.u();
+            u = qm2Var.u();
         } while (u == this.a);
         this.c = u;
     }
 
-    public final void x(oy5 oy5Var) {
+    public final void x(py5 py5Var) {
         int u;
-        pm2 pm2Var = (pm2) this.d;
+        qm2 qm2Var = (qm2) this.d;
         int i = this.a & 7;
         if (i != 0) {
             if (i == 2) {
-                int b = pm2Var.b() + pm2Var.v();
+                int b = qm2Var.b() + qm2Var.v();
                 do {
-                    oy5Var.add(Long.valueOf(pm2Var.w()));
-                } while (pm2Var.b() < b);
+                    py5Var.add(Long.valueOf(qm2Var.w()));
+                } while (qm2Var.b() < b);
                 A(b);
                 return;
             }
-            throw dz5.b();
+            throw ez5.b();
         }
         do {
-            oy5Var.add(Long.valueOf(pm2Var.w()));
-            if (pm2Var.c()) {
+            py5Var.add(Long.valueOf(qm2Var.w()));
+            if (qm2Var.c()) {
                 return;
             }
-            u = pm2Var.u();
+            u = qm2Var.u();
         } while (u == this.a);
         this.c = u;
     }

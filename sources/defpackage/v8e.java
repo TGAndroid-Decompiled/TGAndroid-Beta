@@ -1,34 +1,36 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class v8e extends TLMethod {
-    public String comment;
-    private int flags;
-    public d6c peer;
-    public int rating;
-    public boolean user_initiative;
+    public long gift_id;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
+        TLObject tLObject;
+        if (2103169520 != i) {
+            tLObject = null;
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.gifts = new ArrayList<>();
+            tLObject2.users = new ArrayList<>();
+            tLObject2.chats = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (gid) TLObject.TLdeserialize("payments.starGiftAuctionAcquiredGifts", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "phone.setCallRating";
+        return "payments.getStarGiftAuctionAcquiredGifts";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1508562471);
-        int flag = TLObject.setFlag(this.flags, 1, this.user_initiative);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.rating);
-        outputSerializedData.writeString(this.comment);
+        outputSerializedData.writeInt32(1805831148);
+        outputSerializedData.writeInt64(this.gift_id);
     }
 }

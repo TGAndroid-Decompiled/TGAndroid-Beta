@@ -2,13 +2,13 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class zb extends c3f {
+public final class zb extends u6f {
     static {
-        c3f.h(new c3f());
+        u6f.h(new u6f());
     }
 
-    public static d3f i(int i, int i2, CharSequence charSequence, String str) {
-        d3f M = d3f.M(zb.class);
+    public static v6f i(int i, int i2, CharSequence charSequence, String str) {
+        v6f M = v6f.M(zb.class);
         M.d = i;
         M.A = i2;
         M.k = 2131231111;
@@ -18,12 +18,12 @@ public final class zb extends c3f {
     }
 
     @Override
-    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
-        ((ac) view).a(d3fVar.A, d3fVar.k, d3fVar.m, d3fVar.n);
+    public final void b(View view, v6f v6fVar, boolean z, f8f f8fVar, l8f l8fVar) {
+        ((ac) view).a(v6fVar.A, v6fVar.k, v6fVar.m, v6fVar.n);
     }
 
     @Override
-    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
-        return new ac(context, wieVar);
+    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
+        return new ac(context, uleVar);
     }
 }

@@ -1,29 +1,17 @@
 package defpackage;
+public final class kvg implements s08 {
+    public static final kvg a = new Object();
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-public final class kvg extends o1g implements c8h {
-    public final hpg Z(oz7 oz7Var, roh rohVar) {
-        hpg o1gVar;
-        Parcel R = R();
-        int i = bjg.a;
-        R.writeStrongBinder(oz7Var);
-        R.writeInt(1);
-        rohVar.writeToParcel(R, 0);
-        Parcel T = T(R, 1);
-        IBinder readStrongBinder = T.readStrongBinder();
-        if (readStrongBinder == null) {
-            o1gVar = 0;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.vision.label.internal.client.INativeImageLabeler");
-            if (queryLocalInterface instanceof hpg) {
-                o1gVar = (hpg) queryLocalInterface;
-            } else {
-                o1gVar = new o1g(readStrongBinder, "com.google.android.gms.vision.label.internal.client.INativeImageLabeler", (byte) 7);
-            }
+    static {
+        zkg.l(mob.q(leg.class, mob.s(mob.q(leg.class, new edg(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
         }
-        T.recycle();
-        return o1gVar;
+        throw new ClassCastException();
     }
 }

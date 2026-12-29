@@ -1,24 +1,11 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-public final class rsg extends c4 {
-    public static final Parcelable.Creator<rsg> CREATOR = new urg((byte) 2);
-    public final int a;
-    public final ArrayList b;
-
-    public rsg(int i, ArrayList arrayList) {
-        this.a = i;
-        this.b = arrayList;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = wwh.r(parcel, 20293);
-        wwh.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        wwh.p(parcel, 3, this.b);
-        wwh.s(parcel, r);
+import com.google.android.gms.common.api.Status;
+public abstract class rsg {
+    public static np a(Status status) {
+        if (status.c != null) {
+            return new np(status);
+        }
+        return new np(status);
     }
 }

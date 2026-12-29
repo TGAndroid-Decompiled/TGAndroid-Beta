@@ -1,65 +1,59 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.CheckBoxSquare;
-public final class ufe extends FrameLayout {
-    public TextView a;
-    public CheckBoxSquare b;
-    public boolean c;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+public final class ufe extends c5b {
+    public Paint[] r;
+    public final byte s;
+    public final boolean w;
 
-    public final void a(String str, boolean z, boolean z2) {
-        this.a.setText(str);
-        this.b.a(z, false);
-        this.c = z2;
-        setWillNotDraw(!z2);
+    public ufe(Context context, int i, int i2) {
+        super(context);
+        this.s = i;
+        this.w = i2;
+        c();
     }
 
     @Override
-    public final void invalidate() {
-        super.invalidate();
-        this.b.invalidate();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        if (this.c) {
-            if (ki6.a0) {
-                M = 0.0f;
+    public final void a() {
+        b5b b5bVar = new b5b(this.s);
+        this.a = b5bVar;
+        b5bVar.N = 106;
+        int i = 0;
+        b5bVar.L = false;
+        b5bVar.G = false;
+        b5bVar.J = true;
+        b5bVar.H = true;
+        b5bVar.I = false;
+        b5bVar.m = true;
+        b5bVar.h = true;
+        if (this.w) {
+            b5bVar.k = nm.M(24.0f);
+        }
+        this.r = new Paint[20];
+        while (true) {
+            Paint[] paintArr = this.r;
+            if (i < paintArr.length) {
+                paintArr[i] = new Paint(1);
+                this.r[i].setColorFilter(new PorterDuffColorFilter(so2.f(i / (this.r.length - 1), -13729319, -14238726), PorterDuff.Mode.SRC_IN));
+                i++;
             } else {
-                M = nm.M(20.0f);
+                b5b b5bVar2 = this.a;
+                b5bVar2.l = new y22(this, (byte) 11);
+                b5bVar2.r = (byte) 17;
+                b5bVar2.s = (byte) 18;
+                b5bVar2.t = (byte) 19;
+                b5bVar2.P = yle.A6;
+                b5bVar2.c();
+                return;
             }
-            float f = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (ki6.a0) {
-                i = nm.M(20.0f);
-            } else {
-                i = 0;
-            }
-            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, aje.h0);
         }
     }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.CheckBox");
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(this.b.h);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(50.0f) + (this.c ? 1 : 0), 1073741824));
-    }
-
-    public void setChecked(boolean z) {
-        this.b.a(z, true);
+    public final int getStarsRectWidth() {
+        return getMeasuredWidth();
     }
 }

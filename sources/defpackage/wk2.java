@@ -1,116 +1,114 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.util.StateSet;
 import android.view.MotionEvent;
-public final class wk2 extends vo {
-    public final Rect s;
-    public Drawable w;
-    public boolean x;
+import android.view.View;
+import android.view.ViewConfiguration;
+public final class wk2 {
+    public int a;
+    public float b;
+    public float c;
+    public Object d;
+    public Object e;
 
-    public wk2(Context context) {
-        super(context, false, false, false);
-        this.s = new Rect();
+    public wk2(vk2 vk2Var) {
+        this.d = vk2Var;
     }
 
-    public Rect getClickBounds() {
-        return this.s;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        if (this.w != null) {
-            Rect bounds = getDrawable().getBounds();
-            Rect rect = this.s;
-            rect.set(bounds);
-            int ceil = (int) Math.ceil(getDrawable().c());
-            if (getDrawable().b == 3) {
-                rect.right = rect.left + ceil;
-            } else if (getDrawable().b == 5) {
-                rect.left = rect.right - ceil;
-            } else if (getDrawable().b == 17) {
-                int i = (rect.left + rect.right) / 2;
-                int i2 = ceil / 2;
-                rect.left = i - i2;
-                rect.right = i + i2;
+    public final boolean a(View view, MotionEvent motionEvent) {
+        vk2 vk2Var = (vk2) this.d;
+        float x = motionEvent.getX();
+        float y = motionEvent.getY();
+        int action = motionEvent.getAction();
+        if (action != 0) {
+            if (action != 1) {
+                if (action != 2) {
+                    if (action == 3 && (this.a & 1) != 0) {
+                        b(view, x, y);
+                        return true;
+                    }
+                } else if ((this.a & 1) != 0) {
+                    vk2Var.m(x, y);
+                    if ((this.a & 4) != 0) {
+                        vk2Var.r1(view, x, y);
+                        return true;
+                    }
+                    if (vk2Var.U() && Math.max(Math.abs(this.b - x), Math.abs(this.c - y)) > ViewConfiguration.get(view.getContext()).getScaledTouchSlop() * 1.89f) {
+                        b(view, x, y);
+                        return true;
+                    }
+                    return true;
+                }
+            } else {
+                int i = this.a;
+                if ((i & 1) != 0) {
+                    if ((i & 4) != 0) {
+                        vk2Var.k(view, x, y);
+                        this.a &= -5;
+                    } else {
+                        vk2Var.I(x, y);
+                        if ((this.a & 256) == 0 && view != null) {
+                            view.playSoundEffect(0);
+                        }
+                    }
+                    b(view, x, y);
+                    return true;
+                }
             }
-            rect.left -= getPaddingLeft();
-            rect.top -= getPaddingTop();
-            rect.right = getPaddingRight() + rect.right;
-            rect.bottom = getPaddingBottom() + rect.bottom;
-            this.w.setBounds(rect);
-            this.w.draw(canvas);
+            if ((this.a & 1) == 0) {
+                return false;
+            }
+            return true;
         }
-        super.onDraw(canvas);
+        b(view, x, y);
+        if (vk2Var.F0(x, y)) {
+            this.a |= 1;
+            this.b = x;
+            this.c = y;
+            vk2Var.i0();
+            if (vk2Var.I1() && view != null) {
+                if (((ac2) this.e) == null) {
+                    this.a |= 2;
+                    ac2 ac2Var = new ac2(this, view, (byte) 19);
+                    this.e = ac2Var;
+                    view.postDelayed(ac2Var, vk2Var.getLongPressDuration());
+                    return true;
+                }
+                wa5.i();
+                return false;
+            }
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        boolean contains = getClickBounds().contains((int) motionEvent.getX(), (int) motionEvent.getY());
-        if (motionEvent.getAction() == 0 && contains) {
-            this.x = true;
-            Drawable drawable = this.w;
-            if (drawable != null) {
-                drawable.setHotspot(motionEvent.getX(), motionEvent.getY());
-                this.w.setState(new int[]{16842919, 16842910});
-            }
-            invalidate();
-            return contains;
-        }
-        if (motionEvent.getAction() == 1) {
-            if (this.x && contains) {
-                callOnClick();
-            }
-            this.x = false;
-            Drawable drawable2 = this.w;
-            if (drawable2 != null) {
-                drawable2.setState(StateSet.NOTHING);
-                return contains;
-            }
-        } else if (motionEvent.getAction() == 3) {
-            this.x = false;
-            Drawable drawable3 = this.w;
-            if (drawable3 != null) {
-                drawable3.setState(StateSet.NOTHING);
+    public final void b(View view, float f, float f2) {
+        vk2 vk2Var = (vk2) this.d;
+        int i = this.a;
+        if ((i & 2) != 0) {
+            this.a = i & (-3);
+            ac2 ac2Var = (ac2) this.e;
+            if (ac2Var != null) {
+                view.removeCallbacks(ac2Var);
+                this.e = null;
+            } else {
+                wa5.i();
+                return;
             }
         }
-        return contains;
-    }
-
-    @Override
-    public void setBackground(Drawable drawable) {
-        Drawable drawable2 = this.w;
-        if (drawable2 != null) {
-            drawable2.setCallback(null);
+        int i2 = this.a;
+        if ((i2 & 8) != 0) {
+            this.a = i2 & (-9);
+            vk2Var.v(view, f, f2);
         }
-        this.w = drawable;
-        if (drawable != null) {
-            drawable.setCallback(this);
+        int i3 = this.a;
+        if ((i3 & 4) != 0) {
+            vk2Var.k(view, f, f2);
+            i3 = this.a & (-5);
+            this.a = i3;
         }
-        invalidate();
-    }
-
-    @Override
-    public void setBackgroundDrawable(Drawable drawable) {
-        Drawable drawable2 = this.w;
-        if (drawable2 != null) {
-            drawable2.setCallback(null);
+        if ((i3 & 1) != 0) {
+            vk2Var.n0();
+            this.a &= -2;
         }
-        this.w = drawable;
-        if (drawable != null) {
-            drawable.setCallback(this);
-        }
-        invalidate();
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.w && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
     }
 }

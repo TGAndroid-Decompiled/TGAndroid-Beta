@@ -49,15 +49,15 @@ public final class jq extends kq {
                 }
                 return 1;
             default:
-                wa7 wa7Var = (wa7) obj;
-                wmb wmbVar = (wmb) wa7Var.d;
-                LocationManager locationManager = (LocationManager) wa7Var.c;
-                if (wmbVar.a > System.currentTimeMillis()) {
-                    z = wmbVar.b;
+                cc7 cc7Var = (cc7) obj;
+                epb epbVar = (epb) cc7Var.d;
+                LocationManager locationManager = (LocationManager) cc7Var.c;
+                if (epbVar.a > System.currentTimeMillis()) {
+                    z = epbVar.b;
                 } else {
-                    Context context = (Context) wa7Var.b;
+                    Context context = (Context) cc7Var.b;
                     Location location3 = null;
-                    if (muh.b(context, "android.permission.ACCESS_COARSE_LOCATION") == 0) {
+                    if (fyh.b(context, "android.permission.ACCESS_COARSE_LOCATION") == 0) {
                         try {
                         } catch (Exception e) {
                             Log.d("TwilightManager", "Failed to get last known location", e);
@@ -71,7 +71,7 @@ public final class jq extends kq {
                     } else {
                         location = null;
                     }
-                    if (muh.b(context, "android.permission.ACCESS_FINE_LOCATION") == 0) {
+                    if (fyh.b(context, "android.permission.ACCESS_FINE_LOCATION") == 0) {
                         try {
                             if (locationManager.isProviderEnabled("gps")) {
                                 location3 = locationManager.getLastKnownLocation("gps");
@@ -86,23 +86,23 @@ public final class jq extends kq {
                     z = false;
                     if (location != null) {
                         long currentTimeMillis = System.currentTimeMillis();
-                        v1f v1fVar = v1f.d;
-                        v1f v1fVar2 = v1fVar;
-                        if (v1fVar == null) {
+                        n5f n5fVar = n5f.d;
+                        n5f n5fVar2 = n5fVar;
+                        if (n5fVar == null) {
                             ?? obj2 = new Object();
-                            v1f.d = obj2;
-                            v1fVar2 = obj2;
+                            n5f.d = obj2;
+                            n5fVar2 = obj2;
                         }
-                        v1f v1fVar3 = v1fVar2;
-                        v1fVar3.a(location.getLatitude(), location.getLongitude(), currentTimeMillis - 86400000);
-                        v1fVar3.a(location.getLatitude(), location.getLongitude(), currentTimeMillis);
-                        if (v1fVar3.c) {
+                        n5f n5fVar3 = n5fVar2;
+                        n5fVar3.a(location.getLatitude(), location.getLongitude(), currentTimeMillis - 86400000);
+                        n5fVar3.a(location.getLatitude(), location.getLongitude(), currentTimeMillis);
+                        if (n5fVar3.c) {
                             z = true;
                         }
-                        long j2 = v1fVar3.b;
-                        long j3 = v1fVar3.a;
-                        v1fVar3.a(location.getLatitude(), location.getLongitude(), currentTimeMillis + 86400000);
-                        long j4 = v1fVar3.b;
+                        long j2 = n5fVar3.b;
+                        long j3 = n5fVar3.a;
+                        n5fVar3.a(location.getLatitude(), location.getLongitude(), currentTimeMillis + 86400000);
+                        long j4 = n5fVar3.b;
                         if (j2 != -1 && j3 != -1) {
                             if (currentTimeMillis > j3) {
                                 j2 = j4;
@@ -113,8 +113,8 @@ public final class jq extends kq {
                         } else {
                             j = currentTimeMillis + 43200000;
                         }
-                        wmbVar.b = z;
-                        wmbVar.a = j;
+                        epbVar.b = z;
+                        epbVar.a = j;
                     } else {
                         Log.i("TwilightManager", "Could not get last known location. This is probably because the app does not have any location permissions. Falling back to hardcoded sunrise/sunset values.");
                         int i = Calendar.getInstance().get(11);
@@ -144,9 +144,9 @@ public final class jq extends kq {
         }
     }
 
-    public jq(nq nqVar, wa7 wa7Var) {
+    public jq(nq nqVar, cc7 cc7Var) {
         super(nqVar);
         this.d = nqVar;
-        this.e = wa7Var;
+        this.e = cc7Var;
     }
 }

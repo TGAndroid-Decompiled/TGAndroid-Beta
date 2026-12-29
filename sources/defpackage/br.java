@@ -6,14 +6,14 @@ import android.util.AttributeSet;
 import android.view.View;
 import android.widget.RatingBar;
 public final class br extends RatingBar {
-    public final fj2 a;
+    public final gj2 a;
 
     public br(Context context, AttributeSet attributeSet) {
         super(context, attributeSet, 2130968908);
-        dme.a(getContext(), this);
-        fj2 fj2Var = new fj2(this, (byte) 1);
-        this.a = fj2Var;
-        fj2Var.V(attributeSet, 2130968908);
+        bpe.a(getContext(), this);
+        gj2 gj2Var = new gj2(this, (byte) 1);
+        this.a = gj2Var;
+        gj2Var.S(attributeSet, 2130968908);
     }
 
     @Override

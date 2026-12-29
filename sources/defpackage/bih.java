@@ -1,17 +1,14 @@
 package defpackage;
-public final class bih implements mz7 {
-    public static final bih a = new Object();
 
-    static {
-        fhg.l(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, new ilg(1)), 2)), 3)));
-    }
+import java.util.concurrent.Executor;
+public final class bih {
+    public static final bih d = new bih(null, null);
+    public final Runnable a;
+    public final Executor b;
+    public bih c;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public bih(Runnable runnable, Executor executor) {
+        this.a = runnable;
+        this.b = executor;
     }
 }

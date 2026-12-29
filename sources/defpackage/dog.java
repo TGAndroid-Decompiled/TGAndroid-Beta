@@ -1,40 +1,169 @@
 package defpackage;
-public abstract class dog {
-    public boolean a(b4 b4Var, w3 w3Var, w3 w3Var2) {
-        synchronized (b4Var) {
-            if (b4Var.b == w3Var) {
-                b4Var.b = w3Var2;
-                return true;
+
+import j$.util.Map;
+import java.io.Serializable;
+import java.util.Map;
+import java.util.function.BiConsumer;
+import java.util.function.BiFunction;
+import java.util.function.Function;
+public abstract class dog implements Map, Serializable, j$.util.Map {
+    public static final Map.Entry[] b = new Map.Entry[0];
+    public transient mog a;
+
+    @Override
+    public final mog entrySet() {
+        mog mogVar = this.a;
+        if (mogVar == null) {
+            npg npgVar = (npg) this;
+            if (npgVar.isEmpty()) {
+                mogVar = urg.J;
+            } else {
+                mogVar = new fpg(npgVar);
             }
+            this.a = mogVar;
+        }
+        return mogVar;
+    }
+
+    @Override
+    public final void clear() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final Object compute(Object obj, BiFunction biFunction) {
+        return Map.CC.$default$compute(this, obj, biFunction);
+    }
+
+    @Override
+    public final Object computeIfAbsent(Object obj, Function function) {
+        return Map.CC.$default$computeIfAbsent(this, obj, function);
+    }
+
+    @Override
+    public final Object computeIfPresent(Object obj, BiFunction biFunction) {
+        return Map.CC.$default$computeIfPresent(this, obj, biFunction);
+    }
+
+    @Override
+    public final boolean containsKey(Object obj) {
+        if (get(obj) != null) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean containsValue(Object obj) {
+        return ((npg) this).d.contains(obj);
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof java.util.Map)) {
             return false;
         }
+        return ((npg) this).entrySet().equals(((java.util.Map) obj).entrySet());
     }
 
-    public boolean b(b4 b4Var, Object obj, Object obj2) {
-        synchronized (b4Var) {
-            if (b4Var.a == obj) {
-                b4Var.a = obj2;
-                return true;
-            }
-            return false;
+    @Override
+    public final void forEach(BiConsumer biConsumer) {
+        Map.CC.$default$forEach(this, biConsumer);
+    }
+
+    @Override
+    public abstract Object get(Object obj);
+
+    @Override
+    public final Object getOrDefault(Object obj, Object obj2) {
+        Object obj3 = get(obj);
+        if (obj3 != null) {
+            return obj3;
         }
+        return obj2;
     }
 
-    public boolean c(b4 b4Var, a4 a4Var, a4 a4Var2) {
-        synchronized (b4Var) {
-            if (b4Var.c == a4Var) {
-                b4Var.c = a4Var2;
-                return true;
-            }
-            return false;
+    @Override
+    public final int hashCode() {
+        return f8i.a(entrySet());
+    }
+
+    @Override
+    public final boolean isEmpty() {
+        if (((npg) this).size() == 0) {
+            return true;
         }
+        return false;
     }
 
-    public void d(a4 a4Var, a4 a4Var2) {
-        a4Var.b = a4Var2;
+    @Override
+    public final Object merge(Object obj, Object obj2, BiFunction biFunction) {
+        return Map.CC.$default$merge(this, obj, obj2, biFunction);
     }
 
-    public void e(a4 a4Var, Thread thread) {
-        a4Var.a = thread;
+    @Override
+    public final Object put(Object obj, Object obj2) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void putAll(java.util.Map map) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final Object putIfAbsent(Object obj, Object obj2) {
+        return Map.CC.$default$putIfAbsent(this, obj, obj2);
+    }
+
+    @Override
+    public final Object remove(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final Object replace(Object obj, Object obj2) {
+        return Map.CC.$default$replace(this, obj, obj2);
+    }
+
+    @Override
+    public final void replaceAll(BiFunction biFunction) {
+        Map.CC.$default$replaceAll(this, biFunction);
+    }
+
+    public final String toString() {
+        npg npgVar = (npg) this;
+        int size = npgVar.size();
+        if (size >= 0) {
+            StringBuilder sb = new StringBuilder((int) Math.min(size << 3, 1073741824L));
+            sb.append('{');
+            boolean z = true;
+            for (Map.Entry entry : npgVar.entrySet()) {
+                if (!z) {
+                    sb.append(", ");
+                }
+                sb.append(entry.getKey());
+                sb.append('=');
+                sb.append(entry.getValue());
+                z = false;
+            }
+            sb.append('}');
+            return sb.toString();
+        }
+        ej6.j(mob.j(size, "size cannot be negative but was: "));
+        return null;
+    }
+
+    @Override
+    public final boolean replace(Object obj, Object obj2, Object obj3) {
+        return Map.CC.$default$replace(this, obj, obj2, obj3);
+    }
+
+    @Override
+    public final boolean remove(Object obj, Object obj2) {
+        return Map.CC.$default$remove(this, obj, obj2);
     }
 }

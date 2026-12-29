@@ -1,78 +1,152 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.Path;
 import android.graphics.RectF;
-public final class tq8 extends od2 {
-    private final Path Ke;
-    public final Paint Le;
-    public final byte[] Me;
-    public final int Ne;
-    public final int Oe;
-    public final vq8 Pe;
+public final class tq8 extends xbb {
+    public boolean a = false;
+    public final Paint b = new Paint(1);
+    public final int c = t9f.w0;
+    public long d = 0;
+    public boolean e = false;
+    public final RectF f = new RectF();
+    public float g;
+    public final boolean h;
+    public final ule i;
 
-    public tq8(vq8 vq8Var, Context context, int i, wie wieVar, byte[] bArr, int i2, int i3) {
-        super(context, i, false, null, wieVar);
-        this.Pe = vq8Var;
-        this.Me = bArr;
-        this.Ne = i2;
-        this.Oe = i3;
-        this.Ke = new Path();
-        this.Le = new Paint(1);
+    public tq8(ule uleVar, boolean z) {
+        this.h = z;
+        this.i = uleVar;
     }
 
     @Override
-    public final void l1(Canvas canvas) {
-        this.Y4 = 0;
-        this.Z4 = this.W4.size() - 1;
-        this.a5 = (-nm.M(7.0f)) * this.Pe.H;
-        super.l1(canvas);
+    public final void c(boolean z) {
+        this.a = z;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
+    public final void d() {
+        this.d = System.currentTimeMillis();
+        this.e = true;
+        invalidateSelf();
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        int i;
         float f;
-        canvas.save();
-        int c2 = c2(this.Me);
-        float b2 = b2(c2);
-        float a2 = a2(c2);
-        RectF rectF = nm.P;
-        rectF.set(getPollButtonsLeft(), b2, getPollButtonsRight(), a2);
-        float f2 = rectF.top;
-        float M = nm.M(3.0f);
-        vq8 vq8Var = this.Pe;
-        if (vq8Var.Z) {
-            f = -nm.M(3.0f);
+        int i2;
+        int M = nm.M(10.0f);
+        int M2 = ((nm.M(18.0f) - M) / 2) + getBounds().top;
+        if (!this.a) {
+            M2 += nm.M(1.0f);
+        }
+        int i3 = M2;
+        boolean z = this.h;
+        if (z) {
+            i = yle.j9;
         } else {
-            f = 0.0f;
+            i = yle.ja;
         }
-        rectF.top = nm.V1(M, f, vq8Var.H) + f2;
-        float f3 = rectF.bottom;
-        boolean z = vq8Var.Z;
-        float M2 = nm.M(3.0f);
-        if (!z) {
-            M2 = nm.V1(M2, 0.0f, vq8Var.H);
+        int u0 = yle.u0(i, this.i);
+        Paint paint = this.b;
+        paint.setColor(u0);
+        RectF rectF = this.f;
+        rectF.set(0.0f, i3, M, i3 + M);
+        float f2 = this.g;
+        float f3 = 0.5f;
+        if (f2 < 0.5f) {
+            f = y69.u(f2, 0.5f, 1.0f, 35.0f);
+        } else {
+            f = ((f2 - 0.5f) * 35.0f) / 0.5f;
         }
-        rectF.bottom = f3 + M2;
-        this.Ke.rewind();
-        this.Ke.addRoundRect(rectF, nm.M(8.0f), nm.M(8.0f), Path.Direction.CW);
-        Paint paint = this.Le;
-        paint.setColor(0);
-        paint.setShadowLayer(nm.M(2.0f), 0.0f, nm.M(0.66f), aje.q1(vq8Var.H * 0.2f, -16777216));
-        canvas.drawRoundRect(rectF, nm.M(8.0f), nm.M(8.0f), paint);
-        canvas.clipPath(this.Ke);
-        f1(canvas);
-        canvas.restore();
+        int i4 = (int) f;
+        int i5 = 0;
+        while (i5 < 3) {
+            int M3 = nm.M(9.2f);
+            float f4 = f3;
+            float f5 = this.g;
+            float M4 = (M3 + (nm.M(5.0f) * i5)) - (nm.M(5.0f) * f5);
+            if (i5 == 2) {
+                paint.setAlpha(Math.min(255, (int) ((f5 * 255.0f) / f4)));
+            } else if (i5 == 0) {
+                if (f5 > f4) {
+                    paint.setAlpha((int) ((1.0f - ((f5 - f4) / f4)) * 255.0f));
+                } else {
+                    paint.setAlpha(255);
+                }
+            } else {
+                paint.setAlpha(255);
+            }
+            canvas.drawCircle(M4, (M / 2) + i3, nm.M(1.2f), paint);
+            i5++;
+            f3 = f4;
+        }
+        paint.setAlpha(255);
+        canvas.drawArc(rectF, i4, 360 - (i4 << 1), true, paint);
+        if (z) {
+            i2 = yle.X5;
+        } else {
+            i2 = yle.m8;
+        }
+        paint.setColor(yle.v0(null, i2, false));
+        canvas.drawCircle(nm.M(4.0f), ((M / 2) + i3) - nm.M(2.0f), nm.M(1.0f), paint);
+        f();
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(this.Ne, this.Oe);
+    public final void e() {
+        this.g = 0.0f;
+        this.e = false;
+    }
+
+    public final void f() {
+        if (this.e) {
+            if (!ex7.f(this.c).g()) {
+                long currentTimeMillis = System.currentTimeMillis();
+                long j = currentTimeMillis - this.d;
+                this.d = currentTimeMillis;
+                if (j > 50) {
+                    j = 50;
+                }
+                float f = this.g;
+                if (f >= 1.0f) {
+                    f = 0.0f;
+                    this.g = 0.0f;
+                }
+                float f2 = (((float) j) / 300.0f) + f;
+                this.g = f2;
+                if (f2 > 1.0f) {
+                    this.g = 1.0f;
+                }
+                a();
+                return;
+            }
+            nm.i3(new zh8(this, (byte) 23), 100L);
+        }
     }
 
     @Override
-    public final void setPressed(boolean z) {
+    public final int getIntrinsicHeight() {
+        return nm.M(18.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return nm.M(20.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

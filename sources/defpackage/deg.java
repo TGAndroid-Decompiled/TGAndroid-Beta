@@ -1,14 +1,40 @@
 package defpackage;
 
-import android.os.Looper;
-public final class deg {
-    public static final el6 c = new el6("MediaRouterOPTListener", null);
-    public final dgg a;
-    public final gh9 b;
+import android.util.Base64;
+import android.util.Log;
+import java.io.IOException;
+public final class deg extends jcg {
+    public final Object i;
+    public String j;
+    public bhh k;
 
-    public deg(dgg dggVar) {
-        dvh.h(dggVar);
-        this.a = dggVar;
-        this.b = new gh9(Looper.getMainLooper(), (byte) 3);
+    public deg(sbg sbgVar, String str, bhh bhhVar) {
+        super(sbgVar, str, bhhVar);
+        this.i = new Object();
+    }
+
+    @Override
+    public final Object d(String str) {
+        bhh bhhVar;
+        try {
+            synchronized (this.i) {
+                if (!str.equals(this.j)) {
+                    bhh g = bhh.g(Base64.decode(str, 3));
+                    this.j = str;
+                    this.k = g;
+                }
+                bhhVar = this.k;
+            }
+            return bhhVar;
+        } catch (IOException | IllegalArgumentException unused) {
+            String str2 = this.b;
+            StringBuilder sb = new StringBuilder(String.valueOf(str).length() + str2.length() + 27);
+            sb.append("Invalid byte[] value for ");
+            sb.append(str2);
+            sb.append(": ");
+            sb.append(str);
+            Log.e("PhenotypeFlag", sb.toString());
+            return null;
+        }
     }
 }

@@ -1,87 +1,61 @@
 package defpackage;
-public final class axh implements zyh {
-    public final rfh a;
-    public final o1i b;
-    public final xmh c;
 
-    public axh(o1i o1iVar, xmh xmhVar, rfh rfhVar) {
-        this.b = o1iVar;
-        xmhVar.getClass();
-        this.c = xmhVar;
-        this.a = rfhVar;
-    }
-
-    @Override
-    public final boolean a(Object obj) {
-        this.c.getClass();
-        du2.u(obj);
-        throw null;
-    }
-
-    @Override
-    public final void b(Object obj) {
-        this.b.getClass();
-        ((oph) obj).zzb.e = false;
-        this.c.getClass();
-        du2.u(obj);
-        throw null;
-    }
-
-    @Override
-    public final void c(Object obj, byte[] bArr, int i, int i2, bdg bdgVar) {
-        oph ophVar = (oph) obj;
-        if (ophVar.zzb == r1i.f) {
-            ophVar.zzb = r1i.b();
+import android.graphics.Bitmap;
+import android.graphics.Rect;
+import android.graphics.drawable.NinePatchDrawable;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import org.telegram.messenger.a;
+public abstract class axh {
+    public static NinePatchDrawable a(Bitmap bitmap, Rect rect, int i, int i2) {
+        if (bitmap != null) {
+            if (!bitmap.isRecycled()) {
+                if (i >= 0 && i < bitmap.getWidth() && i2 >= 0 && i2 < bitmap.getHeight()) {
+                    return new NinePatchDrawable(a.b.getResources(), bitmap, c(i, i + 1, i2, i2 + 1, rect.left, rect.top, rect.right, rect.bottom, bitmap.getPixel(i, i2)).array(), rect, null);
+                }
+                StringBuilder p = eu2.p("center pixel is outside bitmap: (", i, ", ", i2, ") for ");
+                p.append(bitmap.getWidth());
+                p.append("x");
+                i3g.h(bitmap.getHeight(), p);
+                return null;
+            }
+            ej6.j("bitmap is recycled");
+            return null;
         }
-        obj.getClass();
-        throw new ClassCastException();
+        ej6.j("bitmap == null");
+        return null;
     }
 
-    @Override
-    public final void d(Object obj, afe afeVar) {
-        this.c.getClass();
-        du2.u(obj);
-        throw null;
+    public static android.graphics.drawable.NinePatchDrawable b(android.graphics.Bitmap[] r39, int r40, float[] r41, float r42, int r43, float r44, int r45) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.axh.b(android.graphics.Bitmap[], int, float[], float, int, float, int):android.graphics.drawable.NinePatchDrawable");
     }
 
-    @Override
-    public final void e(oph ophVar, oph ophVar2) {
-        hzh.h(this.b, ophVar, ophVar2);
-    }
-
-    @Override
-    public final boolean f(oph ophVar, oph ophVar2) {
-        this.b.getClass();
-        if (!ophVar.zzb.equals(ophVar2.zzb)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final int g(oph ophVar) {
-        this.b.getClass();
-        return ophVar.zzb.hashCode();
-    }
-
-    @Override
-    public final Object zza() {
-        return ((kph) ((oph) this.a).d(5)).e();
-    }
-
-    @Override
-    public final int zzb(Object obj) {
-        this.b.getClass();
-        r1i r1iVar = ((oph) obj).zzb;
-        int i = r1iVar.d;
-        if (i != -1) {
-            return i;
-        }
-        int i2 = 0;
-        for (int i3 = 0; i3 < r1iVar.a; i3++) {
-            i2 += mlh.i(3, (tkh) r1iVar.c[i3]) + mlh.s(2, r1iVar.b[i3] >>> 3) + (mlh.t(8) << 1);
-        }
-        r1iVar.d = i2;
-        return i2;
+    public static ByteBuffer c(int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9) {
+        ByteBuffer order = ByteBuffer.allocate(84).order(ByteOrder.nativeOrder());
+        order.put((byte) 1);
+        order.put((byte) 2);
+        order.put((byte) 2);
+        order.put((byte) 9);
+        order.putInt(0);
+        order.putInt(0);
+        order.putInt(i5);
+        order.putInt(i7);
+        order.putInt(i6);
+        order.putInt(i8);
+        order.putInt(0);
+        order.putInt(i);
+        order.putInt(i2);
+        order.putInt(i3);
+        order.putInt(i4);
+        order.putInt(1);
+        order.putInt(1);
+        order.putInt(1);
+        order.putInt(1);
+        order.putInt(i9);
+        order.putInt(1);
+        order.putInt(1);
+        order.putInt(1);
+        order.putInt(1);
+        return order;
     }
 }

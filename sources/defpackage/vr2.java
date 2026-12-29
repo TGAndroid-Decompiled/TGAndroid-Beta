@@ -1,10 +1,15 @@
 package defpackage;
-public class vr2 extends RuntimeException {
-    public vr2(java.lang.String r5, android.os.Parcel r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vr2.<init>(java.lang.String, android.os.Parcel):void");
+public class vr2 {
+    public static final long b = ny.a.objectFieldOffset(vr2.class.getDeclaredField("_handled$volatile"));
+    private volatile int _handled$volatile;
+    public final Throwable a;
+
+    public vr2(Throwable th, boolean z) {
+        this.a = th;
+        this._handled$volatile = z ? 1 : 0;
     }
 
-    public vr2() {
-        super("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
+    public final String toString() {
+        return getClass().getSimpleName() + '[' + this.a + ']';
     }
 }

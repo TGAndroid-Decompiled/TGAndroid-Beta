@@ -1,129 +1,50 @@
 package defpackage;
 
-import java.nio.charset.Charset;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.Set;
-public final class org extends LinkedHashMap {
-    public static final org b;
-    public boolean a = true;
+import j$.util.Objects;
+public final class org extends xng {
+    public static final org w = new org(0, new Object[0]);
+    public final transient Object[] r;
+    public final transient int s;
 
-    static {
-        org orgVar = new org();
-        b = orgVar;
-        orgVar.a = false;
-    }
-
-    public static int c(Object obj) {
-        if (obj instanceof byte[]) {
-            byte[] bArr = (byte[]) obj;
-            int length = bArr.length;
-            Charset charset = klg.a;
-            int i = length;
-            for (byte b2 : bArr) {
-                i = (i * 31) + b2;
-            }
-            if (i == 0) {
-                return 1;
-            }
-            return i;
-        } else if (!(obj instanceof j9h)) {
-            return obj.hashCode();
-        } else {
-            i1g.a();
-            return 0;
-        }
-    }
-
-    public final void b() {
-        if (this.a) {
-            return;
-        }
-        i1g.a();
+    public org(int i, Object[] objArr) {
+        super((byte) 4);
+        this.r = objArr;
+        this.s = i;
     }
 
     @Override
-    public final void clear() {
-        b();
-        super.clear();
+    public final Object get(int i) {
+        q7i.a(i, this.s);
+        Object obj = this.r[i];
+        Objects.requireNonNull(obj);
+        return obj;
     }
 
     @Override
-    public final Set entrySet() {
-        if (isEmpty()) {
-            return Collections.EMPTY_SET;
-        }
-        return super.entrySet();
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        boolean equals;
-        if (obj instanceof Map) {
-            Map map = (Map) obj;
-            if (this != map) {
-                if (size() == map.size()) {
-                    for (Map.Entry entry : entrySet()) {
-                        if (map.containsKey(entry.getKey())) {
-                            Object value = entry.getValue();
-                            Object obj2 = map.get(entry.getKey());
-                            if ((value instanceof byte[]) && (obj2 instanceof byte[])) {
-                                equals = Arrays.equals((byte[]) value, (byte[]) obj2);
-                                continue;
-                            } else {
-                                equals = value.equals(obj2);
-                                continue;
-                            }
-                            if (!equals) {
-                                return false;
-                            }
-                        } else {
-                            return false;
-                        }
-                    }
-                    return true;
-                }
-                return false;
-            }
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final int hashCode() {
-        int i = 0;
-        for (Map.Entry entry : entrySet()) {
-            i += c(entry.getKey()) ^ c(entry.getValue());
-        }
+    public final int p(Object[] objArr) {
+        Object[] objArr2 = this.r;
+        int i = this.s;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
         return i;
     }
 
     @Override
-    public final Object put(Object obj, Object obj2) {
-        b();
-        Charset charset = klg.a;
-        obj.getClass();
-        obj2.getClass();
-        return super.put(obj, obj2);
+    public final int q() {
+        return this.s;
     }
 
     @Override
-    public final void putAll(Map map) {
-        b();
-        for (Object obj : map.keySet()) {
-            Charset charset = klg.a;
-            obj.getClass();
-            map.get(obj).getClass();
-        }
-        super.putAll(map);
+    public final int s() {
+        return 0;
     }
 
     @Override
-    public final Object remove(Object obj) {
-        b();
-        return super.remove(obj);
+    public final int size() {
+        return this.s;
+    }
+
+    @Override
+    public final Object[] v() {
+        return this.r;
     }
 }

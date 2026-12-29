@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class nai {
+public final class nai extends oki {
 }

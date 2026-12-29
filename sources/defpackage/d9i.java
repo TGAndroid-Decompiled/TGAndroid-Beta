@@ -1,47 +1,57 @@
 package defpackage;
 public abstract class d9i {
-    public static void a(int i, int i2) {
-        String a;
-        if (i >= 0 && i < i2) {
-            return;
-        }
-        if (i >= 0) {
-            if (i2 < 0) {
-                i1g.c(String.valueOf(i2).length() + 15, i2, "negative size: ");
-                return;
-            }
-            a = dai.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-        } else {
-            a = dai.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-        }
-        throw new IndexOutOfBoundsException(a);
-    }
-
-    public static void b(int i, int i2, int i3) {
-        String c;
-        if (i >= 0 && i2 >= i && i2 <= i3) {
-            return;
-        }
-        if (i >= 0 && i <= i3) {
-            if (i2 >= 0 && i2 <= i3) {
-                c = dai.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
+    public static String a(cjg cjgVar) {
+        String str;
+        StringBuilder sb = new StringBuilder(cjgVar.size());
+        for (int i = 0; i < cjgVar.size(); i++) {
+            int h = cjgVar.h(i);
+            if (h != 34) {
+                if (h != 39) {
+                    if (h != 92) {
+                        switch (h) {
+                            case 7:
+                                str = "\\a";
+                                break;
+                            case 8:
+                                str = "\\b";
+                                break;
+                            case 9:
+                                str = "\\t";
+                                break;
+                            case 10:
+                                str = "\\n";
+                                break;
+                            case 11:
+                                str = "\\v";
+                                break;
+                            case 12:
+                                str = "\\f";
+                                break;
+                            case 13:
+                                str = "\\r";
+                                break;
+                            default:
+                                if (h < 32 || h > 126) {
+                                    sb.append('\\');
+                                    sb.append((char) (((h >>> 6) & 3) + 48));
+                                    sb.append((char) (((h >>> 3) & 7) + 48));
+                                    h = (h & 7) + 48;
+                                }
+                                sb.append((char) h);
+                                continue;
+                                break;
+                        }
+                    } else {
+                        str = "\\\\";
+                    }
+                } else {
+                    str = "\\'";
+                }
             } else {
-                c = c(i2, i3, "end index");
+                str = "\\\"";
             }
-        } else {
-            c = c(i, i3, "start index");
+            sb.append(str);
         }
-        throw new IndexOutOfBoundsException(c);
-    }
-
-    public static String c(int i, int i2, String str) {
-        if (i < 0) {
-            return dai.a("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return dai.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        i1g.c(String.valueOf(i2).length() + 15, i2, "negative size: ");
-        return null;
+        return sb.toString();
     }
 }

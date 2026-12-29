@@ -4,35 +4,35 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.widget.FrameLayout;
-public abstract class li0 extends FrameLayout implements q38 {
-    public final wie a;
-    public final kf9 b;
-    public final tb6 c;
+public abstract class li0 extends FrameLayout implements j58 {
+    public final ule a;
+    public final ch9 b;
+    public final xb6 c;
 
-    public li0(Context context, wie wieVar) {
+    public li0(Context context, ule uleVar) {
         super(context);
-        this.a = wieVar;
-        kf9 kf9Var = new kf9(context, wieVar);
-        this.b = kf9Var;
-        kf9Var.setNestedScrollingEnabled(true);
-        kf9Var.setAdapter(a());
-        tb6 tb6Var = new tb6(1, false);
-        this.c = tb6Var;
-        kf9Var.setLayoutManager(tb6Var);
-        kf9Var.setClipToPadding(false);
-        addView(kf9Var, nqh.c(-1.0f, -1));
+        this.a = uleVar;
+        ch9 ch9Var = new ch9(context, uleVar);
+        this.b = ch9Var;
+        ch9Var.setNestedScrollingEnabled(true);
+        ch9Var.setAdapter(a());
+        xb6 xb6Var = new xb6(1, false);
+        this.c = xb6Var;
+        ch9Var.setLayoutManager(xb6Var);
+        ch9Var.setClipToPadding(false);
+        addView(ch9Var, euh.c(-1.0f, -1));
     }
 
-    public of9 a() {
+    public gh9 a() {
         return new vc(this, (byte) 6);
     }
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
         super.dispatchDraw(canvas);
-        Paint V0 = aje.V0(this.a);
+        Paint V0 = yle.V0(this.a);
         if (V0 == null) {
-            V0 = aje.h0;
+            V0 = yle.h0;
         }
         canvas.drawLine(0.0f, getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, V0);
     }
@@ -40,9 +40,9 @@ public abstract class li0 extends FrameLayout implements q38 {
     @Override
     public void setOffset(float f) {
         if (Math.abs(f / getMeasuredWidth()) == 1.0f) {
-            kf9 kf9Var = this.b;
-            if (kf9Var.N(0) == null || kf9Var.N(0).a.getTop() != kf9Var.getPaddingTop()) {
-                kf9Var.B0(0);
+            ch9 ch9Var = this.b;
+            if (ch9Var.N(0) == null || ch9Var.N(0).a.getTop() != ch9Var.getPaddingTop()) {
+                ch9Var.B0(0);
             }
         }
     }

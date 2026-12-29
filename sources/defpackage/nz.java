@@ -18,9 +18,9 @@ public final class nz implements Runnable {
         switch (b) {
             case 0:
                 xzVar.b.invalidate();
-                f22 f22Var = xzVar.d;
-                if (f22Var != null) {
-                    f22Var.invalidate();
+                g22 g22Var = xzVar.d;
+                if (g22Var != null) {
+                    g22Var.invalidate();
                     return;
                 }
                 return;
@@ -59,7 +59,7 @@ public final class nz implements Runnable {
                         }
                         return;
                     } catch (Exception e) {
-                        tg4.g(e, true);
+                        ug4.g(e, true);
                         return;
                     }
                 }

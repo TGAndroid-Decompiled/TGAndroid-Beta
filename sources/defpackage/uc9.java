@@ -1,18 +1,43 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-public interface uc9 {
-    void B(View view, id9 id9Var, boolean z, boolean z2);
+import java.io.InputStream;
+public final class uc9 extends c71 {
+    public final long d;
 
-    boolean J();
+    public uc9(InputStream inputStream, long j, long j2) {
+        super(inputStream, j);
+        this.d = j + j2;
+    }
 
-    boolean L();
+    public final long f() {
+        return this.d - this.b;
+    }
 
-    void Z(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z);
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        long j = this.b;
+        long j2 = this.d;
+        if (i2 + j > j2 && (i2 = (int) (j2 - j)) == 0) {
+            return -1;
+        }
+        return super.read(bArr, i, i2);
+    }
 
-    void b0();
+    @Override
+    public final long skip(long j) {
+        long j2 = this.b;
+        long j3 = this.d;
+        if (j2 + j > j3) {
+            j = (int) (j3 - j2);
+        }
+        return super.skip(j);
+    }
 
-    boolean n0();
+    @Override
+    public final int read() {
+        if (this.b == this.d) {
+            return -1;
+        }
+        return super.read();
+    }
 }

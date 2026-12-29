@@ -1,98 +1,72 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.view.Surface;
-import java.util.concurrent.atomic.AtomicLong;
-public final class eaf implements hd5 {
-    public final ebf a;
-    public final int b;
-    public final long c;
-    public final AtomicLong d = new AtomicLong();
+import android.graphics.Typeface;
+import android.text.TextUtils;
+import android.util.LruCache;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
+public final class eaf {
+    public final int a;
+    public final LruCache b = new LruCache(100);
+    public final HashMap c = new HashMap();
 
-    public eaf(ebf ebfVar, int i, long j) {
-        this.a = ebfVar;
-        this.b = i;
-        this.c = j;
+    public eaf(int i) {
+        this.a = i;
     }
 
-    @Override
-    public final Surface a() {
-        return this.a.j(this.b);
-    }
-
-    @Override
-    public final wb3 b() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final void c(jy3 jy3Var, long j, dt4 dt4Var, boolean z) {
-        boolean z2;
-        int i;
-        String scheme;
-        iz6 iz6Var = jy3Var.a.b;
-        if (iz6Var == null || (scheme = iz6Var.a.getScheme()) == null) {
-            z2 = false;
-        } else {
-            z2 = scheme.equals("transformer_surface_asset");
-        }
-        long b = jy3Var.b(j);
-        AtomicLong atomicLong = this.d;
-        if (dt4Var != null) {
-            if (dt4Var.G % 180 != 0) {
-                ct4 a = dt4Var.a();
-                a.z = dt4Var.B;
-                a.A = dt4Var.A;
-                a.F = 0;
-                dt4Var = new dt4(a);
-            }
-            dt4 dt4Var2 = dt4Var;
-            if (z2) {
-                i = 4;
-            } else {
-                String str = dt4Var2.t;
-                str.getClass();
-                if (sm7.k(str)) {
-                    i = 2;
-                } else if (str.equals("video/raw")) {
-                    i = 3;
-                } else if (sm7.m(str)) {
-                    i = 1;
-                } else {
-                    ji6.l("MIME type not supported ".concat(str));
-                    return;
+    public final mre a(String str, String str2, ubf ubfVar) {
+        TLMethod<?> tLMethod;
+        if (TextUtils.isEmpty(str2)) {
+            LruCache lruCache = this.b;
+            daf dafVar = (daf) lruCache.get(str);
+            if (dafVar != null) {
+                long j = dafVar.a;
+                if (System.currentTimeMillis() - dafVar.b < 3600000) {
+                    ubfVar.a(Long.valueOf(j));
+                    ug4.b("resolve username from cache " + str + " " + j);
+                    return null;
                 }
+                lruCache.remove(str);
             }
-            this.a.l(this.b, i, dt4Var2, jy3Var.f.b, atomicLong.get() + this.c);
         }
-        atomicLong.addAndGet(b);
-    }
-
-    @Override
-    public final int d() {
-        return this.a.g(this.b);
-    }
-
-    @Override
-    public final int e(Bitmap bitmap, jv2 jv2Var) {
-        if (this.a.n(this.b, bitmap, jv2Var)) {
-            return 1;
+        HashMap hashMap = this.c;
+        ArrayList arrayList = (ArrayList) hashMap.get(str);
+        if (arrayList != null) {
+            arrayList.add(ubfVar);
+            return null;
         }
-        return 2;
+        ArrayList arrayList2 = new ArrayList();
+        arrayList2.add(ubfVar);
+        hashMap.put(str, arrayList2);
+        Typeface typeface = nm.a;
+        try {
+            Double.parseDouble(str);
+            ?? tLMethod2 = new TLMethod();
+            tLMethod2.phone = str;
+            tLMethod = tLMethod2;
+        } catch (NumberFormatException unused) {
+            ?? tLMethod3 = new TLMethod();
+            tLMethod3.username = str;
+            if (!TextUtils.isEmpty(str2)) {
+                tLMethod3.referer = str2;
+            }
+            tLMethod = tLMethod3;
+        }
+        return new mre(this, str, ConnectionsManager.getInstance(this.a).sendRequest(tLMethod, new sua(this, str, (byte) 26)), (byte) 3);
     }
 
-    @Override
-    public final void f() {
-        this.a.q(this.b);
-    }
-
-    @Override
-    public final boolean g() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean h(long j) {
-        return this.a.f(this.b);
+    public final void b(k2d k2dVar, k2d k2dVar2) {
+        String str;
+        if (k2dVar != null && k2dVar2 != null && (str = k2dVar.username) != null && !TextUtils.equals(str, k2dVar2.username)) {
+            String str2 = k2dVar.username;
+            LruCache lruCache = this.b;
+            lruCache.remove(str2);
+            String str3 = k2dVar2.username;
+            if (str3 != null) {
+                lruCache.put(str3, new daf(k2dVar2.id));
+            }
+        }
     }
 }

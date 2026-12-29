@@ -1,73 +1,76 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class xna implements Runnable {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.widget.FrameLayout;
+public final class xna extends AnimatorListenerAdapter {
     public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
+    public final boolean b;
+    public final noa c;
 
-    public xna(c3b c3bVar, Runnable runnable, d21 d21Var, TwoStepVerificationActivity twoStepVerificationActivity) {
-        this.a = (byte) 15;
-        this.b = runnable;
-        this.c = d21Var;
-        this.d = twoStepVerificationActivity;
+    public xna(noa noaVar, boolean z, byte b) {
+        this.a = b;
+        this.c = noaVar;
+        this.b = z;
     }
 
-    private final void a() {
-        ycb ycbVar = (ycb) this.b;
-        ccd ccdVar = (ccd) this.d;
-        String str = ((r2e) this.c).q;
-        zcb zcbVar = ycbVar.a;
-        String str2 = zcbVar.V;
-        ck9 ck9Var = zcbVar.e;
-        if (str.equals(str2)) {
-            ycbVar.a();
-            ((g1f) ck9Var.c).h.getProgressDrawable().e = false;
-            zcbVar.R = 0;
-            ck9Var.p(true);
-            zcbVar.I.addAll(ccdVar.sets);
-            zcbVar.f();
-        }
-    }
-
-    private final void b() {
-        deb debVar = (deb) this.b;
-        TLObject tLObject = (TLObject) this.c;
-        TLRPC.TL_error tL_error = (TLRPC.TL_error) this.d;
-        int i = debVar.a;
-        debVar.R = true;
-        boolean d = emb.d(hqb.boolTrue, tLObject);
-        int i2 = yv7.e3;
-        if (d) {
-            debVar.S = null;
-            yv7.f(i).k(i2, new Object[0]);
-        } else if (tLObject instanceof rhd) {
-            debVar.S = new iz(1, ((rhd) tLObject).count_remains, -1L);
-            yv7.f(i).k(i2, new Object[0]);
-        } else {
-            debVar.m(tL_error);
+    @Override
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        noa noaVar = this.c;
+        switch (b) {
+            case 0:
+                AnimatorSet[] animatorSetArr = noaVar.N1;
+                AnimatorSet animatorSet = animatorSetArr[0];
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    animatorSetArr[0] = null;
+                    return;
+                }
+                return;
+            default:
+                if (animator.equals(noaVar.x1)) {
+                    noaVar.x1 = null;
+                    return;
+                }
+                return;
         }
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xna.run():void");
-    }
-
-    public xna(byte b, Object obj, Object obj2, String str) {
-        this.a = b;
-        this.b = obj;
-        this.d = obj2;
-        this.c = str;
-    }
-
-    public xna(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        boolean z = this.b;
+        noa noaVar = this.c;
+        switch (b) {
+            case 0:
+                AnimatorSet[] animatorSetArr = noaVar.N1;
+                AnimatorSet animatorSet = animatorSetArr[0];
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    if (!z) {
+                        noaVar.M1[0].setVisibility(4);
+                    }
+                    animatorSetArr[0] = null;
+                    return;
+                }
+                return;
+            default:
+                FrameLayout frameLayout = noaVar.p1;
+                if (animator.equals(noaVar.x1)) {
+                    if (!z) {
+                        noaVar.l1.setVisibility(4);
+                        FrameLayout frameLayout2 = noaVar.W1;
+                        if (frameLayout2 != null && frameLayout == null) {
+                            frameLayout2.setVisibility(4);
+                        }
+                        noaVar.o1.setVisibility(4);
+                    } else if (frameLayout != null) {
+                        frameLayout.setVisibility(4);
+                    }
+                    noaVar.x1 = null;
+                    return;
+                }
+                return;
+        }
     }
 }

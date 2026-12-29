@@ -9,7 +9,7 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import java.util.ArrayList;
 public abstract class ib {
-    public static final h63 w = qc2.V;
+    public static final i63 w = rc2.V;
     public final FrameLayout a;
     public FrameLayout b;
     public ViewGroup c;
@@ -62,7 +62,7 @@ public abstract class ib {
             while (true) {
                 view2 = null;
                 if (view != null) {
-                    if (view.getParent() instanceof uu3) {
+                    if (view.getParent() instanceof vu3) {
                         view2 = view;
                         break;
                     } else if (!(view.getParent() instanceof View)) {
@@ -136,7 +136,7 @@ public abstract class ib {
             f = 0.0f;
         }
         e(0.0f, f, z);
-        if (!(this instanceof ha2)) {
+        if (!(this instanceof ia2)) {
             this.a.setTranslationY(0.0f);
         }
         f();

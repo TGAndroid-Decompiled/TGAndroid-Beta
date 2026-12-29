@@ -1,27 +1,43 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class bzd extends TLMethod {
-    public ArrayList<b5c> id = new ArrayList<>();
+    public int flags;
+    public boolean just_clear;
+    public int max_date;
+    public int max_id;
+    public int min_date;
+    public g8c peer;
+    public boolean revoke;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return pcd.TLdeserialize(inputSerializedData, i, z);
+        return qcd.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.getMessages";
+        return "messages.deleteHistory";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1673946374);
-        Vector.serialize(outputSerializedData, this.id);
+        outputSerializedData.writeInt32(-1332768214);
+        int flag = TLObject.setFlag(this.flags, 1, this.just_clear);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.revoke);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.max_id);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeInt32(this.min_date);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeInt32(this.max_date);
+        }
     }
 }

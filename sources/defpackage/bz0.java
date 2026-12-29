@@ -16,7 +16,7 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import java.util.HashSet;
 import org.telegram.messenger.camera.CameraView;
-public abstract class bz0 extends FrameLayout implements tie {
+public abstract class bz0 extends FrameLayout implements rle {
     public float H;
     public boolean I;
     public final Paint J;
@@ -28,7 +28,7 @@ public abstract class bz0 extends FrameLayout implements tie {
     public boolean e;
     public boolean f;
     public AnimatorSet h;
-    public final b99 n;
+    public final ua9 n;
     public final Rect r;
     public final Paint s;
     public boolean w;
@@ -48,7 +48,7 @@ public abstract class bz0 extends FrameLayout implements tie {
         this.y = 0.0f;
         this.H = 0.0f;
         this.J = new Paint(1);
-        this.n = new b99((byte) 3);
+        this.n = new ua9((byte) 3);
         setWillNotDraw(false);
     }
 
@@ -76,9 +76,9 @@ public abstract class bz0 extends FrameLayout implements tie {
             ofFloat.addUpdateListener(new zy0(this, (byte) 4));
             this.h.playTogether(ObjectAnimator.ofFloat(dz0Var.b, "translationY", 0.0f), ofFloat);
             this.h.setDuration((int) ((Math.max(0.0f, translationY) / nm.d1(false, 0.8f)) * 250.0f));
-            this.h.setInterpolator(h63.f);
+            this.h.setInterpolator(i63.f);
             this.h.addListener(new az0(this, (byte) 0));
-            yv7.e().k(yv7.l1, 512);
+            ex7.e().k(ex7.l1, 512);
             this.h.start();
             return;
         }
@@ -95,7 +95,7 @@ public abstract class bz0 extends FrameLayout implements tie {
         if (i2 >= 26) {
             int i3 = dz0Var.H0;
             if (i3 >= 0) {
-                paint.setColor(aje.u0(i3, dz0Var.K0));
+                paint.setColor(yle.u0(i3, dz0Var.K0));
             } else {
                 paint.setColor(dz0Var.I0);
             }
@@ -160,7 +160,7 @@ public abstract class bz0 extends FrameLayout implements tie {
         uy0 uy0Var = dz0Var.c;
         int i = dz0Var.k0;
         if (!dz0Var.L) {
-            if (!dz0Var.Z(motionEvent)) {
+            if (!dz0Var.a0(motionEvent)) {
                 if (!dz0Var.B(motionEvent) && !this.I) {
                     if (dz0Var.A() && motionEvent != null && ((motionEvent.getAction() == 0 || motionEvent.getAction() == 2) && !this.f && !this.e && motionEvent.getPointerCount() == 1)) {
                         this.b = (int) motionEvent.getX();
@@ -260,20 +260,20 @@ public abstract class bz0 extends FrameLayout implements tie {
                         ValueAnimator ofFloat = ValueAnimator.ofFloat(max2, 0.0f);
                         ofFloat.addUpdateListener(new zy0(this, (byte) 1));
                         ofFloat.addListener(new az0(this, (byte) 1));
-                        ofFloat.setInterpolator(h63.f);
+                        ofFloat.setInterpolator(i63.f);
                         ofFloat.setDuration(220L);
                         ofFloat.start();
                     } else {
                         ValueAnimator ofFloat2 = ValueAnimator.ofFloat(this.H, getMeasuredWidth());
                         ofFloat2.addUpdateListener(new zy0(this, (byte) 2));
                         ofFloat2.addListener(new az0(this, (byte) 2));
-                        h63 h63Var = h63.h;
-                        ofFloat2.setInterpolator(h63Var);
+                        i63 i63Var = i63.h;
+                        ofFloat2.setInterpolator(i63Var);
                         ofFloat2.setDuration(320L);
                         ofFloat2.start();
                         ValueAnimator ofFloat3 = ValueAnimator.ofFloat(1.0f, 0.0f);
                         ofFloat3.addUpdateListener(new zy0(this, (byte) 3));
-                        ofFloat3.setInterpolator(h63Var);
+                        ofFloat3.setInterpolator(i63Var);
                         ofFloat3.setDuration(320L);
                         ofFloat3.start();
                     }
@@ -346,7 +346,7 @@ public abstract class bz0 extends FrameLayout implements tie {
         if (dz0Var.h && dz0Var.f != null && dz0Var.e != 0) {
             int i5 = dz0Var.d0;
             if (i5 >= 0) {
-                i = aje.u0(i5, dz0Var.K0);
+                i = yle.u0(i5, dz0Var.K0);
             } else {
                 i = 0;
             }
@@ -366,7 +366,7 @@ public abstract class bz0 extends FrameLayout implements tie {
             }
             canvas2.drawRect(left, f2, right, measuredHeight2 - i4, paint);
         }
-        dz0Var.X();
+        dz0Var.Y();
         if (z) {
             canvas2.restore();
         }
@@ -485,7 +485,7 @@ public abstract class bz0 extends FrameLayout implements tie {
             int i = dz0.j1;
             dz0Var.y0();
         } catch (Exception e) {
-            tg4.g(e, true);
+            ug4.g(e, true);
         }
         dz0Var.m0();
     }

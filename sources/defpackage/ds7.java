@@ -1,26 +1,16 @@
 package defpackage;
+public final class ds7 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
 
-import android.telephony.TelephonyCallback;
-import android.telephony.TelephonyDisplayInfo;
-public final class ds7 extends TelephonyCallback implements TelephonyCallback.DisplayInfoListener {
-    public final ux2 a;
-
-    public ds7(ux2 ux2Var) {
-        this.a = ux2Var;
-    }
-
-    public final void onDisplayInfoChanged(TelephonyDisplayInfo telephonyDisplayInfo) {
-        boolean z;
-        int overrideNetworkType = telephonyDisplayInfo.getOverrideNetworkType();
-        int i = 5;
-        if (overrideNetworkType != 3 && overrideNetworkType != 4 && overrideNetworkType != 5) {
-            z = false;
-        } else {
-            z = true;
-        }
-        if (z) {
-            i = 10;
-        }
-        this.a.i(i);
+    public ds7(int i, int i2, int i3, int i4, int i5) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
     }
 }

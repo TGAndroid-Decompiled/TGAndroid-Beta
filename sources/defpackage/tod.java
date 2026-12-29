@@ -2,39 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class tod extends TLMethod {
-    public String code;
-    private int flags;
-    public q3d new_settings;
-
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return i5d.a(inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override
     public final String getName() {
-        return "auth.recoverPassword";
+        return "account.resetWebAuthorizations";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(923364464);
-        int i = this.flags;
-        if (this.new_settings != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 1, z);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeString(this.code);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.new_settings.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(1747789204);
     }
 }

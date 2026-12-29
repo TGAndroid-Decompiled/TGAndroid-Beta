@@ -1,266 +1,191 @@
 package defpackage;
 
-import android.graphics.Path;
-import android.graphics.RectF;
-import java.util.ArrayList;
-public class pne extends Path {
-    public final float[] b;
-    public ArrayList c;
-    public ArrayList d;
-    public float f;
-    public float g;
-    public float h;
-    public float i;
-    public float j;
-    public float k;
-    public float l;
-    public final int a = nm.M(10.0f);
-    public float e = 1.0f;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+public final class pne extends ch9 {
+    public boolean i3;
+    public float j3;
+    public final ooe k3;
 
-    public pne() {
-        this.b = r0;
-        float M = nm.M(2.0f);
-        float[] fArr = {M, M, M, M, 0.0f, 0.0f, 0.0f, 0.0f};
+    public pne(ooe ooeVar, Context context) {
+        super(context, null);
+        this.k3 = ooeVar;
     }
 
-    public static int c(ArrayList arrayList) {
-        if (arrayList == null) {
-            return 0;
+    @Override
+    public final boolean M0(View view) {
+        ci9 W;
+        pne pneVar = this.k3.z0;
+        View I = pneVar.I(view);
+        if (I == null) {
+            W = null;
+        } else {
+            W = pneVar.W(I);
         }
+        if (W != null) {
+            int i = W.f;
+            vb2 vb2Var = vb2.a;
+            if (i == 10) {
+                return false;
+            }
+            return true;
+        }
+        return true;
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        ci9 W;
+        boolean drawChild = super.drawChild(canvas, view, j);
+        if (view instanceof pd2) {
+            pd2 pd2Var = (pd2) view;
+            pd2Var.getMessageObject();
+            ImageReceiver avatarImage = pd2Var.getAvatarImage();
+            if (avatarImage != null) {
+                int top = view.getTop();
+                boolean X2 = pd2Var.X2();
+                ooe ooeVar = this.k3;
+                if (X2 && (W = ooeVar.z0.W(view)) != null) {
+                    if (ooeVar.z0.N(W.b() - 1) != null) {
+                        avatarImage.P0 = -nm.M(1000.0f);
+                        avatarImage.g(canvas);
+                        return drawChild;
+                    }
+                }
+                float translationX = pd2Var.getTranslationX();
+                int layoutHeight = pd2Var.getLayoutHeight() + view.getTop();
+                int measuredHeight = ooeVar.z0.getMeasuredHeight() - ooeVar.z0.getPaddingBottom();
+                if (layoutHeight > measuredHeight) {
+                    layoutHeight = measuredHeight;
+                }
+                if (pd2Var.Y2() && (r10 = ooeVar.z0.W(view)) != null) {
+                    int i = 0;
+                    while (i < 20) {
+                        i++;
+                        ci9 W2 = ooeVar.z0.N(W2.b() + 1);
+                        if (W2 == null) {
+                            break;
+                        }
+                        View view2 = W2.a;
+                        int top2 = view2.getTop();
+                        if (layoutHeight - nm.M(48.0f) < view2.getBottom()) {
+                            translationX = Math.min(view2.getTranslationX(), translationX);
+                        }
+                        if ((view2 instanceof pd2) && ((pd2) view2).Y2()) {
+                            top = top2;
+                        } else {
+                            top = top2;
+                            break;
+                        }
+                    }
+                }
+                if (layoutHeight - nm.M(48.0f) < top) {
+                    layoutHeight = nm.M(48.0f) + top;
+                }
+                int i2 = (translationX > 0.0f ? 1 : (translationX == 0.0f ? 0 : -1));
+                if (i2 != 0) {
+                    canvas.save();
+                    canvas.translate(translationX, 0.0f);
+                }
+                avatarImage.P0 = layoutHeight - nm.M(44.0f);
+                avatarImage.g(canvas);
+                if (i2 != 0) {
+                    canvas.restore();
+                }
+            }
+        }
+        return drawChild;
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.k3.f1();
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int action = motionEvent.getAction();
+        ooe ooeVar = this.k3;
+        if (action == 1) {
+            if (!ooeVar.w0 && (ooeVar.G1 instanceof mxf) && ooeVar.Q0[0].getVisibility() == 0) {
+                ooeVar.t1(0, false, true);
+            }
+            ooeVar.w0 = false;
+        }
+        if (ooeVar.f2) {
+            if (motionEvent.getAction() == 0) {
+                this.j3 = motionEvent.getX();
+                motionEvent.getY();
+                if (getParent() != null) {
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                }
+                this.i3 = true;
+            } else if (motionEvent.getAction() == 2) {
+                if (!this.i3 && Math.abs(this.j3 - motionEvent.getX()) > nm.e) {
+                    if (getParent() != null) {
+                        getParent().requestDisallowInterceptTouchEvent(true);
+                    }
+                    this.i3 = true;
+                }
+            } else if (motionEvent.getAction() == 3 || motionEvent.getAction() == 1) {
+                this.i3 = false;
+                if (getParent() != null) {
+                    getParent().requestDisallowInterceptTouchEvent(false);
+                }
+            }
+            ooeVar.X1.a(motionEvent);
+        }
+        if (!this.i3 && !super.onTouchEvent(motionEvent)) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final void s1(View view, float f, float f2, boolean z) {
+        if (z && (view instanceof pd2) && !((pd2) view).Q2(f)) {
+            return;
+        }
+        super.s1(view, f, f2, z);
+    }
+
+    @Override
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        ooe ooeVar = this.k3;
         int i = 0;
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            if (arrayList.get(i2) != null) {
-                i += ((ine) arrayList.get(i2)).e;
+        if (ooeVar.O0 != null) {
+            int i2 = 0;
+            while (true) {
+                pwf[] pwfVarArr = ooeVar.O0;
+                if (i2 >= pwfVarArr.length) {
+                    break;
+                }
+                pwfVarArr[i2].invalidate();
+                i2++;
             }
         }
-        return i;
-    }
-
-    public final void a(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, ine ineVar) {
-        float f9;
-        float f10;
-        ArrayList arrayList;
-        float f11;
-        float f12 = f;
-        float f13 = f2;
-        float f14 = f3;
-        if (ineVar == null) {
-            rewind();
-            return;
-        }
-        int i = ineVar.b;
-        sn snVar = ineVar.a;
-        float f15 = snVar.f(false, ineVar.c);
-        if (this.e == f5 && Math.abs(this.f - f6) <= 1.0f && Math.abs(this.g - f7) <= 0.01f && Math.abs(this.h - f4) <= 0.1f && Math.abs(this.i - f8) <= 1.0f && Math.abs(this.j - f12) <= 1.0f && Math.abs(this.k - f13) <= 1.0f && Math.abs(this.l - f14) <= 1.0f && (arrayList = this.c) != null && arrayList.size() == 1) {
-            ArrayList arrayList2 = this.d;
-            if (arrayList2 != null && !arrayList2.isEmpty()) {
-                f11 = ((Float) this.d.get(0)).floatValue();
-            } else {
-                f11 = 0.0f;
-            }
-            if (Math.abs(f11 - f15) <= 0.01f) {
-                return;
+        if (ooeVar.P0 != null) {
+            while (true) {
+                pwf[] pwfVarArr2 = ooeVar.P0;
+                if (i >= pwfVarArr2.length) {
+                    break;
+                }
+                pwfVarArr2[i].invalidate();
+                i++;
             }
         }
-        ArrayList arrayList3 = this.c;
-        if (arrayList3 == null) {
-            this.c = new ArrayList();
-        } else {
-            arrayList3.clear();
+        tne tneVar = ooeVar.I0;
+        if (tneVar != null) {
+            tneVar.invalidate();
         }
-        this.c.add(Integer.valueOf(i));
-        ArrayList arrayList4 = this.d;
-        if (arrayList4 == null) {
-            this.d = new ArrayList();
-        } else {
-            arrayList4.clear();
+        tne tneVar2 = ooeVar.J0;
+        if (tneVar2 != null) {
+            tneVar2.invalidate();
         }
-        this.d.add(Float.valueOf(f15));
-        this.j = f12;
-        this.k = f13;
-        this.l = f14;
-        this.h = f4;
-        this.g = f7;
-        this.f = f6;
-        this.i = f8;
-        float f16 = snVar.f(false, ineVar.c);
-        this.e = f5;
-        rewind();
-        float round = Math.round(nm.O(3.3333f)) * f5;
-        int max = Math.max(0, (int) (((f13 - this.a) - f12) / round));
-        int min = Math.min(i - 1, (int) Math.ceil(((f9 + f14) - f12) / round));
-        while (max <= min) {
-            float f17 = max;
-            float M = (f17 * round) + f12 + nm.M(2.0f);
-            short s = ineVar.d[max];
-            if (f7 <= 0.0f) {
-                f10 = 0.0f;
-            } else {
-                f10 = (s / f7) * f6 * 0.6f;
-            }
-            if (f17 < f16 && max + 1 > f16) {
-                f10 *= f16 - f17;
-            } else if (f17 > f16) {
-                f10 = 0.0f;
-            }
-            if (M < f13 || M > f14) {
-                f10 *= f4;
-                if (f10 <= 0.0f) {
-                    max++;
-                    f12 = f;
-                    f13 = f2;
-                    f14 = f3;
-                }
-            }
-            float max2 = Math.max(f10, nm.V1(nm.O(0.66f), nm.O(1.5f), f4));
-            RectF rectF = nm.P;
-            rectF.set(M, nm.V1(f8 - max2, du2.B(f6, max2, 2.0f, f8), f4), nm.O(1.66f) + M, nm.V1(f8, rh4.y(f6, max2, 2.0f, f8), f4));
-            addRoundRect(rectF, this.b, Path.Direction.CW);
-            max++;
-            f12 = f;
-            f13 = f2;
-            f14 = f3;
-        }
-    }
-
-    public final void b(float f, float f2, float f3, float f4, float f5, float f6, ArrayList arrayList) {
-        float f7;
-        float f8;
-        float f9;
-        short s;
-        float f10;
-        int i;
-        float f11;
-        int i2;
-        float f12 = f;
-        float f13 = f3;
-        if (arrayList != null && !arrayList.isEmpty()) {
-            float f14 = 0.0f;
-            if (Math.abs(this.f - f4) <= 1.0f && Math.abs(this.g - f5) <= 0.01f && Math.abs(this.h - 0.0f) <= 0.1f && Math.abs(this.i - f6) <= 1.0f && Math.abs(this.j - f12) <= 1.0f && Math.abs(this.k - f2) <= 1.0f && Math.abs(this.l - f13) <= 1.0f) {
-                ArrayList arrayList2 = this.c;
-                if (arrayList2 != null && arrayList2.size() == arrayList.size()) {
-                    for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-                        int intValue = ((Integer) arrayList2.get(i3)).intValue();
-                        if (arrayList.get(i3) == null) {
-                            i2 = 0;
-                        } else {
-                            i2 = ((ine) arrayList.get(i3)).b;
-                        }
-                        if (intValue == i2) {
-                        }
-                    }
-                }
-                ArrayList arrayList3 = this.d;
-                if (arrayList3 != null && arrayList3.size() == arrayList.size()) {
-                    for (int i4 = 0; i4 < arrayList3.size(); i4++) {
-                        float floatValue = ((Float) arrayList3.get(i4)).floatValue();
-                        if (arrayList.get(i4) == null) {
-                            f11 = 0.0f;
-                        } else {
-                            f11 = ((ine) arrayList.get(i4)).a.f(false, ((ine) arrayList.get(i4)).c);
-                        }
-                        if (floatValue != f11) {
-                            return;
-                        }
-                    }
-                } else {
-                    return;
-                }
-            }
-            ArrayList arrayList4 = this.c;
-            if (arrayList4 == null) {
-                this.c = new ArrayList();
-            } else {
-                arrayList4.clear();
-            }
-            int i5 = 0;
-            while (i5 < arrayList.size()) {
-                ArrayList arrayList5 = this.c;
-                if (arrayList.get(i5) == null) {
-                    i = 0;
-                } else {
-                    i = ((ine) arrayList.get(i5)).b;
-                }
-                i5 = ss6.g(i, i5, 1, arrayList5);
-            }
-            ArrayList arrayList6 = this.d;
-            if (arrayList6 == null) {
-                this.d = new ArrayList();
-            } else {
-                arrayList6.clear();
-            }
-            for (int i6 = 0; i6 < arrayList.size(); i6++) {
-                ArrayList arrayList7 = this.d;
-                if (arrayList.get(i6) == null) {
-                    f10 = 0.0f;
-                } else {
-                    f10 = ((ine) arrayList.get(i6)).a.f(false, ((ine) arrayList.get(i6)).c);
-                }
-                arrayList7.add(Float.valueOf(f10));
-            }
-            this.j = f12;
-            this.k = f2;
-            this.l = f13;
-            this.h = 0.0f;
-            this.g = f5;
-            this.f = f4;
-            this.i = f6;
-            ArrayList arrayList8 = this.d;
-            rewind();
-            float round = Math.round(nm.O(3.3333f));
-            int i7 = 0;
-            for (int i8 = 0; i8 < arrayList.size(); i8++) {
-                if (arrayList.get(i8) != null) {
-                    i7 = Math.max(i7, ((ine) arrayList.get(i8)).b);
-                }
-            }
-            int max = Math.max(0, (int) (((f2 - this.a) - f12) / round));
-            int min = Math.min(i7 - 1, (int) Math.ceil(((f13 + f7) - f12) / round));
-            while (max <= min) {
-                float f15 = max;
-                float M = (f15 * round) + f12 + nm.M(2.0f);
-                float f16 = f14;
-                int i9 = 0;
-                for (int i10 = 0; i10 < arrayList.size(); i10++) {
-                    if (arrayList.get(i10) != null && max < ((ine) arrayList.get(i10)).b) {
-                        s = ((ine) arrayList.get(i10)).d[max];
-                    } else {
-                        s = 0;
-                    }
-                    if (f15 < ((Float) arrayList8.get(i10)).floatValue() && max + 1 > ((Float) arrayList8.get(i10)).floatValue()) {
-                        s = (short) ((((Float) arrayList8.get(i10)).floatValue() - f15) * s);
-                    } else if (f15 > ((Float) arrayList8.get(i10)).floatValue()) {
-                        s = 0;
-                    }
-                    i9 += s;
-                }
-                if (f5 <= f16) {
-                    f8 = f16;
-                } else {
-                    f8 = (i9 / f5) * f4 * 0.6f;
-                }
-                if (M < f2 || M > f13) {
-                    f8 *= f16;
-                    if (f8 <= f16) {
-                        f9 = f16;
-                        max++;
-                        f12 = f;
-                        f13 = f3;
-                        f14 = f9;
-                    }
-                }
-                f9 = f16;
-                float max2 = Math.max(f8, nm.V1(nm.O(0.66f), nm.O(1.5f), f9));
-                RectF rectF = nm.P;
-                rectF.set(M, nm.V1(f6 - max2, du2.B(f4, max2, 2.0f, f6), f9), nm.O(1.66f) + M, nm.V1(f6, rh4.y(f4, max2, 2.0f, f6), f9));
-                addRoundRect(rectF, this.b, Path.Direction.CW);
-                max++;
-                f12 = f;
-                f13 = f3;
-                f14 = f9;
-            }
-            return;
-        }
-        rewind();
     }
 }

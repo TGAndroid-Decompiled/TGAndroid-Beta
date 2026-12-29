@@ -1,10 +1,35 @@
 package defpackage;
-public final class yci {
-    public final o7i a;
-    public final oei b;
+public final class yci extends pki {
+    private static final yci zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
 
-    public yci(ck9 ck9Var) {
-        this.a = (o7i) ck9Var.b;
-        this.b = (oei) ck9Var.c;
+    static {
+        ?? pkiVar = new pki();
+        zzb = pkiVar;
+        pki.e(yci.class, pkiVar);
+    }
+
+    @Override
+    public final Object h(int i, pki pkiVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new oki(zzb);
+                }
+                return new pki();
+            }
+            return new mmi(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002", new Object[]{"zzd", "zze", yji.s, "zzf", "zzg"});
+        }
+        return (byte) 1;
     }
 }

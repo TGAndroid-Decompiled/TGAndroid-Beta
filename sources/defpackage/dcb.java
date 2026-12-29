@@ -1,27 +1,24 @@
 package defpackage;
+public final class dcb implements Runnable {
+    public final byte a;
+    public final xd1 b;
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.StickersActivity;
-public final class dcb extends d1f {
-    public final StickersActivity b;
-
-    public dcb(StickersActivity stickersActivity) {
-        this.b = stickersActivity;
+    public dcb(xd1 xd1Var, byte b) {
+        this.a = b;
+        this.b = xd1Var;
     }
 
     @Override
-    public final void g(rrc rrcVar, boolean z) {
-        int i;
-        StickersActivity stickersActivity = this.b;
-        i = ((e) stickersActivity).currentAccount;
-        sy6.e0(i).j2(stickersActivity.getParentActivity(), rrcVar, 2, this.b, false, false);
-    }
-
-    @Override
-    public final void h(rrc rrcVar) {
-        int i;
-        StickersActivity stickersActivity = this.b;
-        i = ((e) stickersActivity).currentAccount;
-        sy6.e0(i).j2(stickersActivity.getParentActivity(), rrcVar, 0, this.b, false, false);
+    public final void run() {
+        byte b = this.a;
+        xd1 xd1Var = this.b;
+        switch (b) {
+            case 0:
+                xd1Var.c();
+                return;
+            default:
+                xd1Var.c();
+                return;
+        }
     }
 }

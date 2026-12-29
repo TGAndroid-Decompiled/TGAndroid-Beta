@@ -2,22 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class r6c extends q6c {
-    public String shortcut;
+public final class r6c extends g6c {
+    public y5c doc;
 
     @Override
     public final String getName() {
-        return "inputQuickReplyShortcut";
+        return "inputFileStoryDocument";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.shortcut = inputSerializedData.readString(z);
+        this.doc = y5c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(609840449);
-        outputSerializedData.writeString(this.shortcut);
+        outputSerializedData.writeInt32(1658620744);
+        this.doc.serializeToStream(outputSerializedData);
     }
 }

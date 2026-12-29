@@ -1,65 +1,61 @@
 package defpackage;
 
-import java.util.AbstractMap;
-import java.util.Collection;
-import java.util.Map;
-import java.util.Set;
-public final class nr6 extends AbstractMap {
-    public final Map a;
-    public final mr6 b;
+import android.content.Context;
+import android.widget.LinearLayout;
+import org.telegram.tgnet.TLRPC;
+public final class nr6 extends LinearLayout implements ax7 {
+    public final cg0 a;
+    public final int b;
 
-    public nr6(Map map, mr6 mr6Var) {
-        map.getClass();
-        this.a = map;
-        this.b = mr6Var;
+    public nr6(Context context) {
+        super(context);
+        this.b = t9f.w0;
+        setPadding(0, nm.M(12.0f), 0, nm.M(12.0f));
+        setOrientation(1);
+        cg0 cg0Var = new cg0(context);
+        this.a = cg0Var;
+        addView(cg0Var, euh.t(104, 104, 49, 0, 2, 0, 0));
     }
 
-    @Override
-    public final void clear() {
-        this.a.clear();
-    }
-
-    @Override
-    public final boolean containsKey(Object obj) {
-        return this.a.containsKey(obj);
-    }
-
-    @Override
-    public final Set entrySet() {
-        return new c3(this, (byte) 1);
-    }
-
-    @Override
-    public final Object get(Object obj) {
-        Map map = this.a;
-        Object obj2 = map.get(obj);
-        if (obj2 == null && !map.containsKey(obj)) {
-            return null;
+    public final void a() {
+        boolean z;
+        int i = this.b;
+        TLRPC.TL_messages_stickerSet r0 = zz6.e0(i).r0("tg_placeholders_android");
+        if (r0 == null) {
+            r0 = zz6.e0(i).p0("tg_placeholders_android");
         }
-        return this.b.e(obj, obj2);
-    }
-
-    @Override
-    public final Set keySet() {
-        return this.a.keySet();
-    }
-
-    @Override
-    public final Object remove(Object obj) {
-        Map map = this.a;
-        if (map.containsKey(obj)) {
-            return this.b.e(obj, map.remove(obj));
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = r0;
+        if (tL_messages_stickerSet != null && tL_messages_stickerSet.documents.size() >= 4) {
+            TLRPC.Document document = tL_messages_stickerSet.documents.get(3);
+            this.a.o(au5.b(document), "104_104", "tgs", bt3.f(document, yle.U6, 1.0f, null), tL_messages_stickerSet);
+            return;
         }
-        return null;
+        zz6 e0 = zz6.e0(i);
+        if (tL_messages_stickerSet == null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        e0.f1("tg_placeholders_android", false, z);
     }
 
     @Override
-    public final int size() {
-        return this.a.size();
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == ex7.A0 && "tg_placeholders_android".equals((String) objArr[0])) {
+            a();
+        }
     }
 
     @Override
-    public final Collection values() {
-        return new q3((AbstractMap) this, (byte) 3);
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        a();
+        ex7.f(this.b).b(this, ex7.A0);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        ex7.f(this.b).n(this, ex7.A0);
     }
 }

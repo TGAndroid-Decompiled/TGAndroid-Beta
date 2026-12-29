@@ -37,11 +37,11 @@ public final class n30 implements Runnable {
                 }
             default:
                 j40 j40Var2 = o30Var.L;
-                ccf ccfVar = MediaController.x().m0;
-                if (ccfVar == null) {
+                yff yffVar = MediaController.x().m0;
+                if (yffVar == null) {
                     U = 0;
                 } else {
-                    U = ccfVar.U();
+                    U = yffVar.U();
                 }
                 if (U != 0 && U != -9223372036854775807L) {
                     float f2 = j40Var2.A2;
@@ -63,18 +63,18 @@ public final class n30 implements Runnable {
                         f3 = 0.0f;
                     }
                     j40Var2.A2 = f3;
-                    xa7 xa7Var = MediaController.x().y0;
-                    if (xa7Var != null && xa7Var.V3()) {
-                        j40Var2.S0(xa7Var, false);
+                    dc7 dc7Var = MediaController.x().y0;
+                    if (dc7Var != null && dc7Var.W3()) {
+                        j40Var2.S0(dc7Var, false);
                     }
                     if (j40Var2.z2 == -1 && o30Var.w > 0) {
                         if (j3 > 200 || j40Var2.A2 == 0.0f) {
                             o30Var.y = currentTimeMillis;
                             if (j40Var2.A2 == 0.0f) {
                                 MediaController.x().f0(MediaController.x().y0, 0.0f);
-                                ccf ccfVar2 = MediaController.x().m0;
-                                if (ccfVar2 != null) {
-                                    ccfVar2.f0();
+                                yff yffVar2 = MediaController.x().m0;
+                                if (yffVar2 != null) {
+                                    yffVar2.f0();
                                 }
                             } else {
                                 MediaController.x().f0(MediaController.x().y0, f3);

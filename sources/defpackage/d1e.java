@@ -2,29 +2,24 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class d1e extends TLMethod {
-    public int msg_id;
-    public p5c peer;
-    public int read_max_id;
+    public long hash;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+        return scd.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.readDiscussion";
+        return "messages.getEmojiStickers";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-147740172);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.msg_id);
-        outputSerializedData.writeInt32(this.read_max_id);
+        outputSerializedData.writeInt32(-67329649);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

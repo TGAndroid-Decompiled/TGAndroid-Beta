@@ -19,12 +19,12 @@ public final class df implements Animation.AnimationListener {
                 ((ff) obj).r1.setAlpha(0.0f);
                 return;
             case 1:
-                ((br4) obj).f.post(new zk4(this, (byte) 11));
+                ((cr4) obj).f.post(new al4(this, (byte) 11));
                 return;
             default:
-                b27 b27Var = ((z17) obj).x;
-                b27Var.S = false;
-                b27Var.o();
+                i37 i37Var = ((g37) obj).x;
+                i37Var.S = false;
+                i37Var.o();
                 return;
         }
     }
@@ -42,13 +42,13 @@ public final class df implements Animation.AnimationListener {
             case 0:
                 return;
             case 1:
-                br4 br4Var = (br4) obj;
-                br4Var.i.setEnabled(false);
-                br4Var.g.setVisibility(0);
-                br4Var.h.setVisibility(0);
+                cr4 cr4Var = (cr4) obj;
+                cr4Var.i.setEnabled(false);
+                cr4Var.g.setVisibility(0);
+                cr4Var.h.setVisibility(0);
                 return;
             default:
-                ((z17) obj).x.S = true;
+                ((g37) obj).x.S = true;
                 return;
         }
     }

@@ -1,83 +1,96 @@
 package defpackage;
 
-import java.util.ListIterator;
-public final class itg extends b5f implements ListIterator {
-    public final int b;
-    public int c;
-    public final qtg d;
+import android.os.SystemClock;
+import com.google.mlkit.nl.languageid.IdentifiedLanguage;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.concurrent.Callable;
+public final class itg implements Callable {
+    public final byte a;
+    public final i66 b;
+    public final bch c;
+    public final String d;
+    public final boolean e;
 
-    public itg(qtg qtgVar, int i) {
-        super((byte) 11);
-        int size = qtgVar.size();
-        if (i >= 0 && i <= size) {
-            this.b = size;
-            this.c = i;
-            this.d = qtgVar;
-            return;
+    public itg(i66 i66Var, bch bchVar, String str, boolean z, byte b) {
+        this.a = b;
+        this.b = i66Var;
+        this.c = bchVar;
+        this.d = str;
+        this.e = z;
+    }
+
+    @Override
+    public final Object call() {
+        boolean z;
+        byte b = this.a;
+        String str = this.d;
+        bch bchVar = this.c;
+        switch (b) {
+            case 0:
+                i66 i66Var = this.b;
+                boolean z2 = this.e;
+                long elapsedRealtime = SystemClock.elapsedRealtime();
+                try {
+                    ArrayList v = bchVar.v(str.substring(0, Math.min(str.length(), 200)));
+                    Object[] objArr = new Object[4];
+                    int size = v.size();
+                    int i = 0;
+                    int i2 = 0;
+                    while (i < size) {
+                        Object obj = v.get(i);
+                        i++;
+                        IdentifiedLanguage identifiedLanguage = (IdentifiedLanguage) obj;
+                        ul9 ul9Var = new ul9((byte) 25, false);
+                        ul9Var.c = identifiedLanguage.a;
+                        ul9Var.b = Float.valueOf(identifiedLanguage.b);
+                        zrh zrhVar = new zrh(ul9Var);
+                        int i3 = i2 + 1;
+                        int length = objArr.length;
+                        if (length < i3) {
+                            int i4 = length + (length >> 1) + 1;
+                            if (i4 < i3) {
+                                i4 = Integer.highestOneBit(i2) << 1;
+                            }
+                            if (i4 < 0) {
+                                i4 = Integer.MAX_VALUE;
+                            }
+                            objArr = Arrays.copyOf(objArr, i4);
+                        }
+                        objArr[i2] = zrhVar;
+                        i2 = i3;
+                    }
+                    q8b q8bVar = new q8b((byte) 23);
+                    q8bVar.b = dli.m(i2, objArr);
+                    z = z2;
+                    try {
+                        i66Var.f(elapsedRealtime, z, new sth(q8bVar), null, wmh.NO_ERROR);
+                        return v;
+                    } catch (RuntimeException e) {
+                        e = e;
+                        i66Var.f(elapsedRealtime, z, null, null, wmh.UNKNOWN_ERROR);
+                        throw e;
+                    }
+                } catch (RuntimeException e2) {
+                    e = e2;
+                    z = z2;
+                }
+            default:
+                i66 i66Var2 = this.b;
+                boolean z3 = this.e;
+                long elapsedRealtime2 = SystemClock.elapsedRealtime();
+                try {
+                    String u = bchVar.u(str.substring(0, Math.min(str.length(), 200)));
+                    ?? obj2 = new Object();
+                    ul9 ul9Var2 = new ul9((byte) 25, false);
+                    ul9Var2.c = u;
+                    obj2.a = new zrh(ul9Var2);
+                    i66Var2.f(elapsedRealtime2, z3, null, new cth(obj2), wmh.NO_ERROR);
+                    return u;
+                } catch (RuntimeException e3) {
+                    i66Var2.f(elapsedRealtime2, z3, null, null, wmh.UNKNOWN_ERROR);
+                    throw e3;
+                }
         }
-        as3.f(u4i.c(i, size, "index"));
-        throw null;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
-        }
-        ua5.n();
-        return null;
-    }
-
-    @Override
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        ua5.n();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
     }
 }

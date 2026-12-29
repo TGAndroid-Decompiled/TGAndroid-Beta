@@ -1,3 +1,3 @@
 package defpackage;
-public final class hl0 extends yrg {
+public final class hl0 extends nvg {
 }

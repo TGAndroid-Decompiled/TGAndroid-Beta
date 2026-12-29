@@ -1,108 +1,115 @@
 package defpackage;
 
-import android.opengl.EGLDisplay;
-import android.util.SparseArray;
-import j$.util.Objects;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.Executor;
-public final class vf1 implements paf {
-    public final byte a;
-    public final Object b;
-    public final Object c;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.view.View;
+public final class vf1 {
+    public final Paint a;
+    public LinearGradient b;
+    public final Paint c;
+    public LinearGradient d;
+    public final int e;
+    public int f;
+    public float g;
+    public long h;
+    public final Matrix i;
+    public boolean j;
+    public boolean k;
+    public boolean l;
+    public float m;
+    public float n;
+    public qgf o;
+    public ru8 p;
 
-    public vf1(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public vf1(int i, int i2, int i3) {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        Paint paint2 = new Paint(1);
+        this.c = paint2;
+        this.i = new Matrix();
+        this.j = true;
+        this.k = true;
+        this.l = false;
+        this.m = 1.2f;
+        this.n = 1.0f;
+        int M = nm.M(i3);
+        this.e = M;
+        float f = M;
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        this.b = new LinearGradient(0.0f, 0.0f, f, 0.0f, new int[]{0, so2.p(-1, i), 0}, (float[]) null, tileMode);
+        this.d = new LinearGradient(0.0f, 0.0f, f, 0.0f, new int[]{0, so2.p(-1, i2), 0}, (float[]) null, tileMode);
+        paint.setShader(this.b);
+        paint2.setShader(this.d);
+        paint2.setStyle(Paint.Style.STROKE);
+        paint2.setStrokeWidth(nm.M(2.0f));
     }
 
-    @Override
-    public final void run() {
-        boolean z = false;
-        switch (this.a) {
-            case 0:
-                ((l55) ((w37) this.b).b).d((m55) this.c);
-                return;
-            case 1:
-                ((wg3) this.b).b((vg3) this.c, true);
-                return;
-            case 2:
-                vb4 vb4Var = (vb4) this.b;
-                if (((mf3) this.c) == vb4Var.e) {
-                    vb4Var.y++;
-                    vb4Var.v();
-                    return;
-                }
-                return;
-            case 3:
-                pm4 pm4Var = (pm4) this.b;
-                aob aobVar = (aob) this.c;
-                if (pm4Var.o == null && !Objects.equals(pm4Var.z, aobVar)) {
-                    aob aobVar2 = pm4Var.z;
-                    if (aobVar2 != null && (aobVar == null || !aobVar2.a.equals(aobVar.a))) {
-                        Executor executor = pm4Var.i;
-                        EGLDisplay eGLDisplay = pm4Var.d;
-                        if (pm4Var.B != null) {
-                            try {
-                                try {
-                                    try {
-                                        mf3 mf3Var = pm4Var.s;
-                                        if (mf3Var != null) {
-                                            mf3Var.release();
-                                            pm4Var.s = null;
-                                        }
-                                        ncg.m(eGLDisplay, pm4Var.e, pm4Var.f, 1, 1);
-                                        ncg.l(eGLDisplay, pm4Var.B);
-                                    } catch (laf e) {
-                                        executor.execute(new mj4(pm4Var, e, (byte) 11));
-                                    }
-                                } catch (o55 e2) {
-                                    executor.execute(new mj4(pm4Var, e2, (byte) 10));
-                                }
-                            } finally {
-                                pm4Var.B = null;
-                            }
+    public final void a(float f, Canvas canvas, RectF rectF, View view) {
+        c(view);
+        canvas.drawRoundRect(rectF, f, f, this.a);
+        if (this.k) {
+            boolean z = this.l;
+            Paint paint = this.c;
+            if (z) {
+                rectF.inset(paint.getStrokeWidth() / 2.0f, paint.getStrokeWidth() / 2.0f);
+            }
+            canvas.drawRoundRect(rectF, f, f, paint);
+        }
+    }
+
+    public final void b(int i, int i2) {
+        float f = this.e;
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        this.b = new LinearGradient(0.0f, 0.0f, f, 0.0f, new int[]{0, so2.p(i, i2), 0}, (float[]) null, tileMode);
+        this.d = new LinearGradient(0.0f, 0.0f, f, 0.0f, new int[]{0, so2.p(i, 204), 0}, (float[]) null, tileMode);
+        this.a.setShader(this.b);
+        this.c.setShader(this.d);
+    }
+
+    public final void c(View view) {
+        if (this.j || this.g < 1.0f) {
+            if (view != null) {
+                view.invalidate();
+            }
+            long currentTimeMillis = System.currentTimeMillis();
+            long j = this.h;
+            if (j != 0) {
+                long j2 = currentTimeMillis - j;
+                if (j2 > 10) {
+                    float f = ((((float) j2) / 1200.0f) * this.n) + this.g;
+                    this.g = f;
+                    if (f > this.m) {
+                        this.g = 0.0f;
+                        ru8 ru8Var = this.p;
+                        if (ru8Var != null) {
+                            ru8Var.run();
                         }
                     }
-                    aob aobVar3 = pm4Var.z;
-                    if (aobVar3 == null || aobVar == null || aobVar3.b != aobVar.b || aobVar3.c != aobVar.c || aobVar3.d != aobVar.d) {
-                        z = true;
-                    }
-                    pm4Var.y = z;
-                    pm4Var.z = aobVar;
-                    return;
+                    this.h = currentTimeMillis;
                 }
-                return;
-            case 4:
-                gxe gxeVar = (gxe) this.b;
-                xme xmeVar = (xme) this.c;
-                ((l55) gxeVar.d).c((f55) gxeVar.c, xmeVar.a, xmeVar.b);
-                return;
-            case 5:
-                up7 up7Var = ((pfe) this.b).e;
-                up7Var.getClass();
-                int i = ((m55) this.c).a;
-                ncg.j();
-                xp7 xp7Var = up7Var.a;
-                SparseArray sparseArray = xp7Var.j;
-                String str = t7f.a;
-                if (sparseArray.indexOfKey(i) >= 0) {
-                    z = true;
-                }
-                evh.q(z);
-                vp7 vp7Var = (vp7) sparseArray.get(i);
-                vp7Var.a.a(vp7Var.b);
-                sparseArray.remove(i);
-                xp7Var.b();
-                return;
-            default:
-                qaf qafVar = (qaf) this.b;
-                CountDownLatch countDownLatch = (CountDownLatch) this.c;
-                synchronized (qafVar.e) {
-                    qafVar.g = false;
-                }
-                countDownLatch.countDown();
-                return;
+            } else {
+                this.h = currentTimeMillis;
+            }
         }
+        int i = this.f;
+        int i2 = this.e;
+        float f2 = ((i + (i2 << 1)) * this.g) - i2;
+        Matrix matrix = this.i;
+        matrix.reset();
+        matrix.setTranslate(f2, 0.0f);
+        this.b.setLocalMatrix(matrix);
+        this.d.setLocalMatrix(matrix);
+    }
+
+    public vf1(int i, int i2) {
+        this(i, i2, 160);
+    }
+
+    public vf1() {
+        this(64, 204, 160);
     }
 }

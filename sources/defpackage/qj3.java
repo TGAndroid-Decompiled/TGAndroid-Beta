@@ -1,46 +1,52 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-public final class qj3 extends vo2 {
-    public int H;
-    public final Drawable I;
-    public final Drawable J;
-    public final ql3 K;
+import android.os.Bundle;
+import org.telegram.ui.ActionBar.e;
+public final class qj3 implements Runnable {
+    public final byte a;
+    public final rl3 b;
 
-    public qj3(ql3 ql3Var, Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
-        super(drawable, drawable2);
-        this.K = ql3Var;
-        this.I = drawable3;
-        this.J = drawable4;
+    public qj3(rl3 rl3Var, byte b) {
+        this.a = b;
+        this.b = rl3Var;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
+    public final void run() {
         int i;
         int i2;
-        ql3 ql3Var = this.K;
-        int i3 = ql3Var.b;
-        if (i3 == 0) {
-            i = aje.m8;
-        } else {
-            i = aje.G8;
+        byte b = this.a;
+        rl3 rl3Var = this.b;
+        switch (b) {
+            case 0:
+                an3 an3Var = rl3Var.S0;
+                if (an3Var.P && an3Var.C3().H()) {
+                    an3Var.I0.h();
+                    return;
+                } else {
+                    an3Var.Z4(true, true);
+                    return;
+                }
+            case 1:
+                rl3Var.S0.I0.j(0L);
+                return;
+            case 2:
+                Bundle bundle = new Bundle();
+                an3 an3Var2 = rl3Var.S0;
+                i = ((e) an3Var2).currentAccount;
+                bundle.putLong("dialog_id", t9f.h(i).e());
+                bundle.putInt("type", 1);
+                bundle.putInt("start_from", 9);
+                an3Var2.presentFragment(new gu6(bundle, null));
+                return;
+            default:
+                Bundle bundle2 = new Bundle();
+                an3 an3Var3 = rl3Var.S0;
+                i2 = ((e) an3Var3).currentAccount;
+                bundle2.putLong("dialog_id", t9f.h(i2).e());
+                bundle2.putInt("type", 1);
+                an3Var3.presentFragment(new gu6(bundle2, null));
+                return;
         }
-        int f = ql3Var.f(i);
-        if (this.H != f) {
-            this.H = f;
-            if (i3 == 0) {
-                i2 = aje.u8;
-            } else {
-                i2 = aje.J8;
-            }
-            int f2 = ro2.f(0.1f, ql3Var.f(i2), f);
-            PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-            this.I.setColorFilter(new PorterDuffColorFilter(f2, mode));
-            this.J.setColorFilter(new PorterDuffColorFilter(f, mode));
-        }
-        super.draw(canvas);
     }
 }

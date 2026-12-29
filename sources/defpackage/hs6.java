@@ -2,59 +2,103 @@ package defpackage;
 
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
-public final class hs6 extends ReplacementSpan {
-    public static final int h = 0;
-    public final String a;
-    public final Bitmap b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final Paint f;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+public abstract class hs6 {
+    public static final ExecutorService a = Executors.newFixedThreadPool(4);
 
-    public hs6(String str, Bitmap bitmap, int i, int i2, int i3, int i4) {
-        Paint paint = new Paint(3);
-        this.f = paint;
-        this.a = str;
-        this.b = bitmap;
-        this.c = i;
-        this.d = i2;
-        this.e = i4;
-        paint.setColor(i3);
-    }
-
-    public static hs6 a(String str, int i, float f) {
-        o66 a;
-        if (str != null && !str.isEmpty() && (a = o66.a(str, f, true)) != null) {
-            return new hs6(str, a.a, a.b, a.c, i, a.d);
+    public static Bitmap a(npe npeVar, double d, double d2, int i, int i2) {
+        final npe npeVar2 = npeVar;
+        Bitmap createBitmap = Bitmap.createBitmap(i, i2, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(createBitmap);
+        canvas.drawColor(npeVar2.d());
+        float pow = (float) Math.pow(2.0d, 0.0d);
+        int i3 = npeVar2.d;
+        double sin = Math.sin(Math.toRadians(Math.max(-85.0511d, Math.min(85.0511d, d))));
+        double d3 = i3 * pow;
+        double d4 = 32768.0d * d3;
+        double d5 = i;
+        double d6 = (d5 / 2.0d) - (((d2 + 180.0d) / 360.0d) * d4);
+        double d7 = i2;
+        double log = (d7 / 2.0d) - ((0.5d - (Math.log((sin + 1.0d) / (1.0d - sin)) / 12.566370614359172d)) * d4);
+        int floor = (int) Math.floor((-d6) / d3);
+        int floor2 = (int) Math.floor((d5 - d6) / d3);
+        int max = Math.max(0, (int) Math.floor((-log) / d3));
+        int min = Math.min(32767, (int) Math.floor((d7 - log) / d3));
+        ArrayList arrayList = new ArrayList();
+        HashSet hashSet = new HashSet();
+        for (final int i4 = max; i4 <= min; i4++) {
+            int i5 = floor;
+            while (i5 <= floor2) {
+                int i6 = max;
+                final int i7 = ((i5 % 32768) + 32768) % 32768;
+                int i8 = i5;
+                double d8 = d6;
+                if (hashSet.add(Long.valueOf(((i7 >> 1) << 32) | (i4 >> 1)))) {
+                    arrayList.add(a.submit(new Callable() {
+                        @Override
+                        public final Object call() {
+                            npe npeVar3 = npe.this;
+                            lpe lpeVar = new lpe(npeVar3, r2, i7, i4);
+                            npeVar3.h(lpeVar.e, lpeVar.f, lpeVar.g);
+                            return null;
+                        }
+                    }));
+                }
+                i5 = i8 + 1;
+                max = i6;
+                d6 = d8;
+            }
         }
-        return null;
-    }
-
-    @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        Bitmap bitmap = this.b;
-        if (bitmap == null) {
-            return;
+        int i9 = max;
+        double d9 = d6;
+        int size = arrayList.size();
+        int i10 = 0;
+        while (i10 < size) {
+            Object obj = arrayList.get(i10);
+            i10++;
+            try {
+                ((Future) obj).get();
+            } catch (Exception e) {
+                throw new IOException(e);
+            }
         }
-        int color = paint.getColor();
-        Paint paint2 = this.f;
-        paint2.setColor(color);
-        canvas.drawBitmap(bitmap, f, i4 - (this.d - this.e), paint2);
-    }
-
-    @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        if (fontMetricsInt != null) {
-            int i3 = this.d;
-            int i4 = this.e;
-            int i5 = -(i3 - i4);
-            fontMetricsInt.ascent = i5;
-            fontMetricsInt.top = i5;
-            fontMetricsInt.descent = i4;
-            fontMetricsInt.bottom = i4;
+        int[] iArr = {floor >> 1, i9 >> 1, floor2 >> 1, min >> 1};
+        int i11 = i9;
+        while (i11 <= min) {
+            int i12 = floor;
+            while (i12 <= floor2) {
+                canvas.save();
+                canvas.translate((float) ((i12 * d3) + d9), (float) ((i11 * d3) + log));
+                canvas.scale(pow, pow);
+                long nanoTime = System.nanoTime();
+                lpe lpeVar = new lpe(npeVar2, 15, ((i12 % 32768) + 32768) % 32768, i11);
+                int i13 = min;
+                lpeVar.j = npeVar2.h(lpeVar.e, lpeVar.f, lpeVar.g);
+                long nanoTime2 = System.nanoTime();
+                canvas.save();
+                canvas.clipRect(0, 0, i3, i3);
+                Canvas canvas2 = canvas;
+                npeVar2.b(canvas2, lpeVar, nanoTime, nanoTime2, iArr);
+                canvas2.restore();
+                canvas2.restore();
+                i12++;
+                npeVar2 = npeVar;
+                canvas = canvas2;
+                floor2 = floor2;
+                min = i13;
+                pow = pow;
+            }
+            i11++;
+            npeVar2 = npeVar;
+            min = min;
+            pow = pow;
         }
-        return this.c;
+        return createBitmap;
     }
 }

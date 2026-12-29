@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class ge1 {
+public interface ge1 {
 }

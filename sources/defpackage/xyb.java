@@ -1,5 +1,12 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-public abstract class xyb extends TLObject {
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.Vector;
+public final class xyb extends uyb {
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.chat_id = inputSerializedData.readInt32(z);
+        this.participants = Vector.deserialize(inputSerializedData, new nfe((byte) 6), z);
+        this.version = inputSerializedData.readInt32(z);
+    }
 }

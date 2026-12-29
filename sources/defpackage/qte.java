@@ -1,17 +1,26 @@
 package defpackage;
+public enum qte extends wue {
+    public qte() {
+        super("SelfClosingStartTag", 41);
+    }
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class qte {
-    public int a = -1;
-    public long b;
-    public long c;
-    public int d;
-    public int e;
-    public int f;
-    public TLRPC.Message g;
-    public ArrayList h;
-    public boolean i;
-    public boolean j;
-    public boolean k;
+    @Override
+    public final void c(gse gseVar, yl1 yl1Var) {
+        char d = yl1Var.d();
+        rse rseVar = wue.a;
+        if (d != '>') {
+            if (d != 65535) {
+                gseVar.m(this);
+                yl1Var.q();
+                gseVar.c = wue.a0;
+                return;
+            }
+            gseVar.l(this);
+            gseVar.c = rseVar;
+            return;
+        }
+        gseVar.i.l = true;
+        gseVar.k();
+        gseVar.c = rseVar;
+    }
 }

@@ -1,37 +1,13 @@
 package defpackage;
+public final class ihi {
+    public final Throwable a;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class ihi extends c4 {
-    public static final Parcelable.Creator<ihi> CREATOR = new xhi((byte) 5);
-    public final boolean a;
-
-    public ihi(boolean z) {
-        this.a = z;
+    static {
+        new ihi(new i2("Failure occurred while trying to finish a future.", (byte) 5));
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if ((obj instanceof ihi) && this.a == ((ihi) obj).a) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        if (this.a) {
-            return 1;
-        }
-        return 0;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = wwh.r(parcel, 20293);
-        wwh.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        wwh.s(parcel, r);
+    public ihi(Throwable th) {
+        th.getClass();
+        this.a = th;
     }
 }

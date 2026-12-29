@@ -3,27 +3,25 @@ package defpackage;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 public final class fic extends eic {
-    public int distance;
-    public int expires;
-    public cic peer;
+    public byte[] option;
 
     @Override
     public final String getName() {
-        return "peerLocated";
+        return "messagePeerVote";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.peer = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.expires = inputSerializedData.readInt32(z);
-        this.distance = inputSerializedData.readInt32(z);
+        this.peer = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.option = inputSerializedData.readByteArray(z);
+        this.date = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-901375139);
+        outputSerializedData.writeInt32(-1228133028);
         this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.expires);
-        outputSerializedData.writeInt32(this.distance);
+        outputSerializedData.writeByteArray(this.option);
+        outputSerializedData.writeInt32(this.date);
     }
 }

@@ -1,37 +1,22 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class j6g implements jp {
-    public static final j6g c;
-    public final boolean a;
-    public final String b;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+public final class j6g extends c4 {
+    public static final Parcelable.Creator<j6g> CREATOR = new y47((byte) 24);
+    public final ArrayList a;
 
-    static {
-        cj9 cj9Var = new cj9((byte) 21);
-        cj9Var.b = Boolean.FALSE;
-        c = new j6g(cj9Var);
+    public j6g(ArrayList arrayList) {
+        arrayList.getClass();
+        this.a = arrayList;
     }
 
-    public j6g(cj9 cj9Var) {
-        this.a = ((Boolean) cj9Var.b).booleanValue();
-        this.b = (String) cj9Var.c;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof j6g)) {
-            return false;
-        }
-        j6g j6gVar = (j6g) obj;
-        if (tth.a(null, null) && this.a == j6gVar.a && tth.a(this.b, j6gVar.b)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{null, Boolean.valueOf(this.a), this.b});
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = n0i.r(parcel, 20293);
+        n0i.p(parcel, 1, this.a);
+        n0i.s(parcel, r);
     }
 }

@@ -1,17 +1,19 @@
 package defpackage;
-public final class jth implements mz7 {
-    public static final jth a = new Object();
 
-    static {
-        fhg.l(fhg.h(mkg.class, new hig(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
+import java.io.Serializable;
+import java.util.Arrays;
+public abstract class jth {
+    public static final Object a(nr7 nr7Var, eu8 eu8Var, Serializable serializable) {
+        nr7Var.getClass();
+        eu8Var.getClass();
+        Object obj = nr7Var.a.get(eu8Var);
+        if (obj instanceof byte[]) {
+            byte[] bArr = (byte[]) obj;
+            obj = Arrays.copyOf(bArr, bArr.length);
         }
-        throw new ClassCastException();
+        if (obj == null) {
+            return serializable;
+        }
+        return obj;
     }
 }

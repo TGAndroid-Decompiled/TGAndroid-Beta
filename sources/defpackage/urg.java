@@ -1,83 +1,101 @@
 package defpackage;
 
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.maps.model.LatLngBounds;
-public final class urg implements Parcelable.Creator {
-    public final byte a;
+import java.util.Iterator;
+public final class urg extends mog {
+    public static final Object[] I;
+    public static final urg J;
+    public final transient int H;
+    public final transient Object[] s;
+    public final transient int w;
+    public final transient Object[] x;
+    public final transient int y;
 
-    public urg(byte b) {
-        this.a = b;
+    static {
+        Object[] objArr = new Object[0];
+        I = objArr;
+        J = new urg(0, 0, 0, objArr, objArr);
+    }
+
+    public urg(int i, int i2, int i3, Object[] objArr, Object[] objArr2) {
+        super((byte) 4);
+        this.s = objArr;
+        this.w = i;
+        this.x = objArr2;
+        this.y = i2;
+        this.H = i3;
     }
 
     @Override
-    public final java.lang.Object createFromParcel(android.os.Parcel r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.urg.createFromParcel(android.os.Parcel):java.lang.Object");
+    public final xng B() {
+        return xng.A(this.H, this.s);
     }
 
     @Override
-    public final Object[] newArray(int i) {
-        switch (this.a) {
-            case 0:
-                return new nrg[i];
-            case 1:
-                return new gsg[i];
-            case 2:
-                return new rsg[i];
-            case 3:
-                return new ctg[i];
-            case 4:
-                return new nia[i];
-            case 5:
-                return new otg[i];
-            case 6:
-                return new uhe[i];
-            case 7:
-                return new r8f[i];
-            case 8:
-                return new aug[i];
-            case 9:
-                return new fbf[i];
-            case 10:
-                return new nug[i];
-            case 11:
-                return new yug[i];
-            case 12:
-                return new wvg[i];
-            case 13:
-                return new b70[i];
-            case 14:
-                return new gpg[i];
-            case 15:
-                return new kpg[i];
-            case 16:
-                return new pg0[i];
-            case 17:
-                return new w0h[i];
-            case 18:
-                return new re1[i];
-            case 19:
-                return new Status[i];
-            case 20:
-                return new cwg[i];
-            case 21:
-                return new pwg[i];
-            case 22:
-                return new ywg[i];
-            case 23:
-                return new jxg[i];
-            case 24:
-                return new sxg[i];
-            case 25:
-                return new byg[i];
-            case 26:
-                return new lyg[i];
-            case 27:
-                return new uyg[i];
-            case 28:
-                return new ezg[i];
-            default:
-                return new LatLngBounds[i];
+    public final boolean contains(Object obj) {
+        if (obj != null) {
+            Object[] objArr = this.x;
+            if (objArr.length != 0) {
+                int rotateLeft = (int) (Integer.rotateLeft((int) (obj.hashCode() * (-862048943)), 15) * 461845907);
+                while (true) {
+                    int i = rotateLeft & this.y;
+                    Object obj2 = objArr[i];
+                    if (obj2 != null) {
+                        if (obj2.equals(obj)) {
+                            return true;
+                        }
+                        rotateLeft = i + 1;
+                    } else {
+                        return false;
+                    }
+                }
+            } else {
+                return false;
+            }
+        } else {
+            return false;
         }
+    }
+
+    @Override
+    public final int hashCode() {
+        return this.w;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return A().listIterator(0);
+    }
+
+    @Override
+    public final int p(Object[] objArr) {
+        Object[] objArr2 = this.s;
+        int i = this.H;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override
+    public final int q() {
+        return this.H;
+    }
+
+    @Override
+    public final int s() {
+        return 0;
+    }
+
+    @Override
+    public final int size() {
+        return this.H;
+    }
+
+    @Override
+    public final s8f u() {
+        return A().listIterator(0);
+    }
+
+    @Override
+    public final Object[] v() {
+        return this.s;
     }
 }

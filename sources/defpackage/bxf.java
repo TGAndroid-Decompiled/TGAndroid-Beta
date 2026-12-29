@@ -1,15 +1,11 @@
 package defpackage;
 
-import android.webkit.JavascriptInterface;
+import android.graphics.Bitmap;
 public final class bxf {
-    public final cxf a;
-
-    public bxf(cxf cxfVar) {
-        this.a = cxfVar;
-    }
-
-    @JavascriptInterface
-    public void postEvent(String str, String str2) {
-        nm.h3(new gvf(this, str, (byte) 6));
-    }
+    public Bitmap a;
+    public Bitmap b;
+    public int c;
+    public int d;
+    public int e;
+    public boolean f;
 }

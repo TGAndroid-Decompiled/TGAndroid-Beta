@@ -1,58 +1,22 @@
 package defpackage;
-
-import android.os.Build;
-import java.util.Locale;
 public abstract class v21 {
-    public static final int a = 0;
-
-    static {
-        if (Build.VERSION.SDK_INT >= 30) {
-            asa.g(30);
-            asa.g(31);
-            asa.g(33);
-            asa.g(1000000);
-        }
-    }
-
-    public static final boolean a() {
-        Integer num;
-        Integer num2 = 0;
-        int i = Build.VERSION.SDK_INT;
-        if (i < 33) {
-            if (i >= 32) {
-                String str = Build.VERSION.CODENAME;
-                str.getClass();
-                if (!"REL".equals(str)) {
-                    Locale locale = Locale.ROOT;
-                    String upperCase = str.toUpperCase(locale);
-                    upperCase.getClass();
-                    if (upperCase.equals("BAKLAVA")) {
-                        num = num2;
-                    } else {
-                        num = null;
-                    }
-                    String upperCase2 = "Tiramisu".toUpperCase(locale);
-                    upperCase2.getClass();
-                    if (!upperCase2.equals("BAKLAVA")) {
-                        num2 = null;
-                    }
-                    if (num != null) {
-                        if (num2 == null || num.intValue() >= num2.intValue()) {
-                            return true;
-                        }
-                    } else if (num2 == null) {
-                        String upperCase3 = str.toUpperCase(locale);
-                        upperCase3.getClass();
-                        String upperCase4 = "Tiramisu".toUpperCase(locale);
-                        upperCase4.getClass();
-                        if (upperCase3.compareTo(upperCase4) >= 0) {
-                            return true;
-                        }
-                    }
-                }
-            }
-            return false;
-        }
-        return true;
-    }
+    public static final gl1 a = new gl1(-1, null, null, 0);
+    public static final int b = y2i.b(32, 12, "kotlinx.coroutines.bufferedChannel.segmentSize");
+    public static final int c = y2i.b(10000, 12, "kotlinx.coroutines.bufferedChannel.expandBufferCompletionWaitIterations");
+    public static final mv2 d = new mv2("BUFFERED", (byte) 3);
+    public static final mv2 e = new mv2("SHOULD_BUFFER", (byte) 3);
+    public static final mv2 f = new mv2("S_RESUMING_BY_RCV", (byte) 3);
+    public static final mv2 g = new mv2("RESUMING_BY_EB", (byte) 3);
+    public static final mv2 h = new mv2("POISONED", (byte) 3);
+    public static final mv2 i = new mv2("DONE_RCV", (byte) 3);
+    public static final mv2 j = new mv2("INTERRUPTED_SEND", (byte) 3);
+    public static final mv2 k = new mv2("INTERRUPTED_RCV", (byte) 3);
+    public static final mv2 l = new mv2("CHANNEL_CLOSED", (byte) 3);
+    public static final mv2 m = new mv2("SUSPEND", (byte) 3);
+    public static final mv2 n = new mv2("SUSPEND_NO_WAITER", (byte) 3);
+    public static final mv2 o = new mv2("FAILED", (byte) 3);
+    public static final mv2 p = new mv2("NO_RECEIVE_RESULT", (byte) 3);
+    public static final mv2 q = new mv2("CLOSE_HANDLER_CLOSED", (byte) 3);
+    public static final mv2 r = new mv2("CLOSE_HANDLER_INVOKED", (byte) 3);
+    public static final mv2 s = new mv2("NO_CLOSE_CAUSE", (byte) 3);
 }

@@ -1,5 +1,5 @@
 package defpackage;
-public final class bw0 implements d8f {
+public final class bw0 implements ubf {
     public final byte a;
     public final Object b;
     public final Object c;

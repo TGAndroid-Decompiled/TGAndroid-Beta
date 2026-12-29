@@ -1,29 +1,29 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class nsd extends TLMethod {
-    public ArrayList<p5c> peers;
-    public String slug;
+    public sbc bot;
+    public String custom_method;
+    public d0c params;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
+        return d0c.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "chatlists.joinChatlistInvite";
+        return "bots.invokeWebViewCustomMethod";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1498291302);
-        outputSerializedData.writeString(this.slug);
-        Vector.serialize(outputSerializedData, this.peers);
+        outputSerializedData.writeInt32(142591463);
+        this.bot.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.custom_method);
+        this.params.serializeToStream(outputSerializedData);
     }
 }

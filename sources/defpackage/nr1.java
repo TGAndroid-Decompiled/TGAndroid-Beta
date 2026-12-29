@@ -1,43 +1,64 @@
 package defpackage;
+public final class nr1 extends e21 {
+    public final byte d;
+    public final int e;
+    public final pd2 f;
+    public final yv1 g;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-public final class nr1 extends AnimatorListenerAdapter {
-    public int a;
-    public final boolean b;
-    public final Runnable c;
-    public final yv1 d;
-
-    public nr1(yv1 yv1Var, boolean z, Runnable runnable) {
-        this.d = yv1Var;
-        this.b = z;
-        this.c = runnable;
+    public nr1(yv1 yv1Var, int i, pd2 pd2Var, byte b) {
+        this.d = b;
+        this.g = yv1Var;
+        this.e = i;
+        this.f = pd2Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        a aVar;
-        yv1 yv1Var = this.d;
-        yv1Var.l6 = true;
-        ((e) yv1Var).fragmentBeginToShow = true;
-        yv1Var.Ea = null;
-        if (this.b) {
-            yv1Var.Ta = false;
+    public final void c(boolean z) {
+        switch (this.d) {
+            case 0:
+                if (!z) {
+                    nm.i3(new xe(this, this.e, (byte) 16), 240L);
+                    return;
+                }
+                return;
+            case 1:
+                if (!z) {
+                    nm.i3(new xe(this, this.e, (byte) 19), 240L);
+                    return;
+                }
+                return;
+            default:
+                if (!z) {
+                    nm.i3(new xe(this, this.e, (byte) 20), 240L);
+                    return;
+                }
+                return;
         }
-        aVar = ((e) yv1Var).actionBar;
-        aVar.invalidate();
-        yv1Var.q1.invalidate();
-        nm.i3(new ep1(this, (byte) 6), 32L);
-        this.c.run();
     }
 
     @Override
-    public final void onAnimationStart(Animator animator) {
-        int i;
-        super.onAnimationStart(animator);
-        i = ((e) this.d).currentAccount;
-        this.a = yv7.f(i).p(null, this.a, true);
+    public final void d() {
+        byte b = this.d;
+        pd2 pd2Var = this.f;
+        int i = this.e;
+        yv1 yv1Var = this.g;
+        switch (b) {
+            case 0:
+                yv1Var.Gc = i;
+                yv1Var.Hc = 6;
+                pd2Var.invalidate();
+                return;
+            case 1:
+                yv1Var.Gc = i;
+                yv1Var.Hc = 5;
+                yv1Var.Jc = null;
+                pd2Var.invalidate();
+                return;
+            default:
+                yv1Var.Gc = i;
+                yv1Var.Hc = 7;
+                pd2Var.invalidate();
+                return;
+        }
     }
 }

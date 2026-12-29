@@ -1,32 +1,32 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class gcd extends ecd {
-    private int flags;
-    public int next_offset;
+import org.telegram.tgnet.Vector;
+public final class gcd extends TLObject {
+    public ArrayList<bxb> chats;
+    public ArrayList<xnc> urls;
+    public ArrayList<k2d> users;
 
     @Override
     public final String getName() {
-        return "messages.foundStickersNotModified";
+        return "help.recentMeUrls";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        if (TLObject.hasFlag(readInt32, 1)) {
-            this.next_offset = inputSerializedData.readInt32(z);
-        }
+        this.urls = Vector.deserialize(inputSerializedData, new u9d((byte) 14), z);
+        this.chats = Vector.deserialize(inputSerializedData, new nfe((byte) 12), z);
+        this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1611711796);
-        outputSerializedData.writeInt32(this.flags);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.next_offset);
-        }
+        outputSerializedData.writeInt32(235081943);
+        Vector.serialize(outputSerializedData, this.urls);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

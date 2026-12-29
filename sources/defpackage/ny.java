@@ -35,7 +35,7 @@ public abstract class ny {
         try {
             a = (Unsafe) field.get(null);
         } catch (IllegalAccessException e2) {
-            wte.l(e2);
+            cze.i(e2);
         }
     }
 

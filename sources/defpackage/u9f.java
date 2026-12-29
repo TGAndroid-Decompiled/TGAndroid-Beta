@@ -1,37 +1,38 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VideoCapturerDevice;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.PrivacyControlActivity;
+import org.telegram.ui.UserInfoActivity;
 public final class u9f implements Runnable {
-    public final byte a = 0;
-    public final VideoCapturerDevice b;
-    public final long c;
-    public final int d;
+    public final byte a;
+    public final UserInfoActivity b;
 
-    public u9f(VideoCapturerDevice videoCapturerDevice, int i, long j) {
-        this.b = videoCapturerDevice;
-        this.d = i;
-        this.c = j;
+    public u9f(UserInfoActivity userInfoActivity, byte b) {
+        this.a = b;
+        this.b = userInfoActivity;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        int i = this.d;
-        long j = this.c;
-        VideoCapturerDevice videoCapturerDevice = this.b;
+        UserInfoActivity userInfoActivity = this.b;
         switch (b) {
             case 0:
-                VideoCapturerDevice.j(videoCapturerDevice, i, j);
+                userInfoActivity.presentFragment(new PrivacyControlActivity(9, true));
+                return;
+            case 1:
+                xa xaVar = userInfoActivity.y;
+                if (xaVar != null) {
+                    xaVar.j3.O(true);
+                    return;
+                }
+                return;
+            case 2:
+                userInfoActivity.presentFragment(new PrivacyControlActivity(11, false));
                 return;
             default:
-                VideoCapturerDevice.i(videoCapturerDevice, i, j);
+                userInfoActivity.presentFragment(new PremiumPreviewFragment(0, "add_account"));
                 return;
         }
-    }
-
-    public u9f(VideoCapturerDevice videoCapturerDevice, long j, int i) {
-        this.b = videoCapturerDevice;
-        this.c = j;
-        this.d = i;
     }
 }

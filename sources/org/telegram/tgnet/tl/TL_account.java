@@ -160,25 +160,25 @@ public class TL_account {
         public static final int constructor = -2094959136;
         public int flags;
         public boolean offline_only;
-        public g2c recipients;
-        public rrb schedule;
+        public x4c recipients;
+        public ztb schedule;
         public int shortcut_id;
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            g2c g2cVar;
+            x4c x4cVar;
             int readInt32 = inputSerializedData.readInt32(z);
             this.flags = readInt32;
             this.offline_only = TLObject.hasFlag(readInt32, 1);
             this.shortcut_id = inputSerializedData.readInt32(z);
-            this.schedule = rrb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.schedule = ztb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             int readInt322 = inputSerializedData.readInt32(z);
             if (1871393450 != readInt322) {
-                g2cVar = null;
+                x4cVar = null;
             } else {
-                g2cVar = new g2c();
+                x4cVar = new x4c();
             }
-            this.recipients = (g2c) TLObject.TLdeserialize("inputBusinessRecipients", g2cVar, inputSerializedData, readInt322, z);
+            this.recipients = (x4c) TLObject.TLdeserialize("inputBusinessRecipients", x4cVar, inputSerializedData, readInt322, z);
         }
 
         @Override

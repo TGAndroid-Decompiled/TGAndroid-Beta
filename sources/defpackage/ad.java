@@ -17,12 +17,12 @@ public final class ad extends FrameLayout {
         super(context);
         int i;
         setMinimumHeight(nm.M(55.0f));
-        if (ki6.a0) {
+        if (fj6.a0) {
             i = 5;
         } else {
             i = 3;
         }
-        int u0 = aje.u0(aje.y8, bdVar.d);
+        int u0 = yle.u0(yle.y8, bdVar.d);
         TextView textView = new TextView(context);
         this.a = textView;
         textView.setTextSize(1, 16.0f);
@@ -32,27 +32,27 @@ public final class ad extends FrameLayout {
         textView.setEllipsize(truncateAt);
         textView.setGravity(i);
         int i2 = i | 48;
-        addView(textView, nqh.d(-1, -2.0f, i2, 16.0f, 7.0f, 16.0f, 0.0f));
+        addView(textView, euh.d(-1, -2.0f, i2, 16.0f, 7.0f, 16.0f, 0.0f));
         TextView textView2 = new TextView(context);
         this.b = textView2;
         textView2.setTextSize(1, 12.0f);
-        textView2.setTextColor(aje.q1(0.5f, u0));
+        textView2.setTextColor(yle.q1(0.5f, u0));
         textView2.setMaxLines(3);
         textView2.setEllipsize(truncateAt);
         textView2.setGravity(i);
-        addView(textView2, nqh.d(-1, -2.0f, i2, 16.0f, 30.0f, 16.0f, 9.0f));
+        addView(textView2, euh.d(-1, -2.0f, i2, 16.0f, 30.0f, 16.0f, 9.0f));
         ImageView imageView = new ImageView(context);
         this.c = imageView;
         imageView.setImageResource(2131232413);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN));
-        addView(imageView, nqh.d(24, 24.0f, (ki6.a0 ? 3 : 5) | 16, 14.0f, 0.0f, 14.0f, 0.0f));
+        addView(imageView, euh.d(24, 24.0f, (fj6.a0 ? 3 : 5) | 16, 14.0f, 0.0f, 14.0f, 0.0f));
     }
 
     public static void b(TextView textView, int i) {
         int i2;
         ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) textView.getLayoutParams();
-        boolean z = ki6.a0;
+        boolean z = fj6.a0;
         if (z) {
             i2 = marginLayoutParams.leftMargin;
         } else {
@@ -69,17 +69,17 @@ public final class ad extends FrameLayout {
         textView.requestLayout();
     }
 
-    public final void a(x4d x4dVar, boolean z) {
+    public final void a(r7d r7dVar, boolean z) {
         String str;
         int i;
         float f;
-        String str2 = x4dVar.name;
+        String str2 = r7dVar.name;
         TextView textView = this.a;
         textView.setText(str2);
-        if (!TextUtils.isEmpty(x4dVar.description)) {
-            str = x4dVar.description;
+        if (!TextUtils.isEmpty(r7dVar.description)) {
+            str = r7dVar.description;
         } else {
-            str = x4dVar.id;
+            str = r7dVar.id;
         }
         TextView textView2 = this.b;
         textView2.setText(str);

@@ -1,8 +1,8 @@
 package defpackage;
-public final class u05 extends f43 {
-    public final String e;
+public final class u05 {
+    public final a43 a;
 
-    public u05(java.lang.String r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.u05.<init>(java.lang.String):void");
+    public u05(a43 a43Var) {
+        this.a = a43Var;
     }
 }

@@ -3,25 +3,25 @@ package defpackage;
 import j$.util.Objects;
 public final class al {
     public final long a;
-    public final cne b;
+    public final dqe b;
     public final int c;
-    public final a67 d;
+    public final h77 d;
     public final long e;
-    public final cne f;
+    public final dqe f;
     public final int g;
-    public final a67 h;
+    public final h77 h;
     public final long i;
     public final long j;
 
-    public al(long j, cne cneVar, int i, a67 a67Var, long j2, cne cneVar2, int i2, a67 a67Var2, long j3, long j4) {
+    public al(long j, dqe dqeVar, int i, h77 h77Var, long j2, dqe dqeVar2, int i2, h77 h77Var2, long j3, long j4) {
         this.a = j;
-        this.b = cneVar;
+        this.b = dqeVar;
         this.c = i;
-        this.d = a67Var;
+        this.d = h77Var;
         this.e = j2;
-        this.f = cneVar2;
+        this.f = dqeVar2;
         this.g = i2;
-        this.h = a67Var2;
+        this.h = h77Var2;
         this.i = j3;
         this.j = j4;
     }

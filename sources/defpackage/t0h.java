@@ -1,28 +1,16 @@
 package defpackage;
+public interface t0h {
+    Object a();
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-public final class t0h implements IInterface {
-    public final IBinder a;
+    void b(Object obj);
 
-    public t0h(IBinder iBinder) {
-        this.a = iBinder;
-    }
+    void c(Object obj, byte[] bArr, int i, int i2, vgg vggVar);
 
-    public final void a(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            this.a.transact(i, parcel, obtain, 0);
-            obtain.readException();
-        } finally {
-            parcel.recycle();
-            obtain.recycle();
-        }
-    }
+    void d(vog vogVar, vog vogVar2);
 
-    @Override
-    public final IBinder asBinder() {
-        return this.a;
-    }
+    int e(vog vogVar);
+
+    boolean f(vog vogVar, vog vogVar2);
+
+    boolean g(Object obj);
 }

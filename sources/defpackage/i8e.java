@@ -5,23 +5,23 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class i8e extends TLMethod {
-    public h4c call;
-    public vxb params;
+    public sbc bot;
+    public g8c peer;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
+        return nhd.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "phone.joinGroupCallPresentation";
+        return "payments.getConnectedStarRefBot";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-873829436);
-        this.call.serializeToStream(outputSerializedData);
-        this.params.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-1210476304);
+        this.peer.serializeToStream(outputSerializedData);
+        this.bot.serializeToStream(outputSerializedData);
     }
 }

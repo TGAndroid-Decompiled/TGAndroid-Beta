@@ -1,37 +1,88 @@
 package defpackage;
 
-import java.io.Closeable;
-public final class u1a implements aa6, Closeable {
-    public final String a;
-    public final t1a b;
-    public boolean c;
+import java.util.ArrayList;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public final class u1a {
+    public static final Pattern c = Pattern.compile("[0-9]+");
+    public int a;
+    public ArrayList b;
 
-    public u1a(String str, t1a t1aVar) {
-        this.a = str;
-        this.b = t1aVar;
-    }
-
-    public final void a(aq aqVar, v96 v96Var) {
-        aqVar.getClass();
-        v96Var.getClass();
-        if (!this.c) {
-            this.c = true;
-            v96Var.a(this);
-            aqVar.f(this.a, this.b.e);
-            return;
+    public final String a(String str, String str2, String str3, boolean z) {
+        int i;
+        int length = str.length();
+        int i2 = this.a;
+        if (length >= i2) {
+            int i3 = 0;
+            Matcher matcher = c.matcher(str.substring(0, i2));
+            if (matcher.find()) {
+                i = Integer.parseInt(matcher.group(0));
+            } else {
+                i = 0;
+            }
+            ArrayList arrayList = this.b;
+            int size = arrayList.size();
+            int i4 = 0;
+            while (i4 < size) {
+                Object obj = arrayList.get(i4);
+                i4++;
+                lh8 lh8Var = (lh8) obj;
+                if (i >= lh8Var.a && i <= lh8Var.b && str.length() <= lh8Var.c) {
+                    if (z) {
+                        int i5 = lh8Var.d;
+                        if (((i5 & 3) == 0 && str3 == null && str2 == null) || ((str3 != null && (i5 & 1) != 0) || (str2 != null && (i5 & 2) != 0))) {
+                            return lh8Var.a(str, str2, str3);
+                        }
+                    } else if (str3 == null) {
+                        if (str2 == null) {
+                            return lh8Var.a(str, str2, str3);
+                        }
+                        if (str2 == null && (lh8Var.d & 2) != 0) {
+                            return lh8Var.a(str, str2, str3);
+                        }
+                    } else {
+                        if ((lh8Var.d & 1) != 0) {
+                            return lh8Var.a(str, str2, str3);
+                        }
+                        if (str2 == null) {
+                            continue;
+                        } else {
+                            return lh8Var.a(str, str2, str3);
+                        }
+                    }
+                }
+            }
+            if (!z) {
+                if (str2 != null) {
+                    ArrayList arrayList2 = this.b;
+                    int size2 = arrayList2.size();
+                    while (i3 < size2) {
+                        Object obj2 = arrayList2.get(i3);
+                        i3++;
+                        lh8 lh8Var2 = (lh8) obj2;
+                        if (i >= lh8Var2.a && i <= lh8Var2.b && str.length() <= lh8Var2.c && (str3 == null || (lh8Var2.d & 1) != 0)) {
+                            return lh8Var2.a(str, str2, str3);
+                        }
+                    }
+                    return null;
+                } else if (str3 != null) {
+                    ArrayList arrayList3 = this.b;
+                    int size3 = arrayList3.size();
+                    while (i3 < size3) {
+                        Object obj3 = arrayList3.get(i3);
+                        i3++;
+                        lh8 lh8Var3 = (lh8) obj3;
+                        if (i >= lh8Var3.a && i <= lh8Var3.b && str.length() <= lh8Var3.c && (str2 == null || (lh8Var3.d & 2) != 0)) {
+                            return lh8Var3.a(str, str2, str3);
+                        }
+                    }
+                    return null;
+                } else {
+                    return null;
+                }
+            }
+            return null;
         }
-        vce.b("Already attached to lifecycleOwner");
-    }
-
-    @Override
-    public final void b(da6 da6Var, t96 t96Var) {
-        if (t96Var == t96.ON_DESTROY) {
-            this.c = false;
-            da6Var.m().b(this);
-        }
-    }
-
-    @Override
-    public final void close() {
+        return null;
     }
 }

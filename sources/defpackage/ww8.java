@@ -1,87 +1,25 @@
 package defpackage;
-
-import android.content.Context;
-import android.os.Process;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.Map;
 public final class ww8 {
-    public final Context a;
-    public final yob b;
-    public final int c;
-    public final yob d;
-    public final yob e;
-    public boolean f;
+    public static final ww8 a;
+    public static final ww8 b;
+    public static final ww8 c;
+    public static final ww8[] d;
 
-    public ww8(Context context, j8f j8fVar) {
-        context.getClass();
-        j8fVar.getClass();
-        this.a = context;
-        this.b = new yob(new uw4(this) {
-            public final ww8 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final Object invoke() {
-                byte b = r2;
-                ww8 ww8Var = this.b;
-                switch (b) {
-                    case 0:
-                        return ((yw8) ww8Var.e.getValue()).a;
-                    default:
-                        return t4.g(ww8Var.a);
-                }
-            }
-        });
-        this.c = Process.myPid();
-        this.d = new yob(new cs2(j8fVar, (byte) 2));
-        this.e = new yob(new uw4(this) {
-            public final ww8 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final Object invoke() {
-                byte b = r2;
-                ww8 ww8Var = this.b;
-                switch (b) {
-                    case 0:
-                        return ((yw8) ww8Var.e.getValue()).a;
-                    default:
-                        return t4.g(ww8Var.a);
-                }
-            }
-        });
+    static {
+        ?? r0 = new Enum("DEFAULT", 0);
+        a = r0;
+        ?? r1 = new Enum("VERY_LOW", 1);
+        b = r1;
+        ?? r3 = new Enum("HIGHEST", 2);
+        c = r3;
+        d = new ww8[]{r0, r1, r3};
     }
 
-    public final String a() {
-        return (String) this.b.getValue();
+    public static ww8 valueOf(String str) {
+        return (ww8) Enum.valueOf(ww8.class, str);
     }
 
-    public final Map b(Map map) {
-        yob yobVar = this.d;
-        if (map != null) {
-            LinkedHashMap linkedHashMap = new LinkedHashMap(map);
-            linkedHashMap.put(a(), new uw8(Process.myPid(), (String) yobVar.getValue()));
-            int size = linkedHashMap.size();
-            if (size != 0) {
-                if (size != 1) {
-                    return new LinkedHashMap(linkedHashMap);
-                }
-                Map.Entry entry = (Map.Entry) linkedHashMap.entrySet().iterator().next();
-                Map singletonMap = Collections.singletonMap(entry.getKey(), entry.getValue());
-                singletonMap.getClass();
-                return singletonMap;
-            }
-            return d64.a;
-        }
-        Map singletonMap2 = Collections.singletonMap(a(), new uw8(Process.myPid(), (String) yobVar.getValue()));
-        singletonMap2.getClass();
-        return singletonMap2;
+    public static ww8[] values() {
+        return (ww8[]) d.clone();
     }
 }

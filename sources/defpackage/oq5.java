@@ -1,4 +1,6 @@
 package defpackage;
+
+import android.view.MotionEvent;
 public interface oq5 {
-    void c(int i);
+    boolean a(MotionEvent motionEvent, n85 n85Var);
 }

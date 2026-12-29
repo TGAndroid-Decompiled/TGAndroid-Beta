@@ -40,7 +40,7 @@ public final class ga0 {
         if ((this.j & 32) == 0) {
             sb.append(" timestamp");
         }
-        vce.b(du2.o("Missing required properties:", sb));
+        rfe.b(eu2.o("Missing required properties:", sb));
         return null;
     }
 }

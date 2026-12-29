@@ -1,21 +1,33 @@
 package defpackage;
 
-import android.view.ScrollFeedbackProvider;
-import androidx.core.widget.NestedScrollView;
-public final class s2a implements t2a {
-    public final ScrollFeedbackProvider a;
-
-    public s2a(NestedScrollView nestedScrollView) {
-        this.a = ScrollFeedbackProvider.createProvider(nestedScrollView);
+import java.nio.ByteBuffer;
+import java.nio.channels.WritableByteChannel;
+public final class s2a extends a2 {
+    public s2a() {
+        super("stsd");
     }
 
     @Override
-    public final void onScrollLimit(int i, int i2, int i3, boolean z) {
-        this.a.onScrollLimit(i, i2, i3, z);
+    public final void getBox(WritableByteChannel writableByteChannel) {
+        writableByteChannel.write(e());
+        ByteBuffer allocate = ByteBuffer.allocate(8);
+        fth.f(0, allocate);
+        fth.e(0, allocate);
+        allocate.putInt(this.b.size());
+        writableByteChannel.write((ByteBuffer) allocate.rewind());
+        d(writableByteChannel);
     }
 
     @Override
-    public final void onScrollProgress(int i, int i2, int i3, int i4) {
-        this.a.onScrollProgress(i, i2, i3, i4);
+    public final long getSize() {
+        int i;
+        long b = b();
+        long j = 8 + b;
+        if (b + 16 >= 4294967296L) {
+            i = 16;
+        } else {
+            i = 8;
+        }
+        return j + i;
     }
 }

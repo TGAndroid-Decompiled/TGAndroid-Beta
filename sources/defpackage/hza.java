@@ -1,17 +1,45 @@
 package defpackage;
 
 import android.view.View;
-public final class hza implements View.OnClickListener {
+import android.view.ViewGroup;
+import java.util.ArrayList;
+public final class hza implements Runnable {
     public final byte a;
-    public final c3b b;
+    public final jza b;
 
-    public hza(c3b c3bVar, byte b) {
+    public hza(jza jzaVar, byte b) {
         this.a = b;
-        this.b = c3bVar;
+        this.b = jzaVar;
     }
 
     @Override
-    public final void onClick(android.view.View r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hza.onClick(android.view.View):void");
+    public final void run() {
+        byte b = this.a;
+        jza jzaVar = this.b;
+        switch (b) {
+            case 0:
+                if (jzaVar.j.isEmpty()) {
+                    jzaVar.i = true;
+                    jza.n = null;
+                    iza izaVar = jzaVar.f;
+                    if (izaVar != null) {
+                        izaVar.a = false;
+                        jzaVar.f = null;
+                    }
+                    jzaVar.d.removeView(jzaVar.e);
+                    if (jzaVar.d.getParent() instanceof ViewGroup) {
+                        ((ViewGroup) jzaVar.d.getParent()).removeView(jzaVar.d);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                ArrayList arrayList = jzaVar.j;
+                for (int i = 0; i < arrayList.size(); i++) {
+                    ((View) arrayList.get(i)).invalidate();
+                }
+                return;
+        }
     }
 }

@@ -1,157 +1,82 @@
 package defpackage;
 
-import android.os.SystemClock;
-import android.view.View;
-import org.telegram.messenger.Utilities;
+import android.text.TextUtils;
 public final class fne {
-    public final View a;
-    public final uce b;
-    public final sn c;
-    public boolean d;
-    public float f;
-    public float g;
-    public float h;
-    public float i;
-    public boolean j;
-    public long k;
-    public boolean m;
-    public long n;
-    public boolean o;
-    public boolean p;
-    public float e = 1.0f;
-    public float l = Float.NaN;
-    public float q = Float.NaN;
-    public final uaa r = new uaa(this, (byte) 13);
+    public final String a;
+    public final String b;
 
-    public fne(View view, uce uceVar) {
-        this.a = view;
-        this.b = uceVar;
-        this.c = new sn(view, 0L, 320L, h63.h);
+    public fne(String str, String str2) {
+        this.a = str;
+        this.b = str2;
     }
 
-    public static void c() {
-        if (!gj7.g1().getBoolean("timelinePrecisionTipShown", false)) {
-            gj7.g1().edit().putBoolean("timelinePrecisionTipShown", true).apply();
+    public static boolean a(fne fneVar, fne fneVar2) {
+        if (fneVar == fneVar2) {
+            return true;
         }
-    }
-
-    public final float a() {
-        return ((this.e - 1.0f) * this.c.c) + 1.0f;
-    }
-
-    public final void b(float f) {
-        if (this.d && this.i > 0.0f) {
-            float min = Math.min(nm.M(14.0f) / this.i, 0.25f);
-            float f2 = 1.0f - min;
-            if (!Float.isNaN(this.q)) {
-                float f3 = (this.e * f) + this.q;
-                float min2 = Math.min(nm.M(40.0f), this.i / 4.0f);
-                float f4 = this.i;
-                float f5 = min2 / f4;
-                float f6 = 1.0f / f4;
-                float f7 = this.f;
-                float f8 = this.q;
-                if (f7 < f8) {
-                    min = Math.max(min, Math.min(f3, 1.0f - f5) - f6);
-                } else if (f7 > f8) {
-                    f2 = Math.min(f2, Math.max(f3, f5) + f6);
-                }
-            }
-            float f9 = this.e;
-            float f10 = f * f9;
-            float f11 = this.f;
-            float f12 = f10 + f11;
-            if (f12 < min) {
-                f11 = min - f10;
-            } else if (f12 > f2) {
-                f11 = f2 - f10;
-            }
-            float i = Utilities.i(f11, 0.0f, 1.0f - f9);
-            if (i != this.f) {
-                this.f = i;
-                this.a.invalidate();
-            }
+        if (fneVar != null && fneVar2 != null) {
+            return fneVar.equals(fneVar2);
         }
+        return false;
     }
 
-    public final void d(long j, boolean z) {
-        if (this.d) {
-            if (!this.o) {
-                this.o = true;
-                this.n = j;
-            } else if (j == this.n) {
-                if (z && !this.p) {
-                    this.p = true;
-                    nm.b4(this.a);
-                }
+    public static fne c(czb czbVar) {
+        if (czbVar instanceof dzb) {
+            return new fne(((dzb) czbVar).emoticon, null);
+        }
+        if (!(czbVar instanceof ezb)) {
+            return null;
+        }
+        return new fne(null, ((ezb) czbVar).gift.slug);
+    }
+
+    public static fne d(String str) {
+        return new fne(str, null);
+    }
+
+    public final boolean b() {
+        if (TextUtils.isEmpty(this.a) && TextUtils.isEmpty(this.b)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean equals(Object obj) {
+        String replace;
+        if (obj instanceof fne) {
+            fne fneVar = (fne) obj;
+            String str = null;
+            String str2 = this.a;
+            if (str2 == null) {
+                replace = null;
             } else {
-                this.p = false;
-                this.n = j;
+                replace = str2.replace("️", "");
             }
+            String str3 = fneVar.a;
+            if (str3 != null) {
+                str = str3.replace("️", "");
+            }
+            if (TextUtils.equals(replace, str) && TextUtils.equals(this.b, fneVar.b)) {
+                return true;
+            }
+            return false;
         }
+        return false;
     }
 
-    public final float e() {
-        if (this.i > 0.0f && this.m) {
-            float min = Math.min(nm.M(40.0f), this.i / 4.0f);
-            float f = this.g;
-            float f2 = this.h;
-            float f3 = f2 + min;
-            if (f < f3) {
-                return -Utilities.i((f3 - f) / min, 1.0f, 0.0f);
-            }
-            float f4 = (f2 + this.i) - min;
-            if (f > f4) {
-                return Utilities.i((f - f4) / min, 1.0f, 0.0f);
-            }
+    public final int hashCode() {
+        int i;
+        int i2 = 0;
+        String str = this.a;
+        if (str != null) {
+            i = str.replace("️", "").hashCode();
+        } else {
+            i = 0;
         }
-        return 0.0f;
-    }
-
-    public final void f(float f, float f2, float f3) {
-        this.g = f;
-        this.h = f2;
-        this.i = f3;
-        if (this.d && !this.m) {
-            if (Float.isNaN(this.l)) {
-                this.l = f;
-            } else if (Math.abs(f - this.l) > nm.e) {
-                this.m = true;
-            }
+        String str2 = this.b;
+        if (str2 != null) {
+            i2 = str2.hashCode();
         }
-        boolean z = this.d;
-        uaa uaaVar = this.r;
-        View view = this.a;
-        if (z && e() != 0.0f) {
-            if (!this.j) {
-                this.j = true;
-                this.k = SystemClock.uptimeMillis();
-                view.postOnAnimation(uaaVar);
-            }
-        } else if (this.j) {
-            this.j = false;
-            view.removeCallbacks(uaaVar);
-        }
-    }
-
-    public final void g(float f, float f2) {
-        View view = this.a;
-        if (f2 <= 1.0f) {
-            return;
-        }
-        this.e = f2;
-        float f3 = 1.0f - f2;
-        this.f = Utilities.i(f * f3, 0.0f, f3);
-        this.d = true;
-        this.l = Float.NaN;
-        this.m = false;
-        this.o = false;
-        this.p = false;
-        c();
-        try {
-            view.performHapticFeedback(0, 1);
-        } catch (Exception unused) {
-        }
-        view.invalidate();
+        return i ^ i2;
     }
 }

@@ -12,15 +12,15 @@ import org.telegram.messenger.support.LongSparseIntArray;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.k;
 import org.telegram.ui.l;
-public final class qx extends kf9 {
+public final class qx extends ch9 {
     public final byte i3 = 2;
     public final Object j3;
     public final KeyEvent.Callback k3;
 
-    public qx(ym2 ym2Var, Activity activity) {
+    public qx(zm2 zm2Var, Activity activity) {
         super(activity, null);
-        this.k3 = ym2Var;
-        this.j3 = new bl2((byte) 17);
+        this.k3 = zm2Var;
+        this.j3 = new cl2((byte) 17);
     }
 
     public final void I1(boolean z, int i, int i2, int i3, int i4) {
@@ -40,7 +40,7 @@ public final class qx extends kf9 {
     public final boolean L0(float f) {
         switch (this.i3) {
             case 4:
-                if (f >= nm.M(58.0f) + ((g1f) this.k3).I) {
+                if (f >= nm.M(58.0f) + ((y4f) this.k3).I) {
                     return true;
                 }
                 return false;
@@ -63,7 +63,7 @@ public final class qx extends kf9 {
                 }
                 return false;
             case 4:
-                ((g1f) this.k3).J = true;
+                ((y4f) this.k3).J = true;
                 return super.dispatchTouchEvent(motionEvent);
             default:
                 return super.dispatchTouchEvent(motionEvent);
@@ -76,7 +76,7 @@ public final class qx extends kf9 {
             case 2:
                 return false;
             case 3:
-                if (view == ((mg5) this.k3).L4) {
+                if (view == ((og5) this.k3).L4) {
                     return false;
                 }
                 return super.drawChild(canvas, view, j);
@@ -90,8 +90,8 @@ public final class qx extends kf9 {
         switch (this.i3) {
             case 2:
                 super.onDetachedFromWindow();
-                e24 e24Var = (e24) this.k3;
-                nn.release(e24Var.b, e24Var.k1);
+                f24 f24Var = (f24) this.k3;
+                nn.release(f24Var.b, f24Var.k1);
                 return;
             default:
                 super.onDetachedFromWindow();
@@ -126,9 +126,9 @@ public final class qx extends kf9 {
                 getParent().requestDisallowInterceptTouchEvent(true);
                 return super.onInterceptTouchEvent(motionEvent);
             case 2:
-                my2 e = my2.e();
-                e24 e24Var = (e24) this.k3;
-                boolean h = e.h(motionEvent, e24Var.p1, e24Var.G1, this.r2);
+                oy2 e = oy2.e();
+                f24 f24Var = (f24) this.k3;
+                boolean h = e.h(motionEvent, f24Var.p1, f24Var.G1, this.r2);
                 if (!super.onInterceptTouchEvent(motionEvent) && !h) {
                     return false;
                 }
@@ -137,7 +137,7 @@ public final class qx extends kf9 {
             default:
                 return super.onInterceptTouchEvent(motionEvent);
             case 4:
-                boolean d = ((d1f) obj).d(this, motionEvent);
+                boolean d = ((v4f) obj).d(this, motionEvent);
                 if (!super.onInterceptTouchEvent(motionEvent) && !d) {
                     return false;
                 }
@@ -161,33 +161,33 @@ public final class qx extends kf9 {
                 return;
             case 2:
                 super.onLayout(z, i, i2, i3, i4);
-                ((e24) callback).o1.a();
+                ((f24) callback).o1.a();
                 return;
             case 3:
                 super.onLayout(z, i, i2, i3, i4);
-                cg5 cg5Var = ((mg5) callback).P1;
-                HashSet hashSet = cg5Var.I;
-                mg5 mg5Var = cg5Var.L;
-                HashSet hashSet2 = cg5Var.H;
-                if (cg5Var.G == null) {
+                eg5 eg5Var = ((og5) callback).P1;
+                HashSet hashSet = eg5Var.I;
+                og5 og5Var = eg5Var.L;
+                HashSet hashSet2 = eg5Var.H;
+                if (eg5Var.G == null) {
                     hashSet2.clear();
-                    hashSet2.addAll(cg5Var.q);
+                    hashSet2.addAll(eg5Var.q);
                     hashSet.clear();
-                    hashSet.addAll(cg5Var.p);
-                    cg5Var.J = 0.0f;
-                    cg5Var.K = Float.MAX_VALUE;
+                    hashSet.addAll(eg5Var.p);
+                    eg5Var.J = 0.0f;
+                    eg5Var.K = Float.MAX_VALUE;
                     if (!hashSet2.isEmpty() || !hashSet.isEmpty()) {
-                        qx qxVar = mg5Var.I1;
+                        qx qxVar = og5Var.I1;
                         int childCount = qxVar.getChildCount();
                         for (int i6 = 0; i6 < childCount; i6++) {
                             View childAt = qxVar.getChildAt(i6);
-                            kg9 J = qxVar.J(childAt);
+                            ci9 J = qxVar.J(childAt);
                             if (J != null && (i5 = J.f) != 3 && i5 != 4 && i5 != 5 && i5 != 7 && !hashSet2.contains(J)) {
-                                cg5Var.J = Math.max(cg5Var.J, childAt.getY() + childAt.getMeasuredHeight());
-                                cg5Var.K = Math.min(cg5Var.K, Math.max(0.0f, childAt.getY()));
+                                eg5Var.J = Math.max(eg5Var.J, childAt.getY() + childAt.getMeasuredHeight());
+                                eg5Var.K = Math.min(eg5Var.K, Math.max(0.0f, childAt.getY()));
                             }
                         }
-                        cg5Var.F = 0.0f;
+                        eg5Var.F = 0.0f;
                         qxVar.invalidate();
                         return;
                     }
@@ -202,7 +202,7 @@ public final class qx extends kf9 {
         switch (this.i3) {
             case 2:
                 View.MeasureSpec.getSize(i);
-                ((e24) this.k3).w1.x1(40);
+                ((f24) this.k3).w1.x1(40);
                 super.onMeasure(i, i2);
                 return;
             default:
@@ -224,7 +224,7 @@ public final class qx extends kf9 {
                 }
                 return super.onTouchEvent(motionEvent);
             case 4:
-                if (((g1f) this.k3).P != null) {
+                if (((y4f) this.k3).P != null) {
                     return false;
                 }
                 return super.onTouchEvent(motionEvent);
@@ -248,9 +248,9 @@ public final class qx extends kf9 {
             default:
                 return;
             case 2:
-                e24 e24Var = (e24) this.k3;
-                e24Var.o1.a();
-                e24Var.b.invalidate();
+                f24 f24Var = (f24) this.k3;
+                f24Var.o1.a();
+                f24Var.b.invalidate();
                 return;
         }
     }
@@ -259,7 +259,7 @@ public final class qx extends kf9 {
     public final void requestLayout() {
         switch (this.i3) {
             case 4:
-                if (!((g1f) this.k3).L) {
+                if (!((y4f) this.k3).L) {
                     super.requestLayout();
                     return;
                 }
@@ -278,15 +278,15 @@ public final class qx extends kf9 {
                 if (getVisibility() != i) {
                     for (int i2 = 0; i2 < getChildCount(); i2++) {
                         View childAt = getChildAt(i2);
-                        if (childAt instanceof sg5) {
-                            mg5 mg5Var = (mg5) this.k3;
-                            sg5 sg5Var = (sg5) childAt;
+                        if (childAt instanceof ug5) {
+                            og5 og5Var = (og5) this.k3;
+                            ug5 ug5Var = (ug5) childAt;
                             if (childAt.isAttachedToWindow() && i == 0) {
                                 z = true;
                             } else {
                                 z = false;
                             }
-                            mg5Var.A0(sg5Var, z);
+                            og5Var.A0(ug5Var, z);
                         }
                     }
                 }
@@ -298,21 +298,21 @@ public final class qx extends kf9 {
         }
     }
 
-    public qx(g1f g1fVar, Context context, d1f d1fVar) {
+    public qx(y4f y4fVar, Context context, v4f v4fVar) {
         super(context, null);
-        this.k3 = g1fVar;
-        this.j3 = d1fVar;
+        this.k3 = y4fVar;
+        this.j3 = v4fVar;
     }
 
-    public qx(e24 e24Var, Context context, wie wieVar) {
-        super(context, wieVar);
-        this.k3 = e24Var;
+    public qx(f24 f24Var, Context context, ule uleVar) {
+        super(context, uleVar);
+        this.k3 = f24Var;
         this.j3 = new Paint(1);
     }
 
-    public qx(mg5 mg5Var, LaunchActivity launchActivity) {
+    public qx(og5 og5Var, LaunchActivity launchActivity) {
         super(launchActivity, null);
-        this.k3 = mg5Var;
+        this.k3 = og5Var;
         this.j3 = new LongSparseIntArray();
     }
 

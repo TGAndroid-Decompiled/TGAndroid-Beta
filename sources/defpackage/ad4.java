@@ -1,10 +1,20 @@
 package defpackage;
+public final class ad4 {
+    public final byte a;
+    public final int b;
+    public final String c;
+    public final String d;
+    public final byte e;
 
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-public final class ad4 extends FrameLayout {
-    public TextView a;
-    public TextView b;
-    public ImageView c;
+    public ad4(int i, int i2, String str, String str2) {
+        this.a = (byte) 1;
+        this.b = i;
+        this.c = str;
+        this.d = str2;
+        this.e = i2;
+    }
+
+    public ad4(int i) {
+        this.a = i;
+    }
 }

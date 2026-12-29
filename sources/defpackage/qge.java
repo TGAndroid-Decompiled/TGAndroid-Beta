@@ -1,39 +1,26 @@
 package defpackage;
+public final class qge extends uge {
+    public int d;
 
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
-public class qge extends MetricAffectingSpan {
-    public final TextPaint a;
-    public final String b;
-
-    public qge(TextPaint textPaint, String str) {
-        this.a = textPaint;
-        this.b = str;
+    @Override
+    public final int a(che cheVar, wge wgeVar, pge pgeVar, int i, boolean z) {
+        return Math.max(0, this.a - pgeVar.a(wgeVar, i));
     }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        TextPaint textPaint2 = this.a;
-        if (textPaint2 != null) {
-            textPaint.setColor(textPaint2.getColor());
-            textPaint.setTypeface(textPaint2.getTypeface());
-            textPaint.setFlags(textPaint2.getFlags());
-            textPaint.setTextSize(textPaint2.getTextSize());
-            textPaint.baselineShift = textPaint2.baselineShift;
-            textPaint.bgColor = textPaint2.bgColor;
-        }
+    public final void b(int i, int i2) {
+        super.b(i, i2);
+        this.d = Math.max(this.d, i + i2);
     }
 
     @Override
-    public final void updateMeasureState(TextPaint textPaint) {
-        TextPaint textPaint2 = this.a;
-        if (textPaint2 != null) {
-            textPaint.setColor(textPaint2.getColor());
-            textPaint.setTypeface(textPaint2.getTypeface());
-            textPaint.setFlags(textPaint2.getFlags());
-            textPaint.setTextSize(textPaint2.getTextSize());
-            textPaint.baselineShift = textPaint2.baselineShift;
-            textPaint.bgColor = textPaint2.bgColor;
-        }
+    public final void c() {
+        super.c();
+        this.d = Integer.MIN_VALUE;
+    }
+
+    @Override
+    public final int d(boolean z) {
+        return Math.max(super.d(z), this.d);
     }
 }

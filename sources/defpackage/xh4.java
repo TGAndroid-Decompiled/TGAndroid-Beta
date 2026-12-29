@@ -1,22 +1,21 @@
 package defpackage;
-public final class xh4 extends vy2 {
-    public yh4 a;
-    public Object b;
-    public Object c;
-    public ji4 d;
-    public Object e;
-    public final yh4 f;
-    public int h;
+public final class xh4 extends xy2 {
+    public zh4 a;
+    public fh4 b;
+    public boolean c;
+    public Object d;
+    public final zh4 e;
+    public int f;
 
-    public xh4(yh4 yh4Var, vy2 vy2Var) {
-        super(vy2Var);
-        this.f = yh4Var;
+    public xh4(zh4 zh4Var, xy2 xy2Var) {
+        super(xy2Var);
+        this.e = zh4Var;
     }
 
     @Override
     public final Object invokeSuspend(Object obj) {
-        this.e = obj;
-        this.h |= Integer.MIN_VALUE;
-        return this.f.b(null, this);
+        this.d = obj;
+        this.f |= Integer.MIN_VALUE;
+        return this.e.a(null, this);
     }
 }

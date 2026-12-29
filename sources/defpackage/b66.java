@@ -1,4 +1,10 @@
 package defpackage;
-public interface b66 {
-    void a(String str);
+public final class b66 {
+    public final String a;
+    public final float b;
+
+    public b66(String str, float f) {
+        this.a = str;
+        this.b = f;
+    }
 }

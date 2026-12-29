@@ -1,4 +1,4 @@
 package defpackage;
-public interface ux4 extends lx4 {
-    int getArity();
+public interface ux4 {
+    o41 a(v41 v41Var);
 }

@@ -1,33 +1,17 @@
 package defpackage;
-public final class aia {
-    public final gia a;
-    public final dt b;
+public final class aia implements gr4 {
+    public final vy8 a;
 
-    public aia(gia giaVar, dt dtVar) {
-        this.a = giaVar;
-        this.b = dtVar;
+    public aia(vy8 vy8Var) {
+        this.a = vy8Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof aia) {
-                aia aiaVar = (aia) obj;
-                if (!this.a.equals(aiaVar.a) || !this.b.equals(aiaVar.b)) {
-                    return false;
-                }
-                return true;
-            }
-            return false;
+    @Override
+    public final Object c(Object obj, wy2 wy2Var) {
+        Object a = this.a.e.a(wy2Var, obj);
+        if (a == sz2.a) {
+            return a;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        int hashCode = this.a.hashCode();
-        return this.b.hashCode() + ((hashCode + (p84.SESSION_START.hashCode() * 31)) * 31);
-    }
-
-    public final String toString() {
-        return "SessionEvent(eventType=" + p84.SESSION_START + ", sessionData=" + this.a + ", applicationInfo=" + this.b + ')';
+        return a8f.a;
     }
 }

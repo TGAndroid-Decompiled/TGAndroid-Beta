@@ -1,9 +1,9 @@
 package defpackage;
 
 import android.os.Looper;
-public final class jt extends vzh {
+public final class jt extends l3i {
     public static volatile jt b;
-    public final rf3 a = new rf3();
+    public final sf3 a = new sf3();
 
     public static jt a() {
         if (b != null) {
@@ -18,14 +18,14 @@ public final class jt extends vzh {
     }
 
     public final void b(Runnable runnable) {
-        rf3 rf3Var = this.a;
-        if (rf3Var.c == null) {
-            synchronized (rf3Var.a) {
-                if (rf3Var.c == null) {
-                    rf3Var.c = rf3.a(Looper.getMainLooper());
+        sf3 sf3Var = this.a;
+        if (sf3Var.c == null) {
+            synchronized (sf3Var.a) {
+                if (sf3Var.c == null) {
+                    sf3Var.c = sf3.a(Looper.getMainLooper());
                 }
             }
         }
-        rf3Var.c.post(runnable);
+        sf3Var.c.post(runnable);
     }
 }

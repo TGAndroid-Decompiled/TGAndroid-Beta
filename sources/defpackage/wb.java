@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.content.Context;
-public final class wb extends j3b {
+public final class wb extends c5b {
     public final byte r;
 
     public wb(Context context, byte b) {
@@ -14,77 +14,77 @@ public final class wb extends j3b {
         switch (this.r) {
             case 0:
                 super.a();
-                i3b i3bVar = this.a;
-                i3bVar.q = true;
-                i3bVar.J = false;
-                i3bVar.K = true;
-                i3bVar.H = true;
-                i3bVar.c();
+                b5b b5bVar = this.a;
+                b5bVar.q = true;
+                b5bVar.J = false;
+                b5bVar.K = true;
+                b5bVar.H = true;
+                b5bVar.c();
                 return;
             case 1:
                 super.a();
-                i3b i3bVar2 = this.a;
-                i3bVar2.q = true;
-                i3bVar2.J = false;
-                i3bVar2.K = true;
-                i3bVar2.H = true;
-                i3bVar2.c();
+                b5b b5bVar2 = this.a;
+                b5bVar2.q = true;
+                b5bVar2.J = false;
+                b5bVar2.K = true;
+                b5bVar2.H = true;
+                b5bVar2.c();
                 return;
             case 2:
-                i3b i3bVar3 = this.a;
-                i3bVar3.q = true;
-                i3bVar3.J = false;
-                i3bVar3.H = true;
-                i3bVar3.I = true;
-                i3bVar3.k = nm.M(-14.0f);
-                i3b i3bVar4 = this.a;
-                i3bVar4.x = (short) 2000;
-                i3bVar4.y = (short) 3000;
-                i3bVar4.r = (byte) 16;
-                i3bVar4.G = false;
-                i3bVar4.N = 28;
-                i3bVar4.P = aje.vk;
-                i3bVar4.c();
+                b5b b5bVar3 = this.a;
+                b5bVar3.q = true;
+                b5bVar3.J = false;
+                b5bVar3.H = true;
+                b5bVar3.I = true;
+                b5bVar3.k = nm.M(-14.0f);
+                b5b b5bVar4 = this.a;
+                b5bVar4.x = (short) 2000;
+                b5bVar4.y = (short) 3000;
+                b5bVar4.r = (byte) 16;
+                b5bVar4.G = false;
+                b5bVar4.N = 28;
+                b5bVar4.P = yle.vk;
+                b5bVar4.c();
                 return;
             case 3:
-                i3b i3bVar5 = new i3b(50);
-                this.a = i3bVar5;
-                i3bVar5.N = 100;
-                i3bVar5.L = false;
-                i3bVar5.G = false;
-                i3bVar5.J = true;
-                i3bVar5.H = true;
-                i3bVar5.I = false;
-                i3bVar5.r = (byte) 4;
-                i3bVar5.w = 0.98f;
-                i3bVar5.v = 0.98f;
-                i3bVar5.u = 0.98f;
-                i3bVar5.c();
+                b5b b5bVar5 = new b5b(50);
+                this.a = b5bVar5;
+                b5bVar5.N = 100;
+                b5bVar5.L = false;
+                b5bVar5.G = false;
+                b5bVar5.J = true;
+                b5bVar5.H = true;
+                b5bVar5.I = false;
+                b5bVar5.r = (byte) 4;
+                b5bVar5.w = 0.98f;
+                b5bVar5.v = 0.98f;
+                b5bVar5.u = 0.98f;
+                b5bVar5.c();
                 return;
             case 4:
-                i3b i3bVar6 = this.a;
-                i3bVar6.q = true;
-                i3bVar6.J = false;
-                i3bVar6.H = true;
-                i3bVar6.I = true;
-                i3bVar6.k = nm.M(-14.0f);
-                i3b i3bVar7 = this.a;
-                i3bVar7.x = (short) 2000;
-                i3bVar7.y = (short) 3000;
-                i3bVar7.r = (byte) 16;
-                i3bVar7.G = false;
-                i3bVar7.N = 28;
-                i3bVar7.P = aje.vk;
-                i3bVar7.c();
+                b5b b5bVar6 = this.a;
+                b5bVar6.q = true;
+                b5bVar6.J = false;
+                b5bVar6.H = true;
+                b5bVar6.I = true;
+                b5bVar6.k = nm.M(-14.0f);
+                b5b b5bVar7 = this.a;
+                b5bVar7.x = (short) 2000;
+                b5bVar7.y = (short) 3000;
+                b5bVar7.r = (byte) 16;
+                b5bVar7.G = false;
+                b5bVar7.N = 28;
+                b5bVar7.P = yle.vk;
+                b5bVar7.c();
                 return;
             default:
                 super.a();
-                i3b i3bVar8 = this.a;
-                i3bVar8.q = true;
-                i3bVar8.J = false;
-                i3bVar8.K = true;
-                i3bVar8.H = true;
-                i3bVar8.c();
+                b5b b5bVar8 = this.a;
+                b5bVar8.q = true;
+                b5bVar8.J = false;
+                b5bVar8.K = true;
+                b5bVar8.H = true;
+                b5bVar8.c();
                 return;
         }
     }

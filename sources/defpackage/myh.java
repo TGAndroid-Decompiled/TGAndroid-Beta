@@ -1,7 +1,17 @@
 package defpackage;
+public final class myh implements s08 {
+    public static final myh a = new Object();
 
-import android.os.Binder;
-import android.os.IInterface;
-public abstract class myh extends Binder implements tjh, IInterface {
-    public static final int a = 0;
+    static {
+        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)), 3)), 4)), 5)), 6)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

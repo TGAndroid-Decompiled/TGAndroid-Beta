@@ -1,17 +1,22 @@
 package defpackage;
-public final class mvh implements mz7 {
-    public static final mvh a = new Object();
-
-    static {
-        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)), 3)));
+public abstract class mvh {
+    public static float a(float f, float f2, float f3) {
+        if (f < f2) {
+            return f2;
+        }
+        if (f > f3) {
+            return f3;
+        }
+        return f;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
+    public static int b(int i, int i2, int i3) {
+        if (i < i2) {
+            return i2;
         }
-        throw new ClassCastException();
+        if (i > i3) {
+            return i3;
+        }
+        return i;
     }
 }

@@ -1,34 +1,34 @@
 package defpackage;
+public final class my5 {
+    public final int a;
+    public final int b;
 
-import android.content.Intent;
-import android.content.IntentSender;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class my5 implements Parcelable {
-    public static final Parcelable.Creator<my5> CREATOR = new x41((byte) 23);
-    public final IntentSender a;
-    public final Intent b;
-    public final int c;
-    public final int d;
-
-    public my5(IntentSender intentSender, Intent intent, int i, int i2) {
-        this.a = intentSender;
-        this.b = intent;
-        this.c = i;
-        this.d = i2;
+    public my5(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override
-    public final int describeContents() {
-        return 0;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && my5.class == obj.getClass()) {
+            my5 my5Var = (my5) obj;
+            if (this.a == my5Var.a && this.b == my5Var.b) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        parcel.writeParcelable(this.a, i);
-        parcel.writeParcelable(this.b, i);
-        parcel.writeInt(this.c);
-        parcel.writeInt(this.d);
+    public final int hashCode() {
+        return (this.a * 31) + this.b;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("IntSize(");
+        sb.append(this.a);
+        sb.append(", ");
+        return mob.k(sb, this.b, ")");
     }
 }

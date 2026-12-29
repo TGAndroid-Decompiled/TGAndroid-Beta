@@ -1,60 +1,26 @@
 package defpackage;
-public final class r6i extends vgi {
-    private static final r6i zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzh;
 
-    static {
-        ?? vgiVar = new vgi();
-        zzb = vgiVar;
-        vgi.e(r6i.class, vgiVar);
-    }
+import android.content.Context;
+import java.util.ArrayList;
+public final class r6i implements j6i {
+    public final ArrayList a;
 
-    public static p6i l() {
-        return (p6i) zzb.j();
-    }
-
-    public static void m(r6i r6iVar, int i) {
-        r6iVar.zzd |= 2;
-        r6iVar.zzf = i;
-    }
-
-    public static void n(r6i r6iVar, int i) {
-        r6iVar.zzd |= 4;
-        r6iVar.zzg = i;
-    }
-
-    public static void o(r6i r6iVar, int i) {
-        r6iVar.zzd |= 8;
-        r6iVar.zzh = i;
-    }
-
-    public static void p(r6i r6iVar, int i) {
-        r6iVar.zze = i - 1;
-        r6iVar.zzd |= 1;
+    public r6i(Context context, e6i e6iVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        e6iVar.getClass();
+        arrayList.add(new o7i(context, e6iVar));
     }
 
     @Override
-    public final Object h(int i, vgi vgiVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new ugi(zzb);
-                }
-                return new vgi();
-            }
-            return new sii(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002\u0004င\u0003", new Object[]{"zzd", "zze", g8h.w, "zzf", "zzg", "zzh"});
+    public final void a(ul9 ul9Var) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((j6i) obj).a(ul9Var);
         }
-        return (byte) 1;
     }
 }

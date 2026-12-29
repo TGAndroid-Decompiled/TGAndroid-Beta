@@ -1,12 +1,28 @@
 package defpackage;
+public final class v17 extends m37 {
+    public final String a;
+    public final u17 b;
 
-import android.widget.TextView;
-public final class v17 extends t17 {
-    public final int A;
-    public final z17 B;
-    public final TextView z;
+    public v17(String str, u17 u17Var) {
+        this.a = str;
+        this.b = u17Var;
+    }
 
-    public v17(defpackage.z17 r4, android.view.View r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.v17.<init>(z17, android.view.View):void");
+    @Override
+    public final void f(int i) {
+        u17 u17Var;
+        String str = this.a;
+        if (str != null && (u17Var = this.b) != null) {
+            u17Var.q(i, str);
+        }
+    }
+
+    @Override
+    public final void i(int i) {
+        u17 u17Var;
+        String str = this.a;
+        if (str != null && (u17Var = this.b) != null) {
+            u17Var.r(i, str);
+        }
     }
 }

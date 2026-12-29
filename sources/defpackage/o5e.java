@@ -5,23 +5,28 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class o5e extends TLMethod {
-    public int msg_id;
-    public p5c peer;
+    public boolean exclude_featured;
+    private int flags;
+    public long hash;
+    public String q;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ved.TLdeserialize(inputSerializedData, i, z);
+        return ved.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "payments.getGiveawayInfo";
+        return "messages.searchStickerSets";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-198994907);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.msg_id);
+        outputSerializedData.writeInt32(896555914);
+        int flag = TLObject.setFlag(this.flags, 1, this.exclude_featured);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeString(this.q);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

@@ -1,40 +1,74 @@
 package defpackage;
+
+import java.util.List;
+import java.util.Map;
 public abstract class zqg {
-    public static final Object a(ch3[] ch3VarArr, dob dobVar) {
-        if (ch3VarArr.length == 0) {
-            return c64.a;
+    public static final String a(String str) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < str.length(); i++) {
+            char charAt = str.charAt(i);
+            if (Character.isUpperCase(charAt)) {
+                sb.append("_");
+            }
+            sb.append(Character.toLowerCase(charAt));
         }
-        xe0 xe0Var = new xe0(ch3VarArr);
-        lc1 lc1Var = new lc1(1, dph.a(dobVar));
-        lc1Var.s();
-        int length = ch3VarArr.length;
-        ve0[] ve0VarArr = new ve0[length];
-        for (int i = 0; i < length; i++) {
-            ch3 ch3Var = ch3VarArr[i];
-            ch3Var.start();
-            ve0 ve0Var = new ve0(xe0Var, lc1Var);
-            ve0Var.f = tph.c(ch3Var, true, ve0Var);
-            ve0VarArr[i] = ve0Var;
-        }
-        we0 we0Var = new we0(ve0VarArr);
-        for (int i2 = 0; i2 < length; i2++) {
-            ve0 ve0Var2 = ve0VarArr[i2];
-            ve0Var2.getClass();
-            ny.a.putObjectVolatile(ve0Var2, ve0.n, we0Var);
-        }
-        if (!(lc1Var.r() instanceof gv7)) {
-            we0Var.b();
+        return sb.toString();
+    }
+
+    public static final void b(StringBuilder sb, int i, String str, Object obj) {
+        if (obj instanceof List) {
+            for (Object obj2 : (List) obj) {
+                b(sb, i, str, obj2);
+            }
+        } else if (obj instanceof Map) {
+            for (Map.Entry entry : ((Map) obj).entrySet()) {
+                b(sb, i, str, entry);
+            }
         } else {
-            lc1Var.v(we0Var);
+            sb.append('\n');
+            int i2 = 0;
+            for (int i3 = 0; i3 < i; i3++) {
+                sb.append(' ');
+            }
+            sb.append(str);
+            if (obj instanceof String) {
+                sb.append(": \"");
+                noh nohVar = noh.c;
+                sb.append(nci.a(new noh(((String) obj).getBytes(buh.a))));
+                sb.append('\"');
+            } else if (obj instanceof noh) {
+                sb.append(": \"");
+                sb.append(nci.a((noh) obj));
+                sb.append('\"');
+            } else if (obj instanceof ith) {
+                sb.append(" {");
+                c((ith) obj, sb, i + 2);
+                sb.append("\n");
+                while (i2 < i) {
+                    sb.append(' ');
+                    i2++;
+                }
+                sb.append("}");
+            } else if (obj instanceof Map.Entry) {
+                sb.append(" {");
+                Map.Entry entry2 = (Map.Entry) obj;
+                int i4 = i + 2;
+                b(sb, i4, "key", entry2.getKey());
+                b(sb, i4, "value", entry2.getValue());
+                sb.append("\n");
+                while (i2 < i) {
+                    sb.append(' ');
+                    i2++;
+                }
+                sb.append("}");
+            } else {
+                sb.append(": ");
+                sb.append(obj.toString());
+            }
         }
-        return lc1Var.q();
     }
 
-    public static final java.lang.Object b(java.util.Collection r4, defpackage.vy2 r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zqg.b(java.util.Collection, vy2):java.lang.Object");
-    }
-
-    public static final java.lang.Object c(defpackage.h26[] r6, defpackage.vy2 r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zqg.c(h26[], vy2):java.lang.Object");
+    public static void c(defpackage.ith r13, java.lang.StringBuilder r14, int r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zqg.c(ith, java.lang.StringBuilder, int):void");
     }
 }

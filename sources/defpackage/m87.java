@@ -1,6 +1,11 @@
 package defpackage;
-public interface m87 {
-    void c(j87 j87Var, n87 n87Var);
 
-    void k(j87 j87Var, n87 n87Var);
+import android.graphics.Canvas;
+public final class m87 extends td0 {
+    @Override
+    public final void onDraw(Canvas canvas) {
+        if (this.T.getRealCount() > 1) {
+            super.onDraw(canvas);
+        }
+    }
 }

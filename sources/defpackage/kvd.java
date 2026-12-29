@@ -7,25 +7,23 @@ import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
 public final class kvd extends TLMethod {
-    public ArrayList<String> keys = new ArrayList<>();
-    public String lang_code;
-    public String lang_pack;
+    public m5c chatlist;
+    public ArrayList<g8c> peers;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserialize(inputSerializedData, i, z, new dpb((byte) 17));
+        return y1d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "langpack.getStrings";
+        return "chatlists.leaveChatlist";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-269862909);
-        outputSerializedData.writeString(this.lang_pack);
-        outputSerializedData.writeString(this.lang_code);
-        Vector.serializeString(outputSerializedData, this.keys);
+        outputSerializedData.writeInt32(1962598714);
+        this.chatlist.serializeToStream(outputSerializedData);
+        Vector.serialize(outputSerializedData, this.peers);
     }
 }

@@ -1,152 +1,240 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
 import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.RectF;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
 import android.view.View;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
 public final class fma extends FrameLayout {
-    public final View a;
-    public final hua b;
-    public final hua c;
-    public final cu8 d;
-    public boolean e;
-    public AnimatorSet f;
-    public final Paint h;
-    public final RectF n;
-    public final rma r;
+    public final TextView a;
+    public final TextView b;
+    public final ImageView c;
+    public boolean d;
+    public byte e;
 
-    public fma(rma rmaVar, Context context) {
+    public fma(Context context) {
         super(context);
-        this.r = rmaVar;
-        this.h = new Paint(1);
-        this.n = new RectF();
-        View view = new View(context);
-        this.a = view;
-        int M = nm.M(18.0f);
-        int i = aje.I5;
-        int i2 = rma.S2;
-        Drawable Z = aje.Z(M, aje.u0(i, rmaVar.K0));
-        yje M2 = cke.M(i);
-        wie wieVar = rmaVar.K0;
-        view.setBackground(Z);
-        cke.j(view, Z, M2, null, wieVar);
-        addView(view, nqh.d(-1, 36.0f, 51, 14.0f, 0.0f, 14.0f, 0.0f));
-        cu8 cu8Var = new cu8((byte) 9, context, this);
-        this.d = cu8Var;
-        addView(cu8Var, nqh.d(-1, 36.0f, 51, 14.0f, 0.0f, 14.0f, 0.0f));
-        hua huaVar = new hua(context);
-        this.c = huaVar;
-        int i3 = aje.Wg;
-        cke.W(huaVar, i3, rmaVar.K0);
-        huaVar.setTextSize(13);
-        huaVar.setLeftDrawable(2131232411);
-        huaVar.l(ki6.M0(2131742820, null), false);
-        huaVar.setGravity(17);
-        addView(huaVar, nqh.d(-1, -1.0f, 51, 14.0f, 0.0f, 0.0f, 0.0f));
-        huaVar.setOnClickListener(new View.OnClickListener(this) {
-            public final fma b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view2) {
-                byte b = r2;
-                fma fmaVar = this.b;
-                switch (b) {
-                    case 0:
-                        fmaVar.a(0);
-                        return;
-                    default:
-                        fmaVar.a(1);
-                        return;
-                }
-            }
-        });
-        hua huaVar2 = new hua(context);
-        this.b = huaVar2;
-        cke.W(huaVar2, i3, rmaVar.K0);
-        huaVar2.setTextSize(13);
-        huaVar2.setLeftDrawable(2131232412);
-        huaVar2.l(ki6.M0(2131742819, null), false);
-        huaVar2.setGravity(17);
-        addView(huaVar2, nqh.d(-1, -1.0f, 51, 0.0f, 0.0f, 14.0f, 0.0f));
-        huaVar2.setOnClickListener(new View.OnClickListener(this) {
-            public final fma b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view2) {
-                byte b = r2;
-                fma fmaVar = this.b;
-                switch (b) {
-                    case 0:
-                        fmaVar.a(0);
-                        return;
-                    default:
-                        fmaVar.a(1);
-                        return;
-                }
-            }
-        });
+        int i;
+        int i2;
+        float f;
+        float f2;
+        int i3;
+        int i4;
+        float f3;
+        float f4;
+        int i5;
+        TextView textView = new TextView(context);
+        this.a = textView;
+        ane.X(textView, yle.A6, null);
+        textView.setTextSize(1, 16.0f);
+        if (fj6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        textView.setGravity(i);
+        textView.setLines(1);
+        textView.setMaxLines(1);
+        textView.setSingleLine(true);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        boolean z = fj6.a0;
+        if (z) {
+            f = 16.0f;
+            i2 = 5;
+        } else {
+            i2 = 3;
+            f = 71.0f;
+        }
+        if (z) {
+            f2 = 71.0f;
+        } else {
+            f2 = 16.0f;
+        }
+        addView(textView, euh.d(-2, -2.0f, i2, f, 10.0f, f2, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        ane.X(textView2, yle.t6, null);
+        nu8.x(textView2, 1, 13.0f, 1, 1);
+        textView2.setSingleLine(true);
+        if (fj6.a0) {
+            i3 = 5;
+        } else {
+            i3 = 3;
+        }
+        textView2.setGravity(i3);
+        boolean z2 = fj6.a0;
+        if (z2) {
+            f3 = 16.0f;
+            i4 = 5;
+        } else {
+            i4 = 3;
+            f3 = 71.0f;
+        }
+        if (z2) {
+            f4 = 71.0f;
+        } else {
+            f4 = 16.0f;
+        }
+        addView(textView2, euh.d(-2, -2.0f, i4, f3, 33.0f, f4, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        ane.s(imageView, yle.g6, null, PorterDuff.Mode.MULTIPLY);
+        if (fj6.a0) {
+            i5 = 5;
+        } else {
+            i5 = 3;
+        }
+        addView(imageView, euh.d(48, 48.0f, i5, 10.0f, 8.0f, 10.0f, 0.0f));
     }
 
-    public final void a(int i) {
-        float measuredWidth;
-        if (this.e == i) {
-            return;
-        }
-        this.e = i;
-        AnimatorSet animatorSet = this.f;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-        }
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        this.f = animatorSet2;
-        boolean z = this.e;
-        cu8 cu8Var = this.d;
-        if (!z) {
-            measuredWidth = 0.0f;
+    public final void a(CharSequence charSequence, String[] strArr, boolean z, boolean z2) {
+        TextView textView = this.a;
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView.getLayoutParams();
+        TextView textView2 = this.b;
+        if (z) {
+            textView2.setText(charSequence);
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+            for (int i = 0; i < strArr.length; i++) {
+                if (i != 0) {
+                    spannableStringBuilder.append((CharSequence) " > ");
+                    Drawable mutate = getContext().getResources().getDrawable(2131232728).mutate();
+                    mutate.setBounds(0, 0, mutate.getIntrinsicWidth(), mutate.getIntrinsicHeight());
+                    ane.x(this, mutate, yle.A6, null, PorterDuff.Mode.MULTIPLY);
+                    spannableStringBuilder.setSpan(new ema(mutate), spannableStringBuilder.length() - 2, spannableStringBuilder.length() - 1, 33);
+                }
+                spannableStringBuilder.append((CharSequence) strArr[i]);
+            }
+            textView.setText(spannableStringBuilder);
+            textView2.setVisibility(0);
+            layoutParams.topMargin = nm.M(10.0f);
         } else {
-            measuredWidth = cu8Var.getMeasuredWidth();
+            textView.setText(charSequence);
+            if (strArr != null) {
+                SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
+                for (int i2 = 0; i2 < strArr.length; i2++) {
+                    if (i2 != 0) {
+                        spannableStringBuilder2.append((CharSequence) " > ");
+                        Drawable mutate2 = getContext().getResources().getDrawable(2131232728).mutate();
+                        mutate2.setBounds(0, 0, mutate2.getIntrinsicWidth(), mutate2.getIntrinsicHeight());
+                        ane.x(this, mutate2, yle.t6, null, PorterDuff.Mode.MULTIPLY);
+                        spannableStringBuilder2.setSpan(new ema(mutate2), spannableStringBuilder2.length() - 2, spannableStringBuilder2.length() - 1, 33);
+                    }
+                    spannableStringBuilder2.append((CharSequence) strArr[i2]);
+                }
+                textView2.setText(spannableStringBuilder2);
+                textView2.setVisibility(0);
+                layoutParams.topMargin = nm.M(10.0f);
+            } else {
+                layoutParams.topMargin = nm.M(21.0f);
+                textView2.setVisibility(8);
+            }
         }
-        animatorSet2.playTogether(ObjectAnimator.ofFloat(cu8Var, View.TRANSLATION_X, measuredWidth));
-        this.f.setDuration(180L);
-        this.f.setInterpolator(h63.g);
-        this.f.addListener(new kw8(this, (byte) 24));
-        this.f.start();
-        this.r.R0();
+        int M = nm.M(16.0f);
+        layoutParams.rightMargin = M;
+        layoutParams.leftMargin = M;
+        FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) textView2.getLayoutParams();
+        int M2 = nm.M(16.0f);
+        layoutParams2.rightMargin = M2;
+        layoutParams2.leftMargin = M2;
+        this.c.setVisibility(8);
+        this.d = z2;
+        setWillNotDraw(!z2);
+        this.e = (byte) 16;
+    }
+
+    public final void b(CharSequence charSequence, String[] strArr, int i, boolean z) {
+        float f;
+        float f2;
+        float f3;
+        TextView textView = this.a;
+        textView.setText(charSequence);
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView.getLayoutParams();
+        float f4 = 71.0f;
+        if (fj6.a0) {
+            f = 16.0f;
+        } else {
+            f = 71.0f;
+        }
+        layoutParams.leftMargin = nm.M(f);
+        if (fj6.a0) {
+            f2 = 71.0f;
+        } else {
+            f2 = 16.0f;
+        }
+        layoutParams.rightMargin = nm.M(f2);
+        TextView textView2 = this.b;
+        if (strArr != null) {
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+            for (int i2 = 0; i2 < strArr.length; i2++) {
+                if (i2 != 0) {
+                    spannableStringBuilder.append((CharSequence) " > ");
+                    Drawable mutate = getContext().getResources().getDrawable(2131232728).mutate();
+                    mutate.setBounds(0, 0, mutate.getIntrinsicWidth(), mutate.getIntrinsicHeight());
+                    ane.x(this, mutate, yle.t6, null, PorterDuff.Mode.MULTIPLY);
+                    spannableStringBuilder.setSpan(new ema(mutate), spannableStringBuilder.length() - 2, spannableStringBuilder.length() - 1, 33);
+                }
+                spannableStringBuilder.append((CharSequence) strArr[i2]);
+            }
+            textView2.setText(spannableStringBuilder);
+            textView2.setVisibility(0);
+            layoutParams.topMargin = nm.M(10.0f);
+            FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) textView2.getLayoutParams();
+            if (fj6.a0) {
+                f3 = 16.0f;
+            } else {
+                f3 = 71.0f;
+            }
+            layoutParams2.leftMargin = nm.M(f3);
+            if (!fj6.a0) {
+                f4 = 16.0f;
+            }
+            layoutParams2.rightMargin = nm.M(f4);
+        } else {
+            layoutParams.topMargin = nm.M(21.0f);
+            textView2.setVisibility(8);
+        }
+        ImageView imageView = this.c;
+        if (i != 0) {
+            imageView.setImageResource(i);
+            imageView.setVisibility(0);
+        } else {
+            imageView.setVisibility(8);
+        }
+        this.e = (byte) 69;
+        this.d = z;
+        setWillNotDraw(!z);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        if (this.d) {
+            if (fj6.a0) {
+                M = 0.0f;
+            } else {
+                M = nm.M(this.e);
+            }
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (fj6.a0) {
+                i = nm.M(this.e);
+            } else {
+                i = 0;
+            }
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, yle.h0);
+        }
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        float f;
-        int size = (View.MeasureSpec.getSize(i) - nm.M(28.0f)) / 2;
-        ((FrameLayout.LayoutParams) this.c.getLayoutParams()).width = size;
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.b.getLayoutParams();
-        layoutParams.width = size;
-        layoutParams.leftMargin = nm.M(14.0f) + size;
-        cu8 cu8Var = this.d;
-        FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) cu8Var.getLayoutParams();
-        layoutParams2.width = size;
-        AnimatorSet animatorSet = this.f;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-        }
-        if (!this.e) {
-            f = 0.0f;
-        } else {
-            f = layoutParams2.width;
-        }
-        cu8Var.setTranslationX(f);
-        super.onMeasure(i, i2);
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(64.0f) + (this.d ? 1 : 0), 1073741824));
     }
 }

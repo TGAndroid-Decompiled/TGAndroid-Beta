@@ -1,5 +1,5 @@
 package defpackage;
-public final class hb0 extends o13 {
+public final class hb0 extends p13 {
     public final Double a;
     public final int b;
     public final boolean c;
@@ -20,11 +20,11 @@ public final class hb0 extends o13 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof o13) {
-            o13 o13Var = (o13) obj;
+        if (obj instanceof p13) {
+            p13 p13Var = (p13) obj;
             Double d = this.a;
-            if (d != null ? d.equals(((hb0) o13Var).a) : ((hb0) o13Var).a == null) {
-                hb0 hb0Var = (hb0) o13Var;
+            if (d != null ? d.equals(((hb0) p13Var).a) : ((hb0) p13Var).a == null) {
+                hb0 hb0Var = (hb0) p13Var;
                 if (this.b == hb0Var.b && this.c == hb0Var.c && this.d == hb0Var.d && this.e == hb0Var.e && this.f == hb0Var.f) {
                     return true;
                 }
@@ -65,6 +65,6 @@ public final class hb0 extends o13 {
         sb.append(", ramUsed=");
         sb.append(this.e);
         sb.append(", diskUsed=");
-        return ss6.r(sb, this.f, "}");
+        return zt6.r(sb, this.f, "}");
     }
 }

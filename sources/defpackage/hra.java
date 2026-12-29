@@ -1,50 +1,78 @@
 package defpackage;
 
-import android.util.Log;
-public final class hra extends dob implements mx4 {
-    public boolean a;
-    public fr4 b;
-    public Throwable c;
-    public final mra d;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class hra implements p5a, er6 {
+    public final jra a;
 
-    public hra(mra mraVar, uy2 uy2Var) {
-        super(3, uy2Var);
-        this.d = mraVar;
+    public hra(jra jraVar) {
+        this.a = jraVar;
     }
 
     @Override
-    public final Object a(Object obj, Object obj2, Object obj3) {
-        hra hraVar = new hra(this.d, (uy2) obj3);
-        hraVar.b = (fr4) obj;
-        hraVar.c = (Throwable) obj2;
-        return hraVar.invokeSuspend(j4f.a);
+    public final sp6 X0() {
+        return null;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        boolean z = this.a;
-        if (z) {
-            if (z) {
-                gwh.b(obj);
-            } else {
-                vce.b("call to 'resume' before 'invoke' with coroutine");
-                return null;
-            }
-        } else {
-            gwh.b(obj);
-            fr4 fr4Var = this.b;
-            Throwable th = this.c;
-            yha a = this.d.b.a(null);
-            uha uhaVar = new uha(a, null, null);
-            Log.d("FirebaseSessions", "Init session datastore failed with exception message: " + th.getMessage() + ". Emit fallback session " + a.a);
-            this.b = null;
-            this.a = true;
-            Object c = fr4Var.c(uhaVar, this);
-            qz2 qz2Var = qz2.a;
-            if (c == qz2Var) {
-                return qz2Var;
+    public final boolean b(fr6 fr6Var, boolean z) {
+        int intValue = ((Integer) fr6Var.getTag()).intValue();
+        jra jraVar = this.a;
+        TLObject E = jraVar.E(intValue);
+        if (E instanceof TLRPC.ChannelParticipant) {
+            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) E;
+            TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = new TLRPC.TL_chatChannelParticipant();
+            tL_chatChannelParticipant.channelParticipant = channelParticipant;
+            tL_chatChannelParticipant.user_id = dc7.G1(channelParticipant.peer);
+            tL_chatChannelParticipant.inviter_id = channelParticipant.inviter_id;
+            tL_chatChannelParticipant.date = channelParticipant.date;
+            return jraVar.s.s1.h(tL_chatChannelParticipant, true, !z, fr6Var);
+        }
+        return false;
+    }
+
+    @Override
+    public final void q(int i) {
+        jra jraVar = this.a;
+        jraVar.f();
+        if (i == 1) {
+            int i2 = jraVar.r - 1;
+            jraVar.r = i2;
+            if (i2 == 0) {
+                int i3 = 0;
+                while (true) {
+                    nsa nsaVar = jraVar.s;
+                    lra[] lraVarArr = nsaVar.b0;
+                    if (i3 < lraVarArr.length) {
+                        lra lraVar = lraVarArr[i3];
+                        if (lraVar.y == 7) {
+                            if (jraVar.h == 0) {
+                                lraVar.r.e(false, true);
+                            } else {
+                                nsaVar.j(lraVar.h, 0, null);
+                            }
+                        }
+                        i3++;
+                    } else {
+                        return;
+                    }
+                }
             }
         }
-        return j4f.a;
+    }
+
+    @Override
+    public final boolean q1(int i) {
+        return true;
+    }
+
+    @Override
+    public final sp6 t0() {
+        return null;
+    }
+
+    @Override
+    public final void H1(ArrayList arrayList) {
     }
 }

@@ -1,193 +1,70 @@
 package defpackage;
 
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.text.TextPaint;
+import java.util.ArrayList;
 import java.util.Locale;
-import org.json.JSONObject;
-public abstract class wyf {
-    public static final int[] a = {aje.la, aje.Pc, aje.Yd, aje.Rc, aje.Hd};
-    public static final int[] b = {aje.lb, aje.Qc, aje.dc, aje.Sc, aje.Nb};
-    public static final int[] c = {aje.ob, aje.pb, aje.qb};
+import org.telegram.tgnet.TLObject;
+public final class wyf extends TLObject {
+    public static final int i = 0;
+    public String a;
+    public icc b;
+    public ArrayList c;
+    public int d;
+    public String e;
+    public boolean f;
 
-    public static String a(wie wieVar, boolean z) {
-        boolean o;
-        int[] iArr;
-        int i;
-        Object obj;
-        String str = "light";
-        if (wieVar != null) {
-            o = wieVar.a();
-        } else {
-            o = aje.I.o();
-        }
-        if (z) {
-            iArr = b;
-        } else {
-            iArr = a;
-        }
-        try {
-            int b2 = b(wieVar, z);
-            if (o) {
-                i = -16777216;
-            } else {
-                i = -1;
-            }
-            int s = aje.s(i, b2);
-            int u0 = aje.u0(iArr[1], wieVar);
-            int u02 = aje.u0(iArr[2], wieVar);
-            int u03 = aje.u0(iArr[3], wieVar);
-            int u04 = aje.u0(iArr[4], wieVar);
-            int u05 = aje.u0(aje.xi, wieVar);
-            int u06 = aje.u0(aje.Bi, wieVar);
-            int s2 = aje.s(s, aje.q1(0.1f, u04));
-            JSONObject jSONObject = new JSONObject();
-            jSONObject.put("bg_color", c(s, s));
-            jSONObject.put("text_color", c(u0, s));
-            jSONObject.put("hint_color", c(u02, s));
-            jSONObject.put("link_color", c(u03, s));
-            jSONObject.put("button_color", c(u05, s));
-            jSONObject.put("button_text_color", c(u06, u05));
-            jSONObject.put("secondary_bg_color", c(s2, s));
-            jSONObject.put("accent_text_color", c(u04, s));
-            jSONObject.put("subtitle_text_color", c(u02, s));
-            jSONObject.put("destructive_text_color", c(aje.u0(aje.j7, wieVar), s));
-            jSONObject.put("section_bg_color", c(s, s));
-            jSONObject.put("section_header_text_color", c(u04, s));
-            jSONObject.put("section_separator_color", c(aje.q1(0.12f, u0), s));
-            jSONObject.put("header_bg_color", c(s2, s));
-            jSONObject.put("bottom_bar_bg_color", c(s2, s));
-            JSONObject jSONObject2 = new JSONObject();
-            jSONObject2.put("text", c(u04, s));
-            JSONObject jSONObject3 = new JSONObject();
-            if (!o) {
-                obj = "light";
-            } else {
-                obj = "dark";
-            }
-            jSONObject3.put("colorScheme", obj);
-            jSONObject3.put("params", jSONObject);
-            jSONObject3.put("button", jSONObject2);
-            jSONObject3.put("text", f());
-            return jSONObject3.toString();
-        } catch (Exception e) {
-            tg4.g(e, true);
-            StringBuilder sb = new StringBuilder("{\"colorScheme\":\"");
-            if (o) {
-                str = "dark";
-            }
-            return h50.k(sb, str, "\"}");
-        }
+    public static wyf a(double d, double d2, long j, int i2, int i3, int i4, int i5) {
+        ?? tLObject = new TLObject();
+        ?? tLObject2 = new TLObject();
+        tLObject.b = tLObject2;
+        x6c x6cVar = new x6c((byte) 0);
+        tLObject2.geo_point = x6cVar;
+        tLObject2.access_hash = j;
+        x6cVar.lat = d;
+        x6cVar._long = d2;
+        tLObject2.w = i2;
+        tLObject2.h = i3;
+        tLObject2.zoom = i4;
+        tLObject2.scale = i5;
+        tLObject.e = "image/png";
+        tLObject.a = String.format(Locale.US, "maps_%.6f_%.6f_%d_%d_%d_%d.png", Double.valueOf(d), Double.valueOf(d2), Integer.valueOf(i2), Integer.valueOf(i3), Integer.valueOf(i4), Integer.valueOf(i5));
+        tLObject.c = new ArrayList();
+        return tLObject;
     }
 
-    public static int b(wie wieVar, boolean z) {
-        int i;
-        int i2;
-        int i3;
-        if (z) {
-            i = b[0];
-        } else {
-            i = a[0];
-        }
-        int u0 = aje.u0(i, wieVar);
-        if (z) {
-            int[] iArr = c;
-            int i4 = iArr[0];
-            if (wieVar != null) {
-                i2 = wieVar.j(i4);
-            } else {
-                i2 = aje.dm.get(i4);
-            }
-            if (i2 != 0) {
-                int red = Color.red(u0);
-                int green = Color.green(u0);
-                int blue = Color.blue(u0);
-                int i5 = 1;
-                for (int i6 : iArr) {
-                    if (wieVar != null) {
-                        i3 = wieVar.j(i6);
-                    } else {
-                        i3 = aje.dm.get(i6);
-                    }
-                    if (i3 != 0) {
-                        int red2 = Color.red(i3) + red;
-                        int green2 = Color.green(i3) + green;
-                        i5++;
-                        blue = Color.blue(i3) + blue;
-                        green = green2;
-                        red = red2;
-                    }
-                }
-                return Color.argb(Color.alpha(u0), red / i5, green / i5, blue / i5);
-            }
-        }
-        return u0;
+    public static wyf b(k3c k3cVar, int i2, int i3, int i4, int i5) {
+        return a(k3cVar.lat, k3cVar._long, k3cVar.access_hash, i2, i3, i4, i5);
     }
 
-    public static String c(int i, int i2) {
-        int s = aje.s(i2, i);
-        return String.format(Locale.US, "#%02x%02x%02x", Integer.valueOf(Color.red(s)), Integer.valueOf(Color.green(s)), Integer.valueOf(Color.blue(s)));
-    }
-
-    public static String d(boolean z) {
-        String str;
-        StringBuilder sb = new StringBuilder("{\"colorScheme\":\"");
-        if (z) {
-            str = "dark";
+    public static wyf c(z4d z4dVar) {
+        if (z4dVar instanceof a5d) {
+            ?? tLObject = new TLObject();
+            a5d a5dVar = (a5d) z4dVar;
+            ?? tLObject2 = new TLObject();
+            tLObject.b = tLObject2;
+            String str = z4dVar.url;
+            tLObject.a = str;
+            tLObject2.url = str;
+            tLObject2.access_hash = a5dVar.access_hash;
+            tLObject.d = a5dVar.size;
+            tLObject.e = a5dVar.mime_type;
+            tLObject.c = a5dVar.attributes;
+            return tLObject;
+        } else if (z4dVar instanceof b5d) {
+            ?? tLObject3 = new TLObject();
+            b5d b5dVar = (b5d) z4dVar;
+            ?? tLObject4 = new TLObject();
+            tLObject3.b = tLObject4;
+            String str2 = z4dVar.url;
+            tLObject3.a = str2;
+            tLObject4.url = str2;
+            tLObject4.access_hash = b5dVar.access_hash;
+            tLObject3.d = b5dVar.size;
+            tLObject3.e = b5dVar.mime_type;
+            tLObject3.c = b5dVar.attributes;
+            tLObject3.f = true;
+            return tLObject3;
         } else {
-            str = "light";
+            return null;
         }
-        return h50.k(sb, str, "\"}");
-    }
-
-    public static int e(wie wieVar, boolean z) {
-        int i;
-        int[] iArr;
-        int[] iArr2;
-        int i2;
-        int i3 = 0;
-        if (wieVar == null ? aje.I.o() : wieVar.a()) {
-            i = 1;
-        } else {
-            i = 0;
-        }
-        if (z) {
-            iArr = b;
-        } else {
-            iArr = a;
-        }
-        for (int i4 : iArr) {
-            i = (i * 31) + aje.u0(i4, wieVar);
-        }
-        if (z) {
-            for (int i5 : c) {
-                int i6 = i * 31;
-                if (wieVar != null) {
-                    i2 = wieVar.j(i5);
-                } else {
-                    i2 = aje.dm.get(i5);
-                }
-                i = i6 + i2;
-            }
-        }
-        int u0 = (((aje.u0(aje.j7, wieVar) + ((aje.u0(aje.Bi, wieVar) + ((aje.u0(aje.xi, wieVar) + (i * 31)) * 31)) * 31)) * 31) + fna.S0) * 31;
-        TextPaint textPaint = aje.i2;
-        if (textPaint != null) {
-            i3 = Float.floatToIntBits(textPaint.getTextSize());
-        }
-        return ku9.k0() + ((u0 + i3) * 31);
-    }
-
-    public static JSONObject f() {
-        JSONObject jSONObject = new JSONObject();
-        jSONObject.put("fontSize", fna.S0);
-        TextPaint textPaint = aje.i2;
-        if (textPaint != null && textPaint.getTextSize() > 0.0f) {
-            Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
-            jSONObject.put("lineHeight", Math.round(Math.max(1.0f, Math.min(3.0f, ((fontMetrics.descent - fontMetrics.ascent) + fontMetrics.leading) / textPaint.getTextSize())) * 100.0f) / 100.0d);
-        }
-        int round = Math.round(ku9.k0() / nm.p);
-        jSONObject.put("padding", "8px " + round + "px");
-        return jSONObject;
     }
 }

@@ -1,52 +1,38 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public abstract class hfc extends TLObject {
-    public int channel_post;
-    public int date;
-    public int flags;
-    public cic from_id;
-    public String from_name;
-    public boolean imported;
-    public String post_author;
-    public String psa_type;
-    public int saved_date;
-    public cic saved_from_id;
-    public int saved_from_msg_id;
-    public String saved_from_name;
-    public cic saved_from_peer;
-    public boolean saved_out;
+public final class hfc extends aec {
+    public String transaction_id;
 
-    public static hfc TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tL_messageFwdHeader_layer68;
-        switch (i) {
-            case -947462709:
-                tL_messageFwdHeader_layer68 = new TLRPC.TL_messageFwdHeader_layer68();
-                break;
-            case -332168592:
-                tL_messageFwdHeader_layer68 = new TLRPC.TL_messageFwdHeader_layer112();
-                break;
-            case -85986132:
-                tL_messageFwdHeader_layer68 = new TLRPC.TL_messageFwdHeader_layer72();
-                break;
-            case 893020267:
-                tL_messageFwdHeader_layer68 = new TLRPC.TL_messageFwdHeader_layer118();
-                break;
-            case 1313731771:
-                tL_messageFwdHeader_layer68 = new TLObject();
-                break;
-            case 1436466797:
-                tL_messageFwdHeader_layer68 = new TLRPC.TL_messageFwdHeader_layer96();
-                break;
-            case 1601666510:
-                tL_messageFwdHeader_layer68 = new TLObject();
-                break;
-            default:
-                tL_messageFwdHeader_layer68 = null;
-                break;
+    @Override
+    public final String getName() {
+        return "messageActionGiftTon";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.currency = inputSerializedData.readString(z);
+        this.amount = inputSerializedData.readInt64(z);
+        this.cryptoCurrency = inputSerializedData.readString(z);
+        this.cryptoAmount = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.transaction_id = inputSerializedData.readString(z);
         }
-        return (hfc) TLObject.TLdeserialize("MessageFwdHeader", tL_messageFwdHeader_layer68, inputSerializedData, i, z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1465661799);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeString(this.currency);
+        outputSerializedData.writeInt64(this.amount);
+        outputSerializedData.writeString(this.cryptoCurrency);
+        outputSerializedData.writeInt64(this.cryptoAmount);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.transaction_id);
+        }
     }
 }

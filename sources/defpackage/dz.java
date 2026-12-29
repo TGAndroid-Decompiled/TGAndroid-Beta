@@ -11,19 +11,19 @@ import android.os.Trace;
 import android.view.Surface;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
-public final class dz implements et6 {
+public final class dz implements lu6 {
     public final MediaCodec a;
     public final gz b;
-    public final gt6 c;
-    public final dp6 d;
+    public final nu6 c;
+    public final yp6 d;
     public boolean e;
     public byte f = 0;
 
-    public dz(MediaCodec mediaCodec, HandlerThread handlerThread, gt6 gt6Var, dp6 dp6Var) {
+    public dz(MediaCodec mediaCodec, HandlerThread handlerThread, nu6 nu6Var, yp6 yp6Var) {
         this.a = mediaCodec;
         this.b = new gz(handlerThread);
-        this.c = gt6Var;
-        this.d = dp6Var;
+        this.c = nu6Var;
+        this.d = yp6Var;
     }
 
     public static String a(int i, String str) {
@@ -42,7 +42,7 @@ public final class dz implements et6 {
 
     public final void b(MediaFormat mediaFormat, Surface surface, MediaCrypto mediaCrypto, int i) {
         boolean z;
-        dp6 dp6Var;
+        yp6 yp6Var;
         gz gzVar = this.b;
         HandlerThread handlerThread = gzVar.b;
         if (gzVar.c == null) {
@@ -50,7 +50,7 @@ public final class dz implements et6 {
         } else {
             z = false;
         }
-        evh.q(z);
+        wyh.q(z);
         handlerThread.start();
         Handler handler = new Handler(handlerThread.getLooper());
         MediaCodec mediaCodec = this.a;
@@ -63,15 +63,15 @@ public final class dz implements et6 {
         Trace.beginSection("startCodec");
         mediaCodec.start();
         Trace.endSection();
-        if (Build.VERSION.SDK_INT >= 35 && (dp6Var = this.d) != null) {
-            dp6Var.a(mediaCodec);
+        if (Build.VERSION.SDK_INT >= 35 && (yp6Var = this.d) != null) {
+            yp6Var.a(mediaCodec);
         }
         this.f = (byte) 1;
     }
 
     @Override
-    public final void d(int i, d63 d63Var, long j, int i2) {
-        this.c.d(i, d63Var, j, i2);
+    public final void d(int i, e63 e63Var, long j, int i2) {
+        this.c.d(i, e63Var, j, i2);
     }
 
     @Override
@@ -92,7 +92,7 @@ public final class dz implements et6 {
         synchronized (gzVar.a) {
             gzVar.l++;
             Handler handler = gzVar.c;
-            String str = t7f.a;
+            String str = lbf.a;
             handler.post(new b1(gzVar, (byte) 29));
         }
         this.a.start();
@@ -127,10 +127,10 @@ public final class dz implements et6 {
     }
 
     @Override
-    public final boolean h(ae3 ae3Var) {
+    public final boolean h(be3 be3Var) {
         gz gzVar = this.b;
         synchronized (gzVar.a) {
-            gzVar.o = ae3Var;
+            gzVar.o = be3Var;
         }
         return true;
     }
@@ -217,12 +217,12 @@ public final class dz implements et6 {
     }
 
     @Override
-    public final void l(kme kmeVar) {
+    public final void l(ipe ipeVar) {
         gz gzVar = this.b;
         synchronized (gzVar.a) {
             gzVar.b();
             this.c.B0();
-            kmeVar.run();
+            ipeVar.run();
         }
     }
 
@@ -242,8 +242,8 @@ public final class dz implements et6 {
     }
 
     @Override
-    public final void p(vt6 vt6Var, Handler handler) {
-        this.a.setOnFrameRenderedListener(new az(this, vt6Var, (byte) 0), handler);
+    public final void p(cv6 cv6Var, Handler handler) {
+        this.a.setOnFrameRenderedListener(new az(this, cv6Var, (byte) 0), handler);
     }
 
     @Override

@@ -1,135 +1,31 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.VelocityTracker;
-import android.view.View;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class oy8 extends kf9 implements jeb {
-    public final ProfileActivity i3;
-    public VelocityTracker j3;
-    public final ProfileActivity k3;
+public final class oy8 implements d79 {
+    public final byte a = 1;
+    public final d79 b;
+    public final zd3 c;
 
-    public oy8(ProfileActivity profileActivity, Context context, wie wieVar) {
-        super(context, wieVar);
-        this.k3 = profileActivity;
-        this.i3 = profileActivity;
+    public oy8(zd3 zd3Var, d79 d79Var) {
+        this.c = zd3Var;
+        this.b = d79Var;
     }
 
     @Override
-    public final boolean M0(View view) {
-        if (view != this.k3.R) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean O0(View view, float f, float f2) {
-        return !(view instanceof s1);
-    }
-
-    @Override
-    public final void b(int[] iArr) {
-        a aVar;
-        aVar = ((e) this.i3).actionBar;
-        iArr[0] = aVar.getMeasuredHeight();
-        iArr[1] = getMeasuredHeight() - getPaddingBottom();
-    }
-
-    @Override
-    public final void invalidate() {
-        super.invalidate();
-        View view = this.k3.fragmentView;
-        if (view != null) {
-            view.invalidate();
+    public final Object mo6get() {
+        byte b = this.a;
+        zd3 zd3Var = this.c;
+        d79 d79Var = this.b;
+        switch (b) {
+            case 0:
+                return new ny8((Context) zd3Var.b, (acf) d79Var.mo6get());
+            default:
+                return new zj9((dt) d79Var.mo6get(), (jz2) zd3Var.b);
         }
     }
 
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        my8 my8Var = this.k3.R;
-        if (my8Var != null && my8Var.r0()) {
-            return false;
-        }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        RectF rectF = ProfileActivity.o7;
-        this.k3.g4();
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        VelocityTracker velocityTracker;
-        View m;
-        a aVar;
-        int i;
-        int k2;
-        int action = motionEvent.getAction();
-        ProfileActivity profileActivity = this.k3;
-        if (action == 0) {
-            VelocityTracker velocityTracker2 = this.j3;
-            if (velocityTracker2 == null) {
-                this.j3 = VelocityTracker.obtain();
-            } else {
-                velocityTracker2.clear();
-            }
-            this.j3.addMovement(motionEvent);
-        } else if (action == 2) {
-            VelocityTracker velocityTracker3 = this.j3;
-            if (velocityTracker3 != null) {
-                velocityTracker3.addMovement(motionEvent);
-                this.j3.computeCurrentVelocity(1000);
-                profileActivity.m2 = this.j3.getYVelocity(motionEvent.getPointerId(motionEvent.getActionIndex()));
-            }
-        } else if ((action == 1 || action == 3) && (velocityTracker = this.j3) != null) {
-            if (action == 1) {
-                velocityTracker.addMovement(motionEvent);
-                this.j3.computeCurrentVelocity(1000);
-                profileActivity.m2 = this.j3.getYVelocity(motionEvent.getPointerId(motionEvent.getActionIndex()));
-            }
-            this.j3.recycle();
-            this.j3 = null;
-        }
-        boolean onTouchEvent = super.onTouchEvent(motionEvent);
-        if (action == 2) {
-            int currentActionBarHeight = a.getCurrentActionBarHeight();
-            aVar = ((e) profileActivity).actionBar;
-            if (aVar.getOccupyStatusBar()) {
-                i = nm.m;
-            } else {
-                i = 0;
-            }
-            int i2 = currentActionBarHeight + i;
-            if (profileActivity.r2 && !profileActivity.M0) {
-                k2 = profileActivity.r2();
-            } else {
-                i2 = profileActivity.a.getMeasuredWidth();
-                k2 = profileActivity.k2();
-            }
-            if (profileActivity.T1 >= (k2 + i2) - 1.0f) {
-                profileActivity.x3(true);
-                onTouchEvent = false;
-            }
-        }
-        if ((action == 1 || action == 3) && (m = profileActivity.c.m(0)) != null) {
-            if (profileActivity.R1) {
-                profileActivity.R1 = false;
-                profileActivity.a.S0 = true;
-            }
-            profileActivity.X3(m, profileActivity.m2);
-        }
-        return onTouchEvent;
-    }
-
-    @Override
-    public final void x0(View view, View view2) {
+    public oy8(d79 d79Var, zd3 zd3Var) {
+        this.b = d79Var;
+        this.c = zd3Var;
     }
 }

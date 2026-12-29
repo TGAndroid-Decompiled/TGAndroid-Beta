@@ -1,33 +1,21 @@
 package defpackage;
+public final class cs4 implements ubf {
+    public final byte a = 0;
+    public final ox1 b;
+    public final lr5 c;
 
-import android.animation.ValueAnimator;
-public final class cs4 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final es4 b;
-
-    public cs4(es4 es4Var, byte b) {
-        this.a = b;
-        this.b = es4Var;
+    public cs4(ox1 ox1Var, lr5 lr5Var) {
+        this.b = ox1Var;
+        this.c = lr5Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        es4 es4Var = this.b;
-        switch (b) {
-            case 0:
-                es4Var.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                es4Var.invalidate();
-                return;
-            case 1:
-                es4Var.getClass();
-                es4Var.w = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
-                es4Var.invalidate();
-                return;
-            default:
-                es4Var.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                es4Var.invalidate();
-                return;
-        }
+    public final void a(java.lang.Object r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cs4.a(java.lang.Object):void");
+    }
+
+    public cs4(lr5 lr5Var, ox1 ox1Var) {
+        this.c = lr5Var;
+        this.b = ox1Var;
     }
 }

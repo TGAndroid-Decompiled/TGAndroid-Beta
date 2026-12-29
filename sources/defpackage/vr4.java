@@ -1,7 +1,7 @@
 package defpackage;
-public final class vr4 extends vy2 {
-    public ug9 a;
-    public tr4 b;
+public final class vr4 extends xy2 {
+    public mi9 a;
+    public ur4 b;
     public Object c;
     public int d;
 
@@ -9,6 +9,6 @@ public final class vr4 extends vy2 {
     public final Object invokeSuspend(Object obj) {
         this.c = obj;
         this.d |= Integer.MIN_VALUE;
-        return slh.b(null, this);
+        return lph.a(null, this);
     }
 }

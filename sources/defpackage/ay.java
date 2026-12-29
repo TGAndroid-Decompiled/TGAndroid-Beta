@@ -30,7 +30,7 @@ public final class ay implements zh0, uz0 {
     public boolean n;
     public boolean r;
     public boolean s;
-    public le8 w;
+    public dg8 w;
     public float x;
     public float y;
 
@@ -40,7 +40,7 @@ public final class ay implements zh0, uz0 {
         eVar.getResourceProvider();
         zx zxVar = new zx(this, eVar.getContext());
         this.c = zxVar;
-        new n46(zxVar, true, new mg2(this, (byte) 3));
+        new o46(zxVar, true, new ng2(this, (byte) 3));
     }
 
     public final void A() {
@@ -95,17 +95,17 @@ public final class ay implements zh0, uz0 {
         nz0Var.J = lVar;
         k kVar = lVar.y0[0];
         Bitmap bitmap = null;
-        if (kVar != null && fna.q0) {
+        if (kVar != null && apa.q0) {
             v0 = kVar.getActionBarColor();
         } else {
-            v0 = aje.v0(null, aje.yl, false);
+            v0 = yle.v0(null, yle.yl, false);
         }
         nz0Var.q = v0;
         k kVar2 = lVar.y0[0];
-        if (kVar2 != null && fna.q0) {
+        if (kVar2 != null && apa.q0) {
             v02 = kVar2.getBackgroundColor();
         } else {
-            v02 = aje.v0(null, aje.yl, false);
+            v02 = yle.v0(null, yle.yl, false);
         }
         nz0Var.r = v02;
         nz0Var.n = true;
@@ -127,7 +127,7 @@ public final class ay implements zh0, uz0 {
             nz0Var.h = nz0Var.c.getHeight();
         }
         nz0Var.i = y();
-        nz0Var.D = aje.I.o();
+        nz0Var.D = yle.I.o();
         return nz0Var;
     }
 
@@ -152,9 +152,9 @@ public final class ay implements zh0, uz0 {
         int v = v();
         fv fvVar = this.O.l0;
         if (fvVar != null) {
-            v = ro2.f(fvVar.e0, v, fvVar.y);
+            v = so2.f(fvVar.e0, v, fvVar.y);
         }
-        return ro2.f(min, i, v);
+        return so2.f(min, i, v);
     }
 
     @Override
@@ -168,14 +168,14 @@ public final class ay implements zh0, uz0 {
             min = (1.0f - this.M) * Math.min(this.x, 1.0f - this.y);
         }
         if (this.J && min > 0.25f) {
-            if (!fna.q0) {
-                f = aje.v0(null, aje.yl, false);
+            if (!apa.q0) {
+                f = yle.v0(null, yle.yl, false);
             } else {
                 l lVar = this.O;
                 if (lVar.y0[0].getVisibility() == 0) {
                     f2 = 1.0f - (lVar.y0[0].getTranslationX() / lVar.y0[0].getWidth());
                 }
-                f = ro2.f(1.0f - f2, lVar.y0[0].getActionBarColor(), lVar.y0[1].getActionBarColor());
+                f = so2.f(1.0f - f2, lVar.y0[0].getActionBarColor(), lVar.y0[1].getActionBarColor());
             }
             if (nm.B(f) >= 0.721f) {
                 return true;
@@ -193,8 +193,8 @@ public final class ay implements zh0, uz0 {
     }
 
     @Override
-    public final defpackage.u41 i() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ay.i():u41");
+    public final defpackage.v41 i() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ay.i():v41");
     }
 
     @Override
@@ -219,7 +219,7 @@ public final class ay implements zh0, uz0 {
 
     @Override
     public final void m(Runnable runnable) {
-        this.w = (le8) runnable;
+        this.w = (dg8) runnable;
     }
 
     public final void n(boolean z, b1 b1Var) {
@@ -238,7 +238,7 @@ public final class ay implements zh0, uz0 {
         this.I = ofFloat;
         ofFloat.addUpdateListener(new xx(this, (byte) 2));
         this.I.addListener(new yx(this, z, b1Var, (byte) 0));
-        this.I.setInterpolator(h63.h);
+        this.I.setInterpolator(i63.h);
         this.I.setDuration(250L);
         this.I.start();
     }
@@ -252,7 +252,7 @@ public final class ay implements zh0, uz0 {
         this.H = ofFloat;
         ofFloat.addUpdateListener(new xx(this, (byte) 1));
         this.H.addListener(new g0(this, (byte) 14));
-        this.H.setInterpolator(h63.h);
+        this.H.setInterpolator(i63.h);
         this.H.setDuration(320L);
         this.H.start();
     }
@@ -290,12 +290,12 @@ public final class ay implements zh0, uz0 {
 
     public final void q(e eVar) {
         yv1 yv1Var;
-        rs1 rs1Var;
+        ts1 ts1Var;
         this.r = false;
         this.b = eVar;
         eVar.getResourceProvider();
-        if ((eVar instanceof yv1) && (rs1Var = (yv1Var = (yv1) eVar).e0) != null) {
-            rs1Var.W();
+        if ((eVar instanceof yv1) && (ts1Var = (yv1Var = (yv1) eVar).e0) != null) {
+            ts1Var.X();
             yv1Var.e0.R0(true, false, true);
         }
         iz0 iz0Var = this.e;
@@ -305,7 +305,7 @@ public final class ay implements zh0, uz0 {
                 try {
                     iz0Var.show();
                 } catch (Exception e) {
-                    tg4.g(e, true);
+                    ug4.g(e, true);
                 }
             }
         } else {
@@ -390,9 +390,9 @@ public final class ay implements zh0, uz0 {
         if (this.e == null) {
             nm.F2(this.c);
         }
-        le8 le8Var = this.w;
-        if (le8Var != null) {
-            le8Var.run();
+        dg8 dg8Var = this.w;
+        if (dg8Var != null) {
+            dg8Var.run();
             this.w = null;
         }
         l.g1.remove(lVar);
@@ -427,7 +427,7 @@ public final class ay implements zh0, uz0 {
         iz0 iz0Var2 = this.e;
         boolean z = false;
         if (iz0Var2 != null) {
-            int e = iz0Var2.a.e(aje.v0(null, aje.U6, false));
+            int e = iz0Var2.a.e(yle.v0(null, yle.U6, false));
             iz0Var2.d.setColor(e);
             iz0Var2.c.invalidate();
             nm.t3(iz0Var2, e, true, null);
@@ -439,7 +439,7 @@ public final class ay implements zh0, uz0 {
             return;
         }
         LaunchActivity.N1.H(true, true, true);
-        if (nm.B(e(aje.v0(null, aje.U6, false))) >= 0.721f) {
+        if (nm.B(e(yle.v0(null, yle.U6, false))) >= 0.721f) {
             z = true;
         }
         nm.o3(zxVar, z);
@@ -447,8 +447,8 @@ public final class ay implements zh0, uz0 {
 
     public final int v() {
         float translationX;
-        if (!fna.q0) {
-            return aje.v0(null, aje.Bl, false);
+        if (!apa.q0) {
+            return yle.v0(null, yle.Bl, false);
         }
         l lVar = this.O;
         if (lVar.y0[0].getVisibility() != 0) {
@@ -456,7 +456,7 @@ public final class ay implements zh0, uz0 {
         } else {
             translationX = 1.0f - (lVar.y0[0].getTranslationX() / lVar.y0[0].getWidth());
         }
-        return ro2.f(1.0f - translationX, lVar.y0[0].getBackgroundColor(), lVar.y0[1].getBackgroundColor());
+        return so2.f(1.0f - translationX, lVar.y0[0].getBackgroundColor(), lVar.y0[1].getBackgroundColor());
     }
 
     @Override
@@ -473,7 +473,7 @@ public final class ay implements zh0, uz0 {
         } else {
             height = view.getHeight();
         }
-        return g59.f(20.0f, y(), M + height);
+        return y69.f(20.0f, y(), M + height);
     }
 
     public final int y() {

@@ -1,43 +1,58 @@
 package defpackage;
-public abstract class rt4 implements axe {
-    public final axe a;
+public abstract class rt4 extends dqe {
+    public final dqe e;
 
-    public rt4(axe axeVar) {
-        this.a = axeVar;
+    public rt4(dqe dqeVar) {
+        this.e = dqeVar;
     }
 
     @Override
-    public void a(long j, int i, int i2, int i3, zwe zweVar) {
-        this.a.a(j, i, i2, i3, zweVar);
+    public final int a(boolean z) {
+        return this.e.a(z);
     }
 
     @Override
-    public void b(z68 z68Var, int i, int i2) {
-        this.a.b(z68Var, i, i2);
+    public int b(Object obj) {
+        return this.e.b(obj);
     }
 
     @Override
-    public int c(z83 z83Var, int i, boolean z) {
-        return this.a.c(z83Var, i, z);
+    public final int c(boolean z) {
+        return this.e.c(z);
     }
 
     @Override
-    public final void d(long j) {
-        this.a.d(j);
+    public int e(int i, int i2, boolean z) {
+        return this.e.e(i, i2, z);
     }
 
     @Override
-    public void e(int i, z68 z68Var) {
-        this.a.e(i, z68Var);
+    public aqe f(int i, aqe aqeVar, boolean z) {
+        return this.e.f(i, aqeVar, z);
     }
 
     @Override
-    public int f(z83 z83Var, int i, boolean z) {
-        return this.a.f(z83Var, i, z);
+    public final int h() {
+        return this.e.h();
     }
 
     @Override
-    public void g(dt4 dt4Var) {
-        this.a.g(dt4Var);
+    public int k(int i, int i2, boolean z) {
+        return this.e.k(i, i2, z);
+    }
+
+    @Override
+    public Object l(int i) {
+        return this.e.l(i);
+    }
+
+    @Override
+    public cqe m(int i, cqe cqeVar, long j) {
+        return this.e.m(i, cqeVar, j);
+    }
+
+    @Override
+    public final int o() {
+        return this.e.o();
     }
 }

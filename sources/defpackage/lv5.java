@@ -1,15 +1,37 @@
 package defpackage;
-public final class lv5 extends xu5 {
-    public jz7 a;
-    public boolean b;
 
-    @Override
-    public final xu5 a(Object obj) {
-        c(1, obj);
-        return this;
+import java.util.Collection;
+import java.util.Map;
+public final class lv5 extends av5 {
+    public final gv5 b;
+
+    public lv5(gv5 gv5Var) {
+        this.b = gv5Var;
     }
 
-    public final void c(int r8, java.lang.Object r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lv5.c(int, java.lang.Object):void");
+    @Override
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            Collection collection = (Collection) this.b.a().get(key);
+            if (collection != null && collection.contains(value)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final s8f iterator() {
+        gv5 gv5Var = this.b;
+        gv5Var.getClass();
+        return new kv5(gv5Var);
+    }
+
+    @Override
+    public final int size() {
+        return this.b.f;
     }
 }

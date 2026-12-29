@@ -1,21 +1,44 @@
 package defpackage;
+public final class auh extends a8h {
+    private static final auh zzb;
+    private int zzd;
+    private y8h zze = kgh.e;
+    private String zzf = "";
+    private boolean zzg;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class auh extends c4 {
-    public static final Parcelable.Creator<auh> CREATOR = new sjh((byte) 5);
-    public int a;
-    public boolean b;
+    static {
+        auh auhVar = new auh();
+        zzb = auhVar;
+        a8h.k(auh.class, auhVar);
+    }
+
+    public static void n(auh auhVar, boolean z) {
+        auhVar.zzd |= 2;
+        auhVar.zzg = z;
+    }
+
+    public static auh o() {
+        return zzb;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = wwh.r(parcel, 20293);
-        int i2 = this.a;
-        wwh.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        boolean z = this.b;
-        wwh.q(parcel, 3, 4);
-        parcel.writeInt(z ? 1 : 0);
-        wwh.s(parcel, r);
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new c6h(zzb);
+                }
+                return new auh();
+            }
+            return new qgh(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001\u001b\u0002ဈ\u0000\u0003ဇ\u0001", new Object[]{"zzd", "zze", qth.class, "zzf", "zzg"});
+        }
+        return (byte) 1;
     }
 }

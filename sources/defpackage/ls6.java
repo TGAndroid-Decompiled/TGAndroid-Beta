@@ -1,12 +1,11 @@
 package defpackage;
 
-import android.graphics.Matrix;
-public interface ls6 extends e55 {
-    Matrix a();
+import java.util.ArrayList;
+public final class ls6 {
+    public ArrayList a = new ArrayList();
+    public int b;
 
-    float[] b(long j);
-
-    int c();
-
-    vua e(int i, int i2);
+    public ls6(java.lang.String r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ls6.<init>(java.lang.String):void");
+    }
 }

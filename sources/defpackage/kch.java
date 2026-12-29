@@ -1,12 +1,36 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
-public final class kch {
-    public static final kch c = new kch();
-    public final ConcurrentHashMap b = new ConcurrentHashMap();
-    public final i75 a = new i75((byte) 2);
+import java.util.Iterator;
+public final class kch extends oah {
+    public final transient wch s;
+    public final transient qch w;
 
-    public final defpackage.cdh a(java.lang.Class r39) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kch.a(java.lang.Class):cdh");
+    public kch(wch wchVar, qch qchVar) {
+        super((byte) 5);
+        this.s = wchVar;
+        this.w = qchVar;
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        if (this.s.get(obj) != null) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return this.w.listIterator(0);
+    }
+
+    @Override
+    public final int p(Object[] objArr) {
+        return this.w.p(objArr);
+    }
+
+    @Override
+    public final int size() {
+        return this.s.h;
     }
 }

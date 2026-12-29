@@ -1,25 +1,31 @@
 package defpackage;
+public final class my9 implements Runnable {
+    public final byte a;
+    public final py9 b;
 
-import org.telegram.messenger.voip.Instance;
-public final class my9 implements Instance.OnStateUpdatedListener {
-    public final ny9 a;
-
-    public my9(ny9 ny9Var) {
-        this.a = ny9Var;
+    public my9(py9 py9Var, byte b) {
+        this.a = b;
+        this.b = py9Var;
     }
 
     @Override
-    public final void onStateUpdated(int i, boolean z) {
-        tg4.b("[LivePlayer] connectionState = " + i);
-        ny9 ny9Var = this.a;
-        boolean z2 = true;
-        if (i != 3 && i != 1 && i != 2) {
-            z2 = false;
+    public final void run() {
+        byte b = this.a;
+        py9 py9Var = this.b;
+        switch (b) {
+            case 0:
+                py9Var.c();
+                return;
+            default:
+                py9Var.a.animate().scaleX(1.0f).scaleY(1.0f).setInterpolator(i63.h).setDuration(280L).start();
+                py9Var.c = System.currentTimeMillis();
+                py9Var.invalidate();
+                try {
+                    py9Var.performHapticFeedback(3);
+                } catch (Exception unused) {
+                }
+                nm.i3(py9Var.h, 59500L);
+                return;
         }
-        if (ny9Var.J == z2) {
-            return;
-        }
-        ny9Var.J = z2;
-        nm.h3(new qg6(ny9Var, (byte) 3));
     }
 }

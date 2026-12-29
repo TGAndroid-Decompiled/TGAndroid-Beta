@@ -7,7 +7,7 @@ import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.messenger.MediaController;
 import org.telegram.messenger.Utilities;
-public final class i40 extends jf9 {
+public final class i40 extends bh9 {
     public final Activity c;
     public ArrayList d = new ArrayList();
     public String e;
@@ -21,8 +21,8 @@ public final class i40 extends jf9 {
     }
 
     @Override
-    public final boolean D(kg9 kg9Var) {
-        if (this.n.n2 && kg9Var.b() == 0) {
+    public final boolean D(ci9 ci9Var) {
+        if (this.n.n2 && ci9Var.b() == 0) {
             return false;
         }
         return true;
@@ -39,10 +39,10 @@ public final class i40 extends jf9 {
             f();
             return;
         }
-        is3 is3Var = Utilities.g;
+        js3 js3Var = Utilities.g;
         g40 g40Var = new g40(this, str, (byte) 0);
         this.f = g40Var;
-        is3Var.c(g40Var, 300L);
+        js3Var.c(g40Var, 300L);
     }
 
     @Override
@@ -112,7 +112,7 @@ public final class i40 extends jf9 {
                                 return;
                         }
                     }
-                }).setDuration(420L).setInterpolator(h63.h).start();
+                }).setDuration(420L).setInterpolator(i63.h).start();
             } else {
                 r30Var.animate().translationY(nm.q.y).setUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
                     public final i40 b;
@@ -134,17 +134,17 @@ public final class i40 extends jf9 {
                                 return;
                         }
                     }
-                }).setDuration(420L).setInterpolator(h63.h).withEndAction(new qz(this, (byte) 7)).start();
+                }).setDuration(420L).setInterpolator(i63.h).withEndAction(new qz(this, (byte) 7)).start();
             }
         }
         int size = j40Var.p2.size();
         m30 m30Var = j40Var.w1;
         if (size > 1) {
-            cke.h(aje.Aj, j40Var.K0, m30Var);
+            ane.h(yle.Aj, j40Var.K0, m30Var);
             view.setVisibility(0);
             r30Var.setPadding(0, r30Var.getPaddingTop(), 0, nm.M(231.0f));
         } else {
-            cke.h(aje.Aj, j40Var.K0, m30Var);
+            ane.h(yle.Aj, j40Var.K0, m30Var);
             view.setVisibility(0);
             r30Var.setPadding(0, r30Var.getPaddingTop(), 0, 0);
         }
@@ -153,22 +153,22 @@ public final class i40 extends jf9 {
     }
 
     @Override
-    public final void t(defpackage.kg9 r10, int r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.i40.t(kg9, int):void");
+    public final void t(defpackage.ci9 r10, int r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.i40.t(ci9, int):void");
     }
 
     @Override
-    public final kg9 x(ViewGroup viewGroup, int i) {
+    public final ci9 x(ViewGroup viewGroup, int i) {
         Activity activity = this.c;
         int i2 = 1;
         if (i == 1) {
-            g82 g82Var = new g82(activity, (byte) 3);
-            g82Var.setTag(-33024);
-            return new kg9(g82Var);
+            h82 h82Var = new h82(activity, (byte) 3);
+            h82Var.setTag(-33024);
+            return new ci9(h82Var);
         }
         if (MediaController.x().G0 == null) {
             i2 = 0;
         }
-        return new kg9(new k40(i2, this.n.K0, activity));
+        return new ci9(new k40(i2, this.n.K0, activity));
     }
 }

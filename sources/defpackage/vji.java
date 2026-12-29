@@ -1,6 +1,6 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class vji extends oji implements Serializable, lfg {
-    public transient hr2 c;
+import java.util.HashMap;
+public abstract class vji {
+    public static final HashMap a = new HashMap();
 }

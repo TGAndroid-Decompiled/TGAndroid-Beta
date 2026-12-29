@@ -13,15 +13,15 @@ public final class vs0 extends at0 {
     public final void f() {
         boolean z;
         super.f();
-        zab zabVar = this.s.s;
-        if (zabVar != null) {
-            qdb qdbVar = this.e;
-            if (qdbVar != null && qdbVar.C) {
+        scb scbVar = this.s.s;
+        if (scbVar != null) {
+            jfb jfbVar = this.e;
+            if (jfbVar != null && jfbVar.C) {
                 z = true;
             } else {
                 z = false;
             }
-            zabVar.e(z, true);
+            scbVar.e(z, true);
         }
     }
 }

@@ -32,10 +32,10 @@ public final class qw1 implements ValueAnimator.AnimatorUpdateListener {
             case 0:
                 float f5 = ChatActivityEnterView.s9;
                 float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                chatActivityEnterView.I7 = rh4.z(1.0f, f4, floatValue, f4);
-                chatActivityEnterView.J7 = rh4.z(1.0f, f3, floatValue, f3);
-                chatActivityEnterView.K7 = rh4.z(1.0f, f2, floatValue, f2);
-                chatActivityEnterView.L7 = rh4.z(1.0f, f, floatValue, f);
+                chatActivityEnterView.I7 = sh4.z(1.0f, f4, floatValue, f4);
+                chatActivityEnterView.J7 = sh4.z(1.0f, f3, floatValue, f3);
+                chatActivityEnterView.K7 = sh4.z(1.0f, f2, floatValue, f2);
+                chatActivityEnterView.L7 = sh4.z(1.0f, f, floatValue, f);
                 ChatActivityEnterView.RecordCircle recordCircle = chatActivityEnterView.F2;
                 if (recordCircle != null) {
                     recordCircle.invalidate();
@@ -49,10 +49,10 @@ public final class qw1 implements ValueAnimator.AnimatorUpdateListener {
             default:
                 float f6 = ChatActivityEnterView.s9;
                 float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float z = rh4.z(f3, f4, floatValue2, f4);
-                fga fgaVar = chatActivityEnterView.t0;
-                if (fgaVar != null) {
-                    fgaVar.setAlpha(((f - f2) * floatValue2) + f2);
+                float z = sh4.z(f3, f4, floatValue2, f4);
+                zha zhaVar = chatActivityEnterView.t0;
+                if (zhaVar != null) {
+                    zhaVar.setAlpha(((f - f2) * floatValue2) + f2);
                     chatActivityEnterView.t0.setTranslationX(z);
                 }
                 chatActivityEnterView.U0.setTranslationX(z);

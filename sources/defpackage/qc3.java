@@ -1,13 +1,8 @@
 package defpackage;
 public final class qc3 {
-    public final zn8 a;
-    public final long b;
-    public final long c;
-    public long d;
+    public final sc3 a;
 
-    public qc3(zn8 zn8Var, long j, long j2) {
-        this.a = zn8Var;
-        this.b = j;
-        this.c = j2;
+    public qc3(sc3 sc3Var, t20 t20Var) {
+        this.a = sc3Var;
     }
 }

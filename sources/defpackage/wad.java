@@ -1,24 +1,23 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
-public final class wad extends uad {
-    @Override
-    public final String getName() {
-        return "messages.chatsSlice";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.count = inputSerializedData.readInt32(z);
-        this.chats = Vector.deserialize(inputSerializedData, new wbe((byte) 13), z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1663561404);
-        outputSerializedData.writeInt32(this.count);
-        Vector.serialize(outputSerializedData, this.chats);
+import org.telegram.tgnet.TLObject;
+public abstract class wad extends TLObject {
+    public static wad a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -323604576) {
+            if (i != 2043617685) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.categories = new ArrayList<>();
+            tLObject2.selected = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (wad) TLObject.TLdeserialize("feed.InterestCategories", tLObject, inputSerializedData, i, z);
     }
 }

@@ -2,25 +2,24 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class nod extends TLMethod {
-    public String code;
+    public tzb settings;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+        return l8d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "auth.checkRecoveryPassword";
+        return "account.requestSimBind";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(221691769);
-        outputSerializedData.writeString(this.code);
+        outputSerializedData.writeInt32(-1882636409);
+        this.settings.serializeToStream(outputSerializedData);
     }
 }

@@ -1,46 +1,31 @@
 package defpackage;
 
-import java.io.EOFException;
-public final class es3 implements axe {
-    public final byte[] a = new byte[4096];
+import java.util.concurrent.Executor;
+public final class es3 implements Executor {
+    public static final es3 a;
+    public static final es3[] b;
 
-    @Override
-    public final void b(z68 z68Var, int i, int i2) {
-        z68Var.O(i);
+    static {
+        ?? r0 = new Enum("INSTANCE", 0);
+        a = r0;
+        b = new es3[]{r0};
+    }
+
+    public static es3 valueOf(String str) {
+        return (es3) Enum.valueOf(es3.class, str);
+    }
+
+    public static es3[] values() {
+        return (es3[]) b.clone();
     }
 
     @Override
-    public final int c(z83 z83Var, int i, boolean z) {
-        byte[] bArr = this.a;
-        int read = z83Var.read(bArr, 0, Math.min(bArr.length, i));
-        if (read == -1) {
-            if (z) {
-                return -1;
-            }
-            throw new EOFException();
-        }
-        return read;
+    public final void execute(Runnable runnable) {
+        runnable.run();
     }
 
     @Override
-    public final void e(int i, z68 z68Var) {
-        emb.f(this, z68Var, i);
-    }
-
-    @Override
-    public final int f(z83 z83Var, int i, boolean z) {
-        return c(z83Var, i, z);
-    }
-
-    @Override
-    public final void d(long j) {
-    }
-
-    @Override
-    public final void g(dt4 dt4Var) {
-    }
-
-    @Override
-    public final void a(long j, int i, int i2, int i3, zwe zweVar) {
+    public final String toString() {
+        return "DirectExecutor";
     }
 }

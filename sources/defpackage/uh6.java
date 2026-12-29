@@ -1,97 +1,124 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
 import android.graphics.Canvas;
 import android.graphics.ColorFilter;
-import android.graphics.ComposeShader;
+import android.graphics.CornerPathEffect;
 import android.graphics.LinearGradient;
 import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.Path;
-import android.graphics.PorterDuff;
 import android.graphics.Rect;
-import android.graphics.Shader;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 import android.os.SystemClock;
-public final class uh6 extends Drawable {
-    public final Bitmap a;
-    public final Paint b = new Paint(2);
+public class uh6 extends Drawable {
+    public Rect A;
+    public final float[] B;
+    public final RectF C;
+    public boolean D;
+    public int E;
+    public Paint F;
+    public LinearGradient G;
+    public Matrix H;
+    public int I;
+    public Paint J;
+    public LinearGradient K;
+    public Matrix L;
+    public final ule a;
+    public long b;
     public long c;
     public LinearGradient d;
-    public final Matrix e;
-    public float f;
-    public float g;
-    public final cg0 h;
+    public LinearGradient e;
+    public final Matrix f;
+    public final Matrix g;
+    public int h;
     public int i;
     public int j;
+    public int k;
+    public int l;
+    public int m;
+    public boolean n;
+    public Integer o;
+    public Integer p;
+    public Integer q;
+    public Integer r;
+    public int s;
+    public float t;
+    public float u;
+    public long v;
+    public final Paint w;
+    public final Paint x;
+    private Path y;
+    private Path z;
 
-    public uh6(cg0 cg0Var, String str, int i, int i2) {
-        Bitmap bitmap;
-        try {
-            Path b = mob.b(str);
-            bitmap = Bitmap.createBitmap(i, i2, Bitmap.Config.ARGB_8888);
-            Canvas canvas = new Canvas(bitmap);
-            canvas.scale(i / 512.0f, i2 / 512.0f);
-            Paint paint = new Paint();
-            paint.setColor(-1);
-            canvas.drawPath(b, paint);
-        } catch (Exception e) {
-            tg4.g(e, true);
-            bitmap = null;
+    public uh6() {
+        this.b = -1L;
+        this.c = -1L;
+        this.f = new Matrix();
+        this.g = new Matrix();
+        this.l = yle.b5;
+        this.m = yle.c5;
+        this.t = 1.0f;
+        this.u = 1.0f;
+        this.w = new Paint(1);
+        Paint paint = new Paint(1);
+        this.x = paint;
+        this.z = new Path();
+        this.B = new float[8];
+        this.C = new RectF();
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(nm.p > 2.0f ? 2.0f : 1.0f);
+    }
+
+    public final void a() {
+        if (!c() && !d()) {
+            this.c = SystemClock.elapsedRealtime();
         }
-        this.a = bitmap;
-        this.h = cg0Var;
-        this.e = new Matrix();
+    }
+
+    public void b(Canvas canvas, Path path) {
+        canvas.drawPath(path, this.w);
+        if (this.n) {
+            canvas.drawPath(path, this.x);
+        }
+    }
+
+    public final boolean c() {
+        if (this.c > 0 && ((float) (SystemClock.elapsedRealtime() - this.c)) >= 320.0f) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean d() {
+        if (this.c > 0 && ((float) (SystemClock.elapsedRealtime() - this.c)) < 320.0f) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Bitmap bitmap = this.a;
-        if (bitmap == null) {
-            return;
-        }
-        int i = aje.b5;
-        int i2 = aje.c5;
-        int v0 = aje.v0(null, i, false);
-        int v02 = aje.v0(null, i2, false);
-        int i3 = this.i;
-        Paint paint = this.b;
-        Matrix matrix = this.e;
-        if (i3 != v0 || this.j != v02) {
-            this.i = v0;
-            this.j = v02;
-            int y0 = nm.y0(v02, v0);
-            paint.setColor(v02);
-            float M = nm.M(500.0f);
-            this.g = M;
-            LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, M, 0.0f, new int[]{v02, y0, v02}, new float[]{0.0f, 0.18f, 0.36f}, Shader.TileMode.REPEAT);
-            this.d = linearGradient;
-            linearGradient.setLocalMatrix(matrix);
-            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-            paint.setShader(new ComposeShader(this.d, new BitmapShader(bitmap, tileMode, tileMode), PorterDuff.Mode.MULTIPLY));
-        }
-        Rect bounds = getBounds();
-        canvas.drawRect(bounds.left, bounds.top, bounds.right, bounds.bottom, paint);
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long abs = Math.abs(this.c - elapsedRealtime);
-        if (abs > 17) {
-            abs = 16;
-        }
-        this.c = elapsedRealtime;
-        this.f = ss6.d((float) abs, this.g, 1800.0f, this.f);
-        while (true) {
-            float f = this.f;
-            float f2 = this.g * 2.0f;
-            if (f >= f2) {
-                this.f = f - f2;
-            } else {
-                matrix.setTranslate(f, 0.0f);
-                this.d.setLocalMatrix(matrix);
-                this.h.invalidate();
-                return;
-            }
-        }
+    public final void draw(android.graphics.Canvas r34) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.uh6.draw(android.graphics.Canvas):void");
+    }
+
+    public final void e(RectF rectF) {
+        super.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+        this.A = null;
+    }
+
+    public final void f(int i, int i2) {
+        this.o = Integer.valueOf(i);
+        this.p = Integer.valueOf(i2);
+        this.n = false;
+    }
+
+    public final void g(int i, int i2, int i3, int i4) {
+        this.o = Integer.valueOf(i);
+        this.p = Integer.valueOf(i2);
+        this.n = true;
+        this.q = Integer.valueOf(i3);
+        this.r = Integer.valueOf(i4);
     }
 
     @Override
@@ -99,11 +126,91 @@ public final class uh6 extends Drawable {
         return -2;
     }
 
+    public final void h(float f) {
+        boolean z;
+        if (this.y != null) {
+            this.w.setPathEffect(new CornerPathEffect(f));
+            this.x.setPathEffect(new CornerPathEffect(f));
+            return;
+        }
+        float[] fArr = this.B;
+        if (fArr[0] == f && fArr[2] == f && fArr[4] == f && fArr[6] == f) {
+            z = false;
+        } else {
+            z = true;
+        }
+        fArr[1] = f;
+        fArr[0] = f;
+        fArr[3] = f;
+        fArr[2] = f;
+        fArr[5] = f;
+        fArr[4] = f;
+        fArr[7] = f;
+        fArr[6] = f;
+        if (this.A != null && z) {
+            this.z.rewind();
+            Rect rect = this.A;
+            RectF rectF = this.C;
+            rectF.set(rect);
+            this.z.addRoundRect(rectF, fArr, Path.Direction.CW);
+        }
+    }
+
+    public final void i(float[] fArr) {
+        if (fArr != null && fArr.length == 8) {
+            boolean z = false;
+            for (int i = 0; i < 8; i++) {
+                float[] fArr2 = this.B;
+                float f = fArr2[i];
+                float f2 = fArr[i];
+                if (f != f2) {
+                    fArr2[i] = f2;
+                    z = true;
+                }
+            }
+            if (this.A != null && z) {
+                this.z.rewind();
+                Rect rect = this.A;
+                RectF rectF = this.C;
+                rectF.set(rect);
+                this.z.addRoundRect(rectF, fArr, Path.Direction.CW);
+            }
+        }
+    }
+
+    public final void j(float f) {
+        h(nm.M(f));
+    }
+
+    public final void k() {
+        Path path = this.y;
+        if (path != null) {
+            RectF rectF = nm.P;
+            path.computeBounds(rectF, false);
+            e(rectF);
+        }
+    }
+
+    public final void l(Path path) {
+        this.y = path;
+    }
+
     @Override
     public final void setAlpha(int i) {
+        this.w.setAlpha(i);
+        this.x.setAlpha(i);
+        if (i > 0) {
+            invalidateSelf();
+        }
     }
 
     @Override
     public final void setColorFilter(ColorFilter colorFilter) {
+        this.w.setColorFilter(colorFilter);
+    }
+
+    public uh6(ule uleVar) {
+        this();
+        this.a = uleVar;
     }
 }

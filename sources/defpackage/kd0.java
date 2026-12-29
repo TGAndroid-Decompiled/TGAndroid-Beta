@@ -17,13 +17,13 @@ public final class kd0 implements ValueAnimator.AnimatorUpdateListener {
 
     @Override
     public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        mta mtaVar;
+        gva gvaVar;
         float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         qd0 qd0Var = this.d;
         qd0Var.Q = floatValue;
         float V1 = nm.V1(this.a, this.b, floatValue);
-        mtaVar = ((e) qd0Var).simpleActionBar;
-        mtaVar.setTitlesAlpha(qd0Var.Q);
+        gvaVar = ((e) qd0Var).simpleActionBar;
+        gvaVar.setTitlesAlpha(qd0Var.Q);
         if (qd0Var.J && !this.c) {
             qd0Var.x0(false, 1.0f - qd0Var.Q);
         }

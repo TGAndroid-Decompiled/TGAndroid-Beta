@@ -1,73 +1,42 @@
 package defpackage;
 
 import android.app.Activity;
-import android.view.View;
-import java.util.ArrayList;
-public final class tk1 extends lff {
-    public final Activity a;
-    public final int b;
+import android.widget.FrameLayout;
+public final class tk1 extends FrameLayout {
+    public final l8f a;
+    public final ule b;
     public final int c;
-    public final wie d;
-    public final ArrayList e = new ArrayList();
-    public final uk1 f;
+    public final int d;
+    public final xe e;
+    public final vk1 f;
 
-    public tk1(uk1 uk1Var, Activity activity, int i, long j, int i2, wie wieVar) {
-        this.f = uk1Var;
-        this.a = activity;
-        this.b = i;
+    public tk1(vk1 vk1Var, Activity activity, int i, int i2, int i3, xe xeVar, ule uleVar) {
+        super(activity);
+        this.f = vk1Var;
+        this.d = i;
         this.c = i2;
-        this.d = wieVar;
-        i();
-    }
-
-    @Override
-    public final void b(View view, int i, int i2) {
-        this.f.b.L(view);
-    }
-
-    @Override
-    public final View d(int i) {
-        return new sk1(this.f, this.a, i, this.b, this.c, new xe(this, i, (byte) 14), this.d);
-    }
-
-    @Override
-    public final int e() {
-        return this.e.size();
-    }
-
-    @Override
-    public final CharSequence g(int i) {
-        int h = h(i);
-        if (h != 0) {
-            if (h != 1) {
-                return "";
-            }
-            return ki6.M0(2131747986, null);
+        this.b = uleVar;
+        this.e = xeVar;
+        l8f l8fVar = new l8f(activity, i2, i3, true, new d(this, (byte) 25), new md1(this, (byte) 5), null, uleVar);
+        this.a = l8fVar;
+        setClipChildren(false);
+        setClipToPadding(false);
+        l8fVar.setClipToPadding(false);
+        l8fVar.A1(nm.M(12.0f), nm.M(16.0f), false);
+        l8fVar.j3.r = false;
+        l8fVar.setCaptureSectionsDecoratorAllowed(true);
+        l8fVar.setOverScrollMode(0);
+        addView(l8fVar, euh.c(-1.0f, -1));
+        l8fVar.setOnScrollListener(new sk1(this, xeVar, (byte) 0));
+        d65 d65Var = vk1Var.y.g1;
+        if (d65Var != null) {
+            d65Var.b(l8fVar);
         }
-        return ki6.M0(2131747987, null);
     }
 
     @Override
-    public final int h(int i) {
-        if (i >= 0) {
-            ArrayList arrayList = this.e;
-            if (i < arrayList.size()) {
-                return ((d3f) arrayList.get(i)).A;
-            }
-            return 1;
-        }
-        return 1;
-    }
-
-    public final void i() {
-        ArrayList arrayList = this.e;
-        arrayList.clear();
-        uk1 uk1Var = this.f;
-        if (!uk1Var.r.isEmpty()) {
-            arrayList.add(d3f.F(1));
-        }
-        if (!uk1Var.s.isEmpty()) {
-            arrayList.add(d3f.F(0));
-        }
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.j3.O(false);
     }
 }

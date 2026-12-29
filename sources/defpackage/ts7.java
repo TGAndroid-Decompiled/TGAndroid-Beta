@@ -1,85 +1,113 @@
 package defpackage;
 
+import android.content.Context;
+import android.view.MotionEvent;
 import android.view.View;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-public final class ts7 implements d8f {
-    public final byte a;
-    public final st7 b;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+public final class ts7 extends dz0 {
+    public final os1 k1;
+    public final ArrayList l1;
+    public boolean m1;
+    public FrameLayout n1;
+    public Integer o1;
 
-    public ts7(st7 st7Var, byte b) {
-        this.a = b;
-        this.b = st7Var;
+    public ts7(Context context, ule uleVar, View... viewArr) {
+        super(1, uleVar, context, true);
+        List asList = Arrays.asList(viewArr);
+        ArrayList arrayList = new ArrayList();
+        this.l1 = arrayList;
+        if (asList != null) {
+            arrayList.addAll(asList);
+        }
+        rs7 rs7Var = new rs7(this, context);
+        this.b = rs7Var;
+        os1 os1Var = new os1((byte) 4, context, this);
+        this.k1 = os1Var;
+        int i = this.v0;
+        os1Var.setPadding(i, 0, i, nm.n);
+        rs7Var.addView(os1Var, euh.e(-1, -1, 119));
+    }
+
+    public final void A0(int i) {
+        this.o1 = Integer.valueOf(i);
+        p0(i);
+        E(i);
+        ((rs7) this.b).invalidate();
     }
 
     @Override
-    public final void a(Object obj) {
-        nt7 nt7Var;
-        byte b = this.a;
-        st7 st7Var = this.b;
-        switch (b) {
-            case 0:
-                if (((Boolean) obj).booleanValue() && !st7Var.h) {
-                    nm.i3(new ss7(st7Var, (byte) 4), 420L);
-                    return;
-                }
-                return;
-            case 1:
-                if (((Boolean) obj).booleanValue() && !st7Var.h) {
-                    nm.i3(new ss7(st7Var, (byte) 4), 420L);
-                    st7Var.y1(1, true);
-                    return;
-                }
-                return;
-            case 2:
-                Integer num = (Integer) obj;
-                num.getClass();
-                HashSet hashSet = st7Var.d;
-                if (!st7Var.f) {
-                    if (!hashSet.remove(num)) {
-                        hashSet.add(num);
-                    }
-                    st7Var.g2(st7Var.b[0]);
-                    st7Var.h2(true);
-                    return;
-                }
-                return;
-            case 3:
-                st7Var.u1((String) obj);
-                return;
-            case 4:
-                st7Var.getClass();
-                Integer A = Utilities.A((String) obj);
-                HashSet hashSet2 = st7Var.o0;
-                if (!hashSet2.remove(A)) {
-                    hashSet2.add(A);
-                }
-                st7Var.g2(st7Var.b[1]);
-                st7Var.h2(true);
-                return;
-            case 5:
-                TLRPC.Message message = (TLRPC.Message) obj;
-                if (!st7Var.h && (nt7Var = st7Var.b[0].h) != null) {
-                    for (int i = 0; i < nt7Var.getChildCount(); i++) {
-                        View childAt = nt7Var.getChildAt(i);
-                        if (childAt instanceof xd4) {
-                            xd4 xd4Var = (xd4) childAt;
-                            if (xd4Var.getMessage() != null && xd4Var.getMessage().k == message) {
-                                xd4Var.D(true);
-                            }
-                        }
-                    }
-                    return;
-                }
-                return;
-            default:
-                HashSet hashSet3 = st7Var.x0;
-                hashSet3.clear();
-                hashSet3.addAll((HashSet) obj);
-                st7Var.g2(st7Var.b[0]);
-                st7Var.h2(true);
-                return;
+    public final boolean B(MotionEvent motionEvent) {
+        if (this.k1.getCurrentPosition() == 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void B0(LinearLayout linearLayout) {
+        FrameLayout frameLayout = this.n1;
+        if (frameLayout == null) {
+            FrameLayout frameLayout2 = new FrameLayout(getContext());
+            this.n1 = frameLayout2;
+            frameLayout2.setClipChildren(false);
+            this.n1.setClipToPadding(false);
+            this.b.addView(this.n1, euh.e(-1, -2, 80));
+        } else {
+            frameLayout.removeAllViews();
+        }
+        this.n1.addView(linearLayout, euh.e(-1, -2, 80));
+        os1 os1Var = this.k1;
+        int i = this.v0;
+        os1Var.setPadding(i, 0, i, 0);
+        ((rs7) this.b).requestLayout();
+    }
+
+    @Override
+    public final void onBackPressed() {
+        View[] viewPages;
+        os1 os1Var = this.k1;
+        if (os1Var.getCurrentPosition() <= 0) {
+            super.onBackPressed();
+            return;
+        }
+        for (View view : os1Var.getViewPages()) {
+            if (view != null) {
+                nm.x1(view);
+            }
+        }
+        os1Var.E(os1Var.getCurrentPosition() - 1);
+    }
+
+    @Override
+    public final void show() {
+        if (!this.m1) {
+            this.m1 = true;
+            this.k1.setAdapter(new jo2(this, (byte) 3));
+        }
+        super.show();
+        Integer num = this.o1;
+        if (num != null) {
+            u0(num.intValue());
+        }
+    }
+
+    @Override
+    public final boolean z() {
+        if (this.k1.getCurrentPosition() == 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void z0(ss7 ss7Var) {
+        this.l1.add(ss7Var);
+        if (this.m1) {
+            os1 os1Var = this.k1;
+            os1Var.D(false);
+            os1Var.n(false);
         }
     }
 }

@@ -1,8 +1,7 @@
 package defpackage;
-public interface ile {
-    boolean a();
-
-    boolean p();
-
-    void t(boolean z);
+public final class ile extends im0 {
+    @Override
+    public final void a(xrg xrgVar) {
+        xrgVar.p(this);
+    }
 }

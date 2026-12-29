@@ -1,68 +1,47 @@
 package defpackage;
-public abstract class n3i {
-    public static int a(Object obj, Object obj2, int i, Object obj3, int[] iArr, Object[] objArr, Object[] objArr2) {
-        int i2;
-        int i3;
-        int a = o3i.a(obj);
-        int i4 = a & i;
-        int b = b(i4, obj3);
-        if (b != 0) {
-            int i5 = ~i;
-            int i6 = a & i5;
-            int i7 = -1;
-            while (true) {
-                i2 = b - 1;
-                int i8 = iArr[i2];
-                i3 = i8 & i;
-                if ((i8 & i5) != i6 || !h5i.a(obj, objArr[i2]) || (objArr2 != null && !h5i.a(obj2, objArr2[i2]))) {
-                    if (i3 == 0) {
-                        break;
-                    }
-                    i7 = i2;
-                    b = i3;
-                }
-            }
-            if (i7 == -1) {
-                d(i4, i3, obj3);
-                return i2;
-            }
-            iArr[i7] = (iArr[i7] & i5) | (i3 & i);
-            return i2;
-        }
-        return -1;
+
+import android.content.Context;
+import com.google.android.gms.tasks.Task;
+import java.util.HashMap;
+public final class n3i {
+    public static mni j;
+    public static final hcg k;
+    public final String a;
+    public final String b;
+    public final u2i c;
+    public final ssa d;
+    public final Task e;
+    public final Task f;
+    public final String g;
+    public final int h;
+    public final HashMap i = new HashMap();
+
+    static {
+        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
+        objArr[0].getClass();
+        objArr[1].getClass();
+        k = new hcg(objArr);
     }
 
-    public static int b(int i, Object obj) {
-        if (obj instanceof byte[]) {
-            return ((byte[]) obj)[i] & 255;
-        }
-        if (obj instanceof short[]) {
-            return (char) ((short[]) obj)[i];
-        }
-        return ((int[]) obj)[i];
-    }
-
-    public static Object c(int i) {
-        if (i >= 2 && i <= 1073741824 && Integer.highestOneBit(i) == i) {
-            if (i <= 256) {
-                return new byte[i];
-            }
-            if (i <= 65536) {
-                return new short[i];
-            }
-            return new int[i];
-        }
-        ji6.l(emb.j(i, "must be power of 2 between 2^1 and 2^30: "));
-        return null;
-    }
-
-    public static void d(int i, int i2, Object obj) {
-        if (obj instanceof byte[]) {
-            ((byte[]) obj)[i] = (byte) i2;
-        } else if (obj instanceof short[]) {
-            ((short[]) obj)[i] = (short) i2;
+    public n3i(Context context, ssa ssaVar, u2i u2iVar, String str) {
+        int i;
+        this.a = context.getPackageName();
+        this.b = ep2.a(context);
+        this.d = ssaVar;
+        this.c = u2iVar;
+        d5i.l();
+        this.g = str;
+        kq6.w();
+        this.e = kq6.F(new mo7(this, (byte) 5));
+        kq6.w();
+        ssaVar.getClass();
+        this.f = kq6.F(new d3i(ssaVar, (byte) 0));
+        hcg hcgVar = k;
+        if (hcgVar.containsKey(str)) {
+            i = lw3.d(context, (String) hcgVar.get(str), false);
         } else {
-            ((int[]) obj)[i] = i2;
+            i = -1;
         }
+        this.h = i;
     }
 }

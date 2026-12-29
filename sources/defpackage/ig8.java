@@ -1,30 +1,34 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-public final class ig8 extends FrameLayout {
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class ig8 implements Runnable {
     public final byte a;
-    public RectF b;
+    public final ActionBarPopupWindow$ActionBarPopupWindowLayout b;
+    public final int c;
 
-    public ig8(Context context, byte b) {
-        super(context);
+    public ig8(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int i, byte b) {
         this.a = b;
+        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        this.c = i;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.b;
+        switch (b) {
             case 0:
-                RectF rectF = this.b;
-                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                canvas.drawRoundRect(rectF, nm.M(4.0f), nm.M(4.0f), aje.c2);
+                if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack() != null) {
+                    actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().e(i);
+                    return;
+                }
                 return;
             default:
-                RectF rectF2 = this.b;
-                rectF2.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                canvas.drawRoundRect(rectF2, nm.M(4.0f), nm.M(4.0f), aje.c2);
+                if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack() != null) {
+                    actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().e(i);
+                    return;
+                }
                 return;
         }
     }

@@ -3,21 +3,31 @@ package defpackage;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 public final class anc extends ymc {
-    public String phone;
+    public int boosts;
+    public int date;
+    public long stars;
 
     @Override
     public final String getName() {
-        return "securePlainPhone";
+        return "prepaidStarsGiveaway";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.phone = inputSerializedData.readString(z);
+        this.id = inputSerializedData.readInt64(z);
+        this.stars = inputSerializedData.readInt64(z);
+        this.quantity = inputSerializedData.readInt32(z);
+        this.boosts = inputSerializedData.readInt32(z);
+        this.date = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2103482845);
-        outputSerializedData.writeString(this.phone);
+        outputSerializedData.writeInt32(-1700956192);
+        outputSerializedData.writeInt64(this.id);
+        outputSerializedData.writeInt64(this.stars);
+        outputSerializedData.writeInt32(this.quantity);
+        outputSerializedData.writeInt32(this.boosts);
+        outputSerializedData.writeInt32(this.date);
     }
 }

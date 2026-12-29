@@ -1,59 +1,35 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class vy4 implements Runnable {
-    public final byte a;
-    public final wy4 b;
-    public final yy4 c;
+import android.text.TextUtils;
+public final class vy4 extends cz4 {
+    public final dz4 y;
 
-    public vy4(wy4 wy4Var, yy4 yy4Var, byte b) {
-        this.a = b;
-        this.b = wy4Var;
-        this.c = yy4Var;
+    public vy4(dz4 dz4Var) {
+        super(dz4Var);
+        this.y = dz4Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        yy4 yy4Var = this.c;
-        wy4 wy4Var = this.b;
-        switch (b) {
-            case 0:
-                ov ovVar = wy4Var.c.d;
-                ovVar.getClass();
-                int U = RecyclerView.U(yy4Var);
-                if (U != -1) {
-                    ye9 ye9Var = ovVar.X0;
-                    if (ye9Var != null) {
-                        ye9Var.f(U, yy4Var);
-                        return;
-                    }
-                    ze9 ze9Var = ovVar.Y0;
-                    if (ze9Var != null) {
-                        ze9Var.e(0.0f, 0.0f, U, yy4Var);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                ov ovVar2 = wy4Var.c.d;
-                ovVar2.getClass();
-                int U2 = RecyclerView.U(yy4Var);
-                if (U2 != -1) {
-                    af9 af9Var = ovVar2.Z0;
-                    if (af9Var != null) {
-                        af9Var.f(U2, yy4Var);
-                        return;
-                    }
-                    bf9 bf9Var = ovVar2.a1;
-                    if (bf9Var != null) {
-                        bf9Var.mo11e(0.0f, 0.0f, U2, yy4Var);
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public final void F(boolean z) {
+        dz4 dz4Var = this.y;
+        r7 r7Var = dz4Var.K;
+        if (r7Var != null) {
+            r7Var.setShowSearchProgress(z);
         }
+        dz4Var.s.e(z, true);
+    }
+
+    @Override
+    public final void f() {
+        super.f();
+        boolean isEmpty = TextUtils.isEmpty(this.f);
+        scb scbVar = this.y.s;
+        if (isEmpty) {
+            scbVar.setStickerType(11);
+            scbVar.d.setText(fj6.M0(2131745289, null));
+            return;
+        }
+        scbVar.setStickerType(1);
+        scbVar.d.setText(fj6.a0(null, null, 2131747702, this.f));
     }
 }

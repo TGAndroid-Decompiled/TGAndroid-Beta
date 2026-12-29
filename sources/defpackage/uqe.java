@@ -1,29 +1,20 @@
 package defpackage;
-public enum uqe extends vre {
-    public uqe() {
-        super("Comment", 46);
+public final class uqe extends i4a implements Runnable {
+    public final long f;
+
+    public uqe(long j, wy2 wy2Var) {
+        super(wy2Var, wy2Var.getContext());
+        this.f = j;
     }
 
     @Override
-    public final void c(fpe fpeVar, xl1 xl1Var) {
-        voe voeVar = fpeVar.n;
-        char i = xl1Var.i();
-        if (i != 0) {
-            if (i != '-') {
-                if (i != 65535) {
-                    voeVar.e.append(xl1Var.g('-', 0));
-                    return;
-                }
-                fpeVar.l(this);
-                fpeVar.i();
-                fpeVar.c = vre.a;
-                return;
-            }
-            fpeVar.a(vre.o0);
-            return;
-        }
-        fpeVar.m(this);
-        xl1Var.a();
-        voeVar.e.append((char) 65533);
+    public final String D() {
+        return super.D() + "(timeMillis=" + this.f + ')';
+    }
+
+    @Override
+    public final void run() {
+        qkh.b(this.d);
+        i(new tqe("Timed out waiting for " + this.f + " ms", this));
     }
 }

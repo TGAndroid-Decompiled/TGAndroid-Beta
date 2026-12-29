@@ -1,37 +1,38 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class sqd extends TLMethod {
-    public boolean by_location;
-    public boolean check_limit;
-    private int flags;
-    public boolean for_community_peer;
-    public boolean for_personal;
+    public long hash;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return uad.a(inputSerializedData, i, z);
+        TLObject tLObject;
+        if (i != -2027776014) {
+            if (i != 1140283053) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.providers = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (v7d) TLObject.TLdeserialize("agent.Providers", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "channels.getAdminedPublicChannels";
+        return "agent.getProviders";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-122669393);
-        int flag = TLObject.setFlag(this.flags, 1, this.by_location);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.check_limit);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 4, this.for_personal);
-        this.flags = flag3;
-        int flag4 = TLObject.setFlag(flag3, 8, this.for_community_peer);
-        this.flags = flag4;
-        outputSerializedData.writeInt32(flag4);
+        outputSerializedData.writeInt32(-837913581);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

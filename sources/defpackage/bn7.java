@@ -1,38 +1,35 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class bn7 extends ks5 {
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int[] e;
-    public final int[] f;
+import j$.util.Objects;
+public final class bn7 {
+    public long a;
+    public long b;
 
-    public bn7(int i, int i2, int i3, int[] iArr, int[] iArr2) {
-        super("MLLT");
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = iArr;
-        this.f = iArr2;
+    public static bn7 a(long j, long j2) {
+        ?? obj = new Object();
+        obj.a = j;
+        obj.b = j2;
+        return obj;
     }
 
     public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && bn7.class == obj.getClass()) {
-                bn7 bn7Var = (bn7) obj;
-                if (this.b == bn7Var.b && this.c == bn7Var.c && this.d == bn7Var.d && Arrays.equals(this.e, bn7Var.e) && Arrays.equals(this.f, bn7Var.f)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+        if (this == obj) {
+            return true;
         }
-        return true;
+        if (obj != null && bn7.class == obj.getClass()) {
+            bn7 bn7Var = (bn7) obj;
+            if (this.a == bn7Var.a && this.b == bn7Var.b) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public final int hashCode() {
-        int hashCode = Arrays.hashCode(this.e);
-        return Arrays.hashCode(this.f) + ((hashCode + ((((((527 + this.b) * 31) + this.c) * 31) + this.d) * 31)) * 31);
+        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b));
+    }
+
+    public final String toString() {
+        return "TopicKey{dialogId=" + this.a + ", topicId=" + this.b + '}';
     }
 }

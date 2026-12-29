@@ -1,3 +1,4 @@
 package defpackage;
-public interface wgg {
+public abstract class wgg {
+    public static final Object a = new Object();
 }

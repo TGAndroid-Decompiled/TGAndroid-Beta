@@ -1,45 +1,17 @@
 package defpackage;
 
-import android.text.TextUtils;
-import j$.util.Objects;
-public class z47 {
-    public final String a;
-    public final int b;
-    public final int c;
-
-    public z47(String str, int i, int i2) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
+import android.media.MediaDescription;
+import android.media.session.MediaSession;
+public abstract class z47 {
+    public static MediaSession.QueueItem a(MediaDescription mediaDescription, long j) {
+        return new MediaSession.QueueItem(mediaDescription, j);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof z47)) {
-            return false;
-        }
-        z47 z47Var = (z47) obj;
-        int i = z47Var.c;
-        String str = z47Var.a;
-        int i2 = z47Var.b;
-        int i3 = this.c;
-        String str2 = this.a;
-        int i4 = this.b;
-        if (i4 >= 0 && i2 >= 0) {
-            if (TextUtils.equals(str2, str) && i4 == i2 && i3 == i) {
-                return true;
-            }
-            return false;
-        } else if (TextUtils.equals(str2, str) && i3 == i) {
-            return true;
-        } else {
-            return false;
-        }
+    public static MediaDescription b(MediaSession.QueueItem queueItem) {
+        return queueItem.getDescription();
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.a, Integer.valueOf(this.c));
+    public static long c(MediaSession.QueueItem queueItem) {
+        return queueItem.getQueueId();
     }
 }

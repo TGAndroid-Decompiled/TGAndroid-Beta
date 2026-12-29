@@ -1,66 +1,73 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
-import java.util.ArrayList;
-public final class yhb extends AnimatorListenerAdapter {
-    public final byte a;
-    public final ArrayList b;
-    public final dba c;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+public final class yhb extends TLObject {
+    public final TL_stories.StoryItem a;
+    public int b;
 
-    public yhb(dba dbaVar, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.c = dbaVar;
-        this.b = arrayList;
+    public yhb(TL_stories.StoryItem storyItem) {
+        int i;
+        int i2;
+        this.b = 0;
+        this.a = storyItem;
+        boolean z = storyItem.translated;
+        this.b = z ? 1 : 0;
+        if (storyItem.detectedLng != null) {
+            i = 2;
+        } else {
+            i = 0;
+        }
+        int i3 = (z ? 1 : 0) + i;
+        this.b = i3;
+        if (storyItem.translatedText != null) {
+            i2 = 4;
+        } else {
+            i2 = 0;
+        }
+        int i4 = i3 + i2;
+        this.b = i4;
+        this.b = i4 + (storyItem.translatedLng != null ? 8 : 0);
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        dba dbaVar = this.c;
-        ArrayList arrayList = this.b;
-        switch (b) {
-            case 0:
-                for (int i = 0; i < arrayList.size(); i++) {
-                    dbaVar.removeView((View) arrayList.get(i));
-                }
-                dbaVar.getClass();
-                zhb zhbVar = (zhb) dbaVar.n;
-                dbaVar.h.clear();
-                dbaVar.b = null;
-                dbaVar.c = false;
-                zhbVar.b.setAllowDrawCursor(true);
-                ohb ohbVar = zhbVar.h;
-                if (ohbVar != null) {
-                    ohbVar.run();
-                }
-                if (zhbVar.P) {
-                    zhbVar.fullScroll(130);
-                    zhbVar.P = false;
-                    return;
-                }
-                return;
-            default:
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    dbaVar.removeView((View) arrayList.get(i2));
-                }
-                ArrayList arrayList2 = dbaVar.h;
-                zhb zhbVar2 = (zhb) dbaVar.n;
-                arrayList2.clear();
-                dbaVar.b = null;
-                dbaVar.c = false;
-                zhbVar2.b.setAllowDrawCursor(true);
-                ohb ohbVar2 = zhbVar2.h;
-                if (ohbVar2 != null) {
-                    ohbVar2.run();
-                }
-                if (zhbVar2.P) {
-                    zhbVar2.fullScroll(130);
-                    zhbVar2.P = false;
-                    return;
-                }
-                return;
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        boolean z2 = true;
+        int readInt32 = inputSerializedData.readInt32(true);
+        this.b = readInt32;
+        if ((readInt32 & 1) == 0) {
+            z2 = false;
+        }
+        TL_stories.StoryItem storyItem = this.a;
+        storyItem.translated = z2;
+        if ((readInt32 & 2) != 0) {
+            storyItem.detectedLng = inputSerializedData.readString(z);
+        }
+        if ((this.b & 4) != 0) {
+            storyItem.translatedText = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if ((this.b & 8) != 0) {
+            storyItem.translatedLng = inputSerializedData.readString(z);
+        }
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1);
+        outputSerializedData.writeInt32(this.b);
+        int i = this.b & 2;
+        TL_stories.StoryItem storyItem = this.a;
+        if (i != 0) {
+            outputSerializedData.writeString(storyItem.detectedLng);
+        }
+        if ((this.b & 4) != 0) {
+            storyItem.translatedText.serializeToStream(outputSerializedData);
+        }
+        if ((this.b & 8) != 0) {
+            outputSerializedData.writeString(storyItem.translatedLng);
         }
     }
 }

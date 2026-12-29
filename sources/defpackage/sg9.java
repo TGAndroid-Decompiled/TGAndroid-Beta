@@ -1,10 +1,6 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class sg9 implements Serializable {
-    public int a;
-
-    public final String toString() {
-        return String.valueOf(this.a);
-    }
+import android.view.View;
+public interface sg9 {
+    boolean f(int i, View view);
 }

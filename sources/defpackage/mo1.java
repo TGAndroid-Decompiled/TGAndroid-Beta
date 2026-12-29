@@ -1,41 +1,33 @@
 package defpackage;
-public final class mo1 implements ql7 {
+
+import android.text.style.URLSpan;
+public final class mo1 implements ubf {
     public final byte a;
     public final yv1 b;
+    public final dc7 c;
 
-    public mo1(yv1 yv1Var, byte b) {
+    public mo1(yv1 yv1Var, dc7 dc7Var, byte b) {
         this.a = b;
         this.b = yv1Var;
+        this.c = dc7Var;
     }
 
     @Override
-    public final void a(int i) {
+    public final void a(Object obj) {
         byte b = this.a;
+        dc7 dc7Var = this.c;
         yv1 yv1Var = this.b;
         switch (b) {
             case 0:
-                if (yv1Var.getParentActivity() != null && yv1Var.fragmentView != null && i > 0) {
-                    u41.b0(yv1Var).m(t41.r, i, 0, 0, yv1Var.Na).j();
+                zuc c = ((ne7) obj).c();
+                if (dc7Var != null && dc7Var.k != null) {
+                    yv1Var.getMessagesController().e(dc7Var, c);
                     return;
                 }
-                return;
-            case 1:
-                yv1 yv1Var2 = this.b;
-                if (i == 0) {
-                    yv1Var2.J6 = false;
-                    yv1Var2.ha();
-                    return;
-                }
-                yv1Var2.l(i, 0, false, 0, true, 0);
                 return;
             default:
-                if (i == 0) {
-                    yv1Var.Sd(true);
-                    return;
-                } else {
-                    yv1Var.finishFragment();
-                    return;
-                }
+                yv1Var.t6((URLSpan) obj, true, dc7Var, null);
+                return;
         }
     }
 }

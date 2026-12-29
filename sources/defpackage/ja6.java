@@ -1,199 +1,226 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.widget.TextView;
-import org.telegram.ui.Components.Premium.LimitPreviewView;
-import org.telegram.ui.PasscodeActivity;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.ProfileActivity;
-import org.telegram.ui.s;
-public final class ja6 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final Object b;
+import android.os.Looper;
+import java.lang.ref.WeakReference;
+import java.lang.reflect.Constructor;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.concurrent.atomic.AtomicReference;
+public final class ja6 extends z96 {
+    public rc4 a;
+    public y96 b;
+    public final WeakReference c;
+    public int d;
+    public boolean e;
+    public boolean f;
+    public final ArrayList g;
+    public final iab h;
 
-    public ja6(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public ja6(ha6 ha6Var) {
+        new AtomicReference(null);
+        this.a = new rc4();
+        y96 y96Var = y96.b;
+        this.b = y96Var;
+        this.g = new ArrayList();
+        this.c = new WeakReference(ha6Var);
+        this.h = new iab(y96Var);
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        float f;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                LimitPreviewView limitPreviewView = (LimitPreviewView) obj;
-                int i = LimitPreviewView.s0;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (floatValue < 0.5f) {
-                    f = (floatValue / 0.5f) * (-7.0f);
-                } else {
-                    f = (1.0f - ((floatValue - 0.5f) / 0.5f)) * (-7.0f);
-                }
-                limitPreviewView.f0 = f;
-                return;
-            case 1:
-                pf6 pf6Var = (pf6) obj;
-                pf6Var.d = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                pf6Var.invalidateSelf();
-                return;
-            case 2:
-                qd8 qd8Var = (qd8) obj;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                qd8Var.c.setAlpha(floatValue2);
-                qd8Var.a.setAlpha(nm.V1(0.0f, 0.5f, floatValue2));
-                qd8Var.invalidate();
-                return;
-            case 3:
-                ((kg6) obj).invalidate();
-                return;
-            case 4:
-                dg6 dg6Var = (dg6) obj;
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                Drawable drawable = dg6Var.e;
-                if (drawable != null) {
-                    drawable.setAlpha((int) (nm.V1(dg6Var.f, 1.0f, floatValue3) * 255.0f));
-                    dg6Var.h.invalidate();
-                    return;
-                }
-                return;
-            case 5:
-                float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                dg6 dg6Var2 = (dg6) ((ti4) obj).b;
-                Drawable drawable2 = dg6Var2.e;
-                if (drawable2 != null) {
-                    drawable2.setAlpha((int) (nm.V1(1.0f, dg6Var2.f, floatValue4) * 255.0f));
-                    dg6Var2.h.invalidate();
-                    return;
-                }
-                return;
-            case 6:
-                ((qj6) obj).D0();
-                return;
-            case 7:
-                ((qk8) obj).O.i0.invalidate();
-                return;
-            case 8:
-                fd7 fd7Var = (fd7) obj;
-                fd7Var.L = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                fd7Var.invalidate();
-                return;
-            case 9:
-                ((dq7) obj).invalidate();
-                return;
-            case 10:
-                hx7 hx7Var = (hx7) obj;
-                hx7Var.f = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
-                hx7Var.invalidate();
-                return;
-            case 11:
-                v38 v38Var = (v38) obj;
-                v38Var.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                v38Var.invalidate();
-                return;
-            case 12:
-                j48 j48Var = (j48) obj;
-                j48Var.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                j48Var.invalidate();
-                return;
-            case 13:
-                PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
-                float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                passcodeActivity.w.setAlpha(floatValue5);
-                passcodeActivity.w.setTranslationY((1.0f - floatValue5) * nm.M(230.0f) * 0.75f);
-                passcodeActivity.fragmentView.requestLayout();
-                return;
-            case 14:
-                a88 a88Var = ((t78) obj).d;
-                float floatValue6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                a88Var.e0 = floatValue6;
-                a88Var.h(floatValue6);
-                return;
-            case 15:
-                float floatValue7 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                TextView[] textViewArr = ((ye8) obj).c;
-                textViewArr[0].setAlpha(floatValue7);
-                float f2 = 1.0f - floatValue7;
-                textViewArr[0].setTranslationY((-nm.M(4.0f)) * f2);
-                textViewArr[1].setAlpha(f2);
-                textViewArr[1].setTranslationY(floatValue7 * nm.M(4.0f));
-                return;
-            case 16:
-                ((lg8) obj).c();
-                return;
-            case 17:
-                PhotoViewer photoViewer = ((tk8) obj).d;
-                photoViewer.X1.n0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                photoViewer.X1.invalidate();
-                return;
-            case 18:
-                PhotoViewer photoViewer2 = ((tk8) obj).d;
-                photoViewer2.X1.n0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                photoViewer2.X1.invalidate();
-                return;
-            case 19:
-                ((PhotoViewer) ((vk8) obj).b).X1.scrollTo(0, ((Integer) valueAnimator.getAnimatedValue()).intValue());
-                return;
-            case 20:
-                PhotoViewer photoViewer3 = ((s) obj).r;
-                photoViewer3.o6 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                photoViewer3.I0();
-                return;
-            case 21:
-                ((il8) obj).setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 22:
-                om8 om8Var = (om8) obj;
-                om8Var.A = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                om8Var.f();
-                return;
-            case 23:
-                zm8 zm8Var = (zm8) obj;
-                zm8Var.y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zm8Var.invalidate();
-                return;
-            case 24:
-                eo2 eo2Var = (eo2) obj;
-                eo2Var.y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                eo2Var.invalidate();
-                return;
-            case 25:
-                ct8 ct8Var = (ct8) obj;
-                ct8Var.U = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ct8Var.n.invalidate();
-                at8 at8Var = ct8Var.r;
-                if (at8Var != null) {
-                    at8Var.invalidate();
-                    return;
-                }
-                return;
-            case 26:
-                wu8 wu8Var = (wu8) obj;
-                wu8Var.getClass();
-                wu8Var.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                wu8Var.e();
-                return;
-            case 27:
-                vu8 vu8Var = (vu8) obj;
-                vu8Var.w = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                vu8Var.invalidate();
-                return;
-            case 28:
-                hhf hhfVar = (hhf) obj;
-                hhfVar.I = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                int M = (nm.q.x - nm.M(36.0f)) - nm.M(52.0f);
-                pw8 pw8Var = hhfVar.c;
-                pw8Var.getLayoutParams().width = nm.M(52.0f) + ((int) (M * hhfVar.I));
-                pw8Var.requestLayout();
-                return;
-            default:
-                ProfileActivity profileActivity = ((my8) obj).o2;
-                RectF rectF = ProfileActivity.o7;
-                profileActivity.g4();
-                return;
+    public final void a(ga6 ga6Var) {
+        ea6 te3Var;
+        Object obj;
+        ha6 ha6Var;
+        x96 x96Var;
+        d("addObserver");
+        y96 y96Var = this.b;
+        y96 y96Var2 = y96.a;
+        if (y96Var != y96Var2) {
+            y96Var2 = y96.b;
         }
+        ?? obj2 = new Object();
+        HashMap hashMap = ka6.a;
+        boolean z = ga6Var instanceof ea6;
+        boolean z2 = ga6Var instanceof e14;
+        boolean z3 = false;
+        if (z && z2) {
+            te3Var = new te3((e14) ga6Var, (ea6) ga6Var, (byte) 0);
+        } else if (z2) {
+            te3Var = new te3((e14) ga6Var, null, (byte) 0);
+        } else if (z) {
+            te3Var = (ea6) ga6Var;
+        } else {
+            Class<?> cls = ga6Var.getClass();
+            if (ka6.b(cls) == 2) {
+                Object obj3 = ka6.b.get(cls);
+                obj3.getClass();
+                List list = (List) obj3;
+                if (list.size() != 1) {
+                    int size = list.size();
+                    yz4[] yz4VarArr = new yz4[size];
+                    if (size <= 0) {
+                        te3Var = new zf9(yz4VarArr, (byte) 1);
+                    } else {
+                        ka6.a((Constructor) list.get(0), ga6Var);
+                        throw null;
+                    }
+                } else {
+                    ka6.a((Constructor) list.get(0), ga6Var);
+                    throw null;
+                }
+            } else {
+                te3Var = new te3(ga6Var);
+            }
+        }
+        obj2.b = te3Var;
+        obj2.a = y96Var2;
+        rc4 rc4Var = this.a;
+        h2a c = rc4Var.c(ga6Var);
+        if (c != null) {
+            obj = c.b;
+        } else {
+            HashMap hashMap2 = rc4Var.e;
+            h2a h2aVar = new h2a(ga6Var, obj2);
+            rc4Var.d++;
+            h2a h2aVar2 = rc4Var.b;
+            if (h2aVar2 == null) {
+                rc4Var.a = h2aVar;
+                rc4Var.b = h2aVar;
+            } else {
+                h2aVar2.c = h2aVar;
+                h2aVar.d = h2aVar2;
+                rc4Var.b = h2aVar;
+            }
+            hashMap2.put(ga6Var, h2aVar);
+            obj = null;
+        }
+        if (((ia6) obj) != null || (ha6Var = (ha6) this.c.get()) == null) {
+            return;
+        }
+        if (this.d != 0 || this.e) {
+            z3 = true;
+        }
+        y96 c2 = c(ga6Var);
+        this.d++;
+        while (obj2.a.compareTo(c2) < 0 && this.a.e.containsKey(ga6Var)) {
+            y96 y96Var3 = obj2.a;
+            ArrayList arrayList = this.g;
+            arrayList.add(y96Var3);
+            v96 v96Var = x96.Companion;
+            y96 y96Var4 = obj2.a;
+            v96Var.getClass();
+            y96Var4.getClass();
+            int ordinal = y96Var4.ordinal();
+            if (ordinal != 1) {
+                if (ordinal != 2) {
+                    if (ordinal != 3) {
+                        x96Var = null;
+                    } else {
+                        x96Var = x96.ON_RESUME;
+                    }
+                } else {
+                    x96Var = x96.ON_START;
+                }
+            } else {
+                x96Var = x96.ON_CREATE;
+            }
+            if (x96Var != null) {
+                obj2.a(ha6Var, x96Var);
+                arrayList.remove(arrayList.size() - 1);
+                c2 = c(ga6Var);
+            } else {
+                wa5.p(obj2.a, "no event up from ");
+                return;
+            }
+        }
+        if (!z3) {
+            g();
+        }
+        this.d--;
+    }
+
+    @Override
+    public final void b(ga6 ga6Var) {
+        ga6Var.getClass();
+        d("removeObserver");
+        this.a.g(ga6Var);
+    }
+
+    public final y96 c(ga6 ga6Var) {
+        h2a h2aVar;
+        y96 y96Var;
+        HashMap hashMap = this.a.e;
+        y96 y96Var2 = null;
+        if (hashMap.containsKey(ga6Var)) {
+            h2aVar = ((h2a) hashMap.get(ga6Var)).d;
+        } else {
+            h2aVar = null;
+        }
+        if (h2aVar != null) {
+            y96Var = ((ia6) h2aVar.b).a;
+        } else {
+            y96Var = null;
+        }
+        ArrayList arrayList = this.g;
+        if (!arrayList.isEmpty()) {
+            y96Var2 = (y96) h50.g(1, arrayList);
+        }
+        y96 y96Var3 = this.b;
+        if (y96Var == null || y96Var.compareTo(y96Var3) >= 0) {
+            y96Var = y96Var3;
+        }
+        if (y96Var2 != null && y96Var2.compareTo(y96Var) < 0) {
+            return y96Var2;
+        }
+        return y96Var;
+    }
+
+    public final void d(String str) {
+        jt.a().getClass();
+        if (Looper.getMainLooper().getThread() == Thread.currentThread()) {
+            return;
+        }
+        throw new IllegalStateException(zt6.o("Method ", str, " must be called on the main thread").toString());
+    }
+
+    public final void e(x96 x96Var) {
+        x96Var.getClass();
+        d("handleLifecycleEvent");
+        f(x96Var.a());
+    }
+
+    public final void f(y96 y96Var) {
+        y96 y96Var2 = this.b;
+        if (y96Var2 != y96Var) {
+            y96 y96Var3 = y96.b;
+            y96 y96Var4 = y96.a;
+            if (y96Var2 == y96Var3 && y96Var == y96Var4) {
+                StringBuilder sb = new StringBuilder("State must be at least CREATED to move to ");
+                sb.append(y96Var);
+                sb.append(", but was ");
+                sb.append(this.b);
+                Object obj = this.c.get();
+                sb.append(" in component ");
+                sb.append(obj);
+                throw new IllegalStateException(sb.toString().toString());
+            }
+            this.b = y96Var;
+            if (!this.e && this.d == 0) {
+                this.e = true;
+                g();
+                this.e = false;
+                if (this.b == y96Var4) {
+                    this.a = new rc4();
+                    return;
+                }
+                return;
+            }
+            this.f = true;
+        }
+    }
+
+    public final void g() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ja6.g():void");
     }
 }

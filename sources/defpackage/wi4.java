@@ -1,56 +1,73 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import android.view.ViewGroup;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.ScrollView;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.e;
-public abstract class wi4 extends FrameLayout {
-    public float[] H;
-    public FrameLayout a;
-    public hua b;
-    public hua c;
-    public ImageView d;
-    public vi4 e;
-    public yb f;
-    public yb h;
-    public TextView n;
-    public e r;
-    public String s;
-    public float w;
-    public ValueAnimator x;
-    public m8 y;
+import java.util.HashSet;
+public final class wi4 extends FrameLayout implements rle {
+    public final Paint a;
+    public final float[] b;
+    private Path c;
+    public float d;
 
-    public static void a(FrameLayout frameLayout, FrameLayout frameLayout2, float[] fArr) {
-        float f = 0.0f;
-        float f2 = 0.0f;
-        FrameLayout frameLayout3 = frameLayout;
-        while (frameLayout3 != frameLayout2) {
-            float y = frameLayout3.getY() + f;
-            f2 += frameLayout3.getX();
-            if (frameLayout3 instanceof ScrollView) {
-                y -= frameLayout3.getScrollY();
-            }
-            f = y;
-            if (!(frameLayout3.getParent() instanceof View)) {
-                break;
-            }
-            ?? r3 = (View) frameLayout3.getParent();
-            boolean z = r3 instanceof ViewGroup;
-            frameLayout3 = r3;
-            if (!z) {
-                return;
-            }
-        }
-        fArr[0] = f2 - frameLayout2.getPaddingLeft();
-        fArr[1] = f - frameLayout2.getPaddingTop();
+    public wi4(Activity activity) {
+        super(activity);
+        Paint paint = new Paint();
+        this.a = paint;
+        this.b = new float[8];
+        this.c = new Path();
+        setWillNotDraw(false);
+        paint.setColor(yle.v0(null, yle.xi, false));
+    }
+
+    public final void a(float f, float f2) {
+        float[] fArr = this.b;
+        fArr[7] = f;
+        fArr[6] = f;
+        fArr[1] = f;
+        fArr[0] = f;
+        fArr[5] = f2;
+        fArr[4] = f2;
+        fArr[3] = f2;
+        fArr[2] = f2;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(127.0f), 1073741824));
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        float measuredWidth = getMeasuredWidth() / 2.0f;
+        this.c.rewind();
+        RectF rectF = nm.P;
+        rectF.set(0.0f, 0.0f, measuredWidth - nm.Y1(this.d, 0, nm.M(4.0f)), getMeasuredHeight());
+        a(nm.M(8.0f), nm.Y1(this.d, 0, nm.M(8.0f)));
+        Path path = this.c;
+        Path.Direction direction = Path.Direction.CW;
+        float[] fArr = this.b;
+        path.addRoundRect(rectF, fArr, direction);
+        Path path2 = this.c;
+        Paint paint = this.a;
+        canvas.drawPath(path2, paint);
+        this.c.rewind();
+        rectF.set(measuredWidth + nm.Y1(this.d, 0, nm.M(4.0f)), 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        a(nm.Y1(this.d, 0, nm.M(8.0f)), nm.M(8.0f));
+        this.c.addRoundRect(rectF, fArr, direction);
+        canvas.drawPath(this.c, paint);
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            this.a.setColor(yle.v0(null, yle.xi, false));
+            invalidate();
+        } catch (Exception e) {
+            ug4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

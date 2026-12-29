@@ -18,9 +18,9 @@ public class VectorLegacy {
         return arrayList;
     }
 
-    public static ArrayList<cic> deserialize_IntUserIdAsPeer(InputSerializedData inputSerializedData, boolean z) {
+    public static ArrayList<ukc> deserialize_IntUserIdAsPeer(InputSerializedData inputSerializedData, boolean z) {
         ArrayList<Integer> deserializeInt = Vector.deserializeInt(inputSerializedData, z);
-        ArrayList<cic> arrayList = new ArrayList<>(deserializeInt.size());
+        ArrayList<ukc> arrayList = new ArrayList<>(deserializeInt.size());
         int size = deserializeInt.size();
         int i = 0;
         while (i < size) {
@@ -34,9 +34,9 @@ public class VectorLegacy {
         return arrayList;
     }
 
-    public static ArrayList<cic> deserialize_LongUserIdAsPeer(InputSerializedData inputSerializedData, boolean z) {
+    public static ArrayList<ukc> deserialize_LongUserIdAsPeer(InputSerializedData inputSerializedData, boolean z) {
         ArrayList<Long> deserializeLong = Vector.deserializeLong(inputSerializedData, z);
-        ArrayList<cic> arrayList = new ArrayList<>(deserializeLong.size());
+        ArrayList<ukc> arrayList = new ArrayList<>(deserializeLong.size());
         int size = deserializeLong.size();
         int i = 0;
         while (i < size) {
@@ -50,7 +50,7 @@ public class VectorLegacy {
         return arrayList;
     }
 
-    public static void serialize_PeerAsIntUserId(OutputSerializedData outputSerializedData, ArrayList<cic> arrayList) {
+    public static void serialize_PeerAsIntUserId(OutputSerializedData outputSerializedData, ArrayList<ukc> arrayList) {
         outputSerializedData.writeInt32(481674261);
         int size = arrayList.size();
         outputSerializedData.writeInt32(size);
@@ -59,7 +59,7 @@ public class VectorLegacy {
         }
     }
 
-    public static void serialize_PeerAsLongUserId(OutputSerializedData outputSerializedData, ArrayList<cic> arrayList) {
+    public static void serialize_PeerAsLongUserId(OutputSerializedData outputSerializedData, ArrayList<ukc> arrayList) {
         outputSerializedData.writeInt32(481674261);
         int size = arrayList.size();
         outputSerializedData.writeInt32(size);

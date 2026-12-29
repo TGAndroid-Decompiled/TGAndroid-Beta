@@ -1,25 +1,8 @@
 package defpackage;
+public final class v05 extends g43 {
+    public final String e;
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class v05 implements r8b {
-    public final TaskCompletionSource a;
-
-    public v05(TaskCompletionSource taskCompletionSource) {
-        this.a = taskCompletionSource;
-    }
-
-    @Override
-    public final boolean a(Exception exc) {
-        return false;
-    }
-
-    @Override
-    public final boolean b(kc0 kc0Var) {
-        int i = kc0Var.b;
-        if (i == 3 || i == 4 || i == 5) {
-            this.a.trySetResult(kc0Var.a);
-            return true;
-        }
-        return false;
+    public v05(java.lang.String r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.v05.<init>(java.lang.String):void");
     }
 }

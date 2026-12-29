@@ -2,41 +2,25 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 public final class j4e extends TLMethod {
-    private int flags;
-    public TLRPC.Reaction reaction;
-    public String title;
+    public int max_qts;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+        return Vector.TLDeserializeLong(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.updateSavedReactionTag";
+        return "messages.receivedQueue";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(1613331948);
-        int i = this.flags;
-        if (this.title != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 1, z);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.reaction.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.title);
-        }
+        outputSerializedData.writeInt32(1436924774);
+        outputSerializedData.writeInt32(this.max_qts);
     }
 }

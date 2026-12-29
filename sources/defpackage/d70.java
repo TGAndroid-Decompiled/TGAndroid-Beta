@@ -4,23 +4,23 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.Arrays;
 public final class d70 extends f70 {
-    public static final Parcelable.Creator<d70> CREATOR = new sjh((byte) 18);
-    public final rch a;
-    public final rch b;
-    public final rch c;
+    public static final Parcelable.Creator<d70> CREATOR = new mnh((byte) 18);
+    public final lgh a;
+    public final lgh b;
+    public final lgh c;
     public final String[] d;
 
     public d70(byte[] bArr, byte[] bArr2, byte[] bArr3, String[] strArr) {
-        dvh.h(bArr);
-        rch o = rch.o(bArr.length, bArr);
-        dvh.h(bArr2);
-        rch o2 = rch.o(bArr2.length, bArr2);
-        dvh.h(bArr3);
-        rch o3 = rch.o(bArr3.length, bArr3);
+        ryh.h(bArr);
+        lgh o = lgh.o(bArr.length, bArr);
+        ryh.h(bArr2);
+        lgh o2 = lgh.o(bArr2.length, bArr2);
+        ryh.h(bArr3);
+        lgh o3 = lgh.o(bArr3.length, bArr3);
         this.a = o;
         this.b = o2;
         this.c = o3;
-        dvh.h(strArr);
+        ryh.h(strArr);
         this.d = strArr;
     }
 
@@ -31,7 +31,7 @@ public final class d70 extends f70 {
     public final boolean equals(Object obj) {
         if (obj instanceof d70) {
             d70 d70Var = (d70) obj;
-            if (tth.a(this.a, d70Var.a) && tth.a(this.b, d70Var.b) && tth.a(this.c, d70Var.c)) {
+            if (kxh.a(this.a, d70Var.a) && kxh.a(this.b, d70Var.b) && kxh.a(this.c, d70Var.c)) {
                 return true;
             }
             return false;
@@ -44,25 +44,25 @@ public final class d70 extends f70 {
     }
 
     public final String toString() {
-        y7g y7gVar = new y7g(getClass().getSimpleName(), (byte) 7);
-        x8h x8hVar = o9h.d;
+        sbg sbgVar = new sbg(getClass().getSimpleName(), (byte) 7);
+        rch rchVar = idh.d;
         byte[] p = this.a.p();
-        y7gVar.c(x8hVar.c(p.length, p), "keyHandle");
+        sbgVar.c(rchVar.c(p.length, p), "keyHandle");
         byte[] p2 = this.b.p();
-        y7gVar.c(x8hVar.c(p2.length, p2), "clientDataJSON");
+        sbgVar.c(rchVar.c(p2.length, p2), "clientDataJSON");
         byte[] p3 = this.c.p();
-        y7gVar.c(x8hVar.c(p3.length, p3), "attestationObject");
-        y7gVar.c(Arrays.toString(this.d), "transports");
-        return y7gVar.toString();
+        sbgVar.c(rchVar.c(p3.length, p3), "attestationObject");
+        sbgVar.c(Arrays.toString(this.d), "transports");
+        return sbgVar.toString();
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = wwh.r(parcel, 20293);
-        wwh.c(parcel, 2, this.a.p());
-        wwh.c(parcel, 3, this.b.p());
-        wwh.c(parcel, 4, this.c.p());
-        wwh.m(parcel, 5, this.d);
-        wwh.s(parcel, r);
+        int r = n0i.r(parcel, 20293);
+        n0i.c(parcel, 2, this.a.p());
+        n0i.c(parcel, 3, this.b.p());
+        n0i.c(parcel, 4, this.c.p());
+        n0i.m(parcel, 5, this.d);
+        n0i.s(parcel, r);
     }
 }

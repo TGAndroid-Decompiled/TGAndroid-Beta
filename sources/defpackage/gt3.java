@@ -1,35 +1,39 @@
 package defpackage;
+public final class gt3 implements e79 {
+    public static final Object c = new Object();
+    public volatile e79 a;
+    public volatile Object b;
 
-import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
-public final class gt3 extends li0 {
-    public lt3 d;
-
-    @Override
-    public final of9 a() {
-        lt3 lt3Var = new lt3(b6f.w0, this.a);
-        this.d = lt3Var;
-        lt3Var.r = this;
-        return lt3Var;
+    public static e79 a(e79 e79Var) {
+        if (e79Var instanceof gt3) {
+            return e79Var;
+        }
+        ?? obj = new Object();
+        obj.b = c;
+        obj.a = e79Var;
+        return obj;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        lt3 lt3Var = this.d;
-        Context context = getContext();
-        int measuredWidth = getMeasuredWidth();
-        int measuredHeight = getMeasuredHeight();
-        ArrayList arrayList = lt3Var.f;
-        nt3 nt3Var = new nt3(context, lt3Var.c);
-        int i3 = 0;
-        for (int i4 = 0; i4 < arrayList.size(); i4++) {
-            nt3Var.a((mt3) arrayList.get(i4));
-            nt3Var.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, 1073741824), View.MeasureSpec.makeMeasureSpec(measuredHeight, Integer.MIN_VALUE));
-            ((mt3) arrayList.get(i4)).e = i3;
-            i3 += nt3Var.getMeasuredHeight();
+    public final Object mo6get() {
+        Object obj;
+        Object obj2 = this.b;
+        Object obj3 = c;
+        if (obj2 == obj3) {
+            synchronized (this) {
+                obj = this.b;
+                if (obj == obj3) {
+                    obj = this.a.mo6get();
+                    Object obj4 = this.b;
+                    if (obj4 != obj3 && obj4 != obj) {
+                        throw new IllegalStateException("Scoped provider was invoked recursively returning different results: " + obj4 + " & " + obj + ". This is likely due to a circular dependency.");
+                    }
+                    this.b = obj;
+                    this.a = null;
+                }
+            }
+            return obj;
         }
-        lt3Var.n = i3;
+        return obj2;
     }
 }

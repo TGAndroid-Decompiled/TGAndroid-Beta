@@ -3,22 +3,32 @@ package defpackage;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class p5d extends TLObject {
-    public vxb options;
+public final class p5d extends n5d {
+    public String msg_hash;
+    public r3d wallet;
 
     @Override
     public final String getName() {
-        return "auth.passkeyLoginOptions";
+        return "widgetQueryTypeSentTransaction";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.options = vxb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        TLObject tLObject;
+        int readInt32 = inputSerializedData.readInt32(z);
+        if (1162684215 != readInt32) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        this.wallet = (r3d) TLObject.TLdeserialize("userWallet", tLObject, inputSerializedData, readInt32, z);
+        this.msg_hash = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-503089271);
-        this.options.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-12897356);
+        this.wallet.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.msg_hash);
     }
 }

@@ -3,21 +3,28 @@ package defpackage;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 public final class zmc extends ymc {
-    public String email;
+    public int date;
+    public int months;
 
     @Override
     public final String getName() {
-        return "securePlainEmail";
+        return "prepaidGiveaway";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.email = inputSerializedData.readString(z);
+        this.id = inputSerializedData.readInt64(z);
+        this.months = inputSerializedData.readInt32(z);
+        this.quantity = inputSerializedData.readInt32(z);
+        this.date = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(569137759);
-        outputSerializedData.writeString(this.email);
+        outputSerializedData.writeInt32(-1303143084);
+        outputSerializedData.writeInt64(this.id);
+        outputSerializedData.writeInt32(this.months);
+        outputSerializedData.writeInt32(this.quantity);
+        outputSerializedData.writeInt32(this.date);
     }
 }

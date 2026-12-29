@@ -1,52 +1,31 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
+import android.graphics.RectF;
+import java.util.function.IntSupplier;
 import org.telegram.ui.ProfileActivity;
-public final class a09 extends ClickableSpan {
-    public final g1d a;
-    public final String b;
-    public final i09 c;
+public final class a09 implements IntSupplier {
+    public final byte a;
+    public final ax7 b;
 
-    public a09(i09 i09Var, g1d g1dVar, String str) {
-        this.c = i09Var;
-        this.a = g1dVar;
-        this.b = str;
+    public a09(ax7 ax7Var, byte b) {
+        this.a = b;
+        this.b = ax7Var;
     }
 
     @Override
-    public final void onClick(View view) {
-        g1d g1dVar = this.a;
-        boolean z = g1dVar.editable;
-        ProfileActivity profileActivity = this.c.e;
-        if (!z) {
-            if (profileActivity.x5 != this) {
-                profileActivity.T3(this);
-                ?? tLMethod = new TLMethod();
-                ?? tLObject = new TLObject();
-                tLObject.username = g1dVar.username;
-                tLMethod.collectible = tLObject;
-                profileActivity.getConnectionsManager().bindRequestToGuid(profileActivity.getConnectionsManager().sendRequest(tLMethod, new eh7(this, g1dVar, (byte) 17)), profileActivity.getClassGuid());
-                return;
-            }
-            return;
+    public final int getAsInt() {
+        byte b = this.a;
+        ax7 ax7Var = this.b;
+        switch (b) {
+            case 0:
+                RectF rectF = ProfileActivity.o7;
+                m29 m29Var = ((ProfileActivity) ax7Var).g1;
+                if (m29Var != null && m29Var.c) {
+                    return m29Var.f;
+                }
+                return 0;
+            default:
+                return so2.f(((d1a) ax7Var).X, -1290001879, 1375731712);
         }
-        profileActivity.T3(null);
-        String str = profileActivity.getMessagesController().S2 + "/" + this.b;
-        tub tubVar = profileActivity.I2;
-        if (tubVar != null && tubVar.noforwards) {
-            return;
-        }
-        nm.g(str);
-        profileActivity.P.j(56, 0L, null);
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(false);
-        textPaint.setColor(textPaint.linkColor);
     }
 }

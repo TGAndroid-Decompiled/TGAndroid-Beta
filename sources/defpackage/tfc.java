@@ -1,27 +1,23 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public abstract class tfc extends TLObject {
-    public boolean anonymous;
-    public int count;
-    public int flags;
-    public boolean my;
-    public cic peer_id;
-    public boolean top;
+import org.telegram.tgnet.OutputSerializedData;
+public final class tfc extends aec {
+    public long bot_id;
 
-    public static tfc TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tL_messageReactor_old;
-        if (i != -285158328) {
-            if (i != 1269016922) {
-                tL_messageReactor_old = null;
-            } else {
-                tL_messageReactor_old = new TLObject();
-            }
-        } else {
-            tL_messageReactor_old = new TLRPC.TL_messageReactor_old();
-        }
-        return (tfc) TLObject.TLdeserialize("MessageReactor", tL_messageReactor_old, inputSerializedData, i, z);
+    @Override
+    public final String getName() {
+        return "messageActionManagedBotCreated";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.bot_id = inputSerializedData.readInt64(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(375414334);
+        outputSerializedData.writeInt64(this.bot_id);
     }
 }

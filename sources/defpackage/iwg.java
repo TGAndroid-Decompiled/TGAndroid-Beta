@@ -1,32 +1,17 @@
 package defpackage;
-public final class iwg extends dxg {
-    public final int d;
+public final class iwg implements s08 {
+    public static final iwg a = new Object();
 
-    public iwg(int i, byte[] bArr) {
-        super(bArr);
-        dxg.k(0, i, bArr.length);
-        this.d = i;
+    static {
+        zkg.l(mob.p(jdg.class, mob.r(mob.p(jdg.class, new icg(1)), 2)));
     }
 
     @Override
-    public final byte c(int i) {
-        int i2 = this.d;
-        if (((i2 - (i + 1)) | i) < 0) {
-            if (i < 0) {
-                throw new ArrayIndexOutOfBoundsException(emb.j(i, "Index < 0: "));
-            }
-            throw new ArrayIndexOutOfBoundsException(h50.h(i, i2, "Index > length: ", ", "));
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
         }
-        return this.b[i];
-    }
-
-    @Override
-    public final byte g(int i) {
-        return this.b[i];
-    }
-
-    @Override
-    public final int h() {
-        return this.d;
+        throw new ClassCastException();
     }
 }

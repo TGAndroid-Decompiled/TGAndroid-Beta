@@ -1,113 +1,73 @@
 package defpackage;
 
 import android.content.Context;
-import android.text.method.LinkMovementMethod;
 import android.view.View;
 import android.widget.FrameLayout;
-import java.util.ArrayList;
 import java.util.HashSet;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.ActionBar.e;
-public final class k46 extends ActionBarPopupWindow$ActionBarPopupWindowLayout implements tie {
-    public final kd6 a0;
-    public final a8 b0;
-    public final a8 c0;
-    public final a8 d0;
-    public final ArrayList e0;
-    public final j46 f0;
-    public int g0;
-    public final p71 h0;
-    public h46 i0;
-    public ArrayList j0;
-    public final e k0;
-    public final FrameLayout l0;
+public final class k46 extends FrameLayout implements rle {
+    public final bwa a;
+    public final ie0 b;
+    public boolean c;
+    public int d;
+    public final l46 e;
 
-    public k46(e eVar, Context context) {
-        super(context, null);
-        ArrayList arrayList = new ArrayList();
-        this.e0 = arrayList;
-        this.k0 = eVar;
-        this.h0 = eVar.getMessagesController().n4;
-        setFitItems(true);
-        a8 c = r7.c(false, false, this, 2131232076, ki6.G(1, "Days", new Object[0]), false, null);
-        a8 c2 = r7.c(false, false, this, 2131232079, ki6.G(2, "Days", new Object[0]), false, null);
-        this.d0 = c2;
-        a8 c3 = r7.c(false, false, this, 2131232078, ki6.G(1, "Weeks", new Object[0]), false, null);
-        a8 c4 = r7.c(false, false, this, 2131232077, ki6.G(1, "Months", new Object[0]), false, null);
-        this.c0 = c4;
-        a8 c5 = r7.c(false, false, this, 2131232102, ki6.M0(2131753805, null), false, null);
-        a8 c6 = r7.c(false, false, this, 2131232123, ki6.M0(2131751465, null), false, null);
-        this.b0 = c6;
-        int i = aje.j7;
-        c6.d(aje.v0(null, i, false), aje.v0(null, i, false));
-        arrayList.add(new i46(c, 3));
-        arrayList.add(new i46(c2, 6));
-        arrayList.add(new i46(c3, 0));
-        arrayList.add(new i46(c4, 1));
-        arrayList.add(new i46(c5, 2));
-        arrayList.add(new i46(c6, 4));
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.l0 = frameLayout;
-        cke.h(aje.B8, null, frameLayout);
-        View view = new View(context);
-        cke.Z(view, context, 2131231238, aje.V6);
-        frameLayout.addView(view, nqh.c(-1.0f, -1));
-        frameLayout.setTag(2131296439, 1);
-        a(frameLayout, nqh.o(-1, 8));
-        j46 j46Var = new j46(this, context);
-        this.f0 = j46Var;
-        a(j46Var, nqh.o(-1, 48));
-        j46Var.setOnClickListener(new vy5(this, eVar, (byte) 4));
-        for (int i2 = 0; i2 < this.e0.size(); i2++) {
-            ((i46) this.e0.get(i2)).a.setOnClickListener(new jb(this, ((i46) this.e0.get(i2)).b, (byte) 3));
-        }
-        kd6 kd6Var = new kd6(context, null);
-        this.a0 = kd6Var;
-        kd6Var.setTag(2131296439, 1);
-        kd6Var.setPadding(nm.M(13.0f), 0, nm.M(13.0f), nm.M(8.0f));
-        kd6Var.setTextSize(1, 13.0f);
-        cke.X(kd6Var, aje.y8, null);
-        kd6Var.setMovementMethod(LinkMovementMethod.getInstance());
-        cke.G(kd6Var, aje.D6, null);
-        kd6Var.setText(ki6.M0(2131748699, null));
-        a(kd6Var, nqh.q(-1, -2, 0.0f, 0, 0, 8, 0, 0));
+    public k46(l46 l46Var, Context context) {
+        super(context);
+        this.e = l46Var;
+        int i = yle.c6;
+        this.d = yle.v0(null, i, false);
+        bwa bwaVar = new bwa(context);
+        this.a = bwaVar;
+        bwaVar.setTextSize(16);
+        bwaVar.setEllipsizeByGradient(true);
+        bwaVar.setRightPadding(nm.M(68.0f));
+        ane.W(bwaVar, yle.d5, null);
+        addView(bwaVar, euh.d(0, -2.0f, 19, 19.0f, 0.0f, 19.0f, 0.0f));
+        ie0 ie0Var = new ie0(context, false);
+        this.b = ie0Var;
+        ie0Var.a.a = true;
+        ie0Var.setStyle(11);
+        ie0Var.setAvatarsTextSize(nm.M(22.0f));
+        addView(ie0Var, euh.d(56, -1.0f, 21, 0.0f, 0.0f, 4.0f, 0.0f));
+        setBackground(yle.W(yle.v0(null, i, false), 0, 4));
     }
 
-    public final void g() {
-        if (this.j0 != null) {
-            this.f0.b.setTranslationX((3 - Math.min(3, this.j0.size())) * nm.M(12.0f));
+    @Override
+    public final void onMeasure(int i, int i2) {
+        View view = (View) getParent();
+        if (view != null && view.getWidth() > 0) {
+            i = View.MeasureSpec.makeMeasureSpec(view.getWidth(), 1073741824);
         }
+        this.c = true;
+        bwa bwaVar = this.a;
+        bwaVar.setVisibility(8);
+        super.onMeasure(i, i2);
+        bwaVar.setVisibility(0);
+        bwaVar.getLayoutParams().width = getMeasuredWidth();
+        this.c = false;
+        this.e.g();
+        super.onMeasure(i, i2);
     }
 
-    public final void h(boolean z) {
-        int i;
-        this.g0 = -1;
-        this.l0.setVisibility(0);
-        if (z) {
-            i = 8;
-        } else {
-            i = 0;
+    @Override
+    public final void requestLayout() {
+        if (this.c) {
+            return;
         }
-        this.b0.setVisibility(i);
-        this.a0.setVisibility(0);
-        this.f0.setVisibility(8);
-    }
-
-    public void setCallback(h46 h46Var) {
-        this.i0 = h46Var;
+        super.requestLayout();
     }
 
     @Override
     public final void updateColors() {
         try {
-            a8 a8Var = this.b0;
-            if (a8Var != null) {
-                int i = aje.j7;
-                a8Var.d(aje.v0(null, i, false), aje.v0(null, i, false));
+            int v0 = yle.v0(null, yle.c6, false);
+            if (v0 != this.d) {
+                this.d = v0;
+                yle.G1(getBackground(), v0, true);
+                invalidate();
             }
-            invalidate();
         } catch (Exception e) {
-            tg4.g(e, true);
+            ug4.g(e, true);
         }
     }
 

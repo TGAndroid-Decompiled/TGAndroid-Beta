@@ -5,105 +5,103 @@ import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.LinearGradient;
 import android.graphics.Paint;
-import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
 import android.view.MotionEvent;
 import android.view.View;
 public final class ko2 extends View {
     public final Paint a;
     public final Paint b;
-    public final Paint c;
-    public float d;
-    public float e;
-    public final Drawable f;
-    public final float[] h;
-    public final po2 n;
+    public byte c;
+    public int d;
+    public final qo2 e;
 
-    public ko2(po2 po2Var, Context context) {
+    public ko2(qo2 qo2Var, Context context) {
         super(context);
-        this.n = po2Var;
+        this.e = qo2Var;
         this.a = new Paint(1);
-        this.b = new Paint(1);
         Paint paint = new Paint(1);
-        this.c = paint;
-        this.h = new float[3];
-        setPadding(nm.M(14.0f), nm.M(3.0f), nm.M(14.0f), nm.M(3.0f));
+        this.b = paint;
         paint.setColor(-1);
         paint.setStyle(Paint.Style.FILL_AND_STROKE);
         paint.setStrokeWidth(nm.M(3.0f));
-        this.f = context.getDrawable(2131231609);
     }
 
-    public final void a(MotionEvent motionEvent) {
-        float f;
-        this.d = (motionEvent.getX() - getPaddingLeft()) / ((getWidth() - getPaddingLeft()) - getPaddingRight());
-        float y = (motionEvent.getY() - getPaddingTop()) / ((getHeight() - getPaddingTop()) - getPaddingBottom());
-        this.e = y;
-        float[] fArr = this.h;
-        fArr[0] = y * 360.0f;
-        float f2 = this.d;
-        float f3 = 1.0f;
-        if (f2 > 0.22f) {
-            if (f2 >= 0.78f) {
-                f = (f2 - 0.78f) / 0.22000003f;
+    public final void a() {
+        int argb;
+        int argb2;
+        byte b = this.c;
+        qo2 qo2Var = this.e;
+        if (b != 1) {
+            int i = qo2Var.o1;
+            if (b != 2) {
+                argb = Color.argb(255, 0, Color.green(i), Color.blue(qo2Var.o1));
+                argb2 = Color.argb(255, 255, Color.green(qo2Var.o1), Color.blue(qo2Var.o1));
             } else {
-                fArr[1] = 1.0f;
-                fArr[2] = 1.0f;
-                int HSVToColor = Color.HSVToColor(fArr);
-                po2 po2Var = this.n;
-                po2Var.o1 = HSVToColor;
-                po2Var.A0(HSVToColor, 0);
-                invalidate();
+                argb = Color.argb(255, Color.red(i), Color.green(qo2Var.o1), 0);
+                argb2 = Color.argb(255, Color.red(qo2Var.o1), Color.green(qo2Var.o1), 255);
             }
         } else {
-            f = 1.0f - (f2 / 0.22f);
+            argb = Color.argb(255, Color.red(qo2Var.o1), 0, Color.blue(qo2Var.o1));
+            argb2 = Color.argb(255, Color.red(qo2Var.o1), 255, Color.blue(qo2Var.o1));
         }
-        fArr[1] = nm.V1(1.0f, 0.0f, f);
-        float f4 = this.d;
-        if (f4 > 0.22f) {
-            f3 = nm.V1(1.0f, 0.0f, (f4 - 0.78f) / 0.22000003f);
+        this.a.setShader(new LinearGradient(0.0f, 0.0f, getWidth(), 0.0f, new int[]{argb, argb2}, (float[]) null, Shader.TileMode.CLAMP));
+    }
+
+    public final void b(float f) {
+        int argb;
+        float M = nm.M(6.0f);
+        float a = mvh.a(((f - M) + (nm.M(13.0f) - (this.b.getStrokeWidth() / 2.0f))) / (getWidth() - (M * 2.0f)), 0.0f, 1.0f);
+        byte b = this.c;
+        qo2 qo2Var = this.e;
+        if (b != 1) {
+            int i = qo2Var.o1;
+            if (b != 2) {
+                argb = Color.argb(255, (int) (a * 255.0f), Color.green(i), Color.blue(qo2Var.o1));
+            } else {
+                argb = Color.argb(255, Color.red(i), Color.green(qo2Var.o1), (int) (a * 255.0f));
+            }
+        } else {
+            argb = Color.argb(255, Color.red(qo2Var.o1), (int) (a * 255.0f), Color.blue(qo2Var.o1));
         }
-        fArr[2] = f3;
-        int HSVToColor2 = Color.HSVToColor(fArr);
-        po2 po2Var2 = this.n;
-        po2Var2.o1 = HSVToColor2;
-        po2Var2.A0(HSVToColor2, 0);
+        qo2Var.A0(so2.p(argb, Color.alpha(qo2Var.o1)), 4);
         invalidate();
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
+        int green;
         super.onDraw(canvas);
+        float height = getHeight() / 2.0f;
+        float M = nm.M(6.0f);
         RectF rectF = nm.P;
-        rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
-        canvas.drawRoundRect(rectF, nm.M(8.0f), nm.M(8.0f), this.a);
-        canvas.drawRoundRect(rectF, nm.M(8.0f), nm.M(8.0f), this.b);
-        float M = nm.M(13.0f);
-        Paint paint = this.c;
-        float M2 = nm.M(16.0f);
-        int width = (getWidth() - getPaddingLeft()) - getPaddingRight();
-        int height = (getHeight() - getPaddingTop()) - getPaddingBottom();
-        float f = width;
-        float a = trh.a(this.d * f, M2, f - M2) + getPaddingLeft();
-        float f2 = height;
-        float a2 = trh.a(this.e * f2, M2, f2 - M2) + getPaddingTop();
-        Rect rect = nm.Q;
-        Drawable drawable = this.f;
-        drawable.getPadding(rect);
-        float f3 = rect.bottom;
-        drawable.setBounds((int) ((a - M) - rect.left), (int) ((a2 - M) - rect.top), (int) (a + M + f3), (int) (a2 + M + f3));
-        drawable.draw(canvas);
-        canvas.drawCircle(a, a2, M, paint);
-        z38.J1(a, a2, M - (paint.getStrokeWidth() / 2.0f), ro2.p(this.n.o1, 255), canvas);
+        rectF.set(M, height - M, getWidth() - M, height + M);
+        canvas.drawRoundRect(rectF, nm.M(16.0f), nm.M(16.0f), this.a);
+        byte b = this.c;
+        qo2 qo2Var = this.e;
+        if (b != 1) {
+            int i = qo2Var.o1;
+            if (b != 2) {
+                green = Color.red(i);
+            } else {
+                green = Color.blue(i);
+            }
+        } else {
+            green = Color.green(qo2Var.o1);
+        }
+        float f = green / 255.0f;
+        float M2 = nm.M(13.0f);
+        Paint paint = this.b;
+        float strokeWidth = M2 - (paint.getStrokeWidth() / 2.0f);
+        float max = Math.max(M + strokeWidth, (((getWidth() - (2.0f * M)) * f) + M) - strokeWidth);
+        canvas.drawCircle(max, height, M2, paint);
+        s58.J1(max, height, strokeWidth, this.d, canvas);
     }
 
     @Override
     public final void onSizeChanged(int i, int i2, int i3, int i4) {
         super.onSizeChanged(i, i2, i3, i4);
-        this.a.setShader(new LinearGradient(0.0f, getPaddingTop(), 0.0f, i2 - getPaddingBottom(), new int[]{-65536, -256, -16711936, -16711681, -16776961, -65281, -65536}, (float[]) null, Shader.TileMode.CLAMP));
-        this.b.setShader(new LinearGradient(getPaddingLeft(), 0.0f, i - getPaddingRight(), 0.0f, new int[]{-1, 0, 0, -16777216}, new float[]{0.06f, 0.22f, 0.78f, 0.94f}, Shader.TileMode.MIRROR));
+        a();
     }
 
     @Override
@@ -115,17 +113,15 @@ public final class ko2 extends View {
                     if (actionMasked == 3) {
                         getParent().requestDisallowInterceptTouchEvent(false);
                     }
-                } else {
-                    a(motionEvent);
                 }
             } else {
+                b(motionEvent.getX());
                 getParent().requestDisallowInterceptTouchEvent(false);
-                a(motionEvent);
             }
-        } else {
-            getParent().requestDisallowInterceptTouchEvent(true);
-            a(motionEvent);
+            return true;
         }
+        getParent().requestDisallowInterceptTouchEvent(true);
+        b(motionEvent.getX());
         return true;
     }
 }

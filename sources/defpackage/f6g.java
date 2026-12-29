@@ -1,40 +1,29 @@
 package defpackage;
 
-import android.util.Log;
-import com.google.android.gms.common.api.Status;
-import java.io.IOException;
-import java.net.HttpURLConnection;
-import java.net.URL;
-public final class f6g implements Runnable {
-    public static final lj0 c = new lj0("RevokeAccessOperation", new String[0]);
-    public final String a;
-    public final fab b;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class f6g extends c4 {
+    public static final Parcelable.Creator<f6g> CREATOR = new y47((byte) 22);
+    public final int a;
+    public final String b;
+    public final int c;
 
-    public f6g(String str) {
-        dvh.f(str);
-        this.a = str;
-        this.b = new fab(null, (byte) 0);
+    public f6g(int i, int i2, String str) {
+        str.getClass();
+        this.a = i;
+        this.b = str;
+        this.c = i2;
     }
 
     @Override
-    public final void run() {
-        lj0 lj0Var = c;
-        Status status = Status.h;
-        try {
-            HttpURLConnection httpURLConnection = (HttpURLConnection) new URL("https://accounts.google.com/o/oauth2/revoke?token=".concat(this.a)).openConnection();
-            httpURLConnection.setRequestProperty("Content-Type", "application/x-www-form-urlencoded");
-            int responseCode = httpURLConnection.getResponseCode();
-            if (responseCode == 200) {
-                status = Status.e;
-            } else {
-                Log.e(lj0Var.b, lj0Var.b("Unable to revoke access!", new Object[0]));
-            }
-            lj0Var.a("Response Code: " + responseCode, new Object[0]);
-        } catch (IOException e) {
-            Log.e(lj0Var.b, lj0Var.b("IOException when revoking access: ".concat(String.valueOf(e.toString())), new Object[0]));
-        } catch (Exception e2) {
-            Log.e(lj0Var.b, lj0Var.b("Exception when revoking access: ".concat(String.valueOf(e2.toString())), new Object[0]));
-        }
-        this.b.a(status);
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = n0i.r(parcel, 20293);
+        n0i.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        n0i.l(parcel, 2, this.b);
+        n0i.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        n0i.s(parcel, r);
     }
 }

@@ -1,67 +1,17 @@
 package defpackage;
-public final class glh extends g4h {
-    private static final glh zzb;
-    private int zzd;
-    private int zze;
-    private int zzg;
-    private int zzi;
-    private String zzf = "";
-    private String zzh = "";
+public final class glh implements s08 {
+    public static final glh a = new Object();
 
     static {
-        glh glhVar = new glh();
-        zzb = glhVar;
-        g4h.k(glh.class, glhVar);
-    }
-
-    public static void n(glh glhVar, String str) {
-        glhVar.zzd |= 8;
-        glhVar.zzh = str;
-    }
-
-    public static void o(glh glhVar, String str) {
-        str.getClass();
-        glhVar.zzd |= 2;
-        glhVar.zzf = str;
-    }
-
-    public static void p(glh glhVar, int i) {
-        glhVar.zzd |= 16;
-        glhVar.zzi = i;
-    }
-
-    public static void q(glh glhVar, int i) {
-        glhVar.zzg = fhg.c(i);
-        glhVar.zzd |= 4;
-    }
-
-    public static void r(glh glhVar, int i) {
-        glhVar.zzd |= 1;
-        glhVar.zze = i;
-    }
-
-    public static nkh s() {
-        return (nkh) zzb.f();
+        zkg.l(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, new cpg(1)), 2)), 3)));
     }
 
     @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new i2h(zzb);
-                }
-                return new glh();
-            }
-            return new wch(zzb, "\u0004\u0005\u0000\u0001\u0001\u0007\u0005\u0000\u0000\u0000\u0001င\u0000\u0002ဈ\u0001\u0004᠌\u0002\u0005ဈ\u0003\u0007င\u0004", new Object[]{"zzd", "zze", "zzf", "zzg", btg.d, "zzh", "zzi"});
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
         }
-        return (byte) 1;
+        throw new ClassCastException();
     }
 }

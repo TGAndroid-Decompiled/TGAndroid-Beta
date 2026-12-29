@@ -1,125 +1,64 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Looper;
-public final class o94 {
-    public static final short E;
-    public static final boolean F;
-    public boolean A;
-    public final String B;
-    public boolean C;
-    public final boolean D;
-    public final Context a;
-    public final apb b;
-    public qnb c;
-    public qnb d;
-    public qnb e;
-    public qnb f;
-    public final x10 g;
-    public final g51 h;
-    public Looper i;
-    public final int j;
-    public final n10 k;
-    public final boolean l;
-    public final boolean m;
-    public final g7a n;
-    public final j3a o;
-    public final short p;
-    public final short q;
-    public final short r;
-    public final te3 s;
-    public final short t;
-    public final short u;
-    public int v;
-    public int w;
-    public int x;
-    public final int y;
-    public boolean z;
+import android.os.Bundle;
+public final class o94 extends Exception {
+    public static final String H;
+    public static final String I;
+    public static final String J;
+    public static final String w;
+    public static final String x;
+    public static final String y;
+    public final int a;
+    public final long b;
+    public final Bundle c;
+    public final byte d;
+    public final String e;
+    public final int f;
+    public final et4 h;
+    public final int n;
+    public final h77 r;
+    public final boolean s;
 
     static {
-        short s;
-        if (t7f.S()) {
-            s = 30000;
-        } else {
-            s = 10000;
-        }
-        E = s;
-        F = true;
+        String str = lbf.a;
+        w = "0";
+        x = "1";
+        y = "2";
+        H = "3";
+        I = "4";
+        J = "5";
     }
 
-    public o94(Context context, qnb qnbVar, qnb qnbVar2) {
-        short s;
-        x10 x10Var = new x10(context, (byte) 4);
-        o60 o60Var = new o60((byte) 3);
-        x10 x10Var2 = new x10(context, (byte) 5);
-        g51 g51Var = new g51((byte) 6);
-        context.getClass();
-        this.a = context;
-        this.c = qnbVar;
-        this.d = qnbVar2;
-        this.e = x10Var;
-        this.f = o60Var;
-        this.g = x10Var2;
-        this.h = g51Var;
-        this.i = t7f.B();
-        this.k = n10.i;
-        this.l = true;
-        this.m = true;
-        this.n = g7a.f;
-        this.p = (short) 5000;
-        this.q = (short) 15000;
-        this.r = (short) 3000;
-        this.o = j3a.b;
-        this.s = new te3(t7f.X(20L), t7f.X(500L));
-        this.b = apb.a;
-        this.t = (short) 500;
-        this.u = (short) 2000;
-        this.v = 600000;
-        boolean z = F;
-        if (z) {
-            s = E;
-        } else {
-            s = 2147483647;
-        }
-        this.w = s;
-        this.x = z ? 60000 : Integer.MAX_VALUE;
-        this.y = 600000;
-        this.z = true;
-        this.B = "";
-        this.j = -1000;
-        new kl2();
-        this.C = true;
-        this.D = true;
+    public o94(int r14, java.lang.Throwable r15, int r16, java.lang.String r17, int r18, defpackage.et4 r19, int r20, defpackage.h77 r21, boolean r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.o94.<init>(int, java.lang.Throwable, int, java.lang.String, int, et4, int, h77, boolean):void");
     }
 
-    public final ea4 a() {
-        evh.q(!this.A);
-        this.A = true;
-        return new ea4(this);
+    public final o94 a(h77 h77Var) {
+        String message = getMessage();
+        String str = lbf.a;
+        return new o94(message, getCause(), this.a, this.d, this.e, this.f, this.h, this.n, h77Var, this.b, this.s);
     }
 
-    public final void b() {
-        evh.q(!this.A);
-        this.C = false;
+    public o94(String str, Throwable th, int i, int i2, String str2, int i3, et4 et4Var, int i4, h77 h77Var, long j, boolean z) {
+        super(str, th);
+        Bundle bundle = Bundle.EMPTY;
+        Bundle bundle2 = Bundle.EMPTY;
+        this.a = i;
+        this.c = bundle2;
+        this.b = j;
+        boolean z2 = false;
+        wyh.f(!z || i2 == 1);
+        wyh.f((th != null || i2 == 3) ? true : z2);
+        this.d = i2;
+        this.e = str2;
+        this.f = i3;
+        this.h = et4Var;
+        this.n = i4;
+        this.r = h77Var;
+        this.s = z;
     }
 
-    public final void c(ve3 ve3Var) {
-        evh.q(!this.A);
-        ve3Var.getClass();
-        this.f = new ye3(ve3Var, (byte) 1);
-    }
-
-    public final void d(gg3 gg3Var) {
-        evh.q(!this.A);
-        gg3Var.getClass();
-        this.e = new ye3(gg3Var, (byte) 3);
-    }
-
-    public o94(Context context, xi9 xi9Var) {
-        this(context, new ye3(xi9Var, (byte) 5), new x10(context, (byte) 1));
-    }
-
-    public o94(Context context) {
-        this(context, new x10(context, (byte) 2), new x10(context, (byte) 3));
+    public o94(int i, Exception exc, int i2) {
+        this(i, exc, i2, null, -1, null, 4, null, false);
     }
 }

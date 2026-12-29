@@ -1,49 +1,43 @@
 package defpackage;
 
-import android.graphics.RectF;
-import android.view.View;
-import java.util.WeakHashMap;
-public final class n0g implements Runnable {
-    public final byte a;
-    public final o0g b;
+import android.content.pm.PackageInfo;
+import android.os.Build;
+import java.lang.reflect.InvocationTargetException;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public final class n0g extends qp {
+    public final Pattern d;
 
-    public n0g(o0g o0gVar, byte b) {
-        this.a = b;
-        this.b = o0gVar;
+    public n0g() {
+        super("ALGORITHMIC_DARKENING", "ALGORITHMIC_DARKENING");
+        this.d = Pattern.compile("\\A\\d+");
     }
 
     @Override
-    public final void run() {
-        g0g a;
-        byte b = this.a;
-        o0g o0gVar = this.b;
-        switch (b) {
-            case 0:
-                if (o0gVar.w != 0) {
-                    o0gVar.i(false);
-                    return;
+    public final boolean b() {
+        int i;
+        PackageInfo packageInfo;
+        boolean b = super.b();
+        if (b && (i = Build.VERSION.SDK_INT) < 29) {
+            boolean z = m0g.a;
+            if (i >= 26) {
+                packageInfo = ix5.c();
+            } else {
+                try {
+                    packageInfo = m0g.b();
+                } catch (ClassNotFoundException | IllegalAccessException | NoSuchMethodException | InvocationTargetException unused) {
+                    packageInfo = null;
                 }
-                return;
-            default:
-                int i = o0gVar.K;
-                if (i != 0) {
-                    int i2 = i - 1;
-                    o0gVar.K = i2;
-                    if (i2 == 0) {
-                        if (o0gVar.L) {
-                            a = o0gVar.r;
-                        } else {
-                            View view = o0gVar.I;
-                            RectF rectF = ezf.e;
-                            WeakHashMap weakHashMap = fef.a;
-                            a = ezf.a(ydf.a(view), view, view.getRootView());
-                        }
-                        o0gVar.k(a, false);
-                        return;
-                    }
-                    return;
-                }
-                return;
+            }
+            if (packageInfo == null) {
+                return false;
+            }
+            Matcher matcher = this.d.matcher(packageInfo.versionName);
+            if (!matcher.find() || Integer.parseInt(packageInfo.versionName.substring(matcher.start(), matcher.end())) < 105) {
+                return false;
+            }
+            return true;
         }
+        return b;
     }
 }

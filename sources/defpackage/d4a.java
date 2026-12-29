@@ -1,27 +1,25 @@
 package defpackage;
+public final class d4a {
+    public static final d4a a;
+    public static final d4a b;
+    public static final d4a c;
+    public static final d4a[] d;
 
-import android.view.View;
-public final class d4a implements View.OnClickListener {
-    public final vc a;
-
-    public d4a(vc vcVar) {
-        this.a = vcVar;
+    static {
+        ?? r0 = new Enum("NETWORK_UNMETERED", 0);
+        a = r0;
+        ?? r1 = new Enum("DEVICE_IDLE", 1);
+        b = r1;
+        ?? r3 = new Enum("DEVICE_CHARGING", 2);
+        c = r3;
+        d = new d4a[]{r0, r1, r3};
     }
 
-    @Override
-    public final void onClick(View view) {
-        e4a e4aVar = (e4a) this.a.d;
-        for (int i = 0; i < e4aVar.e.size(); i++) {
-            xa7 xa7Var = (xa7) e4aVar.e.get(i);
-            boolean z = e4aVar.L;
-            int i2 = b6f.w0;
-            if (z) {
-                og4.I(j5.a(i2).a).g(xa7Var.I0());
-            } else {
-                og4.I(j5.a(i2).a).a0(xa7Var.I0(), xa7Var, 0, 0);
-                au3.q(e4aVar.d).y();
-            }
-        }
-        e4aVar.d(true);
+    public static d4a valueOf(String str) {
+        return (d4a) Enum.valueOf(d4a.class, str);
+    }
+
+    public static d4a[] values() {
+        return (d4a[]) d.clone();
     }
 }

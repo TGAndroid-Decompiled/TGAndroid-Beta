@@ -1,56 +1,28 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 public final class ayd extends TLMethod {
-    public boolean exclude_pinned;
-    public int flags;
-    public int folder_id;
-    public long hash;
-    public int limit;
-    public int offset_date;
-    public int offset_id;
-    public p5c offset_peer;
+    public ArrayList<n4c> events = new ArrayList<>();
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        ebd ebdVar;
-        if (i != -780898236) {
-            if (i != -253500010) {
-                if (i != 771611027) {
-                    ebdVar = null;
-                } else {
-                    ebdVar = new ebd();
-                }
-            } else {
-                ebdVar = new ebd();
-            }
-        } else {
-            ebdVar = new ebd();
-        }
-        return (ebd) TLObject.TLdeserialize("messages.Dialogs", ebdVar, inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override
     public final String getName() {
-        return "messages.getDialogs";
+        return "help.saveAppLog";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1594569905);
-        int flag = TLObject.setFlag(this.flags, 1, this.exclude_pinned);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeInt32(this.folder_id);
-        }
-        outputSerializedData.writeInt32(this.offset_date);
-        outputSerializedData.writeInt32(this.offset_id);
-        this.offset_peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.limit);
-        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt32(1862465352);
+        Vector.serialize(outputSerializedData, this.events);
     }
 }

@@ -5,9 +5,9 @@ public final class rc0 {
     public final String c;
     public final String d;
     public final byte e;
-    public final fj2 f;
+    public final gj2 f;
 
-    public rc0(String str, String str2, String str3, String str4, int i, fj2 fj2Var) {
+    public rc0(String str, String str2, String str3, String str4, int i, gj2 gj2Var) {
         if (str != null) {
             this.a = str;
             if (str2 != null) {
@@ -17,19 +17,19 @@ public final class rc0 {
                     if (str4 != null) {
                         this.d = str4;
                         this.e = i;
-                        this.f = fj2Var;
+                        this.f = gj2Var;
                         return;
                     }
-                    i1g.h("Null installUuid");
+                    i3g.j("Null installUuid");
                     throw null;
                 }
-                i1g.h("Null versionName");
+                i3g.j("Null versionName");
                 throw null;
             }
-            i1g.h("Null versionCode");
+            i3g.j("Null versionCode");
             throw null;
         }
-        i1g.h("Null appIdentifier");
+        i3g.j("Null appIdentifier");
         throw null;
     }
 

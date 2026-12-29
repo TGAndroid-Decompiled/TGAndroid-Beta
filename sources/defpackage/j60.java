@@ -4,7 +4,7 @@ import org.webrtc.MediaStream;
 import org.webrtc.NativeLifecycleLock;
 import org.webrtc.RtpSender;
 import org.webrtc.TimestampAligner;
-public final class j60 implements we6, nv2, NativeLifecycleLock.NativePointerCallable {
+public final class j60 implements af6, ov2, NativeLifecycleLock.NativePointerCallable {
     public final byte a;
     public final long b;
 
@@ -15,7 +15,7 @@ public final class j60 implements we6, nv2, NativeLifecycleLock.NativePointerCal
 
     @Override
     public final void accept(Object obj) {
-        ((ap8) obj).d(this.b);
+        ((sq8) obj).d(this.b);
     }
 
     @Override
@@ -41,9 +41,9 @@ public final class j60 implements we6, nv2, NativeLifecycleLock.NativePointerCal
     @Override
     public final void invoke(Object obj) {
         x50 x50Var;
-        pc3 pc3Var = (pc3) obj;
-        rc3 rc3Var = pc3Var.a;
-        if (pc3Var == rc3Var.j && (x50Var = rc3Var.n) != null) {
+        qc3 qc3Var = (qc3) obj;
+        sc3 sc3Var = qc3Var.a;
+        if (qc3Var == sc3Var.j && (x50Var = sc3Var.n) != null) {
             x50Var.n(this.b);
         }
     }

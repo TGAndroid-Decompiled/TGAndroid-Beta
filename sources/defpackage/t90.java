@@ -1,24 +1,24 @@
 package defpackage;
 
 import android.os.Build;
-public final class t90 implements mz7 {
+public final class t90 implements s08 {
     public static final t90 a = new Object();
-    public static final kf4 b = kf4.c("appId");
-    public static final kf4 c = kf4.c("deviceModel");
-    public static final kf4 d = kf4.c("sessionSdkVersion");
-    public static final kf4 e = kf4.c("osVersion");
-    public static final kf4 f = kf4.c("logEnvironment");
-    public static final kf4 g = kf4.c("androidAppInfo");
+    public static final lf4 b = lf4.c("appId");
+    public static final lf4 c = lf4.c("deviceModel");
+    public static final lf4 d = lf4.c("sessionSdkVersion");
+    public static final lf4 e = lf4.c("osVersion");
+    public static final lf4 f = lf4.c("logEnvironment");
+    public static final lf4 g = lf4.c("androidAppInfo");
 
     @Override
     public final void a(Object obj, Object obj2) {
         dt dtVar = (dt) obj;
-        nz7 nz7Var = (nz7) obj2;
-        nz7Var.a(b, dtVar.a);
-        nz7Var.a(c, Build.MODEL);
-        nz7Var.a(d, "3.0.8");
-        nz7Var.a(e, Build.VERSION.RELEASE);
-        nz7Var.a(f, wk6.LOG_ENVIRONMENT_PROD);
-        nz7Var.a(g, dtVar.b);
+        t08 t08Var = (t08) obj2;
+        t08Var.a(b, dtVar.a);
+        t08Var.a(c, Build.MODEL);
+        t08Var.a(d, "3.0.8");
+        t08Var.a(e, Build.VERSION.RELEASE);
+        t08Var.a(f, rl6.LOG_ENVIRONMENT_PROD);
+        t08Var.a(g, dtVar.b);
     }
 }

@@ -1,52 +1,104 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
 import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public final class uo9 extends Drawable {
-    public boolean c;
-    public final Paint a = new Paint(1);
-    public final sn b = new sn(new vm9(this, (byte) 3), 420, h63.h, 0);
-    public int d = 255;
+import android.text.Layout;
+import android.text.StaticLayout;
+public final class uo9 implements ike {
+    public final byte a = 0;
+    public final Object b;
+    public final Object c;
 
-    public uo9(int i) {
-        a(i);
-    }
-
-    public final void a(int i) {
-        this.a.setColor(i);
+    public uo9(StaticLayout staticLayout, Rect rect) {
+        this.b = staticLayout;
+        this.c = rect;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        float e = this.b.e(this.c);
-        if (e <= 0.0f) {
-            return;
+    public final Layout a() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return (StaticLayout) obj;
+            default:
+                t2g t2gVar = (t2g) obj;
+                u2g u2gVar = t2gVar.h;
+                if (u2gVar == null) {
+                    u2g u2gVar2 = new u2g(t2gVar);
+                    t2gVar.h = u2gVar2;
+                    return u2gVar2;
+                }
+                return u2gVar;
         }
-        Paint paint = this.a;
-        paint.setAlpha((int) (this.d * e));
-        paint.setShadowLayer(nm.M(12.0f) * e, 0.0f, nm.M(3.0f), aje.q1(e, 805306368));
-        Rect bounds = getBounds();
-        float M = nm.M(8.0f) * e;
-        float M2 = nm.M(0.0f) * e;
-        float M3 = nm.M(12.0f) * e;
-        canvas.drawRoundRect(bounds.left + M, bounds.top + M2, bounds.right - M, (nm.M(6.0f) * e) + (bounds.bottom - M2), M3, M3, paint);
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
+    public final Rect c() {
+        switch (this.a) {
+            case 0:
+                return (Rect) this.c;
+            default:
+                return null;
+        }
     }
 
     @Override
-    public final void setAlpha(int i) {
-        this.d = i;
+    public final CharSequence getPrefix() {
+        byte b = this.a;
+        return null;
     }
 
     @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
+    public final int getRow() {
+        switch (this.a) {
+            case 0:
+                return 0;
+            default:
+                return ((ew9) this.c).a0;
+        }
+    }
+
+    @Override
+    public final CharSequence getText() {
+        switch (this.a) {
+            case 0:
+                StaticLayout staticLayout = (StaticLayout) this.b;
+                if (staticLayout == null) {
+                    return null;
+                }
+                return staticLayout.getText();
+            default:
+                Layout a = a();
+                if (a == null) {
+                    return null;
+                }
+                return a.getText();
+        }
+    }
+
+    @Override
+    public final int getX() {
+        switch (this.a) {
+            case 0:
+                return 0;
+            default:
+                ew9 ew9Var = (ew9) this.c;
+                return (ew9Var.Y - ew9Var.p0) + ((t2g) this.b).b;
+        }
+    }
+
+    @Override
+    public final int getY() {
+        switch (this.a) {
+            case 0:
+                return 0;
+            default:
+                return ((ew9) this.c).Z + ((t2g) this.b).c;
+        }
+    }
+
+    public uo9(ew9 ew9Var, t2g t2gVar) {
+        this.c = ew9Var;
+        this.b = t2gVar;
     }
 }

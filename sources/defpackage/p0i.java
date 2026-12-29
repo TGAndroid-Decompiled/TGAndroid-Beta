@@ -1,28 +1,15 @@
 package defpackage;
 
-import android.os.Build;
-import android.text.TextUtils;
-import android.view.View;
+import android.os.Parcel;
+import android.os.Parcelable;
 public abstract class p0i {
-    public static void a(View view, CharSequence charSequence) {
-        if (Build.VERSION.SDK_INT >= 26) {
-            ose.a(view, charSequence);
-            return;
-        }
-        qse qseVar = qse.w;
-        if (qseVar != null && qseVar.a == view) {
-            qse.b(null);
-        }
-        if (TextUtils.isEmpty(charSequence)) {
-            qse qseVar2 = qse.x;
-            if (qseVar2 != null && qseVar2.a == view) {
-                qseVar2.a();
-            }
-            view.setOnLongClickListener(null);
-            view.setLongClickable(false);
-            view.setOnHoverListener(null);
-            return;
-        }
-        new qse(view, charSequence);
+    public static m2a a(byte[] bArr, Parcelable.Creator creator) {
+        ryh.h(creator);
+        Parcel obtain = Parcel.obtain();
+        obtain.unmarshall(bArr, 0, bArr.length);
+        obtain.setDataPosition(0);
+        m2a m2aVar = (m2a) creator.createFromParcel(obtain);
+        obtain.recycle();
+        return m2aVar;
     }
 }

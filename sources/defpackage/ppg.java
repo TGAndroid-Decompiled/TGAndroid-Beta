@@ -1,7 +1,17 @@
 package defpackage;
-public final class ppg extends dn7 implements imb {
+public final class ppg implements s08 {
+    public static final ppg a = new Object();
+
+    static {
+        zkg.l(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, new icg(1)), 2)), 3)), 4)));
+    }
+
     @Override
-    public final sc4[] a() {
-        return new sc4[]{u28.c};
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

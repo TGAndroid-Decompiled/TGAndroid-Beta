@@ -2,31 +2,23 @@ package defpackage;
 
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-public final class wcd extends TLObject {
-    public ArrayList<tub> chats;
-    public kic settings;
-    public ArrayList<qzc> users;
+import org.telegram.tgnet.TLRPC;
+public abstract class wcd extends TLObject {
+    public ArrayList<ksb> effects = new ArrayList<>();
+    public ArrayList<TLRPC.Document> documents = new ArrayList<>();
 
-    @Override
-    public final String getName() {
-        return "messages.peerSettings";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.settings = kic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.chats = Vector.deserialize(inputSerializedData, new wbe((byte) 13), z);
-        this.users = Vector.deserialize(inputSerializedData, new wbe((byte) 6), z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1753266509);
-        this.settings.serializeToStream(outputSerializedData);
-        Vector.serialize(outputSerializedData, this.chats);
-        Vector.serialize(outputSerializedData, this.users);
+    public static wcd a(InputSerializedData inputSerializedData, int i, boolean z) {
+        wcd wcdVar;
+        if (i != -1109696146) {
+            if (i != -772957605) {
+                wcdVar = null;
+            } else {
+                wcdVar = new wcd();
+            }
+        } else {
+            wcdVar = new wcd();
+        }
+        return (wcd) TLObject.TLdeserialize("messages.AvailableEffects", wcdVar, inputSerializedData, i, z);
     }
 }

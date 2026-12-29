@@ -1,27 +1,33 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 public final class p4e extends TLMethod {
-    public m8c purpose;
-    public vxb receipt;
+    public ArrayList<Integer> id = new ArrayList<>();
+    public String message;
+    public byte[] option;
+    public g8c peer;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
+        return goc.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "payments.assignPlayMarketTransaction";
+        return "messages.report";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-537046829);
-        this.receipt.serializeToStream(outputSerializedData);
-        this.purpose.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-59199589);
+        this.peer.serializeToStream(outputSerializedData);
+        Vector.serializeInt(outputSerializedData, this.id);
+        outputSerializedData.writeByteArray(this.option);
+        outputSerializedData.writeString(this.message);
     }
 }

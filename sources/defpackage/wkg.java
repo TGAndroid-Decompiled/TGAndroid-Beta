@@ -1,28 +1,18 @@
 package defpackage;
-public final class wkg extends o9g {
-    public static final wkg n = new wkg(null, new Object[0], 0);
-    public final transient Object e;
-    public final transient Object[] f;
-    public final transient int h;
+public abstract class wkg {
+    public static final tc4 a;
+    public static final tc4 b;
+    public static final tc4[] c;
 
-    public wkg(Object obj, Object[] objArr, int i) {
-        super((byte) 3);
-        this.e = obj;
-        this.f = objArr;
-        this.h = i;
-    }
-
-    public static defpackage.wkg c(int r19, java.lang.Object[] r20, defpackage.wq r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wkg.c(int, java.lang.Object[], wq):wkg");
-    }
-
-    @Override
-    public final java.lang.Object get(java.lang.Object r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wkg.get(java.lang.Object):java.lang.Object");
-    }
-
-    @Override
-    public final int size() {
-        return this.h;
+    static {
+        tc4 tc4Var = new tc4("GET_CREDENTIAL", 1L);
+        a = tc4Var;
+        tc4 tc4Var2 = new tc4("CREDENTIAL_REGISTRY", 1L);
+        tc4 tc4Var3 = new tc4("CLEAR_REGISTRY", 2L);
+        tc4 tc4Var4 = new tc4("CLEAR_CREATION_OPTIONS", 1L);
+        tc4 tc4Var5 = new tc4("CLEAR_CREDENTIAL_STATE", 1L);
+        tc4 tc4Var6 = new tc4("CREATE_CREDENTIAL", 3L);
+        b = tc4Var6;
+        c = new tc4[]{tc4Var, tc4Var2, tc4Var3, tc4Var4, tc4Var5, tc4Var6, new tc4("REGISTER_CREATION_OPTIONS", 1L), new tc4("REGISTER_EXPORT", 1L), new tc4("IMPORT_CREDENTIALS", 1L), new tc4("SIGNAL_CREDENTIAL_STATE", 1L), new tc4("CLEAR_EXPORT", 1L), new tc4("IMPORT_CREDENTIALS_FOR_DEVICE_SETUP", 3L), new tc4("EXPORT_CREDENTIALS_TO_DEVICE_SETUP", 3L), new tc4("GET_CREDENTIAL_TRANSFER_CAPABILITIES", 3L)};
     }
 }

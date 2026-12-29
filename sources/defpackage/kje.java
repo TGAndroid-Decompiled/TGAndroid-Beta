@@ -1,15 +1,33 @@
 package defpackage;
 
-import org.telegram.ui.ThemeActivity;
-public final class kje extends c6 {
-    public final ThemeActivity a;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
+public final class kje extends MetricAffectingSpan {
+    public TextPaint a;
 
-    public kje(ThemeActivity themeActivity) {
-        this.a = themeActivity;
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        TextPaint textPaint2 = this.a;
+        if (textPaint2 != null) {
+            textPaint.setColor(textPaint2.getColor());
+            textPaint.setTypeface(textPaint2.getTypeface());
+            textPaint.setFlags(textPaint2.getFlags());
+            textPaint.setTextSize(textPaint2.getTextSize());
+            textPaint.baselineShift = textPaint2.baselineShift;
+            textPaint.bgColor = textPaint2.bgColor;
+        }
     }
 
     @Override
-    public final void b(int r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kje.b(int):void");
+    public final void updateMeasureState(TextPaint textPaint) {
+        TextPaint textPaint2 = this.a;
+        if (textPaint2 != null) {
+            textPaint.setColor(textPaint2.getColor());
+            textPaint.setTypeface(textPaint2.getTypeface());
+            textPaint.setFlags(textPaint2.getFlags());
+            textPaint.setTextSize(textPaint2.getTextSize());
+            textPaint.baselineShift = textPaint2.baselineShift;
+            textPaint.bgColor = textPaint2.bgColor;
+        }
     }
 }

@@ -1,84 +1,90 @@
 package defpackage;
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.ui.ProfileActivity;
-public final class wy8 extends ag9 {
-    public final byte a;
-    public final ProfileActivity b;
+import java.util.ArrayList;
+import org.json.JSONArray;
+import org.json.JSONObject;
+public final class wy8 {
+    public final String a;
+    public final long b;
+    public final String c;
+    public final String d;
+    public final ArrayList e;
+    public final String f;
+    public final rpf g;
 
-    public wy8(ProfileActivity profileActivity, byte b) {
-        this.a = b;
-        this.b = profileActivity;
-    }
-
-    @Override
-    public final void a(RecyclerView recyclerView, int i) {
-        boolean z;
-        View m;
-        byte b = this.a;
-        boolean z2 = true;
-        ProfileActivity profileActivity = this.b;
-        switch (b) {
-            case 0:
-                if (i == 1) {
-                    nm.x1(profileActivity.getParentActivity().getCurrentFocus());
-                    return;
-                }
-                return;
-            default:
-                if (i == 1) {
-                    nm.x1(profileActivity.getParentActivity().getCurrentFocus());
-                }
-                if (profileActivity.J0 && i != 2) {
-                    profileActivity.J0 = false;
-                }
-                if (i == 0 && !profileActivity.J1 && (m = profileActivity.c.m(0)) != null) {
-                    profileActivity.X3(m, 0.0f);
-                }
-                tta ttaVar = profileActivity.X0;
-                if (ttaVar != null) {
-                    if (i != 0) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    profileActivity.C1 = z;
-                    if (z || profileActivity.t2) {
-                        z2 = false;
-                    }
-                    ttaVar.setEnabled(z2);
-                }
-                my8 my8Var = profileActivity.R;
-                boolean z3 = profileActivity.a.M1;
-                my8Var.getClass();
-                return;
+    public wy8(JSONObject jSONObject) {
+        this.a = jSONObject.optString("formattedPrice");
+        this.b = jSONObject.optLong("priceAmountMicros");
+        this.c = jSONObject.optString("priceCurrencyCode");
+        String optString = jSONObject.optString("offerIdToken");
+        rpf rpfVar = null;
+        this.d = true == optString.isEmpty() ? null : optString;
+        jSONObject.optString("offerId").getClass();
+        jSONObject.optString("purchaseOptionId").getClass();
+        jSONObject.optInt("offerType");
+        JSONArray optJSONArray = jSONObject.optJSONArray("offerTags");
+        this.e = new ArrayList();
+        if (optJSONArray != null) {
+            for (int i = 0; i < optJSONArray.length(); i++) {
+                this.e.add(optJSONArray.getString(i));
+            }
         }
-    }
-
-    @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        switch (this.a) {
-            case 1:
-                ProfileActivity profileActivity = this.b;
-                ym5 ym5Var = profileActivity.a0;
-                boolean z = true;
-                if (ym5Var != null) {
-                    ym5Var.f(true);
+        if (jSONObject.has("fullPriceMicros")) {
+            jSONObject.optLong("fullPriceMicros");
+        }
+        JSONObject optJSONObject = jSONObject.optJSONObject("discountDisplayInfo");
+        if (optJSONObject != null) {
+            if (optJSONObject.has("percentageDiscount")) {
+                optJSONObject.optInt("percentageDiscount");
+            }
+            JSONObject optJSONObject2 = optJSONObject.optJSONObject("discountAmount");
+            if (optJSONObject2 != null) {
+                optJSONObject2.optString("formattedDiscountAmount");
+                optJSONObject2.optLong("discountAmountMicros");
+                optJSONObject2.optString("discountAmountCurrencyCode");
+            }
+        }
+        JSONObject optJSONObject3 = jSONObject.optJSONObject("validTimeWindow");
+        if (optJSONObject3 != null) {
+            if (optJSONObject3.has("startTimeMillis")) {
+                optJSONObject3.optLong("startTimeMillis");
+            }
+            if (optJSONObject3.has("endTimeMillis")) {
+                optJSONObject3.optLong("endTimeMillis");
+            }
+        }
+        JSONObject optJSONObject4 = jSONObject.optJSONObject("limitedQuantityInfo");
+        if (optJSONObject4 != null) {
+            optJSONObject4.getInt("maximumQuantity");
+            optJSONObject4.getInt("remainingQuantity");
+        }
+        this.f = jSONObject.optString("serializedDocid");
+        JSONObject optJSONObject5 = jSONObject.optJSONObject("preorderDetails");
+        if (optJSONObject5 != null) {
+            optJSONObject5.getLong("preorderReleaseTimeMillis");
+            optJSONObject5.getLong("preorderPresaleEndTimeMillis");
+        }
+        JSONObject optJSONObject6 = jSONObject.optJSONObject("rentalDetails");
+        if (optJSONObject6 != null) {
+            optJSONObject6.getString("rentalPeriod");
+            optJSONObject6.optString("rentalExpirationPeriod").getClass();
+        }
+        JSONObject optJSONObject7 = jSONObject.optJSONObject("autoPayDetails");
+        if (optJSONObject7 != null) {
+            Object obj = new Object();
+            optJSONObject7.getString("type");
+            rpfVar = obj;
+        }
+        this.g = rpfVar;
+        JSONArray optJSONArray2 = jSONObject.optJSONArray("pricingPhases");
+        if (optJSONArray2 != null) {
+            ArrayList arrayList = new ArrayList();
+            for (int i2 = 0; i2 < optJSONArray2.length(); i2++) {
+                JSONObject optJSONObject8 = optJSONArray2.optJSONObject(i2);
+                if (optJSONObject8 != null) {
+                    arrayList.add(new xy8(optJSONObject8));
                 }
-                profileActivity.T1();
-                if (profileActivity.F1 != null && !profileActivity.G1 && profileActivity.c.M0() > profileActivity.G4 - 8) {
-                    profileActivity.n2(false);
-                }
-                my8 my8Var = profileActivity.R;
-                if (my8Var.getY() > 0.0f) {
-                    z = false;
-                }
-                my8Var.setPinnedToTop(z);
-                profileActivity.g4();
-                return;
-            default:
-                return;
+            }
         }
     }
 }

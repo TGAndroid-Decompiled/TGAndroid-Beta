@@ -1,34 +1,31 @@
 package defpackage;
-
-import java.util.ArrayList;
 public final class ox6 implements Runnable {
     public final byte a;
-    public final py6 b;
-    public final ArrayList c;
-    public final String d;
+    public final zz6 b;
+    public final boolean c;
+    public final int d;
 
-    public ox6(py6 py6Var, ArrayList arrayList, String str, byte b) {
+    public ox6(zz6 zz6Var, boolean z, int i, byte b) {
         this.a = b;
-        this.b = py6Var;
-        this.c = arrayList;
-        this.d = str;
+        this.b = zz6Var;
+        this.c = z;
+        this.d = i;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        String str = this.d;
-        ArrayList arrayList = this.c;
-        py6 py6Var = this.b;
+        int i = this.d;
+        boolean z = this.c;
+        zz6 zz6Var = this.b;
         switch (b) {
             case 0:
-                nm.h3(new ox6(py6Var, arrayList, str, (byte) 2));
-                return;
-            case 1:
-                py6Var.c(str, arrayList);
+                zz6Var.u0[z ? 1 : 0] = i;
                 return;
             default:
-                py6Var.c(str, arrayList);
+                zz6Var.A0[z ? 1 : 0] = false;
+                zz6Var.B0[z ? 1 : 0] = true;
+                zz6Var.u0[z ? 1 : 0] = i;
                 return;
         }
     }

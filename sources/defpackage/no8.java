@@ -1,66 +1,49 @@
 package defpackage;
-public interface no8 {
-    void A(ixe ixeVar);
 
-    void B(int i, oo8 oo8Var, oo8 oo8Var2);
+import android.graphics.SurfaceTexture;
+import org.telegram.messenger.voip.VideoCapturerDevice;
+import org.webrtc.EglBase;
+import org.webrtc.EglRenderer;
+import org.webrtc.GlRectDrawer;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
+public final class no8 implements VideoSink {
+    public final EglRenderer a;
+    public SurfaceTexture b;
+    public boolean c;
 
-    void C(vz6 vz6Var);
+    public no8(qo8 qo8Var) {
+        EglRenderer eglRenderer = new EglRenderer("pip-egl");
+        this.a = eglRenderer;
+        eglRenderer.init(VideoCapturerDevice.getEglBase().getEglBaseContext(), EglBase.CONFIG_PLAIN, new GlRectDrawer());
+        qo8Var.setSurfaceTextureListener(new zy5(this, (byte) 1));
+        SurfaceTexture surfaceTexture = qo8Var.getSurfaceTexture();
+        if (surfaceTexture != null && qo8Var.a != null) {
+            int width = qo8Var.getWidth();
+            int height = qo8Var.getHeight();
+            if (!this.c && this.b != surfaceTexture) {
+                this.b = surfaceTexture;
+                if (width > 0 && height > 0) {
+                    eglRenderer.setLayoutAspectRatio(width / height);
+                }
+                eglRenderer.createEglSurface(surfaceTexture);
+            }
+        }
+    }
 
-    void D(vz6 vz6Var);
+    public final void a() {
+        if (this.c) {
+            return;
+        }
+        this.c = true;
+        this.a.release();
+        this.b = null;
+    }
 
-    void E(cne cneVar, int i);
-
-    void F(n94 n94Var);
-
-    void G(n94 n94Var);
-
-    void H(oh9 oh9Var);
-
-    void I(int i, boolean z);
-
-    void K(zn8 zn8Var);
-
-    void L(lo8 lo8Var);
-
-    void M(jm7 jm7Var);
-
-    void N(int i, int i2);
-
-    void P(boolean z);
-
-    void c(int i);
-
-    void e(edf edfVar);
-
-    void f(int i);
-
-    void g(int i);
-
-    void h(boolean z);
-
-    void i(mo8 mo8Var);
-
-    void j(boolean z);
-
-    void k(int i);
-
-    void l(n10 n10Var);
-
-    void m(fxe fxeVar);
-
-    void o(boolean z);
-
-    void onRenderedFirstFrame();
-
-    void p(int i, boolean z);
-
-    void q(float f);
-
-    void r(int i, nz6 nz6Var);
-
-    void t(int i);
-
-    void v(boolean z);
-
-    void y(k63 k63Var);
+    @Override
+    public final void onFrame(VideoFrame videoFrame) {
+        if (!this.c) {
+            this.a.onFrame(videoFrame);
+        }
+    }
 }

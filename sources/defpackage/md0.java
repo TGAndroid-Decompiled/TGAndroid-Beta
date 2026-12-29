@@ -3,7 +3,7 @@ package defpackage;
 import android.app.Activity;
 import android.view.View;
 import java.util.ArrayList;
-public final class md0 extends kf9 {
+public final class md0 extends ch9 {
     public final ArrayList i3;
     public final int j3;
     public int k3;
@@ -17,9 +17,9 @@ public final class md0 extends kf9 {
         this.i3 = new ArrayList();
         this.j3 = 200;
         this.k3 = -1;
-        tb6 tb6Var = new tb6();
-        tb6Var.i1(0);
-        setLayoutManager(tb6Var);
+        xb6 xb6Var = new xb6();
+        xb6Var.i1(0);
+        setLayoutManager(xb6Var);
         for (int i = 0; i < 7; i++) {
             ?? obj = new Object();
             int i2 = this.j3;

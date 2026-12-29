@@ -29,22 +29,22 @@ public final class vn0 implements View.OnAttachStateChangeListener {
                 }
                 return;
             case 1:
-                qfe qfeVar = (qfe) obj2;
-                qfeVar.k = nn.update(qfeVar.l, (View) obj, qfeVar.k, qfeVar.b);
+                mie mieVar = (mie) obj2;
+                mieVar.k = nn.update(mieVar.l, (View) obj, mieVar.k, mieVar.b);
                 return;
             default:
-                gmf gmfVar = (gmf) obj2;
-                fmf fmfVar = gmfVar.m;
-                if (fmfVar != null) {
-                    fmfVar.setPaused(!gmfVar.n);
+                aqf aqfVar = (aqf) obj2;
+                zpf zpfVar = aqfVar.m;
+                if (zpfVar != null) {
+                    zpfVar.setPaused(!aqfVar.n);
                 }
-                gmfVar.a.isAttachedToWindow();
-                int i = gmfVar.v0;
+                aqfVar.a.isAttachedToWindow();
+                int i = aqfVar.v0;
                 if (-1 != i) {
                     if (i >= 0) {
-                        yv7.f(i).n(gmfVar.x0, 70);
+                        ex7.f(i).n(aqfVar.x0, 70);
                     }
-                    gmfVar.v0 = -1;
+                    aqfVar.v0 = -1;
                     return;
                 }
                 return;
@@ -73,46 +73,46 @@ public final class vn0 implements View.OnAttachStateChangeListener {
                 paint.setShader(null);
                 return;
             case 1:
-                nn.release((View) obj, ((qfe) obj2).k);
+                nn.release((View) obj, ((mie) obj2).k);
                 return;
             default:
-                gmf gmfVar = (gmf) obj2;
-                wh2 wh2Var = gmfVar.a;
-                gmfVar.o();
-                gmfVar.M = false;
-                gmfVar.N = 0L;
-                gmfVar.s();
-                xxa xxaVar = gmfVar.Z;
-                if (xxaVar != null) {
-                    xxaVar.d();
-                    gmfVar.Z = null;
+                aqf aqfVar = (aqf) obj2;
+                xh2 xh2Var = aqfVar.a;
+                aqfVar.o();
+                aqfVar.M = false;
+                aqfVar.N = 0L;
+                aqfVar.s();
+                sza szaVar = aqfVar.Z;
+                if (szaVar != null) {
+                    szaVar.d();
+                    aqfVar.Z = null;
                 }
-                gmfVar.a0 = 1.0f;
-                wh2Var.invalidate();
-                if (wh2Var.getParent() instanceof View) {
-                    ((View) wh2Var.getParent()).invalidate();
+                aqfVar.a0 = 1.0f;
+                xh2Var.invalidate();
+                if (xh2Var.getParent() instanceof View) {
+                    ((View) xh2Var.getParent()).invalidate();
                 }
-                gmfVar.t();
-                qof qofVar = gmfVar.k;
-                WeakHashMap weakHashMap = qofVar.e;
-                weakHashMap.remove((wh2) obj);
+                aqfVar.t();
+                ksf ksfVar = aqfVar.k;
+                WeakHashMap weakHashMap = ksfVar.e;
+                weakHashMap.remove((xh2) obj);
                 if (weakHashMap.isEmpty()) {
-                    qofVar.a();
+                    ksfVar.a();
                 }
-                wh2Var.isAttachedToWindow();
-                int i = gmfVar.v0;
+                xh2Var.isAttachedToWindow();
+                int i = aqfVar.v0;
                 if (-1 != i) {
                     if (i >= 0) {
-                        yv7.f(i).n(gmfVar.x0, 70);
+                        ex7.f(i).n(aqfVar.x0, 70);
                     }
-                    gmfVar.v0 = -1;
+                    aqfVar.v0 = -1;
                 }
-                fmf fmfVar = gmfVar.m;
-                if (fmfVar != null) {
-                    fmfVar.setPaused(true);
+                zpf zpfVar = aqfVar.m;
+                if (zpfVar != null) {
+                    zpfVar.setPaused(true);
                 }
-                gmfVar.l.stop();
-                gmfVar.H = false;
+                aqfVar.l.stop();
+                aqfVar.H = false;
                 return;
         }
     }

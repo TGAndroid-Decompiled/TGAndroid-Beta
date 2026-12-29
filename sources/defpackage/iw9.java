@@ -1,504 +1,382 @@
 package defpackage;
 
-import android.media.MediaCodec;
-import android.media.MediaFormat;
-import java.io.File;
-import java.io.IOException;
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-import org.telegram.messenger.video.MP4Builder;
-import org.telegram.messenger.video.Mp4Movie;
-public final class iw9 {
-    public final File a;
-    public final short b;
-    public final boolean c;
-    public final boolean d;
-    public final rv9 e;
-    public final dx9 f;
-    public volatile n40 g;
-    public MP4Builder k;
-    public MediaFormat l;
-    public MediaFormat m;
-    public long p;
-    public long q;
-    public long r;
-    public long t;
-    public byte u;
-    public ByteBuffer v;
-    public boolean x;
-    public boolean y;
-    public boolean z;
-    public final ArrayList h = new ArrayList();
-    public final hw9 i = new hw9(33333);
-    public final hw9 j = new hw9(21333);
-    public int n = -1;
-    public int o = -1;
-    public long s = Long.MIN_VALUE;
-    public final MediaCodec.BufferInfo w = new MediaCodec.BufferInfo();
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+public abstract class iw9 extends FrameLayout {
+    public static long U;
+    public static final int V = 0;
+    public float H;
+    public bm3 I;
+    public int J;
+    public int K;
+    public boolean L;
+    public boolean M;
+    public int N;
+    public int O;
+    public VelocityTracker P;
+    public boolean Q;
+    public float R;
+    public float S;
+    public Paint T;
+    public bm3 a;
+    public View b;
+    public c3b c;
+    public a d;
+    public float e;
+    public boolean f;
+    public ValueAnimator h;
+    public cp n;
+    public boolean r;
+    public int s;
+    public boolean w;
+    public lr5 x;
+    public sza y;
 
-    public iw9(File file, int i, boolean z, boolean z2, rv9 rv9Var, dx9 dx9Var) {
-        this.a = file;
-        this.b = i;
-        this.c = z;
-        this.d = z2;
-        this.e = rv9Var;
-        this.f = dx9Var;
-    }
-
-    public static int a(ByteBuffer byteBuffer) {
-        if (byteBuffer.limit() >= 4 && byteBuffer.get(0) == 0 && byteBuffer.get(1) == 0 && byteBuffer.get(2) == 0 && byteBuffer.get(3) == 1) {
-            return 4;
-        }
-        if (byteBuffer.limit() >= 3 && byteBuffer.get(0) == 0 && byteBuffer.get(1) == 0 && byteBuffer.get(2) == 1) {
-            return 3;
-        }
-        return 0;
-    }
-
-    public static String d(ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
-        return "offset=" + bufferInfo.offset + ", size=" + bufferInfo.size + ", ptsUs=" + bufferInfo.presentationTimeUs + ", flags=" + bufferInfo.flags + ", position=" + byteBuffer.position() + ", limit=" + byteBuffer.limit() + ", capacity=" + byteBuffer.capacity();
-    }
-
-    public static String e(ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
-        int i;
-        int i2;
-        String str;
-        q(byteBuffer, bufferInfo);
-        int i3 = bufferInfo.offset;
-        int i4 = bufferInfo.size + i3;
-        int f = f(byteBuffer, i3, i4);
-        if (f == bufferInfo.offset) {
-            i = p(byteBuffer, f, i4);
-            i2 = 0;
-            while (f >= 0) {
-                i2++;
-                f = f(byteBuffer, p(byteBuffer, f, i4) + f, i4);
-            }
-        } else {
-            i = 0;
-            i2 = 0;
-        }
-        StringBuilder sb = new StringBuilder(d(byteBuffer, bufferInfo));
-        sb.append(", format=");
-        if (i2 > 0) {
-            str = "annex-b";
-        } else {
-            str = "avcc";
-        }
-        sb.append(str);
-        sb.append(", nalCount=");
-        sb.append(i2);
-        sb.append(", firstPrefix=");
-        sb.append(i);
-        sb.append(", head=");
-        int i5 = bufferInfo.offset;
-        StringBuilder sb2 = new StringBuilder();
-        int min = Math.min(16, i4 - i5);
-        for (int i6 = 0; i6 < min; i6++) {
-            if (i6 > 0) {
-                sb2.append(' ');
-            }
-            int i7 = byteBuffer.get(i5 + i6) & 255;
-            if (i7 < 16) {
-                sb2.append('0');
-            }
-            sb2.append(Integer.toHexString(i7));
-        }
-        sb.append(sb2.toString());
-        return sb.toString();
-    }
-
-    public static int f(ByteBuffer byteBuffer, int i, int i2) {
-        int i3;
-        while (true) {
-            int i4 = i + 2;
-            if (i4 < i2) {
-                if (byteBuffer.get(i) != 0 || byteBuffer.get(i + 1) != 0 || (byteBuffer.get(i4) != 1 && ((i3 = i + 3) >= i2 || byteBuffer.get(i4) != 0 || byteBuffer.get(i3) != 1))) {
-                    i++;
-                }
+    public static void f(bm3 bm3Var, bm3 bm3Var2, float f) {
+        int measuredWidth;
+        if (bm3Var == null) {
+            if (bm3Var2 != null) {
+                measuredWidth = bm3Var2.getFragmentView().getMeasuredWidth();
             } else {
-                return -1;
+                return;
             }
+        } else {
+            measuredWidth = bm3Var.getFragmentView().getMeasuredWidth();
         }
-        return i;
+        if (bm3Var != null) {
+            if (bm3Var.getFragmentView() != null) {
+                bm3Var.getFragmentView().setAlpha(1.0f - f);
+                bm3Var.getFragmentView().setTranslationX(measuredWidth * 0.6f * f);
+            }
+            bm3Var.setPreviewOpenedProgress(1.0f - f);
+        }
+        if (bm3Var2 != null) {
+            if (bm3Var2.getFragmentView() != null) {
+                bm3Var2.getFragmentView().setAlpha(1.0f);
+                bm3Var2.getFragmentView().setTranslationX((1.0f - f) * measuredWidth);
+            }
+            bm3Var2.setPreviewReplaceProgress(f);
+        }
     }
 
-    public static boolean n(MediaFormat mediaFormat, MediaFormat mediaFormat2, String... strArr) {
-        if (mediaFormat != null) {
-            for (String str : strArr) {
-                ByteBuffer byteBuffer = mediaFormat.getByteBuffer(str);
-                ByteBuffer byteBuffer2 = mediaFormat2.getByteBuffer(str);
-                if (byteBuffer != null && byteBuffer2 != null) {
-                    int a = a(byteBuffer);
-                    int a2 = a(byteBuffer2);
-                    int limit = byteBuffer.limit() - a;
-                    if (limit == byteBuffer2.limit() - a2) {
-                        for (int i = 0; i < limit; i++) {
-                            if (byteBuffer.get(a + i) == byteBuffer2.get(a2 + i)) {
-                            }
-                        }
-                        continue;
-                    }
-                } else if (byteBuffer == byteBuffer2) {
-                }
+    public static int getRightPaddingSize() {
+        if (apa.l1) {
+            return 74;
+        }
+        return 76;
+    }
+
+    public final void a() {
+        if (!this.f) {
+            return;
+        }
+        e(false);
+        b();
+    }
+
+    public final void b() {
+        this.f = false;
+        if (!apa.c()) {
+            this.e = 0.0f;
+            g();
+            bm3 bm3Var = this.a;
+            if (bm3Var != null) {
+                bm3Var.onPause();
+                this.a.onFragmentDestroy();
+                removeAllViews();
+                this.a = null;
+                ex7.e().k(ex7.A4, new Object[0]);
             }
+            d(false);
+            return;
+        }
+        this.n.d();
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.e, 0.0f);
+        this.h = ofFloat;
+        ofFloat.addUpdateListener(new fw9(this, (byte) 0));
+        this.h.addListener(new hw9(this, (byte) 0));
+        this.h.setDuration(250L);
+        this.h.setInterpolator(i63.f);
+        this.h.start();
+    }
+
+    public final boolean c() {
+        if (this.a != null) {
             return true;
         }
         return false;
     }
 
-    public static int p(ByteBuffer byteBuffer, int i, int i2) {
-        if (i + 3 < i2 && byteBuffer.get(i + 2) == 0) {
-            return 4;
-        }
-        return 3;
-    }
+    public abstract void d(boolean z);
 
-    public static void q(ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
-        int i = bufferInfo.offset;
-        int i2 = bufferInfo.size;
-        long j = i + i2;
-        if (i >= 0 && i2 >= 0 && j <= byteBuffer.limit()) {
-            return;
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        float f2;
+        if (this.w) {
+            f(this.I, this.a, this.H);
+            invalidate();
         }
-        int i3 = bufferInfo.offset;
-        int i4 = bufferInfo.size;
-        int position = byteBuffer.position();
-        int limit = byteBuffer.limit();
-        int capacity = byteBuffer.capacity();
-        throw new IOException("Invalid codec buffer range: offset=" + i3 + ", size=" + i4 + ", position=" + position + ", limit=" + limit + ", capacity=" + capacity);
-    }
-
-    public final MediaCodec.BufferInfo b(boolean z, MediaCodec.BufferInfo bufferInfo, long j) {
-        hw9 hw9Var;
-        long max;
-        hw9 hw9Var2 = this.j;
-        hw9 hw9Var3 = this.i;
-        if (z) {
-            hw9Var = hw9Var3;
+        super.dispatchDraw(canvas);
+        float f3 = this.e;
+        a aVar = this.d;
+        if (aVar != null && aVar.getActionMode() != null) {
+            f = this.d.getActionMode().getAlpha();
         } else {
-            hw9Var = hw9Var2;
+            f = 0.0f;
         }
-        if (j < 0) {
-            max = Math.max(0L, j + bufferInfo.presentationTimeUs);
+        a aVar2 = this.d;
+        if (aVar2 == null) {
+            f2 = 0.0f;
         } else {
-            if (this.s != j) {
-                this.s = j;
-                this.t = Math.max(j, Math.max(hw9Var3.a(), hw9Var2.a()));
-                hw9Var3.a = Long.MIN_VALUE;
-                hw9Var3.b = Long.MIN_VALUE;
-                hw9Var2.a = Long.MIN_VALUE;
-                hw9Var2.b = Long.MIN_VALUE;
+            f2 = aVar2.s0;
+        }
+        float max = Math.max(f, f2) * f3;
+        if (this.a != null && this.d != null && max > 0.0f) {
+            Paint paint = this.T;
+            if (paint == null) {
+                paint = new Paint();
+                this.T = paint;
             }
-            long j2 = hw9Var.a;
-            if (j2 == Long.MIN_VALUE) {
-                j2 = bufferInfo.presentationTimeUs;
-                hw9Var.a = j2;
-            }
-            max = Math.max(0L, bufferInfo.presentationTimeUs - j2) + this.t;
-        }
-        long j3 = bufferInfo.presentationTimeUs;
-        long j4 = hw9Var.b;
-        if (j4 != Long.MIN_VALUE) {
-            long j5 = j3 - j4;
-            if (j5 > 0 && j5 < 1000000) {
-                hw9Var.d = j5;
-            }
-        }
-        hw9Var.b = j3;
-        hw9Var.c = Math.max(hw9Var.c, max);
-        MediaCodec.BufferInfo bufferInfo2 = new MediaCodec.BufferInfo();
-        bufferInfo2.set(bufferInfo.offset, bufferInfo.size, max, bufferInfo.flags);
-        return bufferInfo2;
-    }
-
-    public final synchronized void c(File file) {
-        if (this.k != null) {
-            long nanoTime = System.nanoTime();
-            try {
-                this.k.finishMovie(file);
-                rv9 rv9Var = this.e;
-                rv9Var.b("MP4 preview written: file=" + file.getName() + ", size=" + file.length() + ", elapsedMs=" + ((System.nanoTime() - nanoTime) / 1000000));
-            } catch (Exception e) {
-                throw new IOException("Unable to create preview MP4", e);
-            }
-        } else {
-            throw new IOException("MP4 tracks are not initialized");
-        }
-    }
-
-    public final synchronized void g() {
-        if (this.z) {
-            return;
-        }
-        if (this.k != null) {
-            long nanoTime = System.nanoTime();
-            try {
-                this.k.finishMovie();
-                this.z = true;
-                m(this.a.length());
-                rv9 rv9Var = this.e;
-                rv9Var.b("MP4 finalized: file=" + this.a.getName() + ", size=" + this.a.length() + ", videoSamples=" + this.q + ", audioSamples=" + this.r + ", elapsedMs=" + ((System.nanoTime() - nanoTime) / 1000000));
-                return;
-            } catch (Exception e) {
-                throw new IOException("Unable to finish MP4", e);
-            }
-        }
-        throw new IOException("MP4 tracks are not initialized");
-    }
-
-    public final synchronized long h() {
-        long a;
-        a = this.i.a();
-        if (this.c) {
-            a = Math.max(a, this.j.a());
-        }
-        return a / 1000;
-    }
-
-    public final synchronized int i() {
-        MediaFormat mediaFormat = this.l;
-        if (mediaFormat != null && mediaFormat.containsKey("height")) {
-            return this.l.getInteger("height");
-        }
-        return this.b;
-    }
-
-    public final synchronized int j() {
-        MediaFormat mediaFormat = this.l;
-        if (mediaFormat != null && mediaFormat.containsKey("width")) {
-            return this.l.getInteger("width");
-        }
-        return this.b;
-    }
-
-    public final void k() {
-        boolean z = this.d;
-        ArrayList arrayList = this.h;
-        if (this.l != null) {
-            boolean z2 = this.c;
-            if (!z2 || this.m != null) {
-                Mp4Movie mp4Movie = new Mp4Movie();
-                File file = this.a;
-                mp4Movie.setCacheFile(file);
-                int j = j();
-                int i = i();
-                mp4Movie.setSize(j, i);
-                try {
-                    MP4Builder createMovie = new MP4Builder().createMovie(mp4Movie, z, false);
-                    this.k = createMovie;
-                    this.n = createMovie.addTrack(this.l, false);
-                    if (z2) {
-                        this.o = this.k.addTrack(this.m, true);
-                    }
-                    rv9 rv9Var = this.e;
-                    rv9Var.b("MP4 initialized: file=" + file.getName() + ", output=" + j + "x" + i + ", includeAudio=" + z2 + ", splitMdat=" + z + ", pendingSamples=" + arrayList.size());
-                    for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                        gw9 gw9Var = (gw9) arrayList.get(i2);
-                        s(gw9Var.a, gw9Var.b, gw9Var.c);
-                    }
-                    arrayList.clear();
-                } catch (Exception e) {
-                    throw new IOException("Unable to initialize MP4", e);
-                }
-            }
-        }
-    }
-
-    public final void l(ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
-        int position;
-        int limit;
-        int i;
-        int i2;
-        q(byteBuffer, bufferInfo);
-        int i3 = bufferInfo.offset;
-        int i4 = bufferInfo.size + i3;
-        int f = f(byteBuffer, i3, i4);
-        int i5 = bufferInfo.offset;
-        MediaCodec.BufferInfo bufferInfo2 = this.w;
-        if (f != i5) {
-            int i6 = bufferInfo.size;
-            ByteBuffer byteBuffer2 = this.v;
-            if (byteBuffer2 == null || byteBuffer2.capacity() < i6) {
-                this.v = ByteBuffer.allocateDirect(i6);
-            }
-            this.v.clear();
-            position = byteBuffer.position();
-            limit = byteBuffer.limit();
-            try {
-                byteBuffer.position(bufferInfo.offset);
-                byteBuffer.limit(bufferInfo.offset + bufferInfo.size);
-                this.v.put(byteBuffer);
-                byteBuffer.limit(limit);
-                byteBuffer.position(position);
-                this.v.flip();
-                bufferInfo2.set(0, bufferInfo.size, bufferInfo.presentationTimeUs, bufferInfo.flags);
-                return;
-            } finally {
-            }
-        }
-        int i7 = 0;
-        int i8 = f;
-        int i9 = 0;
-        while (i8 >= 0) {
-            int p = p(byteBuffer, i8, i4) + i8;
-            i8 = f(byteBuffer, p, i4);
-            if (i8 < 0) {
-                i2 = i4;
+            paint.setColor(yle.v0(null, yle.q8, false));
+            if (max == 1.0f) {
+                canvas.save();
             } else {
-                i2 = i8;
+                canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), this.S, (int) (max * 255.0f), 31);
             }
-            if (i2 > p) {
-                i7++;
-                i9 = ((i2 + 4) - p) + i9;
+            canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), this.S, this.T);
+            canvas.translate(this.d.getX(), this.d.getY());
+            canvas.save();
+            canvas.translate(this.d.getBackButton().getX(), this.d.getBackButton().getY());
+            this.d.getBackButton().draw(canvas);
+            canvas.restore();
+            if (this.d.getActionMode() != null) {
+                int i = (max > (this.d.getActionMode().getAlpha() * this.e) ? 1 : (max == (this.d.getActionMode().getAlpha() * this.e) ? 0 : -1));
+                a aVar3 = this.d;
+                if (i != 0) {
+                    aVar3.draw(canvas);
+                    canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), this.S, (int) (this.d.getActionMode().getAlpha() * 255.0f), 31);
+                    this.d.getActionMode().draw(canvas);
+                    canvas.restore();
+                } else {
+                    aVar3.getActionMode().draw(canvas);
+                }
+            } else {
+                this.d.draw(canvas);
             }
+            canvas.restore();
+            invalidate();
         }
-        if (i7 != 0) {
-            ByteBuffer byteBuffer3 = this.v;
-            if (byteBuffer3 == null || byteBuffer3.capacity() < i9) {
-                this.v = ByteBuffer.allocateDirect(i9);
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        a aVar = this.d;
+        if (view == aVar && aVar.getActionMode() != null && this.d.getActionMode().getAlpha() == 1.0f) {
+            return true;
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    public abstract void e(boolean z);
+
+    public final void g() {
+        if (!this.w && c()) {
+            setOpenProgress(this.e);
+            View view = this.b;
+            if (view != null) {
+                view.setTranslationX((1.0f - this.e) * (getMeasuredWidth() - nm.M(getRightPaddingSize())));
             }
-            this.v.clear();
-            position = byteBuffer.position();
-            limit = byteBuffer.limit();
-            while (f >= 0) {
-                try {
-                    int p2 = f + p(byteBuffer, f, i4);
-                    int f2 = f(byteBuffer, p2, i4);
-                    if (f2 < 0) {
-                        i = i4;
+            a aVar = this.d;
+            if (aVar != null) {
+                aVar.setTranslationX((1.0f - this.e) * nm.M(48.0f));
+            }
+            bm3 bm3Var = this.a;
+            if (bm3Var != null) {
+                bm3Var.setPreviewOpenedProgress(this.e);
+            }
+            invalidate();
+        }
+    }
+
+    public long getCurrentFragmetDialogId() {
+        return U;
+    }
+
+    public e getFragment() {
+        return this.a;
+    }
+
+    public View getFragmentView() {
+        return this.b;
+    }
+
+    public abstract boolean getOccupyStatusbar();
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return onTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        if (getOccupyStatusbar()) {
+            i3 = nm.m;
+        } else {
+            i3 = 0;
+        }
+        View view = this.b;
+        if (view != null) {
+            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) view.getLayoutParams();
+            layoutParams.leftMargin = nm.M(getRightPaddingSize());
+            layoutParams.topMargin = a.getCurrentActionBarHeight() + i3 + this.s;
+        }
+        a aVar = this.d;
+        if (aVar != null) {
+            ((FrameLayout.LayoutParams) aVar.getLayoutParams()).topMargin = i3;
+        }
+        super.onMeasure(i, i2);
+        int measuredWidth = (getMeasuredWidth() + getMeasuredHeight()) << 16;
+        if (this.J != measuredWidth) {
+            this.J = measuredWidth;
+            g();
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        lr5 lr5Var = this.x;
+        if ((lr5Var != null && ((ActionBarLayout) lr5Var).w()) || !c() || !this.Q) {
+            return false;
+        }
+        if (motionEvent != null) {
+            if (motionEvent.getAction() == 0) {
+                this.K = motionEvent.getPointerId(0);
+                this.L = true;
+                this.N = (int) motionEvent.getX();
+                this.O = (int) motionEvent.getY();
+                VelocityTracker velocityTracker = this.P;
+                if (velocityTracker != null) {
+                    velocityTracker.clear();
+                }
+            } else if (motionEvent.getAction() == 2 && motionEvent.getPointerId(0) == this.K) {
+                if (this.P == null) {
+                    this.P = VelocityTracker.obtain();
+                }
+                int max = Math.max(0, (int) (motionEvent.getX() - this.N));
+                int abs = Math.abs(((int) motionEvent.getY()) - this.O);
+                this.P.addMovement(motionEvent);
+                if (this.L && !this.M && max >= nm.d1(true, 0.4f) && Math.abs(max) / 3 > abs) {
+                    if (ActionBarLayout.s(this, motionEvent.getX(), motionEvent.getY()) == null) {
+                        this.L = false;
+                        this.M = true;
+                        this.N = (int) motionEvent.getX();
+                        e(false);
                     } else {
-                        i = f2;
+                        this.L = false;
                     }
-                    if (i > p2) {
-                        this.v.putInt(i - p2);
-                        byteBuffer.position(p2);
-                        byteBuffer.limit(i);
-                        this.v.put(byteBuffer);
-                        byteBuffer.limit(limit);
-                    }
-                    f = f2;
-                } finally {
+                } else if (this.M) {
+                    float f = max;
+                    this.R = f;
+                    this.e = Utilities.i(1.0f - (f / getMeasuredWidth()), 1.0f, 0.0f);
+                    g();
                 }
             }
-            byteBuffer.limit(limit);
-            byteBuffer.position(position);
-            this.v.flip();
-            bufferInfo2.set(0, this.v.remaining(), bufferInfo.presentationTimeUs, bufferInfo.flags);
-            return;
+            return this.M;
         }
-        as3.d("Annex-B video sample contains no NAL units");
-    }
-
-    public final void m(long j) {
-        if (j > this.p) {
-            this.p = j;
-            if (this.y) {
-                return;
+        if (motionEvent != null && motionEvent.getPointerId(0) == this.K && (motionEvent.getAction() == 3 || motionEvent.getAction() == 1 || motionEvent.getAction() == 6)) {
+            VelocityTracker velocityTracker2 = this.P;
+            if (velocityTracker2 == null) {
+                velocityTracker2 = VelocityTracker.obtain();
+                this.P = velocityTracker2;
             }
-            dx9 dx9Var = this.f;
-            ox9 ox9Var = (ox9) dx9Var.b;
-            lx9 lx9Var = (lx9) dx9Var.c;
-            synchronized (ox9Var.g) {
-                long j2 = lx9Var.c;
-                long j3 = j - j2;
-                if (j3 > 0 && !lx9Var.d) {
-                    lx9Var.c = j;
-                    ox9Var.k.execute(new p50(ox9Var, lx9Var, j2, j3, (byte) 13));
-                }
-            }
-        }
-    }
-
-    public final synchronized void o(android.media.MediaFormat r5, boolean r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.iw9.o(android.media.MediaFormat, boolean):void");
-    }
-
-    public final synchronized void r(boolean z, ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo, long j) {
-        if (!this.z && ((z || this.c) && bufferInfo.size > 0)) {
-            MediaCodec.BufferInfo b = b(z, bufferInfo, j);
-            n40 n40Var = this.g;
-            if (z && n40Var != null) {
-                n40Var.e(bufferInfo.presentationTimeUs, b.presentationTimeUs);
-            }
-            if (this.k == null) {
-                ByteBuffer allocateDirect = ByteBuffer.allocateDirect(bufferInfo.size);
-                byteBuffer.position(bufferInfo.offset);
-                byteBuffer.limit(bufferInfo.offset + bufferInfo.size);
-                allocateDirect.put(byteBuffer).flip();
-                b.offset = 0;
-                this.h.add(new gw9(z, allocateDirect, b));
-                return;
-            }
-            s(z, byteBuffer, b);
-        }
-    }
-
-    public final void s(boolean z, ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
-        ByteBuffer byteBuffer2;
-        MediaCodec.BufferInfo bufferInfo2;
-        String str;
-        String d;
-        int i;
-        rv9 rv9Var = this.e;
-        String str2 = null;
-        if (z) {
-            try {
-                if (!this.x) {
-                    str2 = e(byteBuffer, bufferInfo);
-                }
-                l(byteBuffer, bufferInfo);
-                byteBuffer2 = this.v;
-                bufferInfo2 = this.w;
-                if (!this.x) {
-                    this.x = true;
-                    rv9Var.b("first video sample prepared: " + str2 + ", outputSize=" + bufferInfo2.size);
-                }
-            } catch (Exception e) {
-                if (z) {
-                    if (str2 == null) {
-                        try {
-                            d = e(byteBuffer, bufferInfo);
-                        } catch (Exception unused) {
-                            d = d(byteBuffer, bufferInfo);
-                        }
-                        str2 = d;
-                    }
+            velocityTracker2.computeCurrentVelocity(1000);
+            if (this.M) {
+                float f2 = this.R;
+                float xVelocity = this.P.getXVelocity();
+                float yVelocity = this.P.getYVelocity();
+                if (f2 < getMeasuredWidth() / 3.0f && (xVelocity < 3500.0f || xVelocity < yVelocity)) {
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(this.e, 1.0f);
+                    this.h = ofFloat;
+                    ofFloat.addUpdateListener(new fw9(this, (byte) 1));
+                    this.h.addListener(new hw9(this, (byte) 1));
+                    this.h.setDuration(250L);
+                    this.h.setInterpolator(i63.f);
+                    this.h.start();
                 } else {
-                    str2 = d(byteBuffer, bufferInfo);
+                    b();
                 }
-                StringBuilder sb = new StringBuilder("MP4 sample write failed: track=");
-                String str3 = "audio";
-                if (!z) {
-                    str = "audio";
-                } else {
-                    str = "video";
-                }
-                rv9Var.a(ss6.q(str, ", ", str2, sb), e);
-                StringBuilder sb2 = new StringBuilder("Unable to write ");
-                if (z) {
-                    str3 = "video";
-                }
-                throw new IOException(ss6.q(str3, " MP4 sample: ", str2, sb2), e);
             }
-        } else {
-            byteBuffer2 = byteBuffer;
-            bufferInfo2 = bufferInfo;
+            this.L = false;
+            this.M = false;
+            VelocityTracker velocityTracker3 = this.P;
+            if (velocityTracker3 != null) {
+                velocityTracker3.recycle();
+                this.P = null;
+            }
+        } else if (motionEvent == null) {
+            this.L = false;
+            this.M = false;
+            VelocityTracker velocityTracker4 = this.P;
+            if (velocityTracker4 != null) {
+                velocityTracker4.recycle();
+                this.P = null;
+            }
         }
-        MP4Builder mP4Builder = this.k;
-        if (z) {
-            i = this.n;
-        } else {
-            i = this.o;
+        return this.M;
+    }
+
+    @Override
+    public final void removeView(View view) {
+        super.removeView(view);
+        if (view == this.b) {
+            a();
         }
-        long writeSampleData = mP4Builder.writeSampleData(i, byteBuffer2, bufferInfo2, false);
-        if (z) {
-            this.q++;
-        } else {
-            this.r++;
+    }
+
+    @Override
+    public final void removeViewInLayout(View view) {
+        super.removeViewInLayout(view);
+        if (view == this.b) {
+            a();
         }
-        if (writeSampleData > 0) {
-            m(writeSampleData);
+    }
+
+    public void setCurrentTop(int i) {
+        this.S = i;
+        View view = this.b;
+        if (view != null) {
+            view.setTranslationY((i - view.getTop()) + this.s);
         }
+        c3b c3bVar = this.c;
+        if (c3bVar != null) {
+            c3bVar.setTranslationY(i - c3bVar.getTop());
+        }
+    }
+
+    public void setFragmentViewPadding(int i) {
+        this.s = i;
+    }
+
+    public void setTransitionPaddingBottom(int i) {
+        bm3 bm3Var = this.a;
+        if (nu8.B(bm3Var)) {
+            float f = i;
+            bm3Var.b1 = f;
+            bm3Var.h.setTranslationY(((-f) - bm3Var.k1) - bm3Var.j1);
+        }
+    }
+
+    public void setOpenProgress(float f) {
     }
 }

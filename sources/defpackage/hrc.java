@@ -1,34 +1,27 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class hrc extends grc {
-    private int flags;
-    public vxb json;
-    public String zoom_token;
-
-    @Override
-    public final String getName() {
-        return "statsGraph";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.json = vxb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.zoom_token = inputSerializedData.readString(z);
+public abstract class hrc extends TLObject {
+    public static hrc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        switch (i) {
+            case -1783830449:
+                tLObject = new TLObject();
+                break;
+            case -336796051:
+                tLObject = new TLObject();
+                break;
+            case 1069099867:
+                tLObject = new TLObject();
+                break;
+            case 1689466081:
+                tLObject = new orc();
+                break;
+            default:
+                tLObject = null;
+                break;
         }
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1901828938);
-        outputSerializedData.writeInt32(this.flags);
-        this.json.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.zoom_token);
-        }
+        return (hrc) TLObject.TLdeserialize("ShareTheme", tLObject, inputSerializedData, i, z);
     }
 }

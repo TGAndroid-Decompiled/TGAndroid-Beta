@@ -1,203 +1,652 @@
 package defpackage;
 
-import android.media.MediaCodec;
-import android.media.MediaExtractor;
-import android.media.MediaFormat;
-import java.io.Closeable;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.nio.ShortBuffer;
-import java.util.Arrays;
-import java.util.concurrent.atomic.AtomicBoolean;
-public final class pfb implements up3 {
-    public boolean H;
-    public boolean I;
-    public boolean J;
-    public float[] K;
-    public int L;
-    public int M;
-    public final MediaExtractor a;
-    public final MediaCodec b;
-    public final Closeable c;
-    public final zfb d;
-    public final AtomicBoolean e;
-    public final long f;
-    public final long h;
-    public final MediaCodec.BufferInfo n;
-    public int r;
-    public int s;
-    public long w;
-    public final long x;
-    public double y;
+import android.text.TextUtils;
+import j$.util.Comparator$CC;
+import j$.util.Objects;
+import java.util.AbstractSet;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.TreeSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+public class pfb {
+    public static HashMap B;
+    public final int c;
+    public final long d;
+    public final byte e;
+    public final int f;
+    public final AbstractSet k;
+    public final AbstractSet l;
+    public boolean r;
+    public boolean t;
+    public boolean u;
+    public boolean v;
+    public boolean w;
+    public final o1b x;
+    public ofb y;
+    public boolean z;
+    public int a = 0;
+    public final ArrayList b = new ArrayList();
+    public final ArrayList g = new ArrayList();
+    public final HashMap h = new HashMap();
+    public final ArrayList i = new ArrayList();
+    public final HashMap j = new HashMap();
+    public final HashSet m = new HashSet();
+    public boolean n = true;
+    public boolean o = true;
+    public final ArrayList p = new ArrayList();
+    public final mfb q = new mfb(this, (byte) 3);
+    public int s = -1;
+    public int A = -1;
 
-    public pfb(defpackage.xfb r14, long r15, long r17, defpackage.zfb r19, java.util.concurrent.atomic.AtomicBoolean r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pfb.<init>(xfb, long, long, zfb, java.util.concurrent.atomic.AtomicBoolean):void");
-    }
-
-    @Override
-    public final int c(int i, int i2, float[] fArr) {
-        MediaCodec mediaCodec;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        double d;
-        double d2;
-        int dequeueInputBuffer;
-        int i7 = 0;
-        if (this.J || (mediaCodec = this.b) == null || i2 <= 0) {
-            return 0;
-        }
-        int i8 = this.L;
-        int i9 = this.M;
-        if (i8 < i9) {
-            i3 = Math.min(i2, i9 - i8);
-            System.arraycopy(this.K, this.L, fArr, i, i3);
-            int i10 = this.L + i3;
-            this.L = i10;
-            if (i10 >= this.M) {
-                this.M = 0;
-                this.L = 0;
-            }
+    public pfb(int i, long j, int i2, int i3, ubf ubfVar) {
+        this.c = i;
+        this.d = j;
+        this.e = i2;
+        this.f = i3;
+        this.x = new o1b(this, ubfVar, (byte) 29);
+        if (i2 == 0 && i3 > 0) {
+            this.k = new LinkedHashSet();
+            this.l = new LinkedHashSet();
         } else {
-            i3 = 0;
+            this.k = new TreeSet(Comparator$CC.reverseOrder());
+            this.l = new TreeSet(Comparator$CC.reverseOrder());
         }
-        while (i3 < i2 && !this.I) {
-            AtomicBoolean atomicBoolean = this.e;
-            if (atomicBoolean != null && atomicBoolean.get()) {
-                break;
-            }
-            boolean z = true;
-            if (!this.H && (dequeueInputBuffer = mediaCodec.dequeueInputBuffer(5000L)) >= 0) {
-                ByteBuffer inputBuffer = mediaCodec.getInputBuffer(dequeueInputBuffer);
-                MediaExtractor mediaExtractor = this.a;
-                int readSampleData = mediaExtractor.readSampleData(inputBuffer, i7);
-                if (readSampleData >= 0) {
-                    i4 = i3;
-                    long j = this.h;
-                    if (j == Long.MAX_VALUE || mediaExtractor.getSampleTime() <= j) {
-                        this.b.queueInputBuffer(dequeueInputBuffer, 0, readSampleData, mediaExtractor.getSampleTime(), 0);
-                        mediaExtractor.advance();
-                    }
-                } else {
-                    i4 = i3;
-                }
-                this.b.queueInputBuffer(dequeueInputBuffer, 0, 0, 0L, 4);
-                this.H = true;
-            } else {
-                i4 = i3;
-            }
-            MediaCodec.BufferInfo bufferInfo = this.n;
-            int dequeueOutputBuffer = mediaCodec.dequeueOutputBuffer(bufferInfo, 5000L);
-            if (dequeueOutputBuffer == -2) {
-                MediaFormat outputFormat = mediaCodec.getOutputFormat();
-                if (outputFormat.containsKey("sample-rate")) {
-                    this.r = outputFormat.getInteger("sample-rate");
-                }
-                if (outputFormat.containsKey("channel-count")) {
-                    this.s = outputFormat.getInteger("channel-count");
-                }
-            } else if (dequeueOutputBuffer >= 0) {
-                if ((bufferInfo.flags & 4) != 0) {
-                    this.I = true;
-                }
-                if (bufferInfo.size > 0) {
-                    long j2 = bufferInfo.presentationTimeUs;
-                    if (100000 + j2 >= this.f) {
-                        if (this.w < 0) {
-                            this.w = j2;
-                        }
-                        ByteBuffer outputBuffer = mediaCodec.getOutputBuffer(dequeueOutputBuffer);
-                        outputBuffer.position(bufferInfo.offset);
-                        outputBuffer.limit(bufferInfo.offset + bufferInfo.size);
-                        ShortBuffer asShortBuffer = outputBuffer.order(ByteOrder.LITTLE_ENDIAN).asShortBuffer();
-                        int max = Math.max(1, this.s);
-                        int remaining = asShortBuffer.remaining() / max;
-                        double d3 = this.r / 16000.0d;
-                        i5 = i4;
-                        while (true) {
-                            d = this.y;
-                            boolean z2 = z;
-                            double d4 = d3;
-                            d2 = remaining;
-                            if (d >= d2) {
-                                break;
-                            }
-                            int i11 = (int) d;
-                            int max2 = Math.max(i11 + 1, Math.min(remaining, (int) (d + d4)));
-                            int i12 = 0;
-                            for (int i13 = i11; i13 < max2; i13++) {
-                                for (int i14 = 0; i14 < max; i14++) {
-                                    i12 += asShortBuffer.get((i13 * max) + i14);
-                                }
-                            }
-                            float f = (i12 / ((max2 - i11) * max)) / 32768.0f;
-                            if (i5 < i2) {
-                                fArr[i + i5] = f;
-                                i5++;
-                            } else {
-                                int i15 = this.M;
-                                float[] fArr2 = this.K;
-                                if (i15 == fArr2.length) {
-                                    fArr2 = Arrays.copyOf(fArr2, Math.max(2048, fArr2.length << 1));
-                                    this.K = fArr2;
-                                }
-                                int i16 = this.M;
-                                this.M = i16 + 1;
-                                fArr2[i16] = f;
-                            }
-                            this.y += d4;
-                            z = z2;
-                            d3 = d4;
-                        }
-                        this.y = d - d2;
-                        i6 = 0;
-                        mediaCodec.releaseOutputBuffer(dequeueOutputBuffer, false);
-                        i3 = i5;
-                        i7 = i6;
-                    }
-                }
-                i5 = i4;
-                i6 = 0;
-                mediaCodec.releaseOutputBuffer(dequeueOutputBuffer, false);
-                i3 = i5;
-                i7 = i6;
-            }
-            i6 = 0;
-            i3 = i4;
-            i7 = i6;
-        }
-        return i3;
+        s();
     }
 
-    @Override
-    public final synchronized void close() {
-        if (this.J) {
+    public static long b(dc7 dc7Var) {
+        if (dc7Var == null) {
+            return 0L;
+        }
+        long j = dc7Var.k.date;
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTimeInMillis(j * 1000);
+        return (calendar.get(2) * 100) + (calendar.get(1) * 10000) + calendar.get(5);
+    }
+
+    public static boolean e(dc7 dc7Var, boolean z, boolean z2) {
+        if (dc7Var != null && dc7Var.K4()) {
+            if (!z || !dc7.f4(dc7Var.k)) {
+                if ((z2 && dc7.Z4(dc7Var.k)) || (dc7Var.l.media instanceof TLRPC.TL_messageMediaUnsupported)) {
+                    return true;
+                }
+                return false;
+            }
+            return true;
+        }
+        return false;
+    }
+
+    public static void v(AbstractSet abstractSet, ArrayList arrayList) {
+        LinkedHashSet linkedHashSet = new LinkedHashSet();
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            Integer num = (Integer) obj;
+            if (abstractSet.contains(num)) {
+                linkedHashSet.add(num);
+            }
+        }
+        Iterator it = abstractSet.iterator();
+        while (it.hasNext()) {
+            Integer num2 = (Integer) it.next();
+            if (!linkedHashSet.contains(num2)) {
+                linkedHashSet.add(num2);
+            }
+        }
+        abstractSet.clear();
+        abstractSet.addAll(linkedHashSet);
+    }
+
+    public final void A(List list) {
+        StringBuilder sb = new StringBuilder("StoriesList ");
+        sb.append((int) this.e);
+        sb.append("{");
+        sb.append(this.d);
+        sb.append("} updateDeletedStories {");
+        sb.append(xfb.j0(list));
+        y69.r("}", sb);
+        if (list != null) {
+            boolean z = false;
+            for (int i = 0; i < list.size(); i++) {
+                TL_stories.StoryItem storyItem = (TL_stories.StoryItem) list.get(i);
+                if (storyItem != null) {
+                    Integer valueOf = Integer.valueOf(storyItem.id);
+                    AbstractSet abstractSet = this.l;
+                    boolean contains = abstractSet.contains(valueOf);
+                    AbstractSet abstractSet2 = this.k;
+                    if (contains || abstractSet2.contains(Integer.valueOf(storyItem.id))) {
+                        abstractSet.remove(Integer.valueOf(storyItem.id));
+                        abstractSet2.remove(Integer.valueOf(storyItem.id));
+                        int i2 = this.s;
+                        if (i2 != -1) {
+                            this.s = i2 - 1;
+                        }
+                        z = true;
+                    }
+                    u(storyItem.id, true);
+                }
+            }
+            if (z) {
+                d(true);
+                x();
+            }
+        }
+    }
+
+    public final void B(ArrayList arrayList, boolean z) {
+        v(this.k, arrayList);
+        v(this.l, arrayList);
+        d(false);
+        if (z) {
+            ?? tLMethod = new TLMethod();
+            int i = this.c;
+            tLMethod.peer = mk7.w1(i).n1(this.d);
+            tLMethod.album_id = this.f;
+            tLMethod.order = new ArrayList<>(arrayList);
+            ConnectionsManager.getInstance(i).sendRequest(tLMethod, null);
+        }
+    }
+
+    public void C(ArrayList arrayList, boolean z) {
+        if (this.f > 0) {
+            B(arrayList, z);
             return;
         }
-        this.J = true;
-        try {
-            MediaCodec mediaCodec = this.b;
-            if (mediaCodec != null) {
-                mediaCodec.stop();
-                this.b.release();
-            }
-        } catch (Throwable unused) {
+        ArrayList arrayList2 = new ArrayList(arrayList);
+        int i = this.c;
+        int f = mk7.w1(i).r4.H2.f();
+        if (arrayList2.size() > f) {
+            arrayList2.subList(f, arrayList2.size()).clear();
         }
-        try {
-            this.a.release();
-        } catch (Throwable unused2) {
+        ArrayList arrayList3 = this.g;
+        if (arrayList3.size() == arrayList2.size()) {
+            for (int i2 = 0; i2 < arrayList3.size() && arrayList3.get(i2) == arrayList2.get(i2); i2++) {
+            }
         }
-        Closeable closeable = this.c;
-        if (closeable != null) {
-            zfb zfbVar = this.d;
-            if (zfbVar != null) {
-                zfbVar.a.remove(closeable);
+        arrayList3.clear();
+        arrayList3.addAll(arrayList2);
+        d(false);
+        if (z) {
+            yde ydeVar = new yde();
+            ydeVar.id.addAll(arrayList3);
+            ydeVar.peer = mk7.w1(i).n1(this.d);
+            ConnectionsManager.getInstance(i).sendRequest(ydeVar, new bg1((byte) 12));
+        }
+    }
+
+    public final void D(List list, boolean z) {
+        int i;
+        boolean z2;
+        boolean z3;
+        dc7 dc7Var;
+        TL_stories.StoryItem storyItem;
+        StringBuilder sb = new StringBuilder("StoriesList ");
+        byte b = this.e;
+        sb.append((int) b);
+        sb.append("{");
+        sb.append(this.d);
+        sb.append("} updateStories {");
+        sb.append(xfb.j0(list));
+        y69.r("}", sb);
+        if (list != null) {
+            ArrayList arrayList = new ArrayList();
+            int i2 = 0;
+            boolean z4 = false;
+            while (true) {
+                int size = list.size();
+                i = this.f;
+                if (i2 >= size) {
+                    break;
+                }
+                TL_stories.StoryItem storyItem2 = (TL_stories.StoryItem) list.get(i2);
+                if (storyItem2 != null) {
+                    Integer valueOf = Integer.valueOf(storyItem2.id);
+                    AbstractSet abstractSet = this.l;
+                    boolean contains = abstractSet.contains(valueOf);
+                    AbstractSet abstractSet2 = this.k;
+                    if (!contains && !abstractSet2.contains(Integer.valueOf(storyItem2.id))) {
+                        z2 = false;
+                    } else {
+                        z2 = true;
+                    }
+                    if (b != 1 && !storyItem2.pinned) {
+                        z3 = false;
+                    } else {
+                        z3 = true;
+                    }
+                    if (i > 0) {
+                        ArrayList<Integer> arrayList2 = storyItem2.albums;
+                        if (arrayList2 != null && arrayList2.contains(Integer.valueOf(i))) {
+                            z3 = true;
+                        } else {
+                            z3 = false;
+                        }
+                    }
+                    if (storyItem2 instanceof TL_stories.TL_storyItemDeleted) {
+                        z3 = false;
+                    }
+                    HashMap hashMap = this.j;
+                    if (z2 != z3) {
+                        if (!z3) {
+                            h50.q(storyItem2.id, new StringBuilder("StoriesList remove story "));
+                            u(storyItem2.id, true);
+                            int i3 = this.s;
+                            if (i3 != -1) {
+                                this.s = i3 - 1;
+                            }
+                        } else if (this.r) {
+                            ug4.b("StoriesList put story " + storyItem2.id);
+                            t(y(storyItem2), false);
+                            arrayList.add(Integer.valueOf(storyItem2.id));
+                            int i4 = this.s;
+                            if (i4 != -1) {
+                                this.s = i4 + 1;
+                            }
+                        } else if (!this.u) {
+                            ug4.b("StoriesList cannot put story " + storyItem2.id + " -> reload");
+                            if (this.A != -1) {
+                                ConnectionsManager.getInstance(this.c).cancelRequest(this.A, true);
+                                this.A = -1;
+                            }
+                            w();
+                            int size2 = this.i.size();
+                            hashMap.clear();
+                            abstractSet.clear();
+                            abstractSet2.clear();
+                            j();
+                            this.r = false;
+                            this.w = false;
+                            p(Utilities.j(size2, 50, 10), true);
+                        }
+                    } else if (z2 && z3 && ((dc7Var = (dc7) hashMap.get(Integer.valueOf(storyItem2.id))) == null || z || (storyItem = dc7Var.l) == null || (storyItem != storyItem2 && (storyItem.id != storyItem2.id || storyItem.media != storyItem2.media || !TextUtils.equals(storyItem.caption, storyItem2.caption))))) {
+                        h50.q(storyItem2.id, new StringBuilder("StoriesList update story "));
+                        hashMap.put(Integer.valueOf(storyItem2.id), y(storyItem2));
+                    }
+                    z4 = true;
+                }
+                i2++;
             }
-            try {
-                this.c.close();
-            } catch (Throwable unused3) {
+            if (i > 0 && !arrayList.isEmpty()) {
+                B(arrayList, false);
             }
+            if (z4) {
+                d(true);
+                x();
+            }
+        }
+    }
+
+    public final void E(int i, ArrayList arrayList, boolean z) {
+        TL_stories.StoryItem storyItem;
+        HashSet hashSet;
+        boolean add;
+        ArrayList<Integer> arrayList2;
+        int size = arrayList.size();
+        boolean z2 = false;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            Integer num = (Integer) obj;
+            num.getClass();
+            dc7 dc7Var = (dc7) this.j.get(num);
+            if (dc7Var != null && (storyItem = dc7Var.l) != null) {
+                if (storyItem.albums != null) {
+                    hashSet = new HashSet(storyItem.albums);
+                } else {
+                    hashSet = new HashSet();
+                }
+                Integer valueOf = Integer.valueOf(i);
+                if (z) {
+                    add = hashSet.remove(valueOf);
+                } else {
+                    add = hashSet.add(valueOf);
+                }
+                if (!hashSet.isEmpty()) {
+                    arrayList2 = new ArrayList<>(hashSet);
+                } else {
+                    arrayList2 = null;
+                }
+                storyItem.albums = arrayList2;
+                z2 |= add;
+            }
+        }
+        if (z2) {
+            d(true);
+            x();
+        }
+    }
+
+    public final boolean a() {
+        Long l;
+        if (B == null || (l = (Long) B.get(Integer.valueOf(Objects.hash(Integer.valueOf(this.c), Integer.valueOf(this.e), Long.valueOf(this.d), Integer.valueOf(this.f))))) == null || System.currentTimeMillis() - l.longValue() > 120000) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void c(java.util.ArrayList r12, boolean r13, boolean r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pfb.c(java.util.ArrayList, boolean, boolean):void");
+    }
+
+    public final void d(boolean z) {
+        c(this.i, this.n, this.o);
+        if (z) {
+            mfb mfbVar = this.q;
+            nm.r(mfbVar);
+            nm.h3(mfbVar);
+        }
+    }
+
+    public dc7 f(int i) {
+        return (dc7) this.j.get(Integer.valueOf(i));
+    }
+
+    public int g() {
+        boolean z = this.o;
+        ArrayList arrayList = this.i;
+        if (z && this.n) {
+            if (this.s < 0) {
+                return arrayList.size();
+            }
+            return Math.max(arrayList.size(), this.s);
+        }
+        return arrayList.size();
+    }
+
+    public ArrayList h() {
+        HashMap hashMap = this.h;
+        ArrayList arrayList = new ArrayList(hashMap.keySet());
+        Collections.sort(arrayList, new k3a((byte) 18));
+        ArrayList arrayList2 = new ArrayList();
+        int i = 0;
+        ArrayList arrayList3 = this.g;
+        byte b = this.e;
+        if (b == 0) {
+            if (this.f > 0) {
+                ArrayList arrayList4 = new ArrayList();
+                ArrayList arrayList5 = this.i;
+                int size = arrayList5.size();
+                while (i < size) {
+                    Object obj = arrayList5.get(i);
+                    i++;
+                    arrayList4.add(Integer.valueOf(((dc7) obj).l.id));
+                }
+                arrayList2.add(arrayList4);
+                return arrayList2;
+            } else if (!arrayList3.isEmpty()) {
+                arrayList2.add(new ArrayList(arrayList3));
+            }
+        }
+        int size2 = arrayList.size();
+        int i2 = 0;
+        while (i2 < size2) {
+            Object obj2 = arrayList.get(i2);
+            i2++;
+            TreeSet treeSet = (TreeSet) hashMap.get((Long) obj2);
+            if (treeSet != null) {
+                ArrayList arrayList6 = new ArrayList(treeSet);
+                if (b == 0 && !arrayList3.isEmpty()) {
+                    int size3 = arrayList3.size();
+                    int i3 = 0;
+                    while (i3 < size3) {
+                        Object obj3 = arrayList3.get(i3);
+                        i3++;
+                        Integer num = (Integer) obj3;
+                        num.getClass();
+                        arrayList6.remove(num);
+                    }
+                }
+                if (!arrayList6.isEmpty()) {
+                    arrayList2.add(arrayList6);
+                }
+            }
+        }
+        return arrayList2;
+    }
+
+    public int i() {
+        return this.l.size();
+    }
+
+    public void j() {
+        if (this.t) {
+            this.v = true;
+            return;
+        }
+        w();
+        cn7 c0 = cn7.c0(this.c);
+        c0.a.b(new nfb(this, c0, (byte) 1));
+    }
+
+    public boolean k() {
+        if (!this.t && !this.u) {
+            return false;
+        }
+        return true;
+    }
+
+    public boolean l() {
+        if (this.l.isEmpty() && a()) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean m(int i) {
+        if (this.e == 0 && this.f <= 0) {
+            return this.g.contains(Integer.valueOf(i));
+        }
+        return false;
+    }
+
+    public final int n() {
+        AbstractSet abstractSet = this.l;
+        if (!abstractSet.isEmpty()) {
+            ArrayList arrayList = new ArrayList(abstractSet);
+            for (int size = arrayList.size() - 1; size >= 0; size--) {
+                Integer num = (Integer) arrayList.get(size);
+                int intValue = num.intValue();
+                if (!this.g.contains(num)) {
+                    return intValue;
+                }
+            }
+            return -1;
+        }
+        return -1;
+    }
+
+    public final int o() {
+        int i = this.a;
+        this.a = i + 1;
+        this.b.add(Integer.valueOf(i));
+        o1b o1bVar = this.x;
+        if (o1bVar != null) {
+            nm.r(o1bVar);
+        }
+        return i;
+    }
+
+    public final void p(int i, boolean z) {
+        q(i, Collections.EMPTY_LIST, z);
+    }
+
+    public boolean q(int i, List list, boolean z) {
+        int n;
+        kde kdeVar;
+        if (this.u || ((this.r || this.w || !a()) && !z)) {
+            return false;
+        }
+        if (this.t) {
+            this.y = new ofb(this, z, i, list);
+            return false;
+        }
+        byte b = this.e;
+        long j = this.d;
+        int i2 = this.c;
+        if (b == 0) {
+            int i3 = this.f;
+            if (i3 > 0) {
+                ?? tLMethod = new TLMethod();
+                tLMethod.album_id = i3;
+                tLMethod.peer = mk7.w1(i2).n1(j);
+                n = this.l.size();
+                tLMethod.offset = n;
+                tLMethod.limit = i;
+                kdeVar = tLMethod;
+            } else {
+                ?? tLMethod2 = new TLMethod();
+                tLMethod2.peer = mk7.w1(i2).n1(j);
+                n = n();
+                tLMethod2.offset_id = n;
+                tLMethod2.limit = i;
+                kdeVar = tLMethod2;
+            }
+        } else if (b == 2) {
+            kde kdeVar2 = new kde();
+            kdeVar2.peer = mk7.w1(i2).n1(j);
+            kdeVar2.id.addAll(list);
+            n = -1;
+            kdeVar = kdeVar2;
+        } else {
+            ?? tLMethod3 = new TLMethod();
+            tLMethod3.peer = mk7.w1(i2).n1(j);
+            n = n();
+            tLMethod3.offset_id = n;
+            tLMethod3.limit = i;
+            kdeVar = tLMethod3;
+        }
+        StringBuilder sb = new StringBuilder("StoriesList ");
+        sb.append((int) b);
+        sb.append("{");
+        sb.append(j);
+        y69.r("} load", sb);
+        this.u = true;
+        this.A = ConnectionsManager.getInstance(i2).sendRequest(kdeVar, new j32(this, n, (byte) 8));
+        return true;
+    }
+
+    public boolean r(int i) {
+        Integer valueOf = Integer.valueOf(i);
+        HashSet hashSet = this.m;
+        if (hashSet.contains(valueOf)) {
+            return false;
+        }
+        hashSet.add(Integer.valueOf(i));
+        x();
+        ?? tLMethod = new TLMethod();
+        tLMethod.id = new ArrayList<>();
+        int i2 = this.c;
+        tLMethod.peer = mk7.w1(i2).n1(this.d);
+        tLMethod.id.add(Integer.valueOf(i));
+        ConnectionsManager.getInstance(i2).sendRequest(tLMethod, new bg1((byte) 2));
+        ex7.f(i2).k(ex7.O5, new Object[0]);
+        return true;
+    }
+
+    public void s() {
+        if (!this.t && !this.u && !this.w) {
+            this.t = true;
+            cn7 c0 = cn7.c0(this.c);
+            c0.a.b(new nfb(this, c0, (byte) 0));
+        }
+    }
+
+    public final void t(dc7 dc7Var, boolean z) {
+        AbstractSet abstractSet;
+        if (dc7Var == null) {
+            return;
+        }
+        this.j.put(Integer.valueOf(dc7Var.j1()), dc7Var);
+        if (z) {
+            abstractSet = this.k;
+        } else {
+            abstractSet = this.l;
+        }
+        abstractSet.add(Integer.valueOf(dc7Var.j1()));
+        long b = b(dc7Var);
+        Long valueOf = Long.valueOf(b);
+        HashMap hashMap = this.h;
+        TreeSet treeSet = (TreeSet) hashMap.get(valueOf);
+        if (treeSet == null) {
+            Long valueOf2 = Long.valueOf(b);
+            TreeSet treeSet2 = new TreeSet(Comparator$CC.reverseOrder());
+            hashMap.put(valueOf2, treeSet2);
+            treeSet = treeSet2;
+        }
+        treeSet.add(Integer.valueOf(dc7Var.j1()));
+    }
+
+    public final void u(int i, boolean z) {
+        dc7 dc7Var = (dc7) this.j.remove(Integer.valueOf(i));
+        if (z) {
+            this.k.remove(Integer.valueOf(i));
+        }
+        this.l.remove(Integer.valueOf(i));
+        this.g.remove(Integer.valueOf(i));
+        if (dc7Var != null) {
+            long b = b(dc7Var);
+            Long valueOf = Long.valueOf(b);
+            HashMap hashMap = this.h;
+            Collection collection = (Collection) hashMap.get(valueOf);
+            if (collection != null) {
+                collection.remove(Integer.valueOf(i));
+                if (collection.isEmpty()) {
+                    hashMap.remove(Long.valueOf(b));
+                }
+            }
+        }
+    }
+
+    public final void w() {
+        HashMap hashMap = B;
+        if (hashMap != null) {
+            hashMap.remove(Integer.valueOf(Objects.hash(Integer.valueOf(this.c), Integer.valueOf(this.e), Long.valueOf(this.d), Integer.valueOf(this.f))));
+        }
+    }
+
+    public void x() {
+        if (this.z) {
+            return;
+        }
+        this.z = true;
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList(this.g);
+        c(arrayList, true, true);
+        cn7 c0 = cn7.c0(this.c);
+        c0.a.b(new p1b(this, arrayList, c0, arrayList2, (byte) 12));
+    }
+
+    public final dc7 y(TL_stories.StoryItem storyItem) {
+        storyItem.dialogId = this.d;
+        storyItem.messageId = storyItem.id;
+        dc7 dc7Var = new dc7(this.c, storyItem);
+        dc7Var.s0(false);
+        return dc7Var;
+    }
+
+    public final void z(int i) {
+        o1b o1bVar;
+        Integer valueOf = Integer.valueOf(i);
+        ArrayList arrayList = this.b;
+        arrayList.remove(valueOf);
+        if (arrayList.isEmpty() && (o1bVar = this.x) != null) {
+            nm.r(o1bVar);
+            nm.i3(o1bVar, 300000L);
         }
     }
 }

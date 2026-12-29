@@ -1,41 +1,55 @@
 package defpackage;
-public final class jv2 {
-    public final float a;
-    public final double b;
-    public final int c;
-    public final long d;
-    public int e;
+public final class jv2 extends iv2 implements g9a {
+    public final long i;
+    public final long j;
 
-    public jv2(float f, int i, long j) {
-        boolean z;
-        boolean z2;
-        if (j > 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        evh.f(z);
-        if (f > 0.0f) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        evh.f(z2);
-        evh.f(0 < j);
-        this.d = j;
-        this.a = f;
-        this.c = Math.max(Math.round((((float) j) / 1000000.0f) * f), 1);
-        this.b = 1000000.0f / f;
+    public jv2(long j, long j2, int i, int i2, boolean z, boolean z2, long j3) {
+        super(j, j2, i, i2, z, z2);
+        this.i = j3;
+        this.j = j == -1 ? -1L : j;
     }
 
-    public final jv2 a() {
-        return new jv2(this.a, 0, this.d);
+    @Override
+    public final long a() {
+        return this.j;
     }
 
-    public final boolean b() {
-        if (this.e < this.c) {
-            return true;
+    @Override
+    public final long b(long j) {
+        return ((Math.max(0L, j - this.b) << 3) * 1000000) / this.e;
+    }
+
+    @Override
+    public final long c() {
+        return this.b;
+    }
+
+    @Override
+    public final a9a f(long j) {
+        long j2 = this.i;
+        if (j2 != -9223372036854775807L && j >= j2) {
+            long j3 = this.j;
+            if (j3 != -1) {
+                long j4 = this.c;
+                long j5 = this.b;
+                d9a d9aVar = new d9a(Math.max(0L, j2 - (((Math.max(0L, (j4 + j5) - j5) << 3) * 1000000) / this.e)), Math.max(j5, j3 - j4));
+                return new a9a(d9aVar, d9aVar);
+            }
         }
-        return false;
+        return super.f(j);
+    }
+
+    @Override
+    public final int g() {
+        return this.e;
+    }
+
+    @Override
+    public final long h() {
+        long j = this.i;
+        if (j != -9223372036854775807L) {
+            return j;
+        }
+        return this.f;
     }
 }

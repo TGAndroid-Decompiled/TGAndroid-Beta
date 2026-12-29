@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class rlh {
-    public static final java.io.Serializable a(defpackage.er4 r4, defpackage.fr4 r5, defpackage.uy2 r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rlh.a(er4, fr4, uy2):java.io.Serializable");
+public final class rlh implements s08 {
+    public static final rlh a = new Object();
+
+    static {
+        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

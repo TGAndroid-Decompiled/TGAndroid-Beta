@@ -1,199 +1,135 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import java.io.File;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-public final class ru1 implements kl8 {
-    public final ylc a;
-    public final ArrayList b;
-    public final xa7 c;
+import android.animation.Animator;
+import android.os.Bundle;
+import android.util.SparseArray;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+public final class ru1 extends zje {
+    public yv1 w0;
 
-    public ru1(ylc ylcVar, ArrayList arrayList, xa7 xa7Var) {
-        this.a = ylcVar;
-        this.b = arrayList;
-        this.c = xa7Var;
+    @Override
+    public final void H(int i, int i2, dc7 dc7Var) {
+        a aVar;
+        a aVar2;
+        xb7 d7;
+        yv1 yv1Var = this.w0;
+        if (yv1Var != null) {
+            int min = Math.min(i2, yv1Var.getMessagesController().r4.f2.f() + i);
+            if (dc7Var.h1() != 0 && (d7 = this.w0.d7(dc7Var.h1())) != null && !d7.i) {
+                dc7Var = d7.h;
+            }
+            if (dc7Var != null) {
+                pv1 b = pv1.b(i, min, dc7Var);
+                if (b.i != null) {
+                    ts1 ts1Var = this.w0.e0;
+                    boolean z = false;
+                    if (ts1Var != null && ts1Var.getVisibility() == 0) {
+                        aVar = ((e) this.w0).actionBar;
+                        if (aVar != null) {
+                            aVar2 = ((e) this.w0).actionBar;
+                            if (aVar2.D()) {
+                                this.w0.S5(false);
+                            }
+                        }
+                        this.w0.vc(dc7Var, b);
+                        ts1 ts1Var2 = this.w0.e0;
+                        if (ts1Var2 != null) {
+                            ts1Var2.u1();
+                            return;
+                        }
+                        return;
+                    }
+                    yv1 yv1Var2 = this.w0;
+                    yv1Var2.I5 = b;
+                    yv1Var2.K5 = dc7Var;
+                    if (yv1Var2.h != null) {
+                        z = true;
+                    }
+                    yv1Var2.C5 = new hc7(z, yv1Var2.i8(), qe2.p0(this.w0.e));
+                    yv1 yv1Var3 = this.w0;
+                    yv1Var3.C5.f(yv1Var3.K5, yv1Var3.d7(dc7Var.h1()), this.w0.a(), this.w0.I5);
+                    Bundle k = sh4.k(3, "onlySelect", "dialogsType", true);
+                    k.putBoolean("quote", true);
+                    k.putInt("messagesCount", 1);
+                    k.putBoolean("canSelectTopics", true);
+                    an3 an3Var = new an3(k);
+                    yv1 yv1Var4 = this.w0;
+                    an3Var.H2 = yv1Var4;
+                    yv1Var4.presentFragment(an3Var);
+                }
+            }
+        }
     }
 
     @Override
-    public final boolean a(int i) {
-        if (i >= 0) {
-            ArrayList arrayList = this.b;
-            if (i < arrayList.size()) {
-                TL_iv.PageBlock pageBlock = (TL_iv.PageBlock) arrayList.get(i);
-                if (pageBlock instanceof TL_iv.pageBlockVideo) {
-                    TLRPC.Document a = ly.a(this.a, ((TL_iv.pageBlockVideo) pageBlock).video_id);
-                    if (a != null) {
-                        return xa7.X4(a);
-                    }
+    public final boolean a() {
+        yv1 yv1Var;
+        yv1 yv1Var2 = this.w0;
+        if ((yv1Var2 == null || yv1Var2.a() != 489000) && (yv1Var = this.w0) != null) {
+            if (gj3.B(yv1Var.a()) || !this.w0.i8()) {
+                fke fkeVar = this.W;
+                if (fkeVar != null && ((pd2) fkeVar).getMessageObject() != null && ((pd2) this.W).getMessageObject().k != null && ((pd2) this.W).getMessageObject().k.noforwards) {
                     return false;
                 }
-                return false;
+                return true;
             }
             return false;
         }
-        return false;
+        return true;
     }
 
     @Override
-    public final File b(int i) {
-        TLRPC.Document a;
-        TLRPC.PhotoSize y;
-        if (i >= 0) {
-            ArrayList arrayList = this.b;
-            if (i < arrayList.size()) {
-                TL_iv.PageBlock pageBlock = (TL_iv.PageBlock) arrayList.get(i);
-                boolean z = pageBlock instanceof TL_iv.pageBlockPhoto;
-                ylc ylcVar = this.a;
-                if (z) {
-                    TLRPC.Photo e = ly.e(ylcVar, ((TL_iv.pageBlockPhoto) pageBlock).photo_id);
-                    if (e != null && (y = og4.y(e.sizes, nm.b1(false), false, null, false)) != null) {
-                        return ly.c(y);
-                    }
-                } else if ((pageBlock instanceof TL_iv.pageBlockVideo) && (a = ly.a(ylcVar, ((TL_iv.pageBlockVideo) pageBlock).video_id)) != null) {
-                    return ly.c(a);
-                }
+    public final boolean d() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ru1.d():boolean");
+    }
+
+    public final void d0(yv1 yv1Var) {
+        int i = 0;
+        while (true) {
+            SparseArray sparseArray = this.p0;
+            if (i < sparseArray.size()) {
+                ((Animator) sparseArray.get(sparseArray.keyAt(i))).cancel();
+                i++;
+            } else {
+                sparseArray.clear();
+                e(false);
+                this.C = null;
+                this.w0 = yv1Var;
+                return;
             }
+        }
+    }
+
+    @Override
+    public final int n() {
+        yv1 yv1Var = this.w0;
+        if (yv1Var == null) {
+            return 0;
+        }
+        return yv1Var.kb;
+    }
+
+    @Override
+    public final int o() {
+        yv1 yv1Var = this.w0;
+        if (yv1Var == null) {
+            return 0;
+        }
+        return (int) yv1Var.Y9;
+    }
+
+    @Override
+    public final ule p() {
+        yv1 yv1Var = this.w0;
+        if (yv1Var != null) {
+            return yv1Var.Na;
         }
         return null;
     }
 
     @Override
-    public final String c(int i) {
-        TLObject d = d(i);
-        if (d instanceof TLRPC.Photo) {
-            d = og4.y(((TLRPC.Photo) d).sizes, nm.b1(false), false, null, false);
-        }
-        return og4.t(null, d);
-    }
-
-    @Override
-    public final TLObject d(int i) {
-        if (i >= 0) {
-            ArrayList arrayList = this.b;
-            if (i < arrayList.size()) {
-                TL_iv.PageBlock pageBlock = (TL_iv.PageBlock) arrayList.get(i);
-                boolean z = pageBlock instanceof TL_iv.pageBlockPhoto;
-                ylc ylcVar = this.a;
-                if (z) {
-                    return ly.e(ylcVar, ((TL_iv.pageBlockPhoto) pageBlock).photo_id);
-                }
-                if (pageBlock instanceof TL_iv.pageBlockVideo) {
-                    return ly.a(ylcVar, ((TL_iv.pageBlockVideo) pageBlock).video_id);
-                }
-                return null;
-            }
-            return null;
-        }
-        return null;
-    }
-
-    @Override
-    public final boolean e(int i) {
-        return false;
-    }
-
-    @Override
-    public final TLRPC.PhotoSize f(TLObject tLObject, int[] iArr) {
-        if (tLObject instanceof TLRPC.Photo) {
-            TLRPC.PhotoSize y = og4.y(((TLRPC.Photo) tLObject).sizes, nm.b1(false), false, null, false);
-            if (y != null) {
-                int i = y.size;
-                iArr[0] = i;
-                if (i == 0) {
-                    iArr[0] = -1;
-                }
-                return y;
-            }
-            iArr[0] = -1;
-            return null;
-        }
-        if (tLObject instanceof TLRPC.Document) {
-            TLRPC.Document document = (TLRPC.Document) tLObject;
-            TLRPC.PhotoSize y2 = og4.y(document.thumbs, 320, false, null, true);
-            if (y2 == null) {
-                y2 = og4.y(document.thumbs, 90, false, null, false);
-            }
-            if (y2 != null) {
-                int i2 = y2.size;
-                iArr[0] = i2;
-                if (i2 == 0) {
-                    iArr[0] = -1;
-                }
-                return y2;
-            }
-            iArr[0] = -1;
-        }
-        return null;
-    }
-
-    @Override
-    public final Object g() {
-        return this.c;
-    }
-
-    @Override
-    public final TL_iv.PageBlock get(int i) {
-        return (TL_iv.PageBlock) this.b.get(i);
-    }
-
-    @Override
-    public final List getAll() {
-        return this.b;
-    }
-
-    @Override
-    public final void h(TL_iv.PageBlock pageBlock) {
-        ft9 ft9Var = this.c.z2;
-        if (ft9Var != null) {
-            ArrayList arrayList = ft9Var.g;
-            if (pageBlock != null) {
-                for (int i = 0; i < arrayList.size(); i++) {
-                    bs9 bs9Var = (bs9) arrayList.get(i);
-                    if (bs9Var instanceof ss9) {
-                        ss9 ss9Var = (ss9) bs9Var;
-                        ArrayList arrayList2 = ss9Var.d0;
-                        for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                            if (((vr9) arrayList2.get(i2)).b == pageBlock) {
-                                int max = Math.max(0, Math.min(i2, arrayList2.size() - 1));
-                                ValueAnimator valueAnimator = ss9Var.q0;
-                                if (valueAnimator != null) {
-                                    valueAnimator.cancel();
-                                    ss9Var.q0 = null;
-                                }
-                                if (ss9Var.g0 != max || ss9Var.h0 != 0.0f) {
-                                    ss9Var.g0 = max;
-                                    ss9Var.h0 = 0.0f;
-                                    ss9Var.i0 = false;
-                                    ss9Var.j0 = false;
-                                    View view = ss9Var.b0;
-                                    if (view != null) {
-                                        view.invalidate();
-                                        return;
-                                    }
-                                    return;
-                                }
-                                return;
-                            }
-                        }
-                        continue;
-                    }
-                }
-            }
-        }
-    }
-
-    @Override
-    public final CharSequence i(int i) {
-        return null;
-    }
-
-    @Override
-    public final int j() {
-        return this.b.size();
+    public final int s(int i) {
+        return yle.u0(i, this.w0.Na);
     }
 }

@@ -2,7 +2,7 @@ package defpackage;
 
 import android.view.KeyEvent;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class ix1 implements hs0, re, lx3, k8 {
+public final class ix1 implements hs0, re, mx3, k8 {
     public final ChatActivityEnterView a;
 
     public ix1(ChatActivityEnterView chatActivityEnterView) {
@@ -14,18 +14,18 @@ public final class ix1 implements hs0, re, lx3, k8 {
         float f = ChatActivityEnterView.s9;
         ChatActivityEnterView chatActivityEnterView = this.a;
         chatActivityEnterView.I0.f();
-        yz1 yz1Var = chatActivityEnterView.R3;
-        if (yz1Var != null) {
-            yz1Var.F0(chatActivityEnterView.I0.getTextToUse());
+        zz1 zz1Var = chatActivityEnterView.R3;
+        if (zz1Var != null) {
+            zz1Var.I0(chatActivityEnterView.I0.getTextToUse());
         }
     }
 
     @Override
     public final void n(KeyEvent keyEvent) {
         ChatActivityEnterView chatActivityEnterView;
-        py1 py1Var;
+        qy1 qy1Var;
         float f = ChatActivityEnterView.s9;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (py1Var = (chatActivityEnterView = this.a).R0) != null && py1Var.isShowing()) {
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (qy1Var = (chatActivityEnterView = this.a).R0) != null && qy1Var.isShowing()) {
             chatActivityEnterView.R0.dismiss();
         }
     }
@@ -34,10 +34,10 @@ public final class ix1 implements hs0, re, lx3, k8 {
     public final void u(ze zeVar, int i) {
         float f = ChatActivityEnterView.s9;
         ChatActivityEnterView chatActivityEnterView = this.a;
-        chatActivityEnterView.V();
-        uy1 uy1Var = chatActivityEnterView.I0;
-        if (uy1Var != null) {
-            uy1Var.setText("");
+        chatActivityEnterView.W();
+        vy1 vy1Var = chatActivityEnterView.I0;
+        if (vy1Var != null) {
+            vy1Var.setText("");
         }
     }
 }

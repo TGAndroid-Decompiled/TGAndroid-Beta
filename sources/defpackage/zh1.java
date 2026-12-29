@@ -1,23 +1,30 @@
 package defpackage;
 
 import android.content.Context;
-public final class zh1 extends zl5 {
-    public final kd6 r;
+import android.view.View;
+public final class zh1 extends u6f {
+    public static final int b = 0;
 
-    public zh1(Context context, wie wieVar) {
-        super(context, wieVar);
-        int i;
-        kd6 kd6Var = new kd6(context, wieVar);
-        this.r = kd6Var;
-        kd6Var.setTextSize(1, 14.0f);
-        cke.X(kd6Var, aje.t6, wieVar);
-        cke.G(kd6Var, aje.F6, wieVar);
-        kd6Var.setPadding(nm.M(4.0f), 0, nm.M(4.0f), 0);
-        if (ki6.a0) {
-            i = 3;
-        } else {
-            i = 5;
-        }
-        addView(kd6Var, nqh.d(-2, -2.0f, i | 48, 10.0f, 14.0f, 10.0f, 0.0f));
+    static {
+        u6f.h(new u6f());
+    }
+
+    @Override
+    public final void b(View view, v6f v6fVar, boolean z, f8f f8fVar, l8f l8fVar) {
+        ai1 ai1Var = (ai1) view;
+        CharSequence charSequence = v6fVar.m;
+        CharSequence charSequence2 = v6fVar.n;
+        ai1Var.setText(charSequence);
+        ai1Var.r.setText(charSequence2);
+    }
+
+    @Override
+    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
+        return new ai1(context, uleVar);
+    }
+
+    @Override
+    public final boolean f() {
+        return false;
     }
 }

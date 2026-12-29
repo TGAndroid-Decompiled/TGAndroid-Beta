@@ -1,26 +1,22 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
-public final class czb extends azb {
-    @Override
-    public final String getName() {
-        return "emojiGroupGreeting";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.title = inputSerializedData.readString(z);
-        this.icon_emoji_id = inputSerializedData.readInt64(z);
-        this.emoticons = Vector.deserializeString(inputSerializedData, z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2133693241);
-        outputSerializedData.writeString(this.title);
-        outputSerializedData.writeInt64(this.icon_emoji_id);
-        Vector.serializeString(outputSerializedData, this.emoticons);
+import org.telegram.tgnet.TLObject;
+public abstract class czb extends TLObject {
+    public static czb a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -1008731132) {
+            if (i != 878246344) {
+                tLObject = null;
+            } else {
+                ?? tLObject2 = new TLObject();
+                tLObject2.theme_settings = new ArrayList<>();
+                tLObject = tLObject2;
+            }
+        } else {
+            tLObject = new TLObject();
+        }
+        return (czb) TLObject.TLdeserialize("ChatTheme", tLObject, inputSerializedData, i, z);
     }
 }

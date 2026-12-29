@@ -1,20 +1,22 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class ipg {
-    public static final int a = 0;
+public final class ipg {
+    public static final ipg c;
+    public static final ipg d;
+    public final boolean a;
+    public final RuntimeException b;
 
     static {
-        ipg.class.getClassLoader();
-    }
-
-    public static void a(Parcel parcel, Parcelable parcelable) {
-        if (parcelable == null) {
-            parcel.writeInt(0);
+        if (aqg.f) {
+            d = null;
+            c = null;
             return;
         }
-        parcel.writeInt(1);
-        parcelable.writeToParcel(parcel, 0);
+        d = new ipg(false, null);
+        c = new ipg(true, null);
+    }
+
+    public ipg(boolean z, RuntimeException runtimeException) {
+        this.a = z;
+        this.b = runtimeException;
     }
 }

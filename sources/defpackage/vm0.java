@@ -15,15 +15,15 @@ public abstract class vm0 {
     public static final Matrix e = new Matrix();
     public static int f;
 
-    public static void a(lp5 lp5Var, Canvas canvas, RectF rectF, View view, ViewGroup viewGroup) {
-        b(lp5Var, canvas, rectF, view, viewGroup, 255);
+    public static void a(np5 np5Var, Canvas canvas, RectF rectF, View view, ViewGroup viewGroup) {
+        b(np5Var, canvas, rectF, view, viewGroup, 255);
     }
 
-    public static void b(lp5 lp5Var, Canvas canvas, RectF rectF, View view, ViewGroup viewGroup, int i) {
+    public static void b(np5 np5Var, Canvas canvas, RectF rectF, View view, ViewGroup viewGroup, int i) {
         boolean z;
-        if (i > 0 && lp5Var != null) {
+        if (i > 0 && np5Var != null) {
             RectF rectF2 = c;
-            if (wff.c(view, viewGroup, rectF2)) {
+            if (tjf.c(view, viewGroup, rectF2)) {
                 float f2 = rectF2.left;
                 float f3 = rectF2.top;
                 RectF rectF3 = b;
@@ -45,7 +45,7 @@ public abstract class vm0 {
                 if (z2) {
                     canvas.saveLayerAlpha(rectF3, i);
                 }
-                lp5Var.e(canvas, rectF3);
+                np5Var.e(canvas, rectF3);
                 if (z2) {
                     canvas.restore();
                 }
@@ -56,7 +56,7 @@ public abstract class vm0 {
         }
     }
 
-    public static void c(Canvas canvas, RectF rectF, View view, i22 i22Var) {
+    public static void c(Canvas canvas, RectF rectF, View view, j22 j22Var) {
         if (view.getVisibility() == 0 && view.getAlpha() > 0.0f) {
             int i = f;
             ArrayList arrayList = d;
@@ -89,7 +89,7 @@ public abstract class vm0 {
                 if (alpha < 1.0f) {
                     canvas.saveLayerAlpha(rectF2, (int) (alpha * 255.0f));
                 }
-                i22Var.a(canvas, rectF2);
+                j22Var.a(canvas, rectF2);
             } finally {
                 canvas.restoreToCount(save);
                 f--;
@@ -97,13 +97,13 @@ public abstract class vm0 {
         }
     }
 
-    public static void d(y65 y65Var, View view) {
+    public static void d(z65 z65Var, View view) {
         Bitmap bitmap;
-        if (y65Var != null && view != null && view.getWidth() != 0 && view.getHeight() != 0 && (bitmap = y65Var.f) != null && !bitmap.isRecycled() && bitmap.getWidth() != 0 && bitmap.getHeight() != 0) {
+        if (z65Var != null && view != null && view.getWidth() != 0 && view.getHeight() != 0 && (bitmap = z65Var.f) != null && !bitmap.isRecycled() && bitmap.getWidth() != 0 && bitmap.getHeight() != 0) {
             Matrix matrix = a;
             matrix.reset();
             matrix.setScale(view.getWidth() / bitmap.getWidth(), view.getHeight() / bitmap.getHeight());
-            y65Var.c(matrix);
+            z65Var.c(matrix);
         }
     }
 

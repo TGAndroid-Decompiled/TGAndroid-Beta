@@ -28,13 +28,13 @@ public final class z9 extends Drawable {
             case 1:
                 return;
             case 2:
-                lg8 lg8Var = (lg8) this.c;
-                Drawable drawable = aje.L4;
+                ei8 ei8Var = (ei8) this.c;
+                Drawable drawable = yle.L4;
                 Rect bounds = getBounds();
                 int intrinsicWidth = drawable.getIntrinsicWidth();
                 if (intrinsicWidth > 0 && !bounds.isEmpty()) {
                     float f = intrinsicWidth;
-                    float min = Math.min(1.0f, ((bounds.width() * 0.4f) * lg8Var.e0) / f) / lg8Var.e0;
+                    float min = Math.min(1.0f, ((bounds.width() * 0.4f) * ei8Var.e0) / f) / ei8Var.e0;
                     int i = intrinsicWidth / 2;
                     int centerX = bounds.centerX() - i;
                     int centerY = bounds.centerY() - i;
@@ -144,9 +144,9 @@ public final class z9 extends Drawable {
         }
     }
 
-    public z9(lg8 lg8Var) {
+    public z9(ei8 ei8Var) {
         this.a = (byte) 2;
-        this.c = lg8Var;
+        this.c = ei8Var;
         this.b = 255;
     }
 

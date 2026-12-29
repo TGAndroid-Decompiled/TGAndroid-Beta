@@ -1,20 +1,30 @@
 package defpackage;
-public final class rlf {
-    public final short a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final byte[] g;
 
-    public rlf(int i, int i2, int i3, int i4, int i5, int i6, byte[] bArr) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = i6;
-        this.g = bArr;
+import android.app.Activity;
+import android.content.Intent;
+public final class rlf implements re {
+    public final byte a;
+    public final Activity b;
+    public final Intent c;
+
+    public rlf(Activity activity, Intent intent, byte b) {
+        this.a = b;
+        this.b = activity;
+        this.c = intent;
+    }
+
+    @Override
+    public final void u(ze zeVar, int i) {
+        byte b = this.a;
+        Intent intent = this.c;
+        Activity activity = this.b;
+        switch (b) {
+            case 0:
+                activity.startActivity(intent);
+                return;
+            default:
+                activity.startActivity(intent);
+                return;
+        }
     }
 }

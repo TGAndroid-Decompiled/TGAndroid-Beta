@@ -16,10 +16,10 @@ public final class g30 implements RequestDelegate {
     public final Object g;
     public final Object h;
 
-    public g30(j40 j40Var, boolean z, xa7 xa7Var, boolean z2, Runnable runnable, long j, TLRPC.Document document) {
+    public g30(j40 j40Var, boolean z, dc7 dc7Var, boolean z2, Runnable runnable, long j, TLRPC.Document document) {
         this.e = j40Var;
         this.b = z;
-        this.f = xa7Var;
+        this.f = dc7Var;
         this.c = z2;
         this.g = runnable;
         this.d = j;
@@ -36,18 +36,18 @@ public final class g30 implements RequestDelegate {
         switch (b) {
             case 0:
                 final j40 j40Var = (j40) callback;
-                xa7 xa7Var = (xa7) obj3;
+                dc7 dc7Var = (dc7) obj3;
                 final Runnable runnable = (Runnable) obj2;
                 TLRPC.Document document = (TLRPC.Document) obj;
                 final boolean z = this.c;
                 if (tL_error != null) {
-                    if (qh4.r(tL_error.text)) {
-                        if (!this.b && xa7Var.j1() >= 0) {
-                            if (xa7.E0(xa7Var.k) >= 0) {
-                                final int j1 = xa7Var.j1();
-                                bzd bzdVar = new bzd();
-                                bzdVar.id.add(gj7.l1(j1));
-                                ConnectionsManager.getInstance(j40Var.a).sendRequest(bzdVar, new RequestDelegate() {
+                    if (rh4.r(tL_error.text)) {
+                        if (!this.b && dc7Var.j1() >= 0) {
+                            if (dc7.E0(dc7Var.k) >= 0) {
+                                final int j1 = dc7Var.j1();
+                                y1e y1eVar = new y1e();
+                                y1eVar.id.add(mk7.l1(j1));
+                                ConnectionsManager.getInstance(j40Var.a).sendRequest(y1eVar, new RequestDelegate() {
                                     @Override
                                     public final void run(TLObject tLObject2, TLRPC.TL_error tL_error2) {
                                         byte b2 = r5;
@@ -58,20 +58,20 @@ public final class g30 implements RequestDelegate {
                                         final j40 j40Var2 = j40Var;
                                         switch (b2) {
                                             case 0:
-                                                if (tLObject2 instanceof pcd) {
-                                                    pcd pcdVar = (pcd) tLObject2;
+                                                if (tLObject2 instanceof ifd) {
+                                                    ifd ifdVar = (ifd) tLObject2;
                                                     int i2 = 0;
                                                     while (true) {
-                                                        if (i2 < pcdVar.messages.size()) {
-                                                            if (pcdVar.messages.get(i2).id == i) {
-                                                                message = pcdVar.messages.get(i2);
+                                                        if (i2 < ifdVar.messages.size()) {
+                                                            if (ifdVar.messages.get(i2).id == i) {
+                                                                message = ifdVar.messages.get(i2);
                                                             } else {
                                                                 i2++;
                                                             }
                                                         }
                                                     }
                                                     if (message != null) {
-                                                        j40Var2.H0(new xa7(j40Var2.a, message, false, true), z2, runnable2, true);
+                                                        j40Var2.H0(new dc7(j40Var2.a, message, false, true), z2, runnable2, true);
                                                         return;
                                                     } else {
                                                         nm.h3(new Runnable() {
@@ -81,10 +81,10 @@ public final class g30 implements RequestDelegate {
                                                                 j40 j40Var3 = j40Var2;
                                                                 switch (b3) {
                                                                     case 0:
-                                                                        new u41((FrameLayout) j40Var3.b, j40Var3.K0).t(ki6.a0(null, null, 2131743327, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
+                                                                        new v41((FrameLayout) j40Var3.b, j40Var3.K0).t(fj6.a0(null, null, 2131743293, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
                                                                         return;
                                                                     default:
-                                                                        new u41((FrameLayout) j40Var3.b, j40Var3.K0).t(ki6.a0(null, null, 2131743327, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
+                                                                        new v41((FrameLayout) j40Var3.b, j40Var3.K0).t(fj6.a0(null, null, 2131743293, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
                                                                         return;
                                                                 }
                                                             }
@@ -98,20 +98,20 @@ public final class g30 implements RequestDelegate {
                                                     return;
                                                 }
                                             default:
-                                                if (tLObject2 instanceof pcd) {
-                                                    pcd pcdVar2 = (pcd) tLObject2;
+                                                if (tLObject2 instanceof ifd) {
+                                                    ifd ifdVar2 = (ifd) tLObject2;
                                                     int i3 = 0;
                                                     while (true) {
-                                                        if (i3 < pcdVar2.messages.size()) {
-                                                            if (pcdVar2.messages.get(i3).id == i) {
-                                                                message = pcdVar2.messages.get(i3);
+                                                        if (i3 < ifdVar2.messages.size()) {
+                                                            if (ifdVar2.messages.get(i3).id == i) {
+                                                                message = ifdVar2.messages.get(i3);
                                                             } else {
                                                                 i3++;
                                                             }
                                                         }
                                                     }
                                                     if (message != null) {
-                                                        j40Var2.H0(new xa7(j40Var2.a, message, false, true), z2, runnable2, true);
+                                                        j40Var2.H0(new dc7(j40Var2.a, message, false, true), z2, runnable2, true);
                                                         return;
                                                     } else {
                                                         nm.h3(new Runnable() {
@@ -121,10 +121,10 @@ public final class g30 implements RequestDelegate {
                                                                 j40 j40Var3 = j40Var2;
                                                                 switch (b3) {
                                                                     case 0:
-                                                                        new u41((FrameLayout) j40Var3.b, j40Var3.K0).t(ki6.a0(null, null, 2131743327, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
+                                                                        new v41((FrameLayout) j40Var3.b, j40Var3.K0).t(fj6.a0(null, null, 2131743293, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
                                                                         return;
                                                                     default:
-                                                                        new u41((FrameLayout) j40Var3.b, j40Var3.K0).t(ki6.a0(null, null, 2131743327, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
+                                                                        new v41((FrameLayout) j40Var3.b, j40Var3.K0).t(fj6.a0(null, null, 2131743293, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
                                                                         return;
                                                                 }
                                                             }
@@ -142,11 +142,11 @@ public final class g30 implements RequestDelegate {
                                 });
                                 return;
                             }
-                            final int j12 = xa7Var.j1();
-                            xqd xqdVar = new xqd();
-                            xqdVar.channel = gj7.w1(j40Var.a).j1(-xa7.E0(xa7Var.k));
-                            xqdVar.id.add(gj7.l1(j12));
-                            ConnectionsManager.getInstance(j40Var.a).sendRequest(xqdVar, new RequestDelegate() {
+                            final int j12 = dc7Var.j1();
+                            std stdVar = new std();
+                            stdVar.channel = mk7.w1(j40Var.a).j1(-dc7.E0(dc7Var.k));
+                            stdVar.id.add(mk7.l1(j12));
+                            ConnectionsManager.getInstance(j40Var.a).sendRequest(stdVar, new RequestDelegate() {
                                 @Override
                                 public final void run(TLObject tLObject2, TLRPC.TL_error tL_error2) {
                                     byte b2 = r5;
@@ -157,20 +157,20 @@ public final class g30 implements RequestDelegate {
                                     final j40 j40Var2 = j40Var;
                                     switch (b2) {
                                         case 0:
-                                            if (tLObject2 instanceof pcd) {
-                                                pcd pcdVar = (pcd) tLObject2;
+                                            if (tLObject2 instanceof ifd) {
+                                                ifd ifdVar = (ifd) tLObject2;
                                                 int i2 = 0;
                                                 while (true) {
-                                                    if (i2 < pcdVar.messages.size()) {
-                                                        if (pcdVar.messages.get(i2).id == i) {
-                                                            message = pcdVar.messages.get(i2);
+                                                    if (i2 < ifdVar.messages.size()) {
+                                                        if (ifdVar.messages.get(i2).id == i) {
+                                                            message = ifdVar.messages.get(i2);
                                                         } else {
                                                             i2++;
                                                         }
                                                     }
                                                 }
                                                 if (message != null) {
-                                                    j40Var2.H0(new xa7(j40Var2.a, message, false, true), z2, runnable2, true);
+                                                    j40Var2.H0(new dc7(j40Var2.a, message, false, true), z2, runnable2, true);
                                                     return;
                                                 } else {
                                                     nm.h3(new Runnable() {
@@ -180,10 +180,10 @@ public final class g30 implements RequestDelegate {
                                                             j40 j40Var3 = j40Var2;
                                                             switch (b3) {
                                                                 case 0:
-                                                                    new u41((FrameLayout) j40Var3.b, j40Var3.K0).t(ki6.a0(null, null, 2131743327, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
+                                                                    new v41((FrameLayout) j40Var3.b, j40Var3.K0).t(fj6.a0(null, null, 2131743293, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
                                                                     return;
                                                                 default:
-                                                                    new u41((FrameLayout) j40Var3.b, j40Var3.K0).t(ki6.a0(null, null, 2131743327, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
+                                                                    new v41((FrameLayout) j40Var3.b, j40Var3.K0).t(fj6.a0(null, null, 2131743293, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
                                                                     return;
                                                             }
                                                         }
@@ -197,20 +197,20 @@ public final class g30 implements RequestDelegate {
                                                 return;
                                             }
                                         default:
-                                            if (tLObject2 instanceof pcd) {
-                                                pcd pcdVar2 = (pcd) tLObject2;
+                                            if (tLObject2 instanceof ifd) {
+                                                ifd ifdVar2 = (ifd) tLObject2;
                                                 int i3 = 0;
                                                 while (true) {
-                                                    if (i3 < pcdVar2.messages.size()) {
-                                                        if (pcdVar2.messages.get(i3).id == i) {
-                                                            message = pcdVar2.messages.get(i3);
+                                                    if (i3 < ifdVar2.messages.size()) {
+                                                        if (ifdVar2.messages.get(i3).id == i) {
+                                                            message = ifdVar2.messages.get(i3);
                                                         } else {
                                                             i3++;
                                                         }
                                                     }
                                                 }
                                                 if (message != null) {
-                                                    j40Var2.H0(new xa7(j40Var2.a, message, false, true), z2, runnable2, true);
+                                                    j40Var2.H0(new dc7(j40Var2.a, message, false, true), z2, runnable2, true);
                                                     return;
                                                 } else {
                                                     nm.h3(new Runnable() {
@@ -220,10 +220,10 @@ public final class g30 implements RequestDelegate {
                                                             j40 j40Var3 = j40Var2;
                                                             switch (b3) {
                                                                 case 0:
-                                                                    new u41((FrameLayout) j40Var3.b, j40Var3.K0).t(ki6.a0(null, null, 2131743327, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
+                                                                    new v41((FrameLayout) j40Var3.b, j40Var3.K0).t(fj6.a0(null, null, 2131743293, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
                                                                     return;
                                                                 default:
-                                                                    new u41((FrameLayout) j40Var3.b, j40Var3.K0).t(ki6.a0(null, null, 2131743327, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
+                                                                    new v41((FrameLayout) j40Var3.b, j40Var3.K0).t(fj6.a0(null, null, 2131743293, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
                                                                     return;
                                                             }
                                                         }
@@ -246,12 +246,12 @@ public final class g30 implements RequestDelegate {
                     }
                     nm.h3(new h30(j40Var, tL_error, (byte) 1));
                 }
-                nm.h3(new kg2(j40Var, this.d, z, document, runnable));
+                nm.h3(new lg2(j40Var, this.d, z, document, runnable));
                 return;
             default:
-                final zr8 zr8Var = (zr8) callback;
-                final gj7 gj7Var = (gj7) obj3;
-                final krd krdVar = (krd) obj2;
+                final rt8 rt8Var = (rt8) callback;
+                final mk7 mk7Var = (mk7) obj3;
+                final fud fudVar = (fud) obj2;
                 final ConnectionsManager connectionsManager = (ConnectionsManager) obj;
                 final boolean z2 = this.b;
                 final boolean z3 = this.c;
@@ -259,18 +259,18 @@ public final class g30 implements RequestDelegate {
                 nm.h3(new Runnable() {
                     @Override
                     public final void run() {
-                        throw new UnsupportedOperationException("Method not decompiled: defpackage.yr8.run():void");
+                        throw new UnsupportedOperationException("Method not decompiled: defpackage.qt8.run():void");
                     }
                 });
                 return;
         }
     }
 
-    public g30(zr8 zr8Var, gj7 gj7Var, boolean z, krd krdVar, boolean z2, long j, ConnectionsManager connectionsManager) {
-        this.e = zr8Var;
-        this.f = gj7Var;
+    public g30(rt8 rt8Var, mk7 mk7Var, boolean z, fud fudVar, boolean z2, long j, ConnectionsManager connectionsManager) {
+        this.e = rt8Var;
+        this.f = mk7Var;
         this.b = z;
-        this.g = krdVar;
+        this.g = fudVar;
         this.c = z2;
         this.d = j;
         this.h = connectionsManager;

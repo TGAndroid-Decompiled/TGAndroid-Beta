@@ -1,68 +1,73 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.text.style.ImageSpan;
+import java.util.ArrayList;
 public final class ac7 {
-    public SpannableStringBuilder a;
-    public int b;
-    public Drawable c;
-    public float d;
-    public final int e;
-    public final int f;
-    public int g = -1;
-    public int h = -1;
-    public float i = 4.66f;
+    public final CharSequence a;
+    public final int b;
+    public final int c;
+    public final boolean d;
+    public float e;
+    public final ArrayList f = new ArrayList();
+    public final boolean g;
+    public final boolean h;
+    public final boolean i;
+    public final boolean j;
+    public final boolean k;
+    public final boolean l;
 
-    public ac7(int i, int i2) {
-        this.e = i;
-        this.f = i2;
+    public ac7(defpackage.dc7 r35, java.lang.CharSequence r36, android.text.TextPaint r37, int r38) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ac7.<init>(dc7, java.lang.CharSequence, android.text.TextPaint, int):void");
     }
 
-    public final CharSequence a(Context context, wie wieVar) {
-        int M;
-        int M2;
-        SpannableStringBuilder spannableStringBuilder = this.a;
-        int i = this.f;
-        if (spannableStringBuilder != null && this.c != null && nm.p == this.d) {
-            if (this.b != aje.u0(i, wieVar)) {
-                Drawable drawable = this.c;
-                int u0 = aje.u0(i, wieVar);
-                this.b = u0;
-                drawable.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN));
+    public final void a(ac7 ac7Var) {
+        if (ac7Var != null) {
+            ArrayList arrayList = ac7Var.f;
+            int i = 0;
+            while (true) {
+                ArrayList arrayList2 = this.f;
+                if (i < Math.min(arrayList2.size(), arrayList.size())) {
+                    ((zb7) arrayList2.get(i)).K = ((zb7) arrayList.get(i)).K;
+                    i++;
+                } else {
+                    return;
+                }
             }
-            return this.a;
-        } else if (context == null) {
-            return null;
-        } else {
-            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("v ");
-            this.d = nm.p;
-            Drawable mutate = context.getResources().getDrawable(this.e).mutate();
-            this.c = mutate;
-            int u02 = aje.u0(i, wieVar);
-            this.b = u02;
-            mutate.setColorFilter(new PorterDuffColorFilter(u02, PorterDuff.Mode.SRC_IN));
-            int i2 = this.g;
-            if (i2 <= 0) {
-                M = this.c.getIntrinsicWidth();
+        }
+    }
+
+    public final int b() {
+        int i;
+        int i2 = 0;
+        int i3 = 0;
+        while (true) {
+            ArrayList arrayList = this.f;
+            if (i2 < arrayList.size()) {
+                int i4 = ((zb7) arrayList.get(i2)).f;
+                zb7 zb7Var = (zb7) arrayList.get(i2);
+                if (zb7Var.N && zb7Var.h()) {
+                    i = zb7Var.J;
+                } else {
+                    i = zb7Var.w;
+                }
+                i3 += i + i4 + ((zb7) arrayList.get(i2)).h;
+                i2++;
             } else {
-                M = nm.M(i2);
+                return i3;
             }
-            int i3 = this.h;
-            if (i3 <= 0) {
-                M2 = this.c.getIntrinsicHeight();
+        }
+    }
+
+    public final int c(wd2 wd2Var) {
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList = this.f;
+            if (i < arrayList.size()) {
+                i2 += ((zb7) arrayList.get(i)).m(wd2Var) + ((zb7) arrayList.get(i)).f + ((zb7) arrayList.get(i)).h;
+                i++;
             } else {
-                M2 = nm.M(i3);
+                return i2;
             }
-            int M3 = nm.M(this.i);
-            this.c.setBounds(0, M3, M, M2 + M3);
-            spannableStringBuilder2.setSpan(new ImageSpan(this.c, 2), 0, 1, 33);
-            spannableStringBuilder2.setSpan(new vi3(nm.M(2.0f)), 1, 2, 33);
-            this.a = spannableStringBuilder2;
-            return spannableStringBuilder2;
         }
     }
 }

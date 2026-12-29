@@ -1,96 +1,317 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.ActionBar.a;
-public final class ul8 extends FrameLayout {
-    public final qne a;
-    public final v61 b;
-    public final zw3 c;
-    public ccf d;
-    public long e;
-    public float f;
-    public kz4 h;
-    public d8f n;
-    public Runnable r;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.ViewGroup;
+import java.io.File;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.PhotoViewer;
+public final class ul8 implements my2 {
+    public final String a;
+    public final ydf b;
+    public final bw6 c;
+    public final boolean d;
+    public final int e;
+    public final int f;
+    public final boolean h;
+    public final PhotoViewer n;
 
-    public ul8(Context context, wie wieVar, tn0 tn0Var) {
-        super(context);
-        this.e = -1L;
-        this.f = 1.39f;
-        a aVar = new a(context, wieVar);
-        aVar.setBackButtonImage(2131231249);
-        aVar.setTitle(ki6.M0(2131751128, null));
-        aVar.M(-1, false);
-        aVar.L(587202559, false);
-        aVar.setActionBarMenuOnItemClick(new fz5(this, (byte) 24));
-        addView(aVar, nqh.e(-1, -2, 55));
-        qne qneVar = new qne(context, null, null, wieVar, tn0Var);
-        this.a = qneVar;
-        qneVar.b1 = true;
-        addView(qneVar, nqh.d(-1, 388.0f, 87, 0.0f, 0.0f, 0.0f, 74.0f));
-        v61 v61Var = new v61(wieVar, context, true);
-        this.b = v61Var;
-        v61Var.i(ki6.M0(2131751129, null), false, true);
-        v61Var.f();
-        addView(v61Var, nqh.d(-1, 48.0f, 87, 16.0f, 10.0f, 16.0f, 16.0f));
-        zw3 zw3Var = new zw3(context, ki6.M0(2131751130, null));
-        this.c = zw3Var;
-        zw3Var.setOnClickListener(new k35(this, context, wieVar, (byte) 16));
-        addView(zw3Var, nqh.d(-1, 32.0f, 87, 60.0f, 0.0f, 60.0f, 134.0f));
-        qneVar.setDelegate(new dy3(this));
+    public ul8(PhotoViewer photoViewer, String str, ydf ydfVar, bw6 bw6Var, boolean z, int i, int i2, boolean z2) {
+        this.n = photoViewer;
+        this.a = str;
+        this.b = ydfVar;
+        this.c = bw6Var;
+        this.d = z;
+        this.e = i;
+        this.f = i2;
+        this.h = z2;
     }
 
-    public final void a(uu6 uu6Var, ccf ccfVar, wie wieVar) {
-        int i;
-        v61 v61Var = this.b;
-        v61Var.a = wieVar;
-        v61Var.I = false;
-        v61Var.updateColors();
-        int i2 = uu6Var.F;
-        if (i2 > 0 && (i = uu6Var.G) > 0) {
-            this.f = Utilities.i(i / i2, 1.39f, 0.85f);
-        } else {
-            this.f = 1.39f;
+    @Override
+    public final boolean A0() {
+        if (this.n.L7 != null) {
+            return true;
         }
-        this.d = ccfVar;
-        long j = uu6Var.d;
-        if (j >= 0) {
-            this.e = j;
-            ccfVar.p0(j, false);
-        } else {
-            this.e = ccfVar.S();
+        return false;
+    }
+
+    @Override
+    public final void B(String str) {
+        PhotoViewer photoViewer = this.n;
+        photoViewer.K7 = true;
+        c();
+        photoViewer.r5.p(this.a, this.b, str, null, false, 0L, null, null, photoViewer.u0(), this.c.c, null, photoViewer.L7);
+    }
+
+    @Override
+    public final boolean C1() {
+        if (this.n.H7 != null) {
+            return true;
         }
-        String path = ccfVar.J.getPath();
-        long U = ccfVar.U();
-        ea4 ea4Var = ccfVar.d;
-        ea4Var.B1();
-        this.a.u(false, path, U, ea4Var.b0);
-        long U2 = ccfVar.U();
-        float max = 2.8f / ((float) Math.max(60L, U2));
-        float max2 = (1.0f - max) * (((float) this.e) / ((float) Math.max(1L, ccfVar.U())));
-        qne qneVar = this.a;
-        qneVar.setVideoLeft(max2);
-        qneVar.setVideoRight(max2 + max);
-        qneVar.d1 = 0L;
-        qneVar.e1 = U2;
-        kne kneVar = qneVar.h;
-        if (kneVar != null) {
-            kneVar.a(true);
+        return false;
+    }
+
+    @Override
+    public final boolean F0() {
+        return false;
+    }
+
+    @Override
+    public final boolean G() {
+        return true;
+    }
+
+    @Override
+    public final void H1(CharSequence charSequence, String str, ox1 ox1Var) {
+        PhotoViewer photoViewer = this.n;
+        photoViewer.K7 = true;
+        c();
+        photoViewer.r5.p(this.a, this.b, str, charSequence, false, 0L, null, null, photoViewer.u0(), this.c.c, ox1Var, null);
+    }
+
+    @Override
+    public final boolean J0(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override
+    public final String Z0(boolean z) {
+        return null;
+    }
+
+    @Override
+    public final long a() {
+        return this.n.G5;
+    }
+
+    @Override
+    public final boolean a2(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override
+    public final boolean b() {
+        return false;
+    }
+
+    public final void c() {
+        oy2 e = oy2.e();
+        ImageReceiver imageReceiver = e.A;
+        bw6 bw6Var = this.c;
+        if (bw6Var.c != null) {
+            try {
+                new File(bw6Var.c).delete();
+            } catch (Exception e2) {
+                ug4.g(e2, true);
+            }
+            bw6Var.c = null;
         }
-        qneVar.p();
+        Bitmap createBitmap = Bitmap.createBitmap(512, 512, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(createBitmap);
+        imageReceiver.setAlpha(1.0f);
+        imageReceiver.g0(0.0f, 0.0f, createBitmap.getWidth(), createBitmap.getHeight());
+        imageReceiver.g(canvas);
+        if (e.C != null) {
+            canvas.save();
+            canvas.scale(createBitmap.getWidth() / e.C.getWidth(), createBitmap.getHeight() / e.C.getHeight());
+            e.C.setAlpha(1.0f);
+            Path path = new Path();
+            path.rewind();
+            RectF rectF = nm.P;
+            rectF.set(0.0f, 0.0f, e.C.getWidth(), e.C.getHeight());
+            path.addRoundRect(rectF, e.C.getWidth() / 8.0f, e.C.getHeight() / 8.0f, Path.Direction.CW);
+            canvas.clipPath(path);
+            e.C.draw(canvas);
+            canvas.restore();
+        }
+        Drawable[] drawableArr = PhotoViewer.m9;
+        PhotoViewer photoViewer = this.n;
+        TLRPC.PhotoSize W = zt5.W(createBitmap, photoViewer.e0(), 512.0f, 512.0f, 83);
+        pg4.I(photoViewer.X);
+        bw6Var.c = pg4.M(W, null, true, true).toString();
     }
 
-    public long getTime() {
-        return this.e;
+    @Override
+    public final void c2(String str) {
+        PhotoViewer photoViewer = this.n;
+        photoViewer.K7 = true;
+        c();
+        photoViewer.r5.p(this.a, this.b, str, null, true, 0L, null, null, photoViewer.u0(), this.c.c, null, null);
     }
 
-    public void setOnClose(Runnable runnable) {
-        this.r = runnable;
+    @Override
+    public final boolean e() {
+        return false;
     }
 
-    public void setOnGalleryImage(d8f d8fVar) {
-        this.n = d8fVar;
+    @Override
+    public final TLRPC.TL_messageMediaPoll g() {
+        return null;
+    }
+
+    @Override
+    public final boolean i(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override
+    public final void i0(TLRPC.StickerSet stickerSet, String str) {
+        PhotoViewer photoViewer = this.n;
+        photoViewer.K7 = true;
+        c();
+        photoViewer.r5.p(this.a, this.b, str, null, false, 0L, stickerSet, photoViewer.H7, photoViewer.u0(), this.c.c, null, null);
+    }
+
+    @Override
+    public final boolean i1() {
+        return false;
+    }
+
+    @Override
+    public final Boolean j2(TLRPC.Document document) {
+        return null;
+    }
+
+    @Override
+    public final h16 l1(ViewGroup viewGroup) {
+        return null;
+    }
+
+    @Override
+    public final boolean m() {
+        return false;
+    }
+
+    @Override
+    public final boolean m0() {
+        fn8 fn8Var;
+        bxb bxbVar;
+        PhotoViewer photoViewer = this.n;
+        yv1 yv1Var = photoViewer.n4;
+        if ((yv1Var == null || (bxbVar = yv1Var.e) == null || qe2.t(bxbVar)) && (fn8Var = photoViewer.d) != null) {
+            if (!fn8Var.Q() || photoViewer.n4 != null) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean m2() {
+        return true;
+    }
+
+    @Override
+    public final TLRPC.PollAnswer o() {
+        return null;
+    }
+
+    @Override
+    public final boolean q() {
+        return true;
+    }
+
+    @Override
+    public final boolean s() {
+        return false;
+    }
+
+    @Override
+    public final void t0(String str) {
+        PhotoViewer photoViewer = this.n;
+        fn8 fn8Var = photoViewer.d;
+        if (fn8Var != null) {
+            boolean Q = fn8Var.Q();
+            bw6 bw6Var = this.c;
+            if (Q) {
+                if (photoViewer.n4 == null) {
+                    return;
+                }
+                photoViewer.K7 = true;
+                c();
+                photoViewer.r5.p(this.a, this.b, str, null, false, photoViewer.n4.a(), null, null, photoViewer.u0(), bw6Var.c, null, null);
+                return;
+            }
+            photoViewer.K7 = true;
+            c();
+            bw6Var.h = this.a;
+            photoViewer.d.L(photoViewer.R4, this.b, this.d, this.e, this.f, this.h);
+            ex7.f(t9f.w0).m(ex7.y3, Boolean.TRUE);
+        }
+    }
+
+    @Override
+    public final boolean v(int i) {
+        return false;
+    }
+
+    @Override
+    public final dc7 z0() {
+        return null;
+    }
+
+    @Override
+    public final void I1() {
+    }
+
+    @Override
+    public final void M() {
+    }
+
+    @Override
+    public final void U() {
+    }
+
+    @Override
+    public final void U1() {
+    }
+
+    @Override
+    public final void C(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void E0(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void I(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void X0(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void f0(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void h1(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void q1(hha hhaVar) {
+    }
+
+    @Override
+    public final void w1(Object obj, Object obj2) {
+    }
+
+    @Override
+    public final void y(oac oacVar, boolean z) {
+    }
+
+    @Override
+    public final void p0(Object obj, Object obj2, boolean z, int i, int i2) {
+    }
+
+    @Override
+    public final void x(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
     }
 }

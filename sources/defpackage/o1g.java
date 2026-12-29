@@ -1,281 +1,58 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-public abstract class o1g implements IInterface {
-    public final byte a;
-    public final IBinder b;
-    public final String c;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RenderNode;
+public final class o1g extends q1g {
+    public final RenderNode e;
+    public Bitmap f;
+    public Paint g;
+    public Rect h;
 
-    public o1g(IBinder iBinder, String str, byte b) {
-        this.a = b;
-        this.b = iBinder;
-        this.c = str;
-    }
-
-    public final Parcel P(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            try {
-                this.b.transact(i, parcel, obtain, 0);
-                obtain.readException();
-                return obtain;
-            } catch (RuntimeException e) {
-                obtain.recycle();
-                throw e;
-            }
-        } finally {
-            parcel.recycle();
-        }
-    }
-
-    public final Parcel Q(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            try {
-                this.b.transact(i, parcel, obtain, 0);
-                obtain.readException();
-                return obtain;
-            } catch (RuntimeException e) {
-                obtain.recycle();
-                throw e;
-            }
-        } finally {
-            parcel.recycle();
-        }
-    }
-
-    public final Parcel R() {
-        byte b = this.a;
-        String str = this.c;
-        switch (b) {
-            case 3:
-                Parcel obtain = Parcel.obtain();
-                obtain.writeInterfaceToken(str);
-                return obtain;
-            case 4:
-                Parcel obtain2 = Parcel.obtain();
-                obtain2.writeInterfaceToken(str);
-                return obtain2;
-            case 5:
-                Parcel obtain3 = Parcel.obtain();
-                obtain3.writeInterfaceToken(str);
-                return obtain3;
-            case 6:
-                Parcel obtain4 = Parcel.obtain();
-                obtain4.writeInterfaceToken(str);
-                return obtain4;
-            default:
-                Parcel obtain5 = Parcel.obtain();
-                obtain5.writeInterfaceToken(str);
-                return obtain5;
-        }
-    }
-
-    public final Parcel S(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            try {
-                this.b.transact(i, parcel, obtain, 0);
-                obtain.readException();
-                return obtain;
-            } catch (RuntimeException e) {
-                obtain.recycle();
-                throw e;
-            }
-        } finally {
-            parcel.recycle();
-        }
-    }
-
-    public final Parcel T(Parcel parcel, int i) {
-        byte b = this.a;
-        IBinder iBinder = this.b;
-        switch (b) {
-            case 3:
-                Parcel obtain = Parcel.obtain();
-                try {
-                    try {
-                        iBinder.transact(i, parcel, obtain, 0);
-                        obtain.readException();
-                        return obtain;
-                    } catch (RuntimeException e) {
-                        obtain.recycle();
-                        throw e;
-                    }
-                } finally {
-                }
-            case 7:
-                Parcel obtain2 = Parcel.obtain();
-                try {
-                    try {
-                        iBinder.transact(i, parcel, obtain2, 0);
-                        obtain2.readException();
-                        return obtain2;
-                    } catch (RuntimeException e2) {
-                        obtain2.recycle();
-                        throw e2;
-                    }
-                } finally {
-                }
-            default:
-                Parcel obtain3 = Parcel.obtain();
-                try {
-                    try {
-                        iBinder.transact(i, parcel, obtain3, 0);
-                        obtain3.readException();
-                        return obtain3;
-                    } catch (RuntimeException e3) {
-                        obtain3.recycle();
-                        throw e3;
-                    }
-                } finally {
-                }
-        }
-    }
-
-    public final void U(Parcel parcel) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            this.b.transact(3, parcel, obtain, 0);
-            obtain.readException();
-        } finally {
-            parcel.recycle();
-            obtain.recycle();
-        }
-    }
-
-    public final void V(Parcel parcel, int i) {
-        Parcel obtain;
-        byte b = this.a;
-        IBinder iBinder = this.b;
-        switch (b) {
-            case 3:
-                obtain = Parcel.obtain();
-                try {
-                    iBinder.transact(i, parcel, obtain, 0);
-                    obtain.readException();
-                    return;
-                } finally {
-                }
-            case 4:
-            default:
-                obtain = Parcel.obtain();
-                try {
-                    iBinder.transact(i, parcel, obtain, 0);
-                    obtain.readException();
-                    return;
-                } finally {
-                }
-            case 5:
-                obtain = Parcel.obtain();
-                try {
-                    iBinder.transact(i, parcel, obtain, 0);
-                    obtain.readException();
-                    return;
-                } finally {
-                }
-            case 6:
-                obtain = Parcel.obtain();
-                try {
-                    iBinder.transact(i, parcel, obtain, 0);
-                    obtain.readException();
-                    return;
-                } finally {
-                }
-            case 7:
-                obtain = Parcel.obtain();
-                try {
-                    iBinder.transact(i, parcel, obtain, 0);
-                    obtain.readException();
-                    return;
-                } finally {
-                }
-        }
-    }
-
-    public final void W(Parcel parcel, int i) {
-        try {
-            this.b.transact(i, parcel, null, 1);
-        } finally {
-            parcel.recycle();
-        }
-    }
-
-    public final Parcel X() {
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken(this.c);
-        return obtain;
-    }
-
-    public final Parcel Y(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            try {
-                this.b.transact(i, parcel, obtain, 0);
-                obtain.readException();
-                return obtain;
-            } catch (RuntimeException e) {
-                obtain.recycle();
-                throw e;
-            }
-        } finally {
-            parcel.recycle();
-        }
-    }
-
-    public final Parcel a() {
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken(this.c);
-        return obtain;
+    public o1g(int i, int i2, int i3, int i4, String str) {
+        super(i, i2, i3, i4);
+        RenderNode renderNode = new RenderNode(str);
+        this.e = renderNode;
+        renderNode.setPosition(i, i2, i3, i4);
     }
 
     @Override
-    public final IBinder asBinder() {
-        byte b = this.a;
-        return this.b;
+    public final Canvas a() {
+        return this.e.beginRecording(this.c - this.a, this.d - this.b);
     }
 
-    public final void b(Parcel parcel, int i) {
-        try {
-            this.b.transact(i, parcel, null, 1);
-        } finally {
-            parcel.recycle();
+    @Override
+    public final void b() {
+        this.e.discardDisplayList();
+    }
+
+    @Override
+    public final void c(android.graphics.Canvas r28, float r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.o1g.c(android.graphics.Canvas, float):void");
+    }
+
+    @Override
+    public final void d() {
+        this.e.endRecording();
+    }
+
+    @Override
+    public final boolean e() {
+        return this.e.hasDisplayList();
+    }
+
+    @Override
+    public final void f() {
+        boolean z;
+        long j = this.c - this.a;
+        long j2 = this.d - this.b;
+        if (j > 0 && j2 > 0 && j <= 4096 && j2 <= 4096 && j * j2 <= 8388608) {
+            z = true;
+        } else {
+            z = false;
         }
-    }
-
-    public final Parcel c() {
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken(this.c);
-        return obtain;
-    }
-
-    public final void d(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            this.b.transact(i, parcel, obtain, 0);
-            obtain.readException();
-        } finally {
-            parcel.recycle();
-            obtain.recycle();
-        }
-    }
-
-    public final Parcel e() {
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken(this.c);
-        return obtain;
-    }
-
-    public final void f(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            this.b.transact(i, parcel, obtain, 0);
-            obtain.readException();
-        } finally {
-            parcel.recycle();
-            obtain.recycle();
-        }
+        this.e.setUseCompositingLayer(z, null);
     }
 }

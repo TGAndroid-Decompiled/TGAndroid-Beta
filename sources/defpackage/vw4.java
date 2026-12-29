@@ -1,3 +1,4 @@
 package defpackage;
-public interface vw4 extends lx4 {
+public interface vw4 extends mx4 {
+    Object invoke();
 }

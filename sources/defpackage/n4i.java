@@ -1,16 +1,17 @@
 package defpackage;
-public abstract class n4i {
-    public static int a(skg skgVar) {
-        int i;
-        int i2 = 0;
-        for (Object obj : skgVar) {
-            if (obj != null) {
-                i = obj.hashCode();
-            } else {
-                i = 0;
-            }
-            i2 += i;
+public final class n4i implements s08 {
+    public static final n4i a = new Object();
+
+    static {
+        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
         }
-        return i2;
+        throw new ClassCastException();
     }
 }

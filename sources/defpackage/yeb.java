@@ -1,107 +1,97 @@
 package defpackage;
 
-import android.graphics.Canvas;
+import android.animation.AnimatorSet;
+import android.animation.ValueAnimator;
 import android.graphics.Paint;
-import android.graphics.RectF;
-import android.media.AudioManager;
-import android.os.Build;
-import android.view.KeyEvent;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-public final class yeb extends View {
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class yeb extends FrameLayout implements rle {
+    public nke H;
+    public float I;
+    public float J;
+    public ValueAnimator K;
+    public ValueAnimator L;
+    public tm4 M;
+    public float N;
+    public boolean O;
+    public vf1 P;
     public Paint a;
-    public boolean b;
-    public uaa c;
-    public sn d;
-    public sn e;
-    public float f;
+    public Paint b;
+    public Paint c;
+    public Paint d;
+    public boolean e;
+    public vv8 f;
+    public TextView h;
+    public TextView n;
+    public TextView r;
+    public TextView s;
+    public TextView w;
+    public View x;
+    public int y;
 
-    public final void a(boolean z) {
-        uaa uaaVar = this.c;
-        AudioManager audioManager = (AudioManager) getContext().getSystemService("audio");
-        int streamMaxVolume = audioManager.getStreamMaxVolume(3);
-        int streamVolume = audioManager.getStreamVolume(3);
-        float f = streamMaxVolume;
-        int max = (int) Math.max(1.0f, f / 15.0f);
-        if (z) {
-            int i = streamVolume + max;
-            if (i <= streamMaxVolume) {
-                streamMaxVolume = i;
-            }
-        } else {
-            streamMaxVolume = streamVolume - max;
-            if (streamMaxVolume < 0) {
-                streamMaxVolume = 0;
-            }
+    @Override
+    public final void invalidate() {
+        TextView textView = this.s;
+        TextView textView2 = this.r;
+        TextView textView3 = this.n;
+        TextView textView4 = this.h;
+        super.invalidate();
+        this.f.invalidate();
+        int i = this.y;
+        int i2 = yle.Ej;
+        if (i != yle.v0(null, i2, false)) {
+            this.y = yle.v0(null, i2, false);
+            textView4.setCompoundDrawablesWithIntrinsicBounds(yle.I(nm.M(10.0f), this.y), (Drawable) null, (Drawable) null, (Drawable) null);
+            textView4.setCompoundDrawablePadding(nm.M(6.0f));
+            textView3.setCompoundDrawablesWithIntrinsicBounds(yle.I(nm.M(10.0f), this.y), (Drawable) null, (Drawable) null, (Drawable) null);
+            textView3.setCompoundDrawablePadding(nm.M(6.0f));
+            textView2.setCompoundDrawablesWithIntrinsicBounds(yle.I(nm.M(10.0f), so2.p(this.y, 64)), (Drawable) null, (Drawable) null, (Drawable) null);
+            textView2.setCompoundDrawablePadding(nm.M(6.0f));
+            textView.setCompoundDrawablesWithIntrinsicBounds(yle.I(nm.M(10.0f), so2.p(this.y, 127)), (Drawable) null, (Drawable) null, (Drawable) null);
+            textView.setCompoundDrawablePadding(nm.M(6.0f));
         }
-        audioManager.setStreamVolume(3, streamMaxVolume, 0);
-        float f2 = streamMaxVolume / f;
-        this.f = f2;
-        if (!this.b) {
-            this.e.f(true, f2);
-        }
-        invalidate();
-        this.b = true;
-        nm.r(uaaVar);
-        nm.i3(uaaVar, 2000L);
+        ane.X(this.H.getTextView(), yle.A6, null);
+        ane.h(yle.X6, null, this.x);
     }
 
-    public final void b() {
-        int i;
-        uaa uaaVar = this.c;
-        AudioManager audioManager = (AudioManager) getContext().getSystemService("audio");
-        int streamMaxVolume = audioManager.getStreamMaxVolume(3);
-        if (Build.VERSION.SDK_INT >= 28) {
-            i = audioManager.getStreamMinVolume(3);
-        } else {
-            i = 0;
-        }
-        int streamVolume = audioManager.getStreamVolume(3);
-        if (streamVolume <= i) {
-            a(true);
-        } else if (!this.b) {
-            float f = streamVolume / streamMaxVolume;
-            this.f = f;
-            this.e.f(true, f);
-            this.b = true;
-            invalidate();
-            nm.r(uaaVar);
-            nm.i3(uaaVar, 2000L);
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        tm4 tm4Var = this.M;
+        if (tm4Var != null) {
+            tm4Var.b = true;
+            AnimatorSet animatorSet = (AnimatorSet) tm4Var.e;
+            if (!animatorSet.isRunning()) {
+                animatorSet.start();
+            }
         }
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        Paint paint = this.a;
-        super.onDraw(canvas);
-        sn snVar = this.e;
-        snVar.f(false, this.f);
-        sn snVar2 = this.d;
-        if (this.b) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        snVar2.f(false, f);
-        if (snVar2.c != 0.0f) {
-            float measuredHeight = getMeasuredHeight() / 2.0f;
-            paint.setAlpha((int) (snVar2.c * 255.0f));
-            RectF rectF = nm.P;
-            rectF.set(0.0f, 0.0f, getMeasuredWidth() * snVar.c, getMeasuredHeight());
-            canvas.drawRoundRect(rectF, measuredHeight, measuredHeight, paint);
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        tm4 tm4Var = this.M;
+        if (tm4Var != null) {
+            tm4Var.b = false;
+            ((AnimatorSet) tm4Var.e).cancel();
         }
     }
 
     @Override
-    public final boolean onKeyDown(int i, KeyEvent keyEvent) {
-        if (keyEvent.getAction() == 0 && i == 24) {
-            a(true);
-            return true;
-        } else if (keyEvent.getAction() == 0 && i == 25) {
-            a(false);
-            return true;
-        } else {
-            return super.onKeyDown(i, keyEvent);
+    public final void updateColors() {
+        try {
+            if (this.f != null && this.h != null && this.y != yle.v0(null, yle.Ej, false)) {
+                invalidate();
+            }
+        } catch (Exception e) {
+            ug4.g(e, true);
         }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

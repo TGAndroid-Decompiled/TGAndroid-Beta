@@ -1,29 +1,52 @@
 package defpackage;
+public final class s7h extends ith {
+    private static final s7h zzf;
+    private static volatile x1i zzg;
+    private int zzc;
+    private int zzd;
+    private int zze;
 
-import java.util.AbstractMap;
-public final class s7h extends y5h {
-    public final y7h r;
-
-    public s7h(y7h y7hVar) {
-        super((byte) 5);
-        this.r = y7hVar;
+    static {
+        ?? ithVar = new ith();
+        zzf = ithVar;
+        ith.g(s7h.class, ithVar);
     }
 
     @Override
-    public final Object get(int i) {
-        y7h y7hVar = this.r;
-        t5i.a(i, y7hVar.x);
-        Object[] objArr = y7hVar.w;
-        int i2 = i << 1;
-        Object obj = objArr[i2];
-        obj.getClass();
-        Object obj2 = objArr[i2 + 1];
-        obj2.getClass();
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
-    }
-
-    @Override
-    public final int size() {
-        return this.r.x;
+    public final Object d(int i) {
+        x1i x1iVar;
+        switch (j8h.a[i - 1]) {
+            case 1:
+                return new ith();
+            case 2:
+                return new eth(zzf);
+            case 3:
+                return new n2i(zzf, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001", new Object[]{"zzc", "zzd", "zze"});
+            case 4:
+                return zzf;
+            case 5:
+                x1i x1iVar2 = zzg;
+                if (x1iVar2 == null) {
+                    synchronized (s7h.class) {
+                        x1i x1iVar3 = zzg;
+                        x1iVar = x1iVar3;
+                        if (x1iVar3 == null) {
+                            ?? obj = new Object();
+                            zzg = obj;
+                            x1iVar = obj;
+                        }
+                    }
+                    return x1iVar;
+                }
+                return x1iVar2;
+            case 6:
+                return (byte) 1;
+            case 7:
+                break;
+            default:
+                i3g.b();
+                break;
+        }
+        return null;
     }
 }

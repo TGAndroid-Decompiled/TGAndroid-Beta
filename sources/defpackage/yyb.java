@@ -1,28 +1,23 @@
 package defpackage;
 
-import org.telegram.tgnet.OutputSerializedData;
-public final class yyb extends xyb {
-    public final byte a;
-
-    @Override
-    public final String getName() {
-        switch (this.a) {
-            case 0:
-                return "emailVerifyPurposeLoginChange";
-            default:
-                return "emailVerifyPurposePassport";
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+public abstract class yyb extends TLObject {
+    public static yyb a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -352570692) {
+            if (i != 1385335754) {
+                if (i != 1713193015) {
+                    tLObject = null;
+                } else {
+                    tLObject = new bzb();
+                }
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            tLObject = new TLObject();
         }
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        switch (this.a) {
-            case 0:
-                outputSerializedData.writeInt32(1383932651);
-                return;
-            default:
-                outputSerializedData.writeInt32(-1141565819);
-                return;
-        }
+        return (yyb) TLObject.TLdeserialize("ChatReactions", tLObject, inputSerializedData, i, z);
     }
 }

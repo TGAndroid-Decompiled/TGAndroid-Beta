@@ -1,11 +1,11 @@
 package defpackage;
-public final class b01 extends qf9 {
-    public final qf9 a;
+public final class b01 extends ih9 {
+    public final ih9 a;
     public final zq0 b;
 
-    public b01(zq0 zq0Var, qf9 qf9Var) {
+    public b01(zq0 zq0Var, ih9 ih9Var) {
         this.b = zq0Var;
-        this.a = qf9Var;
+        this.a = ih9Var;
     }
 
     @Override

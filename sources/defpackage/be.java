@@ -52,7 +52,7 @@ public final class be {
         zd zdVar = new zd();
         zdVar.b = new WeakReference(afVar);
         this.z = zdVar;
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(null, ka9.e, 2130968614, 0);
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(null, dc9.e, 2130968614, 0);
         this.u = obtainStyledAttributes.getResourceId(0, 0);
         obtainStyledAttributes.getResourceId(2, 0);
         this.v = obtainStyledAttributes.getResourceId(4, 0);

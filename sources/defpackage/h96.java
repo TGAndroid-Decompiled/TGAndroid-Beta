@@ -1,13 +1,29 @@
 package defpackage;
-public final class h96 {
-    public static final h96[] a = {new Enum("SYNCHRONIZED", 0), new Enum("PUBLICATION", 1), new Enum("NONE", 2)};
-    h96 EF5;
+public final class h96 implements f79 {
+    public static final Object c = new Object();
+    public volatile Object a = c;
+    public volatile f79 b;
 
-    public static h96 valueOf(String str) {
-        return (h96) Enum.valueOf(h96.class, str);
+    public h96(f79 f79Var) {
+        this.b = f79Var;
     }
 
-    public static h96[] values() {
-        return (h96[]) a.clone();
+    @Override
+    public final Object get() {
+        Object obj;
+        Object obj2 = this.a;
+        Object obj3 = c;
+        if (obj2 == obj3) {
+            synchronized (this) {
+                obj = this.a;
+                if (obj == obj3) {
+                    obj = this.b.get();
+                    this.a = obj;
+                    this.b = null;
+                }
+            }
+            return obj;
+        }
+        return obj2;
     }
 }

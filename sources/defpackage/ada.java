@@ -2,23 +2,23 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
-public final class ada extends View {
-    public final TL_stars.StarGift a;
-    public final float b;
+public final class ada extends u6f {
+    public static final int b = 0;
 
-    public ada(Context context, TL_stars.StarGift starGift, float f) {
-        super(context);
-        this.a = starGift;
-        this.b = f;
+    static {
+        u6f.h(new u6f());
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        if (this.a == null) {
-            super.onMeasure(i, i2);
-        } else {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) (View.MeasureSpec.getSize(i) * this.b), 1073741824), i2);
-        }
+    public final void b(View view, v6f v6fVar, boolean z, f8f f8fVar, l8f l8fVar) {
+        bda bdaVar = (bda) view;
+        bdaVar.setUser((k2d) v6fVar.H);
+        bdaVar.c(v6fVar.e, false);
+        bdaVar.setDivider(z);
+    }
+
+    @Override
+    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
+        return new bda(context, true, false, uleVar, false);
     }
 }

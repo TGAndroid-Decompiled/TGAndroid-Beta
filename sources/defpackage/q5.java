@@ -18,16 +18,16 @@ public final class q5 implements ValueAnimator.AnimatorUpdateListener {
         a aVar = this.b;
         switch (b) {
             case 0:
-                vm9 vm9Var = aVar.i1;
-                if (vm9Var != null) {
-                    vm9Var.run();
+                um9 um9Var = aVar.i1;
+                if (um9Var != null) {
+                    um9Var.run();
                     return;
                 }
                 return;
             case 1:
-                vm9 vm9Var2 = aVar.i1;
-                if (vm9Var2 != null) {
-                    vm9Var2.run();
+                um9 um9Var2 = aVar.i1;
+                if (um9Var2 != null) {
+                    um9Var2.run();
                     return;
                 }
                 return;
@@ -42,9 +42,9 @@ public final class q5 implements ValueAnimator.AnimatorUpdateListener {
                 if (aVar.T0 && (r6Var = aVar.I) != null) {
                     r6Var.setTranslationX(-nm.V1(nm.M(10.0f), nm.M(5.0f), aVar.s0));
                 }
-                vm9 vm9Var3 = aVar.i1;
-                if (vm9Var3 != null) {
-                    vm9Var3.run();
+                um9 um9Var3 = aVar.i1;
+                if (um9Var3 != null) {
+                    um9Var3.run();
                     return;
                 }
                 return;

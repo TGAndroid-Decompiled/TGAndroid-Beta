@@ -5,21 +5,21 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class dod extends TLMethod {
-    public r1c tone;
+    public long hash;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return f5d.a(inputSerializedData, i, z);
+        return o7d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "aicompose.getTone";
+        return "account.getWebBrowserSettings";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1293370877);
-        this.tone.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(1449482088);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

@@ -1,57 +1,116 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.ImageView;
+import android.view.KeyEvent;
+import android.widget.EditText;
 import android.widget.TextView;
-public final class g6f extends c3f {
-    public static final int b = 0;
+import org.telegram.ui.Wallet.WalletEngine2;
+public final class g6f implements TextView.OnEditorActionListener {
+    public final byte a;
+    public final Object b;
 
-    static {
-        c3f.h(new c3f());
+    public g6f(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
-        float f;
-        h6f h6fVar = (h6f) view;
-        int i = d3fVar.k;
-        CharSequence charSequence = d3fVar.m;
-        CharSequence charSequence2 = d3fVar.n;
-        boolean z2 = d3fVar.r;
-        boolean z3 = d3fVar.s;
-        int i2 = d3fVar.A;
-        TextView textView = h6fVar.e;
-        h6fVar.h = z2;
-        h6fVar.n = z3;
-        h6fVar.b.setImageResource(i);
-        ImageView imageView = h6fVar.f;
-        int i3 = 8;
-        if (i2 != 0) {
-            imageView.setVisibility(0);
-            imageView.setImageResource(i2);
-        } else {
-            imageView.setVisibility(8);
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        boolean z;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                i6f i6fVar = (i6f) obj;
+                if (i != 5 && i != 6) {
+                    return false;
+                }
+                i6fVar.K0();
+                return true;
+            case 1:
+                bbf bbfVar = (bbf) obj;
+                if (keyEvent != null && ((keyEvent.getAction() == 1 && keyEvent.getKeyCode() == 84) || (keyEvent.getAction() == 0 && keyEvent.getKeyCode() == 66))) {
+                    nm.x1(bbfVar.O);
+                }
+                return false;
+            case 2:
+                quf qufVar = (quf) obj;
+                if (i != 3) {
+                    return false;
+                }
+                nm.x1(qufVar.b);
+                return true;
+            case 3:
+                gvf gvfVar = (gvf) obj;
+                if (i == 6) {
+                    w61 w61Var = gvfVar.h0;
+                    if (w61Var.h0) {
+                        w61Var.performClick();
+                        return true;
+                    }
+                }
+                return false;
+            case 4:
+                xvf xvfVar = (xvf) obj;
+                if (i != 6) {
+                    return false;
+                }
+                xvfVar.w0();
+                return true;
+            default:
+                jwf jwfVar = (jwf) obj;
+                EditText editText = jwfVar.a;
+                if (keyEvent != null && (keyEvent.getKeyCode() == 66 || keyEvent.getKeyCode() == 160)) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                if (i != 5 && !z) {
+                    return false;
+                }
+                if (keyEvent != null && (keyEvent.getAction() != 1 || keyEvent.isCanceled())) {
+                    return true;
+                }
+                String lowerCase = editText.getText().toString().trim().toLowerCase();
+                if (!lowerCase.isEmpty() && jwfVar.b()) {
+                    jwfVar.setError(false);
+                    jwfVar.a();
+                    Runnable runnable = jwfVar.r;
+                    if (runnable == null) {
+                        return true;
+                    }
+                    editText.post(runnable);
+                    return true;
+                }
+                String str = null;
+                if (!lowerCase.isEmpty()) {
+                    String[] mnemonicWordlist = WalletEngine2.getMnemonicWordlist();
+                    int length = mnemonicWordlist.length;
+                    int i2 = 0;
+                    while (true) {
+                        if (i2 < length) {
+                            String str2 = mnemonicWordlist[i2];
+                            if (str2.startsWith(lowerCase)) {
+                                str = str2;
+                            } else {
+                                i2++;
+                            }
+                        }
+                    }
+                }
+                if (str != null) {
+                    editText.setText(str);
+                    editText.setSelection(str.length());
+                    jwfVar.setError(false);
+                    jwfVar.a();
+                    Runnable runnable2 = jwfVar.r;
+                    if (runnable2 == null) {
+                        return true;
+                    }
+                    editText.post(runnable2);
+                    return true;
+                }
+                jwfVar.setError(true);
+                return true;
         }
-        h6fVar.d.setText(charSequence);
-        textView.setText(charSequence2);
-        if (!TextUtils.isEmpty(charSequence2)) {
-            i3 = 0;
-        }
-        textView.setVisibility(i3);
-        if (TextUtils.isEmpty(charSequence2)) {
-            f = 15.0f;
-        } else {
-            f = 10.0f;
-        }
-        int M = nm.M(f);
-        h6fVar.c.setPadding(0, M, 0, M);
-        h6fVar.updateColors();
-    }
-
-    @Override
-    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
-        return new h6f(context, wieVar);
     }
 }

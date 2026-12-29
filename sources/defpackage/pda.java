@@ -1,36 +1,26 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class pda implements Runnable {
+import org.telegram.tgnet.tl.TL_stories;
+public final class pda {
     public final byte a;
-    public final vfa b;
-    public final dwc c;
-    public final long d;
+    public final ruc b;
+    public final TL_stories.StoryReaction c;
 
-    public pda(vfa vfaVar, dwc dwcVar, long j, byte b) {
-        this.a = b;
-        this.b = vfaVar;
-        this.c = dwcVar;
-        this.d = j;
+    public pda(ruc rucVar) {
+        this.a = (byte) 1;
+        this.b = rucVar;
+        this.c = null;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        long j = this.d;
-        dwc dwcVar = this.c;
-        vfa vfaVar = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = new ArrayList();
-                arrayList.add(Integer.valueOf(dwcVar.message.id));
-                vfaVar.getMessagesStorage().j2(-j, arrayList, true, -1, 0, false, null);
-                return;
-            default:
-                ArrayList arrayList2 = new ArrayList();
-                arrayList2.add(Integer.valueOf(dwcVar.message.id));
-                vfaVar.getMessagesStorage().j2(-j, arrayList2, true, -1, 0, false, null);
-                return;
-        }
+    public pda(int i) {
+        this.a = i;
+        this.b = null;
+        this.c = null;
+    }
+
+    public pda(TL_stories.StoryReaction storyReaction) {
+        this.a = (byte) 1;
+        this.b = null;
+        this.c = storyReaction;
     }
 }

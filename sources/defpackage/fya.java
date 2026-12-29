@@ -1,68 +1,69 @@
 package defpackage;
 
-import android.animation.TimeAnimator;
-import android.animation.ValueAnimator;
-public final class fya extends TimeAnimator {
-    public int a;
-    public int b;
-    public ValueAnimator.AnimatorUpdateListener c;
-    public Float d;
-    public float[] e;
+import android.os.Build;
+import android.text.Editable;
+import android.text.SpanWatcher;
+import android.text.Spannable;
+import android.text.TextWatcher;
+import java.util.concurrent.atomic.AtomicInteger;
+public final class fya implements TextWatcher, SpanWatcher {
+    public final Object a;
+    public final AtomicInteger b = new AtomicInteger(0);
 
-    @Override
-    public final void addUpdateListener(ValueAnimator.AnimatorUpdateListener animatorUpdateListener) {
-        this.c = animatorUpdateListener;
+    public fya(Object obj) {
+        this.a = obj;
     }
 
     @Override
-    public final void end() {
-        this.c = null;
-        super.end();
+    public final void afterTextChanged(Editable editable) {
+        ((TextWatcher) this.a).afterTextChanged(editable);
     }
 
     @Override
-    public final Object getAnimatedValue() {
-        return this.d;
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        ((TextWatcher) this.a).beforeTextChanged(charSequence, i, i2, i3);
     }
 
     @Override
-    public final void setFloatValues(float[] fArr) {
-        super.setFloatValues(fArr);
-        this.e = fArr;
+    public final void onSpanAdded(Spannable spannable, Object obj, int i, int i2) {
+        if (this.b.get() > 0 && (obj instanceof r6f)) {
+            return;
+        }
+        ((SpanWatcher) this.a).onSpanAdded(spannable, obj, i, i2);
     }
 
     @Override
-    public final void start() {
-        setTimeListener(new TimeAnimator.TimeListener() {
-            @Override
-            public final void onTimeUpdate(TimeAnimator timeAnimator, long j, long j2) {
-                int i;
-                fya fyaVar = fya.this;
-                int i2 = fyaVar.a;
-                if (i2 > 0 && (i = fyaVar.b) > 0) {
-                    int i3 = i2 - 1;
-                    fyaVar.a = i3;
-                    if (fyaVar.c != null) {
-                        float[] fArr = fyaVar.e;
-                        if (fArr != null && fArr.length == 2) {
-                            float interpolation = fyaVar.getInterpolator().getInterpolation(1.0f - (i3 / i));
-                            float[] fArr2 = fyaVar.e;
-                            float f = fArr2[0];
-                            fyaVar.d = Float.valueOf(((fArr2[1] - f) * interpolation) + f);
-                            fyaVar.c.onAnimationUpdate(fyaVar);
-                            return;
-                        }
-                        fyaVar.end();
-                        return;
-                    }
-                    return;
-                }
-                fyaVar.end();
+    public final void onSpanChanged(Spannable spannable, Object obj, int i, int i2, int i3, int i4) {
+        int i5;
+        int i6;
+        if (this.b.get() > 0 && (obj instanceof r6f)) {
+            return;
+        }
+        if (Build.VERSION.SDK_INT < 28) {
+            if (i > i2) {
+                i = 0;
             }
-        });
-        int duration = (int) (((float) getDuration()) / nm.t);
-        this.a = duration;
-        this.b = duration;
-        super.start();
+            if (i3 > i4) {
+                i5 = i;
+                i6 = 0;
+                ((SpanWatcher) this.a).onSpanChanged(spannable, obj, i5, i2, i6, i4);
+            }
+        }
+        i5 = i;
+        i6 = i3;
+        ((SpanWatcher) this.a).onSpanChanged(spannable, obj, i5, i2, i6, i4);
+    }
+
+    @Override
+    public final void onSpanRemoved(Spannable spannable, Object obj, int i, int i2) {
+        if (this.b.get() > 0 && (obj instanceof r6f)) {
+            return;
+        }
+        ((SpanWatcher) this.a).onSpanRemoved(spannable, obj, i, i2);
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        ((TextWatcher) this.a).onTextChanged(charSequence, i, i2, i3);
     }
 }

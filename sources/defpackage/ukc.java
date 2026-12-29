@@ -1,25 +1,37 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
-public final class ukc extends kkc {
-    public ArrayList<Long> chats;
+import org.telegram.tgnet.TLObject;
+public abstract class ukc extends TLObject {
+    public long channel_id;
+    public long chat_id;
+    public long user_id;
 
-    @Override
-    public final String getName() {
-        return "privacyValueDisallowChatParticipants";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.chats = Vector.deserializeLong(inputSerializedData, z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1103656293);
-        Vector.serializeLong(outputSerializedData, this.chats);
+    public static ukc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        switch (i) {
+            case -1649296275:
+                tLObject = new TLObject();
+                break;
+            case -1566230754:
+                tLObject = new TLObject();
+                break;
+            case -1160714821:
+                tLObject = new TLObject();
+                break;
+            case -1109531342:
+                tLObject = new TLObject();
+                break;
+            case 918946202:
+                tLObject = new TLObject();
+                break;
+            case 1498486562:
+                tLObject = new TLObject();
+                break;
+            default:
+                tLObject = null;
+                break;
+        }
+        return (ukc) TLObject.TLdeserialize("Peer", tLObject, inputSerializedData, i, z);
     }
 }

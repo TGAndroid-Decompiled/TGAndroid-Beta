@@ -1,53 +1,34 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.util.ArrayList;
-public abstract class fbg {
-    public static final String[] a = {"bluestacks", "memuhyperv", "virtualbox"};
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class fbg extends c4 {
+    public static final Parcelable.Creator<fbg> CREATOR = new mfg((byte) 16);
+    public final String a;
 
-    public static boolean a() {
-        File file = new File("/proc/bus/input/devices");
-        ArrayList arrayList = null;
-        if (file.canRead()) {
-            try {
-                ArrayList arrayList2 = new ArrayList();
-                BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(new FileInputStream(file)));
-                while (true) {
-                    String readLine = bufferedReader.readLine();
-                    if (readLine == null) {
-                        break;
-                    } else if (readLine.startsWith("N: Name=\"")) {
-                        String substring = readLine.substring(9, readLine.length() - 1);
-                        if (!TextUtils.isEmpty(substring)) {
-                            arrayList2.add(substring);
-                        }
-                    }
-                }
-                bufferedReader.close();
-                arrayList = arrayList2;
-            } catch (IOException e) {
-                tg4.g(e, true);
-            }
+    public fbg(String str) {
+        this.a = str;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        if (arrayList != null) {
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                String str = (String) obj;
-                for (int i2 = 0; i2 < 3; i2++) {
-                    if (str.toLowerCase().contains(a[i2])) {
-                        return true;
-                    }
-                }
-            }
+        if (!(obj instanceof fbg)) {
+            return false;
         }
-        return false;
+        return hf1.d(this.a, ((fbg) obj).a);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = n0i.r(parcel, 20293);
+        n0i.l(parcel, 2, this.a);
+        n0i.s(parcel, r);
     }
 }

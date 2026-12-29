@@ -1,14 +1,23 @@
 package defpackage;
 
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class ccc extends ibc {
+public final class ccc extends zbc {
+    public String slug;
+
     @Override
     public final String getName() {
-        return "messageActionChatJoinedByRequest";
+        return "inputWallPaperSlug";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.slug = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-339958837);
+        outputSerializedData.writeInt32(1913199744);
+        outputSerializedData.writeString(this.slug);
     }
 }

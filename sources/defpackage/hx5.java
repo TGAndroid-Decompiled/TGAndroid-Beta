@@ -1,104 +1,79 @@
 package defpackage;
 
-import android.app.Notification;
-import android.content.BroadcastReceiver;
-import android.content.Context;
-import android.content.Intent;
-import android.content.IntentFilter;
-import android.content.pm.PackageInfo;
-import android.hardware.display.DisplayManager;
-import android.view.Display;
-import android.view.ViewConfiguration;
-import android.webkit.WebView;
-public abstract class hx5 {
-    public static Context a;
-    public static Boolean b;
+import android.content.ContentResolver;
+import android.net.Uri;
+import android.util.Log;
+import j$.util.Objects;
+import java.io.IOException;
+import java.util.HashMap;
+import java.util.Iterator;
+public final class hx5 implements jeg {
+    public String a;
 
-    public static Notification.Builder a(Context context, String str) {
-        return new Notification.Builder(context, str);
+    public hx5(String str) {
+        str.getClass();
+        this.a = str;
     }
 
-    public static boolean b(Context context) {
-        Display display;
-        Display.HdrCapabilities hdrCapabilities;
-        DisplayManager displayManager = (DisplayManager) context.getSystemService("display");
-        if (displayManager != null) {
-            display = displayManager.getDisplay(0);
-        } else {
-            display = null;
+    public static CharSequence b(Object obj) {
+        Objects.requireNonNull(obj);
+        if (obj instanceof CharSequence) {
+            return (CharSequence) obj;
         }
-        if (display == null || !display.isHdr() || (hdrCapabilities = display.getHdrCapabilities()) == null) {
-            return false;
-        }
-        for (int i : hdrCapabilities.getSupportedHdrTypes()) {
-            if (i == 1) {
-                return true;
-            }
-        }
-        return false;
+        return obj.toString();
     }
 
-    public static PackageInfo c() {
-        return WebView.getCurrentWebViewPackage();
-    }
-
-    public static float d(ViewConfiguration viewConfiguration) {
-        return viewConfiguration.getScaledHorizontalScrollFactor();
-    }
-
-    public static float e(ViewConfiguration viewConfiguration) {
-        return viewConfiguration.getScaledVerticalScrollFactor();
-    }
-
-    public static synchronized boolean f(Context context) {
-        Boolean bool;
-        Boolean bool2;
-        synchronized (hx5.class) {
-            Context applicationContext = context.getApplicationContext();
-            Context context2 = a;
-            if (context2 != null && (bool2 = b) != null && context2 == applicationContext) {
-                return bool2.booleanValue();
-            }
-            b = null;
-            if (suh.a()) {
-                bool = Boolean.valueOf(applicationContext.getPackageManager().isInstantApp());
-                b = bool;
-            } else {
-                try {
-                    context.getClassLoader().loadClass("com.google.android.instantapps.supervisor.InstantAppsRuntime");
-                    bool = Boolean.TRUE;
-                    b = bool;
-                } catch (ClassNotFoundException unused) {
-                    bool = Boolean.FALSE;
-                    b = bool;
+    public final void a(StringBuilder sb, Iterator it) {
+        try {
+            if (it.hasNext()) {
+                sb.append(b(it.next()));
+                while (it.hasNext()) {
+                    sb.append((CharSequence) this.a);
+                    sb.append(b(it.next()));
                 }
             }
-            a = applicationContext;
-            return bool.booleanValue();
+        } catch (IOException e) {
+            dn7.j(e);
         }
     }
 
-    public static Intent g(Context context, BroadcastReceiver broadcastReceiver, IntentFilter intentFilter, int i) {
-        return context.registerReceiver(broadcastReceiver, intentFilter, null, null, i);
+    @Override
+    public final Object zzp() {
+        Object obj;
+        boolean z;
+        String str = this.a;
+        ContentResolver contentResolver = jcg.g.getContentResolver();
+        Uri uri = kni.a;
+        synchronized (kni.class) {
+            kni.c(contentResolver);
+            obj = kni.k;
+        }
+        HashMap hashMap = kni.g;
+        Boolean bool = Boolean.FALSE;
+        Boolean bool2 = (Boolean) kni.a(hashMap, str, bool);
+        if (bool2 != null) {
+            z = bool2.booleanValue();
+        } else {
+            String b = kni.b(contentResolver, str);
+            boolean z2 = false;
+            if (b != null && !b.equals("")) {
+                if (kni.c.matcher(b).matches()) {
+                    bool = Boolean.TRUE;
+                    z2 = true;
+                } else if (!kni.d.matcher(b).matches()) {
+                    Log.w("Gservices", h50.j("attempt to read gservices key ", str, " (value \"", b, "\") as boolean"));
+                }
+                kni.e(obj, hashMap, str, bool);
+                z = z2;
+            }
+            bool = bool2;
+            kni.e(obj, hashMap, str, bool);
+            z = z2;
+        }
+        return Boolean.valueOf(z);
     }
 
-    public static void h(Notification.Builder builder) {
-        builder.setBadgeIconType(0);
-    }
-
-    public static void i(Notification.Builder builder, int i) {
-        builder.setGroupAlertBehavior(i);
-    }
-
-    public static void j(Notification.Builder builder) {
-        builder.setSettingsText(null);
-    }
-
-    public static void k(Notification.Builder builder, String str) {
-        builder.setShortcutId(str);
-    }
-
-    public static void l(Notification.Builder builder, long j) {
-        builder.setTimeoutAfter(j);
+    public hx5(String str, boolean z) {
+        this.a = str;
     }
 }

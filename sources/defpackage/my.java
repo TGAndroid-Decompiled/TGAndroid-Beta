@@ -13,8 +13,8 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.h;
 import org.telegram.ui.l;
-public final class my extends jf9 {
-    public j2d I;
+public final class my extends bh9 {
+    public d5d I;
     public TL_iv.pageBlockChannel J;
     public boolean K;
     public int L;
@@ -140,8 +140,8 @@ public final class my extends jf9 {
     }
 
     @Override
-    public final boolean D(kg9 kg9Var) {
-        int i = kg9Var.f;
+    public final boolean D(ci9 ci9Var) {
+        int i = ci9Var.f;
         if (i != 23 && i != 24) {
             return false;
         }
@@ -156,7 +156,7 @@ public final class my extends jf9 {
             TL_iv.pageBlockPhoto pageblockphoto = (TL_iv.pageBlockPhoto) pageBlock;
             TLRPC.Photo f = ly.f(this.I, pageblockphoto.photo_id);
             if (f != null) {
-                pageblockphoto.thumb = og4.y(f.sizes, 56, true, null, false);
+                pageblockphoto.thumb = pg4.y(f.sizes, 56, true, null, false);
                 pageblockphoto.thumbObject = f;
                 arrayList.add(pageBlock);
             }
@@ -164,7 +164,7 @@ public final class my extends jf9 {
             TL_iv.pageBlockVideo pageblockvideo = (TL_iv.pageBlockVideo) pageBlock;
             TLRPC.Document b = ly.b(this.I, pageblockvideo.video_id);
             if (b != null) {
-                pageblockvideo.thumb = og4.y(b.thumbs, 56, true, null, false);
+                pageblockvideo.thumb = pg4.y(b.thumbs, 56, true, null, false);
                 pageblockvideo.thumbObject = b;
                 arrayList.add(pageBlock);
             }
@@ -212,8 +212,8 @@ public final class my extends jf9 {
         }
     }
 
-    public final void H(int r28, defpackage.kg9 r29, org.telegram.tgnet.tl.TL_iv.PageBlock r30, int r31, int r32, boolean r33) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.my.H(int, kg9, org.telegram.tgnet.tl.TL_iv$PageBlock, int, int, boolean):void");
+    public final void H(int r28, defpackage.ci9 r29, org.telegram.tgnet.tl.TL_iv.PageBlock r30, int r31, int r32, boolean r33) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.my.H(int, ci9, org.telegram.tgnet.tl.TL_iv$PageBlock, int, int, boolean):void");
     }
 
     public final boolean J(cy cyVar) {
@@ -370,12 +370,12 @@ public final class my extends jf9 {
                 G(pageblocktable.title, pageblocktable);
                 int size4 = pageblocktable.rows.size();
                 for (int i2 = 0; i2 < size4; i2++) {
-                    rhc rhcVar = pageblocktable.rows.get(i2);
-                    int size5 = rhcVar.cells.size();
+                    jkc jkcVar = pageblocktable.rows.get(i2);
+                    int size5 = jkcVar.cells.size();
                     for (int i3 = 0; i3 < size5; i3++) {
-                        qhc qhcVar = rhcVar.cells.get(i3);
-                        L(null, qhcVar.text);
-                        G(qhcVar.text, pageblocktable);
+                        ikc ikcVar = jkcVar.cells.get(i3);
+                        L(null, ikcVar.text);
+                        G(ikcVar.text, pageblocktable);
                     }
                 }
             } else if (pageBlock instanceof TL_iv.pageBlockTitle) {
@@ -475,8 +475,8 @@ public final class my extends jf9 {
     @Override
     public final int b() {
         int i;
-        j2d j2dVar = this.I;
-        if (j2dVar != null && j2dVar.cached_page != null) {
+        d5d d5dVar = this.I;
+        if (d5dVar != null && d5dVar.cached_page != null) {
             i = this.d.size();
             if (this.I.cached_page.local == null) {
                 i++;
@@ -492,7 +492,7 @@ public final class my extends jf9 {
 
     @Override
     public final int d(int i) {
-        fhc fhcVar;
+        xjc xjcVar;
         if (this.M) {
             if (i == 0) {
                 return 2147483646;
@@ -501,8 +501,8 @@ public final class my extends jf9 {
         }
         ArrayList arrayList = this.d;
         if (i == arrayList.size()) {
-            j2d j2dVar = this.I;
-            if (j2dVar != null && (fhcVar = j2dVar.cached_page) != null && fhcVar.web) {
+            d5d d5dVar = this.I;
+            if (d5dVar != null && (xjcVar = d5dVar.cached_page) != null && xjcVar.web) {
                 return 91;
             }
             return 90;
@@ -553,7 +553,7 @@ public final class my extends jf9 {
     }
 
     @Override
-    public final void t(kg9 kg9Var, int i) {
+    public final void t(ci9 ci9Var, int i) {
         if (this.M) {
             i--;
         }
@@ -561,13 +561,13 @@ public final class my extends jf9 {
         if (i2 >= 0) {
             ArrayList arrayList = this.d;
             if (i2 < arrayList.size()) {
-                H(kg9Var.f, kg9Var, (TL_iv.PageBlock) arrayList.get(i2), i2, arrayList.size(), false);
+                H(ci9Var.f, ci9Var, (TL_iv.PageBlock) arrayList.get(i2), i2, arrayList.size(), false);
             }
         }
     }
 
     @Override
-    public final kg9 x(ViewGroup viewGroup, int i) {
+    public final ci9 x(ViewGroup viewGroup, int i) {
         TextView textView;
         View kwVar;
         View gxVar;
@@ -711,26 +711,26 @@ public final class my extends jf9 {
                     }
             }
         } else {
-            View g82Var = new g82(activity, (byte) 2);
-            g82Var.setImportantForAccessibility(2);
-            textView = g82Var;
+            View h82Var = new h82(activity, (byte) 2);
+            h82Var.setImportantForAccessibility(2);
+            textView = h82Var;
         }
-        textView.setLayoutParams(new wf9(-1, -2));
+        textView.setLayoutParams(new oh9(-1, -2));
         textView.setFocusable(true);
-        return new kg9(textView);
+        return new ci9(textView);
     }
 
     @Override
-    public final void y(kg9 kg9Var) {
+    public final void y(ci9 ci9Var) {
         int i;
-        int i2 = kg9Var.f;
+        int i2 = ci9Var.f;
         if (i2 != 90 && i2 != 91) {
             return;
         }
-        ux uxVar = (ux) kg9Var.a;
-        fhc fhcVar = this.I.cached_page;
-        if (fhcVar != null) {
-            i = fhcVar.views;
+        ux uxVar = (ux) ci9Var.a;
+        xjc xjcVar = this.I.cached_page;
+        if (xjcVar != null) {
+            i = xjcVar.views;
         } else {
             i = 0;
         }
@@ -744,16 +744,16 @@ public final class my extends jf9 {
             uxVar.c = true;
             textView.setVisibility(0);
             textView2.setGravity(21);
-            textView.setText(ki6.H(',', "Views", i));
+            textView.setText(fj6.H(',', "Views", i));
         }
-        int i3 = aje.G6;
-        int v0 = aje.v0(null, i3, false);
-        int i4 = aje.s6;
-        textView2.setTextColor(aje.v0(null, i4, false));
-        textView.setTextColor(aje.v0(null, i4, false));
+        int i3 = yle.G6;
+        int v0 = yle.v0(null, i3, false);
+        int i4 = yle.s6;
+        textView2.setTextColor(yle.v0(null, i4, false));
+        textView.setTextColor(yle.v0(null, i4, false));
         textView2.setBackgroundColor(Color.argb(34, Color.red(v0), Color.green(v0), Color.blue(v0)));
-        cke.X(textView2, i4, null);
-        cke.X(textView, i4, null);
-        cke.i(textView2, cke.g(i3, 34), null);
+        ane.X(textView2, i4, null);
+        ane.X(textView, i4, null);
+        ane.i(textView2, ane.g(i3, 34), null);
     }
 }

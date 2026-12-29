@@ -1,47 +1,7 @@
 package defpackage;
-public final class rl1 extends ql1 {
-    public final byte a;
-    public final char b;
-
-    public rl1(char c, byte b) {
-        this.a = b;
-        this.b = c;
-    }
-
+public abstract class rl1 extends vl1 {
     @Override
-    public final boolean b(char c) {
-        switch (this.a) {
-            case 0:
-                if (c == this.b) {
-                    return true;
-                }
-                return false;
-            default:
-                if (c != this.b) {
-                    return true;
-                }
-                return false;
-        }
-    }
-
-    @Override
-    public final ul1 c() {
-        switch (this.a) {
-            case 0:
-                return new rl1(this.b, (byte) 1);
-            default:
-                return new rl1(this.b, (byte) 0);
-        }
-    }
-
-    public final String toString() {
-        byte b = this.a;
-        char c = this.b;
-        switch (b) {
-            case 0:
-                return "CharMatcher.is('" + ul1.d(c) + "')";
-            default:
-                return "CharMatcher.isNot('" + ul1.d(c) + "')";
-        }
+    public vl1 c() {
+        return new ql1(this);
     }
 }

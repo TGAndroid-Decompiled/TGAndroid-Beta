@@ -1,16 +1,4 @@
 package defpackage;
-
-import java.util.Collections;
-import java.util.Set;
-import java.util.WeakHashMap;
-public abstract class y75 {
-    public static final Set a = Collections.newSetFromMap(new WeakHashMap());
-
-    public boolean a(h6g h6gVar) {
-        throw new UnsupportedOperationException();
-    }
-
-    public void b() {
-        throw new UnsupportedOperationException();
-    }
+public interface y75 {
+    void onConnectionFailed(wu2 wu2Var);
 }

@@ -1,29 +1,32 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public final class d0a extends rh0 {
-    public int d;
+import org.telegram.messenger.voip.NativeInstance;
+import org.telegram.tgnet.ConnectionsManager;
+public final class d0a implements NativeInstance.PayloadCallback, NativeInstance.VideoSourcesCallback {
+    public final g0a a;
+
+    public d0a(g0a g0aVar) {
+        this.a = g0aVar;
+    }
 
     @Override
-    public final void b(ByteBuffer byteBuffer) {
-        this.d = lph.a(byteBuffer.get());
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void run(long j, int[] iArr) {
+        g0a g0aVar = this.a;
+        if (g0aVar.S == null) {
+            return;
         }
-        if (obj != null && d0a.class == obj.getClass() && this.d == ((d0a) obj).d) {
-            return true;
+        bbe bbeVar = new bbe();
+        bbeVar.call = g0aVar.f;
+        bbeVar.offset = "";
+        int i = 0;
+        while (i < iArr.length) {
+            i = zt6.g(iArr[i], i, 1, bbeVar.sources);
         }
-        return false;
+        ConnectionsManager.getInstance(g0aVar.e).sendRequest(bbeVar, new eg7(g0aVar, iArr, j, (byte) 15));
     }
 
-    public final int hashCode() {
-        return this.d;
-    }
-
-    public final String toString() {
-        return "SLConfigDescriptor{predefined=" + this.d + '}';
+    @Override
+    public final void run(int i, String str) {
+        this.a.s(i, str);
     }
 }

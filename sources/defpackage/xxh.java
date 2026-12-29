@@ -1,18 +1,31 @@
 package defpackage;
-public abstract class xxh {
-    public static String a(String str, String str2) {
-        int length = str.length() - str2.length();
-        if (length >= 0 && length <= 1) {
-            StringBuilder sb = new StringBuilder(str2.length() + str.length());
-            for (int i = 0; i < str.length(); i++) {
-                sb.append(str.charAt(i));
-                if (str2.length() > i) {
-                    sb.append(str2.charAt(i));
-                }
-            }
-            return sb.toString();
+
+import android.os.Bundle;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class xxh extends ocg {
+    public final byte c;
+    public final TaskCompletionSource d;
+
+    public xxh(TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 0);
+        this.c = b;
+        this.d = taskCompletionSource;
+    }
+
+    @Override
+    public final void U(Bundle bundle) {
+        byte b = this.c;
+        TaskCompletionSource taskCompletionSource = this.d;
+        switch (b) {
+            case 0:
+                taskCompletionSource.setResult(bundle);
+                return;
+            case 1:
+                taskCompletionSource.setResult(bundle);
+                return;
+            default:
+                taskCompletionSource.setResult(bundle);
+                return;
         }
-        ji6.l("Invalid input received");
-        return null;
     }
 }

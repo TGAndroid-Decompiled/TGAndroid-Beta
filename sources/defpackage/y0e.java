@@ -1,30 +1,31 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class y0e extends TLMethod {
-    public b9c bot;
-    public ArrayList<b9c> users;
+    public String lang_code;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+        y1c y1cVar;
+        if (1556570557 != i) {
+            y1cVar = null;
+        } else {
+            y1cVar = new y1c();
+        }
+        return (y1c) TLObject.TLdeserialize("emojiKeywordsDifference", y1cVar, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.inviteUsersToBot";
+        return "messages.getEmojiKeywords";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(498593787);
-        this.bot.serializeToStream(outputSerializedData);
-        Vector.serialize(outputSerializedData, this.users);
+        outputSerializedData.writeInt32(899735650);
+        outputSerializedData.writeString(this.lang_code);
     }
 }

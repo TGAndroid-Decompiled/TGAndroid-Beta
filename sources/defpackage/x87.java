@@ -1,13 +1,61 @@
 package defpackage;
 
-import android.transition.Transition;
-import android.widget.PopupWindow;
-public abstract class x87 {
-    public static void a(PopupWindow popupWindow, Transition transition) {
-        popupWindow.setEnterTransition(transition);
+import java.util.ArrayList;
+import java.util.Comparator;
+import org.telegram.tgnet.TLRPC;
+public final class x87 implements Comparator {
+    public final ArrayList a;
+    public final ArrayList b;
+
+    public x87(ArrayList arrayList, ArrayList arrayList2) {
+        this.a = arrayList;
+        this.b = arrayList2;
     }
 
-    public static void b(PopupWindow popupWindow, Transition transition) {
-        popupWindow.setExitTransition(transition);
+    public final int a(c97 c97Var) {
+        TLRPC.Document document = c97Var.a;
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList = this.a;
+            if (i2 >= arrayList.size()) {
+                while (true) {
+                    ArrayList arrayList2 = this.b;
+                    if (i < Math.min(20, arrayList2.size())) {
+                        if (((TLRPC.Document) arrayList2.get(i)).id == document.id) {
+                            return (arrayList2.size() - i) + 1000000;
+                        }
+                        i++;
+                    } else {
+                        return -1;
+                    }
+                }
+            } else if (((TLRPC.Document) arrayList.get(i2)).id == document.id) {
+                return i2 + 2000000;
+            } else {
+                i2++;
+            }
+        }
+    }
+
+    @Override
+    public final int compare(Object obj, Object obj2) {
+        c97 c97Var = (c97) obj;
+        c97 c97Var2 = (c97) obj2;
+        boolean W2 = dc7.W2(c97Var.a, true);
+        if (W2 == dc7.W2(c97Var2.a, true)) {
+            int a = a(c97Var);
+            int a2 = a(c97Var2);
+            if (a <= a2) {
+                if (a >= a2) {
+                    return 0;
+                }
+            } else {
+                return -1;
+            }
+        } else if (W2) {
+            return -1;
+        }
+        return 1;
     }
 }

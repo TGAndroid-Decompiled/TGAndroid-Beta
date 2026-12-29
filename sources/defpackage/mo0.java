@@ -19,7 +19,7 @@ public final class mo0 extends View {
         this.b = 1.0f;
         uo uoVar = new uo(false, false, true);
         this.a = uoVar;
-        uoVar.n(0.3f, 250L, h63.h);
+        uoVar.n(0.3f, 250L, i63.h);
         uoVar.setCallback(this);
         uoVar.w(nm.M(11.5f));
         uoVar.x(nm.o());

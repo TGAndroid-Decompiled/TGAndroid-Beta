@@ -2,28 +2,33 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class ztc extends zsc {
-    public long chat_id;
-    public long user_id;
-    public int version;
+import org.telegram.tgnet.TLObject;
+public final class ztc extends ytc {
+    private int flags;
+    public d0c json;
+    public String zoom_token;
 
     @Override
     public final String getName() {
-        return "updateChatParticipantDelete";
+        return "statsGraph";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.chat_id = inputSerializedData.readInt64(z);
-        this.user_id = inputSerializedData.readInt64(z);
-        this.version = inputSerializedData.readInt32(z);
+        this.flags = inputSerializedData.readInt32(z);
+        this.json = d0c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.zoom_token = inputSerializedData.readString(z);
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-483443337);
-        outputSerializedData.writeInt64(this.chat_id);
-        outputSerializedData.writeInt64(this.user_id);
-        outputSerializedData.writeInt32(this.version);
+        outputSerializedData.writeInt32(-1901828938);
+        outputSerializedData.writeInt32(this.flags);
+        this.json.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.zoom_token);
+        }
     }
 }

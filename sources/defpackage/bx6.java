@@ -1,62 +1,42 @@
 package defpackage;
 
-import java.util.ArrayList;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.tgnet.TLRPC;
 public final class bx6 implements Runnable {
     public final byte a;
-    public final sy6 b;
-    public final pcd c;
-    public final boolean d;
-    public final long e;
-    public final ArrayList f;
-    public final int h;
-    public final int n;
-    public final boolean r;
-    public final int s;
-    public final int w;
+    public final zz6 b;
+    public final TLRPC.Document c;
 
-    public bx6(sy6 sy6Var, pcd pcdVar, int i, long j, ArrayList arrayList, int i2, int i3, boolean z, int i4, int i5, byte b) {
+    public bx6(zz6 zz6Var, TLRPC.Document document, byte b) {
         this.a = b;
-        this.b = sy6Var;
-        this.c = pcdVar;
-        this.d = i;
-        this.e = j;
-        this.f = arrayList;
-        this.h = i2;
-        this.n = i3;
-        this.r = z;
-        this.s = i4;
-        this.w = i5;
+        this.b = zz6Var;
+        this.c = document;
     }
 
     @Override
     public final void run() {
-        boolean z;
-        switch (this.a) {
+        byte b = this.a;
+        TLRPC.Document document = this.c;
+        zz6 zz6Var = this.b;
+        switch (b) {
             case 0:
-                nm.h3(new bx6(this.b, this.c, this.d ? 1 : 0, this.e, this.f, this.h, this.n, this.r, this.s, this.w, (byte) 1));
-                return;
-            default:
-                pcd pcdVar = this.c;
-                int i = pcdVar.count;
-                sy6 sy6Var = this.b;
-                gj7 messagesController = sy6Var.getMessagesController();
-                ArrayList<qzc> arrayList = pcdVar.users;
-                boolean z2 = this.d;
-                messagesController.q4(arrayList, z2);
-                sy6Var.getMessagesController().j4(pcdVar.chats, z2);
-                yv7 notificationCenter = sy6Var.getNotificationCenter();
-                Long valueOf = Long.valueOf(this.e);
-                Integer valueOf2 = Integer.valueOf(i);
-                Integer valueOf3 = Integer.valueOf(this.h);
-                Integer valueOf4 = Integer.valueOf(this.n);
-                Boolean valueOf5 = Boolean.valueOf(this.r);
-                if (this.s != 0) {
-                    z = true;
-                } else {
-                    z = false;
+                try {
+                    SQLiteDatabase sQLiteDatabase = zz6Var.getMessagesStorage().b;
+                    sQLiteDatabase.executeFast("DELETE FROM web_recent_v3 WHERE id = '" + document.id + "' AND type = 2").stepThis().dispose();
+                    return;
+                } catch (Exception e) {
+                    ug4.g(e, true);
+                    return;
                 }
-                notificationCenter.k(35, valueOf, valueOf2, this.f, valueOf3, valueOf4, valueOf5, Boolean.valueOf(z), Integer.valueOf(this.w));
-                return;
+            default:
+                try {
+                    SQLiteDatabase sQLiteDatabase2 = zz6Var.getMessagesStorage().b;
+                    sQLiteDatabase2.executeFast("DELETE FROM web_recent_v3 WHERE id = '" + document.id + "' AND type = 2").stepThis().dispose();
+                    return;
+                } catch (Exception e2) {
+                    ug4.g(e2, true);
+                    return;
+                }
         }
     }
 }

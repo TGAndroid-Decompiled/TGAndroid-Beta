@@ -1,21 +1,21 @@
 package defpackage;
-public final class q90 implements mz7 {
+public final class q90 implements s08 {
     public static final q90 a = new Object();
-    public static final kf4 b = kf4.c("rolloutId");
-    public static final kf4 c = kf4.c("parameterKey");
-    public static final kf4 d = kf4.c("parameterValue");
-    public static final kf4 e = kf4.c("variantId");
-    public static final kf4 f = kf4.c("templateVersion");
+    public static final lf4 b = lf4.c("rolloutId");
+    public static final lf4 c = lf4.c("parameterKey");
+    public static final lf4 d = lf4.c("parameterValue");
+    public static final lf4 e = lf4.c("variantId");
+    public static final lf4 f = lf4.c("templateVersion");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        xu9 xu9Var = (xu9) obj;
-        nz7 nz7Var = (nz7) obj2;
-        nz7Var.a(b, ((mc0) xu9Var).b);
-        mc0 mc0Var = (mc0) xu9Var;
-        nz7Var.a(c, mc0Var.c);
-        nz7Var.a(d, mc0Var.d);
-        nz7Var.a(e, mc0Var.e);
-        nz7Var.g(f, mc0Var.f);
+        rw9 rw9Var = (rw9) obj;
+        t08 t08Var = (t08) obj2;
+        t08Var.a(b, ((mc0) rw9Var).b);
+        mc0 mc0Var = (mc0) rw9Var;
+        t08Var.a(c, mc0Var.c);
+        t08Var.a(d, mc0Var.d);
+        t08Var.a(e, mc0Var.e);
+        t08Var.g(f, mc0Var.f);
     }
 }

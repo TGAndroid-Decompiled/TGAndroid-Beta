@@ -1,46 +1,126 @@
 package defpackage;
-public final class s5h extends y5h {
-    public final transient int r;
-    public final transient int s;
-    public final y5h w;
 
-    public s5h(y5h y5hVar, int i, int i2) {
-        super((byte) 5);
-        this.w = y5hVar;
-        this.r = i;
-        this.s = i2;
+import java.lang.reflect.Field;
+import java.nio.Buffer;
+import java.util.logging.Logger;
+import sun.misc.Unsafe;
+public abstract class s5h {
+    public static final Logger a = Logger.getLogger(s5h.class.getName());
+    public static final Unsafe b;
+    public static final Class c;
+    public static final z8f d;
+    public static final boolean e;
+    public static final boolean f;
+    public static final long g;
+    public static final boolean h;
+
+    static {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.s5h.<clinit>():void");
     }
 
-    @Override
-    public final Object get(int i) {
-        t5i.a(i, this.s);
-        return this.w.get(i + this.r);
+    public static byte a(long j, byte[] bArr) {
+        return d.B(g + j, bArr);
     }
 
-    @Override
-    public final int q() {
-        return this.w.s() + this.r + this.s;
+    public static void b(long j, Object obj, byte b2) {
+        long j2 = (-4) & j;
+        int j3 = j(j2, obj);
+        int i = ((~((int) j)) & 3) << 3;
+        c(j2, obj, (j3 & (~(255 << i))) | ((b2 & 255) << i));
     }
 
-    @Override
-    public final int s() {
-        return this.w.s() + this.r;
+    public static void c(long j, Object obj, int i) {
+        d.a.putInt(obj, j, i);
     }
 
-    @Override
-    public final int size() {
-        return this.s;
+    public static void d(long j, Object obj, Object obj2) {
+        d.a.putObject(obj, j, obj2);
     }
 
-    @Override
-    public final Object[] x() {
-        return this.w.x();
+    public static void e(long j, Object obj, byte b2) {
+        long j2 = (-4) & j;
+        int i = (((int) j) & 3) << 3;
+        c(j2, obj, (j(j2, obj) & (~(255 << i))) | ((b2 & 255) << i));
     }
 
-    @Override
-    public final y5h subList(int i, int i2) {
-        t5i.c(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public static Field f() {
+        Field field;
+        Field field2;
+        if (mgg.a()) {
+            try {
+                field2 = Buffer.class.getDeclaredField("effectiveDirectAddress");
+                field2.setAccessible(true);
+            } catch (Throwable unused) {
+                field2 = null;
+            }
+            if (field2 != null) {
+                return field2;
+            }
+        }
+        try {
+            field = Buffer.class.getDeclaredField("address");
+            field.setAccessible(true);
+        } catch (Throwable unused2) {
+            field = null;
+        }
+        if (field == null || field.getType() != Long.TYPE) {
+            return null;
+        }
+        return field;
+    }
+
+    public static int g(Class cls) {
+        if (f) {
+            return d.a.arrayBaseOffset(cls);
+        }
+        return -1;
+    }
+
+    public static void h(Class cls) {
+        if (f) {
+            d.a.arrayIndexScale(cls);
+        }
+    }
+
+    public static boolean i(Class cls) {
+        if (!mgg.a()) {
+            return false;
+        }
+        try {
+            Class cls2 = c;
+            Class cls3 = Boolean.TYPE;
+            cls2.getMethod("peekLong", cls, cls3);
+            cls2.getMethod("pokeLong", cls, Long.TYPE, cls3);
+            Class cls4 = Integer.TYPE;
+            cls2.getMethod("pokeInt", cls, cls4, cls3);
+            cls2.getMethod("peekInt", cls, cls3);
+            cls2.getMethod("pokeByte", cls, Byte.TYPE);
+            cls2.getMethod("peekByte", cls);
+            cls2.getMethod("pokeByteArray", cls, byte[].class, cls4, cls4);
+            cls2.getMethod("peekByteArray", cls, byte[].class, cls4, cls4);
+            return true;
+        } catch (Throwable unused) {
+            return false;
+        }
+    }
+
+    public static int j(long j, Object obj) {
+        return d.a.getInt(obj, j);
+    }
+
+    public static long k(long j, Object obj) {
+        return d.a.getLong(obj, j);
+    }
+
+    public static Object l(long j, Object obj) {
+        return d.a.getObject(obj, j);
+    }
+
+    public static byte m(long j, Object obj) {
+        return (byte) (j((-4) & j, obj) >>> ((int) (((~j) & 3) << 3)));
+    }
+
+    public static byte n(long j, Object obj) {
+        return (byte) (j((-4) & j, obj) >>> ((int) ((j & 3) << 3)));
     }
 }

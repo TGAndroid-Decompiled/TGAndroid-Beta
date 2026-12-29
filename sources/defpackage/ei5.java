@@ -1,46 +1,40 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class ei5 extends AnimatorListenerAdapter {
+import android.animation.ValueAnimator;
+public final class ei5 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final fi5 b;
+    public final hi5 b;
 
-    public ei5(fi5 fi5Var, byte b) {
+    public ei5(hi5 hi5Var, byte b) {
         this.a = b;
-        this.b = fi5Var;
+        this.b = hi5Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        float f;
         byte b = this.a;
-        fi5 fi5Var = this.b;
+        hi5 hi5Var = this.b;
         switch (b) {
             case 0:
-                fi5Var.R0 = null;
-                fi5Var.H.I = false;
-                lh5 lh5Var = fi5Var.I;
-                if (lh5Var != null) {
-                    if (lh5Var.getParent() != null) {
-                        fi5Var.removeView(fi5Var.I);
-                        fi5Var.I.e();
-                    }
-                    fi5Var.I = null;
-                    return;
-                }
-                return;
-            case 1:
-                super.onAnimationEnd(animator);
-                fi5Var.N0 = null;
-                fi5Var.M0 = 0.0f;
-                fi5Var.invalidate();
+                hi5Var.M0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hi5Var.invalidate();
                 return;
             default:
-                fi5Var.F0 = null;
-                fi5Var.C0 = 1.0f;
-                fi5Var.v0 = 0.0f;
-                fi5Var.w0 = 0.0f;
-                fi5Var.invalidate();
+                hi5Var.getClass();
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hi5Var.c = floatValue;
+                og5 og5Var = hi5Var.n0;
+                og5Var.t3.setAlpha(1.0f - floatValue);
+                a01 a01Var = og5Var.G1;
+                if (a01Var.getTag() != null) {
+                    f = 1.0f;
+                } else {
+                    f = 0.0f;
+                }
+                a01Var.setAlpha((1.0f - og5Var.S3.c) * f);
+                og5Var.u1(og5Var.r2);
+                hi5Var.j();
                 return;
         }
     }

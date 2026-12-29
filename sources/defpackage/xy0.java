@@ -17,36 +17,36 @@ public final class xy0 extends FrameLayout {
     public boolean e;
     public boolean f;
 
-    public xy0(int i, wie wieVar, Context context) {
+    public xy0(int i, ule uleVar, Context context) {
         super(context);
         int i2;
         int i3;
         this.f = false;
         this.d = i;
         if (i != 4) {
-            setBackgroundDrawable(aje.K0(wieVar, false));
+            setBackgroundDrawable(yle.K0(uleVar, false));
         }
         ImageView imageView = new ImageView(context);
         this.b = imageView;
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
         imageView.setScaleType(scaleType);
-        cke.s(imageView, aje.D5, wieVar, PorterDuff.Mode.MULTIPLY);
-        if (ki6.a0) {
+        ane.s(imageView, yle.D5, uleVar, PorterDuff.Mode.MULTIPLY);
+        if (fj6.a0) {
             i2 = 5;
         } else {
             i2 = 3;
         }
-        addView(imageView, nqh.e(56, 48, i2 | 16));
+        addView(imageView, euh.e(56, 48, i2 | 16));
         ImageView imageView2 = new ImageView(context);
         this.c = imageView2;
         imageView2.setScaleType(scaleType);
-        cke.s(imageView2, aje.b7, wieVar, PorterDuff.Mode.SRC_IN);
-        if (ki6.a0) {
+        ane.s(imageView2, yle.b7, uleVar, PorterDuff.Mode.SRC_IN);
+        if (fj6.a0) {
             i3 = 3;
         } else {
             i3 = 5;
         }
-        addView(imageView2, nqh.e(56, 48, i3 | 16));
+        addView(imageView2, euh.e(56, 48, i3 | 16));
         mn mnVar = new mn(context);
         this.a = mnVar;
         mnVar.setLines(1);
@@ -56,26 +56,26 @@ public final class xy0 extends FrameLayout {
         if (i != 0 && i != 4) {
             if (i == 1) {
                 mnVar.setGravity(17);
-                cke.X(mnVar, aje.d5, wieVar);
+                ane.X(mnVar, yle.d5, uleVar);
                 mnVar.setTextSize(1, 14.0f);
                 mnVar.setTypeface(nm.o());
-                addView(mnVar, nqh.c(-1.0f, -1));
+                addView(mnVar, euh.c(-1.0f, -1));
                 return;
             } else if (i == 2) {
                 mnVar.setGravity(17);
-                cke.X(mnVar, aje.Bi, wieVar);
+                ane.X(mnVar, yle.Bi, uleVar);
                 mnVar.setTextSize(1, 14.0f);
                 mnVar.setTypeface(nm.o());
-                mnVar.setBackground(sie.e(aje.u0(aje.xi, wieVar), 6.0f));
-                addView(mnVar, nqh.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
+                mnVar.setBackground(qle.e(yle.u0(yle.xi, uleVar), 6.0f));
+                addView(mnVar, euh.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
                 return;
             } else {
                 return;
             }
         }
-        cke.X(mnVar, aje.d5, wieVar);
+        ane.X(mnVar, yle.d5, uleVar);
         mnVar.setTextSize(1, 16.0f);
-        addView(mnVar, nqh.e(-2, -2, (ki6.a0 ? 5 : 3) | 16));
+        addView(mnVar, euh.e(-2, -2, (fj6.a0 ? 5 : 3) | 16));
     }
 
     public final void a(CharSequence charSequence, int i, Drawable drawable, boolean z) {
@@ -109,7 +109,7 @@ public final class xy0 extends FrameLayout {
             imageView.setImageResource(i);
         }
         imageView.setVisibility(0);
-        boolean z2 = ki6.a0;
+        boolean z2 = fj6.a0;
         if (z) {
             if (z2) {
                 f2 = 21.0f;
@@ -117,16 +117,16 @@ public final class xy0 extends FrameLayout {
                 f2 = 72.0f;
             }
             int M3 = nm.M(f2);
-            if (ki6.a0) {
+            if (fj6.a0) {
                 f5 = 72.0f;
             }
             mnVar.setPadding(M3, 0, nm.M(f5), 0);
-            if (ki6.a0) {
+            if (fj6.a0) {
                 M = 0;
             } else {
                 M = nm.M(5.0f);
             }
-            if (ki6.a0) {
+            if (fj6.a0) {
                 i2 = nm.M(5.0f);
             } else {
                 i2 = 5;
@@ -140,7 +140,7 @@ public final class xy0 extends FrameLayout {
             f = 72.0f;
         }
         int M4 = nm.M(f);
-        if (ki6.a0) {
+        if (fj6.a0) {
             f4 = 72.0f;
         }
         mnVar.setPadding(M4, 0, nm.M(f4), 0);

@@ -27,7 +27,7 @@ public final class dg implements DialogInterface.OnDismissListener {
                 runnable.run();
                 return;
             case 2:
-                Drawable[] drawableArr = PhotoViewer.i9;
+                Drawable[] drawableArr = PhotoViewer.m9;
                 runnable.run();
                 return;
             default:

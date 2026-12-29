@@ -1,27 +1,59 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-public final class x6c extends v6c {
+public final class x6c extends w6c {
+    public final byte a;
+
+    public x6c(byte b) {
+        this.a = b;
+    }
+
+    @Override
+    public final String getName() {
+        switch (this.a) {
+            case 0:
+                return "inputGeoPoint";
+            default:
+                return "inputGeoPointEmpty";
+        }
+    }
+
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z) & (-481);
-        this.reply_to_msg_id = inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.top_msg_id = inputSerializedData.readInt32(z);
+        switch (this.a) {
+            case 0:
+                this.flags = inputSerializedData.readInt32(z);
+                this.lat = inputSerializedData.readDouble(z);
+                this._long = inputSerializedData.readDouble(z);
+                if (TLObject.hasFlag(this.flags, 1)) {
+                    this.accuracy_radius = inputSerializedData.readInt32(z);
+                    return;
+                }
+                return;
+            default:
+                super.readParams(inputSerializedData, z);
+                return;
         }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.reply_to_peer_id = p5c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.quote_text = inputSerializedData.readString(z);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.quote_entities = Vector.deserialize(inputSerializedData, new j57((byte) 28), z);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.quote_offset = inputSerializedData.readInt32(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        switch (this.a) {
+            case 0:
+                outputSerializedData.writeInt32(1210199983);
+                outputSerializedData.writeInt32(this.flags);
+                outputSerializedData.writeDouble(this.lat);
+                outputSerializedData.writeDouble(this._long);
+                if (TLObject.hasFlag(this.flags, 1)) {
+                    outputSerializedData.writeInt32(this.accuracy_radius);
+                    return;
+                }
+                return;
+            default:
+                outputSerializedData.writeInt32(-457104426);
+                return;
         }
     }
 }

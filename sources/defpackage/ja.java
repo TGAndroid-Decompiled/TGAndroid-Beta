@@ -14,16 +14,16 @@ public final class ja {
     public Object g;
     public Object h;
 
-    public ja(q19 q19Var) {
+    public ja(h39 h39Var) {
         this.a = (byte) 0;
         this.c = new ne(30, (byte) 11);
         this.d = new ArrayList();
         this.e = new ArrayList();
         this.b = 0;
-        boolean z = y21.a;
+        boolean z = z21.a;
         this.f = new ArrayList();
-        this.g = q19Var;
-        this.h = new p77(this, (byte) 3);
+        this.g = h39Var;
+        this.h = new v87(this, (byte) 3);
     }
 
     public final boolean a(int i2) {
@@ -59,14 +59,14 @@ public final class ja {
         ArrayList arrayList = (ArrayList) this.e;
         int size = arrayList.size();
         for (int i2 = 0; i2 < size; i2++) {
-            ((q19) this.g).x0((ia) arrayList.get(i2));
+            ((h39) this.g).w0((ia) arrayList.get(i2));
         }
         l(arrayList);
         this.b = 0;
     }
 
     public final void c() {
-        q19 q19Var = (q19) this.g;
+        h39 h39Var = (h39) this.g;
         b();
         ArrayList arrayList = (ArrayList) this.d;
         int size = arrayList.size();
@@ -77,25 +77,25 @@ public final class ja {
                 if (b != 2) {
                     if (b != 4) {
                         if (b == 8) {
-                            q19Var.x0(iaVar);
-                            q19Var.G0(iaVar.b, iaVar.d);
+                            h39Var.w0(iaVar);
+                            h39Var.C0(iaVar.b, iaVar.d);
                         }
                     } else {
-                        q19Var.x0(iaVar);
-                        q19Var.B0(iaVar.b, iaVar.d, iaVar.c);
+                        h39Var.w0(iaVar);
+                        h39Var.y0(iaVar.b, iaVar.d, iaVar.c);
                     }
                 } else {
-                    q19Var.x0(iaVar);
+                    h39Var.w0(iaVar);
                     int i3 = iaVar.b;
                     int i4 = iaVar.d;
-                    RecyclerView recyclerView = (RecyclerView) q19Var.b;
+                    RecyclerView recyclerView = (RecyclerView) h39Var.b;
                     recyclerView.j0(i3, i4, true);
                     recyclerView.B0 = true;
                     recyclerView.y0.c += i4;
                 }
             } else {
-                q19Var.x0(iaVar);
-                q19Var.C0(iaVar.b, iaVar.d);
+                h39Var.w0(iaVar);
+                h39Var.B0(iaVar.b, iaVar.d);
             }
         }
         l(arrayList);
@@ -114,7 +114,7 @@ public final class ja {
                 if (b2 == 4) {
                     i2 = 1;
                 } else {
-                    ji6.j(iaVar, "op should be remove or update.");
+                    ej6.i(iaVar, "op should be remove or update.");
                     return;
                 }
             } else {
@@ -130,7 +130,7 @@ public final class ja {
                     ia i6 = i(iaVar.c, b3, n, i4);
                     e(i6, i3);
                     i6.c = null;
-                    neVar.T(i6);
+                    neVar.S(i6);
                     if (iaVar.a == 4) {
                         i3 += i4;
                     }
@@ -140,34 +140,34 @@ public final class ja {
             }
             Object obj = iaVar.c;
             iaVar.c = null;
-            neVar.T(iaVar);
+            neVar.S(iaVar);
             if (i4 > 0) {
                 ia i7 = i(obj, iaVar.a, n, i4);
                 e(i7, i3);
                 i7.c = null;
-                neVar.T(i7);
+                neVar.S(i7);
                 return;
             }
             return;
         }
-        ji6.l("should not dispatch add or move for pre layout");
+        ej6.j("should not dispatch add or move for pre layout");
     }
 
     public final void e(ia iaVar, int i2) {
-        q19 q19Var = (q19) this.g;
-        q19Var.x0(iaVar);
+        h39 h39Var = (h39) this.g;
+        h39Var.w0(iaVar);
         byte b = iaVar.a;
         if (b != 2) {
             if (b == 4) {
-                q19Var.B0(i2, iaVar.d, iaVar.c);
+                h39Var.y0(i2, iaVar.d, iaVar.c);
                 return;
             } else {
-                ji6.l("only remove and update ops can be dispatched in first pass");
+                ej6.j("only remove and update ops can be dispatched in first pass");
                 return;
             }
         }
         int i3 = iaVar.d;
-        RecyclerView recyclerView = (RecyclerView) q19Var.b;
+        RecyclerView recyclerView = (RecyclerView) h39Var.b;
         recyclerView.j0(i2, i3, true);
         recyclerView.B0 = true;
         recyclerView.y0.c += i3;
@@ -260,31 +260,31 @@ public final class ja {
     }
 
     public final void j(ia iaVar) {
-        q19 q19Var = (q19) this.g;
+        h39 h39Var = (h39) this.g;
         ((ArrayList) this.e).add(iaVar);
         byte b = iaVar.a;
         if (b != 1) {
             if (b != 2) {
                 if (b != 4) {
                     if (b == 8) {
-                        q19Var.G0(iaVar.b, iaVar.d);
+                        h39Var.C0(iaVar.b, iaVar.d);
                         return;
                     } else {
-                        ji6.j(iaVar, "Unknown update op type for ");
+                        ej6.i(iaVar, "Unknown update op type for ");
                         return;
                     }
                 }
-                q19Var.B0(iaVar.b, iaVar.d, iaVar.c);
+                h39Var.y0(iaVar.b, iaVar.d, iaVar.c);
                 return;
             }
             int i2 = iaVar.b;
             int i3 = iaVar.d;
-            RecyclerView recyclerView = (RecyclerView) q19Var.b;
+            RecyclerView recyclerView = (RecyclerView) h39Var.b;
             recyclerView.j0(i2, i3, false);
             recyclerView.B0 = true;
             return;
         }
-        q19Var.C0(iaVar.b, iaVar.d);
+        h39Var.B0(iaVar.b, iaVar.d);
     }
 
     public final void k() {
@@ -296,7 +296,7 @@ public final class ja {
         for (int i2 = 0; i2 < size; i2++) {
             ia iaVar = (ia) arrayList.get(i2);
             iaVar.c = null;
-            ((ne) this.c).T(iaVar);
+            ((ne) this.c).S(iaVar);
         }
         arrayList.clear();
     }
@@ -368,12 +368,12 @@ public final class ja {
                 if (i8 == iaVar2.b || i8 < 0) {
                     arrayList.remove(size2);
                     iaVar2.c = null;
-                    neVar.T(iaVar2);
+                    neVar.S(iaVar2);
                 }
             } else if (i8 <= 0) {
                 arrayList.remove(size2);
                 iaVar2.c = null;
-                neVar.T(iaVar2);
+                neVar.S(iaVar2);
             }
         }
         return i2;
@@ -382,7 +382,7 @@ public final class ja {
     public final String toString() {
         switch (this.a) {
             case 2:
-                dlb dlbVar = dlb.e;
+                dnb dnbVar = dnb.e;
                 return m();
             default:
                 return super.toString();

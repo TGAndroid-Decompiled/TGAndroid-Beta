@@ -1,20 +1,12 @@
 package defpackage;
 public interface iia {
-    void B(gha ghaVar);
+    boolean f();
 
-    void C(gha ghaVar, boolean z);
+    long j();
 
-    void D(gha ghaVar, int i);
+    boolean t(wh6 wh6Var);
 
-    void S(gha ghaVar, int i);
+    long u();
 
-    void g(gha ghaVar, int i);
-
-    void k(gha ghaVar);
-
-    void l0(gha ghaVar, String str);
-
-    void o0(gha ghaVar, String str);
-
-    void s(gha ghaVar, int i);
+    void v(long j);
 }

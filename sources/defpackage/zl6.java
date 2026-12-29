@@ -1,40 +1,63 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.ui.PasscodeActivity;
-public final class zl6 extends ul2 {
-    public final byte h;
-    public final Object n;
+import android.os.Build;
+import android.text.TextUtils;
+import android.util.Log;
+import java.util.Locale;
+public final class zl6 {
+    public final String a;
+    public final boolean b;
+    public final String c;
 
-    public zl6(byte b, Context context, Object obj) {
-        super(context);
-        this.h = b;
-        this.n = obj;
+    public zl6(String str, String str2) {
+        boolean z;
+        String o;
+        ryh.g(str, "The log tag cannot be null or empty.");
+        this.a = str;
+        if (str.length() <= 23) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.b = z;
+        if (TextUtils.isEmpty(str2)) {
+            o = null;
+        } else {
+            o = zt6.o("[", str2, "] ");
+        }
+        this.c = o;
     }
 
-    @Override
-    public final void a() {
-        byte b = this.h;
-        Object obj = this.n;
-        switch (b) {
-            case 0:
-                ((bm6) obj).h(null);
-                return;
-            case 1:
-                ((tm6) obj).h(null);
-                return;
-            case 2:
-                PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
-                if (!passcodeActivity.I) {
-                    postDelayed(new su7(this, (byte) 13), 260L);
-                    return;
-                } else {
-                    passcodeActivity.C0();
-                    return;
-                }
-            default:
-                ((q2f) obj).K0();
-                return;
+    public final void a(Exception exc, String str, Object... objArr) {
+        if (!Build.TYPE.equals("user") && this.b) {
+            String str2 = this.a;
+            if (Log.isLoggable(str2, 3)) {
+                Log.d(str2, d(str, objArr), exc);
+            }
         }
+    }
+
+    public final void b(String str, Object... objArr) {
+        if (!Build.TYPE.equals("user") && this.b) {
+            String str2 = this.a;
+            if (Log.isLoggable(str2, 3)) {
+                Log.d(str2, d(str, objArr));
+            }
+        }
+    }
+
+    public final void c(Object... objArr) {
+        Log.e(this.a, d("Bundle is null", objArr));
+    }
+
+    public final String d(String str, Object... objArr) {
+        if (objArr.length != 0) {
+            str = String.format(Locale.ROOT, str, objArr);
+        }
+        String str2 = this.c;
+        if (!TextUtils.isEmpty(str2)) {
+            return String.valueOf(str2).concat(str);
+        }
+        return str;
     }
 }

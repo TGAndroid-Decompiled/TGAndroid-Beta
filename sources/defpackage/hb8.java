@@ -1,71 +1,22 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.ViewGroup;
-import android.webkit.WebView;
-import org.telegram.ui.m;
-public final class hb8 extends WebView {
-    public final byte a = 1;
-    public final Object b;
+import java.util.TimerTask;
+public final class hb8 extends TimerTask {
+    public final ib8 a;
 
-    public hb8(m mVar, Context context) {
-        super(context);
-        this.b = mVar;
+    public hb8(ib8 ib8Var) {
+        this.a = ib8Var;
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        switch (this.a) {
-            case 1:
-                nm.u((Activity) this.b, true);
-                super.onAttachedToWindow();
-                return;
-            default:
-                super.onAttachedToWindow();
-                return;
+    public final void run() {
+        ib8 ib8Var = this.a;
+        if (ib8Var.w == null) {
+            return;
         }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        switch (this.a) {
-            case 1:
-                nm.u((Activity) this.b, false);
-                super.onDetachedFromWindow();
-                return;
-            default:
-                super.onDetachedFromWindow();
-                return;
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                super.onMeasure(i, i2);
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                ((ViewGroup) ((m) this.b).fragmentView).requestDisallowInterceptTouchEvent(true);
-                return super.onTouchEvent(motionEvent);
-            default:
-                return super.onTouchEvent(motionEvent);
-        }
-    }
-
-    public hb8(Activity activity, Activity activity2) {
-        super(activity);
-        this.b = activity2;
+        double currentTimeMillis = System.currentTimeMillis();
+        ib8Var.H = (int) (ib8Var.H - (currentTimeMillis - ib8Var.J));
+        ib8Var.J = currentTimeMillis;
+        nm.h3(new kv7(this, (byte) 21));
     }
 }

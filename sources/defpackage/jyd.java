@@ -4,28 +4,27 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 public final class jyd extends TLMethod {
-    public String lang_code;
+    public TLRPC.PollAnswer answer;
+    public int msg_id;
+    public g8c peer;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (-1519029347 != i) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
-        }
-        return (lzb) TLObject.TLdeserialize("emojiURL", tLObject, inputSerializedData, i, z);
+        return y1d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.getEmojiURL";
+        return "messages.addPollAnswer";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-709817306);
-        outputSerializedData.writeString(this.lang_code);
+        outputSerializedData.writeInt32(431770477);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.msg_id);
+        this.answer.serializeToStream(outputSerializedData);
     }
 }

@@ -1,39 +1,17 @@
 package defpackage;
-public final class jq1 implements Runnable {
-    public final byte a = 1;
-    public final byte b;
-    public final yv1 c;
-    public final boolean d;
+public final class jq1 implements mbf {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public jq1(int i, yv1 yv1Var, boolean z) {
-        this.b = i;
-        this.c = yv1Var;
-        this.d = z;
+    public jq1(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.d;
-        yv1 yv1Var = this.c;
-        byte b2 = this.b;
-        switch (b) {
-            case 0:
-                yv1Var.zd(b2, z);
-                return;
-            default:
-                if (b2 != 2) {
-                    yv1Var.ua();
-                    yv1Var.Tc();
-                }
-                cr2.f(u41.b0(yv1Var), b2, z);
-                return;
-        }
-    }
-
-    public jq1(yv1 yv1Var, boolean z, int i) {
-        this.c = yv1Var;
-        this.d = z;
-        this.b = i;
+    public final java.lang.Object run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jq1.run():java.lang.Object");
     }
 }

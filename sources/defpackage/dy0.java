@@ -17,7 +17,7 @@ public final class dy0 extends AnimatorListenerAdapter {
 
     @Override
     public final void onAnimationEnd(Animator animator) {
-        int f = ro2.f(1.0f, this.a, this.b);
+        int f = so2.f(1.0f, this.a, this.b);
         ny0 ny0Var = this.d;
         ny0Var.V = f;
         ny0Var.h();
@@ -27,7 +27,7 @@ public final class dy0 extends AnimatorListenerAdapter {
         ky0Var.setBackgroundColor(ny0Var.V);
         ix0 ix0Var = this.c;
         ix0Var.j(ky0Var, 1.0f);
-        ny0Var.a = ix0Var.c(aje.rj);
+        ny0Var.a = ix0Var.c(yle.rj);
         my0Var.invalidate();
     }
 }

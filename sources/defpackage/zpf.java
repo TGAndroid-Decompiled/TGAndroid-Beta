@@ -1,60 +1,56 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-public final class zpf extends View {
-    public final hqf a;
+import android.graphics.SurfaceTexture;
+import android.widget.ImageView;
+public final class zpf extends vsf {
+    public final byte H = 0;
+    public final Object I;
 
-    public zpf(hqf hqfVar, Context context) {
-        super(context);
-        this.a = hqfVar;
+    public zpf(nuf nufVar, Context context, zff zffVar) {
+        super(context, zffVar, 0);
+        this.I = nufVar;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float pow;
-        float f;
-        Canvas canvas2;
-        float f2;
-        float f3;
-        hqf hqfVar = this.a;
-        if (hqfVar.c1 > 0.0f) {
-            boolean z = hqfVar.b1;
-            float f4 = hqfVar.Y0;
-            if (z) {
-                pow = emb.B(f4, 2.0f, 3.0f, f4 * f4);
-            } else {
-                pow = 1.0f - ((float) Math.pow(1.0f - f4, 4.0d));
-            }
-            boolean z2 = hqfVar.b1;
-            if (!z2 && pow < 1.0f) {
-                f = hqfVar.c1 * 1.2f * pow;
-            } else {
-                f = -1.0f;
-            }
-            float f5 = f;
-            gqf gqfVar = hqfVar.W0;
-            if (gqfVar != null && pow < 1.0f) {
-                if (z2) {
-                    f3 = 1.0f - pow;
-                } else {
-                    f3 = 1.0f;
-                }
-                canvas2 = canvas;
-                hqfVar.t(canvas2, gqfVar, f3, f5, true);
-            } else {
-                canvas2 = canvas;
-            }
-            gqf gqfVar2 = hqfVar.X0;
-            if (gqfVar2 != null) {
-                if (hqfVar.b1) {
-                    f2 = pow;
-                } else {
-                    f2 = 1.0f;
-                }
-                hqfVar.t(canvas2, gqfVar2, f2, f5, false);
-            }
+    public final void a() {
+        byte b = this.H;
+        Object obj = this.I;
+        switch (b) {
+            case 0:
+                aqf aqfVar = (aqf) obj;
+                aqfVar.o = true;
+                setPaused(true);
+                setVisibility(8);
+                aqfVar.a.invalidate();
+                return;
+            default:
+                setPaused(true);
+                setVisibility(8);
+                ((nuf) obj).a.setVisibility(0);
+                return;
         }
+    }
+
+    @Override
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        switch (this.H) {
+            case 1:
+                ImageView imageView = ((nuf) this.I).a;
+                super.onSurfaceTextureUpdated(surfaceTexture);
+                if (this.n && imageView.getVisibility() == 0) {
+                    imageView.setVisibility(4);
+                    return;
+                }
+                return;
+            default:
+                super.onSurfaceTextureUpdated(surfaceTexture);
+                return;
+        }
+    }
+
+    public zpf(aqf aqfVar, Context context, wpf wpfVar) {
+        super(context, wpfVar, 2);
+        this.I = aqfVar;
     }
 }

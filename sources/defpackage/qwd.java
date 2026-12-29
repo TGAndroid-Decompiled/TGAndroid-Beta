@@ -1,36 +1,29 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.TLRPC;
 public final class qwd extends TLMethod {
-    public static final int a = 0;
-    public ArrayList<Integer> id = new ArrayList<>();
-    public p5c peer;
+    public sbc id;
+    public TLRPC.TL_textWithEntities note;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override
     public final String getName() {
-        return "messages.deleteScheduledMessages";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.peer = p5c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.id = Vector.deserializeInt(inputSerializedData, z);
+        return "contacts.updateContactNote";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1504586518);
-        this.peer.serializeToStream(outputSerializedData);
-        Vector.serializeInt(outputSerializedData, this.id);
+        outputSerializedData.writeInt32(329212923);
+        this.id.serializeToStream(outputSerializedData);
+        this.note.serializeToStream(outputSerializedData);
     }
 }

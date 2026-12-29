@@ -7,7 +7,7 @@ import android.os.Build;
 import android.view.View;
 import android.widget.FrameLayout;
 import androidx.recyclerview.widget.RecyclerView;
-public final class bf implements c08, lsa {
+public final class bf implements t18, eua {
     public final byte a;
     public final FrameLayout b;
 
@@ -17,35 +17,35 @@ public final class bf implements c08, lsa {
     }
 
     @Override
-    public final void d(Canvas canvas, RectF rectF, RecyclerView recyclerView) {
+    public final void a(Canvas canvas, RectF rectF, RecyclerView recyclerView) {
         byte b = this.a;
         FrameLayout frameLayout = this.b;
         switch (b) {
             case 1:
-                kf9 kf9Var = (kf9) recyclerView;
-                vm0.a(kf9Var, canvas, rectF, kf9Var, frameLayout);
+                ch9 ch9Var = (ch9) recyclerView;
+                vm0.a(ch9Var, canvas, rectF, ch9Var, frameLayout);
                 return;
             default:
-                kf9 kf9Var2 = (kf9) recyclerView;
-                vm0.a(kf9Var2, canvas, rectF, kf9Var2, frameLayout);
+                ch9 ch9Var2 = (ch9) recyclerView;
+                vm0.a(ch9Var2, canvas, rectF, ch9Var2, frameLayout);
                 return;
         }
     }
 
     @Override
-    public final g0g q1(View view, g0g g0gVar) {
+    public final b4g w1(View view, b4g b4gVar) {
         Rect rect = new Rect();
         int i = Build.VERSION.SDK_INT;
-        d0g d0gVar = g0gVar.a;
+        y3g y3gVar = b4gVar.a;
         if (i >= 30) {
-            dx5 f = d0gVar.f(527);
+            ex5 f = y3gVar.f(527);
             rect.set(f.a, f.b, f.c, f.d);
         } else {
-            rect.set(d0gVar.i().a, d0gVar.i().b, d0gVar.i().c, d0gVar.i().d);
+            rect.set(y3gVar.i().a, y3gVar.i().b, y3gVar.i().c, y3gVar.i().d);
         }
         FrameLayout frameLayout = this.b;
         frameLayout.setPadding(rect.left, rect.top, rect.right, rect.bottom + nm.n);
         frameLayout.requestLayout();
-        return g0gVar;
+        return b4gVar;
     }
 }

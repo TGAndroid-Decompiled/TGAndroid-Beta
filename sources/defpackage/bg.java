@@ -7,13 +7,13 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 public final class bg implements View.OnClickListener {
     public final byte a;
-    public final qzc b;
+    public final k2d b;
     public final e c;
     public final AlertDialog$Builder d;
 
-    public bg(qzc qzcVar, e eVar, AlertDialog$Builder alertDialog$Builder, byte b) {
+    public bg(k2d k2dVar, e eVar, AlertDialog$Builder alertDialog$Builder, byte b) {
         this.a = b;
-        this.b = qzcVar;
+        this.b = k2dVar;
         this.c = eVar;
         this.d = alertDialog$Builder;
     }
@@ -23,11 +23,11 @@ public final class bg implements View.OnClickListener {
         byte b = this.a;
         AlertDialog$Builder alertDialog$Builder = this.d;
         e eVar = this.c;
-        qzc qzcVar = this.b;
+        k2d k2dVar = this.b;
         switch (b) {
             case 0:
                 Bundle bundle = new Bundle();
-                bundle.putLong("user_id", qzcVar.id);
+                bundle.putLong("user_id", k2dVar.id);
                 if (eVar.getMessagesController().C(bundle, eVar, null, null)) {
                     eVar.presentFragment(new ProfileActivity(bundle, null));
                 }
@@ -35,7 +35,7 @@ public final class bg implements View.OnClickListener {
                 return;
             default:
                 Bundle bundle2 = new Bundle();
-                bundle2.putLong("user_id", qzcVar.id);
+                bundle2.putLong("user_id", k2dVar.id);
                 if (eVar.getMessagesController().C(bundle2, eVar, null, null)) {
                     eVar.presentFragment(new ProfileActivity(bundle2, null));
                 }

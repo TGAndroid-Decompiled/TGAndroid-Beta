@@ -1,46 +1,38 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class rid extends TLObject {
-    public NativeByteBuffer bytes;
-    public khd file_type;
-    public String mime_type;
-    public int mtime;
-    public int size;
-
-    @Override
-    public final void freeResources() {
-        NativeByteBuffer nativeByteBuffer;
-        if (!this.disableFree && (nativeByteBuffer = this.bytes) != null) {
-            nativeByteBuffer.reuse();
-            this.bytes = null;
-        }
-    }
+public final class rid extends pid {
+    public long amount;
+    private int flags;
+    public boolean gasless_available;
+    public String nft_address;
+    public byte[] payload;
 
     @Override
     public final String getName() {
-        return "upload.webFile";
+        return "payments.starGiftOnchainSalePayload";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.size = inputSerializedData.readInt32(z);
-        this.mime_type = inputSerializedData.readString(z);
-        this.file_type = khd.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.mtime = inputSerializedData.readInt32(z);
-        this.bytes = inputSerializedData.readByteBuffer(z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.gasless_available = TLObject.hasFlag(readInt32, 1);
+        this.nft_address = inputSerializedData.readString(z);
+        this.amount = inputSerializedData.readInt64(z);
+        this.payload = inputSerializedData.readByteArray(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(568808380);
-        outputSerializedData.writeInt32(this.size);
-        outputSerializedData.writeString(this.mime_type);
-        this.file_type.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.mtime);
-        outputSerializedData.writeByteBuffer(this.bytes);
+        outputSerializedData.writeInt32(1024677616);
+        int flag = TLObject.setFlag(this.flags, 1, this.gasless_available);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeString(this.nft_address);
+        outputSerializedData.writeInt64(this.amount);
+        outputSerializedData.writeByteArray(this.payload);
     }
 }

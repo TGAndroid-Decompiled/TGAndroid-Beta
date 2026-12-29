@@ -1,16 +1,14 @@
 package defpackage;
-public final class zm7 extends Exception {
-    public final byte a;
 
-    public zm7(String str, Throwable th) {
-        super(str, th);
-        dvh.g(str, "Provided message must not be empty.");
-        this.a = (byte) 13;
-    }
+import org.telegram.tgnet.TLRPC;
+public final class zm7 {
+    public final long a;
+    public final iic b;
+    public final iic c;
 
-    public zm7(String str, int i) {
-        super(str);
-        dvh.g(str, "Provided message must not be empty.");
-        this.a = i;
+    public zm7(long j, TLRPC.Message message, TLRPC.Message message2) {
+        this.a = dc7.Y1(j, message2);
+        this.b = message.reactions;
+        this.c = message2.reactions;
     }
 }

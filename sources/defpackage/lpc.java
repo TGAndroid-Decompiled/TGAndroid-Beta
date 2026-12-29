@@ -1,30 +1,15 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-public abstract class lpc extends TLObject {
-    public static lpc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        switch (i) {
-            case -822614104:
-                tLObject = new TLObject();
-                break;
-            case -607231095:
-                tLObject = new TLObject();
-                break;
-            case -259174037:
-                tLObject = new TLObject();
-                break;
-            case 910391095:
-                tLObject = new TLObject();
-                break;
-            case 2029777832:
-                tLObject = new TLObject();
-                break;
-            default:
-                tLObject = null;
-                break;
-        }
-        return (lpc) TLObject.TLdeserialize("StarGiftAttributeRarity", tLObject, inputSerializedData, i, z);
+public final class lpc extends jpc {
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.id = inputSerializedData.readInt64(z);
+        this.access_hash = inputSerializedData.readInt64(z);
+        this.size = inputSerializedData.readInt32(z);
+        this.dc_id = inputSerializedData.readInt32(z);
+        this.date = inputSerializedData.readInt32(z);
+        this.file_hash = inputSerializedData.readByteArray(z);
+        this.secret = inputSerializedData.readByteArray(z);
     }
 }

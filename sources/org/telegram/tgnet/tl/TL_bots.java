@@ -31,7 +31,7 @@ public class TL_bots {
         }
     }
 
-    public static class TL_botInfoEmpty_layer48 extends oqb {
+    public static class TL_botInfoEmpty_layer48 extends wsb {
         public static final int constructor = -1154598962;
 
         @Override
@@ -40,14 +40,14 @@ public class TL_bots {
         }
     }
 
-    public static class TL_botInfo_layer131 extends pqb {
+    public static class TL_botInfo_layer131 extends xsb {
         public static final int constructor = -1729618630;
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.user_id = inputSerializedData.readInt32(z);
             this.description = inputSerializedData.readString(z);
-            this.commands = Vector.deserialize(inputSerializedData, new vce((byte) 1), z);
+            this.commands = Vector.deserialize(inputSerializedData, new rfe((byte) 0), z);
         }
 
         @Override
@@ -59,14 +59,14 @@ public class TL_bots {
         }
     }
 
-    public static class TL_botInfo_layer139 extends pqb {
+    public static class TL_botInfo_layer139 extends xsb {
         public static final int constructor = 460632885;
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.user_id = inputSerializedData.readInt64(z);
             this.description = inputSerializedData.readString(z);
-            this.commands = Vector.deserialize(inputSerializedData, new vce((byte) 1), z);
+            this.commands = Vector.deserialize(inputSerializedData, new rfe((byte) 0), z);
         }
 
         @Override
@@ -78,15 +78,15 @@ public class TL_bots {
         }
     }
 
-    public static class TL_botInfo_layer140 extends pqb {
+    public static class TL_botInfo_layer140 extends xsb {
         public static final int constructor = -468280483;
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.user_id = inputSerializedData.readInt64(z);
             this.description = inputSerializedData.readString(z);
-            this.commands = Vector.deserialize(inputSerializedData, new vce((byte) 1), z);
-            this.menu_button = jrb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.commands = Vector.deserialize(inputSerializedData, new rfe((byte) 0), z);
+            this.menu_button = rtb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
 
         @Override
@@ -99,7 +99,7 @@ public class TL_bots {
         }
     }
 
-    public static class TL_botInfo_layer48 extends pqb {
+    public static class TL_botInfo_layer48 extends xsb {
         public static final int constructor = 164583517;
         private int version;
 
@@ -109,7 +109,7 @@ public class TL_bots {
             this.version = inputSerializedData.readInt32(z);
             inputSerializedData.readString(z);
             this.description = inputSerializedData.readString(z);
-            this.commands = Vector.deserialize(inputSerializedData, new vce((byte) 1), z);
+            this.commands = Vector.deserialize(inputSerializedData, new rfe((byte) 0), z);
         }
 
         @Override
@@ -228,7 +228,7 @@ public class TL_bots {
             if (TLObject.hasFlag(readInt32, 1)) {
                 byte[] readByteArray = inputSerializedData.readByteArray(z);
                 this.placeholder_path = readByteArray;
-                this.placeholder_svg_path = mob.b(mob.a(readByteArray));
+                this.placeholder_svg_path = uqb.b(uqb.a(readByteArray));
             }
             if (TLObject.hasFlag(this.flags, 2)) {
                 this.background_color = inputSerializedData.readInt32(z);
@@ -266,7 +266,7 @@ public class TL_bots {
         }
     }
 
-    public static class botVerification_layer229 extends prb {
+    public static class botVerification_layer229 extends xtb {
         public static final int constructor = -113453988;
 
         @Override

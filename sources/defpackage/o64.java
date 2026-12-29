@@ -1,43 +1,63 @@
 package defpackage;
-
-import java.util.Arrays;
 public final class o64 {
-    public final v64 a;
-    public final byte[] b;
+    public static final o64 H;
+    public static final o64[] I;
+    public static final o64 a;
+    public static final o64 b;
+    public static final o64 c;
+    public static final o64 d;
+    public static final o64 e;
+    public static final o64 f;
+    public static final o64 h;
+    public static final o64 n;
+    public static final o64 r;
+    public static final o64 s;
+    public static final o64 w;
+    public static final o64 x;
+    public static final o64 y;
 
-    public o64(v64 v64Var, byte[] bArr) {
-        if (v64Var != null) {
-            if (bArr != null) {
-                this.a = v64Var;
-                this.b = bArr;
-                return;
-            }
-            i1g.h("bytes is null");
-            throw null;
-        }
-        i1g.h("encoding is null");
-        throw null;
+    static {
+        ?? r0 = new Enum("ERROR_CORRECTION", 0);
+        a = r0;
+        ?? r1 = new Enum("CHARACTER_SET", 1);
+        b = r1;
+        Enum r3 = new Enum("DATA_MATRIX_SHAPE", 2);
+        Enum r5 = new Enum("DATA_MATRIX_COMPACT", 3);
+        Enum r7 = new Enum("MIN_SIZE", 4);
+        Enum r9 = new Enum("MAX_SIZE", 5);
+        ?? r11 = new Enum("MARGIN", 6);
+        c = r11;
+        ?? r13 = new Enum("PDF417_COMPACT", 7);
+        d = r13;
+        ?? r15 = new Enum("PDF417_COMPACTION", 8);
+        e = r15;
+        ?? r2 = new Enum("PDF417_DIMENSIONS", 9);
+        f = r2;
+        ?? r4 = new Enum("PDF417_AUTO_ECI", 10);
+        h = r4;
+        ?? r6 = new Enum("AZTEC_LAYERS", 11);
+        n = r6;
+        ?? r8 = new Enum("QR_VERSION", 12);
+        r = r8;
+        ?? r10 = new Enum("QR_MASK_PATTERN", 13);
+        s = r10;
+        ?? r12 = new Enum("QR_COMPACT", 14);
+        w = r12;
+        ?? r14 = new Enum("GS1_FORMAT", 15);
+        x = r14;
+        ?? r02 = new Enum("FORCE_CODE_SET", 16);
+        y = r02;
+        Enum r16 = new Enum("FORCE_C40", 17);
+        ?? r22 = new Enum("CODE128_COMPACT", 18);
+        H = r22;
+        I = new o64[]{r0, r1, r3, r5, r7, r9, r11, r13, r15, r2, r4, r6, r8, r10, r12, r14, r02, r16, r22};
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof o64)) {
-            return false;
-        }
-        o64 o64Var = (o64) obj;
-        if (!this.a.equals(o64Var.a)) {
-            return false;
-        }
-        return Arrays.equals(this.b, o64Var.b);
+    public static o64 valueOf(String str) {
+        return (o64) Enum.valueOf(o64.class, str);
     }
 
-    public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b);
-    }
-
-    public final String toString() {
-        return "EncodedPayload{encoding=" + this.a + ", bytes=[...]}";
+    public static o64[] values() {
+        return (o64[]) I.clone();
     }
 }

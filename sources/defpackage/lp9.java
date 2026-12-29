@@ -1,26 +1,26 @@
 package defpackage;
-public final class lp9 implements Runnable {
-    public final byte a;
-    public final mq9 b;
-    public final int c;
-    public final int d;
 
-    public lp9(mq9 mq9Var, int i, int i2, byte b) {
-        this.a = b;
-        this.b = mq9Var;
-        this.c = i;
-        this.d = i2;
+import android.content.Context;
+import android.view.View;
+public final class lp9 extends u6f {
+    public static final int b = 0;
+
+    static {
+        u6f.h(new u6f());
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                this.b.d2(this.c, this.d);
-                return;
-            default:
-                this.b.p4(this.c, this.d);
-                return;
-        }
+    public final void b(View view, v6f v6fVar, boolean z, f8f f8fVar, l8f l8fVar) {
+        ((mp9) view).c = (nm0) v6fVar.H;
+    }
+
+    @Override
+    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
+        return new mp9(context, uleVar);
+    }
+
+    @Override
+    public final boolean f() {
+        return false;
     }
 }

@@ -1,10 +1,14 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-public abstract class azb extends TLObject {
-    public static final int a = 0;
-    public ArrayList<String> emoticons = new ArrayList<>();
-    public long icon_emoji_id;
-    public String title;
+import org.telegram.tgnet.OutputSerializedData;
+public final class azb extends yyb {
+    @Override
+    public final String getName() {
+        return "chatReactionsNone";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-352570692);
+    }
 }

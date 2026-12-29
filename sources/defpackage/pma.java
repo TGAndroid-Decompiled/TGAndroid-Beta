@@ -1,171 +1,176 @@
 package defpackage;
 
+import android.app.Activity;
 import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.TextView;
-import java.util.ArrayList;
+import android.content.SharedPreferences;
+import android.text.SpannableStringBuilder;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.a;
-public final class pma extends jf9 {
-    public final Context c;
-    public boolean d;
-    public boolean e;
-    public ArrayList f;
-    public final rma h;
-
-    public pma(rma rmaVar, Context context) {
-        this.h = rmaVar;
-        this.c = context;
-    }
-
-    @Override
-    public final boolean D(kg9 kg9Var) {
-        if (kg9Var.f != 1) {
-            return true;
-        }
-        return false;
-    }
-
-    public final TLRPC.TL_forumTopic E(int i) {
-        int i2 = i - 1;
-        if (this.d) {
-            i2 = i - 2;
-        }
-        ArrayList arrayList = this.f;
-        if (arrayList != null && i2 >= 0 && i2 < arrayList.size()) {
-            return (TLRPC.TL_forumTopic) this.f.get(i2);
-        }
-        return null;
-    }
-
-    @Override
-    public final int b() {
-        int i;
-        ArrayList arrayList = this.f;
-        if (arrayList != null) {
-            i = arrayList.size() + 1;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public abstract class pma {
+    public static void a(int i, long j, pv0 pv0Var) {
+        k2d b2 = mk7.w1(i).b2(Long.valueOf(j));
+        l2d c2 = mk7.w1(i).c2(j);
+        if (c2 == null) {
+            mk7.w1(i).i3(b2, 0, true, new b81(pv0Var, i, b2, (byte) 5));
         } else {
-            i = 0;
+            b(i, b2, c2, pv0Var);
         }
-        return i + (this.d ? 1 : 0);
     }
 
-    @Override
-    public final int d(int i) {
-        if (i == 0) {
-            return 1;
+    public static void b(final int i, final k2d k2dVar, final l2d l2dVar, final pv0 pv0Var) {
+        if (l2dVar.bot_can_manage_emoji_status) {
+            pv0Var.a(Boolean.FALSE, "allowed");
+            return;
         }
-        return 0;
+        Context X = nm.X(LaunchActivity.N1);
+        if (X == null) {
+            X = a.b;
+        }
+        final Context context = X;
+        k2d f = t9f.h(i).f();
+        final boolean[] zArr = new boolean[1];
+        final boolean[] zArr2 = new boolean[1];
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, context);
+        oma omaVar = new oma(f);
+        int i2 = yle.F5;
+        int v0 = yle.v0(null, i2, false);
+        ze zeVar = alertDialog$Builder.a;
+        zeVar.f0 = omaVar;
+        zeVar.g0 = v0;
+        zeVar.h0 = -1;
+        alertDialog$Builder.m(i2, null);
+        alertDialog$Builder.a.X = nm.X2(fj6.a0(null, null, 2131753043, faf.r(k2dVar), faf.r(k2dVar)));
+        alertDialog$Builder.j(fj6.M0(2131753045, null), new re() {
+            @Override
+            public final void u(ze zeVar2, int i3) {
+                int i4 = i;
+                boolean p = t9f.h(i4).p();
+                boolean[] zArr3 = zArr2;
+                boolean[] zArr4 = zArr;
+                pv0 pv0Var2 = pv0Var;
+                if (!p) {
+                    new dv8(new e(null), 12, false).show();
+                    if (!zArr3[0] && !zArr4[0]) {
+                        zArr4[0] = true;
+                        pv0Var2.a(Boolean.TRUE, "cancelled");
+                        return;
+                    }
+                    return;
+                }
+                zArr3[0] = true;
+                k2d k2dVar2 = k2dVar;
+                pma.e(context, i4, k2dVar2.id);
+                ?? tLMethod = new TLMethod();
+                tLMethod.bot = mk7.w1(i4).u1(k2dVar2);
+                tLMethod.enabled = true;
+                ConnectionsManager.getInstance(i4).sendRequest(tLMethod, new pc8(zArr4, pv0Var2, l2dVar, (byte) 17));
+            }
+        });
+        alertDialog$Builder.g(fj6.M0(2131753044, null), null);
+        ze zeVar2 = alertDialog$Builder.a;
+        zeVar2.show();
+        zeVar2.setOnDismissListener(new k23(zArr2, zArr, context, i, k2dVar, pv0Var));
     }
 
-    @Override
-    public final void t(kg9 kg9Var, int i) {
-        boolean z;
-        long j;
-        int M;
-        if (kg9Var.f == 0) {
-            bna bnaVar = (bna) kg9Var.a;
-            if (i == 1 && this.d) {
-                bnaVar.setAsNewBotForumTopic(this.e);
-            } else if (this.f != null) {
-                TLRPC.TL_forumTopic E = E(i);
-                rma rmaVar = this.h;
-                yxb yxbVar = rmaVar.w2;
-                if (E != null && rmaVar.O1.h(E.id) >= 0) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                sma smaVar = bnaVar.b;
-                int i2 = bnaVar.f;
-                cg0 cg0Var = bnaVar.a;
-                TextView textView = bnaVar.c;
-                if (yxbVar != null) {
-                    tub O0 = gj7.w1(i2).O0(Long.valueOf(-yxbVar.id));
-                    String str = "";
-                    if (yxbVar.id > 0) {
-                        textView.setText(E.title);
-                        j = 0;
-                    } else if (O0 != null) {
-                        if (O0.monoforum) {
-                            j = 0;
-                            textView.setText(gj7.w1(i2).E1(fj3.n(E.from_id), false));
-                        } else {
-                            j = 0;
-                            textView.setText(E.title);
-                        }
-                    } else {
-                        j = 0;
-                        textView.setText("");
-                    }
-                    if (pe2.p0(O0)) {
-                        cg0Var.setAnimatedEmojiDrawable(null);
-                        cg0Var.setImageDrawable(null);
-                        long n = fj3.n(E.from_id);
-                        if (fj3.D(n)) {
-                            qzc b2 = gj7.w1(i2).b2(Long.valueOf(n));
-                            cke.X(textView, aje.d5, bnaVar.h);
-                            smaVar.p(b2);
-                            if (b2 != null) {
-                                textView.setText(hx2.m(0, b2.first_name, b2.last_name));
-                            } else {
-                                textView.setText("");
-                            }
-                            cg0Var.g(b2, smaVar);
-                            cg0Var.setRoundRadius(nm.M(28.0f));
-                        } else {
-                            tub O02 = gj7.w1(i2).O0(Long.valueOf(n));
-                            if (O02 != null) {
-                                textView.setText(O02.title);
-                            } else {
-                                textView.setText("");
-                            }
-                            smaVar.o(O02);
-                            cg0Var.g(O0, smaVar);
-                        }
-                    } else if (E.icon_emoji_id != j) {
-                        cg0Var.setImageDrawable(null);
-                        cg0Var.setAnimatedEmojiDrawable(new cn(13, b6f.w0, E.icon_emoji_id));
-                    } else {
-                        cg0Var.setAnimatedEmojiDrawable(null);
-                        ht4 ht4Var = new ht4(E.icon_color);
-                        n96 n96Var = new n96(1, null);
-                        String upperCase = E.title.trim().toUpperCase();
-                        if (upperCase.length() >= 1) {
-                            str = upperCase.substring(0, 1);
-                        }
-                        n96Var.a(str);
-                        n96Var.i = 1.8f;
-                        vo2 vo2Var = new vo2(ht4Var, n96Var, 0, 0);
-                        vo2Var.x = true;
-                        cg0Var.setImageDrawable(vo2Var);
-                    }
-                    if (O0 != null && O0.forum && !z) {
-                        M = nm.M(16.0f);
-                    } else {
-                        M = nm.M(28.0f);
-                    }
-                    cg0Var.setRoundRadius(M);
-                    bnaVar.d = yxbVar.id;
-                    bnaVar.e = E.id;
-                }
+    public static void c() {
+        Context context = a.b;
+        if (context != null) {
+            for (int i = 0; i < 4; i++) {
+                context.getSharedPreferences("botemojistatus_" + i, 0).edit().clear().apply();
             }
         }
     }
 
-    @Override
-    public final kg9 x(ViewGroup viewGroup, int i) {
-        View view;
-        Context context = this.c;
-        if (i != 0 && i != 2) {
-            view = new View(context);
-            view.setLayoutParams(new wf9(-1, a.getCurrentActionBarHeight()));
-        } else {
-            bna bnaVar = new bna(context, this.h.K0);
-            bnaVar.setLayoutParams(new wf9(-1, nm.M(100.0f)));
-            view = bnaVar;
+    public static boolean d(Activity activity, int i, long j) {
+        if (activity == null) {
+            return false;
         }
-        return new kg9(view);
+        return zt6.y("requested_", j, activity.getSharedPreferences("botemojistatus_" + i, 0), false);
+    }
+
+    public static void e(Context context, int i, long j) {
+        if (context == null) {
+            return;
+        }
+        SharedPreferences.Editor edit = context.getSharedPreferences("botemojistatus_" + i, 0).edit();
+        edit.putBoolean("requested_" + j, true).apply();
+    }
+
+    public static void f(final int i, final k2d k2dVar, long j, final int i2, final pv0 pv0Var) {
+        TLRPC.Document e = cn.e(i, j);
+        if (e != null) {
+            g(i, k2dVar, e, i2, new ima(pv0Var, e, (byte) 0));
+        } else {
+            cn.g(i).b(j, new zm() {
+                @Override
+                public final void a(TLRPC.Document document) {
+                    nm.h3(new z01(i, k2dVar, document, i2, pv0Var));
+                }
+            });
+        }
+    }
+
+    public static void g(int i, k2d k2dVar, TLRPC.Document document, int i2, ubf ubfVar) {
+        SpannableStringBuilder X2;
+        if (document instanceof TLRPC.TL_documentEmpty) {
+            ubfVar.a("SUGGESTED_EMOJI_INVALID");
+            return;
+        }
+        Context X = nm.X(LaunchActivity.N1);
+        if (X == null) {
+            X = a.b;
+        }
+        ConnectionsManager.getInstance(i).getCurrentTime();
+        k2d f = t9f.h(i).f();
+        boolean[] zArr = new boolean[1];
+        boolean[] zArr2 = new boolean[1];
+        if (i2 > 0) {
+            int i3 = i2 / 86400;
+            int i4 = i2 - (86400 * i3);
+            int i5 = i4 / 3600;
+            int round = Math.round((i4 - (i5 * 3600)) / 60.0f);
+            StringBuilder sb = new StringBuilder();
+            if (i3 > 0) {
+                if (sb.length() > 0) {
+                    sb.append(" ");
+                }
+                sb.append(fj6.G(i3, "BotEmojiStatusSetRequestForDay", new Object[0]));
+            }
+            if (i5 > 0) {
+                if (sb.length() > 0) {
+                    sb.append(" ");
+                }
+                sb.append(fj6.G(i5, "BotEmojiStatusSetRequestForHour", new Object[0]));
+            }
+            if (round > 0) {
+                if (sb.length() > 0) {
+                    sb.append(" ");
+                }
+                sb.append(fj6.G(round, "BotEmojiStatusSetRequestForMinute", new Object[0]));
+            }
+            X2 = nm.X2(fj6.a0(null, null, 2131753040, faf.r(k2dVar), sb));
+        } else {
+            X2 = nm.X2(fj6.a0(null, null, 2131753041, faf.r(k2dVar)));
+        }
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, X);
+        oma omaVar = new oma(f, document);
+        int i6 = yle.F5;
+        int v0 = yle.v0(null, i6, false);
+        ze zeVar = alertDialog$Builder.a;
+        zeVar.f0 = omaVar;
+        zeVar.g0 = v0;
+        zeVar.h0 = -1;
+        alertDialog$Builder.m(i6, null);
+        alertDialog$Builder.a.X = X2;
+        alertDialog$Builder.j(fj6.M0(2131753046, null), new qo0(i, zArr2, document, i2, zArr, ubfVar));
+        alertDialog$Builder.g(fj6.M0(2131752532, null), null);
+        ze zeVar2 = alertDialog$Builder.a;
+        zeVar2.show();
+        zeVar2.setOnDismissListener(new ug(zArr2, zArr, ubfVar, (byte) 7));
     }
 }

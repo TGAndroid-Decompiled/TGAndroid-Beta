@@ -1,17 +1,23 @@
 package defpackage;
-public final class lig implements mz7 {
-    public static final lig a = new Object();
 
-    static {
-        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+import android.content.pm.PackageInfo;
+import java.io.DataOutputStream;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+public abstract class lig {
+    public static final fm5 a = new fm5((byte) 25);
+
+    public static void a(PackageInfo packageInfo, File file) {
+        try {
+            DataOutputStream dataOutputStream = new DataOutputStream(new FileOutputStream(new File(file, "profileinstaller_profileWrittenFor_lastUpdateTime.dat")));
+            dataOutputStream.writeLong(packageInfo.lastUpdateTime);
+            dataOutputStream.close();
+        } catch (IOException unused) {
+        }
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static void b(android.content.Context r18, java.util.concurrent.Executor r19, defpackage.u49 r20, boolean r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lig.b(android.content.Context, java.util.concurrent.Executor, u49, boolean):void");
     }
 }

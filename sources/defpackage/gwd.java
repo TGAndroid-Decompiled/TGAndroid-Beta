@@ -1,43 +1,38 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 public final class gwd extends TLMethod {
-    public int flags;
-    public boolean just_clear;
-    public int max_date;
-    public int max_id;
-    public int min_date;
-    public p5c peer;
-    public boolean revoke;
+    public ArrayList<t5c> contacts = new ArrayList<>();
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return w9d.a(inputSerializedData, i, z);
+        TLObject tLObject;
+        if (2010127419 != i) {
+            tLObject = null;
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.imported = new ArrayList<>();
+            tLObject2.popular_invites = new ArrayList<>();
+            tLObject2.retry_contacts = new ArrayList<>();
+            tLObject2.users = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (ead) TLObject.TLdeserialize("contacts.importedContacts", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.deleteHistory";
+        return "contacts.importContacts";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1332768214);
-        int flag = TLObject.setFlag(this.flags, 1, this.just_clear);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.revoke);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.max_id);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeInt32(this.min_date);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            outputSerializedData.writeInt32(this.max_date);
-        }
+        outputSerializedData.writeInt32(746589157);
+        Vector.serialize(outputSerializedData, this.contacts);
     }
 }

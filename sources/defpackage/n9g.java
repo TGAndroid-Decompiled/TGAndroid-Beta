@@ -1,40 +1,64 @@
 package defpackage;
 
 import android.content.Context;
-import j$.util.DesugarCollections;
-import java.util.List;
-public final class n9g {
-    public final Context a;
-    public final String b;
-    public final d8g c;
-    public final bf1 d;
-    public final ueg e;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+public final class n9g extends q75 {
+    public final eie F;
 
-    public n9g(Context context, bf1 bf1Var, ueg uegVar) {
-        String s;
-        boolean isEmpty = DesugarCollections.unmodifiableList(bf1Var.b).isEmpty();
-        String str = bf1Var.a;
-        if (isEmpty) {
-            s = eug.a(str);
-        } else {
-            List unmodifiableList = DesugarCollections.unmodifiableList(bf1Var.b);
-            if (str != null) {
-                if (unmodifiableList != null) {
-                    s = ck9.s(new ck9(str, unmodifiableList));
-                } else {
-                    ji6.l("namespaces cannot be null");
-                    throw null;
-                }
-            } else {
-                ji6.l("applicationId cannot be null");
-                throw null;
-            }
+    public n9g(Context context, Looper looper, bi4 bi4Var, eie eieVar, x75 x75Var, y75 y75Var) {
+        super(270, bi4Var, x75Var, y75Var, context, looper);
+        this.F = eieVar;
+    }
+
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        this.c = new d8g(this);
-        this.a = context.getApplicationContext();
-        dvh.f(s);
-        this.b = s;
-        this.d = bf1Var;
-        this.e = uegVar;
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.service.IClientTelemetryService");
+        if (queryLocalInterface instanceof e9g) {
+            return (e9g) queryLocalInterface;
+        }
+        return new i5g(iBinder, "com.google.android.gms.common.internal.service.IClientTelemetryService", (byte) 1);
+    }
+
+    @Override
+    public final tc4[] f() {
+        return dkg.c;
+    }
+
+    @Override
+    public final Bundle h() {
+        eie eieVar = this.F;
+        eieVar.getClass();
+        Bundle bundle = new Bundle();
+        String str = eieVar.a;
+        if (str != null) {
+            bundle.putString("api", str);
+        }
+        return bundle;
+    }
+
+    @Override
+    public final int i() {
+        return 203400000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.common.internal.service.IClientTelemetryService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.common.telemetry.service.START";
+    }
+
+    @Override
+    public final boolean p() {
+        return true;
     }
 }

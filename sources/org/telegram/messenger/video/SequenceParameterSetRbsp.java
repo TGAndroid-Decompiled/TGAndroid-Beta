@@ -20,9 +20,9 @@ public class SequenceParameterSetRbsp {
     public SequenceParameterSetRbsp(InputStream inputStream) {
         int i;
         ?? obj = new Object();
-        ll1 ll1Var = new ll1((byte) 0);
-        ll1Var.b = new char[50];
-        obj.e = ll1Var;
+        ml1 ml1Var = new ml1((byte) 0);
+        ml1Var.b = new char[50];
+        obj.e = ml1Var;
         obj.a = inputStream;
         obj.b = inputStream.read();
         obj.c = inputStream.read();
@@ -95,22 +95,22 @@ public class SequenceParameterSetRbsp {
         obj.b("strong_intra_smoothing_enabled_flag");
     }
 
-    private void parse_short_term_ref_pic_sets(int i, i71 i71Var) {
+    private void parse_short_term_ref_pic_sets(int i, j71 j71Var) {
         boolean z;
         boolean z2;
         long[] jArr = new long[i];
         for (int i2 = 0; i2 < i; i2++) {
-            if (i2 != 0 && i71Var.a() == 1) {
-                i71Var.b("delta_rps_sign");
-                i71Var.e("abs_delta_rps_minus1");
+            if (i2 != 0 && j71Var.a() == 1) {
+                j71Var.b("delta_rps_sign");
+                j71Var.e("abs_delta_rps_minus1");
                 jArr[i2] = 0;
                 for (int i3 = 0; i3 <= jArr[i2 - 1]; i3++) {
-                    if (i71Var.a() == 1) {
+                    if (j71Var.a() == 1) {
                         z = true;
                     } else {
                         z = false;
                     }
-                    if (!z && i71Var.a() == 1) {
+                    if (!z && j71Var.a() == 1) {
                         z2 = true;
                     } else {
                         z2 = false;
@@ -120,49 +120,49 @@ public class SequenceParameterSetRbsp {
                     }
                 }
             } else {
-                long e = i71Var.e("num_positive_pics") + i71Var.e("num_negative_pics");
+                long e = j71Var.e("num_positive_pics") + j71Var.e("num_negative_pics");
                 jArr[i2] = e;
                 for (long j = 0; j < e; j++) {
-                    i71Var.e("delta_poc_s0/1_minus1");
-                    i71Var.b("used_by_curr_pic_s0/1_flag");
+                    j71Var.e("delta_poc_s0/1_minus1");
+                    j71Var.b("used_by_curr_pic_s0/1_flag");
                 }
             }
         }
     }
 
-    private void profile_tier_level(int i, i71 i71Var) {
+    private void profile_tier_level(int i, j71 j71Var) {
         boolean[] zArr;
         long[] jArr;
         int[] iArr;
         boolean[] zArr2;
         int i2 = i;
-        long d = i71Var.d(2, "general_profile_space");
-        InputStream inputStream = i71Var.a;
+        long d = j71Var.d(2, "general_profile_space");
+        InputStream inputStream = j71Var.a;
         this.general_profile_space = (int) d;
-        this.general_tier_flag = i71Var.b("general_tier_flag");
-        this.general_profile_idc = (int) i71Var.d(5, "general_profile_idc");
-        this.general_profile_compatibility_flags = i71Var.c(32);
-        this.general_constraint_indicator_flags = i71Var.c(48);
-        if (i71Var.d > 0) {
-            i71Var.b = i71Var.c;
-            i71Var.c = inputStream.read();
-            i71Var.d = 0;
+        this.general_tier_flag = j71Var.b("general_tier_flag");
+        this.general_profile_idc = (int) j71Var.d(5, "general_profile_idc");
+        this.general_profile_compatibility_flags = j71Var.c(32);
+        this.general_constraint_indicator_flags = j71Var.c(48);
+        if (j71Var.d > 0) {
+            j71Var.b = j71Var.c;
+            j71Var.c = inputStream.read();
+            j71Var.d = 0;
         }
-        int i3 = i71Var.b;
-        i71Var.b = i71Var.c;
-        i71Var.c = inputStream.read();
-        i71Var.d = 0;
+        int i3 = j71Var.b;
+        j71Var.b = j71Var.c;
+        j71Var.c = inputStream.read();
+        j71Var.d = 0;
         this.general_level_idc = (byte) i3;
         boolean[] zArr3 = new boolean[i2];
         boolean[] zArr4 = new boolean[i2];
         for (int i4 = 0; i4 < i2; i4++) {
-            zArr3[i4] = i71Var.b("sub_layer_profile_present_flag[" + i4 + "]");
-            zArr4[i4] = i71Var.b("sub_layer_level_present_flag[" + i4 + "]");
+            zArr3[i4] = j71Var.b("sub_layer_profile_present_flag[" + i4 + "]");
+            zArr4[i4] = j71Var.b("sub_layer_level_present_flag[" + i4 + "]");
         }
         if (i2 > 0) {
             int[] iArr2 = new int[8];
             for (int i5 = i2; i5 < 8; i5++) {
-                iArr2[i5] = (int) i71Var.d(2, "reserved_zero_2bits[" + i5 + "]");
+                iArr2[i5] = (int) j71Var.d(2, "reserved_zero_2bits[" + i5 + "]");
             }
         }
         int[] iArr3 = new int[i2];
@@ -181,17 +181,17 @@ public class SequenceParameterSetRbsp {
                 zArr = zArr3;
                 jArr = jArr2;
                 iArr = iArr5;
-                iArr3[i6] = (int) i71Var.d(2, "sub_layer_profile_space[" + i6 + "]");
-                zArr5[i6] = i71Var.b("sub_layer_tier_flag[" + i6 + "]");
-                iArr4[i6] = (int) i71Var.d(5, "sub_layer_profile_idc[" + i6 + "]");
+                iArr3[i6] = (int) j71Var.d(2, "sub_layer_profile_space[" + i6 + "]");
+                zArr5[i6] = j71Var.b("sub_layer_tier_flag[" + i6 + "]");
+                iArr4[i6] = (int) j71Var.d(5, "sub_layer_profile_idc[" + i6 + "]");
                 for (int i7 = 0; i7 < 32; i7++) {
-                    zArr6[i6][i7] = i71Var.b("sub_layer_profile_compatibility_flag[" + i6 + "][" + i7 + "]");
+                    zArr6[i6][i7] = j71Var.b("sub_layer_profile_compatibility_flag[" + i6 + "][" + i7 + "]");
                 }
-                zArr7[i6] = i71Var.b("sub_layer_progressive_source_flag[" + i6 + "]");
-                zArr8[i6] = i71Var.b("sub_layer_interlaced_source_flag[" + i6 + "]");
-                zArr9[i6] = i71Var.b("sub_layer_non_packed_constraint_flag[" + i6 + "]");
-                zArr10[i6] = i71Var.b("sub_layer_frame_only_constraint_flag[" + i6 + "]");
-                jArr[i6] = i71Var.c(44);
+                zArr7[i6] = j71Var.b("sub_layer_progressive_source_flag[" + i6 + "]");
+                zArr8[i6] = j71Var.b("sub_layer_interlaced_source_flag[" + i6 + "]");
+                zArr9[i6] = j71Var.b("sub_layer_non_packed_constraint_flag[" + i6 + "]");
+                zArr10[i6] = j71Var.b("sub_layer_frame_only_constraint_flag[" + i6 + "]");
+                jArr[i6] = j71Var.c(44);
             } else {
                 zArr = zArr3;
                 jArr = jArr2;
@@ -199,7 +199,7 @@ public class SequenceParameterSetRbsp {
             }
             if (zArr4[i6]) {
                 zArr2 = zArr10;
-                iArr[i6] = (int) i71Var.d(8, "sub_layer_level_idc[" + i6 + "]");
+                iArr[i6] = (int) j71Var.d(8, "sub_layer_level_idc[" + i6 + "]");
             } else {
                 zArr2 = zArr10;
             }
@@ -212,7 +212,7 @@ public class SequenceParameterSetRbsp {
         }
     }
 
-    private static void skip_scaling_list_data(i71 i71Var) {
+    private static void skip_scaling_list_data(j71 j71Var) {
         int i;
         for (int i2 = 0; i2 < 4; i2++) {
             int i3 = 0;
@@ -223,15 +223,15 @@ public class SequenceParameterSetRbsp {
                     i = 6;
                 }
                 if (i3 < i) {
-                    if (i71Var.a() == 1) {
-                        i71Var.e("scaling_list_pred_matrix_id_delta");
+                    if (j71Var.a() == 1) {
+                        j71Var.e("scaling_list_pred_matrix_id_delta");
                     } else {
                         int min = Math.min(64, 1 << ((i2 << 1) + 4));
                         if (i2 > 1) {
-                            i71Var.e("scaling_list_dc_coef_minus8");
+                            j71Var.e("scaling_list_dc_coef_minus8");
                         }
                         for (int i4 = 0; i4 < min; i4++) {
-                            i71Var.e("scaling_list_delta_coef");
+                            j71Var.e("scaling_list_delta_coef");
                         }
                     }
                     i3++;

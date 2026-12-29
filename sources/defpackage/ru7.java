@@ -1,18 +1,19 @@
 package defpackage;
-public final class ru7 implements b66, a66 {
-    public final bw0 a;
+public final class ru7 extends xb6 {
+    public final int I;
+    public final su7 J;
 
-    public ru7(bw0 bw0Var) {
-        this.a = bw0Var;
+    public ru7(su7 su7Var, int i) {
+        super(1, false);
+        this.J = su7Var;
+        this.I = i;
     }
 
     @Override
-    public final void a(String str) {
-        nm.h3(new yj7(this.a, str, (byte) 29));
-    }
-
-    @Override
-    public final void o(Exception exc) {
-        nm.h3(new su7(this.a, (byte) 1));
+    public final boolean e() {
+        if (!this.J.F3.b1(this.I) && super.e()) {
+            return true;
+        }
+        return false;
     }
 }

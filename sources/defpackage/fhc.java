@@ -1,52 +1,23 @@
 package defpackage;
 
-import java.io.File;
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-public abstract class fhc extends TLObject {
-    public int flags;
-    public File local;
-    public boolean part;
-    public boolean rtl;
-    public String url;
-    public boolean v2;
-    public int views;
-    public boolean web;
-    public ArrayList<TL_iv.PageBlock> blocks = new ArrayList<>();
-    public ArrayList<TLRPC.Photo> photos = new ArrayList<>();
-    public ArrayList<TLRPC.Document> documents = new ArrayList<>();
-
-    public static fhc TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tL_pagePart_layer67;
-        switch (i) {
-            case -1913754556:
-                tL_pagePart_layer67 = new TL_iv.TL_pagePart_layer67();
-                break;
-            case -1908433218:
-                tL_pagePart_layer67 = new TL_iv.TL_pagePart_layer82();
-                break;
-            case -1738178803:
-                tL_pagePart_layer67 = new fhc();
-                break;
-            case -1366746132:
-                tL_pagePart_layer67 = new fhc();
-                break;
-            case -677274263:
-                tL_pagePart_layer67 = new TL_iv.TL_pageFull_layer67();
-                break;
-            case -241590104:
-                tL_pagePart_layer67 = new TL_iv.TL_page_layer88();
-                break;
-            case 1433323434:
-                tL_pagePart_layer67 = new TL_iv.TL_pageFull_layer82();
-                break;
-            default:
-                tL_pagePart_layer67 = null;
-                break;
+import org.telegram.tgnet.tl.TL_stars;
+public final class fhc extends ugc {
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z) & (-1048353);
+        this.flags = readInt32;
+        this.name_hidden = TLObject.hasFlag(readInt32, 1);
+        this.saved = TLObject.hasFlag(this.flags, 4);
+        this.converted = TLObject.hasFlag(this.flags, 8);
+        this.gift = TL_stars.StarGift.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.message = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        return (fhc) TLObject.TLdeserialize("Page", tL_pagePart_layer67, inputSerializedData, i, z);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.convert_stars = inputSerializedData.readInt64(z);
+        }
     }
 }

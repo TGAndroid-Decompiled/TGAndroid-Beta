@@ -1,23 +1,31 @@
 package defpackage;
 
-import android.content.Intent;
-import android.os.Bundle;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-public final class mhf implements Continuation, dye, zgi {
-    public static final mhf a = new Object();
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.VideoSink;
+import org.webrtc.VideoTrack;
+public final class mhf implements NativeLifecycleLock.NativePointerRunnable {
+    public final byte a;
+    public final VideoTrack b;
+    public final VideoSink c;
 
-    @Override
-    public final Object apply(Object obj) {
-        return ((vqh) obj).a();
+    public mhf(VideoTrack videoTrack, VideoSink videoSink, byte b) {
+        this.a = b;
+        this.b = videoTrack;
+        this.c = videoSink;
     }
 
     @Override
-    public final Object then(Task task) {
-        Intent intent = (Intent) ((Bundle) task.getResult()).getParcelable("notification_data");
-        if (intent != null) {
-            return new pl2(intent);
+    public final void run(long j) {
+        byte b = this.a;
+        VideoSink videoSink = this.c;
+        VideoTrack videoTrack = this.b;
+        switch (b) {
+            case 0:
+                VideoTrack.f(videoTrack, videoSink, j);
+                return;
+            default:
+                VideoTrack.g(videoTrack, videoSink, j);
+                return;
         }
-        return null;
     }
 }

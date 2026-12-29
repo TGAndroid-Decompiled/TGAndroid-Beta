@@ -1,17 +1,26 @@
 package defpackage;
-public final class ghh implements mz7 {
-    public static final ghh a = new Object();
-
-    static {
-        fhg.l(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, new ilg(1)), 2)), 3)));
+public abstract class ghh {
+    public static hz2 a(hz2 hz2Var, iz2 iz2Var) {
+        iz2Var.getClass();
+        if (vy5.a(hz2Var.getKey(), iz2Var)) {
+            return hz2Var;
+        }
+        return null;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
+    public static jz2 b(hz2 hz2Var, iz2 iz2Var) {
+        iz2Var.getClass();
+        if (vy5.a(hz2Var.getKey(), iz2Var)) {
+            return a64.a;
         }
-        throw new ClassCastException();
+        return hz2Var;
+    }
+
+    public static jz2 c(hz2 hz2Var, jz2 jz2Var) {
+        jz2Var.getClass();
+        if (jz2Var == a64.a) {
+            return hz2Var;
+        }
+        return (jz2) jz2Var.fold(hz2Var, new uo2((byte) 1));
     }
 }

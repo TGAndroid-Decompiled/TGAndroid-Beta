@@ -12,14 +12,14 @@ public final class s50 extends d4 {
         writableByteChannel.write(e());
         ByteBuffer allocate = ByteBuffer.allocate(28);
         allocate.position(6);
-        mph.d(1, allocate);
-        mph.d(0, allocate);
-        mph.d(0, allocate);
+        fth.d(1, allocate);
+        fth.d(0, allocate);
+        fth.d(0, allocate);
         allocate.putInt(0);
-        mph.d(this.f, allocate);
-        mph.d(this.h, allocate);
-        mph.d(0, allocate);
-        mph.d(0, allocate);
+        fth.d(this.f, allocate);
+        fth.d(this.h, allocate);
+        fth.d(0, allocate);
+        fth.d(0, allocate);
         boolean equals = this.e.equals("mlpa");
         long j = this.n;
         if (equals) {

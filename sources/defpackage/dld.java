@@ -2,26 +2,20 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-public final class dld extends TLMethod {
-    public String format;
-    public long hash;
-
+public final class dld extends zkd {
     @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return m4d.a(inputSerializedData, i, z);
+    public final String getName() {
+        return "updates.differenceTooLong";
     }
 
     @Override
-    public final String getName() {
-        return "account.getThemes";
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.pts = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1913054296);
-        outputSerializedData.writeString(this.format);
-        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt32(1258196845);
+        outputSerializedData.writeInt32(this.pts);
     }
 }

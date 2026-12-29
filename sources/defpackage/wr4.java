@@ -1,7 +1,14 @@
 package defpackage;
-public abstract class wr4 extends t2 implements o2 {
+public final class wr4 extends xy2 {
+    public mi9 a;
+    public ur4 b;
+    public Object c;
+    public int d;
+
     @Override
-    public final boolean isCancelled() {
-        return this.a instanceof h2;
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.d |= Integer.MIN_VALUE;
+        return lph.b(null, this);
     }
 }

@@ -1,35 +1,19 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.Intent;
 import android.os.Bundle;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.auth.api.signin.internal.SignInConfiguration;
-import com.google.android.gms.auth.api.signin.internal.SignInHubActivity;
-import java.util.Set;
-public abstract class t6g {
-    public static final lj0 a = new lj0("GoogleSignInCommon", new String[0]);
-
-    public static Intent a(Context context, GoogleSignInOptions googleSignInOptions) {
-        a.a("getSignInIntent()", new Object[0]);
-        SignInConfiguration signInConfiguration = new SignInConfiguration(context.getPackageName(), googleSignInOptions);
-        Intent intent = new Intent("com.google.android.gms.auth.GOOGLE_SIGN_IN");
-        intent.setPackage(context.getPackageName());
-        intent.setClass(context, SignInHubActivity.class);
-        Bundle bundle = new Bundle();
-        bundle.putParcelable("config", signInConfiguration);
-        intent.putExtra("config", bundle);
-        return intent;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class t6g extends x5g {
+    @Override
+    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i == 2) {
+            Parcelable.Creator creator = Bundle.CREATOR;
+            c6g.b(parcel);
+            b((Bundle) c6g.a(parcel));
+            return true;
+        }
+        return false;
     }
 
-    public static void b(Context context) {
-        u6g.q1(context).u1();
-        Set<y75> set = y75.a;
-        synchronized (set) {
-        }
-        for (y75 y75Var : set) {
-            y75Var.b();
-        }
-        z75.a();
-    }
+    public abstract void b(Bundle bundle);
 }

@@ -1,27 +1,45 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.accessibility.AccessibilityNodeInfo;
-public final class yy8 extends tz8 {
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        tm tmVar;
-        super.dispatchDraw(canvas);
-        cn cnVar = this.e;
-        if (cnVar != null && (tmVar = cnVar.k) != null) {
-            tmVar.u0(false);
-        }
-    }
+import java.util.ArrayList;
+import org.json.JSONArray;
+import org.json.JSONObject;
+public final class yy8 {
+    public final String a;
+    public final lj2 b;
 
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        if (getImageReceiver().D()) {
-            accessibilityNodeInfo.setText(ki6.M0(2131754793, null));
-            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, ki6.M0(2131747382, null)));
-            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(32, ki6.M0(2131754813, null)));
-            return;
+    public yy8(JSONObject jSONObject) {
+        jSONObject.optString("basePlanId");
+        jSONObject.optString("offerId").getClass();
+        this.a = jSONObject.getString("offerIdToken");
+        this.b = new lj2(jSONObject.getJSONArray("pricingPhases"));
+        JSONObject optJSONObject = jSONObject.optJSONObject("installmentPlanDetails");
+        if (optJSONObject != null) {
+            optJSONObject.getInt("commitmentPaymentsCount");
+            optJSONObject.optInt("subsequentCommitmentPaymentsCount");
         }
-        accessibilityNodeInfo.setVisibleToUser(false);
+        JSONObject optJSONObject2 = jSONObject.optJSONObject("transitionPlanDetails");
+        if (optJSONObject2 != null) {
+            optJSONObject2.getString("productId");
+            optJSONObject2.optString("title");
+            optJSONObject2.optString("name");
+            optJSONObject2.optString("description");
+            optJSONObject2.optString("basePlanId");
+            JSONObject optJSONObject3 = optJSONObject2.optJSONObject("pricingPhase");
+            if (optJSONObject3 != null) {
+                optJSONObject3.optString("billingPeriod");
+                optJSONObject3.optString("priceCurrencyCode");
+                optJSONObject3.optString("formattedPrice");
+                optJSONObject3.optLong("priceAmountMicros");
+                optJSONObject3.optInt("recurrenceMode");
+                optJSONObject3.optInt("billingCycleCount");
+            }
+        }
+        ArrayList arrayList = new ArrayList();
+        JSONArray optJSONArray = jSONObject.optJSONArray("offerTags");
+        if (optJSONArray != null) {
+            for (int i = 0; i < optJSONArray.length(); i++) {
+                arrayList.add(optJSONArray.getString(i));
+            }
+        }
     }
 }

@@ -5,31 +5,28 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class m5e extends TLMethod {
-    public int flags;
-    public int limit;
-    public int offset_date;
-    public String offset_link;
-    public p5c peer;
+    public boolean exclude_featured;
+    private int flags;
+    public long hash;
+    public String q;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ted.a(inputSerializedData, i, z);
+        return ved.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "payments.getConnectedStarRefBots";
+        return "messages.searchEmojiStickerSets";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1483318611);
-        outputSerializedData.writeInt32(this.flags);
-        this.peer.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeInt32(this.offset_date);
-            outputSerializedData.writeString(this.offset_link);
-        }
-        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(-1833678516);
+        int flag = TLObject.setFlag(this.flags, 1, this.exclude_featured);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeString(this.q);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

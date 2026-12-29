@@ -1,105 +1,80 @@
 package defpackage;
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.c;
-public final class pkf implements d8f {
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.os.SystemClock;
+import android.text.TextPaint;
+import android.text.style.ReplacementSpan;
+import android.view.View;
+public final class pkf extends ReplacementSpan {
     public final byte a;
-    public final ykf b;
+    public final Object b;
+    public final Object c;
 
-    public pkf(ykf ykfVar, byte b) {
-        this.a = b;
-        this.b = ykfVar;
+    public pkf(View[] viewArr) {
+        this.a = (byte) 0;
+        this.b = new i63(0.33d, 0.0d, 0.67d, 1.0d);
+        this.c = viewArr;
     }
 
     @Override
-    public final void a(Object obj) {
-        blf blfVar;
-        String str;
-        int M0;
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        float interpolation;
         byte b = this.a;
-        ykf ykfVar = this.b;
+        Object obj = this.b;
+        Object obj2 = this.c;
         switch (b) {
             case 0:
-                String str2 = (String) obj;
-                if (ykfVar.c == 3 && (blfVar = ykfVar.h) != null) {
-                    blfVar.setBusy(false);
-                    if (str2 != null && !str2.trim().isEmpty()) {
-                        ykfVar.n = str2;
-                        ykfVar.h.r(str2);
-                        return;
+                i63 i63Var = (i63) obj;
+                canvas.save();
+                canvas.translate(f + nm.M(4.0f), i4 / 2.0f);
+                long uptimeMillis = (SystemClock.uptimeMillis() % 250) + 500;
+                for (int i6 = 0; i6 < 3; i6++) {
+                    float min = Math.min(1.0f, ((float) (((i6 * 250) + uptimeMillis) % 750)) / 667.0f);
+                    if (min <= 0.425f) {
+                        interpolation = i63Var.getInterpolation(min / 0.425f);
+                    } else {
+                        interpolation = 1.0f - i63Var.getInterpolation((min - 0.425f) / 0.575f);
                     }
-                    return;
+                    canvas.drawCircle(nm.O((i63Var.getInterpolation(min) * 16.0f) + 1.667f), nm.M(3.0f), nm.O(interpolation * 2.0f), paint);
+                }
+                canvas.restore();
+                for (View view : (View[]) obj2) {
+                    view.invalidate();
                 }
                 return;
             default:
-                if (!ykfVar.n.trim().isEmpty()) {
-                    c cVar = ykfVar.b;
-                    String trim = ykfVar.n.trim();
-                    if (!trim.isEmpty() && ykfVar.h != null) {
-                        nm.r(ykfVar.s0);
-                        nm.r(ykfVar.r0);
-                        Drawable drawable = null;
-                        if (i2i.a == ykfVar) {
-                            i2i.a = null;
-                        }
-                        qr3 qr3Var = ykfVar.f;
-                        if (qr3Var != null) {
-                            qr3Var.c();
-                            ykfVar.f = null;
-                        }
-                        dq3 dq3Var = ykfVar.d;
-                        if (dq3Var != null) {
-                            dq3Var.d();
-                            ykfVar.d = null;
-                        }
-                        ykfVar.e = null;
-                        ykfVar.c = (byte) 3;
-                        tg4.b("VoiceLive: review: voice paused, restyling " + trim.length() + " chars");
-                        ykfVar.h.setListening(false);
-                        cVar.e();
-                        if (ykfVar.N == null) {
-                            ykfVar.N = trim;
-                        }
-                        blf blfVar2 = ykfVar.h;
-                        boolean z = obj instanceof gp3;
-                        if (z) {
-                            str = ((gp3) obj).a();
-                        } else {
-                            str = null;
-                        }
-                        blfVar2.setStyleLabel(str);
-                        blf blfVar3 = ykfVar.h;
-                        ChatActivityEnterView chatActivityEnterView = cVar.a;
-                        if (z) {
-                            gp3 gp3Var = (gp3) obj;
-                            long j = gp3Var.b;
-                            if (j != 0) {
-                                drawable = cn.m(chatActivityEnterView.U, j, null, 2);
-                            } else if (gp3Var.d) {
-                                drawable = new qd(chatActivityEnterView.getContext());
-                                if (aje.I.o()) {
-                                    M0 = -1;
-                                } else {
-                                    int i = aje.A6;
-                                    float f = ChatActivityEnterView.s9;
-                                    M0 = chatActivityEnterView.M0(i);
-                                }
-                                drawable.setColorFilter(new PorterDuffColorFilter(M0, PorterDuff.Mode.SRC_IN));
-                            }
-                        }
-                        blfVar3.setStyleIcon(drawable);
-                        ykfVar.h.setReview(true);
-                        ykfVar.h.setBusy(true);
-                        cVar.f(obj, ykfVar.N, new pkf(ykfVar, (byte) 0));
-                        nm.i3(ykfVar.O, 400L);
-                        return;
-                    }
-                    return;
-                }
+                Paint.FontMetrics fontMetrics = paint.getFontMetrics();
+                float x = sh4.x(fontMetrics.ascent, fontMetrics.descent, 2.0f, i4);
+                float M = f + nm.M(8.0f);
+                Paint paint2 = (Paint) obj2;
+                paint2.setStyle(Paint.Style.STROKE);
+                paint2.setStrokeWidth(nm.M(1.1f));
+                paint2.setColor(paint.getColor());
+                canvas.drawCircle(M, x, nm.M(7.5f), paint2);
+                TextPaint textPaint = (TextPaint) obj;
+                textPaint.setColor(paint.getColor());
+                textPaint.setTextSize(nm.M(10.5f));
+                textPaint.setTextAlign(Paint.Align.CENTER);
+                Paint.FontMetrics fontMetrics2 = textPaint.getFontMetrics();
+                canvas.drawText(charSequence, i, i2, M, eu2.B(fontMetrics2.ascent, fontMetrics2.descent, 2.0f, x), textPaint);
                 return;
         }
+    }
+
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        switch (this.a) {
+            case 0:
+                return nm.M(20.0f);
+            default:
+                return nm.M(18.0f);
+        }
+    }
+
+    public pkf() {
+        this.a = (byte) 1;
+        this.b = new TextPaint(1);
+        this.c = new Paint(1);
     }
 }

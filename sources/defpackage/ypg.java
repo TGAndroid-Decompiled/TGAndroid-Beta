@@ -1,9 +1,4 @@
 package defpackage;
-
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-public abstract class ypg {
-    public static Drawable a(Context context, int i) {
-        return wl9.d().g(context, i);
-    }
+public interface ypg {
+    int zza();
 }

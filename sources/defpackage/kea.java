@@ -1,89 +1,154 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-public final class kea implements Runnable {
-    public final fda H;
-    public final long I;
-    public final long J;
-    public final long K;
-    public final hd7 L;
-    public final boolean M;
-    public final Object N;
-    public final Object O;
-    public final Object P;
-    public final Object Q;
-    public final Object R;
-    public final byte a = 1;
-    public final String b;
-    public final long c;
-    public final int d;
-    public final j5 e;
-    public final xa7 f;
-    public final boolean h;
-    public final xa7 n;
-    public final xa7 r;
-    public final boolean s;
-    public final int w;
-    public final TL_stories.StoryItem x;
-    public final pv1 y;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.ViewGroup;
+public final class kea extends View {
+    public final byte a = 0;
+    public final Paint b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public kea(int i, int i2, long j, long j2, long j3, long j4, j5 j5Var, pv1 pv1Var, xa7 xa7Var, xa7 xa7Var2, xa7 xa7Var3, hd7 hd7Var, fda fdaVar, daf dafVar, CharSequence charSequence, String str, String str2, ArrayList arrayList, TLRPC.Photo photo, TL_stories.StoryItem storyItem, boolean z, boolean z2, boolean z3) {
-        this.N = dafVar;
-        this.b = str;
-        this.c = j;
-        this.d = i;
-        this.e = j5Var;
-        this.O = str2;
-        this.P = photo;
-        this.Q = charSequence;
-        this.f = xa7Var;
-        this.h = z;
-        this.n = xa7Var2;
-        this.r = xa7Var3;
-        this.R = arrayList;
-        this.s = z2;
-        this.w = i2;
-        this.x = storyItem;
-        this.y = pv1Var;
-        this.H = fdaVar;
-        this.I = j2;
-        this.J = j3;
-        this.K = j4;
-        this.L = hd7Var;
-        this.M = z3;
+    public kea(Activity activity, ule uleVar) {
+        super(activity);
+        this.c = new fo0(380L, this, i63.h);
+        this.b = new Paint(1);
+        this.d = uleVar;
+        t6f t6fVar = new t6f(true);
+        this.e = t6fVar;
+        t6fVar.setCallback(this);
+        t6fVar.b(-1);
+        t6fVar.i = true;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kea.run():void");
+    public final void onAttachedToWindow() {
+        switch (this.a) {
+            case 0:
+                super.onAttachedToWindow();
+                ((t6f) this.e).d();
+                return;
+            default:
+                super.onAttachedToWindow();
+                return;
+        }
     }
 
-    public kea(xa7 xa7Var, TLRPC.TL_inputPollAnswer tL_inputPollAnswer, j5 j5Var, TLRPC.TL_document tL_document, String str, HashMap hashMap, ufa ufaVar, long j, xa7 xa7Var2, xa7 xa7Var3, boolean z, int i, int i2, TL_stories.StoryItem storyItem, pv1 pv1Var, fda fdaVar, boolean z2, long j2, boolean z3, long j3, long j4, hd7 hd7Var, wq8 wq8Var) {
-        this.f = xa7Var;
-        this.N = tL_inputPollAnswer;
-        this.e = j5Var;
-        this.O = tL_document;
-        this.b = str;
-        this.P = hashMap;
-        this.Q = ufaVar;
-        this.c = j;
-        this.n = xa7Var2;
-        this.r = xa7Var3;
-        this.h = z;
-        this.d = i;
-        this.w = i2;
-        this.x = storyItem;
-        this.y = pv1Var;
-        this.H = fdaVar;
-        this.s = z2;
-        this.I = j2;
-        this.M = z3;
-        this.J = j3;
-        this.K = j4;
-        this.L = hd7Var;
-        this.R = wq8Var;
+    @Override
+    public final void onDetachedFromWindow() {
+        switch (this.a) {
+            case 0:
+                super.onDetachedFromWindow();
+                ((t6f) this.e).e();
+                return;
+            default:
+                super.onDetachedFromWindow();
+                return;
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        int i;
+        int i2;
+        View[] viewPages;
+        byte b = this.a;
+        Object obj = this.d;
+        Object obj2 = this.c;
+        Object obj3 = this.e;
+        switch (b) {
+            case 0:
+                float width = getWidth() / 2.0f;
+                float height = getHeight() / 2.0f;
+                super.onDraw(canvas);
+                int u0 = yle.u0(yle.Je, (ule) obj);
+                Paint paint = this.b;
+                paint.setColor(u0);
+                canvas.drawCircle(width, height, nm.M(19.0f), paint);
+                float f = ((fo0) obj2).e;
+                float f2 = 1.0f - f;
+                if (f2 > 0.0f) {
+                    su3.b(canvas, (t6f) obj3, f2 * 1.35f);
+                    invalidate();
+                }
+                if (f > 0.0f) {
+                    float M = nm.M(6.666f) * f;
+                    float M2 = nm.M(2.666f) * f;
+                    canvas.drawRoundRect(width - M, height - M, width + M, height + M, M2, M2, yle.k0(-1));
+                    return;
+                }
+                return;
+            default:
+                xqf xqfVar = (xqf) obj3;
+                int U0 = xqfVar.U0();
+                Paint paint2 = this.b;
+                paint2.setColor(U0);
+                ViewGroup viewGroup = xqfVar.V1;
+                int[] iArr = (int[]) obj2;
+                viewGroup.getLocationInWindow(iArr);
+                int[] iArr2 = (int[]) obj;
+                getLocationInWindow(iArr2);
+                float f3 = iArr[0] - iArr2[0];
+                View view = ((qjf) viewGroup).getViewPages()[0];
+                if (view != null) {
+                    i2 = view.getPaddingLeft();
+                    i = view.getPaddingRight();
+                } else {
+                    i = 0;
+                    i2 = 0;
+                }
+                canvas.save();
+                canvas.clipRect(i2 + f3, 0.0f, (f3 + viewGroup.getWidth()) - i, getHeight());
+                for (View view2 : ((qjf) viewGroup).getViewPages()) {
+                    if (view2 != null && view2.getVisibility() == 0) {
+                        canvas.save();
+                        canvas.translate(view2.getLeft() + (iArr[0] - iArr2[0]), view2.getTop() + (iArr[1] - iArr2[1]));
+                        canvas.concat(view2.getMatrix());
+                        canvas.drawRect(view2.getPaddingLeft(), 0.0f, view2.getWidth() - view2.getPaddingRight(), nm.M(100.0f) + view2.getHeight(), paint2);
+                        canvas.restore();
+                    }
+                }
+                canvas.restore();
+                return;
+        }
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 0:
+                super.onSizeChanged(i, i2, i3, i4);
+                su3.d((t6f) this.e, i / 2.0f, i2 / 2.0f, 17);
+                return;
+            default:
+                super.onSizeChanged(i, i2, i3, i4);
+                return;
+        }
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        switch (this.a) {
+            case 0:
+                if (!super.verifyDrawable(drawable) && (drawable != ((t6f) this.e) || ((fo0) this.c).f)) {
+                    return false;
+                }
+                return true;
+            default:
+                return super.verifyDrawable(drawable);
+        }
+    }
+
+    public kea(xqf xqfVar, Context context) {
+        super(context);
+        this.e = xqfVar;
+        this.b = new Paint(1);
+        this.c = new int[2];
+        this.d = new int[2];
     }
 }

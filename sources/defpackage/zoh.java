@@ -1,13 +1,17 @@
 package defpackage;
-public final class zoh {
-    public final byte a;
-    public final Object b;
+public final class zoh implements s08 {
+    public static final zoh a = new Object();
 
-    public zoh(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    static {
+        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)));
     }
 
-    private final void a(int i) {
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

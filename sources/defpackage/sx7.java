@@ -1,24 +1,20 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.PostProcessor;
-public final class sx7 implements PostProcessor {
+import android.app.Notification;
+import android.os.Build;
+import android.support.v4.media.session.MediaSessionCompat$Token;
+public final class sx7 extends ay7 {
+    public int[] e;
+    public MediaSessionCompat$Token f;
+
     @Override
-    public final int onPostProcess(Canvas canvas) {
-        Path path = new Path();
-        path.setFillType(Path.FillType.INVERSE_EVEN_ODD);
-        int width = canvas.getWidth();
-        float f = width / 2;
-        path.addRoundRect(0.0f, 0.0f, width, canvas.getHeight(), f, f, Path.Direction.CW);
-        Paint paint = new Paint();
-        paint.setAntiAlias(true);
-        paint.setColor(0);
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC));
-        canvas.drawPath(path, paint);
-        return -3;
+    public final void b(i51 i51Var) {
+        int i = Build.VERSION.SDK_INT;
+        Notification.Builder builder = (Notification.Builder) i51Var.c;
+        if (i >= 34) {
+            hx7.d(builder, hx7.b(ix7.a(hx7.a(), null, 0, null, Boolean.FALSE), this.e, this.f));
+        } else {
+            hx7.d(builder, hx7.b(hx7.a(), this.e, this.f));
+        }
     }
 }

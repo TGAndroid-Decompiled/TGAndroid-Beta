@@ -1,61 +1,54 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.ui.ActionBar.a;
+import android.graphics.RectF;
+import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.ProfileActivity;
-public final class f09 extends View {
-    public int a;
-    public int b;
-    public final i09 c;
+public final class f09 implements o7, b90 {
+    public final ProfileActivity a;
 
-    public f09(i09 i09Var, Context context) {
-        super(context);
-        this.c = i09Var;
-        this.a = 0;
-        this.b = 0;
+    public f09(ProfileActivity profileActivity) {
+        this.a = profileActivity;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int measuredHeight;
-        int i3 = this.b;
-        ProfileActivity profileActivity = this.c.e;
-        int i4 = 0;
-        if (i3 != profileActivity.a.getMeasuredHeight()) {
-            this.a = 0;
-        }
-        this.b = profileActivity.a.getMeasuredHeight();
-        int childCount = profileActivity.a.getChildCount();
-        if (childCount == profileActivity.d.e.R2) {
-            int i5 = 0;
-            for (int i6 = 0; i6 < childCount; i6++) {
-                View childAt = profileActivity.a.getChildAt(i6);
-                profileActivity.a.getClass();
-                int U = RecyclerView.U(childAt);
-                if (U >= 0 && U != profileActivity.G3) {
-                    i5 += profileActivity.a.getChildAt(i6).getMeasuredHeight();
-                }
-            }
-            View view = profileActivity.fragmentView;
-            if (view == null) {
-                measuredHeight = 0;
-            } else {
-                measuredHeight = view.getMeasuredHeight();
-            }
-            int currentActionBarHeight = ((measuredHeight - a.getCurrentActionBarHeight()) - nm.m) - i5;
-            if (currentActionBarHeight > profileActivity.r2()) {
-                currentActionBarHeight = 0;
-            }
-            if (currentActionBarHeight > 0) {
-                i4 = currentActionBarHeight;
-            }
-            int measuredWidth = profileActivity.a.getMeasuredWidth();
-            this.a = i4;
-            setMeasuredDimension(measuredWidth, i4);
+    public final void O() {
+        RectF rectF = ProfileActivity.o7;
+        l4a.d(new ps8(this.a, (byte) 5));
+    }
+
+    @Override
+    public final void dismiss() {
+        this.a.W0.V(null, null);
+    }
+
+    @Override
+    public final void x(int i, int i2) {
+        int i3;
+        RectF rectF = ProfileActivity.o7;
+        ProfileActivity profileActivity = this.a;
+        long a = profileActivity.a();
+        profileActivity.getMessagesController().a5(i, a);
+        if (profileActivity.z2 == null && profileActivity.y2 == null) {
             return;
         }
-        setMeasuredDimension(profileActivity.a.getMeasuredWidth(), this.a);
+        UndoView undoView = profileActivity.P;
+        k2d b2 = profileActivity.getMessagesController().b2(Long.valueOf(a));
+        l2d l2dVar = profileActivity.z2;
+        if (l2dVar != null) {
+            i3 = l2dVar.ttl_period;
+        } else {
+            i3 = profileActivity.y2.ttl_period;
+        }
+        undoView.k(a, i2, b2, Integer.valueOf(i3), null, null);
+    }
+
+    @Override
+    public final void z() {
+        this.a.presentFragment(new y80());
+        dismiss();
+    }
+
+    @Override
+    public final void m() {
     }
 }

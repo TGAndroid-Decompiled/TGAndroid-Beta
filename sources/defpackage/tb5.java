@@ -1,45 +1,27 @@
 package defpackage;
-
-import j$.util.function.Predicate$CC;
-import java.util.function.Predicate;
-public final class tb5 implements Predicate {
+public final class tb5 implements Runnable {
     public final byte a;
-    public final ssc b;
+    public final ca5 b;
+    public final String c;
 
-    public tb5(ssc sscVar, byte b) {
+    public tb5(ca5 ca5Var, String str, byte b) {
         this.a = b;
-        this.b = sscVar;
-    }
-
-    public final Predicate and(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$CC.$default$and(this, predicate);
-    }
-
-    public final Predicate negate() {
-        byte b = this.a;
-        return Predicate$CC.$default$negate(this);
-    }
-
-    public final Predicate or(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$CC.$default$or(this, predicate);
+        this.b = ca5Var;
+        this.c = str;
     }
 
     @Override
-    public final boolean test(Object obj) {
-        ssc sscVar = (ssc) obj;
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        String str = this.c;
+        ca5 ca5Var = this.b;
+        switch (b) {
             case 0:
-                if (sscVar.id == this.b.id) {
-                    return true;
-                }
-                return false;
+                ca5Var.a(str);
+                return;
             default:
-                if (sscVar.id == this.b.id) {
-                    return true;
-                }
-                return false;
+                ca5Var.a(str);
+                return;
         }
     }
 }

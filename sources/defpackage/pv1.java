@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 public final class pv1 {
-    public xa7 a;
+    public dc7 a;
     public int b;
     public int c;
     public byte[] e;
@@ -14,7 +14,7 @@ public final class pv1 {
     public boolean h;
     public String i;
     public ArrayList j;
-    public nsc k;
+    public gvc k;
     public TLRPC.PollAnswer l;
     public boolean m;
     public ArrayList n;
@@ -22,45 +22,45 @@ public final class pv1 {
     public boolean g = false;
     public int d = -1;
 
-    public pv1(int i, int i2, xa7 xa7Var) {
+    public pv1(int i, int i2, dc7 dc7Var) {
         TLRPC.Message message;
-        this.a = xa7Var;
+        this.a = dc7Var;
         this.b = i;
         this.c = i2;
         boolean z = false;
-        if (xa7Var != null && (message = xa7Var.k) != null && message.rich_message != null) {
+        if (dc7Var != null && (message = dc7Var.k) != null && message.rich_message != null) {
             z = true;
         }
         this.m = z;
         f();
     }
 
-    public static pv1 b(int i, int i2, xa7 xa7Var) {
-        if (xa7Var == null) {
+    public static pv1 b(int i, int i2, dc7 dc7Var) {
+        if (dc7Var == null) {
             return null;
         }
-        xa7.E0(xa7Var.k);
-        return new pv1(i, i2, xa7Var);
+        dc7.E0(dc7Var.k);
+        return new pv1(i, i2, dc7Var);
     }
 
-    public static pv1 c(xa7 xa7Var) {
-        TLRPC.Message message = xa7Var.k;
+    public static pv1 c(dc7 dc7Var) {
+        TLRPC.Message message = dc7Var.k;
         if (message != null) {
             if (message.message != null || (message != null && message.rich_message != null)) {
-                return b(0, Math.min(gj7.w1(xa7Var.K1).r4.d2.f(), d(xa7Var)), xa7Var);
+                return b(0, Math.min(mk7.w1(dc7Var.K1).r4.f2.f(), d(dc7Var)), dc7Var);
             }
             return null;
         }
         return null;
     }
 
-    public static int d(xa7 xa7Var) {
+    public static int d(dc7 dc7Var) {
         CharSequence charSequence;
-        TLRPC.Message message = xa7Var.k;
+        TLRPC.Message message = dc7Var.k;
         if (message != null) {
             if (message != null && message.rich_message != null) {
-                ft9 ft9Var = xa7Var.z2;
-                if (ft9Var != null && (charSequence = ft9Var.q) != null) {
+                xu9 xu9Var = dc7Var.z2;
+                if (xu9Var != null && (charSequence = xu9Var.q) != null) {
                     return charSequence.length();
                 }
                 return 0;
@@ -74,47 +74,47 @@ public final class pv1 {
         return 0;
     }
 
-    public final void a(xa7 xa7Var) {
+    public final void a(dc7 dc7Var) {
         String str;
         int i;
         int i2;
-        ylc ylcVar;
-        jt9 jt9Var;
+        qoc qocVar;
+        cv9 cv9Var;
         int[] iArr;
         boolean z = this.m;
-        TLRPC.Message message = xa7Var.k;
+        TLRPC.Message message = dc7Var.k;
         if (z) {
-            if (message != null && (ylcVar = message.rich_message) != null) {
-                this.a = xa7Var;
+            if (message != null && (qocVar = message.rich_message) != null) {
+                this.a = dc7Var;
                 String str2 = this.i;
                 if (str2 != null && !TextUtils.isEmpty(str2)) {
-                    ArrayList e = jt9.e(ylcVar);
+                    ArrayList e = cv9.e(qocVar);
                     StringBuilder sb = new StringBuilder();
                     int i3 = 0;
                     while (true) {
-                        jt9Var = null;
+                        cv9Var = null;
                         if (i3 >= e.size()) {
                             break;
                         }
                         if (i3 > 0) {
                             sb.append('\n');
                         }
-                        jt9.b((TL_iv.RichText) e.get(i3), sb, null);
+                        cv9.b((TL_iv.RichText) e.get(i3), sb, null);
                         i3++;
                     }
                     if (sb.indexOf(str2) >= 0) {
-                        if (jt9.c(xa7Var)) {
-                            iArr = jt9.f(xa7Var, this.i, this.o);
+                        if (cv9.c(dc7Var)) {
+                            iArr = cv9.f(dc7Var, this.i, this.o);
                         } else {
                             iArr = null;
                         }
                         if (iArr != null) {
-                            jt9Var = jt9.k(iArr[0], iArr[1], xa7Var);
+                            cv9Var = cv9.k(iArr[0], iArr[1], dc7Var);
                         }
-                        if (jt9Var != null) {
+                        if (cv9Var != null) {
                             this.b = iArr[0];
                             this.c = iArr[1];
-                            e(jt9Var.b, jt9Var.a);
+                            e(cv9Var.b, cv9Var.a);
                         } else {
                             this.b = -1;
                             this.c = -1;
@@ -124,41 +124,41 @@ public final class pv1 {
                     }
                 }
                 this.b = 0;
-                this.c = Math.min(gj7.w1(xa7Var.K1).r4.d2.f(), d(xa7Var));
+                this.c = Math.min(mk7.w1(dc7Var.K1).r4.f2.f(), d(dc7Var));
                 this.f = true;
                 return;
             }
-            tg4.d("ReplyQuote.checkEdit: rich message is null");
+            ug4.d("ReplyQuote.checkEdit: rich message is null");
             this.f = false;
         } else if (message != null && (str = message.message) != null) {
             int i4 = this.c;
-            if (i4 >= this.b && i4 <= str.length() && this.b <= xa7Var.k.message.length() && (i = this.b) >= 0 && (i2 = this.c) >= 0) {
-                if (TextUtils.equals(this.i, xa7Var.k.message.substring(i, i2))) {
-                    this.a = xa7Var;
+            if (i4 >= this.b && i4 <= str.length() && this.b <= dc7Var.k.message.length() && (i = this.b) >= 0 && (i2 = this.c) >= 0) {
+                if (TextUtils.equals(this.i, dc7Var.k.message.substring(i, i2))) {
+                    this.a = dc7Var;
                     f();
                     this.f = false;
                     return;
                 }
-                int indexOf = xa7Var.k.message.indexOf(this.i);
+                int indexOf = dc7Var.k.message.indexOf(this.i);
                 if (indexOf >= 0) {
-                    this.a = xa7Var;
+                    this.a = dc7Var;
                     this.c = (this.c - this.b) + indexOf;
                     this.b = indexOf;
                     f();
                     this.f = false;
                     return;
                 }
-                this.a = xa7Var;
+                this.a = dc7Var;
                 this.b = 0;
-                this.c = xa7Var.k.message.length();
+                this.c = dc7Var.k.message.length();
                 f();
                 this.f = true;
                 return;
             }
-            tg4.d("ReplyQuote.checkEdit: start/end are invalid (" + this.b + ", " + this.c + ", len=" + xa7Var.k.message.length() + ")");
+            ug4.d("ReplyQuote.checkEdit: start/end are invalid (" + this.b + ", " + this.c + ", len=" + dc7Var.k.message.length() + ")");
             this.f = false;
         } else {
-            tg4.d("ReplyQuote.checkEdit: message is null");
+            ug4.d("ReplyQuote.checkEdit: message is null");
             this.f = false;
         }
     }
@@ -169,7 +169,7 @@ public final class pv1 {
         if (arrayList != null && !arrayList.isEmpty()) {
             ArrayList arrayList2 = new ArrayList();
             this.j = arrayList2;
-            this.i = jt9.h(arrayList, arrayList2);
+            this.i = cv9.h(arrayList, arrayList2);
             return;
         }
         this.n = null;
@@ -186,9 +186,9 @@ public final class pv1 {
         if (this.m) {
             int i3 = this.b;
             if (i3 >= 0 && (i2 = this.c) >= 0) {
-                jt9 k = jt9.k(i3, i2, this.a);
+                cv9 k = cv9.k(i3, i2, this.a);
                 if (k == null) {
-                    tg4.d("ReplyQuote: failed to build a rich quote (" + this.b + ", " + this.c + ")");
+                    ug4.d("ReplyQuote: failed to build a rich quote (" + this.b + ", " + this.c + ")");
                     e(0, null);
                     return;
                 }
@@ -197,21 +197,21 @@ public final class pv1 {
             }
             return;
         }
-        xa7 xa7Var = this.a;
-        if (xa7Var != null && (message = xa7Var.k) != null && (str = message.message) != null) {
+        dc7 dc7Var = this.a;
+        if (dc7Var != null && (message = dc7Var.k) != null && (str = message.message) != null) {
             if (this.g) {
-                nsc a0 = xa7.a0(this.d, xa7Var);
+                gvc a0 = dc7.a0(this.d, dc7Var);
                 if (a0 == null) {
-                    tg4.d("ReplyQuote: todo task is not found");
+                    ug4.d("ReplyQuote: todo task is not found");
                     return;
                 } else {
                     this.k = a0;
                     return;
                 }
             } else if (this.h) {
-                TLRPC.PollAnswer Y = xa7.Y(xa7Var, this.e);
+                TLRPC.PollAnswer Y = dc7.Y(dc7Var, this.e);
                 if (Y == null) {
-                    tg4.d("ReplyQuote: poll item is not found");
+                    ug4.d("ReplyQuote: poll item is not found");
                     return;
                 } else {
                     this.l = Y;
@@ -230,7 +230,7 @@ public final class pv1 {
                         min--;
                     }
                     if (max == min) {
-                        tg4.d("ReplyQuote: message is full of whitespace");
+                        ug4.d("ReplyQuote: message is full of whitespace");
                         return;
                     }
                     this.i = this.a.k.message.substring(max, min);
@@ -282,10 +282,10 @@ public final class pv1 {
                     }
                     return;
                 }
-                tg4.d("ReplyQuote: start/end are invalid (" + this.b + ", " + this.c + ", len=" + this.a.k.message.length() + ")");
+                ug4.d("ReplyQuote: start/end are invalid (" + this.b + ", " + this.c + ", len=" + this.a.k.message.length() + ")");
                 return;
             }
         }
-        tg4.d("ReplyQuote: message is null");
+        ug4.d("ReplyQuote: message is null");
     }
 }

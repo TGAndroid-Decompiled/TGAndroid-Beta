@@ -2,22 +2,26 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class fvc extends zsc {
-    public m0c settings;
+public class fvc extends evc {
+    public static final int constructor = 572241380;
 
     @Override
-    public final String getName() {
-        return "updateForYouSettings";
+    public String getName() {
+        return "todoCompletion";
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.settings = m0c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.id = inputSerializedData.readInt32(z);
+        this.completed_by = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.date = inputSerializedData.readInt32(z);
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1239997010);
-        this.settings.serializeToStream(outputSerializedData);
+    public void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(572241380);
+        outputSerializedData.writeInt32(this.id);
+        this.completed_by.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.date);
     }
 }

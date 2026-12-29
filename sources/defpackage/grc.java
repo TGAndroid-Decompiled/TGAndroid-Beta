@@ -1,25 +1,14 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-public abstract class grc extends TLObject {
-    public float rate;
+import org.telegram.tgnet.OutputSerializedData;
+public final class grc extends lqc {
+    @Override
+    public final String getName() {
+        return "speakingInGroupCallAction";
+    }
 
-    public static grc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -1901828938) {
-            if (i != -1092839390) {
-                if (i != 1244130093) {
-                    tLObject = null;
-                } else {
-                    tLObject = new TLObject();
-                }
-            } else {
-                tLObject = new TLObject();
-            }
-        } else {
-            tLObject = new TLObject();
-        }
-        return (grc) TLObject.TLdeserialize("StatsGraph", tLObject, inputSerializedData, i, z);
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-651419003);
     }
 }

@@ -10,42 +10,42 @@ public final class lj extends LinearLayout {
     public boolean b;
     public final Object c;
     public Object d;
-    public final wy7 e;
+    public final c08 e;
 
     public lj(Activity activity, kj kjVar) {
         super(activity);
         this.a = (byte) 0;
         this.e = kjVar;
-        this.c = new qfe(":", 18.0f, null);
+        this.c = new mie(":", 18.0f, null);
     }
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
         boolean z;
-        qfe qfeVar;
+        mie mieVar;
         String str;
         switch (this.a) {
             case 0:
                 Object obj = this.c;
-                int i = aje.A6;
-                ((qfe) obj).c((getWidth() - ((qfe) obj).c) / 2.0f, getHeight() / 2.0f, 1.0f, aje.v0(null, i, false), canvas);
-                if (!ki6.c0) {
+                int i = yle.A6;
+                ((mie) obj).c((getWidth() - ((mie) obj).c) / 2.0f, getHeight() / 2.0f, 1.0f, yle.v0(null, i, false), canvas);
+                if (!fj6.c0) {
                     if (((kj) this.e).getValue() % 24 < 12) {
                         z = true;
                     } else {
                         z = false;
                     }
-                    if (this.b != z || (qfeVar = (qfe) this.d) == null) {
+                    if (this.b != z || (mieVar = (mie) this.d) == null) {
                         this.b = z;
                         if (z) {
                             str = "AM";
                         } else {
                             str = "PM";
                         }
-                        qfeVar = new qfe(str, 18.0f, null);
-                        this.d = qfeVar;
+                        mieVar = new mie(str, 18.0f, null);
+                        this.d = mieVar;
                     }
-                    qfeVar.c((getWidth() / 2.0f) + nm.M(43.0f), (getHeight() / 2.0f) + nm.M(1.0f), 1.0f, aje.v0(null, i, false), canvas);
+                    mieVar.c((getWidth() / 2.0f) + nm.M(43.0f), (getHeight() / 2.0f) + nm.M(1.0f), 1.0f, yle.v0(null, i, false), canvas);
                 }
                 super.dispatchDraw(canvas);
                 return;
@@ -59,76 +59,76 @@ public final class lj extends LinearLayout {
     public final void onMeasure(int i, int i2) {
         byte b = this.a;
         int i3 = 3;
-        wy7 wy7Var = this.e;
+        c08 c08Var = this.e;
         Object obj = this.c;
         switch (b) {
             case 1:
-                pj pjVar = (pj) wy7Var;
+                pj pjVar = (pj) c08Var;
                 oj ojVar = (oj) this.d;
-                wy7 wy7Var2 = (wy7) obj;
+                c08 c08Var2 = (c08) obj;
                 this.b = true;
                 Point point = nm.q;
                 if (point.x <= point.y) {
                     i3 = 5;
                 }
-                wy7Var2.setItemCount(i3);
+                c08Var2.setItemCount(i3);
                 ojVar.setItemCount(i3);
                 pjVar.setItemCount(i3);
-                wy7Var2.getLayoutParams().height = nm.M(42.0f) * i3;
+                c08Var2.getLayoutParams().height = nm.M(42.0f) * i3;
                 ojVar.getLayoutParams().height = nm.M(42.0f) * i3;
                 pjVar.getLayoutParams().height = nm.M(42.0f) * i3;
                 this.b = false;
                 super.onMeasure(i, i2);
                 return;
             case 2:
-                sj sjVar = (sj) wy7Var;
+                sj sjVar = (sj) c08Var;
                 qj qjVar = (qj) this.d;
-                wy7 wy7Var3 = (wy7) obj;
+                c08 c08Var3 = (c08) obj;
                 this.b = true;
                 Point point2 = nm.q;
                 if (point2.x <= point2.y) {
                     i3 = 5;
                 }
-                wy7Var3.setItemCount(i3);
+                c08Var3.setItemCount(i3);
                 qjVar.setItemCount(i3);
                 sjVar.setItemCount(i3);
-                wy7Var3.getLayoutParams().height = nm.M(42.0f) * i3;
+                c08Var3.getLayoutParams().height = nm.M(42.0f) * i3;
                 qjVar.getLayoutParams().height = nm.M(42.0f) * i3;
                 sjVar.getLayoutParams().height = nm.M(42.0f) * i3;
                 this.b = false;
                 super.onMeasure(i, i2);
                 return;
             case 3:
-                wj wjVar = (wj) wy7Var;
+                wj wjVar = (wj) c08Var;
                 vj vjVar = (vj) this.d;
-                wy7 wy7Var4 = (wy7) obj;
+                c08 c08Var4 = (c08) obj;
                 this.b = true;
                 Point point3 = nm.q;
                 if (point3.x <= point3.y) {
                     i3 = 5;
                 }
-                wy7Var4.setItemCount(i3);
+                c08Var4.setItemCount(i3);
                 vjVar.setItemCount(i3);
                 wjVar.setItemCount(i3);
-                wy7Var4.getLayoutParams().height = nm.M(42.0f) * i3;
+                c08Var4.getLayoutParams().height = nm.M(42.0f) * i3;
                 vjVar.getLayoutParams().height = nm.M(42.0f) * i3;
                 wjVar.getLayoutParams().height = nm.M(42.0f) * i3;
                 this.b = false;
                 super.onMeasure(i, i2);
                 return;
             case 4:
-                zj zjVar = (zj) wy7Var;
+                zj zjVar = (zj) c08Var;
                 yj yjVar = (yj) this.d;
-                wy7 wy7Var5 = (wy7) obj;
+                c08 c08Var5 = (c08) obj;
                 this.b = true;
                 Point point4 = nm.q;
                 if (point4.x <= point4.y) {
                     i3 = 5;
                 }
-                wy7Var5.setItemCount(i3);
+                c08Var5.setItemCount(i3);
                 yjVar.setItemCount(i3);
                 zjVar.setItemCount(i3);
-                wy7Var5.getLayoutParams().height = nm.M(42.0f) * i3;
+                c08Var5.getLayoutParams().height = nm.M(42.0f) * i3;
                 yjVar.getLayoutParams().height = nm.M(42.0f) * i3;
                 zjVar.getLayoutParams().height = nm.M(42.0f) * i3;
                 this.b = false;
@@ -146,24 +146,24 @@ public final class lj extends LinearLayout {
                 dkVar.getLayoutParams().height = nm.M(42.0f) * i3;
                 ekVar.setItemCount(i3);
                 ekVar.getLayoutParams().height = nm.M(42.0f) * i3;
-                wy7Var.setItemCount(i3);
-                wy7Var.getLayoutParams().height = nm.M(42.0f) * i3;
+                c08Var.setItemCount(i3);
+                c08Var.getLayoutParams().height = nm.M(42.0f) * i3;
                 this.b = false;
                 super.onMeasure(i, i2);
                 return;
             case 6:
-                lk lkVar = (lk) wy7Var;
+                lk lkVar = (lk) c08Var;
                 kk kkVar = (kk) this.d;
-                wy7 wy7Var6 = (wy7) obj;
+                c08 c08Var6 = (c08) obj;
                 this.b = true;
                 Point point6 = nm.q;
                 if (point6.x <= point6.y) {
                     i3 = 5;
                 }
-                wy7Var6.setItemCount(i3);
+                c08Var6.setItemCount(i3);
                 kkVar.setItemCount(i3);
                 lkVar.setItemCount(i3);
-                wy7Var6.getLayoutParams().height = nm.M(42.0f) * i3;
+                c08Var6.getLayoutParams().height = nm.M(42.0f) * i3;
                 kkVar.getLayoutParams().height = nm.M(42.0f) * i3;
                 lkVar.getLayoutParams().height = nm.M(42.0f) * i3;
                 this.b = false;
@@ -171,15 +171,15 @@ public final class lj extends LinearLayout {
                 return;
             case 7:
                 this.b = true;
-                wy7 wy7Var7 = (wy7) obj;
-                wy7Var7.setItemCount(5);
-                ff5 ff5Var = (ff5) this.d;
-                ff5Var.setItemCount(5);
-                gf5 gf5Var = (gf5) wy7Var;
-                gf5Var.setItemCount(5);
-                wy7Var7.getLayoutParams().height = nm.M(54.0f) * 5;
-                ff5Var.getLayoutParams().height = nm.M(54.0f) * 5;
-                gf5Var.getLayoutParams().height = nm.M(54.0f) * 5;
+                c08 c08Var7 = (c08) obj;
+                c08Var7.setItemCount(5);
+                hf5 hf5Var = (hf5) this.d;
+                hf5Var.setItemCount(5);
+                if5 if5Var = (if5) c08Var;
+                if5Var.setItemCount(5);
+                c08Var7.getLayoutParams().height = nm.M(54.0f) * 5;
+                hf5Var.getLayoutParams().height = nm.M(54.0f) * 5;
+                if5Var.getLayoutParams().height = nm.M(54.0f) * 5;
                 this.b = false;
                 super.onMeasure(i, i2);
                 return;
@@ -240,12 +240,12 @@ public final class lj extends LinearLayout {
         }
     }
 
-    public lj(Context context, wy7 wy7Var, wy7 wy7Var2, wy7 wy7Var3, byte b) {
+    public lj(Context context, c08 c08Var, c08 c08Var2, c08 c08Var3, byte b) {
         super(context);
         this.a = b;
-        this.c = wy7Var;
-        this.d = wy7Var2;
-        this.e = wy7Var3;
+        this.c = c08Var;
+        this.d = c08Var2;
+        this.e = c08Var3;
         this.b = false;
     }
 }

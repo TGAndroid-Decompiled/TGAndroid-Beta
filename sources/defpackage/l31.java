@@ -1,7 +1,18 @@
 package defpackage;
-public final class l31 extends n41 {
-    @Override
-    public final n41 j() {
-        return this;
-    }
+public interface l31 {
+    boolean a();
+
+    void b(float f);
+
+    void c(o41 o41Var);
+
+    boolean d();
+
+    int e(int i);
+
+    boolean f(int i);
+
+    void g(o41 o41Var);
+
+    int h(int i);
 }

@@ -5,7 +5,7 @@ import android.graphics.Matrix;
 import android.graphics.Point;
 import j$.util.concurrent.ConcurrentHashMap;
 import org.telegram.messenger.MediaController;
-public final class ee implements d8f {
+public final class ee implements ubf {
     public final byte a;
     public final ze b;
 
@@ -22,16 +22,16 @@ public final class ee implements d8f {
             case 0:
                 Bitmap bitmap = (Bitmap) obj;
                 if (bitmap != null) {
-                    y65 y65Var = new y65();
-                    zeVar.F0 = y65Var;
-                    y65Var.b(bitmap);
+                    z65 z65Var = new z65();
+                    zeVar.F0 = z65Var;
+                    z65Var.b(bitmap);
                     Matrix matrix = new Matrix();
                     Point point = nm.q;
                     matrix.setScale(point.x / bitmap.getWidth(), ((point.y + nm.m) + nm.n) / bitmap.getHeight());
                     zeVar.F0.c(matrix);
                     zeVar.G0.set(matrix);
-                    y65 y65Var2 = zeVar.F0;
-                    kn0 kn0Var = new kn0(y65Var2, y65Var2, y65Var2);
+                    z65 z65Var2 = zeVar.F0;
+                    kn0 kn0Var = new kn0(z65Var2, z65Var2, z65Var2);
                     me meVar = zeVar.b1;
                     nn0 nn0Var = new nn0(zeVar.S0);
                     nn0Var.e = new fe(zeVar);
@@ -45,12 +45,12 @@ public final class ee implements d8f {
                 return;
             case 1:
                 ConcurrentHashMap concurrentHashMap = MediaController.N1;
-                nm.h3(new vm6(zeVar, (Float) obj, (byte) 15));
+                nm.h3(new dn6(zeVar, (Float) obj, (byte) 18));
                 return;
             default:
                 String str = (String) obj;
                 if (str != null) {
-                    f7f.j(f7f.k(), str);
+                    yaf.j(yaf.k(), str);
                     return;
                 } else {
                     zeVar.r(300L);

@@ -5,32 +5,28 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class btd extends TLMethod {
-    public boolean delete_history;
-    public boolean delete_message;
+    public y4c channel;
     private int flags;
-    public int msg_id;
-    public boolean report_spam;
+    public boolean for_everyone;
+    public int max_id;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
+        return y1d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "contacts.blockFromReplies";
+        return "channels.deleteHistory";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(698914348);
-        int flag = TLObject.setFlag(this.flags, 1, this.delete_message);
+        outputSerializedData.writeInt32(-1683319225);
+        int flag = TLObject.setFlag(this.flags, 1, this.for_everyone);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.delete_history);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 4, this.report_spam);
-        this.flags = flag3;
-        outputSerializedData.writeInt32(flag3);
-        outputSerializedData.writeInt32(this.msg_id);
+        outputSerializedData.writeInt32(flag);
+        this.channel.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.max_id);
     }
 }

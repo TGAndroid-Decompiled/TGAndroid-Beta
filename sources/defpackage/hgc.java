@@ -1,14 +1,14 @@
 package defpackage;
 
 import org.telegram.tgnet.OutputSerializedData;
-public final class hgc extends agc {
+public final class hgc extends aec {
     @Override
     public final String getName() {
-        return "inputMessagesFilterPhotos";
+        return "messageActionPinMessage";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1777752804);
+        outputSerializedData.writeInt32(-1799538451);
     }
 }

@@ -1,23 +1,23 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-public final class rtb extends esb {
-    public d1c participant;
-
-    @Override
-    public final String getName() {
-        return "channelAdminLogEventActionParticipantVolume";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.participant = d1c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1048537159);
-        this.participant.serializeToStream(outputSerializedData);
+import org.telegram.tgnet.TLObject;
+public abstract class rtb extends TLObject {
+    public static rtb a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -944407322) {
+            if (i != 1113113093) {
+                if (i != 1966318984) {
+                    tLObject = null;
+                } else {
+                    tLObject = new ttb((byte) 1);
+                }
+            } else {
+                tLObject = new ttb((byte) 0);
+            }
+        } else {
+            tLObject = new TLObject();
+        }
+        return (rtb) TLObject.TLdeserialize("BotMenuButton", tLObject, inputSerializedData, i, z);
     }
 }

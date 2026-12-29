@@ -1,17 +1,19 @@
 package defpackage;
-public final class zlh implements mz7 {
-    public static final zlh a = new Object();
-
-    static {
-        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)));
+public abstract class zlh {
+    public static long a(double d) {
+        wyh.e("not a normal value", b(d));
+        int exponent = Math.getExponent(d);
+        long doubleToRawLongBits = Double.doubleToRawLongBits(d) & 4503599627370495L;
+        if (exponent == -1023) {
+            return doubleToRawLongBits << 1;
+        }
+        return doubleToRawLongBits | 4503599627370496L;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
+    public static boolean b(double d) {
+        if (Math.getExponent(d) <= 1023) {
+            return true;
         }
-        throw new ClassCastException();
+        return false;
     }
 }

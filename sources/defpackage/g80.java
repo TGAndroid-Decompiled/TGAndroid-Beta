@@ -1,23 +1,23 @@
 package defpackage;
-public final class g80 implements mz7 {
+public final class g80 implements s08 {
     public static final g80 a = new Object();
-    public static final kf4 b = kf4.c("threads");
-    public static final kf4 c = kf4.c("exception");
-    public static final kf4 d = kf4.c("appExitInfo");
-    public static final kf4 e = kf4.c("profilingManagerInfo");
-    public static final kf4 f = kf4.c("signal");
-    public static final kf4 g = kf4.c("binaries");
+    public static final lf4 b = lf4.c("threads");
+    public static final lf4 c = lf4.c("exception");
+    public static final lf4 d = lf4.c("appExitInfo");
+    public static final lf4 e = lf4.c("profilingManagerInfo");
+    public static final lf4 f = lf4.c("signal");
+    public static final lf4 g = lf4.c("binaries");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        l13 l13Var = (l13) obj;
-        nz7 nz7Var = (nz7) obj2;
-        nz7Var.a(b, ((ya0) l13Var).a);
-        ya0 ya0Var = (ya0) l13Var;
-        nz7Var.a(c, ya0Var.b);
-        nz7Var.a(d, ya0Var.c);
-        nz7Var.a(e, ya0Var.d);
-        nz7Var.a(f, ya0Var.e);
-        nz7Var.a(g, ya0Var.f);
+        m13 m13Var = (m13) obj;
+        t08 t08Var = (t08) obj2;
+        t08Var.a(b, ((ya0) m13Var).a);
+        ya0 ya0Var = (ya0) m13Var;
+        t08Var.a(c, ya0Var.b);
+        t08Var.a(d, ya0Var.c);
+        t08Var.a(e, ya0Var.d);
+        t08Var.a(f, ya0Var.e);
+        t08Var.a(g, ya0Var.f);
     }
 }

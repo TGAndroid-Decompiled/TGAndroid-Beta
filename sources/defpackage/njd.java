@@ -1,29 +1,32 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_keyboard;
-public abstract class njd {
-    public static TL_keyboard.ButtonTypeProto a(TL_keyboard.KeyboardButtonProto keyboardButtonProto, Class cls) {
-        if (keyboardButtonProto != null) {
-            TL_keyboard.ButtonTypeProto type = keyboardButtonProto.getType();
-            if (cls.isInstance(type)) {
-                return (TL_keyboard.ButtonTypeProto) cls.cast(type);
-            }
-            return null;
-        }
-        return null;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class njd extends TLObject {
+    public ArrayList<bxb> chats;
+    public ArrayList<ukc> peers;
+    public ArrayList<k2d> users;
+
+    @Override
+    public final String getName() {
+        return "phone.joinAsPeers";
     }
 
-    public static boolean b(TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-        if (!c(keyboardButtonProto, TL_keyboard.TL_inlineButtonTypeWebView.class) && !c(keyboardButtonProto, TL_keyboard.TL_buttonTypeSimpleWebView.class)) {
-            return false;
-        }
-        return true;
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.peers = Vector.deserialize(inputSerializedData, new r67((byte) 26), z);
+        this.chats = Vector.deserialize(inputSerializedData, new nfe((byte) 12), z);
+        this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
     }
 
-    public static boolean c(TL_keyboard.KeyboardButtonProto keyboardButtonProto, Class cls) {
-        if (a(keyboardButtonProto, cls) != null) {
-            return true;
-        }
-        return false;
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1343921601);
+        Vector.serialize(outputSerializedData, this.peers);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

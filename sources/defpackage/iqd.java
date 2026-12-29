@@ -5,23 +5,21 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class iqd extends TLMethod {
-    public h2c channel;
-    public p5c participant;
+    public String username;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return w9d.a(inputSerializedData, i, z);
+        return k2d.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "channels.deleteParticipantHistory";
+        return "account.updateUsername";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(913655003);
-        this.channel.serializeToStream(outputSerializedData);
-        this.participant.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(1040964988);
+        outputSerializedData.writeString(this.username);
     }
 }

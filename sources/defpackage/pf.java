@@ -12,23 +12,23 @@ public final class pf implements ToLongFunction {
     public final long applyAsLong(Object obj) {
         switch (this.a) {
             case 0:
-                return ((xa7) obj).d1();
+                return ((dc7) obj).d1();
             case 1:
                 return Long.parseLong((String) obj);
             case 2:
-                return ((wx7) obj).e;
+                return ((cz7) obj).e;
             case 3:
-                return ((wx7) obj).e;
+                return ((cz7) obj).e;
             case 4:
-                xa7 xa7Var = ((x9b) obj).b;
-                if (xa7Var == null) {
+                dc7 dc7Var = ((qbb) obj).b;
+                if (dc7Var == null) {
                     return 0L;
                 }
-                return xa7Var.k.date;
+                return dc7Var.k.date;
             case 5:
-                return ((gqf) obj).I;
+                return ((ztf) obj).I;
             default:
-                return ((gqf) obj).J;
+                return ((ztf) obj).J;
         }
     }
 }

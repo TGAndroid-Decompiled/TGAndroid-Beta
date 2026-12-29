@@ -1,7 +1,35 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-public final class dne {
-    public Bitmap a;
-    public long b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.Components.ThemeEditorView;
+import org.telegram.ui.Components.t;
+public final class dne extends AnimatorListenerAdapter {
+    public final byte a;
+    public final ThemeEditorView b;
+
+    public dne(ThemeEditorView themeEditorView, byte b) {
+        this.a = b;
+        this.b = themeEditorView;
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ThemeEditorView themeEditorView = this.b;
+        switch (b) {
+            case 0:
+                t tVar = themeEditorView.c;
+                if (tVar != null) {
+                    tVar.setBackground(null);
+                    themeEditorView.j.removeView(themeEditorView.c);
+                    return;
+                }
+                return;
+            default:
+                yle.w1(themeEditorView.o, true, false, false);
+                themeEditorView.a();
+                return;
+        }
+    }
 }

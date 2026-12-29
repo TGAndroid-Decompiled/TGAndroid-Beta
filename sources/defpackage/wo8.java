@@ -1,785 +1,740 @@
 package defpackage;
 
 import android.graphics.Bitmap;
-import android.os.Bundle;
-import android.os.Parcelable;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
 import java.util.ArrayList;
-import java.util.Arrays;
 public final class wo8 {
-    public static final wo8 H;
-    public static final String I;
-    public static final String J;
-    public static final String K;
-    public static final String L;
-    public static final String M;
-    public static final String N;
-    public static final String O;
-    public static final String P;
-    public static final String Q;
-    public static final String R;
-    public static final String S;
-    public static final String T;
-    public static final String U;
-    public static final String V;
-    public static final String W;
-    public static final String X;
-    public static final String Y;
-    public static final String Z;
-    public static final String a0;
-    public static final String b0;
-    public static final String c0;
-    public static final String d0;
-    public static final String e0;
-    public static final String f0;
-    public static final String g0;
-    public static final String h0;
-    public static final String i0;
-    public static final String j0;
-    public static final String k0;
-    public static final String l0;
-    public static final String m0;
-    public static final String n0;
-    public static final String o0;
-    public final int A;
-    public final vz6 B;
-    public final long C;
-    public final long D;
-    public final long E;
-    public final ixe F;
-    public final fxe G;
-    public final n94 a;
-    public final int b;
-    public final jia c;
-    public final oo8 d;
-    public final oo8 e;
-    public final int f;
-    public final zn8 g;
-    public final int h;
-    public final boolean i;
-    public final cne j;
-    public final int k;
-    public final edf l;
-    public final vz6 m;
-    public final float n;
-    public final float o;
-    public final int p;
-    public final n10 q;
-    public final k63 r;
-    public final hi3 s;
-    public final int t;
-    public final boolean u;
-    public final boolean v;
-    public final int w;
-    public final boolean x;
-    public final boolean y;
-    public final int z;
+    public static Paint B;
+    public static final RectF C = new RectF();
+    public int A;
+    public final TextPaint a;
+    public final TextPaint b;
+    public final TextPaint c;
+    public final TextPaint d;
+    public final TextPaint e;
+    public final Paint f;
+    public final Paint g;
+    public final Paint h;
+    public final Paint i;
+    private final Path j;
+    public final Matrix k;
+    public final RectF l;
+    public final RectF m;
+    public final Rect n;
+    public final ArrayList o;
+    public final ArrayList p;
+    public final RectF q;
+    public final RectF r;
+    public final RectF s;
+    public vo8 t;
+    public boolean u;
+    public float v;
+    public float w;
+    public to8 x;
+    public BitmapShader y;
+    public int z;
 
-    static {
-        jia jiaVar = jia.l;
-        oo8 oo8Var = jia.k;
-        zn8 zn8Var = zn8.d;
-        edf edfVar = edf.d;
-        yme ymeVar = cne.a;
-        vz6 vz6Var = vz6.M;
-        H = new wo8(null, 0, jiaVar, oo8Var, oo8Var, 0, zn8Var, 0, false, edfVar, ymeVar, 0, vz6Var, 1.0f, 1.0f, n10.i, 0, k63.d, hi3.c, 0, false, false, 1, 0, 1, false, false, vz6Var, 5000L, 15000L, 3000L, ixe.b, fxe.J);
-        String str = t7f.a;
-        I = "1";
-        J = "2";
-        K = "3";
-        L = "4";
-        M = "5";
-        N = "6";
-        O = "7";
-        P = "x";
-        Q = "8";
-        R = "9";
-        S = "a";
-        T = "b";
-        U = "c";
-        V = "d";
-        W = "e";
-        X = "f";
-        Y = "g";
-        Z = "h";
-        a0 = "i";
-        b0 = "j";
-        c0 = "k";
-        d0 = "l";
-        e0 = "m";
-        f0 = "n";
-        g0 = "o";
-        h0 = "p";
-        i0 = "q";
-        j0 = "r";
-        k0 = "s";
-        l0 = "t";
-        m0 = "u";
-        n0 = "v";
-        o0 = "y";
+    public wo8() {
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        TextPaint textPaint2 = new TextPaint(1);
+        this.b = textPaint2;
+        TextPaint textPaint3 = new TextPaint(1);
+        this.c = textPaint3;
+        TextPaint textPaint4 = new TextPaint(1);
+        this.d = textPaint4;
+        TextPaint textPaint5 = new TextPaint(1);
+        this.e = textPaint5;
+        this.f = new Paint(3);
+        Paint paint = new Paint();
+        this.g = paint;
+        this.h = new Paint(1);
+        Paint paint2 = new Paint(1);
+        this.i = paint2;
+        this.j = new Path();
+        this.k = new Matrix();
+        this.l = new RectF();
+        this.m = new RectF();
+        this.n = new Rect();
+        this.o = new ArrayList();
+        this.p = new ArrayList();
+        this.q = new RectF();
+        this.r = new RectF();
+        this.s = new RectF();
+        textPaint.setTextSize(nm.M(10.5f));
+        textPaint.setTypeface(nm.o());
+        textPaint2.setTextSize(nm.M(15.0f));
+        textPaint3.setTextSize(nm.M(22.0f));
+        textPaint4.setTextSize(nm.M(16.0f));
+        textPaint4.setTypeface(nm.o());
+        textPaint5.setTextSize(nm.M(12.0f));
+        textPaint5.setColor(-16777216);
+        paint.setFilterBitmap(false);
+        paint2.setStyle(Paint.Style.STROKE);
+        paint2.setStrokeWidth(nm.M(2.0f));
+        paint2.setStrokeCap(Paint.Cap.ROUND);
+        paint2.setStrokeJoin(Paint.Join.ROUND);
     }
 
-    public wo8(n94 n94Var, int i, jia jiaVar, oo8 oo8Var, oo8 oo8Var2, int i2, zn8 zn8Var, int i3, boolean z, edf edfVar, cne cneVar, int i4, vz6 vz6Var, float f, float f2, n10 n10Var, int i5, k63 k63Var, hi3 hi3Var, int i6, boolean z2, boolean z3, int i7, int i8, int i9, boolean z4, boolean z5, vz6 vz6Var2, long j, long j2, long j3, ixe ixeVar, fxe fxeVar) {
-        this.a = n94Var;
-        this.b = i;
-        this.c = jiaVar;
-        this.d = oo8Var;
-        this.e = oo8Var2;
-        this.f = i2;
-        this.g = zn8Var;
-        this.h = i3;
-        this.i = z;
-        this.l = edfVar;
-        this.j = cneVar;
-        this.k = i4;
-        this.m = vz6Var;
-        this.n = f;
-        this.o = f2;
-        this.p = i5;
-        this.q = n10Var;
-        this.r = k63Var;
-        this.s = hi3Var;
-        this.t = i6;
-        this.u = z2;
-        this.v = z3;
-        this.w = i7;
-        this.z = i8;
-        this.A = i9;
-        this.x = z4;
-        this.y = z5;
-        this.B = vz6Var2;
-        this.C = j;
-        this.D = j2;
-        this.E = j3;
-        this.F = ixeVar;
-        this.G = fxeVar;
+    public static void c(Canvas canvas, float f, float f2, float f3, float f4, float f5) {
+        RectF rectF = C;
+        rectF.set(f, f2, f3 + f, f4 + f2);
+        canvas.drawRoundRect(rectF, f5, f5, B);
     }
 
-    public final wo8 a(ixe ixeVar) {
-        boolean z;
-        cne cneVar = this.j;
-        boolean p = cneVar.p();
-        jia jiaVar = this.c;
-        if (!p && jiaVar.a.b >= cneVar.o()) {
-            z = false;
-        } else {
-            z = true;
+    public final void a(Bitmap bitmap, float f, float f2, float f3, float f4) {
+        uo8 uo8Var = new uo8();
+        uo8Var.a = bitmap;
+        uo8Var.b.set(f, f2, f3 + f, f4 + f2);
+        this.p.add(uo8Var);
+    }
+
+    public final vo8 b(CharSequence charSequence, TextPaint textPaint, int i, float f, float f2, Layout.Alignment alignment, boolean z) {
+        int i2;
+        if (!TextUtils.isEmpty(charSequence) && i > 0) {
+            CharSequence ellipsize = TextUtils.ellipsize(charSequence.toString().replace('\n', ' '), textPaint, i, TextUtils.TruncateAt.END);
+            if (z) {
+                i2 = Math.min(i, (int) Math.ceil(textPaint.measureText(ellipsize, 0, ellipsize.length())));
+            } else {
+                i2 = i;
+            }
+            ?? obj = new Object();
+            obj.a = new StaticLayout(ellipsize, textPaint, Math.max(1, i2), alignment, 1.0f, 0.0f, false);
+            obj.b = f;
+            obj.c = f2;
+            this.o.add(obj);
+            return obj;
         }
-        evh.q(z);
-        return new wo8(this.a, this.b, jiaVar, this.d, this.e, this.f, this.g, this.h, this.i, this.l, cneVar, this.k, this.m, this.n, this.o, this.q, this.p, this.r, this.s, this.t, this.u, this.v, this.w, this.z, this.A, this.x, this.y, this.B, this.C, this.D, this.E, ixeVar, this.G);
+        return null;
     }
 
-    public final wo8 b(int i, int i2, boolean z) {
+    public final void d(float f, float f2, float f3, Canvas canvas, RectF rectF) {
+        if (this.x == null) {
+            return;
+        }
+        int i = (int) (255.0f * f3);
+        canvas.save();
+        canvas.translate(f, f2);
+        float f4 = rectF.left - f;
+        float f5 = rectF.top - f2;
+        float f6 = rectF.right - f;
+        float f7 = rectF.bottom - f2;
+        RectF rectF2 = this.l;
+        rectF2.set(f4, f5, f6, f7);
+        int i2 = this.x.b;
+        Paint paint = this.h;
+        paint.setColor(i2);
+        paint.setAlpha(i);
+        canvas.drawRect(rectF2, paint);
+        BitmapShader bitmapShader = this.y;
+        Paint paint2 = this.f;
+        if (bitmapShader != null) {
+            Bitmap bitmap = this.x.n;
+            float max = Math.max(rectF2.width() / bitmap.getWidth(), rectF2.height() / bitmap.getHeight());
+            Matrix matrix = this.k;
+            matrix.setScale(max, max);
+            matrix.postTranslate(((rectF2.width() - (bitmap.getWidth() * max)) / 2.0f) + rectF2.left, ((rectF2.height() - (bitmap.getHeight() * max)) / 2.0f) + rectF2.top);
+            this.y.setLocalMatrix(matrix);
+            paint2.setShader(this.y);
+            paint2.setAlpha(i);
+            canvas.drawRect(rectF2, paint2);
+            paint2.setShader(null);
+        }
+        RectF rectF3 = this.s;
+        int i3 = 0;
+        if (!rectF3.isEmpty()) {
+            float f8 = rectF2.left;
+            float f9 = rectF3.top;
+            float f10 = rectF2.right;
+            float f11 = rectF3.bottom;
+            RectF rectF4 = this.m;
+            rectF4.set(f8, f9, f10, f11);
+            int width = this.x.l.getWidth();
+            int height = this.x.l.getHeight();
+            Rect rect = this.n;
+            rect.set(0, 0, width, height);
+            int min = (int) Math.min(rect.height(), rect.width() * (rectF4.height() / rectF4.width()));
+            int height2 = (rect.height() - min) / 2;
+            rect.top = height2;
+            rect.bottom = height2 + min;
+            paint2.setAlpha(i);
+            canvas.drawBitmap(this.x.l, rect, rectF4, paint2);
+        }
+        paint2.setAlpha(i);
+        int i4 = 0;
+        while (true) {
+            ArrayList arrayList = this.p;
+            if (i4 >= arrayList.size()) {
+                break;
+            }
+            uo8 uo8Var = (uo8) arrayList.get(i4);
+            canvas.drawBitmap(uo8Var.a, (Rect) null, uo8Var.b, paint2);
+            i4++;
+        }
+        int i5 = this.x.d;
+        TextPaint textPaint = this.a;
+        textPaint.setColor(i5);
+        int i6 = this.x.c;
+        TextPaint textPaint2 = this.b;
+        textPaint2.setColor(i6);
+        int i7 = this.x.c;
+        TextPaint textPaint3 = this.c;
+        textPaint3.setColor(i7);
+        int i8 = this.x.c;
+        TextPaint textPaint4 = this.d;
+        textPaint4.setColor(i8);
+        textPaint.setAlpha((int) (textPaint.getAlpha() * f3));
+        textPaint2.setAlpha(i);
+        textPaint3.setAlpha(i);
+        textPaint4.setAlpha(i);
+        while (true) {
+            ArrayList arrayList2 = this.o;
+            if (i3 >= arrayList2.size()) {
+                break;
+            }
+            vo8 vo8Var = (vo8) arrayList2.get(i3);
+            canvas.save();
+            canvas.translate(vo8Var.b, vo8Var.c);
+            vo8Var.a.draw(canvas);
+            canvas.restore();
+            i3++;
+        }
+        if (this.u) {
+            int i9 = this.x.c;
+            Paint paint3 = this.i;
+            paint3.setColor(i9);
+            paint3.setAlpha(i);
+            float M = nm.M(12.0f);
+            this.j.rewind();
+            this.j.moveTo(this.v - M, this.w);
+            this.j.lineTo(this.v + M, this.w);
+            this.j.moveTo((this.v + M) - nm.M(6.0f), this.w - nm.M(6.0f));
+            this.j.lineTo(this.v + M, this.w);
+            this.j.lineTo((this.v + M) - nm.M(6.0f), this.w + nm.M(6.0f));
+            canvas.drawPath(this.j, paint3);
+        }
+        RectF rectF5 = this.q;
+        if (!rectF5.isEmpty()) {
+            paint.setColor(-1);
+            paint.setAlpha(i);
+            canvas.drawRoundRect(rectF5, nm.M(6.0f), nm.M(6.0f), paint);
+            Paint paint4 = this.g;
+            paint4.setAlpha(i);
+            canvas.drawBitmap(this.x.q, (Rect) null, this.r, paint4);
+            if (this.t != null) {
+                this.e.setAlpha(i);
+                canvas.save();
+                vo8 vo8Var2 = this.t;
+                canvas.translate(vo8Var2.b, vo8Var2.c);
+                this.t.a.draw(canvas);
+                canvas.restore();
+            }
+        }
+        canvas.restore();
+    }
+
+    public final float e(so8[] so8VarArr, float f, int i, int i2, float f2, float f3) {
+        TextPaint textPaint;
+        int i3;
+        TextPaint textPaint2;
+        Layout.Alignment alignment;
+        float f4;
+        float f5;
+        wo8 wo8Var = this;
+        int min = Math.min(so8VarArr.length, 4);
+        if (min == 0) {
+            return f;
+        }
+        int M = nm.M(10.0f);
+        float[] fArr = new float[min];
+        int i4 = 0;
+        int i5 = 0;
+        float f6 = 0.0f;
+        while (true) {
+            textPaint = wo8Var.b;
+            i3 = i4;
+            textPaint2 = wo8Var.a;
+            if (i5 >= min) {
+                break;
+            }
+            so8 so8Var = so8VarArr[i5];
+            String str = (String) so8Var.b;
+            if (str != null) {
+                f4 = textPaint2.measureText(str);
+            } else {
+                f4 = 0.0f;
+            }
+            String str2 = (String) so8Var.c;
+            if (str2 != null) {
+                f5 = textPaint.measureText(str2);
+            } else {
+                f5 = 0.0f;
+            }
+            float ceil = (float) Math.ceil(Math.max(f4, f5));
+            fArr[i5] = ceil;
+            f6 += ceil;
+            i5++;
+            i4 = i3;
+        }
+        int i6 = min - 1;
+        float f7 = i2 - (M * i6);
+        float f8 = M;
+        byte b = 1;
+        if (f6 > f7) {
+            float f9 = f7 / f6;
+            for (int i7 = i3; i7 < min; i7++) {
+                fArr[i7] = (float) Math.floor(fArr[i7] * f9);
+            }
+        } else if (min > 1) {
+            f8 += (f7 - f6) / i6;
+        }
+        float f10 = f8;
+        float f11 = i;
+        int i8 = i3;
+        while (i8 < min) {
+            so8 so8Var2 = so8VarArr[i8];
+            int i9 = (int) fArr[i8];
+            if (min == b) {
+                i9 = i2;
+            }
+            byte b2 = so8Var2.a;
+            if (b2 == b) {
+                alignment = Layout.Alignment.ALIGN_NORMAL;
+            } else if (b2 == 3) {
+                alignment = Layout.Alignment.ALIGN_OPPOSITE;
+            } else if (b2 == 2) {
+                alignment = Layout.Alignment.ALIGN_CENTER;
+            } else if (min > b && i8 == i6) {
+                alignment = Layout.Alignment.ALIGN_OPPOSITE;
+            } else if (min > 2 && i8 > 0) {
+                alignment = Layout.Alignment.ALIGN_CENTER;
+            } else {
+                alignment = Layout.Alignment.ALIGN_NORMAL;
+            }
+            Layout.Alignment alignment2 = alignment;
+            wo8Var.b((String) so8Var2.b, textPaint2, i9, f11, f, alignment2, false);
+            b((String) so8Var2.c, textPaint, i9, f11, f + f2, alignment2, false);
+            f11 += fArr[i8] + f10;
+            i8++;
+            wo8Var = this;
+            textPaint2 = textPaint2;
+            b = 1;
+        }
+        return f + f2 + f3 + nm.M(12.0f);
+    }
+
+    public final int f(to8 to8Var, int i) {
+        BitmapShader bitmapShader;
+        Bitmap bitmap;
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        float f5;
+        float f6;
+        float f7;
+        float f8;
+        float max;
+        float f9;
+        float f10;
+        float f11;
+        boolean z;
         boolean z2;
-        boolean z3 = false;
-        int i3 = this.A;
-        if (i3 == 3 && z && i2 == 0) {
+        float f12;
+        int i2;
+        int i3;
+        int i4;
+        wo8 wo8Var;
+        float f13;
+        float f14;
+        Bitmap bitmap2;
+        float f15;
+        float M;
+        Bitmap bitmap3;
+        float f16;
+        float M2;
+        float min;
+        float f17;
+        float f18;
+        float f19;
+        boolean z3;
+        float measureText;
+        int i5;
+        float f20;
+        float f21;
+        float f22;
+        float f23;
+        int i6;
+        if (this.x == to8Var && this.z == i) {
+            return this.A;
+        }
+        this.x = to8Var;
+        this.z = i;
+        if (to8Var.n != null) {
+            Bitmap bitmap4 = to8Var.n;
+            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+            bitmapShader = new BitmapShader(bitmap4, tileMode, tileMode);
+        } else {
+            bitmapShader = null;
+        }
+        this.y = bitmapShader;
+        ArrayList arrayList = this.o;
+        arrayList.clear();
+        this.p.clear();
+        this.t = null;
+        this.u = false;
+        RectF rectF = this.s;
+        rectF.setEmpty();
+        RectF rectF2 = this.q;
+        rectF2.setEmpty();
+        int M3 = nm.M(12.0f);
+        int i7 = this.z;
+        int i8 = i7 - (M3 << 1);
+        float f24 = M3;
+        float f25 = i7 - M3;
+        TextPaint textPaint = this.a;
+        Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
+        float f26 = fontMetrics.descent - fontMetrics.ascent;
+        TextPaint textPaint2 = this.b;
+        Paint.FontMetrics fontMetrics2 = textPaint2.getFontMetrics();
+        float f27 = fontMetrics2.descent - fontMetrics2.ascent;
+        so8[] so8VarArr = this.x.f;
+        float M4 = nm.M(28.0f);
+        if (this.x.k != null) {
+            f = 12.0f;
+            float width = bitmap.getWidth() / this.x.k.getHeight();
+            f4 = M4 * width;
+            f2 = 0.0f;
+            float f28 = i8 * 0.5f;
+            if (f4 > f28) {
+                f4 = f28;
+                f3 = f28 / width;
+            } else {
+                f3 = M4;
+            }
+        } else {
+            f = 12.0f;
+            f2 = 0.0f;
+            f3 = 0.0f;
+            f4 = 0.0f;
+        }
+        String str = this.x.e;
+        TextPaint textPaint3 = this.d;
+        if (str != null) {
+            if (f4 > f2) {
+                f5 = f25;
+                i6 = nm.M(8.0f);
+            } else {
+                f5 = f25;
+                i6 = 0;
+            }
+            f6 = textPaint3.measureText(this.x.e) + i6;
+        } else {
+            f5 = f25;
+            f6 = f2;
+        }
+        float f29 = f6 + f4;
+        TextPaint textPaint4 = textPaint3;
+        int min2 = Math.min(2, so8VarArr.length);
+        if (min2 == 0) {
+            f7 = f24;
+            f8 = M4;
+            max = f2;
+        } else {
+            float f30 = i8;
+            f7 = f24;
+            f8 = M4;
+            max = Math.max(f30 / 4.0f, ((f30 - Math.min(f29, f30 * 0.5f)) - (nm.M(f) * min2)) / min2);
+        }
+        int length = so8VarArr.length - 1;
+        float f31 = f2;
+        while (length >= 0 && length >= so8VarArr.length - 2) {
+            so8 so8Var = so8VarArr[length];
+            int i9 = (int) max;
+            float f32 = max;
+            String str2 = (String) so8Var.b;
+            if (str2 != null) {
+                f22 = textPaint.measureText(str2);
+            } else {
+                f22 = f2;
+            }
+            int i10 = length;
+            String str3 = (String) so8Var.c;
+            if (str3 != null) {
+                f23 = textPaint2.measureText(str3);
+            } else {
+                f23 = f2;
+            }
+            float max2 = Math.max(f22, f23);
+            float f33 = i9;
+            TextPaint textPaint5 = textPaint;
+            TextPaint textPaint6 = textPaint2;
+            float min3 = Math.min(f33, (float) Math.ceil(max2));
+            float f34 = f5 - min3;
+            int i11 = (int) min3;
+            float f35 = f31;
+            Layout.Alignment alignment = Layout.Alignment.ALIGN_OPPOSITE;
+            so8[] so8VarArr2 = so8VarArr;
+            float f36 = f7;
+            b((String) so8Var.b, textPaint5, i11, f34, f36, alignment, false);
+            b((String) so8Var.c, textPaint6, i11, f34, f36 + f26, alignment, false);
+            f31 = Math.max(f35, f26 + f27);
+            f5 = f34 - nm.M(f);
+            length = i10 - 1;
+            textPaint2 = textPaint6;
+            f4 = f4;
+            so8VarArr = so8VarArr2;
+            M3 = M3;
+            max = f32;
+            textPaint4 = textPaint4;
+            f3 = f3;
+            f7 = f36;
+            textPaint = textPaint5;
+        }
+        TextPaint textPaint7 = textPaint;
+        float f37 = f3;
+        TextPaint textPaint8 = textPaint4;
+        float f38 = f7;
+        float f39 = f31;
+        float f40 = f4;
+        int i12 = M3;
+        float f41 = f8;
+        if (this.x.k != null) {
+            float f42 = f40 / f37;
+            float max3 = Math.max(nm.M(40.0f), f5 - f38);
+            if (f40 > max3) {
+                f21 = max3 / f42;
+                f20 = max3;
+            } else {
+                f20 = f40;
+                f21 = f37;
+            }
+            a(this.x.k, f38, ((Math.max(f39, f41) - f21) / 2.0f) + f38, f20, f21);
+            f9 = f38;
+            f11 = f20 + nm.M(8.0f) + f9;
+            f10 = Math.max(f39, f21);
+        } else {
+            f9 = f38;
+            f10 = f39;
+            f11 = f9;
+        }
+        if (this.x.e != null) {
+            Paint.FontMetrics fontMetrics3 = textPaint8.getFontMetrics();
+            float f43 = fontMetrics3.descent - fontMetrics3.ascent;
+            float max4 = Math.max(f10, f43);
+            b(this.x.e, textPaint8, (int) (f5 - f11), f11, oq1.x(max4, f43, 2.0f, f9), Layout.Alignment.ALIGN_NORMAL, true);
+            f10 = max4;
+        }
+        float M5 = f10 + nm.M(f) + f9;
+        to8 to8Var2 = this.x;
+        so8[] so8VarArr3 = to8Var2.g;
+        if (to8Var2.l != null && ((i5 = to8Var2.a) == 2 || i5 == 3 || i5 == 4)) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (!z && to8Var2.a == 1 && so8VarArr3.length >= 2) {
             z2 = true;
         } else {
             z2 = false;
         }
-        cne cneVar = this.j;
-        boolean p = cneVar.p();
-        jia jiaVar = this.c;
-        if (p || jiaVar.a.b < cneVar.o()) {
-            z3 = true;
-        }
-        evh.q(z3);
-        return new wo8(this.a, this.b, jiaVar, this.d, this.e, this.f, this.g, this.h, this.i, this.l, cneVar, this.k, this.m, this.n, this.o, this.q, this.p, this.r, this.s, this.t, this.u, z, i, i2, i3, z2, this.y, this.B, this.C, this.D, this.E, this.F, this.G);
-    }
-
-    public final wo8 c(cne cneVar, jia jiaVar, int i) {
-        boolean z;
-        if (!cneVar.p() && jiaVar.a.b >= cneVar.o()) {
-            z = false;
-        } else {
-            z = true;
-        }
-        evh.q(z);
-        return new wo8(this.a, this.b, jiaVar, this.d, this.e, this.f, this.g, this.h, this.i, this.l, cneVar, i, this.m, this.n, this.o, this.q, this.p, this.r, this.s, this.t, this.u, this.v, this.w, this.z, this.A, this.x, this.y, this.B, this.C, this.D, this.E, this.F, this.G);
-    }
-
-    public final wo8 d(fxe fxeVar) {
-        boolean z;
-        cne cneVar = this.j;
-        boolean p = cneVar.p();
-        jia jiaVar = this.c;
-        if (!p && jiaVar.a.b >= cneVar.o()) {
-            z = false;
-        } else {
-            z = true;
-        }
-        evh.q(z);
-        return new wo8(this.a, this.b, jiaVar, this.d, this.e, this.f, this.g, this.h, this.i, this.l, cneVar, this.k, this.m, this.n, this.o, this.q, this.p, this.r, this.s, this.t, this.u, this.v, this.w, this.z, this.A, this.x, this.y, this.B, this.C, this.D, this.E, this.F, fxeVar);
-    }
-
-    public final wo8 e(lo8 lo8Var, boolean z, boolean z2) {
-        vz6 vz6Var;
-        float f;
-        float f2;
-        n10 n10Var;
-        k63 k63Var;
-        int i;
-        boolean z3;
-        vz6 vz6Var2;
-        ixe ixeVar;
-        int i2;
-        boolean a = lo8Var.a(16);
-        boolean a2 = lo8Var.a(17);
-        jia jiaVar = this.c;
-        jia a3 = jiaVar.a(a, a2);
-        oo8 b = this.d.b(a, a2);
-        oo8 b2 = this.e.b(a, a2);
-        boolean z4 = true;
-        cne cneVar = this.j;
-        if (!a2 && a && !cneVar.p()) {
-            int i3 = jiaVar.a.b;
-            if (cneVar.o() != 1) {
-                bne m = cneVar.m(i3, new bne(), 0L);
-                bv5 p = dv5.p();
-                int i4 = m.m;
-                while (true) {
-                    i2 = m.n;
-                    if (i4 > i2) {
-                        break;
-                    }
-                    zme f3 = cneVar.f(i4, new zme(), true);
-                    f3.c = 0;
-                    p.c(f3);
-                    i4++;
-                }
-                m.n = i2 - m.m;
-                m.m = 0;
-                cneVar = new ane(dv5.u(m), p.g(), new int[]{0});
-            }
-        } else if (z || !a2) {
-            cneVar = cne.a;
-        }
-        cne cneVar2 = cneVar;
-        if (!lo8Var.a(18)) {
-            vz6Var = vz6.M;
-        } else {
-            vz6Var = this.m;
-        }
-        vz6 vz6Var3 = vz6Var;
-        if (!lo8Var.a(22)) {
-            f = 1.0f;
-            f2 = 1.0f;
-        } else {
-            f = this.n;
-            f2 = this.o;
-        }
-        if (!lo8Var.a(21)) {
-            n10Var = n10.i;
-        } else {
-            n10Var = this.q;
-        }
-        n10 n10Var2 = n10Var;
-        if (!lo8Var.a(28)) {
-            k63Var = k63.d;
-        } else {
-            k63Var = this.r;
-        }
-        k63 k63Var2 = k63Var;
-        if (!lo8Var.a(23)) {
-            i = 0;
-            z3 = false;
-        } else {
-            i = this.t;
-            z3 = this.u;
-        }
-        if (!lo8Var.a(18)) {
-            vz6Var2 = vz6.M;
-        } else {
-            vz6Var2 = this.B;
-        }
-        vz6 vz6Var4 = vz6Var2;
-        if (!z2 && lo8Var.a(30)) {
-            ixeVar = this.F;
-        } else {
-            ixeVar = ixe.b;
-        }
-        ixe ixeVar2 = ixeVar;
-        if (!cneVar2.p() && a3.a.b >= cneVar2.o()) {
-            z4 = false;
-        }
-        evh.q(z4);
-        return new wo8(this.a, this.b, a3, b, b2, this.f, this.g, this.h, this.i, this.l, cneVar2, this.k, vz6Var3, f, f2, n10Var2, this.p, k63Var2, this.s, i, z3, this.v, this.w, this.z, this.A, this.x, this.y, vz6Var4, this.C, this.D, this.E, ixeVar2, this.G);
-    }
-
-    public final Bundle f(int i) {
-        Bundle bundle;
-        long j;
-        long j2;
-        long j3;
-        int i2;
-        boolean z;
-        Bundle bundle2;
-        ArrayList arrayList;
-        int i3;
-        zme zmeVar;
-        int i4;
-        ea[] eaVarArr;
-        Bundle b;
-        Bundle bundle3 = new Bundle();
-        n94 n94Var = this.a;
-        if (n94Var != null) {
-            Bundle bundle4 = new Bundle();
-            bundle4.putInt(n94.w, n94Var.a);
-            bundle4.putLong(n94.x, n94Var.b);
-            bundle4.putString(n94.y, n94Var.getMessage());
-            bundle4.putBundle(n94.J, n94Var.c);
-            Throwable cause = n94Var.getCause();
-            if (cause != null) {
-                bundle4.putString(n94.H, cause.getClass().getName());
-                bundle4.putString(n94.I, cause.getMessage());
-            }
-            bundle3.putBundle(a0, bundle4);
-        }
-        int i5 = this.b;
-        if (i5 != 0) {
-            bundle3.putInt(c0, i5);
-        }
-        jia jiaVar = this.c;
-        if (i < 3 || !jiaVar.equals(jia.l)) {
-            bundle3.putBundle(b0, jiaVar.b(i));
-        }
-        oo8 oo8Var = this.d;
-        if (i < 3 || !jia.k.a(oo8Var)) {
-            bundle3.putBundle(d0, oo8Var.c(i));
-        }
-        oo8 oo8Var2 = this.e;
-        if (i < 3 || !jia.k.a(oo8Var2)) {
-            bundle3.putBundle(e0, oo8Var2.c(i));
-        }
-        int i6 = this.f;
-        if (i6 != 0) {
-            bundle3.putInt(f0, i6);
-        }
-        zn8 zn8Var = zn8.d;
-        zn8 zn8Var2 = this.g;
-        if (!zn8Var2.equals(zn8Var)) {
-            Bundle bundle5 = new Bundle();
-            bundle5.putFloat(zn8.e, zn8Var2.a);
-            bundle5.putFloat(zn8.f, zn8Var2.b);
-            bundle3.putBundle(I, bundle5);
-        }
-        int i7 = this.h;
-        if (i7 != 0) {
-            bundle3.putInt(J, i7);
-        }
-        boolean z2 = this.i;
         if (z2) {
-            bundle3.putBoolean(K, z2);
+            f12 = (i8 - nm.M(48.0f)) / 2.0f;
+        } else {
+            f12 = i8;
         }
-        yme ymeVar = cne.a;
-        cne cneVar = this.j;
-        boolean z3 = false;
-        long j4 = 0;
-        boolean z4 = true;
-        if (!cneVar.equals(ymeVar)) {
-            ArrayList arrayList2 = new ArrayList();
-            int o = cneVar.o();
-            bne bneVar = new bne();
-            int i8 = 0;
-            while (i8 < o) {
-                bne m = cneVar.m(i8, bneVar, 0L);
-                m.getClass();
-                Bundle bundle6 = new Bundle();
-                if (!nz6.g.equals(m.b)) {
-                    bundle6.putBundle(bne.r, m.b.b(i, z3));
+        if (!z && !z2 && this.x.m != null) {
+            f12 -= nm.M(74.0f);
+        }
+        if (z2) {
+            i2 = 2;
+        } else {
+            i2 = 1;
+        }
+        float M6 = nm.M(22.0f);
+        float M7 = nm.M(15.0f);
+        float f44 = f12;
+        TextPaint textPaint9 = this.c;
+        textPaint9.setTextSize(M6);
+        int i13 = 0;
+        boolean z4 = z2;
+        while (i13 < Math.min(i2, so8VarArr3.length)) {
+            String str4 = (String) so8VarArr3[i13].c;
+            if (str4 != null) {
+                if (textPaint9.measureText(str4) > f44) {
+                    z3 = z;
+                    M6 = Math.min(M6, Math.max(M7, (float) Math.floor((M6 * f44) / measureText)));
+                    i13++;
+                    z = z3;
                 }
-                long j5 = m.d;
-                if (j5 != -9223372036854775807L) {
-                    bundle6.putLong(bne.s, j5);
-                }
-                long j6 = m.e;
-                if (j6 != -9223372036854775807L) {
-                    bundle6.putLong(bne.t, j6);
-                }
-                long j7 = m.f;
-                if (j7 != -9223372036854775807L) {
-                    bundle6.putLong(bne.u, j7);
-                }
-                boolean z5 = m.g;
-                if (z5) {
-                    bundle6.putBoolean(bne.v, z5);
-                }
-                boolean z6 = m.h;
-                if (z6) {
-                    bundle6.putBoolean(bne.w, z6);
-                }
-                hz6 hz6Var = m.i;
-                if (hz6Var != null) {
-                    bundle6.putBundle(bne.x, hz6Var.b());
-                }
-                boolean z7 = m.j;
-                if (z7) {
-                    bundle6.putBoolean(bne.y, z7);
-                }
-                long j8 = m.k;
-                if (j8 != 0) {
-                    bundle6.putLong(bne.z, j8);
-                }
-                long j9 = m.l;
-                if (j9 != -9223372036854775807L) {
-                    bundle6.putLong(bne.A, j9);
-                }
-                int i9 = m.m;
-                if (i9 != 0) {
-                    bundle6.putInt(bne.B, i9);
-                }
-                int i10 = m.n;
-                if (i10 != 0) {
-                    bundle6.putInt(bne.C, i10);
-                }
-                long j10 = m.o;
-                if (j10 != 0) {
-                    bundle6.putLong(bne.D, j10);
-                }
-                Object obj = m.a;
-                if (obj instanceof String) {
-                    bundle6.putString(bne.E, (String) obj);
-                }
-                arrayList2.add(bundle6);
-                i8++;
-                z3 = false;
             }
-            ArrayList arrayList3 = new ArrayList();
-            int h = cneVar.h();
-            zme zmeVar2 = new zme();
-            int i11 = 0;
-            while (i11 < h) {
-                zme f = cneVar.f(i11, zmeVar2, z4);
-                f.getClass();
-                Bundle bundle7 = new Bundle();
-                int i12 = f.c;
-                if (i12 != 0) {
-                    bundle7.putInt(zme.g, i12);
-                }
-                long j11 = j4;
-                long j12 = f.d;
-                if (j12 != -9223372036854775807L) {
-                    bundle7.putLong(zme.h, j12);
-                }
-                long j13 = f.e;
-                if (j13 != j11) {
-                    bundle7.putLong(zme.i, j13);
-                }
-                boolean z8 = f.f;
-                if (z8) {
-                    bundle7.putBoolean(zme.j, z8);
-                }
-                fa faVar = fa.c;
-                if (!faVar.equals(faVar)) {
-                    String str = zme.k;
-                    Bundle bundle8 = new Bundle();
-                    ArrayList<? extends Parcelable> arrayList4 = new ArrayList<>();
-                    da[] daVarArr = faVar.b;
-                    i3 = h;
-                    int length = daVarArr.length;
-                    int i13 = 0;
-                    while (i13 < length) {
-                        int i14 = i13;
-                        da daVar = daVarArr[i14];
-                        daVar.getClass();
-                        int i15 = length;
-                        Bundle bundle9 = new Bundle();
-                        zme zmeVar3 = zmeVar2;
-                        Bundle bundle10 = bundle3;
-                        ArrayList arrayList5 = arrayList2;
-                        bundle9.putLong(da.h, j11);
-                        bundle9.putInt(da.i, daVar.a);
-                        bundle9.putInt(da.o, -1);
-                        bundle9.putParcelableArrayList(da.j, new ArrayList<>(Arrays.asList(daVar.b)));
-                        String str2 = da.p;
-                        ArrayList<? extends Parcelable> arrayList6 = new ArrayList<>();
-                        nz6[] nz6VarArr = daVar.c;
-                        int i16 = i11;
-                        int length2 = nz6VarArr.length;
-                        int i17 = 0;
-                        while (i17 < length2) {
-                            nz6 nz6Var = nz6VarArr[i17];
-                            int i18 = i17;
-                            if (nz6Var == null) {
-                                b = null;
-                            } else {
-                                b = nz6Var.b(i, true);
-                            }
-                            arrayList6.add(b);
-                            i17 = i18 + 1;
-                        }
-                        bundle9.putParcelableArrayList(str2, arrayList6);
-                        bundle9.putIntArray(da.k, daVar.d);
-                        bundle9.putLongArray(da.l, daVar.e);
-                        bundle9.putLong(da.m, 0L);
-                        bundle9.putBoolean(da.n, false);
-                        bundle9.putStringArrayList(da.q, new ArrayList<>(Arrays.asList(daVar.f)));
-                        String str3 = da.s;
-                        ArrayList<? extends Parcelable> arrayList7 = new ArrayList<>();
-                        for (ea eaVar : daVar.g) {
-                            arrayList7.add(null);
-                        }
-                        bundle9.putParcelableArrayList(str3, arrayList7);
-                        bundle9.putBoolean(da.r, false);
-                        arrayList4.add(bundle9);
-                        i13 = i14 + 1;
-                        length = i15;
-                        zmeVar2 = zmeVar3;
-                        bundle3 = bundle10;
-                        arrayList2 = arrayList5;
-                        i11 = i16;
-                        j11 = 0;
-                    }
-                    bundle2 = bundle3;
-                    arrayList = arrayList2;
-                    zmeVar = zmeVar2;
-                    i4 = i11;
-                    if (!arrayList4.isEmpty()) {
-                        bundle8.putParcelableArrayList(fa.e, arrayList4);
-                    }
-                    bundle7.putBundle(str, bundle8);
-                } else {
-                    bundle2 = bundle3;
-                    arrayList = arrayList2;
-                    i3 = h;
-                    zmeVar = zmeVar2;
-                    i4 = i11;
-                }
-                Object obj2 = f.a;
-                if (obj2 instanceof String) {
-                    bundle7.putString(zme.l, (String) obj2);
-                }
-                Object obj3 = f.b;
-                if (obj3 instanceof String) {
-                    bundle7.putString(zme.m, (String) obj3);
-                }
-                arrayList3.add(bundle7);
-                i11 = i4 + 1;
-                h = i3;
-                zmeVar2 = zmeVar;
-                bundle3 = bundle2;
-                arrayList2 = arrayList;
-                j4 = 0;
-                z4 = true;
-            }
-            Bundle bundle11 = bundle3;
-            ArrayList arrayList8 = arrayList2;
-            int[] iArr = new int[o];
-            if (o > 0) {
-                z = true;
-                i2 = 0;
-                iArr[0] = cneVar.a(true);
+            z3 = z;
+            i13++;
+            z = z3;
+        }
+        boolean z5 = z;
+        textPaint9.setTextSize(M6);
+        Paint.FontMetrics fontMetrics4 = textPaint7.getFontMetrics();
+        float f45 = fontMetrics4.descent - fontMetrics4.ascent;
+        Paint.FontMetrics fontMetrics5 = textPaint9.getFontMetrics();
+        float f46 = fontMetrics5.descent - fontMetrics5.ascent;
+        if (z5) {
+            float min4 = Math.min(this.z * (this.x.l.getHeight() / this.x.l.getWidth()), nm.M(150.0f));
+            rectF.set(f2, M5, this.z, M5 + min4);
+            float max5 = Math.max(nm.M(8.0f), ((min4 - f45) - f46) - nm.M(10.0f)) + M5;
+            if (so8VarArr3.length > 0) {
+                so8 so8Var2 = so8VarArr3[0];
+                Layout.Alignment alignment2 = Layout.Alignment.ALIGN_NORMAL;
+                f19 = f9;
+                i4 = 3;
+                b((String) so8Var2.b, textPaint7, i8, f19, max5, alignment2, false);
+                b((String) so8Var2.c, textPaint9, i8, f19, max5 + f45, alignment2, false);
+                i3 = i8;
             } else {
-                i2 = 0;
-                z = true;
+                f19 = f9;
+                i3 = i8;
+                i4 = 3;
             }
-            int i19 = z ? 1 : 0;
-            while (i19 < o) {
-                iArr[i19] = cneVar.e(iArr[i19 - 1], i2, z);
-                i19++;
-                i2 = 0;
-                z = true;
-            }
-            Bundle bundle12 = new Bundle();
-            bundle12.putBinder(cne.b, new w41(arrayList8));
-            bundle12.putBinder(cne.c, new w41(arrayList3));
-            bundle12.putIntArray(cne.d, iArr);
-            bundle = bundle11;
-            bundle.putBundle(L, bundle12);
+            wo8Var = this;
+            f14 = min4 + nm.M(10.0f) + M5;
+            f13 = f19;
         } else {
-            bundle = bundle3;
-        }
-        int i20 = this.k;
-        if (i20 != 0) {
-            bundle.putInt(n0, i20);
-        }
-        edf edfVar = edf.d;
-        edf edfVar2 = this.l;
-        if (!edfVar2.equals(edfVar)) {
-            Bundle bundle13 = new Bundle();
-            int i21 = edfVar2.a;
-            if (i21 != 0) {
-                bundle13.putInt(edf.e, i21);
-            }
-            int i22 = edfVar2.b;
-            if (i22 != 0) {
-                bundle13.putInt(edf.f, i22);
-            }
-            float f2 = edfVar2.c;
-            if (f2 != 1.0f) {
-                bundle13.putFloat(edf.g, f2);
-            }
-            bundle.putBundle(M, bundle13);
-        }
-        vz6 vz6Var = vz6.M;
-        vz6 vz6Var2 = this.m;
-        if (!vz6Var2.equals(vz6Var)) {
-            bundle.putBundle(N, vz6Var2.c(i));
-        }
-        float f3 = this.n;
-        if (f3 != 1.0f) {
-            bundle.putFloat(O, f3);
-        }
-        float f4 = this.o;
-        if (f4 != 1.0f) {
-            bundle.putFloat(P, f4);
-        }
-        int i23 = this.p;
-        if (i23 != 0) {
-            bundle.putInt(o0, i23);
-        }
-        n10 n10Var = n10.i;
-        n10 n10Var2 = this.q;
-        if (!n10Var2.equals(n10Var)) {
-            Bundle bundle14 = new Bundle();
-            int i24 = n10Var2.a;
-            if (i24 != 0) {
-                bundle14.putInt(n10.j, i24);
-            }
-            int i25 = n10Var2.b;
-            if (i25 != 0) {
-                bundle14.putInt(n10.k, i25);
-            }
-            int i26 = n10Var2.c;
-            if (i26 != 1) {
-                bundle14.putInt(n10.l, i26);
-            }
-            int i27 = n10Var2.d;
-            if (i27 != 1) {
-                bundle14.putInt(n10.m, i27);
-            }
-            int i28 = n10Var2.e;
-            if (i28 != 0) {
-                bundle14.putInt(n10.n, i28);
-            }
-            boolean z9 = n10Var2.f;
-            if (z9) {
-                bundle14.putBoolean(n10.o, z9);
-            }
-            boolean z10 = n10Var2.g;
-            if (!z10) {
-                bundle14.putBoolean(n10.p, z10);
-            }
-            bundle.putBundle(Q, bundle14);
-        }
-        k63 k63Var = k63.d;
-        k63 k63Var2 = this.r;
-        if (!k63Var2.equals(k63Var)) {
-            Bundle bundle15 = new Bundle();
-            String str4 = k63.e;
-            oh9 oh9Var = k63Var2.a;
-            bv5 p = dv5.p();
-            for (int i29 = 0; i29 < oh9Var.d; i29++) {
-                if (((j63) oh9Var.get(i29)).d == null) {
-                    p.c((j63) oh9Var.get(i29));
+            float f47 = f9;
+            i3 = i8;
+            i4 = 3;
+            if (z4) {
+                int E = nu8.E(48.0f, i3, 2);
+                so8 so8Var3 = so8VarArr3[0];
+                so8 so8Var4 = so8VarArr3[1];
+                Layout.Alignment alignment3 = Layout.Alignment.ALIGN_NORMAL;
+                b((String) so8Var3.b, textPaint7, E, f47, M5, alignment3, false);
+                String str5 = (String) so8Var3.c;
+                float f48 = M5 + f45;
+                wo8Var = this;
+                wo8Var.b(str5, textPaint9, E, f47, f48, alignment3, false);
+                f13 = f47;
+                Layout.Alignment alignment4 = Layout.Alignment.ALIGN_OPPOSITE;
+                wo8Var.b((String) so8Var4.b, textPaint7, E, (wo8Var.z - i12) - E, M5, alignment4, false);
+                wo8Var.b((String) so8Var4.c, textPaint9, E, (wo8Var.z - i12) - E, f48, alignment4, false);
+                wo8Var.u = true;
+                wo8Var.v = wo8Var.z / 2.0f;
+                wo8Var.w = (f46 / 2.0f) + f48;
+                M = f45 + f46 + nm.M(f) + M5;
+            } else {
+                wo8Var = this;
+                f13 = f47;
+                if (so8VarArr3.length > 0) {
+                    float f49 = i3;
+                    float f50 = f45 + f46;
+                    if (wo8Var.x.m != null) {
+                        float width2 = bitmap2.getWidth() / wo8Var.x.m.getHeight();
+                        float min5 = Math.min(nm.M(64.0f), nm.M(64.0f) * width2);
+                        float f51 = min5 / width2;
+                        wo8Var.a(wo8Var.x.m, (wo8Var.z - i12) - min5, M5, min5, f51);
+                        f15 = M5;
+                        f49 -= min5 + nm.M(10.0f);
+                        f50 = Math.max(f50, f51);
+                    } else {
+                        f15 = M5;
+                    }
+                    so8 so8Var5 = so8VarArr3[0];
+                    int i14 = (int) f49;
+                    Layout.Alignment alignment5 = Layout.Alignment.ALIGN_NORMAL;
+                    b((String) so8Var5.b, textPaint7, i14, f13, f15, alignment5, false);
+                    float f52 = f15;
+                    wo8Var = this;
+                    wo8Var.b((String) so8Var5.c, textPaint9, i14, f13, f52 + f45, alignment5, false);
+                    f13 = f13;
+                    M = f50 + nm.M(f) + f52;
+                } else {
+                    f14 = M5;
                 }
             }
-            oh9 g = p.g();
-            ArrayList<? extends Parcelable> arrayList9 = new ArrayList<>(g.d);
-            xr4 listIterator = g.listIterator(0);
-            while (listIterator.hasNext()) {
-                j63 j63Var = (j63) listIterator.next();
-                Bundle a = j63Var.a();
-                Bitmap bitmap = j63Var.d;
-                if (bitmap != null) {
-                    a.putParcelable(j63.w, bitmap);
+            f14 = M;
+        }
+        int i15 = i3;
+        float e = wo8Var.e(wo8Var.x.i, wo8Var.e(wo8Var.x.h, f14, i12, i15, f26, f27), i12, i15, f26, f27);
+        if (wo8Var.x.o != null) {
+            float height = bitmap3.getHeight() / wo8Var.x.o.getWidth();
+            float min6 = Math.min(Math.min(i3, nm.M(286.0f)) * height, nm.M(24.0f));
+            float f53 = min6 / height;
+            wo8Var.a(wo8Var.x.o, (wo8Var.z - f53) / 2.0f, e, f53, min6);
+            f16 = min6 + nm.M(10.0f) + e;
+        } else {
+            f16 = e;
+        }
+        if (wo8Var.x.q != null) {
+            int M8 = nm.M(8.0f);
+            int width3 = wo8Var.x.q.getWidth();
+            int height2 = wo8Var.x.q.getHeight();
+            int i16 = wo8Var.x.p;
+            if (i16 != 1 && i16 != i4) {
+                if (i16 == 2) {
+                    min = Math.min(i3 - (M8 << 1), nm.M(260.0f));
+                    f17 = Math.min(nm.M(90.0f), (height2 * min) / width3);
+                } else {
+                    min = Math.min(i3 - (M8 << 1), nm.M(260.0f));
+                    f17 = nm.M(56.0f);
                 }
-                arrayList9.add(a);
+            } else {
+                min = Math.min(nm.M(150.0f), i3 * 0.6f);
+                f17 = min;
             }
-            bundle15.putParcelableArrayList(str4, arrayList9);
-            bundle15.putLong(k63.f, k63Var2.b);
-            bundle.putBundle(g0, bundle15);
-        }
-        hi3 hi3Var = hi3.c;
-        hi3 hi3Var2 = this.s;
-        if (!hi3Var2.equals(hi3Var)) {
-            Bundle bundle16 = new Bundle();
-            int i30 = hi3Var2.a;
-            if (i30 != 0) {
-                bundle16.putInt(hi3.d, i30);
+            float f54 = width3;
+            float max6 = Math.max(1.0f, (float) Math.floor(min / f54));
+            to8 to8Var3 = wo8Var.x;
+            int i17 = to8Var3.p;
+            if (i17 != 4 && i17 != 2) {
+                f17 = f54 * max6;
+                min = f17;
+            } else {
+                float f55 = f54 * max6;
+                if (f55 <= i3 - (M8 << 1)) {
+                    min = f55;
+                }
             }
-            int i31 = hi3Var2.b;
-            if (i31 != 0) {
-                bundle16.putInt(hi3.e, i31);
+            float f56 = M8 << 1;
+            float f57 = min + f56;
+            float f58 = f17 + f56;
+            boolean isEmpty = TextUtils.isEmpty(to8Var3.r);
+            TextPaint textPaint10 = wo8Var.e;
+            if (!isEmpty) {
+                Paint.FontMetrics fontMetrics6 = textPaint10.getFontMetrics();
+                f18 = nm.M(2.0f) + (fontMetrics6.descent - fontMetrics6.ascent);
+                f57 = Math.max(f57, Math.min(i3, textPaint10.measureText(wo8Var.x.r) + f56));
+            } else {
+                f18 = 0.0f;
             }
-            bundle.putBundle(R, bundle16);
-        }
-        int i32 = this.t;
-        if (i32 != 0) {
-            bundle.putInt(S, i32);
-        }
-        boolean z11 = this.u;
-        if (z11) {
-            bundle.putBoolean(T, z11);
-        }
-        boolean z12 = this.v;
-        if (z12) {
-            bundle.putBoolean(U, z12);
-        }
-        int i33 = this.w;
-        if (i33 != 1) {
-            bundle.putInt(V, i33);
-        }
-        int i34 = this.z;
-        if (i34 != 0) {
-            bundle.putInt(W, i34);
-        }
-        int i35 = this.A;
-        if (i35 != 1) {
-            bundle.putInt(X, i35);
-        }
-        boolean z13 = this.x;
-        if (z13) {
-            bundle.putBoolean(Y, z13);
-        }
-        boolean z14 = this.y;
-        if (z14) {
-            bundle.putBoolean(Z, z14);
-        }
-        vz6 vz6Var3 = vz6.M;
-        vz6 vz6Var4 = this.B;
-        if (!vz6Var4.equals(vz6Var3)) {
-            bundle.putBundle(h0, vz6Var4.c(i));
-        }
-        if (i < 6) {
-            j = 0;
+            float f59 = f58 + f18;
+            float f60 = (wo8Var.z - f57) / 2.0f;
+            rectF2.set(f60, f16, f60 + f57, f16 + f59);
+            float f61 = wo8Var.z;
+            float f62 = M8;
+            float f63 = f16 + f62;
+            RectF rectF3 = wo8Var.r;
+            rectF3.set((f61 - min) / 2.0f, f63, (f61 + min) / 2.0f, f17 + f63);
+            if (f18 > 0.0f) {
+                vo8 b = wo8Var.b(wo8Var.x.r, textPaint10, (int) (f57 - f56), f60 + f62, rectF3.bottom + nm.M(2.0f), Layout.Alignment.ALIGN_CENTER, false);
+                wo8Var.t = b;
+                arrayList.remove(b);
+            }
+            M2 = f59 + f13 + f16;
         } else {
-            j = 5000;
+            M2 = f16 + (i12 - nm.M(f));
         }
-        long j14 = this.C;
-        if (j14 != j) {
-            bundle.putLong(i0, j14);
-        }
-        if (i < 6) {
-            j2 = 0;
-        } else {
-            j2 = 15000;
-        }
-        long j15 = this.D;
-        if (j15 != j2) {
-            bundle.putLong(j0, j15);
-        }
-        if (i < 6) {
-            j3 = 0;
-        } else {
-            j3 = 3000;
-        }
-        long j16 = this.E;
-        if (j16 != j3) {
-            bundle.putLong(k0, j16);
-        }
-        ixe ixeVar = ixe.b;
-        ixe ixeVar2 = this.F;
-        if (!ixeVar2.equals(ixeVar)) {
-            Bundle bundle17 = new Bundle();
-            bundle17.putParcelableArrayList(ixe.c, v41.e(ixeVar2.a, new g51((byte) 20)));
-            bundle.putBundle(m0, bundle17);
-        }
-        fxe fxeVar = fxe.J;
-        fxe fxeVar2 = this.G;
-        if (!fxeVar2.equals(fxeVar)) {
-            bundle.putBundle(l0, fxeVar2.c());
-        }
-        return bundle;
+        int ceil = (int) Math.ceil(M2);
+        wo8Var.A = ceil;
+        return ceil;
     }
 }

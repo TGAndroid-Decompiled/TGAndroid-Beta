@@ -11,10 +11,10 @@ public final class uw1 implements ValueAnimator.AnimatorUpdateListener {
     public final Object d;
     public final Object e;
 
-    public uw1(rw5 rw5Var, hp8 hp8Var, n21 n21Var, float f) {
-        this.c = rw5Var;
-        this.d = hp8Var;
-        this.e = n21Var;
+    public uw1(tw5 tw5Var, zq8 zq8Var, o21 o21Var, float f) {
+        this.c = tw5Var;
+        this.d = zq8Var;
+        this.e = o21Var;
         this.b = f;
     }
 
@@ -30,7 +30,7 @@ public final class uw1 implements ValueAnimator.AnimatorUpdateListener {
         switch (b) {
             case 0:
                 ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj3;
-                d02 d02Var = (d02) obj2;
+                e02 e02Var = (e02) obj2;
                 ChatActivityEnterView.RecordCircle recordCircle = (ChatActivityEnterView.RecordCircle) obj;
                 float f3 = ChatActivityEnterView.s9;
                 int i = (chatActivityEnterView.P5 > 0.0f ? 1 : (chatActivityEnterView.P5 == 0.0f ? 0 : -1));
@@ -44,20 +44,20 @@ public final class uw1 implements ValueAnimator.AnimatorUpdateListener {
                     floatValue = Math.max(floatValue, (f / 1000.0f) * 1000.0f);
                 }
                 chatActivityEnterView.W5 = floatValue;
-                float interpolation = h63.g.getInterpolation(Utilities.i((floatValue - 60.0f) / 170.0f, 1.0f, 0.0f));
+                float interpolation = i63.g.getInterpolation(Utilities.i((floatValue - 60.0f) / 170.0f, 1.0f, 0.0f));
                 float f4 = chatActivityEnterView.X5;
                 float i2 = Utilities.i((floatValue - f4) / Math.max(60.0f, chatActivityEnterView.Y5 - f4), 1.0f, 0.0f);
-                d02Var.w = interpolation;
-                d02Var.x = i2;
-                d02Var.invalidate();
-                double radians = Math.toRadians(d02Var.g());
+                e02Var.w = interpolation;
+                e02Var.x = i2;
+                e02Var.invalidate();
+                double radians = Math.toRadians(e02Var.g());
                 chatActivityEnterView.O5.S = ((float) Math.sin(radians)) * f2;
                 chatActivityEnterView.O5.T = (1.0f - ((float) Math.cos(radians))) * f2;
                 float f5 = chatActivityEnterView.Z5;
                 if (floatValue >= f5) {
                     float min = Math.min(1.0f, (floatValue - f5) / 260.0f);
-                    d02Var.y = min;
-                    d02Var.invalidate();
+                    e02Var.y = min;
+                    e02Var.invalidate();
                     chatActivityEnterView.u(min);
                     if (!chatActivityEnterView.b6) {
                         chatActivityEnterView.b6 = true;
@@ -67,31 +67,31 @@ public final class uw1 implements ValueAnimator.AnimatorUpdateListener {
                 recordCircle.invalidate();
                 return;
             default:
-                n21 n21Var = (n21) obj;
-                ui9 ui9Var = ((rw5) obj3).a;
+                o21 o21Var = (o21) obj;
+                mk9 mk9Var = ((tw5) obj3).a;
                 float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ca8 ca8Var = new ca8(new hp8[]{(hp8) obj2});
-                n21Var.getClass();
-                if (n21Var instanceof j21) {
+                ub8 ub8Var = new ub8(new zq8[]{(zq8) obj2});
+                o21Var.getClass();
+                if (o21Var instanceof k21) {
                     currentColor = -1;
                 } else {
-                    currentColor = ui9Var.getCurrentColor();
+                    currentColor = mk9Var.getCurrentColor();
                 }
-                ca8Var.c = currentColor;
-                ca8Var.d = floatValue2 * f2;
-                ca8Var.e = n21Var;
-                i68 painting = ui9Var.getPainting();
+                ub8Var.c = currentColor;
+                ub8Var.d = floatValue2 * f2;
+                ub8Var.e = o21Var;
+                a88 painting = mk9Var.getPainting();
                 if (painting.L == null) {
-                    painting.f.f(new r47(painting, ca8Var, true, true, null, (byte) 1));
+                    painting.f.f(new a67(painting, ub8Var, true, true, null, (byte) 1));
                     return;
                 }
                 return;
         }
     }
 
-    public uw1(ChatActivityEnterView chatActivityEnterView, d02 d02Var, float f, ChatActivityEnterView.RecordCircle recordCircle) {
+    public uw1(ChatActivityEnterView chatActivityEnterView, e02 e02Var, float f, ChatActivityEnterView.RecordCircle recordCircle) {
         this.c = chatActivityEnterView;
-        this.d = d02Var;
+        this.d = e02Var;
         this.b = f;
         this.e = recordCircle;
     }

@@ -1,3 +1,10 @@
 package defpackage;
-public final class mv6 extends lv6 {
+
+import org.telegram.messenger.MediaController;
+public final class mv6 {
+    public final MediaController a;
+
+    public mv6(MediaController mediaController) {
+        this.a = mediaController;
+    }
 }

@@ -1,182 +1,121 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.graphics.Bitmap;
-import android.graphics.Point;
-import android.widget.FrameLayout;
-import java.lang.ref.WeakReference;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.security.MessageDigest;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class q8f implements c44 {
-    public static final long[] d = {128, 64, 32, 16, 8, 4, 2, 1};
-    public boolean a;
-    public int b;
-    public Object c;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stars;
+public final class q8f {
+    public final boolean a;
+    public boolean d;
+    public boolean e;
+    public final r8f g;
+    public final ArrayList b = new ArrayList();
+    public String c = "";
+    public int f = -1;
 
-    public q8f(MessageDigest messageDigest, int i) {
-        ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN);
-        this.c = messageDigest;
-        this.b = i;
+    public q8f(r8f r8fVar, boolean z) {
+        this.g = r8fVar;
+        this.a = z;
     }
 
-    public static long b(int i, boolean z, byte[] bArr) {
-        long j = bArr[0] & 255;
-        if (z) {
-            j &= ~d[i - 1];
-        }
-        for (int i2 = 1; i2 < i; i2++) {
-            j = (j << 8) | (bArr[i2] & 255);
-        }
-        return j;
-    }
-
-    public final boolean a() {
-        l54 l54Var;
-        uy1 uy1Var;
-        ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) this.c;
-        if (chatActivityEnterView.p4) {
-            if ((chatActivityEnterView.r4 || (uy1Var = chatActivityEnterView.I0) == null || uy1Var.length() <= 0) && (l54Var = chatActivityEnterView.Y0.C0) != null && l54Var.b() > 0 && !chatActivityEnterView.c4) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final boolean c(Bitmap bitmap) {
-        Bitmap bitmap2;
-        int i;
-        if (this.a) {
-            WeakReference weakReference = (WeakReference) this.c;
-            if (weakReference != null) {
-                bitmap2 = (Bitmap) weakReference.get();
-            } else {
-                bitmap2 = null;
-            }
-            if (bitmap2 == bitmap) {
-                if (bitmap != null && !bitmap.isRecycled()) {
-                    i = bitmap.getGenerationId();
+    public final void a() {
+        String replace;
+        String str;
+        String str2;
+        if (!this.d && !this.e) {
+            this.d = true;
+            r8f r8fVar = this.g;
+            xm9 xm9Var = r8fVar.S1;
+            String str3 = this.c;
+            xm9Var.getClass();
+            ?? tLMethod = new TLMethod();
+            tLMethod.gift_ids = new ArrayList<>();
+            tLMethod.attributes = new ArrayList<>();
+            tLMethod.offerable = this.a;
+            tLMethod.offset = str3;
+            tLMethod.limit = 30;
+            ArrayList<Long> arrayList = tLMethod.gift_ids;
+            ArrayList arrayList2 = xm9Var.b;
+            arrayList.addAll(arrayList2);
+            boolean n = xm9Var.n();
+            xm9Var.k(tLMethod.attributes, !n);
+            if (!TextUtils.isEmpty(xm9Var.c)) {
+                boolean startsWith = xm9Var.c.startsWith("#");
+                String str4 = xm9Var.c;
+                if (startsWith) {
+                    replace = str4.substring(1).replace(",", "");
                 } else {
-                    i = 0;
+                    replace = str4.replace(",", "");
                 }
-                if (i == this.b) {
-                    return false;
-                }
-                return true;
-            }
-            return true;
-        }
-        return true;
-    }
-
-    public final void d() {
-        int i;
-        ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) this.c;
-        zua zuaVar = chatActivityEnterView.e2;
-        if (a()) {
-            AnimatorSet animatorSet = chatActivityEnterView.t4;
-            if (animatorSet != null) {
-                animatorSet.cancel();
-            }
-            chatActivityEnterView.w4 = true;
-            this.a = chatActivityEnterView.r4;
-            chatActivityEnterView.r4 = true;
-            yv7.e().k(yv7.l1, 1);
-            int height = ((((zuaVar.getHeight() - nm.m) - nm.n) - nm.M(6.0f)) - a.getCurrentActionBarHeight()) - chatActivityEnterView.getHeight();
-            chatActivityEnterView.v4 = height;
-            if (chatActivityEnterView.J2 == 2) {
-                int M = nm.M(175.0f);
-                Point point = nm.q;
-                if (point.x > point.y) {
-                    i = chatActivityEnterView.q3;
+                if (replace.matches("\\d{1,9}")) {
+                    tLMethod.gift_num = Integer.parseInt(replace);
                 } else {
-                    i = chatActivityEnterView.p3;
-                }
-                chatActivityEnterView.v4 = Math.min(height, M + i);
-            }
-            if (chatActivityEnterView.d9 == null) {
-                chatActivityEnterView.Y0.getLayoutParams().height = chatActivityEnterView.v4;
-            }
-            chatActivityEnterView.Y0.setLayerType(2, null);
-            zuaVar.requestLayout();
-            if (chatActivityEnterView.l6) {
-                zuaVar.setForeground(new oc1(chatActivityEnterView));
-            }
-            this.b = (int) chatActivityEnterView.getTranslationY();
-            yz1 yz1Var = chatActivityEnterView.R3;
-            if (yz1Var != null) {
-                yz1Var.B0();
-            }
-        }
-    }
-
-    public final long e(sd3 sd3Var, boolean z, boolean z2, int i) {
-        int i2;
-        byte[] bArr = (byte[]) this.c;
-        if (!this.a) {
-            if (!sd3Var.g(bArr, 0, 1, z)) {
-                return -1L;
-            }
-            int i3 = bArr[0] & 255;
-            int i4 = 0;
-            while (true) {
-                if (i4 < 8) {
-                    if ((d[i4] & i3) != 0) {
-                        i2 = i4 + 1;
-                        break;
+                    String lowerCase = xm9Var.c.toLowerCase();
+                    int i = 0;
+                    if (!n && xm9Var.m.isEmpty()) {
+                        ArrayList arrayList3 = xm9Var.h;
+                        int size = arrayList3.size();
+                        int i2 = 0;
+                        while (i2 < size) {
+                            Object obj = arrayList3.get(i2);
+                            i2++;
+                            lsc lscVar = (lsc) obj;
+                            if (lscVar.document != null && (str2 = lscVar.name) != null && str2.toLowerCase().contains(lowerCase)) {
+                                ?? tLObject = new TLObject();
+                                tLObject.document_id = lscVar.document.id;
+                                tLMethod.attributes.add(tLObject);
+                            }
+                        }
                     }
-                    i4++;
-                } else {
-                    i2 = -1;
-                    break;
+                    if (xm9Var.n.isEmpty()) {
+                        ArrayList arrayList4 = xm9Var.i;
+                        int size2 = arrayList4.size();
+                        int i3 = 0;
+                        while (i3 < size2) {
+                            Object obj2 = arrayList4.get(i3);
+                            i3++;
+                            jsc jscVar = (jsc) obj2;
+                            String str5 = jscVar.name;
+                            if (str5 != null && str5.toLowerCase().contains(lowerCase)) {
+                                ?? tLObject2 = new TLObject();
+                                tLObject2.backdrop_id = jscVar.backdrop_id;
+                                tLMethod.attributes.add(tLObject2);
+                            }
+                        }
+                    }
+                    if (xm9Var.o.isEmpty()) {
+                        ArrayList arrayList5 = xm9Var.j;
+                        int size3 = arrayList5.size();
+                        int i4 = 0;
+                        while (i4 < size3) {
+                            Object obj3 = arrayList5.get(i4);
+                            i4++;
+                            psc pscVar = (psc) obj3;
+                            if (pscVar.document != null && (str = pscVar.name) != null && str.toLowerCase().contains(lowerCase)) {
+                                ?? tLObject3 = new TLObject();
+                                tLObject3.document_id = pscVar.document.id;
+                                tLMethod.attributes.add(tLObject3);
+                            }
+                        }
+                    }
+                    if (arrayList2.isEmpty()) {
+                        ArrayList arrayList6 = h7b.v(xm9Var.a, false).H;
+                        int size4 = arrayList6.size();
+                        while (i < size4) {
+                            Object obj4 = arrayList6.get(i);
+                            i++;
+                            TL_stars.StarGift starGift = (TL_stars.StarGift) obj4;
+                            String str6 = starGift.title;
+                            if (str6 != null && str6.toLowerCase().contains(lowerCase)) {
+                                tLMethod.gift_ids.add(Long.valueOf(starGift.id));
+                            }
+                        }
+                    }
                 }
             }
-            this.b = i2;
-            if (i2 != -1) {
-                this.a = true;
-            } else {
-                vce.b("No valid varint length mask found");
-                return 0L;
-            }
+            this.f = ConnectionsManager.getInstance(r8fVar.a).sendRequest(tLMethod, new dra(this, (byte) 18));
         }
-        int i5 = this.b;
-        if (i5 > i) {
-            this.a = false;
-            return -2L;
-        }
-        if (i5 != 1) {
-            sd3Var.g(bArr, 1, i5 - 1, false);
-        }
-        this.a = false;
-        return b(this.b, z2, bArr);
-    }
-
-    public final void f(Bitmap bitmap) {
-        WeakReference weakReference;
-        int i;
-        if (bitmap != null) {
-            weakReference = new WeakReference(bitmap);
-        } else {
-            weakReference = null;
-        }
-        this.c = weakReference;
-        if (bitmap != null && !bitmap.isRecycled()) {
-            i = bitmap.getGenerationId();
-        } else {
-            i = 0;
-        }
-        this.b = i;
-        this.a = true;
-    }
-
-    public q8f(FrameLayout frameLayout) {
-        this.c = frameLayout;
-    }
-
-    public q8f() {
-        this.c = new byte[8];
     }
 }

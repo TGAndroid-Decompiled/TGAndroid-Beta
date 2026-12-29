@@ -1,77 +1,109 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class n0a extends q0a implements Iterator {
-    public o0a a;
-    public o0a b;
-    public final byte c;
+import android.graphics.Bitmap;
+import android.graphics.Typeface;
+import android.os.SystemClock;
+import android.provider.Settings;
+import android.widget.TextView;
+import org.telegram.ui.LaunchActivity;
+public final class n0a implements Runnable {
+    public final byte a;
+    public final d1a b;
 
-    public n0a(o0a o0aVar, o0a o0aVar2, byte b) {
-        this.c = b;
-        this.a = o0aVar2;
-        this.b = o0aVar;
+    public n0a(d1a d1aVar, byte b) {
+        this.a = b;
+        this.b = d1aVar;
     }
 
     @Override
-    public final void a(o0a o0aVar) {
-        o0a o0aVar2;
-        o0a o0aVar3 = this.a;
-        o0a o0aVar4 = null;
-        if (o0aVar3 == o0aVar && o0aVar == this.b) {
-            this.b = null;
-            this.a = null;
-            o0aVar3 = null;
-        }
-        o0a o0aVar5 = o0aVar3;
-        if (o0aVar3 == o0aVar) {
-            switch (this.c) {
-                case 0:
-                    o0aVar2 = o0aVar3.d;
-                    break;
-                default:
-                    o0aVar2 = o0aVar3.c;
-                    break;
-            }
-            o0aVar5 = o0aVar2;
-            this.a = o0aVar5;
-        }
-        o0a o0aVar6 = this.b;
-        if (o0aVar6 == o0aVar) {
-            if (o0aVar6 != o0aVar5 && o0aVar5 != null) {
-                o0aVar4 = b(o0aVar6);
-            }
-            this.b = o0aVar4;
-        }
-    }
-
-    public final o0a b(o0a o0aVar) {
-        switch (this.c) {
+    public final void run() {
+        String str;
+        Bitmap bitmap;
+        byte b = this.a;
+        d1a d1aVar = this.b;
+        switch (b) {
             case 0:
-                return o0aVar.c;
+                d1aVar.e();
+                return;
+            case 1:
+                d1aVar.q();
+                return;
+            case 2:
+                d1aVar.d0 = false;
+                d1aVar.k(!d1aVar.q0, true);
+                return;
+            case 3:
+                d1aVar.dismiss();
+                return;
+            case 4:
+                if (d1aVar.N.L) {
+                    d1aVar.j();
+                    return;
+                } else {
+                    d1aVar.k(false, true);
+                    return;
+                }
+            case 5:
+                LaunchActivity launchActivity = d1aVar.a;
+                Typeface typeface = nm.a;
+                if (Settings.canDrawOverlays(launchActivity) && !h1a.e()) {
+                    h1a.f(launchActivity);
+                    return;
+                }
+                return;
+            case 6:
+                TextView textView = d1aVar.x;
+                if (!d1aVar.x0 && !d1aVar.M0) {
+                    if (qe2.w(14, d1aVar.d)) {
+                        textView.setText(nm.X2(fj6.M0(2131747699, null)));
+                    } else {
+                        bxb bxbVar = d1aVar.d;
+                        if (bxbVar != null) {
+                            str = bxbVar.title;
+                        } else {
+                            str = "";
+                        }
+                        textView.setText(fj6.a0(null, null, 2131747698, str));
+                    }
+                    d1aVar.w.setVisibility(8);
+                    textView.setAlpha(0.0f);
+                    textView.setVisibility(0);
+                    nu8.t(textView.animate(), 1.0f, 150L);
+                    return;
+                }
+                return;
+            case 7:
+                if (!d1aVar.M0) {
+                    nm.i3(d1aVar.Q0, 2000L);
+                    if (d1aVar.x0 && !d1aVar.W && !d1aVar.L0 && d1aVar.v0 && tuh.e(512) && (bitmap = d1aVar.n.getBitmap(4, 4)) != null) {
+                        int b2 = d1a.b(0, bitmap);
+                        int b3 = d1a.b(2, bitmap);
+                        bitmap.recycle();
+                        int i = d1aVar.C0;
+                        int i2 = d1aVar.D0;
+                        if (i != b2 || i2 != b3) {
+                            if (i == 0) {
+                                i = b2 & 16777215;
+                            }
+                            d1aVar.E0 = i;
+                            if (i2 == 0) {
+                                i2 = b3 & 16777215;
+                            }
+                            d1aVar.F0 = i2;
+                            d1aVar.G0 = b2;
+                            d1aVar.H0 = b3;
+                            d1aVar.I0 = SystemClock.uptimeMillis();
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                }
+                return;
             default:
-                return o0aVar.d;
+                d1a d1aVar2 = d1a.T0;
+                d1aVar.u();
+                return;
         }
-    }
-
-    @Override
-    public final boolean hasNext() {
-        if (this.b != null) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        o0a o0aVar;
-        o0a o0aVar2 = this.b;
-        o0a o0aVar3 = this.a;
-        if (o0aVar2 != o0aVar3 && o0aVar3 != null) {
-            o0aVar = b(o0aVar2);
-        } else {
-            o0aVar = null;
-        }
-        this.b = o0aVar;
-        return o0aVar2;
     }
 }

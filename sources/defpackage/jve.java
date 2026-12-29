@@ -1,28 +1,18 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class jve {
-    public TLRPC.TL_forumTopic a;
-    public r1a b;
-    public final nve c;
+import android.view.ViewGroup;
+public final class jve extends ViewGroup.MarginLayoutParams {
+    public int a;
+    public byte b;
 
-    public jve(nve nveVar) {
-        this.c = nveVar;
+    public jve(jve jveVar) {
+        super((ViewGroup.MarginLayoutParams) jveVar);
+        this.a = 0;
+        this.a = jveVar.a;
     }
 
-    public final long a() {
-        r1a r1aVar = this.b;
-        if (r1aVar != null) {
-            return r1aVar.a;
-        }
-        TLRPC.TL_forumTopic tL_forumTopic = this.a;
-        if (tL_forumTopic == null) {
-            return 0L;
-        }
-        int i = nve.u0;
-        if (this.c.c) {
-            return fj3.n(tL_forumTopic.from_id);
-        }
-        return tL_forumTopic.id;
+    public jve(ViewGroup.LayoutParams layoutParams) {
+        super(layoutParams);
+        this.a = 0;
     }
 }

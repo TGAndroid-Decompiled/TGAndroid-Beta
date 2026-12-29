@@ -1,37 +1,11 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class zda implements Runnable {
-    public final byte a;
-    public final vfa b;
-    public final TLRPC.Message c;
-    public final boolean d;
+import android.content.Context;
+public final class zda extends wda {
+    public final aea g0;
 
-    public zda(vfa vfaVar, TLRPC.Message message, boolean z, byte b) {
-        this.a = b;
-        this.b = vfaVar;
-        this.c = message;
-        this.d = z;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.d;
-        TLRPC.Message message = this.c;
-        vfa vfaVar = this.b;
-        switch (b) {
-            case 0:
-                vfaVar.c0(message.id);
-                vfaVar.h0(message.id, z);
-                return;
-            case 1:
-                vfaVar.c0(message.id);
-                vfaVar.h0(message.id, z);
-                return;
-            default:
-                vfaVar.f0(message, z);
-                return;
-        }
+    public zda(aea aeaVar, lmb lmbVar, Context context, kda kdaVar, fq9 fq9Var) {
+        super(lmbVar, context, kdaVar, fq9Var);
+        this.g0 = aeaVar;
     }
 }

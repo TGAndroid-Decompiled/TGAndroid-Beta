@@ -2,27 +2,30 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 public final class x9e extends TLMethod {
-    public TLRPC.TL_inputStickerSetItem new_sticker;
-    public h3c sticker;
+    public boolean enabled;
+    private int flags;
+    public g8c peer;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.messages_StickerSet.TLdeserialize(inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override
     public final String getName() {
-        return "stickers.replaceSticker";
+        return "payments.toggleChatStarGiftNotifications";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1184253338);
-        this.sticker.serializeToStream(outputSerializedData);
-        this.new_sticker.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(1626009505);
+        int flag = TLObject.setFlag(this.flags, 1, this.enabled);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
     }
 }

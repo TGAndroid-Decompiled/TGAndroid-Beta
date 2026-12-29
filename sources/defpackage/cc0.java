@@ -8,7 +8,7 @@ public final class cc0 {
         if (str2 != null) {
             this.b = str2;
         } else {
-            i1g.h("Null version");
+            i3g.j("Null version");
             throw null;
         }
     }

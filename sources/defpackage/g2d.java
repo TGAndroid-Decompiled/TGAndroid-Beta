@@ -1,32 +1,26 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
-public class g2d extends f2d {
-    public static final int constructor = 475467473;
-
-    @Override
-    public String getName() {
-        return "webDocument";
-    }
-
-    @Override
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.url = inputSerializedData.readString(z);
-        this.access_hash = inputSerializedData.readInt64(z);
-        this.size = inputSerializedData.readInt32(z);
-        this.mime_type = inputSerializedData.readString(z);
-        this.attributes = Vector.deserialize(inputSerializedData, new wbe((byte) 8), z);
-    }
-
-    @Override
-    public void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(475467473);
-        outputSerializedData.writeString(this.url);
-        outputSerializedData.writeInt64(this.access_hash);
-        outputSerializedData.writeInt32(this.size);
-        outputSerializedData.writeString(this.mime_type);
-        Vector.serialize(outputSerializedData, this.attributes);
+import org.telegram.tgnet.TLObject;
+public abstract class g2d extends TLObject {
+    public static g2d a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -1445536993) {
+            if (i != -1110810265) {
+                if (i != 1648005024) {
+                    tLObject = null;
+                } else {
+                    tLObject = new TLObject();
+                }
+            } else {
+                ?? tLObject2 = new TLObject();
+                tLObject2.match_codes = new ArrayList<>();
+                tLObject = tLObject2;
+            }
+        } else {
+            tLObject = new TLObject();
+        }
+        return (g2d) TLObject.TLdeserialize("UrlAuthResult", tLObject, inputSerializedData, i, z);
     }
 }

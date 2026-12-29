@@ -2,41 +2,27 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class j6e extends TLMethod {
-    public long amount;
-    public int flags;
-    public w2c password;
-    public p5c peer;
-    public boolean ton;
+    public g8c peer;
+    public hrc theme;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (497778871 != i) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
-        }
-        return (fgd) TLObject.TLdeserialize("payments.starsRevenueWithdrawalUrl", tLObject, inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override
     public final String getName() {
-        return "payments.getStarsRevenueWithdrawalUrl";
+        return "messages.setShareTheme";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(607378578);
-        int flag = TLObject.setFlag(this.flags, 1, this.ton);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(1770691354);
         this.peer.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeInt64(this.amount);
-        }
-        this.password.serializeToStream(outputSerializedData);
+        this.theme.serializeToStream(outputSerializedData);
     }
 }

@@ -2,49 +2,30 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class pwd extends TLMethod {
     private int flags;
-    public int max_date;
-    public int max_id;
-    public int min_date;
-    public p5c parent_peer;
-    public p5c peer;
+    public g8c id;
+    public boolean my_stories_from;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return w9d.a(inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override
     public final String getName() {
-        return "messages.deleteSavedHistory";
+        return "contacts.unblock";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(1304758367);
-        int i = this.flags;
-        if (this.parent_peer != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 1, z);
+        outputSerializedData.writeInt32(-1252994264);
+        int flag = TLObject.setFlag(this.flags, 1, this.my_stories_from);
         this.flags = flag;
         outputSerializedData.writeInt32(flag);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.parent_peer.serializeToStream(outputSerializedData);
-        }
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.max_id);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeInt32(this.min_date);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            outputSerializedData.writeInt32(this.max_date);
-        }
+        this.id.serializeToStream(outputSerializedData);
     }
 }

@@ -2,52 +2,18 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
-public abstract class kic extends TLObject {
-    public boolean add_contact;
-    public boolean autoarchived;
-    public boolean block_contact;
-    public long bot_inviter_id;
-    public long bot_owner_id;
-    public boolean business_bot_can_reply;
-    public long business_bot_id;
-    public String business_bot_manage_url;
-    public boolean business_bot_paused;
-    public long charge_paid_message_stars;
-    public int flags;
-    public int geo_distance;
-    public boolean invite_members;
-    public int name_change_date;
-    public boolean need_contacts_exception;
-    public String phone_country;
-    public int photo_change_date;
-    public String registration_month;
-    public boolean report_geo;
-    public boolean report_spam;
-    public boolean request_chat_broadcast;
-    public int request_chat_date;
-    public String request_chat_title;
-    public boolean share_contact;
-    public boolean spam;
-
-    public static kic a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject micVar;
-        switch (i) {
-            case -1525149427:
-                micVar = new mic((byte) 0);
-                break;
-            case -1395233698:
-                micVar = new mic((byte) 1);
-                break;
-            case -193510921:
-                micVar = new mic((byte) 2);
-                break;
-            case 608290891:
-                micVar = new TLObject();
-                break;
-            default:
-                micVar = null;
-                break;
+import org.telegram.tgnet.Vector;
+public final class kic extends jic {
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z) & (-17);
+        this.flags = readInt32;
+        this.min = TLObject.hasFlag(readInt32, 1);
+        this.can_see_list = TLObject.hasFlag(this.flags, 4);
+        this.reactions_as_tags = TLObject.hasFlag(this.flags, 8);
+        this.results = Vector.deserialize(inputSerializedData, new nfe((byte) 19), z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.recent_reactions = Vector.deserialize(inputSerializedData, new nfe((byte) 20), z);
         }
-        return (kic) TLObject.TLdeserialize("PeerSettings", micVar, inputSerializedData, i, z);
     }
 }

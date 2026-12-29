@@ -2,31 +2,25 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class gqd extends TLMethod {
-    public h2c channel;
-    private int flags;
-    public boolean for_everyone;
-    public int max_id;
+    public boolean offline;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override
     public final String getName() {
-        return "channels.deleteHistory";
+        return "account.updateStatus";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1683319225);
-        int flag = TLObject.setFlag(this.flags, 1, this.for_everyone);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.channel.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.max_id);
+        outputSerializedData.writeInt32(1713919532);
+        outputSerializedData.writeBool(this.offline);
     }
 }

@@ -1,32 +1,59 @@
 package defpackage;
 
-import android.graphics.Path;
-import android.text.Layout;
-import android.view.View;
 import java.util.ArrayList;
-import java.util.List;
-import java.util.Stack;
-public class kxa extends Path {
-    public final View a;
-    public final Layout b;
-    public final Stack c;
-    public final List d;
-    public final int e;
-    public final int f;
-    public final ArrayList g;
+public final class kxa implements mn7 {
+    public final ArrayList a;
 
-    public kxa(View view, Layout layout, Stack stack, List list, int i, int i2, ArrayList arrayList) {
-        this.a = view;
-        this.b = layout;
-        this.c = stack;
-        this.d = list;
-        this.e = i;
-        this.f = i2;
-        this.g = arrayList;
+    public kxa(ArrayList arrayList) {
+        this.a = arrayList;
+        boolean z = false;
+        if (!arrayList.isEmpty()) {
+            long j = ((jxa) arrayList.get(0)).b;
+            int i = 1;
+            while (true) {
+                if (i >= arrayList.size()) {
+                    break;
+                } else if (((jxa) arrayList.get(i)).a < j) {
+                    z = true;
+                    break;
+                } else {
+                    j = ((jxa) arrayList.get(i)).b;
+                    i++;
+                }
+            }
+        }
+        wyh.f(!z);
     }
 
     @Override
-    public final void addRect(float r7, float r8, float r9, float r10, android.graphics.Path.Direction r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kxa.addRect(float, float, float, float, android.graphics.Path$Direction):void");
+    public final et4 a() {
+        return null;
+    }
+
+    @Override
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && kxa.class == obj.getClass()) {
+            return this.a.equals(((kxa) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return "SlowMotion: segments=" + this.a;
+    }
+
+    @Override
+    public final void b(a17 a17Var) {
     }
 }

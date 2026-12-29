@@ -1,6 +1,17 @@
 package defpackage;
+public final class e35 extends f02 {
+    @Override
+    public final boolean b() {
+        return false;
+    }
 
-import org.telegram.tgnet.TLRPC;
-public interface e35 {
-    void b(TLRPC.TL_textWithEntities tL_textWithEntities, boolean z);
+    @Override
+    public final boolean f() {
+        return true;
+    }
+
+    @Override
+    public final boolean j() {
+        return true;
+    }
 }

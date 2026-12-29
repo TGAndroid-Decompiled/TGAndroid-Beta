@@ -17,9 +17,9 @@ public final class aw0 implements Runnable {
         hx0 hx0Var = this.b;
         switch (b) {
             case 0:
-                cx0 cx0Var = hx0Var.a;
-                if (cx0Var != null) {
-                    cx0Var.c(str);
+                dx0 dx0Var = hx0Var.a;
+                if (dx0Var != null) {
+                    dx0Var.c(str);
                     return;
                 }
                 return;
@@ -29,9 +29,9 @@ public final class aw0 implements Runnable {
                 hx0Var.a0 = false;
                 hx0Var.b = str;
                 hx0Var.a();
-                cx0 cx0Var2 = hx0Var.a;
-                if (cx0Var2 != null) {
-                    cx0Var2.onResume();
+                dx0 dx0Var2 = hx0Var.a;
+                if (dx0Var2 != null) {
+                    dx0Var2.onResume();
                     hx0Var.a.loadUrl(str);
                     return;
                 }

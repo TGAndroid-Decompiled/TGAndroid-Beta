@@ -24,7 +24,7 @@ public final class iq implements Window.Callback {
         if (callback != null) {
             this.a = callback;
         } else {
-            ji6.l("Window callback may not be null");
+            ej6.j("Window callback may not be null");
             throw null;
         }
     }
@@ -47,7 +47,7 @@ public final class iq implements Window.Callback {
     }
 
     public final void d(List list, Menu menu, int i) {
-        gzf.a(this.a, list, menu, i);
+        a3g.a(this.a, list, menu, i);
     }
 
     @Override
@@ -112,7 +112,7 @@ public final class iq implements Window.Callback {
 
     @Override
     public final boolean onCreatePanelMenu(int i, Menu menu) {
-        if (i == 0 && !(menu instanceof j87)) {
+        if (i == 0 && !(menu instanceof p97)) {
             return false;
         }
         return this.a.onCreatePanelMenu(i, menu);
@@ -135,7 +135,7 @@ public final class iq implements Window.Callback {
 
     @Override
     public final boolean onMenuOpened(int i, Menu menu) {
-        kzf r;
+        e3g r;
         b(i, menu);
         if (i == 108 && (r = this.e.r()) != null) {
             ArrayList arrayList = r.m;
@@ -143,7 +143,7 @@ public final class iq implements Window.Callback {
                 r.l = true;
                 if (arrayList.size() > 0) {
                     arrayList.get(0).getClass();
-                    wte.g();
+                    cze.e();
                     return false;
                 }
             }
@@ -160,14 +160,14 @@ public final class iq implements Window.Callback {
         c(i, menu);
         nq nqVar = this.e;
         if (i == 108) {
-            kzf r = nqVar.r();
+            e3g r = nqVar.r();
             if (r != null) {
                 ArrayList arrayList = r.m;
                 if (r.l) {
                     r.l = false;
                     if (arrayList.size() > 0) {
                         arrayList.get(0).getClass();
-                        wte.g();
+                        cze.e();
                     }
                 }
             }
@@ -181,35 +181,35 @@ public final class iq implements Window.Callback {
 
     @Override
     public final void onPointerCaptureChanged(boolean z) {
-        hzf.a(this.a, z);
+        b3g.a(this.a, z);
     }
 
     @Override
     public final boolean onPreparePanel(int i, View view, Menu menu) {
-        j87 j87Var;
-        if (menu instanceof j87) {
-            j87Var = (j87) menu;
+        p97 p97Var;
+        if (menu instanceof p97) {
+            p97Var = (p97) menu;
         } else {
-            j87Var = null;
+            p97Var = null;
         }
-        if (i == 0 && j87Var == null) {
+        if (i == 0 && p97Var == null) {
             return false;
         }
-        if (j87Var != null) {
-            j87Var.x = true;
+        if (p97Var != null) {
+            p97Var.x = true;
         }
         boolean onPreparePanel = this.a.onPreparePanel(i, view, menu);
-        if (j87Var != null) {
-            j87Var.x = false;
+        if (p97Var != null) {
+            p97Var.x = false;
         }
         return onPreparePanel;
     }
 
     @Override
     public final void onProvideKeyboardShortcuts(List list, Menu menu, int i) {
-        j87 j87Var = this.e.q(0).h;
-        if (j87Var != null) {
-            d(list, j87Var, i);
+        p97 p97Var = this.e.q(0).h;
+        if (p97Var != null) {
+            d(list, p97Var, i);
         } else {
             d(list, menu, i);
         }
@@ -217,7 +217,7 @@ public final class iq implements Window.Callback {
 
     @Override
     public final boolean onSearchRequested(SearchEvent searchEvent) {
-        return fzf.a(this.a, searchEvent);
+        return z2g.a(this.a, searchEvent);
     }
 
     @Override

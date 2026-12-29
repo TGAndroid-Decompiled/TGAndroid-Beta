@@ -2,26 +2,27 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class a0e extends TLMethod {
-    public long hash;
-    public p5c peer;
+    public y5c id;
+    public boolean unfave;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return pcd.TLdeserialize(inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override
     public final String getName() {
-        return "messages.getScheduledHistory";
+        return "messages.faveSticker";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-183077365);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt32(-1174420133);
+        this.id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeBool(this.unfave);
     }
 }

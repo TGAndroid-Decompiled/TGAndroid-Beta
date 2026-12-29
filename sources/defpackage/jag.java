@@ -1,40 +1,46 @@
 package defpackage;
+public final class jag extends kag {
+    public final transient int r;
+    public final transient int s;
+    public final kag w;
 
-import android.util.Base64;
-import android.util.Log;
-import java.io.IOException;
-public final class jag extends p8g {
-    public final Object i;
-    public String j;
-    public hdh k;
-
-    public jag(y7g y7gVar, String str, hdh hdhVar) {
-        super(y7gVar, str, hdhVar);
-        this.i = new Object();
+    public jag(kag kagVar, int i, int i2) {
+        super((byte) 1);
+        this.w = kagVar;
+        this.r = i;
+        this.s = i2;
     }
 
     @Override
-    public final Object d(String str) {
-        hdh hdhVar;
-        try {
-            synchronized (this.i) {
-                if (!str.equals(this.j)) {
-                    hdh g = hdh.g(Base64.decode(str, 3));
-                    this.j = str;
-                    this.k = g;
-                }
-                hdhVar = this.k;
-            }
-            return hdhVar;
-        } catch (IOException | IllegalArgumentException unused) {
-            String str2 = this.b;
-            StringBuilder sb = new StringBuilder(String.valueOf(str).length() + str2.length() + 27);
-            sb.append("Invalid byte[] value for ");
-            sb.append(str2);
-            sb.append(": ");
-            sb.append(str);
-            Log.e("PhenotypeFlag", sb.toString());
-            return null;
-        }
+    public final Object get(int i) {
+        v6i.a(i, this.s);
+        return this.w.get(i + this.r);
+    }
+
+    @Override
+    public final int m() {
+        return this.w.n() + this.r + this.s;
+    }
+
+    @Override
+    public final int n() {
+        return this.w.n() + this.r;
+    }
+
+    @Override
+    public final Object[] o() {
+        return this.w.o();
+    }
+
+    @Override
+    public final int size() {
+        return this.s;
+    }
+
+    @Override
+    public final kag subList(int i, int i2) {
+        v6i.b(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

@@ -12,7 +12,7 @@ import org.telegram.tgnet.ConnectionsManager;
 public final class l9 extends FrameLayout {
     public final uo a;
     public final Paint b;
-    public final wz2 c;
+    public final yz2 c;
     public final Drawable d;
     public final int e;
     public int f;
@@ -21,7 +21,7 @@ public final class l9 extends FrameLayout {
         super(activity);
         Paint paint = new Paint(1);
         this.b = paint;
-        this.c = new wz2(new l0(this, (byte) 4));
+        this.c = new yz2(new l0(this, (byte) 4));
         this.e = i;
         this.d = activity.getResources().getDrawable(2131231123).mutate();
         uo uoVar = new uo(false, false, false);
@@ -49,7 +49,7 @@ public final class l9 extends FrameLayout {
         int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
         uo uoVar = this.a;
         if (i == 0) {
-            uoVar.t(ki6.M0(2131750216, null), true, true);
+            uoVar.t(fj6.M0(2131750216, null), true, true);
             return;
         }
         int i2 = (j > 3600L ? 1 : (j == 3600L ? 0 : -1));

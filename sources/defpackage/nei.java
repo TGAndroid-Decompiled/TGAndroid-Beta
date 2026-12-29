@@ -1,83 +1,35 @@
 package defpackage;
+public final class nei extends pki {
+    private static final nei zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
 
-import java.util.List;
-import java.util.concurrent.AbstractExecutorService;
-import java.util.concurrent.Callable;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.Future;
-import java.util.concurrent.RunnableFuture;
-import java.util.concurrent.TimeUnit;
-public class nei extends AbstractExecutorService implements AutoCloseable, ExecutorService {
-    public final ExecutorService a;
-
-    public nei(ExecutorService executorService) {
-        executorService.getClass();
-        this.a = executorService;
+    static {
+        ?? pkiVar = new pki();
+        zzb = pkiVar;
+        pki.e(nei.class, pkiVar);
     }
 
     @Override
-    public final boolean awaitTermination(long j, TimeUnit timeUnit) {
-        return this.a.awaitTermination(j, timeUnit);
-    }
-
-    public void close() {
-        a3.i(this);
-    }
-
-    @Override
-    public final void execute(Runnable runnable) {
-        this.a.execute(runnable);
-    }
-
-    @Override
-    public final boolean isShutdown() {
-        return this.a.isShutdown();
-    }
-
-    @Override
-    public final boolean isTerminated() {
-        return this.a.isTerminated();
-    }
-
-    @Override
-    public final RunnableFuture newTaskFor(Runnable runnable, Object obj) {
-        return new efi(Executors.callable(runnable, obj));
-    }
-
-    @Override
-    public final void shutdown() {
-        this.a.shutdown();
-    }
-
-    @Override
-    public final List shutdownNow() {
-        return this.a.shutdownNow();
-    }
-
-    @Override
-    public final Future submit(Runnable runnable) {
-        return (se6) super.submit(runnable);
-    }
-
-    public final String toString() {
-        String obj = super.toString();
-        String valueOf = String.valueOf(this.a);
-        return obj + "[" + valueOf + "]";
-    }
-
-    @Override
-    public final Future submit(Runnable runnable, Object obj) {
-        return (se6) super.submit(runnable, obj);
-    }
-
-    @Override
-    public final Future submit(Callable callable) {
-        return (se6) super.submit(callable);
-    }
-
-    @Override
-    public final RunnableFuture newTaskFor(Callable callable) {
-        return new efi(callable);
+    public final Object h(int i, pki pkiVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new oki(zzb);
+                }
+                return new pki();
+            }
+            return new mmi(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001\u0003င\u0002", new Object[]{"zzd", "zze", "zzf", "zzg"});
+        }
+        return (byte) 1;
     }
 }

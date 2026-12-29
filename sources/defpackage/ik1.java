@@ -1,81 +1,109 @@
 package defpackage;
 
-import android.app.Activity;
-import java.util.HashSet;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.TwoStepVerificationActivity;
 public final class ik1 implements RequestDelegate {
     public final byte a;
-    public final boolean b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+    public final zk1 b;
 
-    public ik1(c04 c04Var, boolean z, wyd wydVar, String str) {
-        this.a = (byte) 4;
-        this.c = c04Var;
-        this.b = z;
-        this.d = wydVar;
-        this.e = str;
+    public ik1(zk1 zk1Var, byte b) {
+        this.a = b;
+        this.b = zk1Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        Object obj = this.d;
-        Object obj2 = this.e;
-        Object obj3 = this.c;
+        final zk1 zk1Var = this.b;
         switch (b) {
             case 0:
-                nm.h3(new qea((yk1) obj3, tL_error, (TwoStepVerificationActivity) obj, (Activity) obj2, this.b, tLObject, (byte) 2));
-                return;
+                if (tL_error != null) {
+                    nm.h3(new kk1(tL_error, (byte) 0));
+                    return;
+                } else if (tLObject instanceof y1d) {
+                    nm.h3(new ek1(zk1Var, (byte) 3));
+                    mk7.w1(zk1Var.r0).d4((y1d) tLObject, false);
+                    return;
+                } else {
+                    return;
+                }
             case 1:
-                nm.h3(new gh7((Object) ((yv1) obj3), (Object) ((kr1) obj), (Object) tLObject, (Object) ((zn1) obj2), this.b, (byte) 7));
-                return;
-            case 2:
-                nm.h3(new qea((lb2) obj3, (zrd) obj, tLObject, (g1d) obj2, this.b, tL_error));
-                return;
-            case 3:
-                nm.h3(new qea((e33) obj3, tLObject, (v61) obj, this.b, (HashSet) obj2, tL_error));
-                return;
-            case 4:
-                nm.h3(new gh7((c04) obj3, tLObject, this.b, (wyd) obj, (String) obj2, (byte) 11));
-                return;
-            case 5:
-                nm.h3(new gh7((c54) obj3, (String) obj, this.b, (String) obj2, tLObject, (byte) 12));
-                return;
-            case 6:
-                nm.h3(new gh7((ic4) obj3, tLObject, (TLRPC.TL_textWithEntities) obj, this.b, (ze) obj2, (byte) 13));
+                nm.h3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        TLObject tLObject2 = tLObject;
+                        zk1 zk1Var2 = zk1Var;
+                        switch (b2) {
+                            case 0:
+                                if (tLObject2 instanceof yid) {
+                                    yid yidVar = (yid) tLObject2;
+                                    zk1Var2.o1 = sbb.o0(yidVar.top_hours_graph, fj6.M0(2131748003, null), 0, false);
+                                    ytc ytcVar = yidVar.revenue_graph;
+                                    if (ytcVar != null) {
+                                        ytcVar.rate = (float) (1.0E7d / yidVar.usd_rate);
+                                    }
+                                    zk1Var2.p1 = sbb.o0(ytcVar, fj6.M0(2131748002, null), 2, false);
+                                    fbb fbbVar = zk1Var2.o1;
+                                    if (fbbVar != null) {
+                                        fbbVar.n = true;
+                                    }
+                                    zk1Var2.j1 = yidVar.usd_rate;
+                                    zk1Var2.M(true, yidVar.status);
+                                    zk1Var2.b1.animate().alpha(0.0f).setDuration(380L).setInterpolator(i63.h).withEndAction(new ek1(zk1Var2, (byte) 6)).start();
+                                    zk1Var2.F();
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (tLObject2 instanceof yid) {
+                                    zk1Var2.E((yid) tLObject2);
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
                 return;
             default:
-                nm.h3(new qea((c3b) obj3, tL_error, (kc5) obj2, (TwoStepVerificationActivity) obj, this.b, tLObject, (byte) 14));
+                nm.h3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        TLObject tLObject2 = tLObject;
+                        zk1 zk1Var2 = zk1Var;
+                        switch (b2) {
+                            case 0:
+                                if (tLObject2 instanceof yid) {
+                                    yid yidVar = (yid) tLObject2;
+                                    zk1Var2.o1 = sbb.o0(yidVar.top_hours_graph, fj6.M0(2131748003, null), 0, false);
+                                    ytc ytcVar = yidVar.revenue_graph;
+                                    if (ytcVar != null) {
+                                        ytcVar.rate = (float) (1.0E7d / yidVar.usd_rate);
+                                    }
+                                    zk1Var2.p1 = sbb.o0(ytcVar, fj6.M0(2131748002, null), 2, false);
+                                    fbb fbbVar = zk1Var2.o1;
+                                    if (fbbVar != null) {
+                                        fbbVar.n = true;
+                                    }
+                                    zk1Var2.j1 = yidVar.usd_rate;
+                                    zk1Var2.M(true, yidVar.status);
+                                    zk1Var2.b1.animate().alpha(0.0f).setDuration(380L).setInterpolator(i63.h).withEndAction(new ek1(zk1Var2, (byte) 6)).start();
+                                    zk1Var2.F();
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (tLObject2 instanceof yid) {
+                                    zk1Var2.E((yid) tLObject2);
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
                 return;
         }
-    }
-
-    public ik1(c3b c3bVar, kc5 kc5Var, TwoStepVerificationActivity twoStepVerificationActivity, boolean z) {
-        this.a = (byte) 7;
-        this.c = c3bVar;
-        this.e = kc5Var;
-        this.d = twoStepVerificationActivity;
-        this.b = z;
-    }
-
-    public ik1(Object obj, Object obj2, Object obj3, boolean z, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.e = obj3;
-        this.b = z;
-    }
-
-    public ik1(Object obj, Object obj2, boolean z, Object obj3, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = z;
-        this.e = obj3;
     }
 }

@@ -2,20 +2,29 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class t5d extends s5d {
+import org.telegram.tgnet.TLObject;
+public final class t5d extends TLObject {
+    public jsb high;
+    public jsb low;
+    public jsb medium;
+
     @Override
     public final String getName() {
-        return "auth.sentCodeTypeApp";
+        return "account.autoDownloadSettings";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.length = inputSerializedData.readInt32(z);
+        this.low = jsb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.medium = jsb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.high = jsb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1035688326);
-        outputSerializedData.writeInt32(this.length);
+        outputSerializedData.writeInt32(1674235686);
+        this.low.serializeToStream(outputSerializedData);
+        this.medium.serializeToStream(outputSerializedData);
+        this.high.serializeToStream(outputSerializedData);
     }
 }

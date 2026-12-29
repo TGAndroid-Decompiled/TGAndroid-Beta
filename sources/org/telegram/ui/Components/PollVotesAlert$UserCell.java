@@ -9,60 +9,60 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.util.ArrayList;
 import java.util.HashSet;
-public class PollVotesAlert$UserCell extends LinearLayout implements tie {
+public class PollVotesAlert$UserCell extends LinearLayout implements rle {
     public ArrayList H;
-    public final ir8 I;
+    public final at8 I;
     public final cg0 a;
-    public final hua b;
+    public final bwa b;
     public final TextView c;
     public final TextView d;
     public final sd0 e;
-    public final dab f;
-    public qzc h;
-    public tub n;
+    public final wbb f;
+    public k2d h;
+    public bxb n;
     public CharSequence r;
     public boolean s;
     public int w;
     public boolean x;
     public float y;
 
-    public PollVotesAlert$UserCell(ir8 ir8Var, Context context) {
+    public PollVotesAlert$UserCell(at8 at8Var, Context context) {
         super(context);
-        this.I = ir8Var;
+        this.I = at8Var;
         this.y = 1.0f;
         setOrientation(0);
         setLayoutDirection(3);
         setWillNotDraw(false);
         setPadding(nm.M(12.0f), 0, nm.M(12.0f), 0);
-        this.e = new sd0((wie) null);
+        this.e = new sd0((ule) null);
         cg0 cg0Var = new cg0(context);
         this.a = cg0Var;
         cg0Var.setRoundRadius(nm.M(18.0f));
-        addView(cg0Var, nqh.t(34, 34, 16, 0, 0, 11, 0));
-        hua huaVar = new hua(context);
-        this.b = huaVar;
-        int i = aje.d5;
-        cke.W(huaVar, i, null);
-        huaVar.setTypeface(nm.o());
-        huaVar.setTextSize(16);
-        huaVar.setGravity((ki6.a0 ? 5 : 3) | 16);
-        addView(huaVar, nqh.q(0, 24, 1.0f, 16, 0, 0, 0, 0));
+        addView(cg0Var, euh.t(34, 34, 16, 0, 0, 11, 0));
+        bwa bwaVar = new bwa(context);
+        this.b = bwaVar;
+        int i = yle.d5;
+        ane.W(bwaVar, i, null);
+        bwaVar.setTypeface(nm.o());
+        bwaVar.setTextSize(16);
+        bwaVar.setGravity((fj6.a0 ? 5 : 3) | 16);
+        addView(bwaVar, euh.q(0, 24, 1.0f, 16, 0, 0, 0, 0));
         TextView textView = new TextView(context);
         this.c = textView;
-        cke.X(textView, aje.l5, null);
+        ane.X(textView, yle.l5, null);
         textView.setTextSize(1, 13.0f);
-        addView(textView, nqh.q(-2, -2, 0.0f, 21, 4, 0, 2, 0));
+        addView(textView, euh.q(-2, -2, 0.0f, 21, 4, 0, 2, 0));
         TextView textView2 = new TextView(context);
         this.d = textView2;
-        cke.X(textView2, i, null);
+        ane.X(textView2, i, null);
         textView2.setTextSize(1, 13.0f);
-        addView(textView2, nqh.q(-2, -2, 0.0f, 21, 2, 0, 4, 0));
-        this.f = new dab(20, huaVar);
+        addView(textView2, euh.q(-2, -2, 0.0f, 21, 2, 0, 4, 0));
+        this.f = new wbb(20, bwaVar);
     }
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(aje.t9));
+        hashSet.add(Integer.valueOf(yle.t9));
     }
 
     public float getPlaceholderAlpha() {
@@ -94,9 +94,9 @@ public class PollVotesAlert$UserCell extends LinearLayout implements tie {
         int M3;
         int M4;
         int i;
-        ir8 ir8Var = this.I;
-        RectF rectF = ir8Var.F1;
-        Paint paint = ir8Var.z1;
+        at8 at8Var = this.I;
+        RectF rectF = at8Var.F1;
+        Paint paint = at8Var.z1;
         float f = 0.0f;
         if (this.x || this.y != 0.0f) {
             paint.setAlpha((int) (this.y * 255.0f));
@@ -109,7 +109,7 @@ public class PollVotesAlert$UserCell extends LinearLayout implements tie {
                 M = nm.M(65.0f);
                 M2 = nm.M(60.0f);
             }
-            if (ki6.a0) {
+            if (fj6.a0) {
                 M = (getMeasuredWidth() - M) - M2;
             }
             rectF.set(M, measuredHeight - nm.M(4.0f), M + M2, nm.M(4.0f) + measuredHeight);
@@ -121,25 +121,25 @@ public class PollVotesAlert$UserCell extends LinearLayout implements tie {
                 M3 = nm.M(131.0f);
                 M4 = nm.M(80.0f);
             }
-            if (ki6.a0) {
+            if (fj6.a0) {
                 M3 = (getMeasuredWidth() - M3) - M4;
             }
             rectF.set(M3, measuredHeight - nm.M(4.0f), M3 + M4, nm.M(4.0f) + measuredHeight);
             canvas.drawRoundRect(rectF, nm.M(4.0f), nm.M(4.0f), paint);
         }
         if (this.s) {
-            if (!ki6.a0) {
+            if (!fj6.a0) {
                 f = nm.M(64.0f);
             }
             float f2 = f;
             float measuredHeight2 = getMeasuredHeight() - 1;
             int measuredWidth = getMeasuredWidth();
-            if (ki6.a0) {
+            if (fj6.a0) {
                 i = nm.M(64.0f);
             } else {
                 i = 0;
             }
-            canvas.drawLine(f2, measuredHeight2, measuredWidth - i, getMeasuredHeight() - 1, aje.h0);
+            canvas.drawLine(f2, measuredHeight2, measuredWidth - i, getMeasuredHeight() - 1, yle.h0);
         }
     }
 
@@ -156,27 +156,27 @@ public class PollVotesAlert$UserCell extends LinearLayout implements tie {
     @Override
     public final void updateColors() {
         boolean z;
-        dab dabVar = this.f;
-        if (dabVar != null) {
+        wbb wbbVar = this.f;
+        if (wbbVar != null) {
             try {
-                an anVar = dabVar.a;
+                an anVar = wbbVar.a;
                 if (anVar != null) {
                     z = true;
                 } else {
                     z = false;
                 }
                 if (z && anVar.J != null) {
-                    int i = aje.t9;
-                    ir8 ir8Var = this.I;
-                    bo boVar = ir8.K1;
-                    anVar.k(Integer.valueOf(aje.u0(i, ir8Var.K0)));
-                    hua huaVar = this.b;
-                    if (huaVar != null) {
-                        huaVar.invalidate();
+                    int i = yle.t9;
+                    at8 at8Var = this.I;
+                    bo boVar = at8.K1;
+                    anVar.k(Integer.valueOf(yle.u0(i, at8Var.K0)));
+                    bwa bwaVar = this.b;
+                    if (bwaVar != null) {
+                        bwaVar.invalidate();
                     }
                 }
             } catch (Exception e) {
-                tg4.g(e, true);
+                ug4.g(e, true);
             }
         }
     }

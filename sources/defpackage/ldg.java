@@ -1,3 +1,4 @@
 package defpackage;
-public final class ldg extends o1g {
+public abstract class ldg extends h5g implements pdg {
+    public static final int b = 0;
 }

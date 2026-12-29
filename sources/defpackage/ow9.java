@@ -1,289 +1,186 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.SurfaceTexture;
-import android.view.View;
+import android.content.SharedPreferences;
+import android.text.TextUtils;
 import java.util.ArrayList;
-import org.telegram.messenger.MediaController;
+import java.util.Arrays;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
-public final class ow9 implements um8 {
-    public final xm8 a = we3.b().h(this);
-    public ym8 b;
-    public yw9 c;
+public final class ow9 {
+    public static volatile long g;
+    public static volatile long h;
+    public static final HashSet i = new HashSet(Arrays.asList("audio/mpeg3", "audio/mpeg", "audio/ogg", "audio/m4a"));
+    public final long a;
+    public final int c;
+    public int d;
+    public boolean f;
+    public String b = null;
+    public final ArrayList e = new ArrayList();
 
-    @Override
-    public final void B(Rect rect) {
-        rect.setEmpty();
-    }
-
-    @Override
-    public final View C(LaunchActivity launchActivity) {
-        return null;
-    }
-
-    @Override
-    public final boolean E() {
-        xx9 xx9Var;
-        xa7 xa7Var = MediaController.x().y0;
-        if (xa7Var != null && xa7Var.t4() && xa7Var.I0() != null) {
-            xx9Var = xa7Var.W1(wx9.a(xa7Var.I0().id));
-        } else {
-            xx9Var = null;
+    public ow9(int i2) {
+        this.c = i2;
+        this.a = t9f.h(i2).n;
+        SharedPreferences d = d();
+        try {
+            g = d.getLong("hash", 0L);
+            h = d.getLong("lastReload", 0L);
+        } catch (Exception e) {
+            ug4.g(e, true);
         }
-        if (xx9Var != null && MediaController.x().A(xa7Var) <= xx9Var.e + 100) {
-            return true;
+        nm.h3(new mw9(this, (byte) 0));
+    }
+
+    public final void a(TLRPC.Document document) {
+        if (document == null || c(document.id) != null) {
+            return;
         }
-        return false;
+        ?? obj = new Object();
+        obj.a = document;
+        int i2 = this.d;
+        this.d = i2 + 1;
+        obj.c = i2;
+        obj.d = false;
+        this.e.add(obj);
+        h();
     }
 
-    @Override
-    public final View G() {
-        return null;
-    }
-
-    @Override
-    public final boolean H() {
-        return false;
-    }
-
-    @Override
-    public final int J() {
-        return 1;
-    }
-
-    @Override
-    public final int L() {
-        return 1;
-    }
-
-    @Override
-    public final boolean P() {
-        return false;
-    }
-
-    @Override
-    public final boolean Q() {
-        return false;
-    }
-
-    @Override
-    public final po8 S() {
-        return null;
-    }
-
-    @Override
-    public final boolean T() {
-        return false;
-    }
-
-    @Override
-    public final void U() {
-        this.b = null;
-        MediaController x = MediaController.x();
-        boolean z = this.a.f;
-        if (x.L0 == this) {
-            x.L0 = null;
-            ccf ccfVar = x.I0;
-            if (ccfVar != null) {
-                ccfVar.z0(null);
-            }
-            if (z) {
-                x.l(true, true, false, false);
-            }
-        }
-    }
-
-    @Override
-    public final int Z() {
-        return 1;
-    }
-
-    public final void a() {
-        this.a.b();
-    }
-
-    @Override
-    public final yw9 a0() {
-        xx9 xx9Var;
-        xa7 xa7Var = MediaController.x().y0;
-        if (xa7Var != null && xa7Var.t4() && xa7Var.I0() != null) {
-            xx9Var = xa7Var.W1(wx9.a(xa7Var.I0().id));
-        } else {
-            xx9Var = null;
-        }
-        if (xx9Var == null) {
-            return null;
-        }
-        yw9 yw9Var = this.c;
-        if (yw9Var == null) {
-            yw9Var = new yw9();
-            this.c = yw9Var;
-        }
-        yw9Var.f(xx9Var, Math.max(0L, MediaController.x().A(xa7Var)));
-        return this.c;
-    }
-
-    @Override
     public final void b() {
-        xa7 xa7Var = MediaController.x().y0;
-        if (xa7Var != null) {
-            MediaController.x().P(xa7Var, true);
+        if (!this.f) {
+            f(true);
+            this.f = true;
         }
+        Utilities.e.b(new po9(this, new ArrayList(this.e), (byte) 9));
     }
 
-    @Override
-    public final float b0() {
-        return 0.0f;
-    }
-
-    @Override
-    public final void d(long j) {
-        xa7 xa7Var = MediaController.x().y0;
-        long duration = getDuration();
-        if (xa7Var != null && duration > 0) {
-            MediaController.x().f0(xa7Var, ((float) j) / ((float) duration));
+    public final TLRPC.Document c(long j) {
+        ArrayList arrayList = this.e;
+        if (!this.f) {
+            f(true);
+            this.f = true;
         }
-    }
-
-    @Override
-    public final boolean g() {
-        if (MediaController.x().y0 != null && !MediaController.x().G()) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final long getDuration() {
-        xa7 xa7Var = MediaController.x().y0;
-        if (xa7Var != null) {
-            return (long) (xa7Var.P0() * 1000.0d);
-        }
-        return 0L;
-    }
-
-    @Override
-    public final void i() {
-        xa7 xa7Var = MediaController.x().y0;
-        if (xa7Var != null) {
-            MediaController.x().Q(xa7Var);
-        }
-    }
-
-    @Override
-    public final boolean i0() {
-        TLRPC.Document I0;
-        xa7 xa7Var = MediaController.x().y0;
-        if (xa7Var != null && (I0 = xa7Var.I0()) != null && xa7Var.W1(wx9.a(I0.id)) != null) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean j0() {
-        return false;
-    }
-
-    @Override
-    public final long k() {
-        xa7 xa7Var = MediaController.x().y0;
-        if (xa7Var != null) {
-            return (long) (xa7Var.P0() * xa7Var.b0 * 1000.0d);
-        }
-        return 0L;
-    }
-
-    @Override
-    public final boolean k0() {
-        return false;
-    }
-
-    @Override
-    public final int q() {
-        return 0;
-    }
-
-    @Override
-    public final void r(SurfaceTexture surfaceTexture, Bitmap bitmap) {
-        surfaceTexture.release();
-    }
-
-    @Override
-    public final boolean s() {
-        TLRPC.Message message;
-        xa7 xa7Var = MediaController.x().y0;
-        if (xa7Var == null) {
-            return false;
-        }
-        if (!xa7Var.s4() && ((message = xa7Var.k) == null || !message.noforwards)) {
-            long E0 = xa7.E0(message);
-            if (!fj3.B(E0) && !gj7.w1(xa7Var.K1).I2(E0)) {
-                return false;
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            try {
+                if (arrayList.get(i2) != null && ((nw9) arrayList.get(i2)).a != null && ((nw9) arrayList.get(i2)).a.id == j) {
+                    return ((nw9) arrayList.get(i2)).a;
+                }
+            } catch (Exception e) {
+                ug4.g(e, true);
+                return null;
             }
         }
-        return true;
+        return null;
     }
 
-    @Override
-    public final boolean u() {
-        return false;
+    public final SharedPreferences d() {
+        if (this.b == null) {
+            this.b = "ringtones_pref_" + this.a;
+        }
+        return a.b.getSharedPreferences(this.b, 0);
     }
 
-    @Override
-    public final boolean x(boolean z, float f, j7a j7aVar) {
-        return false;
+    public final String e(long j) {
+        if (!this.f) {
+            f(true);
+            this.f = true;
+        }
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList = this.e;
+            if (i2 < arrayList.size()) {
+                if (((nw9) arrayList.get(i2)).a != null && ((nw9) arrayList.get(i2)).a.id == j) {
+                    if (!TextUtils.isEmpty(((nw9) arrayList.get(i2)).b)) {
+                        return ((nw9) arrayList.get(i2)).b;
+                    }
+                    pg4.I(this.c);
+                    return pg4.L(((nw9) arrayList.get(i2)).a).toString();
+                }
+                i2++;
+            } else {
+                return "NoSound";
+            }
+        }
     }
 
-    @Override
-    public final boolean z() {
-        return false;
+    public final void f(boolean z) {
+        SharedPreferences d = d();
+        int i2 = d.getInt("count", 0);
+        ArrayList arrayList = this.e;
+        arrayList.clear();
+        for (int i3 = 0; i3 < i2; i3++) {
+            String string = d.getString("tone_document" + i3, "");
+            String string2 = d.getString("tone_local_path" + i3, "");
+            SerializedData serializedData = new SerializedData(Utilities.w(string));
+            try {
+                TLRPC.Document TLdeserialize = TLRPC.Document.TLdeserialize(serializedData, serializedData.readInt32(true), true);
+                ?? obj = new Object();
+                obj.a = TLdeserialize;
+                obj.b = string2;
+                int i4 = this.d;
+                this.d = i4 + 1;
+                obj.c = i4;
+                arrayList.add(obj);
+            } catch (Throwable th) {
+                boolean z2 = z21.a;
+                ug4.g(th, true);
+            }
+        }
+        if (z) {
+            nm.h3(new mw9(this, (byte) 1));
+        }
     }
 
-    @Override
-    public final void K() {
+    public final void g(boolean z) {
+        boolean z2;
+        if (!z && System.currentTimeMillis() - h <= 86400000) {
+            z2 = false;
+        } else {
+            z2 = true;
+        }
+        ?? tLMethod = new TLMethod();
+        tLMethod.hash = g;
+        if (z2) {
+            ConnectionsManager.getInstance(this.c).sendRequest(tLMethod, new yj5(this, (byte) 26));
+            return;
+        }
+        if (!this.f) {
+            f(true);
+            this.f = true;
+        }
+        b();
     }
 
-    @Override
-    public final void Y() {
-    }
-
-    @Override
-    public final void D(View view) {
-    }
-
-    @Override
-    public final void F(View view) {
-    }
-
-    @Override
-    public final void I(ym8 ym8Var) {
-    }
-
-    @Override
-    public final void N(float f) {
-    }
-
-    @Override
-    public final void X(View view) {
-    }
-
-    @Override
-    public final void l(View view) {
-    }
-
-    @Override
-    public final void l0(int i) {
-    }
-
-    @Override
-    public final void d0(int i, ArrayList arrayList) {
-    }
-
-    @Override
-    public final void h0(Canvas canvas, int i, int i2) {
+    public final void h() {
+        SharedPreferences d = d();
+        d.edit().clear().apply();
+        SharedPreferences.Editor edit = d.edit();
+        int i2 = 0;
+        int i3 = 0;
+        while (true) {
+            ArrayList arrayList = this.e;
+            if (i2 < arrayList.size()) {
+                if (!((nw9) arrayList.get(i2)).d) {
+                    i3++;
+                    TLRPC.Document document = ((nw9) arrayList.get(i2)).a;
+                    String str = ((nw9) arrayList.get(i2)).b;
+                    SerializedData serializedData = new SerializedData(document.getObjectSize());
+                    document.serializeToStream(serializedData);
+                    edit.putString("tone_document" + i2, Utilities.f(serializedData.toByteArray()));
+                    if (str != null) {
+                        edit.putString("tone_local_path" + i2, str);
+                    }
+                }
+                i2++;
+            } else {
+                edit.putInt("count", i3);
+                edit.apply();
+                ex7.f(this.c).k(ex7.n5, new Object[0]);
+                return;
+            }
+        }
     }
 }

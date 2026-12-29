@@ -1,16 +1,8 @@
 package defpackage;
 
-import android.opengl.EGLContext;
-import android.opengl.EGLDisplay;
-import android.opengl.EGLSurface;
-public interface f55 {
-    EGLContext d(EGLDisplay eGLDisplay, int i, int[] iArr);
+import android.content.Context;
+public interface f55 extends qy3 {
+    boolean d(int i, int i2);
 
-    EGLSurface h(EGLDisplay eGLDisplay, Object obj, int i, boolean z);
-
-    m55 j(int i, int i2, int i3);
-
-    EGLSurface o(EGLContext eGLContext, EGLDisplay eGLDisplay);
-
-    void s(EGLDisplay eGLDisplay);
+    m55 f(Context context, boolean z);
 }

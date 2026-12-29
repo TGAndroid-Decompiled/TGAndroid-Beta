@@ -1,34 +1,55 @@
 package defpackage;
+public abstract class au8 implements ut8 {
+    public static final wt8 a;
+    public static final au8[] b;
 
-import android.app.Activity;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.PremiumPreviewFragment;
-public final class au8 extends v9a {
-    public final yf7 i2;
-    public final m9a[] j2;
-    public final PremiumPreviewFragment k2;
+    static {
+        wt8 wt8Var = new wt8();
+        a = wt8Var;
+        b = new au8[]{wt8Var, new au8() {
+            @Override
+            public final boolean apply(Object obj) {
+                return false;
+            }
 
-    public au8(PremiumPreviewFragment premiumPreviewFragment, PremiumPreviewFragment premiumPreviewFragment2, Activity activity, Integer num, int i, wie wieVar, int i2, yf7 yf7Var, m9a[] m9aVarArr) {
-        super(premiumPreviewFragment2, activity, true, num, i, true, wieVar, i2);
-        this.k2 = premiumPreviewFragment;
-        this.i2 = yf7Var;
-        this.j2 = m9aVarArr;
+            @Override
+            public final String toString() {
+                return "Predicates.alwaysFalse()";
+            }
+        }, new au8() {
+            @Override
+            public final boolean apply(Object obj) {
+                if (obj == null) {
+                    return true;
+                }
+                return false;
+            }
+
+            @Override
+            public final String toString() {
+                return "Predicates.isNull()";
+            }
+        }, new au8() {
+            @Override
+            public final boolean apply(Object obj) {
+                if (obj != null) {
+                    return true;
+                }
+                return false;
+            }
+
+            @Override
+            public final String toString() {
+                return "Predicates.notNull()";
+            }
+        }};
     }
 
-    @Override
-    public final float getScrimDrawableTranslationY() {
-        return 0.0f;
+    public static au8 valueOf(String str) {
+        return (au8) Enum.valueOf(au8.class, str);
     }
 
-    @Override
-    public final void n(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        this.i2.a(l, num);
-        m9a m9aVar = this.j2[0];
-        if (m9aVar != null) {
-            this.k2.y0 = null;
-            m9aVar.dismiss();
-        }
+    public static au8[] values() {
+        return (au8[]) b.clone();
     }
 }

@@ -24,13 +24,13 @@ public final class p8 implements re {
                     v8Var.getParentActivity().startActivity(intent);
                     return;
                 } catch (Exception e) {
-                    tg4.g(e, true);
+                    ug4.g(e, true);
                     return;
                 }
             default:
-                po6 po6Var = new po6();
-                po6Var.J = (byte) 2;
-                v8Var.presentFragment(po6Var, true);
+                kp6 kp6Var = new kp6();
+                kp6Var.J = (byte) 2;
+                v8Var.presentFragment(kp6Var, true);
                 return;
         }
     }

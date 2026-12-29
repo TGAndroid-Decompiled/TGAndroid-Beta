@@ -1,10 +1,12 @@
 package defpackage;
 public abstract class pzh {
-    public static int a(fpc fpcVar) {
-        lpc lpcVar = fpcVar.rarity;
-        if (lpcVar instanceof mpc) {
-            return ((mpc) lpcVar).permille;
+    public static boolean a(float[] fArr) {
+        if (fArr != null && fArr.length == 8) {
+            float f = fArr[0];
+            if (f == fArr[1] && f == fArr[2] && f == fArr[3] && f == fArr[4] && f == fArr[5] && f == fArr[6] && f == fArr[7]) {
+                return true;
+            }
         }
-        return 0;
+        return false;
     }
 }

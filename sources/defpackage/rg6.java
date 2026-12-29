@@ -1,19 +1,72 @@
 package defpackage;
+public abstract class rg6 {
+    public final v08 a;
+    public boolean b;
+    public int c = -1;
+    public final mr7 d;
 
-import org.telegram.tgnet.RequestDelegate;
-public final class rg6 implements RequestDelegate {
-    public final byte a;
-    public final sg6 b;
-    public final int c;
-
-    public rg6(sg6 sg6Var, int i, byte b) {
-        this.a = b;
-        this.b = sg6Var;
-        this.c = i;
+    public rg6(mr7 mr7Var, v08 v08Var) {
+        this.d = mr7Var;
+        this.a = v08Var;
     }
 
-    @Override
-    public final void run(org.telegram.tgnet.TLObject r13, org.telegram.tgnet.TLRPC.TL_error r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rg6.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
+    public final void a(boolean z) {
+        int i;
+        boolean z2;
+        boolean z3;
+        if (z != this.b) {
+            this.b = z;
+            if (z) {
+                i = 1;
+            } else {
+                i = -1;
+            }
+            mr7 mr7Var = this.d;
+            int i2 = mr7Var.c;
+            mr7Var.c = i + i2;
+            if (!mr7Var.d) {
+                mr7Var.d = true;
+                while (true) {
+                    try {
+                        int i3 = mr7Var.c;
+                        if (i2 == i3) {
+                            break;
+                        }
+                        if (i2 == 0 && i3 > 0) {
+                            z2 = true;
+                        } else {
+                            z2 = false;
+                        }
+                        if (i2 > 0 && i3 == 0) {
+                            z3 = true;
+                        } else {
+                            z3 = false;
+                        }
+                        if (z2) {
+                            mr7Var.e();
+                        } else if (z3) {
+                            mr7Var.f();
+                        }
+                        i2 = i3;
+                    } finally {
+                        mr7Var.d = false;
+                    }
+                }
+            }
+            if (this.b) {
+                mr7Var.c(this);
+            }
+        }
+    }
+
+    public boolean d(ha6 ha6Var) {
+        return false;
+    }
+
+    public boolean e() {
+        return true;
+    }
+
+    public void c() {
     }
 }

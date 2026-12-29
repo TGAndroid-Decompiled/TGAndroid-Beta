@@ -1,5 +1,5 @@
 package defpackage;
-public final class kb0 extends r13 {
+public final class kb0 extends s13 {
     public final lb0 a;
     public final String b;
     public final String c;
@@ -14,8 +14,8 @@ public final class kb0 extends r13 {
 
     public final boolean equals(Object obj) {
         if (obj != this) {
-            if (obj instanceof r13) {
-                kb0 kb0Var = (kb0) ((r13) obj);
+            if (obj instanceof s13) {
+                kb0 kb0Var = (kb0) ((s13) obj);
                 if (this.a.equals(kb0Var.a) && this.b.equals(kb0Var.b) && this.c.equals(kb0Var.c) && this.d == kb0Var.d) {
                     return true;
                 }
@@ -39,6 +39,6 @@ public final class kb0 extends r13 {
         sb.append(", parameterValue=");
         sb.append(this.c);
         sb.append(", templateVersion=");
-        return ss6.r(sb, this.d, "}");
+        return zt6.r(sb, this.d, "}");
     }
 }

@@ -10,36 +10,36 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import java.io.InputStream;
 import org.telegram.ui.LaunchActivity;
-public final class a implements d8f {
-    public final vne a;
+public final class a implements ubf {
+    public final wqe a;
     public final boolean[] b;
-    public final wne c;
-    public final jvf d;
-    public final d8f e;
+    public final xqe c;
+    public final fzf d;
+    public final ubf e;
 
-    public a(vne vneVar, boolean[] zArr, wne wneVar, jvf jvfVar, d8f d8fVar) {
-        this.a = vneVar;
+    public a(wqe wqeVar, boolean[] zArr, xqe xqeVar, fzf fzfVar, ubf ubfVar) {
+        this.a = wqeVar;
         this.b = zArr;
-        this.c = wneVar;
-        this.d = jvfVar;
-        this.e = d8fVar;
+        this.c = xqeVar;
+        this.d = fzfVar;
+        this.e = ubfVar;
     }
 
     @Override
     public final void a(Object obj) {
-        vne vneVar = this.a;
+        wqe wqeVar = this.a;
         boolean[] zArr = this.b;
-        wne wneVar = this.c;
-        jvf jvfVar = this.d;
-        d8f d8fVar = this.e;
+        xqe xqeVar = this.c;
+        fzf fzfVar = this.d;
+        ubf ubfVar = this.e;
         InputStream inputStream = (InputStream) obj;
-        wne.a(vneVar);
+        xqe.a(wqeVar);
         if (zArr[0]) {
             return;
         }
-        vne d = wne.d(wneVar, "readHTML");
-        String str = jvfVar.a;
-        final yv0 yv0Var = new yv0(d, zArr, wneVar, jvfVar, d8fVar, (byte) 9);
+        wqe d = xqe.d(xqeVar, "readHTML");
+        String str = fzfVar.a;
+        final yv0 yv0Var = new yv0(d, zArr, xqeVar, fzfVar, ubfVar, (byte) 9);
         if (inputStream == null) {
             yv0Var.a(null);
             return;
@@ -58,8 +58,8 @@ public final class a implements d8f {
             yv0Var.a(null);
             return;
         }
-        final cvf cvfVar = new cvf(context, (byte) 0);
-        ((ViewGroup) rootView).addView(cvfVar);
+        final zyf zyfVar = new zyf(context, (byte) 0);
+        ((ViewGroup) rootView).addView(zyfVar);
         final WebView webView = new WebView(context);
         WebSettings settings = webView.getSettings();
         settings.setAllowContentAccess(false);
@@ -71,14 +71,14 @@ public final class a implements d8f {
         settings.setDomStorageEnabled(false);
         settings.setAllowFileAccessFromFileURLs(false);
         settings.setAllowUniversalAccessFromFileURLs(false);
-        webView.setWebViewClient(new dvf(jvfVar, inputStream));
+        webView.setWebViewClient(new azf(fzfVar, inputStream));
         webView.setWebChromeClient(new WebChromeClient());
-        cvfVar.addView(webView, nqh.c(-1.0f, -1));
+        zyfVar.addView(webView, euh.c(-1.0f, -1));
         final boolean[] zArr2 = {false};
         webView.addJavascriptInterface(new Object() {
             @JavascriptInterface
             public void done(String str2) {
-                nm.h3(new n4b(zArr2, webView, cvfVar, str2, yv0Var));
+                nm.h3(new g6b(zArr2, webView, zyfVar, str2, yv0Var));
             }
         }, "Instant");
         webView.loadUrl(str);

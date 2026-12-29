@@ -1,34 +1,27 @@
 package defpackage;
+public final class cx8 {
+    public final String a;
+    public final String b;
+    public final int c;
 
-import android.os.Handler;
-public final class cx8 implements da6 {
-    public static final cx8 r = new cx8();
-    public int a;
-    public int b;
-    public Handler e;
-    public boolean c = true;
-    public boolean d = true;
-    public final fa6 f = new fa6(this);
-    public final hh8 h = new hh8(this, (byte) 27);
-    public final mk4 n = new mk4(this);
-
-    public final void a() {
-        int i = this.b + 1;
-        this.b = i;
-        if (i == 1) {
-            if (this.c) {
-                this.f.e(t96.ON_RESUME);
-                this.c = false;
-                return;
-            }
-            Handler handler = this.e;
-            handler.getClass();
-            handler.removeCallbacks(this.h);
-        }
+    public cx8(String str, String str2) {
+        this.a = str;
+        this.b = str2;
+        this.c = str2.hashCode() + (str.hashCode() * 31);
     }
 
-    @Override
-    public final fa6 m() {
-        return this.f;
+    public final boolean equals(Object obj) {
+        if (obj instanceof cx8) {
+            cx8 cx8Var = (cx8) obj;
+            if (this.a.equals(cx8Var.a) && this.b.equals(cx8Var.b)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.c;
     }
 }

@@ -1,27 +1,54 @@
 package defpackage;
-public final class bh6 {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public boolean e;
 
-    public bh6(boolean z, int i, int i2, int i3, int i4) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = z;
+import android.graphics.SurfaceTexture;
+import android.view.Surface;
+public final class bh6 implements Runnable {
+    public final byte a;
+    public final Surface b;
+    public final SurfaceTexture c;
+
+    public bh6(Surface surface, SurfaceTexture surfaceTexture, byte b) {
+        this.a = b;
+        this.b = surface;
+        this.c = surfaceTexture;
     }
 
-    public final boolean a(int i) {
-        if (i == 1) {
-            if (this.a - this.b <= 1) {
-                return false;
-            }
-        } else if (this.c - this.d <= 1) {
-            return false;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        SurfaceTexture surfaceTexture = this.c;
+        Surface surface = this.b;
+        switch (b) {
+            case 0:
+                if (surface != null) {
+                    surface.release();
+                }
+                surfaceTexture.release();
+                return;
+            case 1:
+                if (surface != null) {
+                    surface.release();
+                }
+                if (surfaceTexture != null) {
+                    surfaceTexture.release();
+                    return;
+                }
+                return;
+            case 2:
+                if (surface != null) {
+                    surface.release();
+                }
+                surfaceTexture.release();
+                return;
+            case 3:
+                nm.h3(new bh6(surface, surfaceTexture, (byte) 4));
+                return;
+            default:
+                if (surface != null) {
+                    surface.release();
+                }
+                surfaceTexture.release();
+                return;
         }
-        return true;
     }
 }

@@ -2,22 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class f8c extends x7c {
+public final class f8c extends c8c {
     @Override
     public final String getName() {
-        return "inputStickerSetID";
+        return "inputPaymentCredentialsSaved";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.id = inputSerializedData.readInt64(z);
-        this.access_hash = inputSerializedData.readInt64(z);
+        this.id = inputSerializedData.readString(z);
+        this.tmp_password = inputSerializedData.readByteArray(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1645763991);
-        outputSerializedData.writeInt64(this.id);
-        outputSerializedData.writeInt64(this.access_hash);
+        outputSerializedData.writeInt32(-1056001329);
+        outputSerializedData.writeString(this.id);
+        outputSerializedData.writeByteArray(this.tmp_password);
     }
 }

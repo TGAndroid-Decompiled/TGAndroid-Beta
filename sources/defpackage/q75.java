@@ -1,35 +1,10 @@
 package defpackage;
-public final class q75 {
-    public String a;
-    public String b;
 
-    public q75(String str, String str2, byte b) {
-        switch (b) {
-            case 1:
-                this.a = str;
-                this.b = str2;
-                return;
-            default:
-                dvh.c(str.length() <= 23, "tag \"%s\" is longer than the %d character maximum", str, 23);
-                this.a = str;
-                this.b = (str2 == null || str2.length() <= 0) ? null : str2;
-                return;
-        }
-    }
+import java.util.Set;
+public abstract class q75 extends hi0 {
+    public final Set E;
 
-    public final a99 a() {
-        if (!"first_party".equals(this.b)) {
-            if (this.a != null) {
-                if (this.b != null) {
-                    return new a99(this);
-                }
-                ji6.l("Product type must be provided.");
-                return null;
-            }
-            ji6.l("Product id must be provided.");
-            return null;
-        }
-        ji6.l("Serialized doc id must be provided for first party products.");
-        return null;
+    public q75(int r11, defpackage.bi4 r12, defpackage.x75 r13, defpackage.y75 r14, android.content.Context r15, android.os.Looper r16) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.q75.<init>(int, bi4, x75, y75, android.content.Context, android.os.Looper):void");
     }
 }

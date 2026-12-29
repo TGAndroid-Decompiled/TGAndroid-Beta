@@ -1,56 +1,50 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.widget.TextView;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PasskeysActivity;
-public final class uc6 implements w7f {
-    public final byte a;
-    public final zc6 b;
-    public final String c;
+public final class uc6 extends qx3 {
+    public boolean I;
+    public final wc6 J;
 
-    public uc6(zc6 zc6Var, String str, byte b) {
-        this.a = b;
-        this.b = zc6Var;
-        this.c = str;
+    public uc6(wc6 wc6Var, Context context, String str, ule uleVar) {
+        super(context, str, false, false, -1, uleVar);
+        this.J = wc6Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        String str = this.c;
-        zc6 zc6Var = this.b;
-        switch (b) {
-            case 0:
-                o3d o3dVar = (o3d) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                zc6Var.c();
-                if (o3dVar != null) {
-                    zc6Var.v(new PasskeysActivity(o3dVar.passkeys), false);
-                    if ("create".equalsIgnoreCase(str)) {
-                        zc6Var.y("addPasskeyRow");
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                oc5 oc5Var = (oc5) obj;
-                String str2 = (String) obj2;
-                zc6Var.c();
-                if (oc5Var == null) {
-                    if (str2 == null) {
-                        str2 = ki6.M0(2131742351, null);
-                    }
-                    u41.c0(str2);
-                    return;
-                }
-                e T = LaunchActivity.T();
-                if (T != null && T.getContext() != null) {
-                    sc5.D(T.getContext(), zc6Var.b, oc5Var, null, T.getResourceProvider(), null, new tc6(zc6Var, str, (byte) 2));
-                    return;
-                }
-                return;
+    public final void b(Editable editable) {
+        int i;
+        int i2;
+        if (this.I) {
+            return;
+        }
+        if (TextUtils.isEmpty(editable)) {
+            this.J.s.setText("");
+            return;
+        }
+        try {
+            long parseLong = Long.parseLong(editable.toString());
+            if (parseLong > this.J.getMessagesController().r4.R2.f()) {
+                this.I = true;
+                parseLong = this.J.getMessagesController().r4.R2.f();
+                setText(Long.toString(parseLong));
+                this.I = false;
+            }
+            wc6 wc6Var = this.J;
+            TextView textView = wc6Var.s;
+            if (wc6Var.getConnectionsManager().isTestBackend()) {
+                i = 2131745681;
+            } else {
+                i = 2131745684;
+            }
+            ck0 h = ck0.h();
+            i2 = ((e) this.J).currentAccount;
+            textView.setText(fj6.a0(null, null, i, h.e((long) ((parseLong / 1000.0d) * mk7.w1(i2).r4.K3.i), "USD")));
+        } catch (Exception e) {
+            ug4.g(e, true);
         }
     }
 }

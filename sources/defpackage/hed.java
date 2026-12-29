@@ -2,25 +2,21 @@ package defpackage;
 
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-public final class hed extends TLObject {
-    public ArrayList<ylc> result;
-
-    @Override
-    public final String getName() {
-        return "messages.translatedRichMessage";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.result = Vector.deserialize(inputSerializedData, new ncd((byte) 6), z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1107532175);
-        Vector.serialize(outputSerializedData, this.result);
+public abstract class hed extends TLObject {
+    public static hed a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -2011186869) {
+            if (i != 1874111879) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.groups = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (hed) TLObject.TLdeserialize("messages.EmojiGroups", tLObject, inputSerializedData, i, z);
     }
 }

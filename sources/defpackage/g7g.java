@@ -1,24 +1,29 @@
 package defpackage;
+public final class g7g extends u7g {
+    public final byte b = 0;
+    public final Object c;
 
-import android.graphics.PointF;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class g7g extends c4 {
-    public static final Parcelable.Creator<g7g> CREATOR = new oig((byte) 4);
-    public final PointF[] a;
-    public final int b;
-
-    public g7g(PointF[] pointFArr, int i) {
-        this.a = pointFArr;
-        this.b = i;
+    public g7g(h7g h7gVar, h7g h7gVar2) {
+        super(h7gVar2);
+        this.c = h7gVar;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = wwh.r(parcel, 20293);
-        wwh.o(parcel, 2, this.a, i);
-        wwh.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        wwh.s(parcel, r);
+    public final void a() {
+        byte b = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                ((h7g) obj).M(1);
+                return;
+            default:
+                ((fi0) obj).a(new wu2(16, null, null));
+                return;
+        }
+    }
+
+    public g7g(k7g k7gVar, t7g t7gVar, fi0 fi0Var) {
+        super(t7gVar);
+        this.c = fi0Var;
     }
 }

@@ -1,10 +1,8 @@
 package defpackage;
+public interface hmb {
+    void c(boolean z);
 
-import java.util.ArrayList;
-public final class hmb {
-    public final ArrayList a;
+    boolean h(long j, int i, int i2, int i3, imb imbVar);
 
-    public hmb(ArrayList arrayList) {
-        this.a = arrayList;
-    }
+    void s(long j, int i, dg8 dg8Var);
 }

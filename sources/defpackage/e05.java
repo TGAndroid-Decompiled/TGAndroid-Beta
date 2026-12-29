@@ -1,182 +1,118 @@
 package defpackage;
 public final class e05 {
-    public final d05 a;
+    public static final e05 h = new e05(4201, 4096, 1);
+    public static final e05 i = new e05(1033, 1024, 1);
+    public static final e05 j = new e05(67, 64, 1);
+    public static final e05 k = new e05(19, 16, 1);
+    public static final e05 l = new e05(285, 256, 0);
+    public static final e05 m = new e05(301, 256, 1);
+    public final int[] a;
     public final int[] b;
+    public final f05 c;
+    public final f05 d;
+    public final short e;
+    public final short f;
+    public final boolean g;
 
-    public e05(d05 d05Var, int[] iArr) {
-        if (iArr.length != 0) {
-            this.a = d05Var;
-            int length = iArr.length;
-            int i = 1;
-            if (length > 1 && iArr[0] == 0) {
-                while (i < length && iArr[i] == 0) {
-                    i++;
+    public e05(int i2, int i3, int i4) {
+        if (i3 >= 2) {
+            int i5 = i3 - 1;
+            if ((i3 & i5) == 0) {
+                this.f = i2;
+                this.e = i3;
+                this.g = i4;
+                this.a = new int[i5 << 1];
+                this.b = new int[i3];
+                int i6 = 1;
+                for (int i7 = 0; i7 < i5; i7++) {
+                    if (i6 != 0 && (i7 <= 0 || (i6 != 1 && this.b[i6] == 0))) {
+                        int[] iArr = this.a;
+                        iArr[i7] = i6;
+                        iArr[i7 + i5] = i6;
+                        this.b[i6] = i7;
+                        i6 <<= 1;
+                        if (i6 >= i3) {
+                            i6 = (i6 ^ i2) & i5;
+                        }
+                    } else {
+                        throw new IllegalArgumentException("Polynomial 0x" + Integer.toHexString(i2) + " is not primitive for GF(" + i3 + ')');
+                    }
                 }
-                if (i == length) {
-                    this.b = new int[]{0};
+                if (i6 == 1) {
+                    this.c = new f05(this, new int[]{0});
+                    this.d = new f05(this, new int[]{1});
                     return;
                 }
-                int i2 = length - i;
-                int[] iArr2 = new int[i2];
-                this.b = iArr2;
-                System.arraycopy(iArr, i, iArr2, 0, i2);
-                return;
+                throw new IllegalArgumentException("Polynomial 0x" + Integer.toHexString(i2) + " is not primitive for GF(" + i3 + ')');
             }
-            this.b = iArr;
-            return;
         }
-        q78.d();
+        ej6.j(mob.j(i3, "Field size must be a power of 2 >= 2: "));
         throw null;
     }
 
-    public final e05 a(e05 e05Var) {
-        d05 d05Var = e05Var.a;
-        d05 d05Var2 = this.a;
-        if (d05Var2.equals(d05Var)) {
-            if (d()) {
-                return e05Var;
+    public final f05 a(int i2, int i3) {
+        if (i2 >= 0) {
+            if (i3 == 0) {
+                return this.c;
             }
-            if (e05Var.d()) {
-                return this;
-            }
-            int[] iArr = e05Var.b;
-            int[] iArr2 = this.b;
-            if (iArr2.length > iArr.length) {
-                iArr = iArr2;
-                iArr2 = iArr;
-            }
-            int[] iArr3 = new int[iArr.length];
-            int length = iArr.length - iArr2.length;
-            System.arraycopy(iArr, 0, iArr3, 0, length);
-            for (int i = length; i < iArr.length; i++) {
-                iArr3[i] = iArr2[i - length] ^ iArr[i];
-            }
-            return new e05(d05Var2, iArr3);
+            int[] iArr = new int[i2 + 1];
+            iArr[0] = i3;
+            return new f05(this, iArr);
         }
-        ji6.l("GenericGFPolys do not have same GenericGF field");
+        s98.d();
         return null;
     }
 
-    public final int b(int i) {
-        int[] iArr = this.b;
-        return iArr[(iArr.length - 1) - i];
-    }
-
-    public final int c() {
-        return this.b.length - 1;
-    }
-
-    public final boolean d() {
-        if (this.b[0] != 0) {
-            return false;
-        }
-        return true;
-    }
-
-    public final e05 e(int i) {
-        d05 d05Var = this.a;
-        if (i == 0) {
-            return d05Var.c;
-        }
-        if (i == 1) {
-            return this;
-        }
-        int d = d05Var.d(i);
-        int[] iArr = this.b;
-        int length = iArr.length;
-        int[] iArr2 = new int[length];
-        for (int i2 = 0; i2 < length; i2++) {
-            iArr2[i2] = d05Var.f(iArr[i2], d);
-        }
-        return new e05(d05Var, iArr2);
-    }
-
-    public final e05 f(e05 e05Var) {
-        d05 d05Var = e05Var.a;
-        d05 d05Var2 = this.a;
-        if (d05Var2.equals(d05Var)) {
-            if (!d() && !e05Var.d()) {
-                int[] iArr = this.b;
-                int length = iArr.length;
-                int[] iArr2 = e05Var.b;
-                int length2 = iArr2.length;
-                int[] iArr3 = new int[(length + length2) - 1];
-                for (int i = 0; i < length; i++) {
-                    int i2 = iArr[i];
-                    if (i2 != 0) {
-                        int d = d05Var2.d(i2);
-                        for (int i3 = 0; i3 < length2; i3++) {
-                            int i4 = i + i3;
-                            iArr3[i4] = iArr3[i4] ^ d05Var2.f(iArr2[i3], d);
-                        }
-                    }
-                }
-                return new e05(d05Var2, iArr3);
+    public final int b(int[] iArr, int i2) {
+        if (i2 == 0) {
+            int i3 = 0;
+            for (int i4 : iArr) {
+                i3 ^= i4;
             }
-            return d05Var2.c;
+            return i3;
         }
-        ji6.l("GenericGFPolys do not have same GenericGF field");
-        return null;
+        int i5 = iArr[0];
+        for (int i6 = 1; i6 < iArr.length; i6++) {
+            if (i5 != 0) {
+                i5 = this.a[this.b[i5] + i2];
+            }
+            i5 ^= iArr[i6];
+        }
+        return i5;
     }
 
-    public final e05 g(int i, int i2) {
-        if (i >= 0) {
-            d05 d05Var = this.a;
-            if (i2 == 0) {
-                return d05Var.c;
-            }
-            int d = d05Var.d(i2);
+    public final int c(int i2) {
+        if (i2 != 0) {
+            int i3 = this.b[i2];
+            return this.a[(this.e - i3) - 1];
+        }
+        throw new ArithmeticException();
+    }
+
+    public final int d(int i2) {
+        if (i2 != 0) {
+            return this.b[i2];
+        }
+        s98.d();
+        return 0;
+    }
+
+    public final int e(int i2, int i3) {
+        if (i2 != 0 && i3 != 0) {
             int[] iArr = this.b;
-            int length = iArr.length;
-            int[] iArr2 = new int[i + length];
-            for (int i3 = 0; i3 < length; i3++) {
-                iArr2[i3] = d05Var.f(iArr[i3], d);
-            }
-            return new e05(d05Var, iArr2);
+            return this.a[iArr[i2] + iArr[i3]];
         }
-        q78.d();
-        return null;
+        return 0;
+    }
+
+    public final int f(int i2, int i3) {
+        if (i2 == 0) {
+            return 0;
+        }
+        return this.a[this.b[i2] + i3];
     }
 
     public final String toString() {
-        if (d()) {
-            return "0";
-        }
-        StringBuilder sb = new StringBuilder(c() << 3);
-        for (int c = c(); c >= 0; c--) {
-            int b = b(c);
-            if (b != 0) {
-                if (b < 0) {
-                    if (c == c()) {
-                        sb.append("-");
-                    } else {
-                        sb.append(" - ");
-                    }
-                    b = -b;
-                } else if (sb.length() > 0) {
-                    sb.append(" + ");
-                }
-                if (c == 0 || b != 1) {
-                    int d = this.a.d(b);
-                    if (d == 0) {
-                        sb.append('1');
-                    } else if (d == 1) {
-                        sb.append('a');
-                    } else {
-                        sb.append("a^");
-                        sb.append(d);
-                    }
-                }
-                if (c != 0) {
-                    if (c == 1) {
-                        sb.append('x');
-                    } else {
-                        sb.append("x^");
-                        sb.append(c);
-                    }
-                }
-            }
-        }
-        return sb.toString();
+        return "GF(0x" + Integer.toHexString(this.f) + ',' + ((int) this.e) + ')';
     }
 }

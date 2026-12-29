@@ -1,4 +1,3 @@
 package defpackage;
-public interface gi3 {
-    void a();
+public abstract class gi3 {
 }

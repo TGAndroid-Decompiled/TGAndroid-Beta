@@ -1,17 +1,25 @@
 package defpackage;
-public final class ubh implements mz7 {
-    public static final ubh a = new Object();
 
-    static {
-        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)));
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
+public final class ubh extends c4 implements do9 {
+    public static final Parcelable.Creator<ubh> CREATOR = new o4h((byte) 20);
+    public final Status a;
+
+    public ubh(Status status) {
+        this.a = status;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Status a() {
+        return this.a;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = n0i.r(parcel, 20293);
+        n0i.k(parcel, 1, this.a, i);
+        n0i.s(parcel, r);
     }
 }

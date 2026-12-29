@@ -1,27 +1,23 @@
 package defpackage;
-public final class t03 implements Runnable {
-    public final byte a;
-    public final pe1 b;
-    public final wd1 c;
 
-    public t03(pe1 pe1Var, wd1 wd1Var, byte b) {
-        this.a = b;
-        this.b = pe1Var;
-        this.c = wd1Var;
+import android.util.Log;
+import java.util.concurrent.Callable;
+public final class t03 implements Callable {
+    public final long a;
+    public final u03 b;
+
+    public t03(u03 u03Var, long j) {
+        this.b = u03Var;
+        this.a = j;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        wd1 wd1Var = this.c;
-        pe1 pe1Var = this.b;
-        switch (b) {
-            case 0:
-                pe1Var.a(wd1Var);
-                return;
-            default:
-                pe1Var.a(wd1Var);
-                return;
+    public final Object call() {
+        y69.i(1, "fatal").putLong("timestamp", this.a);
+        ((ach) this.b.k.a.a).getClass();
+        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+            Log.d("FirebaseCrashlytics", "Skipping logging Crashlytics event to Firebase, no Firebase Analytics", null);
         }
+        return null;
     }
 }

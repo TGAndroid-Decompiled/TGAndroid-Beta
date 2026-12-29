@@ -1,18 +1,31 @@
 package defpackage;
-public final class bu2 extends xt2 {
-    public float d;
 
-    public final cu2 u(bl2 bl2Var) {
-        boolean z;
-        float f = this.d;
-        if (f >= -3.4028235E38f && f <= Float.MAX_VALUE) {
-            z = true;
-        } else {
-            z = false;
+import android.content.SharedPreferences;
+import java.util.concurrent.CopyOnWriteArrayList;
+public abstract class bu2 {
+    public final String a;
+    public String b;
+    public final CopyOnWriteArrayList c = new CopyOnWriteArrayList();
+
+    public bu2(String str) {
+        this.a = str;
+    }
+
+    public final void a(Runnable runnable) {
+        this.c.addIfAbsent(runnable);
+    }
+
+    public abstract boolean b(SharedPreferences.Editor editor, pcc pccVar);
+
+    public abstract boolean c(SharedPreferences.Editor editor);
+
+    public abstract void d(SharedPreferences sharedPreferences);
+
+    public final String e() {
+        String str = this.b;
+        if (str != null) {
+            return str;
         }
-        r(z, Float.valueOf(f));
-        cu2 cu2Var = new cu2(s(), this.a, this.d);
-        q(bl2Var, cu2Var);
-        return cu2Var;
+        return this.a;
     }
 }

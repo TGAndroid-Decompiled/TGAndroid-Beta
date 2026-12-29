@@ -1,12 +1,13 @@
 package defpackage;
-public final class vx7 {
-    public final long a;
-    public final long b;
-    public final boolean c;
 
-    public vx7(long j, long j2, boolean z) {
-        this.a = j;
-        this.b = j2;
-        this.c = z;
+import android.app.Notification;
+import android.app.Person;
+public abstract class vx7 {
+    public static Notification.MessagingStyle a(Person person) {
+        return new Notification.MessagingStyle(person);
+    }
+
+    public static Notification.MessagingStyle b(Notification.MessagingStyle messagingStyle, boolean z) {
+        return messagingStyle.setGroupConversation(z);
     }
 }

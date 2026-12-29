@@ -1,66 +1,40 @@
 package defpackage;
 
-import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.HashSet;
 public final class kk3 implements Runnable {
-    public final byte a = 1;
-    public final long b;
-    public final boolean c;
-    public final boolean d;
-    public final int e;
-    public final Object f;
-    public final Object h;
+    public final byte a = 0;
+    public final an3 b;
+    public final ArrayList c;
+    public final int d;
+    public final boolean e;
+    public final HashSet f;
 
-    public kk3(zm3 zm3Var, int i, long j, tub tubVar, boolean z, boolean z2) {
-        this.f = zm3Var;
-        this.e = i;
-        this.b = j;
-        this.h = tubVar;
-        this.c = z;
-        this.d = z2;
+    public kk3(an3 an3Var, int i, ArrayList arrayList, boolean z, HashSet hashSet) {
+        this.b = an3Var;
+        this.d = i;
+        this.c = arrayList;
+        this.e = z;
+        this.f = hashSet;
     }
 
     @Override
     public final void run() {
         switch (this.a) {
             case 0:
-                ((zm3) this.f).R4(this.e, this.b, (tub) this.h, this.c, this.d);
+                this.b.g4(this.d, this.c, this.e, this.f);
                 return;
             default:
-                eta etaVar = (eta) this.f;
-                long j = this.b;
-                boolean z = this.c;
-                boolean z2 = this.d;
-                String str = (String) this.h;
-                int i = this.e;
-                synchronized (etaVar) {
-                    if (j > etaVar.e) {
-                        etaVar.e = j;
-                        etaVar.z().edit().putLong("simb_seq", etaVar.e).commit();
-                    }
-                }
-                etaVar.R.i = etaVar.j("login");
-                if (z) {
-                    if (z2 || etaVar.q(etaVar.a())) {
-                        if (!TextUtils.equals(str, etaVar.a())) {
-                            i = -1;
-                        }
-                        etaVar.Q = i;
-                        etaVar.M = z2;
-                        etaVar.u(null);
-                        return;
-                    }
-                    return;
-                }
+                this.b.S4(this.c, this.d, false, this.e, this.f);
                 return;
         }
     }
 
-    public kk3(eta etaVar, long j, boolean z, boolean z2, String str, int i) {
-        this.f = etaVar;
-        this.b = j;
-        this.c = z;
-        this.d = z2;
-        this.h = str;
-        this.e = i;
+    public kk3(an3 an3Var, ArrayList arrayList, int i, boolean z, HashSet hashSet) {
+        this.b = an3Var;
+        this.c = arrayList;
+        this.d = i;
+        this.e = z;
+        this.f = hashSet;
     }
 }

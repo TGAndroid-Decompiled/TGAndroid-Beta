@@ -1,126 +1,188 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RadialGradient;
-import android.graphics.RectF;
+import android.content.SharedPreferences;
+import android.text.TextUtils;
+import android.util.LongSparseArray;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.messenger.Utilities;
 public final class q71 {
-    public float A;
-    public float B;
-    public float C;
-    public float D;
-    public final s71 E;
-    public final Paint a;
-    public Bitmap b;
-    public float c;
-    public float d;
-    public final sn e;
-    public final sn f;
-    public float g;
-    public final sn h;
-    public float i;
-    public final sn j;
-    public final uo k;
-    public float l;
-    public final sn m;
-    public boolean n;
-    public final sn o;
-    Path p;
-    public final Paint q;
-    public final RectF r;
-    public final Paint s;
-    public final Paint t;
-    public final RectF u;
-    public RadialGradient v;
-    public Matrix w;
-    public float x;
-    public float y;
-    public float z;
+    public final int a;
+    public boolean b = false;
+    public final int[] c = {-1, -1, -1, -1};
 
-    public q71(s71 s71Var) {
-        this.E = s71Var;
-        Paint paint = new Paint(3);
-        this.a = paint;
-        paint.setColor(-1);
-        h63 h63Var = h63.h;
-        this.e = new sn(650L, s71Var, h63Var);
-        this.f = new sn(650L, s71Var, h63Var);
-        h63 h63Var2 = h63.g;
-        this.h = new sn(s71Var, 0L, 150L, h63Var2);
-        this.i = 1.0f;
-        this.j = new sn(s71Var, 0L, 150L, h63Var2);
-        uo uoVar = new uo(false, true, true);
-        this.k = uoVar;
-        this.m = new sn(s71Var, 0L, 150L, h63Var2);
-        this.o = new sn(s71Var, 0L, 200L, h63Var);
-        uoVar.u(-1);
-        uoVar.n(0.35f, 200L, h63Var);
-        uoVar.x(nm.o());
-        uoVar.w(nm.M(15.0f));
-        uoVar.b = 17;
-        this.p = new Path();
-        Paint paint2 = new Paint(1);
-        this.q = paint2;
-        this.r = new RectF();
-        this.s = new Paint(1);
-        Paint paint3 = new Paint(1);
-        this.t = paint3;
-        paint3.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_ATOP));
-        this.u = new RectF();
+    public q71(int i) {
+        this.a = i;
     }
 
-    public final void a(Canvas canvas, float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, float f9, float f10) {
-        double d;
-        if (f10 > 0.0f && crh.e(360928)) {
-            long currentTimeMillis = System.currentTimeMillis();
-            long j = s71.f0;
-            if (j < 0) {
-                s71.f0 = currentTimeMillis;
-                j = currentTimeMillis;
+    public static long a(int i) {
+        if (i == 0) {
+            return 604800L;
+        }
+        if (i == 1) {
+            return 2592000L;
+        }
+        if (i == 3) {
+            return 86400L;
+        }
+        if (i == 6) {
+            return 172800L;
+        }
+        if (i == 5) {
+            boolean z = z21.a;
+            return Long.MAX_VALUE;
+        }
+        return Long.MAX_VALUE;
+    }
+
+    public static int b(int i) {
+        if (i == 0) {
+            return 2;
+        }
+        if (i == 1) {
+            return 1;
+        }
+        if (i == 2) {
+            return 0;
+        }
+        if (i == 3) {
+            return 6;
+        }
+        return apa.E;
+    }
+
+    public static String f(int i) {
+        if (i == 5) {
+            return fj6.G(1, "Minutes", new Object[0]);
+        }
+        if (i == 3) {
+            return fj6.G(1, "Days", new Object[0]);
+        }
+        if (i == 6) {
+            return fj6.G(2, "Days", new Object[0]);
+        }
+        if (i == 0) {
+            return fj6.G(1, "Weeks", new Object[0]);
+        }
+        if (i == 1) {
+            return fj6.G(1, "Months", new Object[0]);
+        }
+        return fj6.M0(2131753805, null);
+    }
+
+    public final int c(int i) {
+        boolean z = this.b;
+        int[] iArr = this.c;
+        if (!z) {
+            this.b = true;
+            for (int i2 = 0; i2 < 4; i2++) {
+                iArr[i2] = apa.q().getInt(mob.j(i2, "keep_media_type_"), b(i2));
             }
-            float f11 = ((float) (currentTimeMillis - j)) / 10000.0f;
-            Bitmap bitmap = this.b;
-            if (bitmap != null) {
-                int width = bitmap.getWidth();
-                float f12 = width;
-                float O = nm.O(15.0f) / f12;
-                float f13 = 7.0f;
-                int floor = (int) Math.floor((f5 % 360.0f) / 7.0f);
-                int ceil = (int) Math.ceil((f6 % 360.0f) / 7.0f);
-                while (floor <= ceil) {
-                    float f14 = floor * f13;
-                    float sin = (float) (((((Math.sin(2000.0f * f14) + 1.0d) * 0.25d) + 1.0d) * (100.0f + f11)) % 1.0d);
-                    float f15 = 1.4142135f * f12;
-                    float f16 = f11;
-                    double V1 = nm.V1(f7 - f15, f8 + f15, sin);
-                    float d2 = (float) vs8.d(s71.f(f14), V1, f);
-                    float sin2 = (float) ((Math.sin(s71.f(f14)) * V1) + f2);
-                    float A = emb.A((float) (Math.sin(sin * 3.141592653589793d) - 1.0d), 0.25f, 1.0f, ((Math.abs(sin - 0.5f) * (-1.75f)) + 1.0f) * 0.65f * f10);
-                    int i = width;
-                    float f17 = O;
-                    Paint paint = this.a;
-                    paint.setAlpha((int) (Math.max(0.0f, Math.min(1.0f, nm.V1(1.0f, Math.min(srh.a(d2, sin2, f3, f4) / nm.O(64.0f), 1.0f), f9) * A)) * 255.0f));
-                    float sin3 = ((float) ((((Math.sin(f14) + 1.0d) * 0.25d) + 0.800000011920929d) * emb.A((float) (Math.sin(d) - 1.0d), 0.25f, 1.0f, 0.75f))) * f17;
-                    canvas.save();
-                    canvas.translate(d2, sin2);
-                    canvas.scale(sin3, sin3);
-                    float f18 = -(i >> 1);
-                    canvas.drawBitmap(this.b, f18, f18, paint);
-                    canvas.restore();
-                    floor++;
-                    O = f17;
-                    width = i;
-                    f11 = f16;
-                    f13 = 7.0f;
+        }
+        int i3 = iArr[i];
+        if (i3 == -1) {
+            return apa.E;
+        }
+        return i3;
+    }
+
+    public final ArrayList d(int i) {
+        ArrayList arrayList = new ArrayList();
+        HashSet hashSet = new HashSet();
+        SharedPreferences j = t9f.h(this.a).j();
+        String string = j.getString("keep_media_exceptions_" + i, "");
+        if (TextUtils.isEmpty(string)) {
+            return arrayList;
+        }
+        ByteBuffer wrap = ByteBuffer.wrap(Utilities.w(string));
+        int i2 = wrap.getInt();
+        for (int i3 = 0; i3 < i2; i3++) {
+            long j2 = wrap.getLong();
+            o71 o71Var = new o71(j2, wrap.getInt());
+            if (!hashSet.contains(Long.valueOf(j2))) {
+                hashSet.add(Long.valueOf(j2));
+                arrayList.add(o71Var);
+            }
+        }
+        wrap.clear();
+        return arrayList;
+    }
+
+    public final LongSparseArray e() {
+        LongSparseArray longSparseArray = new LongSparseArray();
+        for (int i = 0; i < 3; i++) {
+            ArrayList d = d(i);
+            for (int i2 = 0; i2 < d.size(); i2++) {
+                longSparseArray.put(((o71) d.get(i2)).a, (o71) d.get(i2));
+            }
+        }
+        return longSparseArray;
+    }
+
+    public final void g(ArrayList arrayList) {
+        int i;
+        int i2 = this.a;
+        ch4 ch4Var = pg4.I(i2).d;
+        ch4Var.getClass();
+        CountDownLatch countDownLatch = new CountDownLatch(1);
+        LongSparseArray longSparseArray = new LongSparseArray();
+        ch4Var.i(new qp1(ch4Var, arrayList, longSparseArray, countDownLatch, (byte) 16));
+        try {
+            countDownLatch.await();
+        } catch (InterruptedException e) {
+            ug4.g(e, true);
+        }
+        LongSparseArray e2 = e();
+        for (int i3 = 0; i3 < longSparseArray.size(); i3++) {
+            long keyAt = longSparseArray.keyAt(i3);
+            ArrayList arrayList2 = (ArrayList) longSparseArray.valueAt(i3);
+            if (keyAt >= 0) {
+                i = 0;
+            } else {
+                long j = -keyAt;
+                bxb O0 = mk7.w1(i2).O0(Long.valueOf(j));
+                if (O0 == null) {
+                    O0 = cn7.c0(i2).S(j);
+                }
+                if (O0 == null) {
+                    i = -1;
+                } else if (qe2.T(O0)) {
+                    i = 2;
+                } else {
+                    i = 1;
+                }
+            }
+            o71 o71Var = (o71) e2.get(keyAt);
+            for (int i4 = 0; i4 < arrayList2.size(); i4++) {
+                p71 p71Var = (p71) arrayList2.get(i4);
+                if (i >= 0) {
+                    p71Var.c = i;
+                }
+                if (o71Var != null) {
+                    p71Var.b = o71Var.b;
                 }
             }
         }
+    }
+
+    public final void h(int i, ArrayList arrayList) {
+        String j = mob.j(i, "keep_media_exceptions_");
+        boolean isEmpty = arrayList.isEmpty();
+        int i2 = this.a;
+        if (isEmpty) {
+            t9f.h(i2).j().edit().remove(j).apply();
+            return;
+        }
+        int size = arrayList.size();
+        ByteBuffer allocate = ByteBuffer.allocate((size * 12) + 4);
+        allocate.putInt(size);
+        for (int i3 = 0; i3 < size; i3++) {
+            allocate.putLong(((o71) arrayList.get(i3)).a);
+            allocate.putInt(((o71) arrayList.get(i3)).b);
+        }
+        t9f.h(i2).j().edit().putString(j, Utilities.f(allocate.array())).apply();
+        allocate.clear();
     }
 }

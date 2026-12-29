@@ -1,66 +1,54 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public final class ta3 implements ve9, re {
-    public final xa3 a;
+import android.text.TextUtils;
+public final class ta3 extends la {
+    public final int c;
+    public final int d;
+    public final int e;
+    public final CharSequence f;
+    public final String g;
+    public final int h;
 
-    public ta3(xa3 xa3Var) {
-        this.a = xa3Var;
+    public ta3(int i, int i2, int i3, int i4, CharSequence charSequence, String str) {
+        super(2, false);
+        this.h = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
+        this.f = charSequence;
+        this.g = str;
     }
 
-    @Override
-    public final int run() {
-        xa3 xa3Var = this.a;
-        ArrayList arrayList = xa3Var.n3;
-        int i = 0;
-        while (true) {
-            if (i < arrayList.size()) {
-                if (((sa3) arrayList.get(i)).a == 5) {
-                    break;
-                }
-                i++;
-            } else {
-                i = -1;
-                break;
-            }
-        }
-        if (i < 0) {
-            return -1;
-        }
-        xa3Var.k3.g1(i, nm.M(60.0f));
-        return i;
+    public static ta3 b(CharSequence charSequence, String str) {
+        return new ta3(-1, 0, 0, 0, charSequence, str);
     }
 
-    @Override
-    public final void u(ze zeVar, int i) {
-        int i2;
-        int i3;
-        int i4;
-        xa3 xa3Var = this.a;
-        ab3 ab3Var = xa3Var.z3;
-        ArrayList arrayList = xa3Var.q3;
-        arrayList.clear();
-        int i5 = 0;
-        while (true) {
-            wa3[] wa3VarArr = xa3Var.r3;
-            if (i5 >= wa3VarArr.length) {
-                i2 = ((e) ab3Var).currentAccount;
-                bab.c(i2).l(0);
-                i3 = ((e) ab3Var).currentAccount;
-                bab.c(i3).l(1);
-                i4 = ((e) ab3Var).currentAccount;
-                bab.c(i4).l(2);
-                xa3Var.i3 = true;
-                xa3Var.L1();
-                xa3Var.M1(true);
-                return;
-            }
-            wa3 wa3Var = wa3VarArr[i5];
-            if (wa3Var.c > 0) {
-                arrayList.add(Integer.valueOf(wa3Var.d));
-            }
-            i5++;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof ta3)) {
+            return false;
         }
+        ta3 ta3Var = (ta3) obj;
+        CharSequence charSequence = ta3Var.f;
+        int i = ta3Var.a;
+        int i2 = this.a;
+        if (i != i2) {
+            return false;
+        }
+        CharSequence charSequence2 = this.f;
+        if (i2 != 1 && i2 != 4 && i2 != 3 && i2 != 5) {
+            if (i2 != 2) {
+                return true;
+            }
+            if (ta3Var.h != this.h || !TextUtils.equals(charSequence2, charSequence) || ta3Var.d != this.d || ta3Var.e != this.e || ta3Var.c != this.c) {
+                return false;
+            }
+            return true;
+        }
+        return TextUtils.equals(charSequence2, charSequence);
+    }
+
+    public ta3(int i, String str) {
+        super(i, false);
+        this.f = str;
     }
 }

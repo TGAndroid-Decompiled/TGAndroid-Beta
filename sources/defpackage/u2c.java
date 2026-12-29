@@ -1,23 +1,29 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-public final class u2c extends r2c {
-    public String slug;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public abstract class u2c extends TLObject {
+    public int expires;
+    public int flags;
+    public String token;
+    public String url;
 
-    @Override
-    public final String getName() {
-        return "inputChatThemeUniqueGift";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.slug = inputSerializedData.readString(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2014978076);
-        outputSerializedData.writeString(this.slug);
+    public static u2c TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tL_exportedNoPaidMessagesToken_legacy;
+        if (i != -1635682142) {
+            if (i != -816773698) {
+                if (i != 1767755842) {
+                    tL_exportedNoPaidMessagesToken_legacy = null;
+                } else {
+                    tL_exportedNoPaidMessagesToken_legacy = new TLObject();
+                }
+            } else {
+                tL_exportedNoPaidMessagesToken_legacy = new TLRPC.TL_exportedNoPaidMessagesToken_layer232();
+            }
+        } else {
+            tL_exportedNoPaidMessagesToken_legacy = new TLRPC.TL_exportedNoPaidMessagesToken_legacy();
+        }
+        return (u2c) TLObject.TLdeserialize("ExportedNoPaidMessagesToken", tL_exportedNoPaidMessagesToken_legacy, inputSerializedData, i, z);
     }
 }

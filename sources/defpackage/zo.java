@@ -13,7 +13,7 @@ import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.util.AttributeSet;
 import org.xmlpull.v1.XmlPullParser;
-public final class zo extends nr2 implements Animatable {
+public final class zo extends or2 implements Animatable {
     public final Context d;
     public final wo e = new wo(this, (byte) 0);
     public final xo c = new Drawable.ConstantState();

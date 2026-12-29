@@ -1,59 +1,56 @@
 package defpackage;
 
-import java.util.HashMap;
-import org.telegram.messenger.support.LongSparseIntArray;
-public final class idb implements d8f {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class idb extends AnimatorListenerAdapter {
     public final byte a;
-    public final deb b;
+    public final boolean b;
+    public final kdb c;
 
-    public idb(deb debVar, byte b) {
+    public idb(kdb kdbVar, boolean z, byte b) {
         this.a = b;
-        this.b = debVar;
+        this.c = kdbVar;
+        this.b = z;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        deb debVar = this.b;
+        kdb kdbVar = this.c;
+        boolean z = this.b;
         switch (b) {
             case 0:
-                wdb wdbVar = (wdb) obj;
-                HashMap hashMap = debVar.H;
-                byte b2 = wdbVar.e;
-                int i = wdbVar.f;
-                long j = wdbVar.d;
-                if (b2 == 0 && i > 0) {
-                    HashMap hashMap2 = (HashMap) hashMap.get(Long.valueOf(j));
-                    if (hashMap2 != null) {
-                        hashMap2.remove(Integer.valueOf(i));
-                        if (hashMap2.isEmpty()) {
-                            hashMap.remove(Long.valueOf(j));
-                            return;
-                        }
-                        return;
-                    }
+                if (!z) {
+                    kdbVar.h.setVisibility(4);
                     return;
                 }
-                HashMap hashMap3 = debVar.G[b2];
-                if (hashMap3 != null) {
-                    hashMap3.remove(Long.valueOf(j));
-                    return;
-                }
-                return;
-            case 1:
-                debVar.f = (LongSparseIntArray) obj;
                 return;
             default:
-                phd phdVar = (phd) obj;
-                debVar.n = false;
-                if (phdVar != null) {
-                    debVar.a0(phdVar, false, true, false);
-                    debVar.S(false);
-                    debVar.S(true);
+                if (!z) {
+                    kdbVar.y.setVisibility(4);
                     return;
                 }
-                debVar.p();
-                debVar.V();
+                return;
+        }
+    }
+
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        byte b = this.a;
+        kdb kdbVar = this.c;
+        boolean z = this.b;
+        switch (b) {
+            case 0:
+                if (z) {
+                    kdbVar.h.setVisibility(0);
+                    return;
+                }
+                return;
+            default:
+                if (z) {
+                    kdbVar.y.setVisibility(0);
+                    return;
+                }
                 return;
         }
     }

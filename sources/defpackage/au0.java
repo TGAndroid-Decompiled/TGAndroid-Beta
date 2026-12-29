@@ -2,11 +2,11 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class au0 extends zua {
+public final class au0 extends uwa {
     public final byte a0;
 
-    public au0(Context context, jr5 jr5Var, byte b) {
-        super(context, jr5Var);
+    public au0(Context context, lr5 lr5Var, byte b) {
+        super(context, lr5Var);
         this.a0 = b;
     }
 

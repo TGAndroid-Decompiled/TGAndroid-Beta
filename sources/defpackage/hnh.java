@@ -1,12 +1,17 @@
 package defpackage;
+public final class hnh implements s08 {
+    public static final hnh a = new Object();
 
-import android.content.SharedPreferences;
-public abstract class hnh {
-    public static void a() {
-        SharedPreferences.Editor edit = gj7.g1().edit();
-        for (an5 an5Var : an5.values()) {
-            edit.remove(an5Var.a);
+    static {
+        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
         }
-        edit.apply();
+        throw new ClassCastException();
     }
 }

@@ -1,45 +1,97 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-public final class mxa implements Runnable {
-    public final byte a;
-    public final oxa b;
+import java.util.Map;
+public final class mxa implements Map.Entry, Comparable {
+    public final Comparable a;
+    public Object b;
+    public final lxa c;
 
-    public mxa(oxa oxaVar, byte b) {
-        this.a = b;
-        this.b = oxaVar;
+    public mxa(lxa lxaVar, Comparable comparable, Object obj) {
+        this.c = lxaVar;
+        this.a = comparable;
+        this.b = obj;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        oxa oxaVar = this.b;
-        switch (b) {
-            case 0:
-                if (oxaVar.j.isEmpty()) {
-                    oxaVar.i = true;
-                    oxa.n = null;
-                    nxa nxaVar = oxaVar.f;
-                    if (nxaVar != null) {
-                        nxaVar.a = false;
-                        oxaVar.f = null;
+    public final int compareTo(Object obj) {
+        return this.a.compareTo(((mxa) obj).a);
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        boolean equals;
+        boolean equals2;
+        if (obj != this) {
+            if (obj instanceof Map.Entry) {
+                Map.Entry entry = (Map.Entry) obj;
+                Object key = entry.getKey();
+                Comparable comparable = this.a;
+                if (comparable == null) {
+                    if (key == null) {
+                        equals = true;
+                    } else {
+                        equals = false;
                     }
-                    oxaVar.d.removeView(oxaVar.e);
-                    if (oxaVar.d.getParent() instanceof ViewGroup) {
-                        ((ViewGroup) oxaVar.d.getParent()).removeView(oxaVar.d);
-                        return;
+                } else {
+                    equals = comparable.equals(key);
+                }
+                if (equals) {
+                    Object obj2 = this.b;
+                    Object value = entry.getValue();
+                    if (obj2 == null) {
+                        if (value == null) {
+                            equals2 = true;
+                        } else {
+                            equals2 = false;
+                        }
+                    } else {
+                        equals2 = obj2.equals(value);
                     }
-                    return;
+                    if (equals2) {
+                    }
                 }
-                return;
-            default:
-                ArrayList arrayList = oxaVar.j;
-                for (int i = 0; i < arrayList.size(); i++) {
-                    ((View) arrayList.get(i)).invalidate();
-                }
-                return;
+            }
+            return false;
         }
+        return true;
+    }
+
+    @Override
+    public final Object getKey() {
+        return this.a;
+    }
+
+    @Override
+    public final Object getValue() {
+        return this.b;
+    }
+
+    @Override
+    public final int hashCode() {
+        int hashCode;
+        int i = 0;
+        Comparable comparable = this.a;
+        if (comparable == null) {
+            hashCode = 0;
+        } else {
+            hashCode = comparable.hashCode();
+        }
+        Object obj = this.b;
+        if (obj != null) {
+            i = obj.hashCode();
+        }
+        return hashCode ^ i;
+    }
+
+    @Override
+    public final Object setValue(Object obj) {
+        this.c.c();
+        Object obj2 = this.b;
+        this.b = obj;
+        return obj2;
+    }
+
+    public final String toString() {
+        return this.a + "=" + this.b;
     }
 }

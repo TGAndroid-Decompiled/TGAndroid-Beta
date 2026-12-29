@@ -2,29 +2,35 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-public final class uuc extends zsc {
-    public TLRPC.Message message;
-    public int pts;
-    public int pts_count;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stories;
+public final class uuc extends ruc {
+    private int flags;
 
     @Override
     public final String getName() {
-        return "updateEditChannelMessage";
+        return "storyViewPublicRepost";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.message = TLRPC.Message.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.pts = inputSerializedData.readInt32(z);
-        this.pts_count = inputSerializedData.readInt32(z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.blocked = TLObject.hasFlag(readInt32, 1);
+        this.blocked_my_stories_from = TLObject.hasFlag(this.flags, 2);
+        this.peer_id = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.story = TL_stories.StoryItem.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(457133559);
-        this.message.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.pts);
-        outputSerializedData.writeInt32(this.pts_count);
+        outputSerializedData.writeInt32(-1116418231);
+        int flag = TLObject.setFlag(this.flags, 1, this.blocked);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.blocked_my_stories_from);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        this.peer_id.serializeToStream(outputSerializedData);
+        this.story.serializeToStream(outputSerializedData);
     }
 }

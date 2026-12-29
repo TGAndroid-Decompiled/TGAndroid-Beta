@@ -1,12 +1,17 @@
 package defpackage;
+public final class gh6 {
+    public final byte a;
+    public final int b;
 
-import java.io.IOException;
-public interface gh6 {
-    void E(jh6 jh6Var, long j, long j2);
-
-    void R(jh6 jh6Var, long j, long j2, int i);
-
-    void i(jh6 jh6Var, long j, long j2, boolean z);
-
-    hh6 p0(jh6 jh6Var, long j, long j2, IOException iOException, int i);
+    public gh6(int i, long j) {
+        boolean z;
+        if (j >= 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        wyh.f(z);
+        this.a = i;
+        this.b = (int) j;
+    }
 }

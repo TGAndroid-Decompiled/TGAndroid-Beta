@@ -1,57 +1,35 @@
 package defpackage;
-
-import java.util.logging.Level;
-import java.util.logging.Logger;
 public abstract class z3i {
-    public static String a(String str, Object... objArr) {
-        int length;
-        int length2;
-        int indexOf;
-        String j;
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            length = objArr.length;
-            if (i2 >= length) {
-                break;
+    public static final Object a(long j, lx4 lx4Var, wy2 wy2Var) {
+        Object vr2Var;
+        Object C;
+        if (j > 0) {
+            uqe uqeVar = new uqe(j, wy2Var);
+            mth.c(uqeVar, true, new vs3(qkh.b(uqeVar.e.getContext()).a(uqeVar.f, uqeVar, uqeVar.d)));
+            try {
+                k6f.a(2, lx4Var);
+                vr2Var = lx4Var.invoke(uqeVar, uqeVar);
+            } catch (Throwable th) {
+                vr2Var = new vr2(th, false);
             }
-            Object obj = objArr[i2];
-            if (obj == null) {
-                j = "null";
-            } else {
-                try {
-                    j = obj.toString();
-                } catch (Exception e) {
-                    String o = ss6.o(obj.getClass().getName(), "@", Integer.toHexString(System.identityHashCode(obj)));
-                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(o), (Throwable) e);
-                    j = h50.j("<", o, " threw ", e.getClass().getName(), ">");
+            Object obj = sz2.a;
+            if (vr2Var != obj && (C = uqeVar.C(vr2Var)) != ogg.b) {
+                if (C instanceof vr2) {
+                    Throwable th2 = ((vr2) C).a;
+                    if ((th2 instanceof tqe) && ((tqe) th2).a == uqeVar) {
+                        if (vr2Var instanceof vr2) {
+                            throw ((vr2) vr2Var).a;
+                        }
+                    } else {
+                        throw th2;
+                    }
+                } else {
+                    vr2Var = ogg.a(C);
                 }
+                return vr2Var;
             }
-            objArr[i2] = j;
-            i2++;
+            return obj;
         }
-        StringBuilder sb = new StringBuilder(str.length() + (length << 4));
-        int i3 = 0;
-        while (true) {
-            length2 = objArr.length;
-            if (i >= length2 || (indexOf = str.indexOf("%s", i3)) == -1) {
-                break;
-            }
-            sb.append((CharSequence) str, i3, indexOf);
-            sb.append(objArr[i]);
-            i++;
-            i3 = indexOf + 2;
-        }
-        sb.append((CharSequence) str, i3, str.length());
-        if (i < length2) {
-            sb.append(" [");
-            sb.append(objArr[i]);
-            for (int i4 = i + 1; i4 < objArr.length; i4++) {
-                sb.append(", ");
-                sb.append(objArr[i4]);
-            }
-            sb.append(']');
-        }
-        return sb.toString();
+        throw new tqe("Timed out immediately", null);
     }
 }

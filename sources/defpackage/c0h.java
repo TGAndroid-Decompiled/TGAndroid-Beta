@@ -1,17 +1,32 @@
 package defpackage;
-public final class c0h implements mz7 {
-    public static final c0h a = new Object();
+public final class c0h extends x0h {
+    public final int d;
 
-    static {
-        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)), 3)), 4)));
+    public c0h(int i, byte[] bArr) {
+        super(bArr);
+        x0h.k(0, i, bArr.length);
+        this.d = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
+    public final byte c(int i) {
+        int i2 = this.d;
+        if (((i2 - (i + 1)) | i) < 0) {
+            if (i < 0) {
+                throw new ArrayIndexOutOfBoundsException(mob.j(i, "Index < 0: "));
+            }
+            throw new ArrayIndexOutOfBoundsException(h50.h(i, i2, "Index > length: ", ", "));
         }
-        throw new ClassCastException();
+        return this.b[i];
+    }
+
+    @Override
+    public final byte g(int i) {
+        return this.b[i];
+    }
+
+    @Override
+    public final int h() {
+        return this.d;
     }
 }

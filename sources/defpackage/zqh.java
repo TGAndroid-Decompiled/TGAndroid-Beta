@@ -1,23 +1,17 @@
 package defpackage;
+public final class zqh implements s08 {
+    public static final zqh a = new Object();
 
-import java.util.AbstractList;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.RandomAccess;
-public abstract class zqh {
-    public static ArrayList a(Object... objArr) {
-        int length = objArr.length;
-        ebh.b(length, "arraySize");
-        ArrayList arrayList = new ArrayList(eph.e(length + 5 + (length / 10)));
-        Collections.addAll(arrayList, objArr);
-        return arrayList;
+    static {
+        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)));
     }
 
-    public static AbstractList b(List list, gx4 gx4Var) {
-        if (list instanceof RandomAccess) {
-            return new bf6(list, gx4Var);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
         }
-        return new cf6(list, gx4Var);
+        throw new ClassCastException();
     }
 }

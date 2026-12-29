@@ -1,16 +1,21 @@
 package defpackage;
-public final class zf3 implements Comparable {
-    public final boolean a;
-    public final boolean b;
+public final class zf3 extends fg3 implements Comparable {
+    public final int e;
+    public final int f;
 
-    public zf3(int i, dt4 dt4Var) {
-        this.a = (dt4Var.e & 1) != 0;
-        this.b = g59.c(i, false);
+    public zf3(int i, a0f a0fVar, int i2, cg3 cg3Var, int i3) {
+        super(i, a0fVar, i2);
+        this.e = y69.c(i3, cg3Var.B0) ? 1 : 0;
+        this.f = this.d.b();
+    }
+
+    @Override
+    public final int a() {
+        return this.e;
     }
 
     @Override
     public final int compareTo(Object obj) {
-        zf3 zf3Var = (zf3) obj;
-        return lr2.a.d(this.b, zf3Var.b).d(this.a, zf3Var.a).f();
+        return Integer.compare(this.f, ((zf3) obj).f);
     }
 }

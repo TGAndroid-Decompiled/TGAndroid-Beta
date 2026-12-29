@@ -2,77 +2,36 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-import android.view.ViewGroup;
-public final class ln2 extends kp4 {
-    public static int c0;
-    public final byte b0;
+public final class ln2 extends u6f {
+    public static final int b = 0;
 
-    public ln2(Context context, wie wieVar, byte b) {
-        super(context, wieVar);
-        this.b0 = b;
-    }
-
-    public static int g(View view) {
-        int i = 0;
-        if (view.getParent() instanceof ViewGroup) {
-            ViewGroup viewGroup = (ViewGroup) view.getParent();
-            int i2 = 0;
-            while (i < viewGroup.getChildCount()) {
-                View childAt = viewGroup.getChildAt(i);
-                if ((childAt instanceof upf) && childAt.getMeasuredHeight() > 0) {
-                    i2 = Math.max(i2, childAt.getMeasuredHeight());
-                }
-                i++;
-            }
-            i = i2;
-        }
-        if (i > 0) {
-            return i;
-        }
-        return c0;
+    static {
+        u6f.h(new u6f());
     }
 
     @Override
-    public final int getColumnsCount() {
-        switch (this.b0) {
-            case 1:
-            case 3:
-                return 3;
-            case 2:
-            default:
-                return super.getColumnsCount();
-        }
+    public final void b(View view, v6f v6fVar, boolean z, f8f f8fVar, l8f l8fVar) {
+        view.requestLayout();
     }
 
     @Override
-    public final int getViewType() {
-        switch (this.b0) {
-            case 3:
-                return 2;
-            default:
-                return super.getViewType();
-        }
+    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
+        mn2 mn2Var = new mn2(context, uleVar, (byte) 0);
+        mn2Var.setIsSingleCell(true);
+        mn2Var.setViewType(35);
+        return mn2Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.b0) {
-            case 0:
-                int g = g(this);
-                if (g <= 0) {
-                    super.onMeasure(i, i2);
-                    return;
-                } else {
-                    setMeasuredDimension(View.MeasureSpec.getSize(i), g);
-                    return;
-                }
-            case 1:
-            default:
-                super.onMeasure(i, i2);
-                return;
-            case 2:
-                setMeasuredDimension(View.MeasureSpec.getSize(i), nm.M(104.0f));
-                return;
+    public final boolean e(v6f v6fVar, v6f v6fVar2) {
+        if (v6fVar.d == v6fVar2.d) {
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final boolean f() {
+        return false;
     }
 }

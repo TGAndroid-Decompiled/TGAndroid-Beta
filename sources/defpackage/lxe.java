@@ -1,10 +1,34 @@
 package defpackage;
+public final class lxe implements Runnable {
+    public final byte a;
+    public final mxe b;
 
-import org.telegram.tgnet.tl.TL_wallet;
-public final class lxe extends TL_wallet.walletTransaction {
-    public final TL_wallet.walletTransaction a;
+    public lxe(mxe mxeVar, byte b) {
+        this.a = b;
+        this.b = mxeVar;
+    }
 
-    public lxe(TL_wallet.walletTransaction wallettransaction) {
-        this.a = wallettransaction;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        mxe mxeVar = this.b;
+        switch (b) {
+            case 0:
+                mxeVar.F = null;
+                if (mxeVar.G != -1) {
+                    mxeVar.H.getNotificationCenter().j(mxeVar.G);
+                    mxeVar.G = -1;
+                    return;
+                }
+                return;
+            default:
+                mxeVar.F = null;
+                if (mxeVar.G != -1) {
+                    mxeVar.H.getNotificationCenter().j(mxeVar.G);
+                    mxeVar.G = -1;
+                    return;
+                }
+                return;
+        }
     }
 }

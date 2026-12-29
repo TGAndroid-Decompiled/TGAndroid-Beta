@@ -1,41 +1,28 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class ozd extends TLMethod {
-    public long hash;
+    public String about;
+    public g8c peer;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -963811691) {
-            if (i != 1603398491) {
-                tLObject = null;
-            } else {
-                tLObject = new TLObject();
-            }
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.quick_replies = new ArrayList<>();
-            tLObject2.messages = new ArrayList<>();
-            tLObject2.chats = new ArrayList<>();
-            tLObject2.users = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (ycd) TLObject.TLdeserialize("messages.QuickReplies", tLObject, inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override
     public final String getName() {
-        return "messages.getQuickReplies";
+        return "messages.editChatAbout";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-729550168);
-        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt32(-554301545);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.about);
     }
 }

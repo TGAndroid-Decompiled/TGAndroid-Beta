@@ -1,17 +1,16 @@
 package defpackage;
-public final class uvg implements mz7 {
-    public static final uvg a = new Object();
-
-    static {
-        fhg.l(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, new ilg(1)), 2)), 3)));
+public abstract class uvg {
+    public static boolean a(int i, int i2) {
+        if ((i & i2) != 0) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
+    public static int b(int i, int i2, boolean z) {
+        if (z) {
+            return i | i2;
         }
-        throw new ClassCastException();
+        return i & (~i2);
     }
 }

@@ -2,32 +2,42 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 public final class i7e extends TLMethod {
+    public String business_connection_id;
     private int flags;
-    public boolean keep_on_profile;
-    public f7c stargift;
-    public byte[] tmp_password;
+    public TLRPC.InputMedia media;
+    public g8c peer;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+        return TLRPC.MessageMedia.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "payments.withdrawStarGift";
+        return "messages.uploadMedia";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-333434706);
-        int flag = TLObject.setFlag(this.flags, 1, this.keep_on_profile);
+        boolean z;
+        outputSerializedData.writeInt32(345405816);
+        int i = this.flags;
+        if (this.business_connection_id != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
         this.flags = flag;
         outputSerializedData.writeInt32(flag);
-        this.stargift.serializeToStream(outputSerializedData);
-        outputSerializedData.writeByteArray(this.tmp_password);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.business_connection_id);
+        }
+        this.peer.serializeToStream(outputSerializedData);
+        this.media.serializeToStream(outputSerializedData);
     }
 }

@@ -2,26 +2,28 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class gg6 extends c3f {
+public final class gg6 extends u6f {
     public static final int b = 0;
 
     static {
-        c3f.h(new c3f());
+        u6f.h(new u6f());
     }
 
     @Override
-    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
-        ((hg6) view).set((jg6) d3fVar.H);
+    public final void b(View view, v6f v6fVar, boolean z, f8f f8fVar, l8f l8fVar) {
+        ((hg6) view).set((mg6) v6fVar.H);
     }
 
     @Override
-    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
-        return new hg6(context);
+    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
+        hg6 hg6Var = new hg6(i, context, false);
+        hg6Var.setLayoutParams(new oh9(-2, -2));
+        return hg6Var;
     }
 
     @Override
-    public final boolean e(d3f d3fVar, d3f d3fVar2) {
-        if (d3fVar.H == d3fVar2.H) {
+    public final boolean e(v6f v6fVar, v6f v6fVar2) {
+        if (v6fVar.H == v6fVar2.H) {
             return true;
         }
         return false;

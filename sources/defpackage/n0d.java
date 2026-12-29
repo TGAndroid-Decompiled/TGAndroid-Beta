@@ -1,49 +1,32 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public abstract class n0d extends TLObject {
-    public boolean by_me;
-    public int expires;
+public final class n0d extends rvc {
+    private int flags;
+    public m0c peer;
+    public boolean pinned;
 
-    public static n0d TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tL_userStatusHidden;
-        switch (i) {
-            case -813865807:
-                tL_userStatusHidden = new TLRPC.TL_userStatusHidden();
-                break;
-            case -496024847:
-                tL_userStatusHidden = new TLObject();
-                break;
-            case -306628279:
-                tL_userStatusHidden = new TLObject();
-                break;
-            case 9203775:
-                tL_userStatusHidden = new TLObject();
-                break;
-            case 129960444:
-                tL_userStatusHidden = new TLObject();
-                break;
-            case 164646985:
-                tL_userStatusHidden = new TLObject();
-                break;
-            case 1410997530:
-                tL_userStatusHidden = new TLObject();
-                break;
-            case 1703516023:
-                tL_userStatusHidden = new TLObject();
-                break;
-            case 2011940674:
-                tL_userStatusHidden = new TLObject();
-                break;
-            case 2065268168:
-                tL_userStatusHidden = new TLObject();
-                break;
-            default:
-                tL_userStatusHidden = null;
-                break;
-        }
-        return (n0d) TLObject.TLdeserialize("UserStatus", tL_userStatusHidden, inputSerializedData, i, z);
+    @Override
+    public final String getName() {
+        return "updateSavedDialogPinned";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.pinned = TLObject.hasFlag(readInt32, 1);
+        this.peer = m0c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1364222348);
+        int flag = TLObject.setFlag(this.flags, 1, this.pinned);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
     }
 }

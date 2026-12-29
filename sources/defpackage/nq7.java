@@ -1,41 +1,22 @@
 package defpackage;
-public final class nq7 implements jc1, tlf {
-    public final lc1 a;
-    public final oq7 b;
 
-    public nq7(oq7 oq7Var, lc1 lc1Var) {
-        this.b = oq7Var;
-        this.a = lc1Var;
+import java.io.FileOutputStream;
+public final class nq7 extends xy2 {
+    public FileOutputStream a;
+    public long b;
+    public Object c;
+    public final d8i d;
+    public int e;
+
+    public nq7(d8i d8iVar, wy2 wy2Var) {
+        super(wy2Var);
+        this.d = d8iVar;
     }
 
     @Override
-    public final void a(p7a p7aVar, int i) {
-        this.a.a(p7aVar, i);
-    }
-
-    @Override
-    public final lv2 b(Object obj, mx4 mx4Var) {
-        oq7 oq7Var = this.b;
-        kc1 kc1Var = new kc1(oq7Var, this);
-        lv2 E = this.a.E((j4f) obj, kc1Var);
-        if (E != null) {
-            oq7.h.set(oq7Var, null);
-        }
-        return E;
-    }
-
-    @Override
-    public final void e(Object obj) {
-        this.a.e(obj);
-    }
-
-    @Override
-    public final hz2 getContext() {
-        return this.a.e;
-    }
-
-    @Override
-    public final void resumeWith(Object obj) {
-        this.a.resumeWith(obj);
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= Integer.MIN_VALUE;
+        return this.d.d(null, this);
     }
 }

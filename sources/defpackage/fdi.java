@@ -1,100 +1,187 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class fdi extends c4 {
-    public static final Parcelable.Creator<fdi> CREATOR = new d2i((byte) 22);
-    public final String a;
-    public final int b;
-    public final int c;
-    public final String d;
-    public final String e;
-    public final boolean f;
-    public final String h;
-    public final boolean n;
-    public final int r;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.ServiceConnection;
+import android.os.Handler;
+import android.os.IBinder;
+import android.os.Looper;
+import android.os.Messenger;
+import android.util.Log;
+import android.util.SparseArray;
+import java.util.ArrayDeque;
+import java.util.Iterator;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
+public final class fdi implements ServiceConnection {
+    public byte a = 0;
+    public final Messenger b;
+    public dfi c;
+    public final ArrayDeque d;
+    public final SparseArray e;
+    public final cmi f;
 
-    public fdi(String str, int i, int i2, String str2, j9h j9hVar) {
-        dvh.h(str);
-        this.a = str;
-        this.b = i;
-        this.c = i2;
-        this.h = str2;
-        this.d = null;
-        this.e = null;
-        this.f = true;
-        this.n = false;
-        this.r = j9hVar.a;
+    public fdi(cmi cmiVar) {
+        this.f = cmiVar;
+        Handler handler = new Handler(Looper.getMainLooper(), new abi(this, (byte) 0));
+        Looper.getMainLooper();
+        this.b = new Messenger(handler);
+        this.d = new ArrayDeque();
+        this.e = new SparseArray();
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof fdi) {
-            fdi fdiVar = (fdi) obj;
-            if (tth.a(this.a, fdiVar.a) && this.b == fdiVar.b && this.c == fdiVar.c && tth.a(this.h, fdiVar.h) && tth.a(this.d, fdiVar.d) && tth.a(this.e, fdiVar.e) && this.f == fdiVar.f && this.n == fdiVar.n && this.r == fdiVar.r) {
-                return true;
+    public final synchronized boolean a(ygi ygiVar) {
+        Throwable th;
+        fdi fdiVar;
+        boolean z;
+        j75 A;
+        cmi cmiVar;
+        Context context;
+        try {
+            try {
+                byte b = this.a;
+                try {
+                    if (b != 0) {
+                        if (b != 1) {
+                            if (b != 2) {
+                                return false;
+                            }
+                            this.d.add(ygiVar);
+                            ((ScheduledExecutorService) this.f.c).execute(new osh(this, (byte) 1));
+                            return true;
+                        }
+                        this.d.add(ygiVar);
+                        return true;
+                    }
+                    this.d.add(ygiVar);
+                    if (this.a == 0) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    ryh.k(z);
+                    if (Log.isLoggable("MessengerIpcClient", 2)) {
+                        Log.v("MessengerIpcClient", "Starting bind to GmsCore");
+                    }
+                    this.a = (byte) 1;
+                    Intent intent = new Intent("com.google.android.c2dm.intent.REGISTER");
+                    intent.setPackage("com.google.android.gms");
+                    try {
+                        A = j75.A();
+                        cmiVar = this.f;
+                        try {
+                            context = (Context) cmiVar.b;
+                            fdiVar = this;
+                        } catch (Throwable th2) {
+                            th = th2;
+                            fdiVar = this;
+                        }
+                    } catch (SecurityException e) {
+                        e = e;
+                        fdiVar = this;
+                    }
+                    try {
+                        try {
+                            if (!A.R(context, context.getClass().getName(), intent, fdiVar, 1)) {
+                                fdiVar.b("Unable to bind to service");
+                            } else {
+                                ((ScheduledExecutorService) cmiVar.c).schedule(new osh(fdiVar, (byte) 0), 30L, TimeUnit.SECONDS);
+                            }
+                        } catch (SecurityException e2) {
+                            e = e2;
+                            fdiVar.c("Unable to bind to service", e);
+                            return true;
+                        }
+                        return true;
+                    } catch (Throwable th3) {
+                        th = th3;
+                        th = th;
+                        throw th;
+                    }
+                } catch (Throwable th4) {
+                    th = th4;
+                    fdiVar = this;
+                }
+            } catch (Throwable th5) {
+                th = th5;
+                fdiVar = this;
+                th = th;
+                throw th;
             }
+        } catch (Throwable th6) {
+            th = th6;
         }
-        return false;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, Integer.valueOf(this.b), Integer.valueOf(this.c), this.h, this.d, this.e, Boolean.valueOf(this.f), Boolean.valueOf(this.n), Integer.valueOf(this.r)});
+    public final synchronized void b(String str) {
+        c(str, null);
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("PlayLoggerContext[package=");
-        sb.append(this.a);
-        sb.append(",packageVersionCode=");
-        sb.append(this.b);
-        sb.append(",logSource=");
-        sb.append(this.c);
-        sb.append(",logSourceName=");
-        sb.append(this.h);
-        sb.append(",uploadAccount=");
-        sb.append(this.d);
-        sb.append(",loggingId=");
-        sb.append(this.e);
-        sb.append(",logAndroidId=");
-        sb.append(this.f);
-        sb.append(",isAnonymous=");
-        sb.append(this.n);
-        sb.append(",qosTier=");
-        return emb.k(sb, this.r, "]");
+    public final synchronized void c(String str, SecurityException securityException) {
+        if (Log.isLoggable("MessengerIpcClient", 3)) {
+            Log.d("MessengerIpcClient", "Disconnected: ".concat(String.valueOf(str)));
+        }
+        byte b = this.a;
+        if (b != 0) {
+            if (b != 1 && b != 2) {
+                if (b != 3) {
+                    return;
+                }
+                this.a = (byte) 4;
+                return;
+            }
+            if (Log.isLoggable("MessengerIpcClient", 2)) {
+                Log.v("MessengerIpcClient", "Unbinding service");
+            }
+            this.a = (byte) 4;
+            j75.A().Q((Context) this.f.b, this);
+            ?? exc = new Exception(str, securityException);
+            ArrayDeque arrayDeque = this.d;
+            Iterator it = arrayDeque.iterator();
+            while (it.hasNext()) {
+                ((ygi) it.next()).c(exc);
+            }
+            arrayDeque.clear();
+            int i = 0;
+            while (true) {
+                SparseArray sparseArray = this.e;
+                if (i < sparseArray.size()) {
+                    ((ygi) sparseArray.valueAt(i)).c(exc);
+                    i++;
+                } else {
+                    sparseArray.clear();
+                    return;
+                }
+            }
+        } else {
+            throw new IllegalStateException();
+        }
+    }
+
+    public final synchronized void d() {
+        if (this.a == 2 && this.d.isEmpty() && this.e.size() == 0) {
+            if (Log.isLoggable("MessengerIpcClient", 2)) {
+                Log.v("MessengerIpcClient", "Finished handling requests, unbinding");
+            }
+            this.a = (byte) 3;
+            j75.A().Q((Context) this.f.b, this);
+        }
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = wwh.r(parcel, 20293);
-        wwh.l(parcel, 2, this.a);
-        wwh.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        wwh.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        wwh.l(parcel, 5, this.d);
-        wwh.l(parcel, 6, this.e);
-        wwh.q(parcel, 7, 4);
-        parcel.writeInt(this.f ? 1 : 0);
-        wwh.l(parcel, 8, this.h);
-        wwh.q(parcel, 9, 4);
-        parcel.writeInt(this.n ? 1 : 0);
-        wwh.q(parcel, 10, 4);
-        parcel.writeInt(this.r);
-        wwh.s(parcel, r);
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        if (Log.isLoggable("MessengerIpcClient", 2)) {
+            Log.v("MessengerIpcClient", "Service connected");
+        }
+        ((ScheduledExecutorService) this.f.c).execute(new trg(this, iBinder, (byte) 19));
     }
 
-    public fdi(String str, int i, int i2, String str2, String str3, boolean z, String str4, boolean z2, int i3) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
-        this.d = str2;
-        this.e = str3;
-        this.f = z;
-        this.h = str4;
-        this.n = z2;
-        this.r = i3;
+    @Override
+    public final void onServiceDisconnected(ComponentName componentName) {
+        if (Log.isLoggable("MessengerIpcClient", 2)) {
+            Log.v("MessengerIpcClient", "Service disconnected");
+        }
+        ((ScheduledExecutorService) this.f.c).execute(new osh(this, (byte) 2));
     }
 }

@@ -1,17 +1,19 @@
 package defpackage;
-public final class h2i extends i5f {
-    @Override
-    public final void m(Object obj, long j, double d) {
-        this.a.putDouble(obj, j, d);
-    }
+public final class h2i {
+    public static final zl6 k = new zl6("ApplicationAnalyticsSession", null);
+    public static long l = System.currentTimeMillis();
+    public final scg a;
+    public String b;
+    public String c;
+    public long d = l;
+    public int e = 1;
+    public String f;
+    public int g;
+    public String h;
+    public boolean i;
+    public int j;
 
-    @Override
-    public final void n(Object obj, long j, float f) {
-        this.a.putFloat(obj, j, f);
-    }
-
-    @Override
-    public final void o(Object obj, long j, boolean z) {
-        this.a.putBoolean(obj, j, z);
+    public h2i(scg scgVar) {
+        this.a = scgVar;
     }
 }

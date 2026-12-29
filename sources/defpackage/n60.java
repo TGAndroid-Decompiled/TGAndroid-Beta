@@ -12,13 +12,13 @@ public final class n60 {
     public static int u;
     public final AudioTrack a;
     public final t20 b;
-    public final u6g c;
+    public final oag c;
     public i60 d;
     public final q60 e;
     public final boolean f;
     public final int g;
     public final m60 h;
-    public final ze6 i = new ze6(Thread.currentThread());
+    public final df6 i = new df6(Thread.currentThread());
     public boolean j;
     public long k;
     public long l;
@@ -29,25 +29,25 @@ public final class n60 {
     public int q;
     public boolean r;
 
-    public n60(AudioTrack audioTrack, t20 t20Var, u6g u6gVar, apb apbVar) {
+    public n60(AudioTrack audioTrack, t20 t20Var, oag oagVar, irb irbVar) {
         int i;
         m60 m60Var;
         this.a = audioTrack;
         this.b = t20Var;
-        this.c = u6gVar;
+        this.c = oagVar;
         int i2 = t20Var.a;
-        boolean P = t7f.P(i2);
+        boolean P = lbf.P(i2);
         this.f = P;
         if (P) {
-            i = t7f.w(i2) * Integer.bitCount(t20Var.c);
+            i = lbf.w(i2) * Integer.bitCount(t20Var.c);
             this.g = i;
         } else {
             i = -1;
             this.g = -1;
         }
-        this.e = new q60(new pp6(this, (byte) 6), apbVar, audioTrack, t20Var.a, i, t20Var.f);
-        if (Build.VERSION.SDK_INT >= 24 && u6gVar != null) {
-            this.d = new i60(audioTrack, u6gVar);
+        this.e = new q60(new kq6(this, (byte) 6), irbVar, audioTrack, t20Var.a, i, t20Var.f);
+        if (Build.VERSION.SDK_INT >= 24 && oagVar != null) {
+            this.d = new i60(audioTrack, oagVar);
         }
         if (c()) {
             m60Var = new m60(this);
@@ -65,7 +65,7 @@ public final class n60 {
         if (this.f) {
             long j = this.k;
             long j2 = this.g;
-            String str = t7f.a;
+            String str = lbf.a;
             return ((j + j2) - 1) / j2;
         }
         return this.l;
@@ -98,10 +98,10 @@ public final class n60 {
         }
     }
 
-    public final void f(uo8 uo8Var) {
+    public final void f(mq8 mq8Var) {
         LogSessionId logSessionId;
         if (Build.VERSION.SDK_INT >= 31) {
-            LogSessionId a = uo8Var.a();
+            LogSessionId a = mq8Var.a();
             logSessionId = LogSessionId.LOG_SESSION_ID_NONE;
             if (!a.equals(logSessionId)) {
                 this.a.setLogSessionId(a);
@@ -112,7 +112,7 @@ public final class n60 {
     public final boolean g(long j, int i, ByteBuffer byteBuffer) {
         AudioTrack audioTrack;
         int write;
-        u6g u6gVar;
+        oag oagVar;
         p60 p60Var;
         t10 t10Var;
         boolean z;
@@ -122,12 +122,12 @@ public final class n60 {
         t20 t20Var = this.b;
         boolean z3 = this.f;
         if (!z3 && this.p == 0) {
-            this.p = rc3.k(t20Var.a, byteBuffer);
+            this.p = sc3.k(t20Var.a, byteBuffer);
         }
-        ze6 ze6Var = this.i;
-        ze6Var.getClass();
+        df6 df6Var = this.i;
+        df6Var.getClass();
         Thread currentThread = Thread.currentThread();
-        Thread thread = ze6Var.b;
+        Thread thread = df6Var.b;
         AudioTrack audioTrack2 = this.a;
         boolean z4 = false;
         if (currentThread == thread) {
@@ -138,7 +138,7 @@ public final class n60 {
             } else {
                 boolean z5 = this.r;
                 audioTrack = audioTrack2;
-                if (b > t7f.s(audioTrack.getSampleRate(), a())) {
+                if (b > lbf.s(audioTrack.getSampleRate(), a())) {
                     z = true;
                 } else {
                     z = false;
@@ -157,7 +157,7 @@ public final class n60 {
             }
             this.q = i2;
             if (z2) {
-                ze6Var.e(-1, new jz((byte) 4));
+                df6Var.e(-1, new jz((byte) 4));
             }
         } else {
             audioTrack = audioTrack2;
@@ -210,7 +210,7 @@ public final class n60 {
             if ((Build.VERSION.SDK_INT >= 24 && write == -6) || write == -32) {
                 z4 = true;
             }
-            if (z4 && (u6gVar = this.c) != null && (t10Var = (p60Var = (p60) u6gVar.a).h) != null) {
+            if (z4 && (oagVar = this.c) != null && (t10Var = (p60Var = (p60) oagVar.a).h) != null) {
                 q10 q10Var = q10.f;
                 p60Var.g = q10Var;
                 t10Var.p(q10Var);

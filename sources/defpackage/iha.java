@@ -1,29 +1,19 @@
 package defpackage;
 
-import android.view.View;
-public final class iha implements View.OnClickListener {
-    public final byte a;
-    public final aqb b;
-    public final lha c;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class iha implements RequestDelegate {
+    public final qce a;
+    public final jha b;
 
-    public iha(lha lhaVar, aqb aqbVar, byte b) {
-        this.a = b;
-        this.c = lhaVar;
-        this.b = aqbVar;
+    public iha(jha jhaVar, qce qceVar) {
+        this.b = jhaVar;
+        this.a = qceVar;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        aqb aqbVar = this.b;
-        lha lhaVar = this.c;
-        switch (b) {
-            case 0:
-                lhaVar.z0(aqbVar.country);
-                return;
-            default:
-                lhaVar.z0(aqbVar.ip);
-                return;
-        }
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        nm.h3(new pz8(this, tL_error, this.a, tLObject));
     }
 }

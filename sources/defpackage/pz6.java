@@ -1,30 +1,36 @@
 package defpackage;
 
-import android.os.Bundle;
-public final class pz6 {
-    public static final String a;
-    public static final String b;
-    public static final String c;
-    public static final String d;
+import java.util.ArrayList;
+public final class pz6 implements Runnable {
+    public final byte a = 2;
+    public final Object b;
+    public final boolean c;
+    public final ArrayList d;
+    public final byte e;
 
-    static {
-        String str = t7f.a;
-        a = "0";
-        b = "1";
-        c = "2";
-        d = "3";
+    public pz6(zz6 zz6Var, boolean z, int i, ArrayList arrayList) {
+        this.b = zz6Var;
+        this.c = z;
+        this.e = i;
+        this.d = arrayList;
     }
 
-    public static pz6 a(Bundle bundle) {
-        Bundle p = t7f.p(bundle.getBundle(a));
-        bundle.getBoolean(b, false);
-        bundle.getBoolean(c, false);
-        bundle.getBoolean(d, false);
-        if (p == null) {
-            p = Bundle.EMPTY;
-        }
-        ?? obj = new Object();
-        new Bundle(p);
-        return obj;
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pz6.run():void");
+    }
+
+    public pz6(zz6 zz6Var, boolean z, ArrayList arrayList, int i) {
+        this.b = zz6Var;
+        this.c = z;
+        this.d = arrayList;
+        this.e = i;
+    }
+
+    public pz6(mb8 mb8Var, ArrayList arrayList, int i, boolean z) {
+        this.b = mb8Var;
+        this.d = arrayList;
+        this.e = i;
+        this.c = z;
     }
 }

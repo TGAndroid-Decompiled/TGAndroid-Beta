@@ -13,10 +13,10 @@ import android.text.Layout;
 public final class lq0 extends Drawable {
     public final RectF a = new RectF();
     public final int b;
-    public final wie c;
-    public final dha d;
-    public final qfe e;
-    public final qfe f;
+    public final ule c;
+    public final xia d;
+    public final mie e;
+    public final mie f;
     public final Drawable g;
     public final Drawable h;
     public int i;
@@ -24,20 +24,20 @@ public final class lq0 extends Drawable {
     public final Paint k;
     public int l;
 
-    public lq0(Context context, int i, wie wieVar, dha dhaVar) {
+    public lq0(Context context, int i, ule uleVar, xia xiaVar) {
         Paint paint = new Paint(1);
         this.k = paint;
         this.b = i;
-        this.c = wieVar;
-        this.d = dhaVar;
-        qfe qfeVar = new qfe(ki6.M0(2131753023, null), 14.0f, nm.o());
-        this.e = qfeVar;
+        this.c = uleVar;
+        this.d = xiaVar;
+        mie mieVar = new mie(fj6.M0(2131753023, null), 14.0f, nm.o());
+        this.e = mieVar;
         Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
-        qfeVar.a();
-        qfe qfeVar2 = new qfe("", 13.0f, null);
-        this.f = qfeVar2;
-        qfeVar2.l(4);
-        qfeVar2.a();
+        mieVar.a();
+        mie mieVar2 = new mie("", 13.0f, null);
+        this.f = mieVar2;
+        mieVar2.l(4);
+        mieVar2.a();
         this.g = context.getResources().getDrawable(2131231183).mutate();
         Drawable e = h50.e(context, 2131230875);
         this.h = e;
@@ -50,10 +50,10 @@ public final class lq0 extends Drawable {
     public final void draw(Canvas canvas) {
         int i;
         int i2;
-        wie wieVar = this.c;
-        if (aje.h1(wieVar)) {
-            int u0 = aje.u0(aje.za, wieVar);
-            i = aje.u0(aje.Aa, wieVar);
+        ule uleVar = this.c;
+        if (yle.h1(uleVar)) {
+            int u0 = yle.u0(yle.za, uleVar);
+            i = yle.u0(yle.Aa, uleVar);
             i2 = u0;
         } else {
             i = -1;
@@ -82,14 +82,14 @@ public final class lq0 extends Drawable {
         canvas.translate(0.0f, nm.M(70.0f));
         canvas.translate(0.0f, nm.M(14.0f));
         float centerX2 = rectF.centerX();
-        qfe qfeVar = this.e;
-        this.e.c(centerX2 - (qfeVar.j() / 2.0f), qfeVar.h() / 2.0f, 1.0f, i2, canvas);
-        canvas.translate(0.0f, qfeVar.h());
+        mie mieVar = this.e;
+        this.e.c(centerX2 - (mieVar.j() / 2.0f), mieVar.h() / 2.0f, 1.0f, i2, canvas);
+        canvas.translate(0.0f, mieVar.h());
         canvas.translate(0.0f, nm.M(4.0f));
         float centerX3 = rectF.centerX();
-        qfe qfeVar2 = this.f;
-        this.f.c(centerX3 - (qfeVar2.j() / 2.0f), 0.0f, 1.0f, i2, canvas);
-        canvas.translate(0.0f, qfeVar2.h());
+        mie mieVar2 = this.f;
+        this.f.c(centerX3 - (mieVar2.j() / 2.0f), 0.0f, 1.0f, i2, canvas);
+        canvas.translate(0.0f, mieVar2.h());
         canvas.translate(0.0f, nm.M(2.0f));
         drawable.setBounds((int) (rectF.centerX() - nm.M(10.0f)), 0, (int) (rectF.centerX() + nm.M(10.0f)), nm.M(20.0f));
         drawable.draw(canvas);

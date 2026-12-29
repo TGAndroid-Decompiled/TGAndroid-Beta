@@ -4,26 +4,23 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 public final class gvd extends TLMethod {
-    public int from_version;
-    public String lang_code;
-    public String lang_pack;
+    public m5c chatlist;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return nac.a(inputSerializedData, i, z);
+        return Vector.TLDeserialize(inputSerializedData, i, z, new r67((byte) 26));
     }
 
     @Override
     public final String getName() {
-        return "langpack.getDifference";
+        return "chatlists.getLeaveChatlistSuggestions";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-845657435);
-        outputSerializedData.writeString(this.lang_pack);
-        outputSerializedData.writeString(this.lang_code);
-        outputSerializedData.writeInt32(this.from_version);
+        outputSerializedData.writeInt32(-37955820);
+        this.chatlist.serializeToStream(outputSerializedData);
     }
 }

@@ -1,3 +1,12 @@
 package defpackage;
-public enum s0g extends t0g {
+
+import android.webkit.WebView;
+import org.chromium.support_lib_boundary.StaticsBoundaryInterface;
+import org.chromium.support_lib_boundary.WebViewProviderBoundaryInterface;
+public interface s0g {
+    String[] U();
+
+    WebViewProviderBoundaryInterface createWebView(WebView webView);
+
+    StaticsBoundaryInterface getStatics();
 }

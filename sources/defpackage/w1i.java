@@ -1,11 +1,17 @@
 package defpackage;
+public final class w1i implements s08 {
+    public static final w1i a = new Object();
 
-import org.telegram.ui.Dictation.DictationAsr;
-public abstract class w1i {
-    public static boolean a() {
-        if (gj7.g1().getBoolean("asr_live_text", true) && DictationAsr.a0()) {
-            return true;
+    static {
+        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
         }
-        return false;
+        throw new ClassCastException();
     }
 }

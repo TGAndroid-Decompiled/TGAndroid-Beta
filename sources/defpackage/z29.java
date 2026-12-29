@@ -1,12 +1,15 @@
 package defpackage;
+public final class z29 implements Runnable {
+    public final byte a;
+    public final a39 b;
 
-import android.graphics.Canvas;
-public interface z29 {
-    void a(float f);
+    public z29(a39 a39Var, byte b) {
+        this.a = b;
+        this.b = a39Var;
+    }
 
-    void b(e58 e58Var, Canvas canvas);
-
-    void c(float f);
-
-    void d(int i, int i2);
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.z29.run():void");
+    }
 }

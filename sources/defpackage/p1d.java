@@ -2,45 +2,36 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLParseException;
-public final class p1d extends l1d {
-    public j1d shape;
+import org.telegram.tgnet.TLObject;
+public final class p1d extends rvc {
+    public lqc action;
+    private int flags;
+    public int top_msg_id;
+    public long user_id;
 
     @Override
     public final String getName() {
-        return "videoMessageTrackEventDataShape";
+        return "updateUserTyping";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        j1d j1dVar;
-        int readInt32 = inputSerializedData.readInt32(z);
-        switch (readInt32) {
-            case -613324265:
-                j1dVar = j1d.videoMessageShapeHeart;
-                break;
-            case -405400550:
-                j1dVar = j1d.videoMessageShapeSquircle;
-                break;
-            case -350921608:
-                j1dVar = j1d.videoMessageShapeCircle;
-                break;
-            case 1065266307:
-                j1dVar = j1d.videoMessageShapeHexagon;
-                break;
-            default:
-                j1dVar = null;
-                break;
+        this.flags = inputSerializedData.readInt32(z);
+        this.user_id = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.top_msg_id = inputSerializedData.readInt32(z);
         }
-        if (j1dVar == null) {
-            TLParseException.doThrowOrLog(inputSerializedData, "VideoMessageShape", readInt32, z);
-        }
-        this.shape = j1dVar;
+        this.action = lqc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(395493234);
-        this.shape.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(706199388);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeInt64(this.user_id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.top_msg_id);
+        }
+        this.action.serializeToStream(outputSerializedData);
     }
 }

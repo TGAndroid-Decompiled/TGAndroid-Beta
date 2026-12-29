@@ -22,7 +22,7 @@ public final class pm extends FrameLayout {
         int i5;
         vo voVar = this.d;
         vo voVar2 = this.c;
-        int E = vs8.E(42.0f, a.getCurrentActionBarHeight(), 2);
+        int E = nu8.E(42.0f, a.getCurrentActionBarHeight(), 2);
         if (this.a) {
             i5 = nm.m;
         } else {

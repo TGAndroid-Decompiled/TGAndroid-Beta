@@ -1,23 +1,29 @@
 package defpackage;
+public final class ysf implements Runnable {
+    public final byte a;
+    public final btf b;
 
-import android.graphics.Bitmap;
-import android.graphics.drawable.BitmapDrawable;
-import java.util.List;
-public final class ysf extends BitmapDrawable {
-    public final List a;
-
-    public ysf(Bitmap bitmap, List list) {
-        super(bitmap);
-        this.a = list;
+    public ysf(btf btfVar, byte b) {
+        this.a = b;
+        this.b = btfVar;
     }
 
-    public static BitmapDrawable a(Bitmap bitmap, List list) {
-        if (bitmap == null) {
-            return null;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        btf btfVar = this.b;
+        switch (b) {
+            case 0:
+                btfVar.i();
+                return;
+            default:
+                Runnable runnable = btfVar.g0;
+                btfVar.g0 = null;
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
         }
-        if (list != null && !list.isEmpty()) {
-            return new ysf(bitmap, list);
-        }
-        return new BitmapDrawable(bitmap);
     }
 }

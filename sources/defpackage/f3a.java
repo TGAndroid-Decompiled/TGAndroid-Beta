@@ -1,12 +1,4 @@
 package defpackage;
-
-import android.view.View;
-public interface f3a {
-    void a(float f);
-
-    void b(int i, boolean z);
-
-    void f();
-
-    boolean t0(int i, View view);
+public final class f3a extends g3a {
+    public long d;
 }

@@ -1,27 +1,29 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class o3c extends TLObject {
-    public int msg_id;
-    public p5c peer;
+public abstract class o3c extends TLObject {
+    public boolean archive_and_mute_new_noncontact_peers;
+    public t0c disallowed_stargifts;
+    public boolean display_gifts_button;
+    public int flags;
+    public boolean hide_read_marks;
+    public boolean keep_archived_folders;
+    public boolean keep_archived_unmuted;
+    public boolean new_noncontact_peers_require_premium;
+    public long noncontact_peers_paid_stars;
 
-    @Override
-    public final String getName() {
-        return "inputFeedPost";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.peer = p5c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.msg_id = inputSerializedData.readInt32(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2046282663);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.msg_id);
+    public static o3c a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -908533988) {
+            if (i != -29248689) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            tLObject = new TLObject();
+        }
+        return (o3c) TLObject.TLdeserialize("GlobalPrivacySettings", tLObject, inputSerializedData, i, z);
     }
 }

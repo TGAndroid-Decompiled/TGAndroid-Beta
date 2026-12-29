@@ -1,90 +1,73 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class c69 implements TextWatcher {
-    public final byte a;
-    public final d69 b;
+import j$.util.Objects;
+public final class c69 {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final String e;
 
-    public c69(d69 d69Var, byte b) {
-        this.a = b;
-        this.b = d69Var;
+    public c69(String str, String str2, String str3, String str4, String str5) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = str5;
     }
 
-    @Override
-    public final void afterTextChanged(Editable editable) {
-        byte b = this.a;
-        d69 d69Var = this.b;
-        switch (b) {
-            case 0:
-                d69Var.h0(true);
-                return;
-            case 1:
-                if (!d69Var.O) {
-                    EditTextBoldCursor editTextBoldCursor = d69Var.a[1];
-                    int selectionStart = editTextBoldCursor.getSelectionStart();
-                    String obj = editTextBoldCursor.getText().toString();
-                    StringBuilder sb = new StringBuilder(obj.length());
-                    int i = 0;
-                    while (i < obj.length()) {
-                        int i2 = i + 1;
-                        String substring = obj.substring(i, i2);
-                        if ("0123456789".contains(substring)) {
-                            sb.append(substring);
-                        }
-                        i = i2;
-                    }
-                    d69Var.O = true;
-                    int intValue = Utilities.A(sb.toString()).intValue();
-                    if (intValue >= 0 && intValue <= 65535 && obj.equals(sb.toString())) {
-                        if (selectionStart >= 0) {
-                            editTextBoldCursor.setSelection(Math.min(selectionStart, editTextBoldCursor.length()));
-                        }
-                    } else if (intValue < 0) {
-                        editTextBoldCursor.setText("0");
-                    } else if (intValue > 65535) {
-                        editTextBoldCursor.setText("65535");
-                    } else {
-                        editTextBoldCursor.setText(sb.toString());
-                    }
-                    d69Var.O = false;
-                    d69Var.h0(true);
-                    return;
-                }
-                return;
-            default:
-                d69Var.h0(true);
-                return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof c69)) {
+            return false;
+        }
+        c69 c69Var = (c69) obj;
+        if (Objects.equals(this.a, c69Var.a) && Objects.equals(this.b, c69Var.b) && Objects.equals(this.c, c69Var.c) && Objects.equals(this.d, c69Var.d) && Objects.equals(this.e, c69Var.e)) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void e(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void f(int i, int i2, int i3, CharSequence charSequence) {
+    public final int hashCode() {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5 = 0;
+        String str = this.a;
+        if (str != null) {
+            i = str.hashCode();
+        } else {
+            i = 0;
+        }
+        int i6 = (527 + i) * 31;
+        String str2 = this.b;
+        if (str2 != null) {
+            i2 = str2.hashCode();
+        } else {
+            i2 = 0;
+        }
+        int i7 = (i6 + i2) * 31;
+        String str3 = this.c;
+        if (str3 != null) {
+            i3 = str3.hashCode();
+        } else {
+            i3 = 0;
+        }
+        int i8 = (i7 + i3) * 31;
+        String str4 = this.d;
+        if (str4 != null) {
+            i4 = str4.hashCode();
+        } else {
+            i4 = 0;
+        }
+        int i9 = (i8 + i4) * 31;
+        String str5 = this.e;
+        if (str5 != null) {
+            i5 = str5.hashCode();
+        }
+        return i9 + i5;
     }
 }

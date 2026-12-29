@@ -1,50 +1,52 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.ArrayList;
-public final class hj6 extends rj6 {
-    public boolean h0;
-    public final qj6 i0;
+import android.os.Build;
+import java.util.Locale;
+public final class hj6 {
+    public static final hj6 b = a(new Locale[0]);
+    public final jj6 a;
 
-    public hj6(qj6 qj6Var, Context context, int i, long j, wie wieVar, boolean z, boolean z2) {
-        super(context, i, j, false, wieVar, false, z, z2);
-        this.i0 = qj6Var;
-        this.h0 = true;
+    public hj6(jj6 jj6Var) {
+        this.a = jj6Var;
     }
 
-    @Override
-    public final void J() {
-        this.i0.J0(null);
-    }
-
-    @Override
-    public final void N(ArrayList arrayList) {
-        int i;
-        qj6 qj6Var = this.i0;
-        xa7 xa7Var = qj6Var.M0;
-        if (xa7Var != null && xa7Var.P3()) {
-            int i2 = 0;
-            if (arrayList != null) {
-                i = 0;
-                for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                    lj6 lj6Var = (lj6) arrayList.get(i3);
-                    if (lj6Var != null && !n6f.D(lj6Var.c)) {
-                        i++;
-                    }
-                }
-            } else {
-                i = 0;
-            }
-            if (this.h0 && i == 1) {
-                qj6Var.t0 = ((lj6) arrayList.get(0)).a;
-            }
-            this.h0 = false;
-            tta ttaVar = qj6Var.Z;
-            if (i != 1) {
-                i2 = 8;
-            }
-            ttaVar.setVisibility(i2);
+    public static hj6 a(Locale... localeArr) {
+        if (Build.VERSION.SDK_INT >= 24) {
+            return new hj6(new kj6(kj0.e(localeArr)));
         }
-        super.N(arrayList);
+        return new hj6(new ij6(localeArr));
+    }
+
+    public static hj6 b(String str) {
+        if (str != null && !str.isEmpty()) {
+            String[] split = str.split(",", -1);
+            int length = split.length;
+            Locale[] localeArr = new Locale[length];
+            for (int i = 0; i < length; i++) {
+                String str2 = split[i];
+                int i2 = gj6.a;
+                localeArr[i] = Locale.forLanguageTag(str2);
+            }
+            return a(localeArr);
+        }
+        return b;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof hj6) {
+            if (this.a.equals(((hj6) obj).a)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a.toString();
     }
 }

@@ -2,22 +2,28 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class tld extends TLMethod {
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
-    }
+import org.telegram.tgnet.tl.TL_wallet;
+public final class tld extends TLObject {
+    public static final int a = 0;
+    public ndc coordinates;
+    public TL_wallet.nftItem nft;
 
     @Override
     public final String getName() {
-        return "account.resendPasswordEmail";
+        return "wallet.cardSticker";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.coordinates = ndc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.nft = TL_wallet.nftItem.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2055154197);
+        outputSerializedData.writeInt32(-218035014);
+        this.coordinates.serializeToStream(outputSerializedData);
+        this.nft.serializeToStream(outputSerializedData);
     }
 }

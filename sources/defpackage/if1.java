@@ -1,67 +1,83 @@
 package defpackage;
 
-import android.content.Context;
-import android.net.ConnectivityManager;
-import java.net.MalformedURLException;
+import android.animation.ValueAnimator;
 import java.net.URL;
-public final class if1 implements l0f {
-    public final yd3 a;
-    public final ConnectivityManager b;
-    public final Context c;
-    public final URL d;
-    public final il2 e;
-    public final il2 f;
+public final class if1 {
+    public int a;
+    public long b;
+    public Object c;
 
-    public if1(Context context, il2 il2Var, il2 il2Var2) {
-        r36 r36Var = new r36();
-        j70 j70Var = j70.a;
-        r36Var.a(aj0.class, j70Var);
-        r36Var.a(aa0.class, j70Var);
-        q70 q70Var = q70.a;
-        r36Var.a(al6.class, q70Var);
-        r36Var.a(fc0.class, q70Var);
-        k70 k70Var = k70.a;
-        r36Var.a(zk2.class, k70Var);
-        r36Var.a(ba0.class, k70Var);
-        i70 i70Var = i70.a;
-        r36Var.a(il.class, i70Var);
-        r36Var.a(y90.class, i70Var);
-        p70 p70Var = p70.a;
-        r36Var.a(xk6.class, p70Var);
-        r36Var.a(ec0.class, p70Var);
-        l70 l70Var = l70.a;
-        r36Var.a(xr2.class, l70Var);
-        r36Var.a(ca0.class, l70Var);
-        o70 o70Var = o70.a;
-        r36Var.a(sb4.class, o70Var);
-        r36Var.a(xb0.class, o70Var);
-        n70 n70Var = n70.a;
-        r36Var.a(rb4.class, n70Var);
-        r36Var.a(wb0.class, n70Var);
-        r70 r70Var = r70.a;
-        r36Var.a(cs7.class, r70Var);
-        r36Var.a(hc0.class, r70Var);
-        m70 m70Var = m70.a;
-        r36Var.a(sa4.class, m70Var);
-        r36Var.a(vb0.class, m70Var);
-        r36Var.d = true;
-        this.a = new yd3(r36Var, (byte) 21);
-        this.c = context;
-        this.b = (ConnectivityManager) context.getSystemService("connectivity");
-        this.d = b(j71.c);
-        this.e = il2Var2;
-        this.f = il2Var;
+    public if1(int i, URL url, long j) {
+        this.a = i;
+        this.c = url;
+        this.b = j;
     }
 
-    public static URL b(String str) {
-        try {
-            return new URL(str);
-        } catch (MalformedURLException e) {
-            throw new IllegalArgumentException(h50.i("Invalid url: ", str), e);
+    public final void a(nm0 nm0Var, o79 o79Var) {
+        long j;
+        boolean z;
+        int i;
+        int b = zzh.b(nm0Var);
+        if (nm0Var != null) {
+            j = nm0Var.a;
+        } else {
+            j = Long.MIN_VALUE;
         }
+        if (j == this.b && this.a >= 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.b = j;
+        ValueAnimator valueAnimator = (ValueAnimator) this.c;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.c = null;
+        }
+        if (z && (i = this.a) != b) {
+            ValueAnimator ofInt = ValueAnimator.ofInt(i, b);
+            ofInt.addUpdateListener(new rl(this, o79Var, (byte) 28));
+            ofInt.setInterpolator(i63.f);
+            ofInt.setDuration(200L);
+            this.c = ofInt;
+            ofInt.start();
+            return;
+        }
+        this.a = b;
+        o79Var.a(b);
     }
 
-    public final defpackage.tb0 a(defpackage.tb0 r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.if1.a(tb0):tb0");
+    public final synchronized long b(int i) {
+        if (i != 429 && (i < 500 || i >= 600)) {
+            return 86400000L;
+        }
+        return (long) Math.min(Math.pow(2.0d, this.a) + ((long) (Math.random() * 1000.0d)), 1800000.0d);
+    }
+
+    public final synchronized boolean c() {
+        boolean z;
+        if (this.a != 0) {
+            ((ybf) this.c).a.getClass();
+            if (System.currentTimeMillis() <= this.b) {
+                z = false;
+            }
+        }
+        z = true;
+        return z;
+    }
+
+    public final synchronized void d() {
+        this.a = 0;
+    }
+
+    public final synchronized void e(int i) {
+        if ((i < 200 || i >= 300) && i != 401 && i != 404) {
+            this.a++;
+            long b = b(i);
+            ((ybf) this.c).a.getClass();
+            this.b = System.currentTimeMillis() + b;
+            return;
+        }
+        d();
     }
 }

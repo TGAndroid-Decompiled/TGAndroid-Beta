@@ -1,25 +1,23 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
-public final class yyc extends zsc {
-    public ArrayList<Long> session_ids;
+public final class yyc extends rvc {
+    public k2c message;
 
     @Override
     public final String getName() {
-        return "updateWalletTonConnectPendingDisconnect";
+        return "updateNewEphemeralMessage";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.session_ids = Vector.deserializeLong(inputSerializedData, z);
+        this.message = k2c.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-772898407);
-        Vector.serializeLong(outputSerializedData, this.session_ids);
+        outputSerializedData.writeInt32(549239713);
+        this.message.serializeToStream(outputSerializedData);
     }
 }

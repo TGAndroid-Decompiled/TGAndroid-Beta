@@ -1,15 +1,15 @@
 package defpackage;
+public final class u87 extends qq {
+    public final d97 h;
 
-import android.widget.PopupWindow;
-public final class u87 implements PopupWindow.OnDismissListener {
-    public final w87 a;
-
-    public u87(w87 w87Var) {
-        this.a = w87Var;
+    public u87(d97 d97Var, cf3 cf3Var) {
+        super(cf3Var);
+        this.h = d97Var;
     }
 
     @Override
-    public final void onDismiss() {
-        this.a.c();
+    public final void q() {
+        super.q();
+        this.h.D0 = null;
     }
 }

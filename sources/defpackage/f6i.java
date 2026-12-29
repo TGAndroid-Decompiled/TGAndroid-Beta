@@ -1,57 +1,82 @@
 package defpackage;
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Point;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.io.File;
+import java.io.FileOutputStream;
+import org.telegram.messenger.a;
 public abstract class f6i {
-    public static String a(String str, Object... objArr) {
-        int length;
-        int length2;
-        int indexOf;
-        String j;
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            length = objArr.length;
-            if (i2 >= length) {
-                break;
-            }
-            Object obj = objArr[i2];
-            if (obj == null) {
-                j = "null";
-            } else {
+    public static volatile File a;
+
+    public static File a(String str) {
+        File file = a;
+        if (file == null) {
+            file = new File(a.b.getCacheDir(), "wallpaper/image");
+            a = file;
+        }
+        if (!file.exists()) {
+            file.mkdirs();
+        }
+        return new File(file, str);
+    }
+
+    public static Bitmap b(String str) {
+        File a2 = a(str);
+        Bitmap bitmap = null;
+        if (!a2.exists()) {
+            return null;
+        }
+        try {
+            bitmap = BitmapFactory.decodeFile(a2.getAbsolutePath());
+        } catch (Throwable th) {
+            ug4.g(th, true);
+        }
+        if (bitmap == null) {
+            a2.delete();
+        }
+        return bitmap;
+    }
+
+    public static String c(long j) {
+        StringBuilder o = nu8.o(j, "photo_", "_w");
+        ConcurrentHashMap concurrentHashMap = zwf.a;
+        Point point = nm.q;
+        o.append(Math.min(1440, Math.min(point.x, point.y)));
+        return o.toString();
+    }
+
+    public static void d(String str, Bitmap bitmap) {
+        boolean compress;
+        if (bitmap != null && !bitmap.isRecycled()) {
+            File a2 = a(str);
+            File parentFile = a2.getParentFile();
+            StringBuilder l = h50.l(str, ".");
+            l.append(Thread.currentThread().getId());
+            l.append(".tmp");
+            File file = new File(parentFile, l.toString());
+            try {
+                FileOutputStream fileOutputStream = new FileOutputStream(file);
+                if (bitmap.hasAlpha()) {
+                    compress = bitmap.compress(Bitmap.CompressFormat.PNG, 100, fileOutputStream);
+                } else {
+                    compress = bitmap.compress(Bitmap.CompressFormat.JPEG, 92, fileOutputStream);
+                }
+                if (!compress) {
+                    fileOutputStream.close();
+                } else {
+                    fileOutputStream.flush();
+                    fileOutputStream.getFD().sync();
+                    fileOutputStream.close();
+                    if (file.renameTo(a2)) {
+                    }
+                }
+            } finally {
                 try {
-                    j = obj.toString();
-                } catch (Exception e) {
-                    String o = ss6.o(obj.getClass().getName(), "@", Integer.toHexString(System.identityHashCode(obj)));
-                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(o), (Throwable) e);
-                    j = h50.j("<", o, " threw ", e.getClass().getName(), ">");
+                } finally {
                 }
             }
-            objArr[i2] = j;
-            i2++;
         }
-        StringBuilder sb = new StringBuilder(str.length() + (length << 4));
-        int i3 = 0;
-        while (true) {
-            length2 = objArr.length;
-            if (i >= length2 || (indexOf = str.indexOf("%s", i3)) == -1) {
-                break;
-            }
-            sb.append((CharSequence) str, i3, indexOf);
-            sb.append(objArr[i]);
-            i++;
-            i3 = indexOf + 2;
-        }
-        sb.append((CharSequence) str, i3, str.length());
-        if (i < length2) {
-            sb.append(" [");
-            sb.append(objArr[i]);
-            for (int i4 = i + 1; i4 < objArr.length; i4++) {
-                sb.append(", ");
-                sb.append(objArr[i4]);
-            }
-            sb.append(']');
-        }
-        return sb.toString();
     }
 }

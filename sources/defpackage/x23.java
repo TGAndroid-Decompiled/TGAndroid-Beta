@@ -1,17 +1,40 @@
 package defpackage;
 
 import android.os.Bundle;
-public abstract class x23 {
-    public final Bundle a;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.os.ResultReceiver;
+public final class x23 extends c4 {
+    public static final Parcelable.Creator<x23> CREATOR = new y41((byte) 11);
+    public final String a;
     public final Bundle b;
-    public final i5 c;
+    public final Bundle c;
+    public final String d;
+    public final String e;
+    public final ResultReceiver f;
 
-    public x23(Bundle bundle, Bundle bundle2, i5 i5Var) {
-        this.a = bundle;
-        this.b = bundle2;
-        this.c = i5Var;
-        bundle.putBoolean("androidx.credentials.BUNDLE_KEY_IS_AUTO_SELECT_ALLOWED", false);
-        bundle.putBoolean("androidx.credentials.BUNDLE_KEY_PREFER_IMMEDIATELY_AVAILABLE_CREDENTIALS", false);
-        bundle2.putBoolean("androidx.credentials.BUNDLE_KEY_IS_AUTO_SELECT_ALLOWED", false);
+    public x23(String str, Bundle bundle, Bundle bundle2, String str2, String str3, ResultReceiver resultReceiver) {
+        str.getClass();
+        bundle.getClass();
+        bundle2.getClass();
+        this.a = str;
+        this.b = bundle;
+        this.c = bundle2;
+        this.d = str2;
+        this.e = str3;
+        this.f = resultReceiver;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = n0i.r(parcel, 20293);
+        n0i.l(parcel, 1, this.a);
+        n0i.b(parcel, 2, this.b);
+        n0i.b(parcel, 3, this.c);
+        n0i.l(parcel, 4, this.d);
+        n0i.l(parcel, 5, this.e);
+        n0i.k(parcel, 6, this.f, i);
+        n0i.s(parcel, r);
     }
 }

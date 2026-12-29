@@ -7,7 +7,7 @@ public enum d00 implements Parcelable {
     INDIRECT("indirect"),
     DIRECT("direct");
     
-    public static final Parcelable.Creator<d00> CREATOR = new sbg((byte) 10);
+    public static final Parcelable.Creator<d00> CREATOR = new mfg((byte) 10);
     public final String a;
 
     d00(String str) {
@@ -21,7 +21,7 @@ public enum d00 implements Parcelable {
                 return d00Var;
             }
         }
-        throw new Exception(ss6.o("Attestation conveyance preference ", str, " not supported"));
+        throw new Exception(zt6.o("Attestation conveyance preference ", str, " not supported"));
     }
 
     @Override

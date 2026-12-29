@@ -1,29 +1,19 @@
 package defpackage;
+public final class ex2 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-public final class ex2 {
-    public int a;
-    public String b;
-    public String c;
-    public boolean d;
-    public final ArrayList e = new ArrayList(4);
-    public final ArrayList f = new ArrayList(4);
-    public final ArrayList g = new ArrayList(4);
-    public final ArrayList h = new ArrayList(4);
-    public String i;
-    public String j;
-    public boolean k;
-    public int l;
-    public qzc m;
+    public ex2(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+    }
 
-    public static String a(String str, String str2) {
-        if (!TextUtils.isEmpty(str)) {
-            return str.substring(0, 1);
-        }
-        if (!TextUtils.isEmpty(str2)) {
-            return str2.substring(0, 1);
-        }
-        return "#";
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ex2.run():void");
     }
 }

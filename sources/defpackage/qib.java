@@ -1,28 +1,33 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public final class qib implements DialogInterface.OnDismissListener {
+import org.telegram.tgnet.ConnectionsManager;
+public final class qib implements Runnable {
     public final byte a;
-    public final xjb b;
+    public final uib b;
 
-    public qib(xjb xjbVar, byte b) {
+    public qib(uib uibVar, byte b) {
         this.a = b;
-        this.b = xjbVar;
+        this.b = uibVar;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
+    public final void run() {
         byte b = this.a;
-        xjb xjbVar = this.b;
+        uib uibVar = this.b;
         switch (b) {
             case 0:
-                xjbVar.b1.x(3, false);
-                xjbVar.u0 = null;
+                o3e o3eVar = new o3e();
+                o3eVar.message = uibVar.S1.d.getText().toString();
+                uibVar.c2 = ConnectionsManager.getInstance(uibVar.a).sendRequest(o3eVar, new dra(uibVar, (byte) 11));
+                return;
+            case 1:
+                uibVar.Y0();
                 return;
             default:
-                mjb mjbVar = xjbVar.b1;
-                if (mjbVar != null) {
-                    mjbVar.x(4, false);
+                qx3 qx3Var = uibVar.S1;
+                if (uibVar.isShowing()) {
+                    qx3Var.d.requestFocus();
+                    nm.J3(qx3Var.d);
                     return;
                 }
                 return;

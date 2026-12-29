@@ -1,26 +1,17 @@
 package defpackage;
-public final class tji extends g9i {
-    public final transient Object[] h;
-    public final transient boolean n;
-    public final transient boolean r;
+public abstract class tji {
+    public static s4i a;
 
-    public tji(int i, Object[] objArr) {
-        super((byte) 2);
-        this.h = objArr;
-        this.n = i;
-        this.r = true;
-    }
-
-    @Override
-    public final Object get(int i) {
-        v5i.a(i, this.r ? 1 : 0);
-        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override
-    public final int size() {
-        return this.r ? 1 : 0;
+    public static synchronized bji a(eii eiiVar) {
+        bji bjiVar;
+        synchronized (tji.class) {
+            s4i s4iVar = a;
+            if (s4iVar == null) {
+                s4iVar = new s4i((byte) 3);
+                a = s4iVar;
+            }
+            bjiVar = (bji) s4iVar.c(eiiVar);
+        }
+        return bjiVar;
     }
 }

@@ -1,41 +1,59 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class il1 implements gl1 {
-    public final long a;
-    public final long b;
-    public final boolean c;
-    public final u56 d;
+import java.util.Arrays;
+public final class il1 extends ms5 implements hl1 {
+    public final String b;
+    public final int c;
+    public final int d;
+    public final long e;
+    public final long f;
+    public final ms5[] g;
 
-    public il1(long j, long j2, boolean z, u56 u56Var) {
-        boolean z2;
-        if (j != -9223372036854775807L && j2 != -9223372036854775807L && j > j2) {
-            z2 = false;
+    public il1(String str, int i, int i2, long j, long j2, ms5[] ms5VarArr) {
+        super("CHAP");
+        boolean z;
+        String str2;
+        if (i <= i2) {
+            z = true;
         } else {
-            z2 = true;
+            z = false;
         }
-        evh.f(z2);
-        this.a = j;
-        this.b = j2;
-        this.c = z;
-        this.d = u56Var;
-    }
-
-    @Override
-    public final dt4 a() {
-        return null;
-    }
-
-    @Override
-    public final byte[] c() {
-        return null;
+        wyh.f(z);
+        this.b = str;
+        this.c = i;
+        this.d = i2;
+        int length = ms5VarArr.length;
+        int i3 = 0;
+        while (true) {
+            if (i3 < length) {
+                ms5 ms5Var = ms5VarArr[i3];
+                if (ms5Var instanceof gje) {
+                    gje gjeVar = (gje) ms5Var;
+                    fv5 fv5Var = gjeVar.c;
+                    if (gjeVar.a.equals("TIT2") && !fv5Var.isEmpty()) {
+                        str2 = (String) fv5Var.get(0);
+                        break;
+                    }
+                }
+                i3++;
+            } else {
+                str2 = null;
+                break;
+            }
+        }
+        if (str2 != null) {
+            new v56(null, str2);
+        }
+        this.e = j;
+        this.f = j2;
+        this.g = ms5VarArr;
     }
 
     public final boolean equals(Object obj) {
         if (this != obj) {
             if (obj != null && il1.class == obj.getClass()) {
                 il1 il1Var = (il1) obj;
-                if (this.a == il1Var.a && this.b == il1Var.b && this.c == il1Var.c && Objects.equals(this.d, il1Var.d)) {
+                if (this.c == il1Var.c && this.d == il1Var.d && this.e == il1Var.e && this.f == il1Var.f && this.b.equals(il1Var.b) && Arrays.equals(this.g, il1Var.g)) {
                     return true;
                 }
                 return false;
@@ -46,52 +64,6 @@ public final class il1 implements gl1 {
     }
 
     public final int hashCode() {
-        int i;
-        int b = (((frh.b(this.b) + ((frh.b(this.a) + 527) * 31)) * 31) + (this.c ? 1 : 0)) * 31;
-        u56 u56Var = this.d;
-        if (u56Var != null) {
-            i = u56Var.hashCode();
-        } else {
-            i = 0;
-        }
-        return b + i;
-    }
-
-    public final String toString() {
-        Object valueOf;
-        String n;
-        String str;
-        StringBuilder sb = new StringBuilder("Chapter: startTimeMs=");
-        long j = this.a;
-        if (j == -9223372036854775807L) {
-            valueOf = "UNSET";
-        } else {
-            valueOf = Long.valueOf(j);
-        }
-        sb.append(valueOf);
-        long j2 = this.b;
-        String str2 = "";
-        if (j2 == -9223372036854775807L) {
-            n = "";
-        } else {
-            n = ss6.n(j2, ", endTimeMs=");
-        }
-        sb.append(n);
-        if (!this.c) {
-            str = "";
-        } else {
-            str = ", hidden";
-        }
-        sb.append(str);
-        u56 u56Var = this.d;
-        if (u56Var != null) {
-            str2 = ", title=" + u56Var;
-        }
-        sb.append(str2);
-        return sb.toString();
-    }
-
-    @Override
-    public final void b(tz6 tz6Var) {
+        return this.b.hashCode() + ((((((((527 + this.c) * 31) + this.d) * 31) + ((int) this.e)) * 31) + ((int) this.f)) * 31);
     }
 }

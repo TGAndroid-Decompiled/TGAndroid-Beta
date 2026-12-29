@@ -3,40 +3,46 @@ package defpackage;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class fjc extends wic {
+public final class fjc extends TLObject {
+    public static final int a = 0;
+    public int cooldown_until_date;
+    public int date;
+    public int expires;
     private int flags;
+    public ukc peer;
+    public int slot;
 
     @Override
     public final String getName() {
-        return "phoneCallAccepted";
+        return "myBoost";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.video = TLObject.hasFlag(readInt32, 64);
-        this.id = inputSerializedData.readInt64(z);
-        this.access_hash = inputSerializedData.readInt64(z);
+        this.flags = inputSerializedData.readInt32(z);
+        this.slot = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.peer = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
         this.date = inputSerializedData.readInt32(z);
-        this.admin_id = inputSerializedData.readInt64(z);
-        this.participant_id = inputSerializedData.readInt64(z);
-        this.g_b = inputSerializedData.readByteArray(z);
-        this.protocol = cjc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.expires = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.cooldown_until_date = inputSerializedData.readInt32(z);
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(912311057);
-        int flag = TLObject.setFlag(this.flags, 64, this.video);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt64(this.id);
-        outputSerializedData.writeInt64(this.access_hash);
+        outputSerializedData.writeInt32(-1001897636);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeInt32(this.slot);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.peer.serializeToStream(outputSerializedData);
+        }
         outputSerializedData.writeInt32(this.date);
-        outputSerializedData.writeInt64(this.admin_id);
-        outputSerializedData.writeInt64(this.participant_id);
-        outputSerializedData.writeByteArray(this.g_b);
-        this.protocol.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.expires);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt32(this.cooldown_until_date);
+        }
     }
 }

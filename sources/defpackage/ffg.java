@@ -1,4 +1,3 @@
 package defpackage;
-public abstract class ffg {
-    public static final dm5 a = new dm5((byte) 27);
+public final class ffg extends i5g implements qfg {
 }

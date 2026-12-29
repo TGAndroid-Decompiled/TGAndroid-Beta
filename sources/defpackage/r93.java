@@ -1,18 +1,23 @@
 package defpackage;
-public final class r93 {
-    public final mq7 a;
-    public final rg9 b;
-    public final ug9 c;
-    public final oa3 d;
+public final class r93 extends xy2 {
+    public Object a;
+    public Object b;
+    public Object c;
+    public mi9 d;
+    public pa3 e;
+    public Object f;
+    public final s93 h;
+    public int n;
 
-    public r93(mq7 mq7Var, rg9 rg9Var, ug9 ug9Var, oa3 oa3Var) {
-        this.a = mq7Var;
-        this.b = rg9Var;
-        this.c = ug9Var;
-        this.d = oa3Var;
+    public r93(s93 s93Var, xy2 xy2Var) {
+        super(xy2Var);
+        this.h = s93Var;
     }
 
-    public final java.lang.Object a(defpackage.y83 r9, defpackage.vy2 r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.r93.a(y83, vy2):java.lang.Object");
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        this.f = obj;
+        this.n |= Integer.MIN_VALUE;
+        return this.h.a(null, this);
     }
 }

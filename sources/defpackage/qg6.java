@@ -1,51 +1,48 @@
 package defpackage;
-public final class qg6 implements Runnable {
-    public final byte a;
-    public final sg6 b;
+public final class qg6 extends rg6 implements ea6 {
+    public final ha6 e;
+    public final mr7 f;
 
-    public qg6(sg6 sg6Var, byte b) {
-        this.a = b;
-        this.b = sg6Var;
+    public qg6(mr7 mr7Var, ha6 ha6Var, v08 v08Var) {
+        super(mr7Var, v08Var);
+        this.f = mr7Var;
+        this.e = ha6Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        sg6 sg6Var = this.b;
-        switch (b) {
-            case 0:
-                sg6Var.u();
-                yv7.f(sg6Var.e).k(178, Long.valueOf(sg6Var.s.id));
-                sg6Var.E(true);
-                return;
-            case 1:
-                sg6Var.A();
-                return;
-            case 2:
-                sg6Var.B();
-                return;
-            case 3:
-                yv7.f(sg6Var.e).k(178, Long.valueOf(sg6Var.j()));
-                return;
-            case 4:
-            case 7:
-                sg6Var.G();
-                return;
-            case 5:
-                sg6Var.B();
-                return;
-            case 6:
-                if (!sg6Var.w) {
-                    sg6Var.x();
-                    return;
-                }
-                return;
-            case 8:
-                sg6Var.A();
-                return;
-            default:
-                sg6Var.f();
-                return;
+    public final void b(ha6 ha6Var, x96 x96Var) {
+        ha6 ha6Var2 = this.e;
+        y96 y96Var = ha6Var2.m().b;
+        if (y96Var == y96.a) {
+            this.f.h(this.a);
+            return;
         }
+        y96 y96Var2 = null;
+        while (y96Var2 != y96Var) {
+            a(e());
+            y96Var2 = y96Var;
+            y96Var = ha6Var2.m().b;
+        }
+    }
+
+    @Override
+    public final void c() {
+        this.e.m().b(this);
+    }
+
+    @Override
+    public final boolean d(ha6 ha6Var) {
+        if (this.e == ha6Var) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean e() {
+        if (this.e.m().b.compareTo(y96.d) >= 0) {
+            return true;
+        }
+        return false;
     }
 }

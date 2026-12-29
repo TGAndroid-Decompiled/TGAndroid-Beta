@@ -7,16 +7,16 @@ import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import java.util.HashSet;
-public final class lb extends FrameLayout implements tie {
+public final class lb extends FrameLayout implements rle {
     public final cg0 a;
-    public final hua b;
-    public final hua c;
+    public final bwa b;
+    public final bwa c;
     public final sd0 d;
     public final ImageView e;
-    public tub f;
+    public bxb f;
     public boolean h;
     public final int n;
-    public final ji2 r;
+    public final ki2 r;
     public int s;
 
     public lb(Context context, View.OnClickListener onClickListener, boolean z, int i) {
@@ -36,12 +36,12 @@ public final class lb extends FrameLayout implements tie {
         int i7;
         float f8;
         float f9;
-        this.n = b6f.w0;
-        this.d = new sd0((wie) null);
+        this.n = t9f.w0;
+        this.d = new sd0((ule) null);
         cg0 cg0Var = new cg0(context);
         this.a = cg0Var;
         cg0Var.setRoundRadius(nm.M(24.0f));
-        boolean z2 = ki6.a0;
+        boolean z2 = fj6.a0;
         if (z2) {
             i2 = 5;
         } else {
@@ -58,14 +58,14 @@ public final class lb extends FrameLayout implements tie {
         } else {
             f2 = 0.0f;
         }
-        addView(cg0Var, nqh.d(48, 48.0f, i8, f, 6.0f, f2, 6.0f));
+        addView(cg0Var, euh.d(48, 48.0f, i8, f, 6.0f, f2, 6.0f));
         if (z) {
-            ji2 ji2Var = new ji2(21, null, context);
-            this.r = ji2Var;
-            ji2Var.b(-1, aje.X5, aje.e7);
-            ji2Var.setDrawUnchecked(false);
-            ji2Var.setDrawBackgroundAsArc(3);
-            boolean z3 = ki6.a0;
+            ki2 ki2Var = new ki2(21, null, context);
+            this.r = ki2Var;
+            ki2Var.b(-1, yle.X5, yle.e7);
+            ki2Var.setDrawUnchecked(false);
+            ki2Var.setDrawBackgroundAsArc(3);
+            boolean z3 = fj6.a0;
             if (z3) {
                 i7 = 5;
             } else {
@@ -82,19 +82,19 @@ public final class lb extends FrameLayout implements tie {
             } else {
                 f9 = 0.0f;
             }
-            addView(ji2Var, nqh.d(24, 24.0f, i9, f8, 32.0f, f9, 0.0f));
+            addView(ki2Var, euh.d(24, 24.0f, i9, f8, 32.0f, f9, 0.0f));
         }
-        hua huaVar = new hua(context);
-        this.b = huaVar;
-        cke.W(huaVar, aje.A6, null);
-        huaVar.setTextSize(17);
-        if (ki6.a0) {
+        bwa bwaVar = new bwa(context);
+        this.b = bwaVar;
+        ane.W(bwaVar, yle.A6, null);
+        bwaVar.setTextSize(17);
+        if (fj6.a0) {
             i3 = 5;
         } else {
             i3 = 3;
         }
-        huaVar.setGravity(i3 | 48);
-        boolean z4 = ki6.a0;
+        bwaVar.setGravity(i3 | 48);
+        boolean z4 = fj6.a0;
         if (z4) {
             i4 = 5;
         } else {
@@ -112,20 +112,20 @@ public final class lb extends FrameLayout implements tie {
         } else {
             f4 = 62;
         }
-        addView(huaVar, nqh.d(-1, 20.0f, i10, f10, 9.5f, f4, 0.0f));
-        hua huaVar2 = new hua(context);
-        this.c = huaVar2;
-        huaVar2.setTextSize(14);
-        int i11 = aje.s6;
-        cke.W(huaVar2, i11, null);
-        huaVar2.setLinkTextColor(aje.v0(null, aje.D6, false));
-        if (ki6.a0) {
+        addView(bwaVar, euh.d(-1, 20.0f, i10, f10, 9.5f, f4, 0.0f));
+        bwa bwaVar2 = new bwa(context);
+        this.c = bwaVar2;
+        bwaVar2.setTextSize(14);
+        int i11 = yle.s6;
+        ane.W(bwaVar2, i11, null);
+        bwaVar2.setLinkTextColor(yle.v0(null, yle.D6, false));
+        if (fj6.a0) {
             i5 = 5;
         } else {
             i5 = 3;
         }
-        huaVar2.setGravity(i5 | 48);
-        boolean z5 = ki6.a0;
+        bwaVar2.setGravity(i5 | 48);
+        boolean z5 = fj6.a0;
         if (z5) {
             i6 = 5;
         } else {
@@ -137,19 +137,19 @@ public final class lb extends FrameLayout implements tie {
         } else {
             f5 = i + 73;
         }
-        addView(huaVar2, nqh.d(-1, 20.0f, i12, f5, 32.5f, z5 ? i + 73 : 62, 6.0f));
+        addView(bwaVar2, euh.d(-1, 20.0f, i12, f5, 32.5f, z5 ? i + 73 : 62, 6.0f));
         ImageView imageView = new ImageView(context);
         this.e = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.setImageResource(2131232286);
         imageView.setOnClickListener(onClickListener);
-        int i13 = aje.c6;
-        wu9 d0 = aje.d0(aje.v0(null, i13, false), 1, -1);
-        yje M = cke.M(i13);
+        int i13 = yle.c6;
+        qw9 d0 = yle.d0(yle.v0(null, i13, false), 1, -1);
+        wme M = ane.M(i13);
         imageView.setBackground(d0);
-        cke.j(imageView, d0, null, M, null);
-        cke.s(imageView, i11, null, PorterDuff.Mode.MULTIPLY);
-        boolean z6 = ki6.a0;
+        ane.j(imageView, d0, null, M, null);
+        ane.s(imageView, i11, null, PorterDuff.Mode.MULTIPLY);
+        boolean z6 = fj6.a0;
         int i14 = (z6 ? 3 : 5) | 48;
         if (z6) {
             f6 = 7.0f;
@@ -161,23 +161,23 @@ public final class lb extends FrameLayout implements tie {
         } else {
             f7 = 7.0f;
         }
-        addView(imageView, nqh.d(48, 48.0f, i14, f6, 6.0f, f7, 0.0f));
+        addView(imageView, euh.d(48, 48.0f, i14, f6, 6.0f, f7, 0.0f));
     }
 
-    public final void a(tub tubVar, boolean z) {
-        String k = h50.k(new StringBuilder(), gj7.w1(this.n).S2, "/");
-        this.f = tubVar;
+    public final void a(bxb bxbVar, boolean z) {
+        String k = h50.k(new StringBuilder(), mk7.w1(this.n).S2, "/");
+        this.f = bxbVar;
         sd0 sd0Var = this.d;
-        sd0Var.o(tubVar);
-        this.b.l(tubVar.title, false);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(k + pe2.K(tubVar, false));
-        spannableStringBuilder.setSpan(new h3f("", (she) null), k.length(), spannableStringBuilder.length(), 33);
+        sd0Var.o(bxbVar);
+        this.b.l(bxbVar.title, false);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(k + qe2.K(bxbVar, false));
+        spannableStringBuilder.setSpan(new z6f("", (oke) null), k.length(), spannableStringBuilder.length(), 33);
         this.c.l(spannableStringBuilder, false);
-        this.a.g(tubVar, sd0Var);
+        this.a.g(bxbVar, sd0Var);
         this.h = z;
     }
 
-    public tub getCurrentChannel() {
+    public bxb getCurrentChannel() {
         return this.f;
     }
 
@@ -185,11 +185,11 @@ public final class lb extends FrameLayout implements tie {
         return this.e;
     }
 
-    public hua getNameTextView() {
+    public bwa getNameTextView() {
         return this.b;
     }
 
-    public hua getStatusTextView() {
+    public bwa getStatusTextView() {
         return this.c;
     }
 
@@ -216,28 +216,28 @@ public final class lb extends FrameLayout implements tie {
         int i2 = 0;
         while (true) {
             try {
-                int[] iArr = aje.j8;
+                int[] iArr = yle.j8;
                 if (i >= iArr.length) {
                     break;
                 }
-                i2 = (i2 * 31) + aje.v0(null, iArr[i], false);
+                i2 = (i2 * 31) + yle.v0(null, iArr[i], false);
                 i++;
             } catch (Exception e) {
-                tg4.g(e, true);
+                ug4.g(e, true);
                 return;
             }
         }
         if (i2 != this.s) {
             this.s = i2;
-            tub tubVar = this.f;
-            if (tubVar != null) {
-                this.d.o(tubVar);
+            bxb bxbVar = this.f;
+            if (bxbVar != null) {
+                this.d.o(bxbVar);
                 this.a.invalidate();
             }
         }
-        hua huaVar = this.c;
-        if (huaVar != null) {
-            huaVar.setLinkTextColor(aje.v0(null, aje.D6, false));
+        bwa bwaVar = this.c;
+        if (bwaVar != null) {
+            bwaVar.setLinkTextColor(yle.v0(null, yle.D6, false));
         }
     }
 

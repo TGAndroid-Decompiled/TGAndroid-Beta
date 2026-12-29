@@ -1,32 +1,35 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class mf5 implements DialogInterface.OnShowListener {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class mf5 extends AnimatorListenerAdapter {
     public final byte a;
-    public final ze b;
-    public final EditTextBoldCursor c;
-    public final Object d;
+    public final nh5 b;
+    public final og5 c;
 
-    public mf5(Object obj, ze zeVar, EditTextBoldCursor editTextBoldCursor, byte b) {
+    public mf5(og5 og5Var, nh5 nh5Var, byte b) {
         this.a = b;
-        this.d = obj;
-        this.b = zeVar;
-        this.c = editTextBoldCursor;
+        this.c = og5Var;
+        this.b = nh5Var;
     }
 
     @Override
-    public final void onShow(DialogInterface dialogInterface) {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.c;
-        ze zeVar = this.b;
-        Object obj = this.d;
+        og5 og5Var = this.c;
+        nh5 nh5Var = this.b;
         switch (b) {
             case 0:
-                ((rf5) obj).b.g1(null, zeVar, editTextBoldCursor, true);
+                if (nh5Var.getParent() != null) {
+                    og5Var.b.removeView(nh5Var);
+                    return;
+                }
                 return;
             default:
-                ((nf5) obj).q1.b.g1(null, zeVar, editTextBoldCursor, true);
+                if (nh5Var.getParent() != null) {
+                    og5Var.b.removeView(nh5Var);
+                    return;
+                }
                 return;
         }
     }

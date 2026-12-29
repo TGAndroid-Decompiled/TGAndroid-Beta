@@ -35,9 +35,9 @@ public final class e extends AnimatorListenerAdapter {
                 arrayList2.add(arrayList.remove(size));
             }
             lVar.T0.Q(lVar.y0[0].b);
-            che cheVar = lVar.T0;
-            cheVar.z0 = lVar.y0[0].d;
-            cheVar.e(true);
+            yje yjeVar = lVar.T0;
+            yjeVar.z0 = lVar.y0[0].d;
+            yjeVar.e(true);
             lVar.g0(false);
             lVar.d0();
             lVar.y0[1].a();
@@ -50,8 +50,8 @@ public final class e extends AnimatorListenerAdapter {
                 if (obj instanceof ix) {
                     ((ix) obj).a();
                 }
-                if (obj instanceof j2d) {
-                    jvf.o((j2d) obj);
+                if (obj instanceof d5d) {
+                    fzf.o((d5d) obj);
                 }
             }
         } else {

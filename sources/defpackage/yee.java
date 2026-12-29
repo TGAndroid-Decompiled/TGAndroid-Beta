@@ -1,27 +1,27 @@
 package defpackage;
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-public abstract class yee {
-    public final sc4[] a;
-    public final boolean b;
-    public final char c;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class yee extends TLMethod {
+    public ArrayList<String> msg_hash;
 
-    public yee(sc4[] sc4VarArr, boolean z, int i) {
-        this.a = sc4VarArr;
-        boolean z2 = false;
-        if (sc4VarArr != null && z) {
-            z2 = true;
-        }
-        this.b = z2;
-        this.c = i;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return fmd.a(inputSerializedData, i, z);
     }
 
-    public static xee b() {
-        ?? obj = new Object();
-        obj.b = true;
-        obj.d = (char) 0;
-        return obj;
+    @Override
+    public final String getName() {
+        return "wallet.getTransactionsByMsgHash";
     }
 
-    public abstract void c(p75 p75Var, TaskCompletionSource taskCompletionSource);
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1497663139);
+        Vector.serializeString(outputSerializedData, this.msg_hash);
+    }
 }

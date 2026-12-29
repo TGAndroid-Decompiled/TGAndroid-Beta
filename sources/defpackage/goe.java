@@ -1,182 +1,145 @@
 package defpackage;
 
-import j$.util.List;
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.zip.CRC32;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public abstract class goe {
-    public static void a(a1c a1cVar, a1c a1cVar2) {
-        if ((a1cVar2 instanceof j1c) && (a1cVar instanceof j1c)) {
-            j1c j1cVar = (j1c) a1cVar2;
-            j1c j1cVar2 = (j1c) a1cVar;
-            int i = j1cVar.flags;
-            if ((i & 16) == 0 && (j1cVar2.flags & 16) != 0 && j1cVar.id == j1cVar2.id) {
-                j1cVar.stream_dc_id = j1cVar2.stream_dc_id;
-                j1cVar.flags = i | 16;
-            }
-            if (j1cVar.min) {
-                j1cVar.can_change_join_muted = j1cVar2.can_change_join_muted;
-                j1cVar.can_start_video = j1cVar2.can_start_video;
-                j1cVar.creator = j1cVar2.creator;
-                j1cVar.can_change_messages_enabled = j1cVar2.can_change_messages_enabled;
-            }
-        }
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.util.StateSet;
+import android.view.MotionEvent;
+import android.view.View;
+public final class goe extends View {
+    public mie a;
+    public mie b;
+    public boolean c;
+    public final sn d;
+    public final qw9 e;
+    public final Paint f;
+    public final Paint h;
+    public final Paint n;
+    public final xia r;
+    public final ooe s;
+
+    public goe(ooe ooeVar, Context context) {
+        super(context);
+        this.s = ooeVar;
+        this.d = new sn(this, 0L, 350L, i63.h);
+        qw9 W = yle.W(285212671, 8, 8);
+        this.e = W;
+        Paint paint = new Paint(3);
+        this.f = paint;
+        this.h = new Paint(1);
+        this.n = new Paint(1);
+        this.r = new xia(ooeVar.a);
+        W.setCallback(this);
+        ColorMatrix colorMatrix = new ColorMatrix();
+        nm.i(colorMatrix, 0.35f);
+        nm.p2(colorMatrix, 0.9f);
+        paint.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
     }
 
-    public static void b(ojc ojcVar, long j) {
-        if (ojcVar != null) {
-            int size = ojcVar.answers.size();
-            for (int i = 0; i < size; i++) {
-                ojcVar.answers.get(i).unshuffled_index = i;
-            }
-            if (!ojcVar.creator && ojcVar.shuffle_answers) {
-                CRC32 crc32 = new CRC32();
-                int size2 = ojcVar.answers.size();
-                for (int i2 = 0; i2 < size2; i2++) {
-                    TLRPC.PollAnswer pollAnswer = ojcVar.answers.get(i2);
-                    if (pollAnswer.option != null) {
-                        crc32.reset();
-                        String l = Long.toString(j);
-                        Charset charset = StandardCharsets.UTF_8;
-                        crc32.update(l.getBytes(charset));
-                        crc32.update(pollAnswer.option);
-                        crc32.update(Long.toString(ojcVar.id).getBytes(charset));
-                        pollAnswer.shuffle_hash = crc32.getValue();
-                    }
-                }
-                ArrayList<TLRPC.PollAnswer> arrayList = new ArrayList<>(ojcVar.answers);
-                ojcVar.shuffled_answers = arrayList;
-                List.EL.sort(arrayList, new v5a((byte) 21));
-            }
-        }
-    }
-
-    public static ArrayList c(Class cls, java.util.List list) {
-        ArrayList arrayList = new ArrayList();
-        if (list != null) {
-            for (Object obj : list) {
-                if (cls.isInstance(obj)) {
-                    arrayList.add(cls.cast(obj));
-                }
-            }
-        }
-        return arrayList;
-    }
-
-    public static Object d(ArrayList arrayList, Class cls) {
-        if (arrayList != null) {
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                if (cls.isInstance(obj)) {
-                    return cls.cast(obj);
-                }
-            }
-            return null;
+    public final CharSequence a() {
+        mie mieVar = this.a;
+        if (mieVar != null) {
+            return mieVar.i();
         }
         return null;
     }
 
-    public static TLRPC.Document e(TL_stars.StarGift starGift) {
-        TLRPC.Document document = starGift.sticker;
-        ArrayList<fpc> arrayList = starGift.attributes;
-        if (arrayList != null && document == null) {
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                fpc fpcVar = arrayList.get(i);
-                i++;
-                fpc fpcVar2 = fpcVar;
-                if (fpcVar2 instanceof tpc) {
-                    return ((tpc) fpcVar2).document;
-                }
-            }
+    public final void b(SpannableStringBuilder spannableStringBuilder, boolean z) {
+        boolean z2;
+        if (spannableStringBuilder != null) {
+            this.b = new mie(spannableStringBuilder, 12.0f, null);
+            z2 = true;
+        } else {
+            z2 = false;
         }
-        return document;
+        this.c = z2;
+        if (!z) {
+            this.d.g(z2, true);
+        }
+        invalidate();
     }
 
-    public static String f(uwb uwbVar) {
-        if (uwbVar instanceof vwb) {
-            return ((vwb) uwbVar).emoticon;
-        }
-        if (uwbVar instanceof wwb) {
-            return ((wwb) uwbVar).gift.title;
-        }
-        return null;
+    public final void c(CharSequence charSequence) {
+        this.a = new mie(charSequence, 14.0f, nm.o());
     }
 
-    public static boolean g(Object obj, Class... clsArr) {
-        if (obj != null) {
-            for (Class cls : clsArr) {
-                if (cls.isInstance(obj)) {
-                    return true;
-                }
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float height = getHeight() / 2.0f;
+        RectF rectF = nm.P;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        ooe ooeVar = this.s;
+        foe foeVar = ooeVar.C0;
+        xia xiaVar = this.r;
+        yle.H1(this, foeVar, xiaVar);
+        Paint paint = this.f;
+        xiaVar.a(paint, 1.0f);
+        canvas.drawRoundRect(rectF, height, height, paint);
+        if (ooeVar.R1) {
+            float f = ooeVar.s1;
+            if (f > 0.0f) {
+                int p = so2.p(-16777216, (int) (f * 255.0f * ooeVar.t1));
+                Paint paint2 = this.n;
+                paint2.setColor(p);
+                canvas.drawRoundRect(rectF, height, height, paint2);
             }
+        }
+        Paint paint3 = this.h;
+        paint3.setColor(520093695);
+        canvas.drawRoundRect(rectF, height, height, paint3);
+        float e = this.d.e(this.c);
+        mie mieVar = this.a;
+        if (mieVar != null) {
+            mieVar.p = getWidth() - nm.M(14.0f);
+            mieVar.c((getWidth() - this.a.j()) / 2.0f, ((nm.M(24.0f) * 0.0f) + (getHeight() / 2.0f)) - (nm.M(7.0f) * e), 1.0f, -1, canvas);
+        }
+        if (this.b != null) {
+            canvas.save();
+            canvas.scale(e, e, getWidth() / 2.0f, (getHeight() / 2.0f) + nm.M(11.0f));
+            mie mieVar2 = this.b;
+            mieVar2.p = getWidth() - nm.M(14.0f);
+            float M = 0.0f * nm.M(24.0f);
+            mieVar2.c((getWidth() - this.b.j()) / 2.0f, nm.M(11.0f) + M + (getHeight() / 2.0f), 1.0f, yle.q1(0.75f, -1), canvas);
+            canvas.restore();
+        }
+        int width = getWidth();
+        int height2 = getHeight();
+        qw9 qw9Var = this.e;
+        qw9Var.setBounds(0, 0, width, height2);
+        qw9Var.draw(canvas);
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        boolean z;
+        int action = motionEvent.getAction();
+        qw9 qw9Var = this.e;
+        if (action == 0) {
+            qw9Var.setHotspot(motionEvent.getX(), motionEvent.getY());
+            qw9Var.setState(new int[]{16842910, 16842919});
+            z = true;
+        } else {
+            if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                qw9Var.setState(StateSet.NOTHING);
+            }
+            z = false;
+        }
+        if (super.onTouchEvent(motionEvent) || z) {
+            return true;
         }
         return false;
     }
 
-    public static TLRPC.InputMedia h(TLRPC.MessageMedia messageMedia) {
-        TLRPC.InputMedia tL_inputMediaGeoPoint;
-        if (messageMedia instanceof TLRPC.TL_messageMediaVenue) {
-            tL_inputMediaGeoPoint = new TLRPC.TL_inputMediaVenue();
-            tL_inputMediaGeoPoint.address = messageMedia.address;
-            tL_inputMediaGeoPoint.title = messageMedia.title;
-            tL_inputMediaGeoPoint.provider = messageMedia.provider;
-            tL_inputMediaGeoPoint.venue_id = messageMedia.venue_id;
-            tL_inputMediaGeoPoint.venue_type = "";
-        } else if (messageMedia instanceof TLRPC.TL_messageMediaGeoLive) {
-            tL_inputMediaGeoPoint = new TLRPC.TL_inputMediaGeoLive();
-            tL_inputMediaGeoPoint.period = messageMedia.period;
-            int i = tL_inputMediaGeoPoint.flags;
-            int i2 = i | 2;
-            tL_inputMediaGeoPoint.flags = i2;
-            int i3 = messageMedia.heading;
-            if (i3 != 0) {
-                tL_inputMediaGeoPoint.heading = i3;
-                i2 = i | 6;
-                tL_inputMediaGeoPoint.flags = i2;
-            }
-            int i4 = messageMedia.proximity_notification_radius;
-            if (i4 != 0) {
-                tL_inputMediaGeoPoint.proximity_notification_radius = i4;
-                tL_inputMediaGeoPoint.flags = i2 | 8;
-            }
-        } else {
-            tL_inputMediaGeoPoint = new TLRPC.TL_inputMediaGeoPoint();
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.e && !super.verifyDrawable(drawable)) {
+            return false;
         }
-        g4c g4cVar = new g4c((byte) 0);
-        tL_inputMediaGeoPoint.geo_point = g4cVar;
-        t0c t0cVar = messageMedia.geo;
-        g4cVar.lat = t0cVar.lat;
-        g4cVar._long = t0cVar._long;
-        return tL_inputMediaGeoPoint;
-    }
-
-    public static void i(String str, ArrayList arrayList) {
-        int i;
-        int i2;
-        int i3;
-        if (arrayList != null && !arrayList.isEmpty()) {
-            a.l();
-            if (str != null) {
-                i = str.length();
-            } else {
-                i = 0;
-            }
-            for (int i4 = 0; i4 < arrayList.size(); i4++) {
-                TLRPC.MessageEntity messageEntity = (TLRPC.MessageEntity) arrayList.get(i4);
-                if (messageEntity == null || (i2 = messageEntity.offset) < 0 || i2 > i || (i3 = messageEntity.length) <= 0 || i3 > i - i2) {
-                    arrayList.clear();
-                    return;
-                }
-            }
-        }
+        return true;
     }
 }

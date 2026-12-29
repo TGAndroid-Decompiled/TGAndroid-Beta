@@ -30,26 +30,26 @@ public final class su0 implements RequestDelegate {
                         bv0 bv0Var2 = bv0Var;
                         switch (b) {
                             case 0:
-                                boolean z = tLObject2 instanceof egd;
+                                boolean z = tLObject2 instanceof yid;
                                 HashMap hashMap = bv0Var2.e;
                                 if (z) {
-                                    hashMap.put(Long.valueOf(j2), (egd) tLObject2);
+                                    hashMap.put(Long.valueOf(j2), (yid) tLObject2);
                                 } else {
                                     hashMap.put(Long.valueOf(j2), null);
                                 }
                                 bv0Var2.d.put(Long.valueOf(j2), Long.valueOf(System.currentTimeMillis()));
-                                yv7.f(bv0Var2.a).k(232, Long.valueOf(j2));
+                                ex7.f(bv0Var2.a).k(232, Long.valueOf(j2));
                                 return;
                             default:
-                                boolean z2 = tLObject2 instanceof egd;
+                                boolean z2 = tLObject2 instanceof yid;
                                 HashMap hashMap2 = bv0Var2.c;
                                 if (z2) {
-                                    hashMap2.put(Long.valueOf(j2), (egd) tLObject2);
+                                    hashMap2.put(Long.valueOf(j2), (yid) tLObject2);
                                 } else {
                                     hashMap2.put(Long.valueOf(j2), null);
                                 }
                                 bv0Var2.b.put(Long.valueOf(j2), Long.valueOf(System.currentTimeMillis()));
-                                yv7.f(bv0Var2.a).k(232, Long.valueOf(j2));
+                                ex7.f(bv0Var2.a).k(232, Long.valueOf(j2));
                                 return;
                         }
                     }
@@ -67,26 +67,26 @@ public final class su0 implements RequestDelegate {
                         bv0 bv0Var22 = bv0Var2;
                         switch (b) {
                             case 0:
-                                boolean z = tLObject2 instanceof egd;
+                                boolean z = tLObject2 instanceof yid;
                                 HashMap hashMap = bv0Var22.e;
                                 if (z) {
-                                    hashMap.put(Long.valueOf(j22), (egd) tLObject2);
+                                    hashMap.put(Long.valueOf(j22), (yid) tLObject2);
                                 } else {
                                     hashMap.put(Long.valueOf(j22), null);
                                 }
                                 bv0Var22.d.put(Long.valueOf(j22), Long.valueOf(System.currentTimeMillis()));
-                                yv7.f(bv0Var22.a).k(232, Long.valueOf(j22));
+                                ex7.f(bv0Var22.a).k(232, Long.valueOf(j22));
                                 return;
                             default:
-                                boolean z2 = tLObject2 instanceof egd;
+                                boolean z2 = tLObject2 instanceof yid;
                                 HashMap hashMap2 = bv0Var22.c;
                                 if (z2) {
-                                    hashMap2.put(Long.valueOf(j22), (egd) tLObject2);
+                                    hashMap2.put(Long.valueOf(j22), (yid) tLObject2);
                                 } else {
                                     hashMap2.put(Long.valueOf(j22), null);
                                 }
                                 bv0Var22.b.put(Long.valueOf(j22), Long.valueOf(System.currentTimeMillis()));
-                                yv7.f(bv0Var22.a).k(232, Long.valueOf(j22));
+                                ex7.f(bv0Var22.a).k(232, Long.valueOf(j22));
                                 return;
                         }
                     }

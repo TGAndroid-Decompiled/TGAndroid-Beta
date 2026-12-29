@@ -1,29 +1,25 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class c3e extends TLMethod {
-    public ArrayList<Integer> id;
-    public p5c peer;
+    public int hash;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
+        return jrc.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.sendScheduledMessages";
+        return "messages.getShareThemeBackdrops";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1120369398);
-        this.peer.serializeToStream(outputSerializedData);
-        Vector.serializeInt(outputSerializedData, this.id);
+        outputSerializedData.writeInt32(-195453198);
+        outputSerializedData.writeInt32(this.hash);
     }
 }

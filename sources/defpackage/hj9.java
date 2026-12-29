@@ -1,20 +1,35 @@
 package defpackage;
-public final class hj9 {
-    public final float a;
-    public final float b;
-    public final float c;
-    public final float d;
-    public final boolean e;
 
-    public hj9(float f, float f2, float f3, float f4) {
-        this.a = f;
-        this.b = f2;
-        this.c = f3;
-        this.d = f4;
+import j$.util.Objects;
+import java.util.AbstractMap;
+public final class hj9 extends fv5 {
+    public final ij9 c;
+
+    public hj9(ij9 ij9Var) {
+        this.c = ij9Var;
     }
 
-    public hj9(float f, float f2, float f3, float f4, int i) {
-        this(f, f2, f3, f4);
-        this.e = true;
+    @Override
+    public final Object get(int i) {
+        ij9 ij9Var = this.c;
+        wyh.j(i, ij9Var.h);
+        Object[] objArr = ij9Var.e;
+        int i2 = i << 1;
+        boolean z = ij9Var.f;
+        Object obj = objArr[i2 + (z ? 1 : 0)];
+        Objects.requireNonNull(obj);
+        Object obj2 = objArr[i2 + (!z ? 1 : 0)];
+        Objects.requireNonNull(obj2);
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    }
+
+    @Override
+    public final boolean m() {
+        return true;
+    }
+
+    @Override
+    public final int size() {
+        return this.c.h;
     }
 }

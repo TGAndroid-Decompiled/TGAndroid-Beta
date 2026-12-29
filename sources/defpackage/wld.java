@@ -2,22 +2,27 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class wld extends TLMethod {
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
-    }
+public final class wld extends TLObject {
+    public static final int a = 0;
+    public int dc;
+    public byte[] public_key;
 
     @Override
     public final String getName() {
-        return "account.resetWallPapers";
+        return "wallet.holderDc";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.dc = inputSerializedData.readInt32(z);
+        this.public_key = inputSerializedData.readByteArray(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1153722364);
+        outputSerializedData.writeInt32(-103410961);
+        outputSerializedData.writeInt32(this.dc);
+        outputSerializedData.writeByteArray(this.public_key);
     }
 }

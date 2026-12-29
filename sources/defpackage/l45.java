@@ -1,21 +1,25 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import android.view.View;
-public final class l45 extends an {
-    public final m45 Q;
+import android.view.ViewTreeObserver;
+public final class l45 extends hn9 {
+    public final ViewTreeObserver U;
+    public final d45 V;
 
-    public l45(m45 m45Var, View view, int i) {
-        super(i, view);
-        this.Q = m45Var;
+    public l45(long j, String str, long j2, ule uleVar, ViewTreeObserver viewTreeObserver, d45 d45Var) {
+        super(j, str, j2, uleVar);
+        this.U = viewTreeObserver;
+        this.V = d45Var;
     }
 
     @Override
-    public final void invalidate() {
-        super.invalidate();
-        Drawable drawable = this.Q;
-        if (drawable.getCallback() != null) {
-            drawable.getCallback().invalidateDrawable(drawable);
-        }
+    public final void onPause() {
+        super.onPause();
+        this.U.removeOnPreDrawListener(this.V);
+    }
+
+    @Override
+    public final void onResume() {
+        super.onResume();
+        this.U.addOnPreDrawListener(this.V);
     }
 }

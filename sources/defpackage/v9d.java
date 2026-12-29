@@ -6,30 +6,49 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
 public final class v9d extends TLObject {
-    public ArrayList<Integer> messages;
-    public int offset;
-    public int pts;
-    public int pts_count;
+    public ArrayList<bxb> chats;
+    private int flags;
+    public String next_offset;
+    public ArrayList<vzb> requests;
+    public int total_count;
+    public ArrayList<k2d> users;
 
     @Override
     public final String getName() {
-        return "messages.affectedFoundMessages";
+        return "communities.peerLinkRequests";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.pts = inputSerializedData.readInt32(z);
-        this.pts_count = inputSerializedData.readInt32(z);
-        this.offset = inputSerializedData.readInt32(z);
-        this.messages = Vector.deserializeInt(inputSerializedData, z);
+        this.flags = inputSerializedData.readInt32(z);
+        this.total_count = inputSerializedData.readInt32(z);
+        this.requests = Vector.deserialize(inputSerializedData, new u9d((byte) 0), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.next_offset = inputSerializedData.readString(z);
+        }
+        this.chats = Vector.deserialize(inputSerializedData, new nfe((byte) 12), z);
+        this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-275956116);
-        outputSerializedData.writeInt32(this.pts);
-        outputSerializedData.writeInt32(this.pts_count);
-        outputSerializedData.writeInt32(this.offset);
-        Vector.serializeInt(outputSerializedData, this.messages);
+        boolean z;
+        outputSerializedData.writeInt32(574926765);
+        int i = this.flags;
+        if (this.next_offset != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(this.total_count);
+        Vector.serialize(outputSerializedData, this.requests);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.next_offset);
+        }
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

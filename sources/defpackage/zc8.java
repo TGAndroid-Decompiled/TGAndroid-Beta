@@ -1,35 +1,35 @@
 package defpackage;
 
-import org.webrtc.MediaConstraints;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnection;
-import org.webrtc.SdpObserver;
-public final class zc8 implements NativeLifecycleLock.NativeRunnable {
-    public final byte a;
-    public final PeerConnection b;
-    public final SdpObserver c;
-    public final MediaConstraints d;
+import android.os.AsyncTask;
+import org.telegram.ui.m;
+public final class zc8 extends AsyncTask {
+    public final qe1 a;
+    public final m b;
 
-    public zc8(PeerConnection peerConnection, SdpObserver sdpObserver, MediaConstraints mediaConstraints, byte b) {
-        this.a = b;
-        this.b = peerConnection;
-        this.c = sdpObserver;
-        this.d = mediaConstraints;
+    public zc8(m mVar, qe1 qe1Var) {
+        this.b = mVar;
+        this.a = qe1Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        MediaConstraints mediaConstraints = this.d;
-        SdpObserver sdpObserver = this.c;
-        PeerConnection peerConnection = this.b;
-        switch (b) {
-            case 0:
-                peerConnection.lambda$createOffer$4(sdpObserver, mediaConstraints);
-                return;
-            default:
-                peerConnection.lambda$createAnswer$5(sdpObserver, mediaConstraints);
-                return;
+    public final java.lang.Object doInBackground(java.lang.Object[] r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zc8.doInBackground(java.lang.Object[]):java.lang.Object");
+    }
+
+    @Override
+    public final void onPostExecute(Object obj) {
+        String str = (String) obj;
+        m mVar = this.b;
+        if (mVar.U0) {
+            return;
         }
+        if (str == null) {
+            qk.t0(fj6.M0(2131746936, null), mVar);
+        } else {
+            mVar.A0 = str;
+            mVar.q0();
+        }
+        mVar.V0(true, false);
+        mVar.R0(false);
     }
 }

@@ -4,25 +4,24 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 public final class w9e extends TLMethod {
-    public x7c stickerset;
-    public String title;
+    public long form_id;
+    public c7c invoice;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.messages_StickerSet.TLdeserialize(inputSerializedData, i, z);
+        return zhd.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "stickers.renameStickerSet";
+        return "payments.sendStarsForm";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(306912256);
-        this.stickerset.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.title);
+        outputSerializedData.writeInt32(2040056084);
+        outputSerializedData.writeInt64(this.form_id);
+        this.invoice.serializeToStream(outputSerializedData);
     }
 }

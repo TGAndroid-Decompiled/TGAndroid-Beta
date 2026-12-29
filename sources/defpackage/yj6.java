@@ -1,29 +1,100 @@
 package defpackage;
-public final class yj6 implements Runnable {
-    public final byte a;
-    public final ek6 b;
-    public final Integer c;
 
-    public yj6(ek6 ek6Var, Integer num, byte b) {
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class yj6 implements RequestDelegate {
+    public final byte a;
+    public final kk6 b;
+
+    public yj6(kk6 kk6Var, byte b) {
         this.a = b;
-        this.b = ek6Var;
-        this.c = num;
+        this.b = kk6Var;
     }
 
     @Override
-    public final void run() {
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
         byte b = this.a;
-        Integer num = this.c;
-        ek6 ek6Var = this.b;
+        final kk6 kk6Var = this.b;
         switch (b) {
             case 0:
-                if (!ek6Var.b.isEmpty()) {
-                    nm.h3(new yj6(ek6Var, num, (byte) 1));
-                    return;
-                }
+                kk6Var.getClass();
+                nm.h3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        psb psbVar = psb.boolFalse;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        kk6 kk6Var2 = kk6Var;
+                        switch (b2) {
+                            case 0:
+                                kk6Var2.b.b(false);
+                                if (tL_error2 != null) {
+                                    v41.e0(tL_error2);
+                                    return;
+                                } else if (mob.d(psbVar, tLObject2)) {
+                                    mob.w(null, 2131743294, v41.b0(kk6Var2), null);
+                                    return;
+                                } else {
+                                    kk6Var2.finishFragment();
+                                    return;
+                                }
+                            default:
+                                if (tL_error2 != null) {
+                                    kk6Var2.b.b(false);
+                                    v41.e0(tL_error2);
+                                    return;
+                                } else if (mob.d(psbVar, tLObject2)) {
+                                    kk6Var2.b.b(false);
+                                    mob.w(null, 2131743294, v41.b0(kk6Var2), null);
+                                    return;
+                                } else {
+                                    kk6Var2.finishFragment();
+                                    return;
+                                }
+                        }
+                    }
+                });
                 return;
             default:
-                ek6Var.getNotificationCenter().k(79, num);
+                nm.h3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        psb psbVar = psb.boolFalse;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        kk6 kk6Var2 = kk6Var;
+                        switch (b2) {
+                            case 0:
+                                kk6Var2.b.b(false);
+                                if (tL_error2 != null) {
+                                    v41.e0(tL_error2);
+                                    return;
+                                } else if (mob.d(psbVar, tLObject2)) {
+                                    mob.w(null, 2131743294, v41.b0(kk6Var2), null);
+                                    return;
+                                } else {
+                                    kk6Var2.finishFragment();
+                                    return;
+                                }
+                            default:
+                                if (tL_error2 != null) {
+                                    kk6Var2.b.b(false);
+                                    v41.e0(tL_error2);
+                                    return;
+                                } else if (mob.d(psbVar, tLObject2)) {
+                                    kk6Var2.b.b(false);
+                                    mob.w(null, 2131743294, v41.b0(kk6Var2), null);
+                                    return;
+                                } else {
+                                    kk6Var2.finishFragment();
+                                    return;
+                                }
+                        }
+                    }
+                });
                 return;
         }
     }

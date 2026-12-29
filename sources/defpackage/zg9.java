@@ -1,19 +1,6 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.regex.Pattern;
-public final class zg9 implements Serializable {
-    public final Pattern a;
-
-    public zg9(String str) {
-        Pattern compile = Pattern.compile(str);
-        compile.getClass();
-        this.a = compile;
-    }
-
-    public final String toString() {
-        String pattern = this.a.toString();
-        pattern.getClass();
-        return pattern;
-    }
+import java.util.ArrayList;
+public abstract class zg9 {
+    public static final ArrayList a = new ArrayList();
 }

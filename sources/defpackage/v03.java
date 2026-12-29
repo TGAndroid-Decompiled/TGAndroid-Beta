@@ -1,46 +1,27 @@
 package defpackage;
+public final class v03 implements Runnable {
+    public final byte a;
+    public final qe1 b;
+    public final w89 c;
 
-import android.util.Log;
-import java.util.concurrent.atomic.AtomicReference;
-public final class v03 {
-    public static final kl2 c = new kl2((byte) 17);
-    public final v28 a;
-    public final AtomicReference b = new AtomicReference(null);
-
-    public v03(v28 v28Var) {
-        this.a = v28Var;
-        v28Var.a(new zn2(this, (byte) 4));
+    public v03(qe1 qe1Var, w89 w89Var, byte b) {
+        this.a = b;
+        this.b = qe1Var;
+        this.c = w89Var;
     }
 
-    public final kl2 a() {
-        v03 v03Var = (v03) this.b.get();
-        if (v03Var == null) {
-            return c;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        w89 w89Var = this.c;
+        qe1 qe1Var = this.b;
+        switch (b) {
+            case 0:
+                qe1Var.a(w89Var);
+                return;
+            default:
+                qe1Var.a(w89Var);
+                return;
         }
-        return v03Var.a();
-    }
-
-    public final boolean b() {
-        v03 v03Var = (v03) this.b.get();
-        if (v03Var != null && v03Var.b()) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean c() {
-        v03 v03Var = (v03) this.b.get();
-        if (v03Var != null && v03Var.c()) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void d(String str, long j, qc0 qc0Var) {
-        String i = h50.i("Deferring native open session: ", str);
-        if (Log.isLoggable("FirebaseCrashlytics", 2)) {
-            Log.v("FirebaseCrashlytics", i, null);
-        }
-        this.a.a(new hu0(str, j, qc0Var, (byte) 1));
     }
 }

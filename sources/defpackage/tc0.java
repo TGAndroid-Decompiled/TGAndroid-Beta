@@ -12,11 +12,11 @@ public final class tc0 {
                 this.a = z;
                 return;
             } else {
-                i1g.h("Null osCodeName");
+                i3g.j("Null osCodeName");
                 throw null;
             }
         }
-        i1g.h("Null osRelease");
+        i3g.j("Null osRelease");
         throw null;
     }
 

@@ -1,21 +1,9 @@
 package defpackage;
 
-import java.io.Serializable;
-public enum qrh {
-    VOID(Void.class, null),
-    INT(Integer.class, 0),
-    LONG(Long.class, 0L),
-    FLOAT(Float.class, Float.valueOf(0.0f)),
-    DOUBLE(Double.class, Double.valueOf(0.0d)),
-    BOOLEAN(Boolean.class, Boolean.FALSE),
-    STRING(String.class, ""),
-    BYTE_STRING(tkh.class, tkh.c),
-    ENUM(Integer.class, null),
-    MESSAGE(Object.class, null);
-    
-    public final Class a;
-
-    qrh(Class cls, Serializable serializable) {
-        this.a = cls;
+import android.content.Context;
+public abstract class qrh {
+    public static w9g a(Context context) {
+        ryh.h(context);
+        return new w9g(context, new Object());
     }
 }

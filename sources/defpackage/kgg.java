@@ -1,14 +1,31 @@
 package defpackage;
-public abstract class kgg {
-    public static final sc4 a;
-    public static final sc4 b;
-    public static final sc4[] c;
 
-    static {
-        sc4 sc4Var = new sc4("CLIENT_TELEMETRY", 1L);
-        a = sc4Var;
-        sc4 sc4Var2 = new sc4("CLIENT_NOTIFICATION_TELEMETRY", 1L);
-        b = sc4Var2;
-        c = new sc4[]{sc4Var, sc4Var2};
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class kgg extends c4 {
+    public static final Parcelable.Creator<kgg> CREATOR = new mfg((byte) 7);
+    public final String a;
+
+    public kgg(String str) {
+        this.a = str;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof kgg)) {
+            return false;
+        }
+        return kxh.a(this.a, ((kgg) obj).a);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = n0i.r(parcel, 20293);
+        n0i.l(parcel, 1, this.a);
+        n0i.s(parcel, r);
     }
 }

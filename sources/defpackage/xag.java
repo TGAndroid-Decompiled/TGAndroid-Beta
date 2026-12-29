@@ -1,243 +1,168 @@
 package defpackage;
 
-import java.io.ByteArrayOutputStream;
-import java.io.OutputStream;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.nio.charset.Charset;
-import java.util.Collection;
+import android.location.Location;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
 import java.util.HashMap;
-import java.util.Map;
-public final class xag implements nz7 {
-    public static final Charset e = Charset.forName("UTF-8");
-    public static final kf4 f = new kf4("key", h50.o(emb.q(rag.class, new k9g(1))));
-    public static final kf4 g = new kf4("value", h50.o(emb.q(rag.class, new k9g(2))));
-    public static final bag h = bag.d;
-    public OutputStream a;
-    public final HashMap b;
-    public final HashMap c;
-    public final k59 d = new k59(this, (byte) 2);
+public final class xag extends h5g {
+    public final byte b = 2;
+    public final Object c;
 
-    public xag(ByteArrayOutputStream byteArrayOutputStream, HashMap hashMap, HashMap hashMap2) {
-        this.a = byteArrayOutputStream;
-        this.b = hashMap;
-        this.c = hashMap2;
-    }
-
-    public static int j(kf4 kf4Var) {
-        rag ragVar = (rag) kf4Var.b(rag.class);
-        if (ragVar != null) {
-            return ragVar.zza();
-        }
-        throw new RuntimeException("Field has no @Protobuf config");
+    public xag(nk4 nk4Var) {
+        super("com.google.android.gms.maps.internal.ICancelableCallback", (byte) 9);
+        this.c = nk4Var;
     }
 
     @Override
-    public final nz7 a(kf4 kf4Var, Object obj) {
-        c(kf4Var, obj, true);
-        return this;
-    }
-
-    public final void b(kf4 kf4Var, double d, boolean z) {
-        if (z && d == 0.0d) {
-            return;
-        }
-        l((j(kf4Var) << 3) | 1);
-        this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putDouble(d).array());
-    }
-
-    public final void c(kf4 kf4Var, Object obj, boolean z) {
-        if (obj != null) {
-            if (obj instanceof CharSequence) {
-                CharSequence charSequence = (CharSequence) obj;
-                if (!z || charSequence.length() != 0) {
-                    l((j(kf4Var) << 3) | 2);
-                    byte[] bytes = charSequence.toString().getBytes(e);
-                    l(bytes.length);
-                    this.a.write(bytes);
+    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
+        byte b = this.b;
+        nbg nbgVar = null;
+        ybh ybhVar = null;
+        int i2 = 2;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                if (i != 1) {
+                    return false;
                 }
-            } else if (obj instanceof Collection) {
-                for (Object obj2 : (Collection) obj) {
-                    c(kf4Var, obj2, false);
+                IBinder readStrongBinder = parcel.readStrongBinder();
+                if (readStrongBinder != null) {
+                    IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.maps.model.internal.IMarkerDelegate");
+                    if (queryLocalInterface instanceof nbg) {
+                        nbgVar = (nbg) queryLocalInterface;
+                    } else {
+                        nbgVar = new i5g(readStrongBinder, "com.google.android.gms.maps.model.internal.IMarkerDelegate", (byte) 6);
+                    }
                 }
-            } else if (obj instanceof Map) {
-                for (Map.Entry entry : ((Map) obj).entrySet()) {
-                    k(h, kf4Var, entry, false);
+                smg.a(parcel);
+                et6 et6Var = new et6(nbgVar);
+                HashMap hashMap = ((k85) ((t15) obj).b).b;
+                if (((j85) hashMap.get(et6Var)) == null) {
+                    hashMap.put(et6Var, new j85(et6Var));
                 }
-            } else if (obj instanceof Double) {
-                b(kf4Var, ((Double) obj).doubleValue(), z);
-            } else if (obj instanceof Float) {
-                float floatValue = ((Float) obj).floatValue();
-                if (!z || floatValue != 0.0f) {
-                    l((j(kf4Var) << 3) | 5);
-                    this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putFloat(floatValue).array());
-                }
-            } else if (obj instanceof Number) {
-                i(kf4Var, ((Number) obj).longValue(), z);
-            } else if (obj instanceof Boolean) {
-                h(kf4Var, ((Boolean) obj).booleanValue() ? 1 : 0, z);
-            } else if (obj instanceof byte[]) {
-                byte[] bArr = (byte[]) obj;
-                if (z && bArr.length == 0) {
-                    return;
-                }
-                l((j(kf4Var) << 3) | 2);
-                l(bArr.length);
-                this.a.write(bArr);
-            } else {
-                mz7 mz7Var = (mz7) this.b.get(obj.getClass());
-                if (mz7Var != null) {
-                    k(mz7Var, kf4Var, obj, z);
-                    return;
-                }
-                m8f m8fVar = (m8f) this.c.get(obj.getClass());
-                if (m8fVar != null) {
-                    k59 k59Var = this.d;
-                    k59Var.b = false;
-                    k59Var.d = kf4Var;
-                    k59Var.c = z;
-                    m8fVar.a(obj, k59Var);
-                } else if (obj instanceof gag) {
-                    h(kf4Var, ((gag) obj).zza(), true);
-                } else if (obj instanceof Enum) {
-                    h(kf4Var, ((Enum) obj).ordinal(), true);
+                parcel2.writeNoException();
+                parcel2.writeInt(1);
+                return true;
+            case 1:
+                nk4 nk4Var = (nk4) obj;
+                if (i != 1) {
+                    if (i != 2) {
+                        return false;
+                    }
+                    ((c57) nk4Var.a).v();
                 } else {
-                    k(bag.e, kf4Var, obj, z);
+                    ((c57) nk4Var.a).v();
                 }
-            }
-        }
-    }
-
-    @Override
-    public final nz7 d(kf4 kf4Var, boolean z) {
-        h(kf4Var, z ? 1 : 0, true);
-        return this;
-    }
-
-    @Override
-    public final nz7 e(kf4 kf4Var, int i) {
-        h(kf4Var, i, true);
-        return this;
-    }
-
-    @Override
-    public final nz7 f(kf4 kf4Var, double d) {
-        b(kf4Var, d, true);
-        return this;
-    }
-
-    @Override
-    public final nz7 g(kf4 kf4Var, long j) {
-        i(kf4Var, j, true);
-        return this;
-    }
-
-    public final void h(kf4 kf4Var, int i, boolean z) {
-        if (!z || i != 0) {
-            rag ragVar = (rag) kf4Var.b(rag.class);
-            if (ragVar != null) {
-                int ordinal = ragVar.zzb().ordinal();
-                if (ordinal != 0) {
-                    if (ordinal != 1) {
-                        if (ordinal != 2) {
-                            return;
-                        }
-                        l((ragVar.zza() << 3) | 5);
-                        this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putInt(i).array());
-                        return;
+                parcel2.writeNoException();
+                return true;
+            case 2:
+                if (i != 1) {
+                    return false;
+                }
+                IBinder readStrongBinder2 = parcel.readStrongBinder();
+                if (readStrongBinder2 != null) {
+                    IInterface queryLocalInterface2 = readStrongBinder2.queryLocalInterface("com.google.android.gms.maps.internal.IGoogleMapDelegate");
+                    if (queryLocalInterface2 instanceof ybh) {
+                        ybhVar = (ybh) queryLocalInterface2;
+                    } else {
+                        ybhVar = new i5g(readStrongBinder2, "com.google.android.gms.maps.internal.IGoogleMapDelegate", (byte) 6);
                     }
-                    l(ragVar.zza() << 3);
-                    l((i << 1) ^ (i >> 31));
-                    return;
                 }
-                l(ragVar.zza() << 3);
-                l(i);
-                return;
-            }
-            throw new RuntimeException("Field has no @Protobuf config");
-        }
-    }
-
-    public final void i(kf4 kf4Var, long j, boolean z) {
-        if (!z || j != 0) {
-            rag ragVar = (rag) kf4Var.b(rag.class);
-            if (ragVar != null) {
-                int ordinal = ragVar.zzb().ordinal();
-                if (ordinal != 0) {
-                    if (ordinal != 1) {
-                        if (ordinal != 2) {
-                            return;
-                        }
-                        l((ragVar.zza() << 3) | 1);
-                        this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putLong(j).array());
-                        return;
+                smg.a(parcel);
+                m85 m85Var = (m85) obj;
+                kf4 kf4Var = new kf4(ybhVar);
+                vn2 vn2Var = m85Var.a;
+                ?? r6 = m85Var.b;
+                ?? obj2 = new Object();
+                obj2.b = new HashMap();
+                obj2.c = new HashMap();
+                obj2.a = kf4Var;
+                r6.accept(obj2);
+                vn2Var.n((p8a) vn2Var.b);
+                parcel2.writeNoException();
+                return true;
+            case 3:
+                if (i != 1) {
+                    return false;
+                }
+                pr5 T = u08.T(parcel.readStrongBinder());
+                smg.a(parcel);
+                ((v52) ((t15) obj).b).accept((Location) u08.U(T));
+                parcel2.writeNoException();
+                return true;
+            case 4:
+                if (i != 1) {
+                    return false;
+                }
+                ((p52) ((t15) obj).b).run();
+                parcel2.writeNoException();
+                return true;
+            case 5:
+                if (i != 1) {
+                    return false;
+                }
+                int readInt = parcel.readInt();
+                smg.a(parcel);
+                qq5 qq5Var = (qq5) ((t15) obj).b;
+                if (readInt != 2) {
+                    i2 = 3;
+                    if (readInt != 3) {
+                        i2 = 1;
                     }
-                    l(ragVar.zza() << 3);
-                    m((j << 1) ^ (j >> 63));
-                    return;
                 }
-                l(ragVar.zza() << 3);
-                m(j);
-                return;
-            }
-            throw new RuntimeException("Field has no @Protobuf config");
-        }
-    }
-
-    public final void k(mz7 mz7Var, kf4 kf4Var, Object obj, boolean z) {
-        m96 m96Var = new m96((byte) 2);
-        m96Var.b = 0L;
-        try {
-            OutputStream outputStream = this.a;
-            this.a = m96Var;
-            mz7Var.a(obj, this);
-            this.a = outputStream;
-            long j = m96Var.b;
-            m96Var.close();
-            if (z && j == 0) {
-                return;
-            }
-            l((j(kf4Var) << 3) | 2);
-            m(j);
-            mz7Var.a(obj, this);
-        } catch (Throwable th) {
-            try {
-                m96Var.close();
-            } catch (Throwable th2) {
-                try {
-                    Throwable.class.getDeclaredMethod("addSuppressed", Throwable.class).invoke(th, th2);
-                } catch (Exception unused) {
+                qq5Var.c(i2);
+                parcel2.writeNoException();
+                return true;
+            case 6:
+                if (i != 1) {
+                    return false;
                 }
-            }
-            throw th;
+                ((vj6) ((t15) obj).b).run();
+                parcel2.writeNoException();
+                return true;
+            default:
+                if (i != 1) {
+                    return false;
+                }
+                ((p52) ((t15) obj).b).run();
+                parcel2.writeNoException();
+                return true;
         }
     }
 
-    public final void l(int i) {
-        while (true) {
-            int i2 = ((i & (-128)) > 0L ? 1 : ((i & (-128)) == 0L ? 0 : -1));
-            OutputStream outputStream = this.a;
-            if (i2 != 0) {
-                outputStream.write((i & 127) | 128);
-                i >>>= 7;
-            } else {
-                outputStream.write(i & 127);
-                return;
-            }
-        }
+    public xag(t15 t15Var) {
+        super("com.google.android.gms.maps.internal.IOnMarkerClickListener", (byte) 9);
+        this.c = t15Var;
     }
 
-    public final void m(long j) {
-        while (true) {
-            int i = (((-128) & j) > 0L ? 1 : (((-128) & j) == 0L ? 0 : -1));
-            OutputStream outputStream = this.a;
-            if (i != 0) {
-                outputStream.write((((int) j) & 127) | 128);
-                j >>>= 7;
-            } else {
-                outputStream.write(((int) j) & 127);
-                return;
-            }
-        }
+    public xag(t15 t15Var, byte b) {
+        super("com.google.android.gms.maps.internal.IOnMyLocationChangeListener", (byte) 9);
+        this.c = t15Var;
+    }
+
+    public xag(t15 t15Var, byte b, boolean z) {
+        super("com.google.android.gms.maps.internal.IOnCameraIdleListener", (byte) 9);
+        this.c = t15Var;
+    }
+
+    public xag(t15 t15Var, char c) {
+        super("com.google.android.gms.maps.internal.IOnMapLoadedCallback", (byte) 9);
+        this.c = t15Var;
+    }
+
+    public xag(t15 t15Var, int i) {
+        super("com.google.android.gms.maps.internal.IOnCameraMoveStartedListener", (byte) 9);
+        this.c = t15Var;
+    }
+
+    public xag(t15 t15Var, short s) {
+        super("com.google.android.gms.maps.internal.IOnCameraMoveListener", (byte) 9);
+        this.c = t15Var;
+    }
+
+    public xag(m85 m85Var) {
+        super("com.google.android.gms.maps.internal.IOnMapReadyCallback", (byte) 9);
+        this.c = m85Var;
     }
 }

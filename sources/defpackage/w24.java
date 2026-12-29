@@ -1,51 +1,74 @@
 package defpackage;
 
-import android.util.SparseIntArray;
-import java.util.ArrayList;
+import android.os.SystemClock;
+import android.util.Pair;
+import org.telegram.tgnet.ResultCallback;
 import org.telegram.tgnet.TLRPC;
-public final class w24 implements ur5 {
-    public zie a;
-    public TLRPC.TL_theme b;
-    public wwb c;
-    public int d;
-    public int e = -1;
-    public SparseIntArray f;
-    public String g;
-    public int h;
-    public int i;
-    public int j;
-    public int k;
-    public int l;
-    public int m;
-    public int n;
+public final class w24 implements ubf {
+    public final byte a;
+    public final long b;
+    public final Object c;
 
-    public final long a() {
-        TLRPC.TL_theme tL_theme = this.b;
-        if (tL_theme != null) {
-            return tL_theme.id;
-        }
-        wwb wwbVar = this.c;
-        if (wwbVar != null) {
-            return wwbVar.gift.gift_id;
-        }
-        return 0L;
+    public w24(Object obj, long j, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = j;
     }
 
-    public final hsc b(int i) {
-        ArrayList<hsc> arrayList;
-        TLRPC.TL_theme tL_theme = this.b;
-        if (tL_theme != null) {
-            arrayList = tL_theme.settings;
-        } else {
-            wwb wwbVar = this.c;
-            if (wwbVar != null) {
-                arrayList = wwbVar.theme_settings;
-            }
-            return null;
+    @Override
+    public final void a(Object obj) {
+        long j;
+        byte b = this.a;
+        long j2 = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                ResultCallback resultCallback = (ResultCallback) obj2;
+                kwf kwfVar = (kwf) obj;
+                if (resultCallback != null) {
+                    resultCallback.onComplete(new Pair(Long.valueOf(j2), kwfVar));
+                    return;
+                }
+                return;
+            case 1:
+                mcb mcbVar = (mcb) obj2;
+                ied iedVar = (ied) obj;
+                if (iedVar != null) {
+                    ex7.f(t9f.w0).d(new l3a(mcbVar, iedVar, this.b, (byte) 5));
+                    return;
+                }
+                return;
+            case 2:
+                sjb sjbVar = (sjb) obj2;
+                g9d g9dVar = (g9d) obj;
+                ze zeVar = sjbVar.K;
+                if (zeVar != null) {
+                    zeVar.b(350L);
+                    sjbVar.K = null;
+                }
+                if (g9dVar != null && !g9dVar.participants.isEmpty()) {
+                    tyb tybVar = new tyb();
+                    for (int i = 0; i < g9dVar.participants.size(); i++) {
+                        TLRPC.ChannelParticipant channelParticipant = g9dVar.participants.get(i);
+                        TLRPC.TL_chatParticipant tL_chatParticipant = new TLRPC.TL_chatParticipant();
+                        ukc ukcVar = channelParticipant.peer;
+                        if (ukcVar != null) {
+                            j = gj3.n(ukcVar);
+                            if (j < 0) {
+                            }
+                        } else {
+                            j = channelParticipant.user_id;
+                        }
+                        tL_chatParticipant.user_id = j;
+                        tybVar.participants.add(tL_chatParticipant);
+                    }
+                    sjbVar.e(j2, tybVar);
+                    return;
+                }
+                return;
+            default:
+                nm.i3(new lkf((sof) obj2, (String) obj, (byte) 6), Math.max(0L, (j2 + 1200) - SystemClock.uptimeMillis()));
+                return;
         }
-        if (arrayList != null && i >= 0 && arrayList.size() > i) {
-            return arrayList.get(i);
-        }
-        return null;
     }
 }

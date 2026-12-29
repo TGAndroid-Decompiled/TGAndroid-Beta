@@ -34,35 +34,35 @@ public final class ju0 implements RequestDelegate {
                 nm.h3(new ku0((ru0) obj3, tL_error, (TwoStepVerificationActivity) obj2, (Activity) obj, this.c, this.b, tLObject));
                 return;
             case 1:
-                nm.h3(new kg2((sg2) obj3, tLObject, this.b, this.c, (String) obj2, (sd) obj));
+                nm.h3(new lg2((tg2) obj3, tLObject, this.b, this.c, (String) obj2, (sd) obj));
                 return;
             case 2:
-                a77 a77Var = (a77) obj3;
-                a77Var.getClass();
-                nm.h3(new ku0(a77Var, tL_error, tLObject, (ewb) obj2, this.c, this.b, (c77) obj));
+                h87 h87Var = (h87) obj3;
+                h87Var.getClass();
+                nm.h3(new ku0(h87Var, tL_error, tLObject, (myb) obj2, this.c, this.b, (j87) obj));
                 return;
             case 3:
-                gj7 gj7Var = (gj7) obj3;
-                xo6 xo6Var = (xo6) obj2;
-                cj7 cj7Var = (cj7) obj;
-                o6d o6dVar = null;
+                mk7 mk7Var = (mk7) obj3;
+                sp6 sp6Var = (sp6) obj2;
+                ik7 ik7Var = (ik7) obj;
+                i9d i9dVar = null;
                 if (tLObject != null) {
-                    o6d o6dVar2 = (o6d) tLObject;
-                    if (!o6dVar2.peers.isEmpty()) {
-                        nm.h3(new d77(gj7Var, o6dVar2, (byte) 19));
-                        o6dVar = o6dVar2;
+                    i9d i9dVar2 = (i9d) tLObject;
+                    if (!i9dVar2.peers.isEmpty()) {
+                        nm.h3(new y57(mk7Var, i9dVar2, (byte) 22));
+                        i9dVar = i9dVar2;
                     }
                 }
-                nm.h3(new mu0(gj7Var, o6dVar, xo6Var, this.b, cj7Var, this.c, (byte) 4));
+                nm.h3(new mu0(mk7Var, i9dVar, sp6Var, this.b, ik7Var, this.c, (byte) 4));
                 return;
             case 4:
-                nm.h3(new mu0((deb) obj3, tL_error, this.c, this.b, (d8f) obj2, (wie) obj));
+                nm.h3(new mu0((xfb) obj3, tL_error, this.c, this.b, (ubf) obj2, (ule) obj));
                 return;
             case 5:
-                nm.h3(new mu0((tte) obj3, tLObject, this.c, this.b, (HashSet) obj2, (p50) obj));
+                nm.h3(new mu0((wwe) obj3, tLObject, this.c, this.b, (HashSet) obj2, (p50) obj));
                 return;
             default:
-                nm.h3(new ku0((i0f) obj3, (e0f) obj2, tLObject, this.c, tL_error, this.b, (HashSet) obj));
+                nm.h3(new ku0((x3f) obj3, (t3f) obj2, tLObject, this.c, tL_error, this.b, (HashSet) obj));
                 return;
         }
     }
@@ -76,21 +76,21 @@ public final class ju0 implements RequestDelegate {
         this.f = obj2;
     }
 
-    public ju0(sg2 sg2Var, long j, boolean z, String str, sd sdVar) {
+    public ju0(tg2 tg2Var, long j, boolean z, String str, sd sdVar) {
         this.a = (byte) 1;
-        this.d = sg2Var;
+        this.d = tg2Var;
         this.b = j;
         this.c = z;
         this.e = str;
         this.f = sdVar;
     }
 
-    public ju0(gj7 gj7Var, xo6 xo6Var, long j, cj7 cj7Var, boolean z) {
+    public ju0(mk7 mk7Var, sp6 sp6Var, long j, ik7 ik7Var, boolean z) {
         this.a = (byte) 3;
-        this.d = gj7Var;
-        this.e = xo6Var;
+        this.d = mk7Var;
+        this.e = sp6Var;
         this.b = j;
-        this.f = cj7Var;
+        this.f = ik7Var;
         this.c = z;
     }
 

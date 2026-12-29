@@ -1,51 +1,32 @@
 package defpackage;
 
-import android.hardware.GeomagneticField;
-import android.hardware.Sensor;
-import android.hardware.SensorEventListener;
-import android.hardware.SensorManager;
-import android.location.Location;
-public final class mr2 implements SensorEventListener {
-    public float H;
-    public boolean I;
-    public float J;
-    public boolean K;
-    public long L;
-    public final zi6 a;
-    public SensorManager b;
-    public Sensor c;
-    public Sensor d;
-    public Sensor e;
-    public boolean f;
-    public final float[] h = new float[9];
-    public final float[] n = new float[9];
-    public final float[] r = new float[4];
-    public final float[] s = new float[3];
-    public final float[] w = new float[3];
-    public boolean x;
-    public float y;
+import java.util.Comparator;
+public abstract class mr2 {
+    public static final kr2 a = new Object();
+    public static final lr2 b = new lr2(-1);
+    public static final lr2 c = new lr2(1);
 
-    public mr2(zi6 zi6Var) {
-        this.a = zi6Var;
+    public mr2 a(int i, int i2) {
+        return kr2.g(Integer.compare(i, i2));
     }
 
-    public final void a(Location location) {
-        if (location == null) {
-            return;
-        }
-        try {
-            this.y = new GeomagneticField((float) location.getLatitude(), (float) location.getLongitude(), (float) location.getAltitude(), System.currentTimeMillis()).getDeclination();
-        } catch (Exception e) {
-            tg4.g(e, true);
-        }
+    public mr2 b(long j, long j2) {
+        return kr2.g(Long.compare(j, j2));
     }
 
-    @Override
-    public final void onSensorChanged(android.hardware.SensorEvent r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mr2.onSensorChanged(android.hardware.SensorEvent):void");
+    public mr2 c(Object obj, Object obj2, Comparator comparator) {
+        return kr2.g(comparator.compare(obj, obj2));
     }
 
-    @Override
-    public final void onAccuracyChanged(Sensor sensor, int i) {
+    public mr2 d(boolean z, boolean z2) {
+        return kr2.g(Boolean.compare(z, z2));
+    }
+
+    public mr2 e(boolean z, boolean z2) {
+        return kr2.g(Boolean.compare(z2, z));
+    }
+
+    public int f() {
+        return 0;
     }
 }

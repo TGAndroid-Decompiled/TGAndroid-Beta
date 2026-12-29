@@ -1,82 +1,51 @@
 package defpackage;
 
 import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class vja extends c3f {
+import android.content.pm.PackageInfo;
+import android.os.Build;
+public final class vja {
+    public static final vja a = new Object();
+    public static final zd3 b;
+
     static {
-        c3f.h(new c3f());
+        s36 s36Var = new s36();
+        s36Var.a(uja.class, w90.a);
+        s36Var.a(aka.class, x90.a);
+        s36Var.a(u83.class, u90.a);
+        s36Var.a(dt.class, t90.a);
+        s36Var.a(el.class, s90.a);
+        s36Var.a(py8.class, v90.a);
+        s36Var.d = true;
+        b = new zd3(s36Var, (byte) 21);
     }
 
-    public static d3f i(int i, int i2, int i3, int i4, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3) {
-        d3f M = d3f.M(vja.class);
-        M.d = i;
-        M.k = i4;
-        M.m = charSequence;
-        M.n = charSequence2;
-        M.o = charSequence3;
-        M.C = (i3 << 32) | (i2 & 4294967295L);
-        return M;
-    }
-
-    @Override
-    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
-        boolean z2;
-        int i;
-        float f;
-        long j = d3fVar.C;
-        int i2 = (int) j;
-        int i3 = (int) (j >>> 32);
-        wja wjaVar = (wja) view;
-        int i4 = d3fVar.k;
-        CharSequence charSequence = d3fVar.m;
-        CharSequence charSequence2 = d3fVar.n;
-        CharSequence charSequence3 = d3fVar.o;
-        TextView textView = wjaVar.e;
-        TextView textView2 = wjaVar.f;
-        int i5 = 0;
-        if (i2 == 0 && i3 == 0) {
-            z2 = false;
+    public static dt a(en4 en4Var) {
+        String valueOf;
+        en4Var.a();
+        Context context = en4Var.a;
+        context.getClass();
+        String packageName = context.getPackageName();
+        PackageInfo packageInfo = context.getPackageManager().getPackageInfo(packageName, 0);
+        if (Build.VERSION.SDK_INT >= 28) {
+            valueOf = String.valueOf(packageInfo.getLongVersionCode());
         } else {
-            z2 = true;
+            valueOf = String.valueOf(packageInfo.versionCode);
         }
-        wjaVar.n = z2;
-        FrameLayout frameLayout = wjaVar.c;
-        if (i4 != 0) {
-            i = 0;
-        } else {
-            i = 8;
+        String str = valueOf;
+        en4Var.a();
+        String str2 = en4Var.c.b;
+        str2.getClass();
+        Build.MODEL.getClass();
+        Build.VERSION.RELEASE.getClass();
+        packageName.getClass();
+        String str3 = packageInfo.versionName;
+        if (str3 == null) {
+            str3 = str;
         }
-        frameLayout.setVisibility(i);
-        float f2 = 0.0f;
-        if (i4 == 0) {
-            f = nm.M(2.0f);
-        } else {
-            f = 0.0f;
-        }
-        textView.setTranslationX(f);
-        if (i4 == 0) {
-            f2 = nm.M(2.0f);
-        }
-        textView2.setTranslationX(f2);
-        wjaVar.b.b(i2, i3);
-        wjaVar.d.setImageResource(i4);
-        textView.setText(charSequence);
-        boolean isEmpty = TextUtils.isEmpty(charSequence2);
-        wjaVar.r = !isEmpty;
-        if (isEmpty) {
-            i5 = 8;
-        }
-        textView2.setVisibility(i5);
-        textView2.setText(charSequence2);
-        wjaVar.setValue(charSequence3);
-        wjaVar.updateColors();
-    }
-
-    @Override
-    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
-        return new wja(context, wieVar);
+        Build.MANUFACTURER.getClass();
+        en4Var.a();
+        py8 g = t4.g(context);
+        en4Var.a();
+        return new dt(str2, new el(packageName, str3, str, g, t4.d(context)));
     }
 }

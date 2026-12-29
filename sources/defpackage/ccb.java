@@ -1,28 +1,37 @@
 package defpackage;
 
-import android.view.View;
-import java.io.Serializable;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.StickersActivity;
-public final class ccb implements b8f, c8f {
-    public final StickersActivity a;
+import android.net.Uri;
+import j$.util.Objects;
+public final class ccb {
+    public final int a;
+    public final long b;
+    public final Uri c;
+    public final fv5 d;
+    public final fv5 e;
 
-    @Override
-    public final Boolean f(d3f d3fVar, View view, Integer num, Float f, Float f2) {
-        StickersActivity stickersActivity = this.a;
-        boolean z = false;
-        if (stickersActivity.x.isEmpty() && (d3fVar.H instanceof TLRPC.TL_messages_stickerSet)) {
-            stickersActivity.z0((rbb) view);
-            z = true;
-        }
-        return Boolean.valueOf(z);
+    public ccb(int i, long j, Uri uri, gj9 gj9Var, gj9 gj9Var2) {
+        this.a = i;
+        this.b = j;
+        this.c = uri;
+        this.d = fv5.q(gj9Var);
+        this.e = fv5.q(gj9Var2);
     }
 
-    @Override
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        this.a.t0((d3f) obj, (View) obj2);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof ccb)) {
+            return false;
+        }
+        ccb ccbVar = (ccb) obj;
+        if (this.a == ccbVar.a && this.b == ccbVar.b && Objects.equals(this.c, ccbVar.c) && Objects.equals(this.d, ccbVar.d) && Objects.equals(this.e, ccbVar.e)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Integer.valueOf(this.a), Long.valueOf(this.b), this.c, this.d, this.e);
     }
 }

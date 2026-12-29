@@ -1,44 +1,42 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class g9e extends TLMethod {
-    private int flags;
-    public boolean gifts;
-    public int limit;
-    public String offset;
-    public p5c peer;
+    public long amount;
+    public int flags;
+    public n5c password;
+    public g8c peer;
+    public boolean ton;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
         TLObject tLObject;
-        if (-2030542532 != i) {
+        if (497778871 != i) {
             tLObject = null;
         } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.boosts = new ArrayList<>();
-            tLObject2.users = new ArrayList<>();
-            tLObject = tLObject2;
+            tLObject = new TLObject();
         }
-        return (zgd) TLObject.TLdeserialize("premium.boostsList", tLObject, inputSerializedData, i, z);
+        return (zid) TLObject.TLdeserialize("payments.starsRevenueWithdrawalUrl", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "premium.getBoostsList";
+        return "payments.getStarsRevenueWithdrawalUrl";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1626764896);
-        int flag = TLObject.setFlag(this.flags, 1, this.gifts);
+        outputSerializedData.writeInt32(607378578);
+        int flag = TLObject.setFlag(this.flags, 1, this.ton);
         this.flags = flag;
         outputSerializedData.writeInt32(flag);
         this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.offset);
-        outputSerializedData.writeInt32(this.limit);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt64(this.amount);
+        }
+        this.password.serializeToStream(outputSerializedData);
     }
 }

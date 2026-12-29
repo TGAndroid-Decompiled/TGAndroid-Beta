@@ -42,7 +42,7 @@ public final class oj0 {
         try {
             return a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionName;
         } catch (Exception e) {
-            tg4.g(e, true);
+            ug4.g(e, true);
             return "";
         }
     }
@@ -51,7 +51,7 @@ public final class oj0 {
         try {
             return a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionCode;
         } catch (Exception e) {
-            tg4.g(e, true);
+            ug4.g(e, true);
             return 0;
         }
     }
@@ -77,7 +77,7 @@ public final class oj0 {
                 if (a.x) {
                     j = 86400000;
                 } else {
-                    boolean z2 = y21.a;
+                    boolean z2 = z21.a;
                     j = 1200000;
                 }
                 if (currentTimeMillis < j) {
@@ -90,7 +90,7 @@ public final class oj0 {
             }
             this.h = true;
             this.g = false;
-            new bp5(new x0(this, runnable, (byte) 5)).execute("null");
+            new dp5(new x0(this, runnable, (byte) 5)).execute("https://telegram.org/dl/android/apk-public-beta.json");
         }
     }
 
@@ -98,7 +98,7 @@ public final class oj0 {
         if (!this.j && TextUtils.isEmpty(this.d)) {
             this.j = true;
             this.k = 0.0f;
-            yv7.e().k(yv7.a5, new Object[0]);
+            ex7.e().k(ex7.a5, new Object[0]);
             if (TextUtils.isEmpty(this.f)) {
                 if (!z) {
                     a(new mj0(this, (byte) 1), true);
@@ -108,7 +108,7 @@ public final class oj0 {
                     return;
                 }
             }
-            HttpGetFileTask overrideExtension = new HttpGetFileTask(new d8f(this) {
+            HttpGetFileTask overrideExtension = new HttpGetFileTask(new ubf(this) {
                 public final oj0 b;
 
                 {
@@ -125,11 +125,11 @@ public final class oj0 {
                             return;
                         default:
                             oj0Var.k = ((Float) obj).floatValue();
-                            yv7.e().k(304, new Object[0]);
+                            ex7.e().k(304, new Object[0]);
                             return;
                     }
                 }
-            }, new d8f(this) {
+            }, new ubf(this) {
                 public final oj0 b;
 
                 {
@@ -146,7 +146,7 @@ public final class oj0 {
                             return;
                         default:
                             oj0Var.k = ((Float) obj).floatValue();
-                            yv7.e().k(304, new Object[0]);
+                            ex7.e().k(304, new Object[0]);
                             return;
                     }
                 }

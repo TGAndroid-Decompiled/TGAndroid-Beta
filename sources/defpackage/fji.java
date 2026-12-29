@@ -1,121 +1,104 @@
 package defpackage;
 
-import sun.misc.Unsafe;
-public final class fji extends i5f {
-    public final byte b;
+import java.util.AbstractList;
+import java.util.Collection;
+import java.util.List;
+import java.util.RandomAccess;
+public abstract class fji extends AbstractList implements xki {
+    public boolean a;
 
-    public fji(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
+    public fji(boolean z) {
+        this.a = z;
     }
 
     @Override
-    public final double k(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                return Double.longBitsToDouble(unsafe.getLong(obj, j));
-            default:
-                return Double.longBitsToDouble(unsafe.getLong(obj, j));
-        }
+    public boolean add(Object obj) {
+        c();
+        return super.add(obj);
     }
 
     @Override
-    public final float p(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                return Float.intBitsToFloat(unsafe.getInt(obj, j));
-            default:
-                return Float.intBitsToFloat(unsafe.getInt(obj, j));
+    public boolean addAll(int i, Collection collection) {
+        c();
+        return super.addAll(i, collection);
+    }
+
+    public final void c() {
+        if (this.a) {
+            return;
         }
+        i3g.b();
     }
 
     @Override
-    public final void s(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (gji.g) {
-                    gji.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    gji.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-            default:
-                if (gji.g) {
-                    gji.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    gji.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-        }
+    public void clear() {
+        c();
+        super.clear();
     }
 
     @Override
-    public final void u(Object obj, long j, byte b) {
-        switch (this.b) {
-            case 0:
-                if (gji.g) {
-                    gji.c(obj, j, b);
-                    return;
-                } else {
-                    gji.d(obj, j, b);
-                    return;
-                }
-            default:
-                if (gji.g) {
-                    gji.c(obj, j, b);
-                    return;
-                } else {
-                    gji.d(obj, j, b);
-                    return;
-                }
+    public boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
+        if (!(obj instanceof List)) {
+            return false;
+        }
+        if (!(obj instanceof RandomAccess)) {
+            return super.equals(obj);
+        }
+        List list = (List) obj;
+        int size = size();
+        if (size != list.size()) {
+            return false;
+        }
+        for (int i = 0; i < size; i++) {
+            if (!get(i).equals(list.get(i))) {
+                return false;
+            }
+        }
+        return true;
     }
 
     @Override
-    public final void v(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
+    public int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
         }
+        return i;
     }
 
     @Override
-    public final void w(Object obj, long j, float f) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-            default:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                return;
+    public abstract Object remove(int i);
+
+    @Override
+    public final boolean remove(Object obj) {
+        c();
+        int indexOf = indexOf(obj);
+        if (indexOf == -1) {
+            return false;
         }
+        remove(indexOf);
+        return true;
     }
 
     @Override
-    public final boolean x(Object obj, long j) {
-        switch (this.b) {
-            case 0:
-                if (gji.g) {
-                    return gji.j(obj, j);
-                }
-                return gji.k(obj, j);
-            default:
-                if (gji.g) {
-                    return gji.j(obj, j);
-                }
-                return gji.k(obj, j);
-        }
+    public final boolean removeAll(Collection collection) {
+        c();
+        return super.removeAll(collection);
+    }
+
+    @Override
+    public final boolean retainAll(Collection collection) {
+        c();
+        return super.retainAll(collection);
+    }
+
+    @Override
+    public boolean addAll(Collection collection) {
+        c();
+        return super.addAll(collection);
     }
 }

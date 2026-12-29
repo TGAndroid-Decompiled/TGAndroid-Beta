@@ -1,77 +1,87 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-public final class cd9 extends cg0 {
-    public boolean K;
-    public cn L;
-    public en M;
-    public boolean N;
-    public final ed9 O;
+import android.media.Rating;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class cd9 implements Parcelable {
+    public static final Parcelable.Creator<cd9> CREATOR = new y47((byte) 12);
+    public final int a;
+    public final float b;
+    public Rating c;
 
-    public cd9(ed9 ed9Var, Context context) {
-        super(context);
-        this.O = ed9Var;
-        getImageReceiver().R(3);
+    public cd9(int i, float f) {
+        this.a = i;
+        this.b = f;
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.N = true;
-        cn cnVar = this.L;
-        if (cnVar != null) {
-            cnVar.b(this);
+    public static cd9 c(float f) {
+        if (f >= 0.0f && f <= 100.0f) {
+            return new cd9(6, f);
         }
-        en enVar = this.M;
-        if (enVar != null) {
-            enVar.f(this);
-        }
+        tgg.d("Rating", "Invalid percentage-based rating value");
+        return null;
     }
 
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.N = false;
-        cn cnVar = this.L;
-        if (cnVar != null) {
-            cnVar.o(this);
-        }
-        en enVar = this.M;
-        if (enVar != null) {
-            enVar.d(this);
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        cn cnVar = this.L;
-        if (cnVar != null) {
-            cnVar.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
-            this.L.setAlpha(255);
-            this.L.draw(canvas);
-            this.K = true;
-            return;
-        }
-        en enVar = this.M;
-        if (enVar != null) {
-            enVar.e(0, 0, getMeasuredWidth(), getMeasuredHeight());
-            this.M.b(canvas);
-            this.K = true;
-            return;
-        }
-        if (getImageReceiver().x() != null && getImageReceiver().x().m0) {
-            this.K = true;
-        }
-        if (!this.K && getImageReceiver().x() != null && !getImageReceiver().x().m0) {
-            ed9 ed9Var = this.O;
-            if (ed9Var.a == 2 && !ed9Var.z) {
-                getImageReceiver().x().J(getImageReceiver().x().e[0] - 1, false, false);
+    public static cd9 d(float f, int i) {
+        float f2;
+        if (i != 3) {
+            if (i != 4) {
+                if (i != 5) {
+                    tgg.d("Rating", "Invalid rating style (" + i + ") for a star rating");
+                    return null;
+                }
+                f2 = 5.0f;
             } else {
-                getImageReceiver().x().J(0, false, false);
-                getImageReceiver().x().start();
+                f2 = 4.0f;
             }
+        } else {
+            f2 = 3.0f;
         }
-        super.onDraw(canvas);
+        if (f >= 0.0f && f <= f2) {
+            return new cd9(i, f);
+        }
+        tgg.d("Rating", "Trying to set out of range star-based rating");
+        return null;
+    }
+
+    public final float a() {
+        int i = this.a;
+        if ((i == 3 || i == 4 || i == 5) && b()) {
+            return this.b;
+        }
+        return -1.0f;
+    }
+
+    public final boolean b() {
+        if (this.b >= 0.0f) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final int describeContents() {
+        return this.a;
+    }
+
+    public final String toString() {
+        String valueOf;
+        StringBuilder sb = new StringBuilder("Rating:style=");
+        sb.append(this.a);
+        sb.append(" rating=");
+        float f = this.b;
+        if (f < 0.0f) {
+            valueOf = "unrated";
+        } else {
+            valueOf = String.valueOf(f);
+        }
+        sb.append(valueOf);
+        return sb.toString();
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeInt(this.a);
+        parcel.writeFloat(this.b);
     }
 }

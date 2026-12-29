@@ -1,19 +1,17 @@
 package defpackage;
-public abstract class dvg {
-    public static final Object a(hz2 hz2Var, Object obj, Object obj2, kx4 kx4Var, uy2 uy2Var) {
-        Object c = wfg.c(hz2Var, obj2);
-        try {
-            jya jyaVar = new jya(uy2Var, hz2Var);
-            s2f.a(2, kx4Var);
-            Object invoke = kx4Var.invoke(obj, jyaVar);
-            wfg.a(hz2Var, c);
-            if (invoke == qz2.a) {
-                uy2Var.getClass();
-            }
-            return invoke;
-        } catch (Throwable th) {
-            wfg.a(hz2Var, c);
-            throw th;
+public final class dvg implements s08 {
+    public static final dvg a = new Object();
+
+    static {
+        zkg.l(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, new edg(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

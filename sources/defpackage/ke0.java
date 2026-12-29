@@ -18,7 +18,7 @@ public final class ke0 extends Drawable {
     public final int e;
     public final int f;
     public final float g;
-    public final wd6 c = new wd6(new u6g(this), h63.h, 380);
+    public final ae6 c = new ae6(new oag(this), i63.h, 380);
     public final ArrayList h = new ArrayList();
     public int i = 255;
 
@@ -71,10 +71,10 @@ public final class ke0 extends Drawable {
         if (!bounds.isEmpty() && this.i != 0) {
             float f = bounds.left;
             float f2 = bounds.top;
-            wd6 wd6Var = this.c;
-            canvas.saveLayer(f, f2, f + wd6Var.d.f.a, f2 + this.e, null);
-            for (int size = wd6Var.b.size() - 1; size >= 0; size--) {
-                td6 g = wd6Var.g(size);
+            ae6 ae6Var = this.c;
+            canvas.saveLayer(f, f2, f + ae6Var.d.f.a, f2 + this.e, null);
+            for (int size = ae6Var.b.size() - 1; size >= 0; size--) {
+                xd6 g = ae6Var.g(size);
                 RectF b = g.b();
                 Object obj = g.a;
                 float f3 = g.f.a;
@@ -86,7 +86,7 @@ public final class ke0 extends Drawable {
                 float f7 = f2 + f5;
                 canvas.save();
                 canvas.scale(c, c, f6, f7);
-                canvas.drawCircle(f6, f7, f5 + this.g, aje.ym);
+                canvas.drawCircle(f6, f7, f5 + this.g, yle.ym);
                 je0 je0Var = (je0) obj;
                 je0Var.a.g0(f4, f2, width, width);
                 je0Var.a.setAlpha((this.i / 255.0f) * g.c());
@@ -99,15 +99,15 @@ public final class ke0 extends Drawable {
 
     public final void d(List list, boolean z) {
         je0 je0Var;
-        wd6 wd6Var = this.c;
+        ae6 ae6Var = this.c;
         if (list != null && !list.isEmpty()) {
             if (!z) {
-                wd6Var.m(null, false);
+                ae6Var.m(null, false);
             }
             ArrayList arrayList = new ArrayList(list.size());
             Iterator it = list.iterator();
             while (it.hasNext()) {
-                long n = fj3.n((cic) it.next());
+                long n = gj3.n((ukc) it.next());
                 ArrayList arrayList2 = this.h;
                 int size = arrayList2.size();
                 int i = 0;
@@ -150,7 +150,7 @@ public final class ke0 extends Drawable {
                 sd0 sd0Var = je0Var2.b;
                 if (je0Var2.c != n) {
                     je0Var2.c = n;
-                    TLObject f2 = gj7.w1(this.b).f2(n);
+                    TLObject f2 = mk7.w1(this.b).f2(n);
                     if (f2 != null) {
                         sd0Var.q(f2);
                         imageReceiver.S(f2, sd0Var, null);
@@ -165,10 +165,10 @@ public final class ke0 extends Drawable {
                     imageReceiver.H();
                 }
             }
-            wd6Var.m(arrayList, z);
+            ae6Var.m(arrayList, z);
             return;
         }
-        wd6Var.m(null, z);
+        ae6Var.m(null, z);
     }
 
     @Override

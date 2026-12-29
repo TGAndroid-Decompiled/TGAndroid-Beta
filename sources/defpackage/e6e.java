@@ -1,40 +1,27 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class e6e extends TLMethod {
-    public int hash;
+    public g8c peer;
+    public i5c theme;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -1551326360) {
-            if (i != 785918357) {
-                tLObject = null;
-            } else {
-                ?? tLObject2 = new TLObject();
-                tLObject2.gifts = new ArrayList<>();
-                tLObject2.chats = new ArrayList<>();
-                tLObject2.users = new ArrayList<>();
-                tLObject = tLObject2;
-            }
-        } else {
-            tLObject = new TLObject();
-        }
-        return (agd) TLObject.TLdeserialize("payments.StarGifts", tLObject, inputSerializedData, i, z);
+        return y1d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "payments.getStarGifts";
+        return "messages.setChatTheme";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1000983152);
-        outputSerializedData.writeInt32(this.hash);
+        outputSerializedData.writeInt32(135398089);
+        this.peer.serializeToStream(outputSerializedData);
+        this.theme.serializeToStream(outputSerializedData);
     }
 }

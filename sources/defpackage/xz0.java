@@ -62,11 +62,11 @@ public final class xz0 extends View {
     public final RectF h0;
     public final RectF i0;
     private final Path j0;
-    public qfe k0;
+    public mie k0;
     public boolean l0;
-    public wu9 m0;
+    public qw9 m0;
     public final int n;
-    public bl2 n0;
+    public cl2 n0;
     public final int r;
     public int s;
     public final tz0 w;
@@ -75,7 +75,7 @@ public final class xz0 extends View {
 
     public xz0(LaunchActivity launchActivity) {
         super(launchActivity);
-        this.f = new sn(this, 0L, 350L, h63.h);
+        this.f = new sn(this, 0L, 350L, i63.h);
         this.U = new RectF();
         this.V = new ArrayList();
         this.e0 = new int[2];
@@ -91,9 +91,9 @@ public final class xz0 extends View {
         this.r = viewConfiguration.getScaledMinimumFlingVelocity();
         tz0 tz0Var = new tz0(this, this);
         this.w = tz0Var;
-        fef.l(this, tz0Var);
+        cif.l(this, tz0Var);
         setImportantForAccessibility(2);
-        xdf.i(this, new ag0(this, (byte) 18));
+        uhf.i(this, new ag0(this, (byte) 18));
     }
 
     public static void g(ViewGroup viewGroup, float f, final x0 x0Var) {
@@ -192,7 +192,7 @@ public final class xz0 extends View {
         this.d0 = ofFloat;
         ofFloat.addUpdateListener(new pz0(this, (byte) 0));
         this.d0.addListener(new sz0(this, (byte) 0));
-        this.d0.setInterpolator(h63.h);
+        this.d0.setInterpolator(i63.h);
         this.d0.setDuration(320L);
         this.d0.start();
     }
@@ -274,7 +274,7 @@ public final class xz0 extends View {
         ArrayList arrayList;
         float f2;
         float scrollMin;
-        wu9 h0;
+        qw9 h0;
         int i;
         float f3;
         int i2;
@@ -312,7 +312,7 @@ public final class xz0 extends View {
                 this.j0.addRoundRect(rectF3, y, y, Path.Direction.CW);
                 canvas2.save();
                 canvas2.clipPath(this.j0);
-                float d = g59.d(1.0f, this.e, nm.M(50.0f), rectF3.top);
+                float d = y69.d(1.0f, this.e, nm.M(50.0f), rectF3.top);
                 rectF2.set(rectF3.left, d, rectF3.right, nm.M(50.0f) + d);
                 this.a.setupTab(this.c);
                 this.c.a(y, this.e, 1.0f, canvas, rectF2);
@@ -499,7 +499,7 @@ public final class xz0 extends View {
         int i12 = i6;
         canvas3.save();
         if (this.n0 == null) {
-            this.n0 = new bl2((byte) 17);
+            this.n0 = new cl2((byte) 17);
         }
         RectF rectF6 = nm.P;
         rectF6.set(0.0f, 0.0f, width, f24);
@@ -507,16 +507,16 @@ public final class xz0 extends View {
         canvas3.restore();
         canvas3.restore();
         if (this.k0 == null) {
-            this.k0 = new qfe(ki6.M0(2131753054, null), 14.0f, nm.o());
+            this.k0 = new mie(fj6.M0(2131753054, null), 14.0f, nm.o());
         }
-        if (this.m0 == null || this.l0 != aje.I.o()) {
-            boolean o = aje.I.o();
+        if (this.m0 == null || this.l0 != yle.I.o()) {
+            boolean o = yle.I.o();
             this.l0 = o;
             if (o) {
-                h0 = aje.h0(64, 64, 64, 64, 553648127, 872415231, 872415231);
+                h0 = yle.h0(64, 64, 64, 64, 553648127, 872415231, 872415231);
                 this.m0 = h0;
             } else {
-                h0 = aje.h0(64, 64, 64, 64, 771751936, 1140850688, 1140850688);
+                h0 = yle.h0(64, 64, 64, 64, 771751936, 1140850688, 1140850688);
                 this.m0 = h0;
             }
             h0.setCallback(this);
@@ -612,7 +612,7 @@ public final class xz0 extends View {
             this.R = bitmapShader;
             paint.setShader(bitmapShader);
             ColorMatrix colorMatrix = new ColorMatrix();
-            if (aje.I.o()) {
+            if (yle.I.o()) {
                 f = 0.08f;
             } else {
                 f = 0.25f;
@@ -679,7 +679,7 @@ public final class xz0 extends View {
         this.a0 = ofFloat;
         ofFloat.addUpdateListener(new pz0(this, (byte) 1));
         this.a0.setDuration(250L);
-        this.a0.setInterpolator(h63.h);
+        this.a0.setInterpolator(i63.h);
         this.a0.start();
     }
 

@@ -25,11 +25,11 @@ public final class et extends BroadcastReceiver {
                 boolean p = a.p();
                 for (int i = 0; i < 4; i++) {
                     ConnectionsManager.getInstance(i).checkConnection();
-                    og4.N.b(new a6f(og4.I(i), p, (byte) 17));
+                    pg4.N.b(new s9f(pg4.I(i), p, (byte) 17));
                 }
                 return;
             case 1:
-                crh.h(intent);
+                tuh.h(intent);
                 return;
             case 2:
                 if ("android.media.AUDIO_BECOMING_NOISY".equals(intent.getAction())) {
@@ -39,22 +39,22 @@ public final class et extends BroadcastReceiver {
                 return;
             case 3:
                 if (intent.getAction().equals("android.intent.action.SCREEN_OFF")) {
-                    if (y21.a) {
-                        tg4.b("screen off");
+                    if (z21.a) {
+                        ug4.b("screen off");
                     }
-                    ConnectionsManager.getInstance(b6f.w0).setAppPaused(true, true);
+                    ConnectionsManager.getInstance(t9f.w0).setAppPaused(true, true);
                     a.w = false;
                 } else if (intent.getAction().equals("android.intent.action.SCREEN_ON")) {
-                    if (y21.a) {
-                        tg4.b("screen on");
+                    if (z21.a) {
+                        ug4.b("screen on");
                     }
-                    ConnectionsManager.getInstance(b6f.w0).setAppPaused(false, true);
+                    ConnectionsManager.getInstance(t9f.w0).setAppPaused(false, true);
                     a.w = true;
                 }
-                yv7.e().k(297, new Object[0]);
+                ex7.e().k(297, new Object[0]);
                 return;
             default:
-                Utilities.d.b(new yt6((byte) 27));
+                Utilities.d.b(new uua((byte) 1));
                 return;
         }
     }

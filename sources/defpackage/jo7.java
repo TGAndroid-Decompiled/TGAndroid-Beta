@@ -1,36 +1,34 @@
 package defpackage;
+public enum jo7 {
+    TERMINATOR(new int[]{0, 0, 0}, 0),
+    NUMERIC(new int[]{10, 12, 14}, 1),
+    ALPHANUMERIC(new int[]{9, 11, 13}, 2),
+    STRUCTURED_APPEND(new int[]{0, 0, 0}, 3),
+    BYTE(new int[]{8, 16, 16}, 4),
+    ECI(new int[]{0, 0, 0}, 7),
+    KANJI(new int[]{8, 10, 12}, 8),
+    FNC1_FIRST_POSITION(new int[]{0, 0, 0}, 5),
+    FNC1_SECOND_POSITION(new int[]{0, 0, 0}, 9),
+    HANZI(new int[]{8, 10, 12}, 13);
+    
+    public final int[] a;
+    public final byte b;
 
-import j$.util.Objects;
-public final class jo7 {
-    public final swe a;
-    public final bxe b;
-    public final axe c;
-    public final j1f d;
-    public final boolean e;
-    public final boolean f;
-    public int g;
-    public dt4 h;
+    jo7(int[] iArr, int i) {
+        this.a = iArr;
+        this.b = i;
+    }
 
-    public jo7(swe sweVar, bxe bxeVar, axe axeVar) {
-        boolean z;
-        j1f j1fVar;
-        this.a = sweVar;
-        this.b = bxeVar;
-        this.c = axeVar;
-        int i = sweVar.b;
-        dt4 dt4Var = sweVar.g;
-        if (i == 2) {
-            z = true;
+    public final int a(fdf fdfVar) {
+        char c;
+        byte b = fdfVar.a;
+        if (b <= 9) {
+            c = 0;
+        } else if (b <= 26) {
+            c = 1;
         } else {
-            z = false;
+            c = 2;
         }
-        this.e = z;
-        this.f = Objects.equals(dt4Var.t, "application/x-itut-t35");
-        if ("audio/true-hd".equals(dt4Var.t)) {
-            j1fVar = new j1f();
-        } else {
-            j1fVar = null;
-        }
-        this.d = j1fVar;
+        return this.a[c];
     }
 }

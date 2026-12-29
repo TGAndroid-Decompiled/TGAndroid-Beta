@@ -1,17 +1,46 @@
 package defpackage;
-public final class m9h implements mz7 {
-    public static final m9h a = new Object();
+public final class m9h extends s9h {
+    public final transient int r;
+    public final transient int s;
+    public final s9h w;
 
-    static {
-        fhg.l(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, new ilg(1)), 2)), 3)));
+    public m9h(s9h s9hVar, int i, int i2) {
+        super((byte) 5);
+        this.w = s9hVar;
+        this.r = i;
+        this.s = i2;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Object get(int i) {
+        f9i.a(i, this.s);
+        return this.w.get(i + this.r);
+    }
+
+    @Override
+    public final int q() {
+        return this.w.s() + this.r + this.s;
+    }
+
+    @Override
+    public final int s() {
+        return this.w.s() + this.r;
+    }
+
+    @Override
+    public final int size() {
+        return this.s;
+    }
+
+    @Override
+    public final Object[] x() {
+        return this.w.x();
+    }
+
+    @Override
+    public final s9h subList(int i, int i2) {
+        f9i.c(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

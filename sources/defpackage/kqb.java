@@ -1,14 +1,32 @@
 package defpackage;
 
-import org.telegram.tgnet.OutputSerializedData;
-public final class kqb extends iqb {
-    @Override
-    public final String getName() {
-        return "botAppNotModified";
+import org.webrtc.SurfaceTextureHelper;
+public final class kqb implements Runnable {
+    public final byte a;
+    public final SurfaceTextureHelper b;
+
+    public kqb(SurfaceTextureHelper surfaceTextureHelper, byte b) {
+        this.a = b;
+        this.b = surfaceTextureHelper;
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1571189943);
+    public final void run() {
+        byte b = this.a;
+        SurfaceTextureHelper surfaceTextureHelper = this.b;
+        switch (b) {
+            case 0:
+                surfaceTextureHelper.lambda$stopListening$1();
+                return;
+            case 1:
+                surfaceTextureHelper.lambda$dispose$6();
+                return;
+            case 2:
+                surfaceTextureHelper.lambda$returnTextureFrame$5();
+                return;
+            default:
+                surfaceTextureHelper.lambda$forceFrame$3();
+                return;
+        }
     }
 }

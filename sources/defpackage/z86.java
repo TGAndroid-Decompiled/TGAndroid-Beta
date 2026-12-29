@@ -1,99 +1,92 @@
 package defpackage;
 
-import android.view.View;
-import android.view.Window;
-import java.lang.ref.WeakReference;
+import android.window.BackEvent;
+import android.window.OnBackAnimationCallback;
+import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.LaunchActivity;
-public final class z86 {
-    public final byte a = 0;
+public final class z86 implements OnBackAnimationCallback {
     public boolean b;
-    public boolean c;
-    public final Object d;
+    public boolean e;
+    public final LaunchActivity f;
+    public final cp a = new cp((int[]) null);
+    public boolean c = false;
+    public boolean d = false;
 
-    public z86(LaunchActivity launchActivity, boolean z) {
-        this.d = new WeakReference(launchActivity);
+    public z86(LaunchActivity launchActivity) {
+        this.f = launchActivity;
     }
 
-    public final void a() {
-        switch (this.a) {
-            case 0:
-                b(false);
-                this.c = true;
-                return;
-            default:
-                b(false);
-                this.c = true;
-                return;
+    public final void onBackCancelled() {
+        ActionBarLayout actionBarLayout;
+        this.c = false;
+        this.d = false;
+        if (this.b) {
+            this.a.e();
+            this.b = false;
+        }
+        if (!nm.S1() && (actionBarLayout = this.f.s0) != null && actionBarLayout.m1) {
+            actionBarLayout.m1 = false;
+            actionBarLayout.d(true);
         }
     }
 
-    public final void b(boolean z) {
-        int i;
-        byte b = this.a;
-        int i2 = 8;
-        Object obj = this.d;
-        int i3 = 1;
-        boolean z2 = true;
-        switch (b) {
-            case 0:
-                if (this.b != z && !this.c) {
-                    this.b = z;
-                    LaunchActivity launchActivity = (LaunchActivity) ((WeakReference) obj).get();
-                    if (launchActivity != null) {
-                        String str = LaunchActivity.I1;
-                        int i4 = launchActivity.H1;
-                        if (!z) {
-                            i3 = -1;
-                        }
-                        int i5 = i4 + i3;
-                        launchActivity.H1 = i5;
-                        sx5 sx5Var = launchActivity.y0;
-                        if (sx5Var != null) {
-                            if (i5 <= 0) {
-                                i2 = 0;
-                            }
-                            sx5Var.setVisibility(i2);
-                        }
-                        launchActivity.getWindow();
-                        return;
-                    }
+    public final void onBackInvoked() {
+        this.d = true;
+        if (this.b) {
+            this.a.e();
+            this.b = false;
+        }
+        boolean S1 = nm.S1();
+        LaunchActivity launchActivity = this.f;
+        if (S1) {
+            launchActivity.onBackPressed();
+        } else if (!launchActivity.e0(true)) {
+        } else {
+            ActionBarLayout actionBarLayout = launchActivity.s0;
+            if (actionBarLayout != null) {
+                if (!actionBarLayout.m1) {
+                    actionBarLayout.F();
                     return;
                 }
+                actionBarLayout.m1 = false;
+                actionBarLayout.d(false);
                 return;
-            default:
-                if (this.b != z && !this.c) {
-                    this.b = z;
-                    q8f q8fVar = (q8f) obj;
-                    if (z) {
-                        i = q8fVar.b + 1;
-                        q8fVar.b = i;
-                    } else {
-                        i = q8fVar.b - 1;
-                        q8fVar.b = i;
-                    }
-                    if (i <= 0) {
-                        z2 = false;
-                    }
-                    if (q8fVar.a != z2) {
-                        q8fVar.a = z2;
-                        Window window = (Window) ((WeakReference) ((fqf) q8fVar.c).b).get();
-                        if (window != null) {
-                            View decorView = window.getDecorView();
-                            if (!z2) {
-                                i2 = 0;
-                            }
-                            decorView.setVisibility(i2);
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
+            }
+            launchActivity.onBackPressed();
         }
     }
 
-    public z86(q8f q8fVar) {
-        this.d = q8fVar;
+    public final void onBackProgressed(BackEvent backEvent) {
+        ActionBarLayout actionBarLayout;
+        ActionBarLayout actionBarLayout2;
+        if (!this.c || !this.d) {
+            float progress = backEvent.getProgress();
+            boolean z = this.e;
+            LaunchActivity launchActivity = this.f;
+            boolean z2 = false;
+            if (!z && progress > 0.015f) {
+                this.e = true;
+                if (!nm.S1() && launchActivity.e0(false) && (actionBarLayout2 = launchActivity.s0) != null && actionBarLayout2.G(backEvent.getTouchX(), backEvent.getTouchY()) && !this.b) {
+                    this.a.d();
+                    this.b = true;
+                }
+            }
+            float max = Math.max(0.0f, progress - 0.015f) / 0.985f;
+            if (!nm.S1() && (actionBarLayout = launchActivity.s0) != null && actionBarLayout.m1) {
+                float interpolation = i63.l.getInterpolation(max) * nm.M(56.0f);
+                if (max > 0.0f) {
+                    z2 = true;
+                }
+                actionBarLayout.o1 = z2;
+                actionBarLayout.s.setTranslationX(interpolation);
+                actionBarLayout.setInnerTranslationX(interpolation);
+            }
+        }
+    }
+
+    public final void onBackStarted(BackEvent backEvent) {
+        this.c = true;
+        this.d = false;
+        this.e = false;
     }
 }

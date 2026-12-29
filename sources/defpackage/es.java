@@ -17,24 +17,24 @@ import android.view.textclassifier.TextClassifier;
 import android.widget.TextView;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Future;
-public class es extends TextView implements foe {
-    public final sz4 a;
+public class es extends TextView implements gre {
+    public final tz4 a;
     public final bs b;
     public final tr c;
     public uq d;
     public boolean e;
-    public pp6 f;
+    public kq6 f;
     public Future h;
 
     public es(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
-        doe.a(context);
+        ere.a(context);
         this.e = false;
         this.f = null;
-        dme.a(getContext(), this);
-        sz4 sz4Var = new sz4(this);
-        this.a = sz4Var;
-        sz4Var.h(attributeSet, i);
+        bpe.a(getContext(), this);
+        tz4 tz4Var = new tz4(this);
+        this.a = tz4Var;
+        tz4Var.h(attributeSet, i);
         bs bsVar = new bs(this);
         this.b = bsVar;
         bsVar.f(attributeSet, i);
@@ -58,9 +58,9 @@ public class es extends TextView implements foe {
     @Override
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        sz4 sz4Var = this.a;
-        if (sz4Var != null) {
-            sz4Var.b();
+        tz4 tz4Var = this.a;
+        if (tz4Var != null) {
+            tz4Var.b();
         }
         bs bsVar = this.b;
         if (bsVar != null) {
@@ -70,7 +70,7 @@ public class es extends TextView implements foe {
 
     @Override
     public int getAutoSizeMaxTextSize() {
-        if (dgf.b) {
+        if (akf.b) {
             return super.getAutoSizeMaxTextSize();
         }
         bs bsVar = this.b;
@@ -82,7 +82,7 @@ public class es extends TextView implements foe {
 
     @Override
     public int getAutoSizeMinTextSize() {
-        if (dgf.b) {
+        if (akf.b) {
             return super.getAutoSizeMinTextSize();
         }
         bs bsVar = this.b;
@@ -94,7 +94,7 @@ public class es extends TextView implements foe {
 
     @Override
     public int getAutoSizeStepGranularity() {
-        if (dgf.b) {
+        if (akf.b) {
             return super.getAutoSizeStepGranularity();
         }
         bs bsVar = this.b;
@@ -106,7 +106,7 @@ public class es extends TextView implements foe {
 
     @Override
     public int[] getAutoSizeTextAvailableSizes() {
-        if (dgf.b) {
+        if (akf.b) {
             return super.getAutoSizeTextAvailableSizes();
         }
         bs bsVar = this.b;
@@ -118,7 +118,7 @@ public class es extends TextView implements foe {
 
     @Override
     public int getAutoSizeTextType() {
-        if (dgf.b) {
+        if (akf.b) {
             if (super.getAutoSizeTextType() == 1) {
                 return 1;
             }
@@ -133,7 +133,7 @@ public class es extends TextView implements foe {
 
     @Override
     public ActionMode.Callback getCustomSelectionActionModeCallback() {
-        return f0i.d(super.getCustomSelectionActionModeCallback());
+        return w3i.d(super.getCustomSelectionActionModeCallback());
     }
 
     @Override
@@ -147,36 +147,36 @@ public class es extends TextView implements foe {
     }
 
     public cs getSuperCaller() {
-        pp6 pp6Var = this.f;
-        if (pp6Var == null) {
+        kq6 kq6Var = this.f;
+        if (kq6Var == null) {
             int i = Build.VERSION.SDK_INT;
             if (i >= 28) {
                 ds dsVar = new ds(this);
                 this.f = dsVar;
                 return dsVar;
             } else if (i >= 26) {
-                pp6 pp6Var2 = new pp6(this, (byte) 4);
-                this.f = pp6Var2;
-                return pp6Var2;
+                kq6 kq6Var2 = new kq6(this, (byte) 4);
+                this.f = kq6Var2;
+                return kq6Var2;
             } else {
-                return pp6Var;
+                return kq6Var;
             }
         }
-        return pp6Var;
+        return kq6Var;
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        sz4 sz4Var = this.a;
-        if (sz4Var != null) {
-            return sz4Var.f();
+        tz4 tz4Var = this.a;
+        if (tz4Var != null) {
+            return tz4Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        sz4 sz4Var = this.a;
-        if (sz4Var != null) {
-            return sz4Var.g();
+        tz4 tz4Var = this.a;
+        if (tz4Var != null) {
+            return tz4Var.g();
         }
         return null;
     }
@@ -199,7 +199,7 @@ public class es extends TextView implements foe {
                     if (Build.VERSION.SDK_INT >= 29) {
                         throw null;
                     }
-                    f0i.a(this);
+                    w3i.a(this);
                     throw null;
                 }
                 throw new ClassCastException();
@@ -222,8 +222,8 @@ public class es extends TextView implements foe {
         return super.getTextClassifier();
     }
 
-    public as8 getTextMetricsParamsCompat() {
-        return f0i.a(this);
+    public st8 getTextMetricsParamsCompat() {
+        return w3i.a(this);
     }
 
     @Override
@@ -231,7 +231,7 @@ public class es extends TextView implements foe {
         InputConnection onCreateInputConnection = super.onCreateInputConnection(editorInfo);
         this.b.getClass();
         bs.h(editorInfo, onCreateInputConnection, this);
-        cpg.a(editorInfo, onCreateInputConnection, this);
+        vsg.a(editorInfo, onCreateInputConnection, this);
         return onCreateInputConnection;
     }
 
@@ -239,7 +239,7 @@ public class es extends TextView implements foe {
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
         bs bsVar = this.b;
-        if (bsVar != null && !dgf.b) {
+        if (bsVar != null && !akf.b) {
             bsVar.i.a();
         }
     }
@@ -254,7 +254,7 @@ public class es extends TextView implements foe {
                     if (Build.VERSION.SDK_INT >= 29) {
                         throw null;
                     }
-                    f0i.a(this);
+                    w3i.a(this);
                     throw null;
                 }
                 throw new ClassCastException();
@@ -270,7 +270,7 @@ public class es extends TextView implements foe {
         bs bsVar = this.b;
         if (bsVar != null) {
             ls lsVar = bsVar.i;
-            if (!dgf.b && lsVar.f()) {
+            if (!akf.b && lsVar.f()) {
                 lsVar.a();
             }
         }
@@ -284,7 +284,7 @@ public class es extends TextView implements foe {
 
     @Override
     public final void setAutoSizeTextTypeUniformWithConfiguration(int i, int i2, int i3, int i4) {
-        if (dgf.b) {
+        if (akf.b) {
             super.setAutoSizeTextTypeUniformWithConfiguration(i, i2, i3, i4);
             return;
         }
@@ -296,7 +296,7 @@ public class es extends TextView implements foe {
 
     @Override
     public final void setAutoSizeTextTypeUniformWithPresetSizes(int[] iArr, int i) {
-        if (dgf.b) {
+        if (akf.b) {
             super.setAutoSizeTextTypeUniformWithPresetSizes(iArr, i);
             return;
         }
@@ -308,7 +308,7 @@ public class es extends TextView implements foe {
 
     @Override
     public void setAutoSizeTextTypeWithDefaults(int i) {
-        if (dgf.b) {
+        if (akf.b) {
             super.setAutoSizeTextTypeWithDefaults(i);
             return;
         }
@@ -321,18 +321,18 @@ public class es extends TextView implements foe {
     @Override
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        sz4 sz4Var = this.a;
-        if (sz4Var != null) {
-            sz4Var.i();
+        tz4 tz4Var = this.a;
+        if (tz4Var != null) {
+            tz4Var.i();
         }
     }
 
     @Override
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        sz4 sz4Var = this.a;
-        if (sz4Var != null) {
-            sz4Var.j(i);
+        tz4 tz4Var = this.a;
+        if (tz4Var != null) {
+            tz4Var.j(i);
         }
     }
 
@@ -362,22 +362,22 @@ public class es extends TextView implements foe {
         Context context = getContext();
         Drawable drawable4 = null;
         if (i != 0) {
-            drawable = ypg.a(context, i);
+            drawable = wsg.a(context, i);
         } else {
             drawable = null;
         }
         if (i2 != 0) {
-            drawable2 = ypg.a(context, i2);
+            drawable2 = wsg.a(context, i2);
         } else {
             drawable2 = null;
         }
         if (i3 != 0) {
-            drawable3 = ypg.a(context, i3);
+            drawable3 = wsg.a(context, i3);
         } else {
             drawable3 = null;
         }
         if (i4 != 0) {
-            drawable4 = ypg.a(context, i4);
+            drawable4 = wsg.a(context, i4);
         }
         setCompoundDrawablesRelativeWithIntrinsicBounds(drawable, drawable2, drawable3, drawable4);
         bs bsVar = this.b;
@@ -394,22 +394,22 @@ public class es extends TextView implements foe {
         Context context = getContext();
         Drawable drawable4 = null;
         if (i != 0) {
-            drawable = ypg.a(context, i);
+            drawable = wsg.a(context, i);
         } else {
             drawable = null;
         }
         if (i2 != 0) {
-            drawable2 = ypg.a(context, i2);
+            drawable2 = wsg.a(context, i2);
         } else {
             drawable2 = null;
         }
         if (i3 != 0) {
-            drawable3 = ypg.a(context, i3);
+            drawable3 = wsg.a(context, i3);
         } else {
             drawable3 = null;
         }
         if (i4 != 0) {
-            drawable4 = ypg.a(context, i4);
+            drawable4 = wsg.a(context, i4);
         }
         setCompoundDrawablesWithIntrinsicBounds(drawable, drawable2, drawable3, drawable4);
         bs bsVar = this.b;
@@ -420,7 +420,7 @@ public class es extends TextView implements foe {
 
     @Override
     public void setCustomSelectionActionModeCallback(ActionMode.Callback callback) {
-        super.setCustomSelectionActionModeCallback(f0i.e(callback, this));
+        super.setCustomSelectionActionModeCallback(w3i.e(callback, this));
     }
 
     public void setEmojiCompatEnabled(boolean z) {
@@ -429,7 +429,7 @@ public class es extends TextView implements foe {
 
     @Override
     public void setFilters(InputFilter[] inputFilterArr) {
-        super.setFilters(((djh) getEmojiTextViewHelper().b.b).a(inputFilterArr));
+        super.setFilters(((rmh) getEmojiTextViewHelper().b.b).a(inputFilterArr));
     }
 
     @Override
@@ -437,7 +437,7 @@ public class es extends TextView implements foe {
         if (Build.VERSION.SDK_INT >= 28) {
             getSuperCaller().d(i);
         } else {
-            f0i.b(this, i);
+            w3i.b(this, i);
         }
     }
 
@@ -446,7 +446,7 @@ public class es extends TextView implements foe {
         if (Build.VERSION.SDK_INT >= 28) {
             getSuperCaller().b(i);
         } else {
-            f0i.c(this, i);
+            w3i.c(this, i);
         }
     }
 
@@ -460,28 +460,28 @@ public class es extends TextView implements foe {
             }
             return;
         }
-        q78.d();
+        s98.d();
     }
 
-    public void setPrecomputedText(bs8 bs8Var) {
+    public void setPrecomputedText(tt8 tt8Var) {
         if (Build.VERSION.SDK_INT >= 29) {
             throw null;
         }
-        f0i.a(this);
+        w3i.a(this);
         throw null;
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        sz4 sz4Var = this.a;
-        if (sz4Var != null) {
-            sz4Var.p(colorStateList);
+        tz4 tz4Var = this.a;
+        if (tz4Var != null) {
+            tz4Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        sz4 sz4Var = this.a;
-        if (sz4Var != null) {
-            sz4Var.q(mode);
+        tz4 tz4Var = this.a;
+        if (tz4Var != null) {
+            tz4Var.q(mode);
         }
     }
 
@@ -518,16 +518,16 @@ public class es extends TextView implements foe {
         }
     }
 
-    public void setTextFuture(Future<bs8> future) {
+    public void setTextFuture(Future<tt8> future) {
         this.h = future;
         if (future != null) {
             requestLayout();
         }
     }
 
-    public void setTextMetricsParamsCompat(as8 as8Var) {
+    public void setTextMetricsParamsCompat(st8 st8Var) {
         TextDirectionHeuristic textDirectionHeuristic;
-        TextDirectionHeuristic textDirectionHeuristic2 = as8Var.b;
+        TextDirectionHeuristic textDirectionHeuristic2 = st8Var.b;
         TextDirectionHeuristic textDirectionHeuristic3 = TextDirectionHeuristics.FIRSTSTRONG_RTL;
         int i = 1;
         if (textDirectionHeuristic2 != textDirectionHeuristic3 && textDirectionHeuristic2 != (textDirectionHeuristic = TextDirectionHeuristics.FIRSTSTRONG_LTR)) {
@@ -546,14 +546,14 @@ public class es extends TextView implements foe {
             }
         }
         setTextDirection(i);
-        getPaint().set(as8Var.a);
-        setBreakStrategy(as8Var.c);
-        setHyphenationFrequency(as8Var.d);
+        getPaint().set(st8Var.a);
+        setBreakStrategy(st8Var.c);
+        setHyphenationFrequency(st8Var.d);
     }
 
     @Override
     public final void setTextSize(int i, float f) {
-        boolean z = dgf.b;
+        boolean z = akf.b;
         if (z) {
             super.setTextSize(i, f);
             return;
@@ -575,11 +575,11 @@ public class es extends TextView implements foe {
         }
         if (typeface != null && i > 0) {
             Context context = getContext();
-            b1i b1iVar = t2f.a;
+            t4i t4iVar = l6f.a;
             if (context != null) {
                 typeface2 = Typeface.create(typeface, i);
             } else {
-                ji6.l("Context cannot be null");
+                ej6.j("Context cannot be null");
                 return;
             }
         } else {

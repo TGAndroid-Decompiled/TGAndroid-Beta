@@ -2,35 +2,42 @@ package defpackage;
 
 import android.graphics.Typeface;
 import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
-public final class dm2 extends MetricAffectingSpan {
-    public static final Typeface[] c;
-    public final int a;
-    public final int b;
+import android.text.style.CharacterStyle;
+public final class dm2 extends CharacterStyle {
+    public final String a;
+    public final String b;
+    public final float c;
+    public final boolean d;
 
-    static {
-        Typeface typeface = Typeface.MONOSPACE;
-        c = new Typeface[]{typeface, Typeface.create(typeface, 1), Typeface.create(typeface, 2), Typeface.create(typeface, 3)};
-    }
-
-    public dm2(int i) {
-        int i2;
-        this.b = i;
-        if ((i & 256) != 0) {
-            i2 = 1;
+    public dm2(String str, String str2, boolean z) {
+        int length;
+        int i;
+        this.d = z;
+        this.a = str;
+        this.b = str2;
+        if (str2 == null) {
+            length = 0;
         } else {
-            i2 = 0;
+            length = str2.length();
         }
-        this.a = i2 | ((i & 512) != 0 ? 2 : 0);
+        ex8 ex8Var = gm2.a;
+        if (length > 120) {
+            i = 5;
+        } else if (length > 50) {
+            i = 3;
+        } else {
+            i = 2;
+        }
+        this.c = i;
     }
 
     @Override
     public final void updateDrawState(TextPaint textPaint) {
-        updateMeasureState(textPaint);
-    }
-
-    @Override
-    public final void updateMeasureState(TextPaint textPaint) {
-        textPaint.setTypeface(c[this.a]);
+        if (this.d) {
+            textPaint.setTextSize(nm.M(apa.S0 - this.c));
+        }
+        textPaint.setColor(yle.v0(null, yle.Pc, false));
+        textPaint.setTypeface(Typeface.MONOSPACE);
+        textPaint.setUnderlineText(false);
     }
 }

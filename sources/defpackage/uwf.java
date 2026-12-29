@@ -1,30 +1,43 @@
 package defpackage;
-public final class uwf extends pp {
-    public final byte e;
+public final class uwf implements Runnable {
+    public final byte a = 0;
+    public final wwf b;
+    public final vwf c;
+    public final kwf d;
 
-    public uwf(String str, String str2, byte b) {
-        super(str, str2, (byte) 2);
-        this.e = b;
+    public uwf(wwf wwfVar, kwf kwfVar, vwf vwfVar) {
+        this.b = wwfVar;
+        this.d = kwfVar;
+        this.c = vwfVar;
     }
 
     @Override
-    public final boolean b() {
-        switch (this.e) {
+    public final void run() {
+        byte b = this.a;
+        kwf kwfVar = this.d;
+        vwf vwfVar = this.c;
+        wwf wwfVar = this.b;
+        switch (b) {
             case 0:
-                if (!super.b() || !vwf.a("MULTI_PROCESS")) {
-                    return false;
+                if (kwfVar != null) {
+                    wwfVar.a(vwfVar, kwfVar);
+                    return;
+                } else if (vwfVar.e != null) {
+                    wwfVar.c(vwfVar);
+                    return;
+                } else {
+                    wwfVar.e(vwfVar);
+                    return;
                 }
-                boolean z = swf.a;
-                if (vwf.b.b()) {
-                    return wwf.a.getStatics().isMultiProcessEnabled();
-                }
-                qwf.c("This method is not supported by the current version of the framework and the current WebView APK");
-                return false;
             default:
-                if (!vwf.a("MULTI_PROFILE")) {
-                    return false;
-                }
-                return super.b();
+                wwfVar.a(vwfVar, kwfVar);
+                return;
         }
+    }
+
+    public uwf(wwf wwfVar, vwf vwfVar, kwf kwfVar) {
+        this.b = wwfVar;
+        this.c = vwfVar;
+        this.d = kwfVar;
     }
 }

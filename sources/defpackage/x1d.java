@@ -2,38 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public class x1d extends s1d {
-    public static final int constructor = -528465642;
+public final class x1d extends rvc {
+    public long query_id;
 
     @Override
-    public String getName() {
-        return "wallPaperNoFile";
+    public final String getName() {
+        return "updateWebViewResultSent";
     }
 
     @Override
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.id = inputSerializedData.readInt64(z);
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.isDefault = TLObject.hasFlag(readInt32, 2);
-        this.dark = TLObject.hasFlag(this.flags, 16);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.settings = t1d.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.query_id = inputSerializedData.readInt64(z);
     }
 
     @Override
-    public void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-528465642);
-        outputSerializedData.writeInt64(this.id);
-        int flag = TLObject.setFlag(this.flags, 2, this.isDefault);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 16, this.dark);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.settings.serializeToStream(outputSerializedData);
-        }
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(361936797);
+        outputSerializedData.writeInt64(this.query_id);
     }
 }

@@ -1,484 +1,70 @@
 package defpackage;
 
-import android.graphics.Matrix;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
 import android.graphics.Paint;
 import android.graphics.Path;
-import android.graphics.RectF;
-import android.os.Handler;
-import android.os.Looper;
-import android.os.SystemClock;
-import android.view.MotionEvent;
-import org.telegram.utils.twidget.p;
-import org.telegram.utils.twidget.z;
-public final class qyf {
-    public boolean A;
-    public boolean B;
-    public boolean C;
-    public boolean D;
-    public boolean E;
-    public boolean F;
-    public boolean G;
-    public byte H;
-    public int I;
-    public float J;
-    public float K;
-    public int L;
-    public long M;
-    public float N;
-    public float O;
-    public float P;
-    public float Q;
-    public int R;
-    public final pyf a;
-    public final float b;
-    public final Handler c = new Handler(Looper.getMainLooper());
-    public final Paint d;
-    public final Matrix e;
-    public final float[] f;
-    public final float[] g;
-    private final Path h;
-    public final RectF i;
-    public final float[] j;
-    public final oyf k;
-    public final oyf l;
-    public final p m;
-    public final oyf n;
-    public uyf o;
-    public lyf p;
-    public boolean q;
-    public boolean r;
-    public long s;
-    public long t;
-    public float u;
-    public float v;
-    public boolean w;
-    public boolean x;
-    public boolean y;
-    public boolean z;
+import android.graphics.drawable.Drawable;
+public abstract class qyf extends Drawable {
+    private final Path a = new Path();
+    public final Paint b;
+    public final sn c;
 
-    public qyf(pyf pyfVar, float f) {
+    public qyf() {
         Paint paint = new Paint(1);
-        this.d = paint;
-        this.e = new Matrix();
-        this.f = new float[9];
-        this.g = new float[7];
-        this.h = new Path();
-        this.i = new RectF();
-        this.j = new float[8];
-        this.k = new Runnable(this) {
-            public final qyf b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void run() {
-                lyf lyfVar;
-                byte b = r2;
-                qyf qyfVar = this.b;
-                switch (b) {
-                    case 0:
-                        qyfVar.l(false, false, false);
-                        return;
-                    case 1:
-                        if (qyfVar.w && qyfVar.x) {
-                            qyfVar.a(qyfVar.m.f(SystemClock.uptimeMillis()));
-                            qyfVar.p();
-                            return;
-                        }
-                        return;
-                    default:
-                        if (qyfVar.o != null && (lyfVar = qyfVar.p) != null) {
-                            uyf d = lyfVar.d();
-                            uyf uyfVar = qyfVar.o;
-                            if (d == uyfVar) {
-                                uyfVar.a.f();
-                                qyfVar.a.d();
-                                return;
-                            }
-                            return;
-                        }
-                        return;
-                }
-            }
-        };
-        this.l = new Runnable(this) {
-            public final qyf b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void run() {
-                lyf lyfVar;
-                byte b = r2;
-                qyf qyfVar = this.b;
-                switch (b) {
-                    case 0:
-                        qyfVar.l(false, false, false);
-                        return;
-                    case 1:
-                        if (qyfVar.w && qyfVar.x) {
-                            qyfVar.a(qyfVar.m.f(SystemClock.uptimeMillis()));
-                            qyfVar.p();
-                            return;
-                        }
-                        return;
-                    default:
-                        if (qyfVar.o != null && (lyfVar = qyfVar.p) != null) {
-                            uyf d = lyfVar.d();
-                            uyf uyfVar = qyfVar.o;
-                            if (d == uyfVar) {
-                                uyfVar.a.f();
-                                qyfVar.a.d();
-                                return;
-                            }
-                            return;
-                        }
-                        return;
-                }
-            }
-        };
-        this.m = new Object();
-        this.n = new Runnable(this) {
-            public final qyf b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void run() {
-                lyf lyfVar;
-                byte b = r2;
-                qyf qyfVar = this.b;
-                switch (b) {
-                    case 0:
-                        qyfVar.l(false, false, false);
-                        return;
-                    case 1:
-                        if (qyfVar.w && qyfVar.x) {
-                            qyfVar.a(qyfVar.m.f(SystemClock.uptimeMillis()));
-                            qyfVar.p();
-                            return;
-                        }
-                        return;
-                    default:
-                        if (qyfVar.o != null && (lyfVar = qyfVar.p) != null) {
-                            uyf d = lyfVar.d();
-                            uyf uyfVar = qyfVar.o;
-                            if (d == uyfVar) {
-                                uyfVar.a.f();
-                                qyfVar.a.d();
-                                return;
-                            }
-                            return;
-                        }
-                        return;
-                }
-            }
-        };
-        this.L = -1;
-        this.a = pyfVar;
-        this.b = f;
-        paint.setTextSize(f * 14.0f);
-        paint.setColor(-8355712);
+        this.b = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        this.c = new sn(new wvf(this, (byte) 5), 350L, i63.h, 0);
     }
 
-    public static int k(MotionEvent motionEvent) {
-        int i;
-        int i2;
-        int i3;
-        int metaState = motionEvent.getMetaState();
-        int i4 = 0;
-        if ((metaState & 2) != 0) {
-            i = 1;
-        } else {
-            i = 0;
-        }
-        if ((metaState & 4096) != 0) {
-            i2 = 2;
-        } else {
-            i2 = 0;
-        }
-        int i5 = i | i2;
-        if ((65536 & metaState) != 0) {
-            i3 = 4;
-        } else {
-            i3 = 0;
-        }
-        int i6 = i5 | i3;
-        if ((metaState & 1) != 0) {
-            i4 = 8;
-        }
-        return i6 | i4;
+    @Override
+    public final void draw(Canvas canvas) {
+        float e = this.c.e(true);
+        float centerX = getBounds().centerX();
+        float centerY = getBounds().centerY();
+        float width = getBounds().width();
+        float f = 0.57f * width;
+        this.a.rewind();
+        float f2 = f / 2.0f;
+        this.a.moveTo(centerX - nm.V1(f2, (-f) / 2.0f, e), centerY);
+        float f3 = f2 + centerX;
+        this.a.lineTo(f3, centerY);
+        float f4 = f3 - (0.27f * width);
+        float f5 = (0.54f * width) / 2.0f;
+        this.a.moveTo(f4, centerY - f5);
+        this.a.lineTo(f3, centerY);
+        this.a.lineTo(f4, f5 + centerY);
+        canvas.save();
+        Paint paint = this.b;
+        paint.setStrokeWidth(nm.M(2.0f));
+        canvas.translate(0.0f, (-width) * 0.1f * e);
+        canvas.rotate(e * 90.0f, centerX, centerY);
+        canvas.drawPath(this.a, paint);
+        canvas.restore();
     }
 
-    public final void a(int i) {
-        if (i != -1) {
-            this.L = i;
-            if ((i & 32) != 0 && !this.A) {
-                this.A = true;
-                lyf lyfVar = this.p;
-                float f = this.P;
-                float f2 = this.Q;
-                boolean z = this.E;
-                int i2 = this.I;
-                byte b = this.H;
-                z zVar = lyfVar.e;
-                if (zVar != null) {
-                    zVar.i(3, f, f2, 0, true, z, i2, b);
-                }
-            }
-            int i3 = i & 3;
-            pyf pyfVar = this.a;
-            if (i3 == 2) {
-                h();
-                if (((i >> 6) & 7) == 1 && !this.D) {
-                    this.D = true;
-                    pyfVar.c();
-                }
-            } else if (i3 == 1 && o() && !this.C) {
-                if (this.B) {
-                    pyfVar.b(true);
-                } else {
-                    i();
-                }
-            }
-        }
+    @Override
+    public final int getIntrinsicHeight() {
+        return nm.M(24.0f);
     }
 
-    public final void b(lyf lyfVar) {
-        if (this.p != lyfVar) {
-            r();
-            this.p = lyfVar;
-            if (lyfVar == null) {
-                return;
-            }
-            lyfVar.g = this;
-            lyfVar.l(this.q);
-        }
+    @Override
+    public final int getIntrinsicWidth() {
+        return nm.M(24.0f);
     }
 
-    public final boolean c(android.graphics.Canvas r26, int r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qyf.c(android.graphics.Canvas, int):boolean");
+    @Override
+    public final int getOpacity() {
+        return -2;
     }
 
-    public final void d() {
-        if (!this.F) {
-            return;
-        }
-        this.F = false;
-        lyf lyfVar = this.p;
-        if (lyfVar != null && !this.r) {
-            float f = this.J;
-            float f2 = this.K;
-            z zVar = lyfVar.e;
-            if (zVar != null) {
-                long j = zVar.v;
-                if (!zVar.A && j != 0) {
-                    zVar.c.e(j, 1, f, f2, 0);
-                }
-            }
-        }
-        this.a.setCursor("auto");
+    @Override
+    public final void setAlpha(int i) {
     }
 
-    public final void e() {
-        oyf oyfVar = this.k;
-        Handler handler = this.c;
-        handler.removeCallbacks(oyfVar);
-        handler.removeCallbacks(this.l);
-        this.w = false;
-        this.x = false;
-    }
-
-    public final void f() {
-        lyf lyfVar;
-        if (this.G) {
-            this.G = false;
-            this.A = true;
-        }
-        if (this.w && !this.A && (lyfVar = this.p) != null) {
-            this.A = true;
-            float f = this.P;
-            float f2 = this.Q;
-            boolean z = this.E;
-            int i = this.I;
-            byte b = this.H;
-            z zVar = lyfVar.e;
-            if (zVar != null) {
-                zVar.i(3, f, f2, 0, true, z, i, b);
-            }
-        }
-    }
-
-    public final void g() {
-        if (this.G) {
-            this.G = false;
-            lyf lyfVar = this.p;
-            if (lyfVar != null) {
-                float f = this.N;
-                float f2 = this.O;
-                boolean z = this.E;
-                int i = this.I;
-                byte b = this.H;
-                z zVar = lyfVar.e;
-                if (zVar != null) {
-                    zVar.i(0, f, f2, 0, true, z, i, b);
-                }
-            }
-        }
-    }
-
-    public final void h() {
-        if (!this.C) {
-            this.C = true;
-            if (this.B) {
-                this.a.b(false);
-            }
-        }
-    }
-
-    public final void i() {
-        if (!this.B && !this.C) {
-            this.B = true;
-            this.a.b(true);
-        }
-    }
-
-    public final float j(float f) {
-        int i;
-        if (ki6.a0 && (i = this.R) > 0) {
-            return (i / this.b) - f;
-        }
-        return f;
-    }
-
-    public final void l(boolean z, boolean z2, boolean z3) {
-        boolean z4;
-        boolean z5;
-        if (this.w && !this.x) {
-            this.c.removeCallbacks(this.k);
-            this.x = true;
-            int b = this.m.b(this.M, j(this.N), this.O, z, z2, z3, this.E, this.H);
-            boolean z6 = false;
-            if ((b & 2048) != 0) {
-                z4 = true;
-            } else {
-                z4 = false;
-            }
-            if (z && !z4) {
-                z5 = true;
-            } else {
-                z5 = false;
-            }
-            this.y = z5;
-            if (z3 && !z4) {
-                z6 = true;
-            }
-            this.z = z6;
-            a(b);
-            if (this.P != this.N || this.Q != this.O) {
-                a(this.m.d(SystemClock.uptimeMillis(), j(this.P), this.Q));
-            }
-            if (!this.y && !this.z && !this.E) {
-                h();
-            } else {
-                i();
-                if ((this.y || this.E) && !this.C) {
-                    this.a.b(true);
-                }
-            }
-            p();
-        }
-    }
-
-    public final void m(MotionEvent motionEvent, boolean z) {
-        lyf lyfVar;
-        z zVar;
-        float f = this.b;
-        int actionMasked = motionEvent.getActionMasked();
-        if (z && actionMasked != 10 && (lyfVar = this.p) != null && !this.r && (zVar = lyfVar.e) != null && zVar.I) {
-            this.F = true;
-            this.J = motionEvent.getX() / f;
-            float y = motionEvent.getY() / f;
-            this.K = y;
-            lyf lyfVar2 = this.p;
-            float f2 = this.J;
-            int k = k(motionEvent);
-            z zVar2 = lyfVar2.e;
-            if (zVar2 != null) {
-                long j = zVar2.v;
-                if (!zVar2.A && j != 0) {
-                    zVar2.c.e(j, 0, f2, y, k);
-                    return;
-                }
-                return;
-            }
-            return;
-        }
-        d();
-    }
-
-    public final boolean n(android.view.MotionEvent r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qyf.n(android.view.MotionEvent):boolean");
-    }
-
-    public final boolean o() {
-        int i = this.L;
-        int i2 = (i >> 2) & 7;
-        if ((i & 3) == 1) {
-            if (i2 == 4 || i2 == 5 || i2 == 3) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final void p() {
-        Handler handler = this.c;
-        oyf oyfVar = this.l;
-        handler.removeCallbacks(oyfVar);
-        double c = this.m.c();
-        if (this.w && c >= 0.0d) {
-            handler.postDelayed(oyfVar, Math.max(0L, ((long) Math.ceil(c)) - SystemClock.uptimeMillis()));
-        }
-    }
-
-    public final void q(boolean z) {
-        if (this.q != z) {
-            this.q = z;
-            lyf lyfVar = this.p;
-            if (lyfVar != null && !this.r) {
-                lyfVar.l(z);
-            }
-        }
-    }
-
-    public final void r() {
-        if (this.p == null) {
-            return;
-        }
-        if (this.r) {
-            this.r = false;
-            this.p = null;
-            return;
-        }
-        f();
-        d();
-        this.p.l(false);
-        lyf lyfVar = this.p;
-        if (lyfVar.g == this) {
-            lyfVar.g = null;
-        }
-        this.p = null;
-        this.c.removeCallbacks(this.n);
-        this.o = null;
-        e();
-        this.m.e();
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

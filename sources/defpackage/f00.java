@@ -23,7 +23,7 @@ public final class f00 implements Iterable, Cloneable {
             }
             return -1;
         }
-        ji6.l("Object must not be null");
+        ej6.j("Object must not be null");
         return 0;
     }
 
@@ -43,7 +43,7 @@ public final class f00 implements Iterable, Cloneable {
             this.c = strArr4;
             return f00Var;
         } catch (CloneNotSupportedException e) {
-            wte.l(e);
+            cze.i(e);
             return null;
         }
     }

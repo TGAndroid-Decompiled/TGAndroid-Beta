@@ -1,57 +1,62 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.text.TextPaint;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
 import android.view.View;
-import java.util.HashSet;
-public final class g73 extends View implements tie {
-    public final TextPaint a;
-    public final TextPaint b;
-    public final String c;
-    public final String d;
-    public final Rect e;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+public final class g73 extends ImageView {
+    public final byte a;
+    public Object b;
+    public final Object c;
 
-    public g73(Context context, String str, String str2) {
+    public g73(Object obj, Context context, Object obj2, byte b) {
         super(context);
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        TextPaint textPaint2 = new TextPaint(1);
-        this.b = textPaint2;
-        this.e = new Rect();
-        this.c = str;
-        this.d = str2;
-        textPaint.setTextSize(nm.M(24.0f));
-        textPaint2.setTextSize(nm.M(14.0f));
-        textPaint.setColor(aje.v0(null, aje.A6, false));
-        textPaint2.setColor(aje.v0(null, aje.B6, false));
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        TextPaint textPaint = this.b;
-        String str = this.d;
-        float measureText = textPaint.measureText(str);
-        TextPaint textPaint2 = this.a;
-        String str2 = this.c;
-        float measureText2 = textPaint2.measureText(str2);
-        int length = str2.length();
-        Rect rect = this.e;
-        textPaint2.getTextBounds(str2, 0, length, rect);
-        textPaint.getTextBounds(str, 0, str.length(), rect);
-        canvas.drawText(str2, (getWidth() * 0.25f) - (measureText2 / 2.0f), (getHeight() / 2.0f) + (rect.height() / 2.0f), textPaint2);
-        canvas.drawText(str, (getWidth() * 0.7f) - (measureText / 2.0f), (getHeight() / 2.0f) + (rect.height() / 2.0f), textPaint);
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 1:
+                FrameLayout frameLayout = (FrameLayout) this.b;
+                int min = Math.min(View.MeasureSpec.getSize(i), nm.M(360.0f));
+                ps5 ps5Var = (ps5) this.c;
+                if (ps5Var.a.getHeight() > 0) {
+                    min = Math.min(min, Math.max(nm.M(120.0f), ((((ps5Var.a.getHeight() - ps5Var.a.getPaddingTop()) - ps5Var.a.getPaddingBottom()) - frameLayout.getPaddingTop()) - frameLayout.getPaddingBottom()) - nm.M(16.0f)));
+                }
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(min, 1073741824), View.MeasureSpec.makeMeasureSpec(min, 1073741824));
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
     }
 
     @Override
-    public final void updateColors() {
-        this.a.setColor(aje.v0(null, aje.A6, false));
-        this.b.setColor(aje.v0(null, aje.B6, false));
-        invalidate();
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                i73 i73Var = (i73) this.c;
+                if ((motionEvent.getAction() == 1 || motionEvent.getAction() == 3) && (i73Var.n || i73Var.f)) {
+                    i73Var.n = false;
+                    i73Var.f = false;
+                    removeCallbacks(i73Var.r);
+                    removeCallbacks(i73Var.h);
+                }
+                super.onTouchEvent(motionEvent);
+                return ((GestureDetector) ((cf3) this.b).b).onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public g73(ne9 ne9Var, Context context) {
+        super(context);
+        this.a = (byte) 2;
+        this.c = ne9Var;
     }
 }

@@ -1,127 +1,90 @@
 package defpackage;
 
-import android.os.Binder;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.Parcel;
-import android.support.v4.media.MediaMetadataCompat;
-import android.support.v4.media.session.MediaSessionCompat$QueueItem;
-import android.support.v4.media.session.ParcelableVolumeInfo;
-import android.support.v4.media.session.PlaybackStateCompat;
-import android.text.TextUtils;
-import java.lang.ref.WeakReference;
-public final class fv6 extends Binder implements xq5 {
-    public final WeakReference a;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLRPC;
+public final class fv6 implements Runnable {
+    public final byte a;
+    public final int b;
+    public final long c;
+    public final int d;
+    public final Object e;
 
-    public fv6(d17 d17Var) {
-        attachInterface(this, "android.support.v4.media.session.IMediaControllerCallback");
-        this.a = new WeakReference(d17Var);
+    public fv6(Object obj, int i, long j, int i2, byte b) {
+        this.a = b;
+        this.e = obj;
+        this.b = i;
+        this.c = j;
+        this.d = i2;
     }
 
     @Override
-    public final void N(PlaybackStateCompat playbackStateCompat) {
-        d17 d17Var = (d17) this.a.get();
-        if (d17Var != null) {
-            d17Var.e(2, playbackStateCompat, null);
-        }
-    }
-
-    @Override
-    public final void g(int i) {
-        d17 d17Var = (d17) this.a.get();
-        if (d17Var != null) {
-            d17Var.e(9, Integer.valueOf(i), null);
-        }
-    }
-
-    @Override
-    public final void i(int i) {
-        d17 d17Var = (d17) this.a.get();
-        if (d17Var != null) {
-            d17Var.e(12, Integer.valueOf(i), null);
-        }
-    }
-
-    @Override
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i >= 1 && i <= 16777215) {
-            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-        }
-        if (i == 1598968902) {
-            parcel2.writeString("android.support.v4.media.session.IMediaControllerCallback");
-            return true;
-        }
-        boolean z = false;
-        switch (i) {
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                MediaController mediaController = (MediaController) this.e;
+                int i = this.b;
+                long j = this.c;
+                int i2 = this.d;
+                ConcurrentHashMap concurrentHashMap = MediaController.N1;
+                mediaController.A1 = null;
+                if (mediaController.B1) {
+                    MediaController.h0(true);
+                    TLRPC.TL_document tL_document = new TLRPC.TL_document();
+                    mediaController.h1 = tL_document;
+                    tL_document.file_reference = new byte[0];
+                    tL_document.dc_id = Integer.MIN_VALUE;
+                    tL_document.id = apa.p();
+                    mediaController.h1.user_id = t9f.h(i).e();
+                    mediaController.h1.mime_type = "audio/ogg";
+                    apa.z();
+                    try {
+                        mediaController.z1 = new v40(a.b, pg4.B(1), new mv6(mediaController));
+                        j50 j50Var = mediaController.z1.b;
+                        j50Var.getClass();
+                        j50.s();
+                        if (j50Var.G == 1 && j50Var.g()) {
+                            j50Var.h.b("start requested");
+                            j50Var.d();
+                            j50Var.u(2);
+                            j50Var.w(0L, -1L, null);
+                            if (z21.a) {
+                                ug4.b("AudioRecorderV2 selected: account=" + i + ", dialog=" + j + ", guid=" + i2);
+                                return;
+                            }
+                            return;
+                        }
+                        throw new IllegalStateException("Unable to start AudioRecorderV2");
+                    } catch (Exception e) {
+                        ug4.e("AudioRecorderV2 failed", e);
+                        ex7.f(mediaController.j1).k(159, Integer.valueOf(mediaController.i1));
+                        mediaController.s(false);
+                        return;
+                    }
+                }
+                return;
             case 1:
-                String readString = parcel.readString();
-                Bundle bundle = (Bundle) nnh.a(parcel, Bundle.CREATOR);
-                d17 d17Var = (d17) this.a.get();
-                if (d17Var != null) {
-                    d17Var.e(1, readString, bundle);
-                    break;
+                cn7 cn7Var = (cn7) this.e;
+                int i3 = this.b;
+                long j2 = this.c;
+                int i4 = this.d;
+                try {
+                    SQLiteDatabase sQLiteDatabase = cn7Var.b;
+                    Locale locale = Locale.US;
+                    sQLiteDatabase.executeFast("UPDATE OR REPLACE widget_state SET mid = " + i3 + " WHERE uid = " + j2 + " AND mid = " + i4).stepThis().dispose();
+                    SQLiteDatabase sQLiteDatabase2 = cn7Var.b;
+                    sQLiteDatabase2.executeFast("UPDATE OR REPLACE widget_heights SET mid = " + i3 + " WHERE uid = " + j2 + " AND mid = " + i4).stepThis().dispose();
+                    return;
+                } catch (Exception e2) {
+                    cn7Var.p(e2, true);
+                    return;
                 }
-                break;
-            case 2:
-                ua5.i();
-                return false;
-            case 3:
-                N((PlaybackStateCompat) nnh.a(parcel, PlaybackStateCompat.CREATOR));
-                break;
-            case 4:
-                MediaMetadataCompat mediaMetadataCompat = (MediaMetadataCompat) nnh.a(parcel, MediaMetadataCompat.CREATOR);
-                ua5.i();
-                return false;
-            case 5:
-                parcel.createTypedArrayList(MediaSessionCompat$QueueItem.CREATOR);
-                ua5.i();
-                return false;
-            case 6:
-                CharSequence charSequence = (CharSequence) nnh.a(parcel, TextUtils.CHAR_SEQUENCE_CREATOR);
-                ua5.i();
-                return false;
-            case 7:
-                Bundle bundle2 = (Bundle) nnh.a(parcel, Bundle.CREATOR);
-                ua5.i();
-                return false;
-            case 8:
-                ParcelableVolumeInfo parcelableVolumeInfo = (ParcelableVolumeInfo) nnh.a(parcel, ParcelableVolumeInfo.CREATOR);
-                ua5.i();
-                return false;
-            case 9:
-                g(parcel.readInt());
-                break;
-            case 10:
-                parcel.readInt();
-                break;
-            case 11:
-                if (parcel.readInt() != 0) {
-                    z = true;
-                }
-                d17 d17Var2 = (d17) this.a.get();
-                if (d17Var2 != null) {
-                    d17Var2.e(11, Boolean.valueOf(z), null);
-                    break;
-                }
-                break;
-            case 12:
-                i(parcel.readInt());
-                break;
-            case 13:
-                d17 d17Var3 = (d17) this.a.get();
-                if (d17Var3 != null) {
-                    d17Var3.e(13, null, null);
-                    break;
-                }
-                break;
             default:
-                return super.onTransact(i, parcel, parcel2, i2);
+                ((fqe) this.e).e(this.b, this.d, this.c);
+                return;
         }
-        return true;
-    }
-
-    @Override
-    public final IBinder asBinder() {
-        return this;
     }
 }

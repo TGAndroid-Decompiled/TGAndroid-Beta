@@ -1,27 +1,35 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class a9e extends TLMethod {
-    public ArrayList<e6c> id;
+    private int flags;
+    public w9c stargift;
+    public byte[] tmp_password;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserializeLong(inputSerializedData, i, z);
+        TLObject tLObject;
+        if (-2069218660 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (tid) TLObject.TLdeserialize("payments.starGiftWithdrawalUrl", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "photos.deletePhotos";
+        return "payments.getStarGiftWithdrawalUrl";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2016444625);
-        Vector.serialize(outputSerializedData, this.id);
+        outputSerializedData.writeInt32(-926252677);
+        outputSerializedData.writeInt32(this.flags);
+        this.stargift.serializeToStream(outputSerializedData);
+        outputSerializedData.writeByteArray(this.tmp_password);
     }
 }

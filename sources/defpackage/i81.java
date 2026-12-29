@@ -1,49 +1,38 @@
 package defpackage;
+public final class i81 implements Runnable {
+    public final byte a;
+    public final boolean[] b;
+    public final p8a c;
+    public final long[] d;
+    public final j81 e;
 
-import android.content.Context;
-public final class i81 extends dz0 {
-    public static final int l1 = 0;
-    public final byte k1;
-
-    public i81(int i, wie wieVar, Context context, boolean z) {
-        super(i, wieVar, context, z);
-        this.k1 = (byte) 2;
+    public i81(boolean[] zArr, p8a p8aVar, long[] jArr, j81 j81Var, byte b) {
+        this.a = b;
+        this.b = zArr;
+        this.c = p8aVar;
+        this.d = jArr;
+        this.e = j81Var;
     }
 
     @Override
-    public final boolean A() {
-        switch (this.k1) {
+    public final void run() {
+        switch (this.a) {
             case 0:
-                return false;
+                nm.h3(new i81(this.b, this.c, this.d, this.e, (byte) 1));
+                return;
             default:
-                return super.A();
-        }
-    }
-
-    @Override
-    public final void m0() {
-        switch (this.k1) {
-            case 2:
-                super.m0();
-                try {
-                    int u0 = aje.u0(aje.b5, this.K0);
-                    if (this.I0 != u0) {
-                        E(u0);
-                        return;
-                    }
+                this.b[0] = true;
+                this.c.f(1.0f);
+                long[] jArr = this.d;
+                int i = (jArr[0] > 0L ? 1 : (jArr[0] == 0L ? 0 : -1));
+                j81 j81Var = this.e;
+                if (i > 0) {
+                    nm.i3(new nt0(j81Var, (byte) 17), Math.max(0L, 1000 - (System.currentTimeMillis() - jArr[0])));
                     return;
-                } catch (Exception e) {
-                    tg4.g(e, true);
+                } else {
+                    j81Var.dismiss();
                     return;
                 }
-            default:
-                super.m0();
-                return;
         }
-    }
-
-    public i81(byte b, Context context, boolean z) {
-        super(context, z);
-        this.k1 = b;
     }
 }

@@ -2,30 +2,33 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class xkd extends TLMethod {
-    public w2c password;
-
+public final class xkd extends vkd {
     @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (-1705233435 != i) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
-        }
-        return (r3d) TLObject.TLdeserialize("account.passwordSettings", tLObject, inputSerializedData, i, z);
+    public final String getName() {
+        return "updates.channelDifferenceEmpty";
     }
 
     @Override
-    public final String getName() {
-        return "account.getPasswordSettings";
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.isFinal = TLObject.hasFlag(readInt32, 1);
+        this.pts = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.timeout = inputSerializedData.readInt32(z);
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1663767815);
-        this.password.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(1041346555);
+        int flag = TLObject.setFlag(this.flags, 1, this.isFinal);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(this.pts);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt32(this.timeout);
+        }
     }
 }

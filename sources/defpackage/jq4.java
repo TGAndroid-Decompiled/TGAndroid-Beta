@@ -1,26 +1,27 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class jq4 implements ew3 {
-    public final ArrayList a;
-    public final j53 b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class jq4 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final pq4 b;
 
-    public jq4(j53 j53Var, ArrayList arrayList) {
-        this.b = j53Var;
-        this.a = arrayList;
+    public jq4(pq4 pq4Var, byte b) {
+        this.a = b;
+        this.b = pq4Var;
     }
 
     @Override
-    public final void a(xxa xxaVar, boolean z, float f, float f2) {
-        ArrayList arrayList = xxaVar.k;
-        int indexOf = arrayList.indexOf(this);
-        if (indexOf >= 0) {
-            arrayList.set(indexOf, null);
-        }
-        ArrayList arrayList2 = this.a;
-        arrayList2.add(xxaVar);
-        if (arrayList2.size() == 2) {
-            this.b.b();
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        pq4 pq4Var = this.b;
+        switch (b) {
+            case 0:
+                pq4Var.a.c(false, true);
+                return;
+            default:
+                pq4Var.z = null;
+                return;
         }
     }
 }

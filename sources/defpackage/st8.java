@@ -1,34 +1,107 @@
 package defpackage;
 
-import android.content.Context;
-public final class st8 implements Runnable {
-    public final byte a;
-    public final xt8 b;
+import android.os.Build;
+import android.text.PrecomputedText;
+import android.text.TextDirectionHeuristic;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import j$.util.Objects;
+public final class st8 {
+    public final TextPaint a;
+    public final TextDirectionHeuristic b;
+    public final int c;
+    public final int d;
 
-    public st8(xt8 xt8Var, byte b) {
-        this.a = b;
-        this.b = xt8Var;
+    public st8(TextPaint textPaint, TextDirectionHeuristic textDirectionHeuristic, int i, int i2) {
+        if (Build.VERSION.SDK_INT >= 29) {
+            new PrecomputedText.Params.Builder(textPaint).setBreakStrategy(i).setHyphenationFrequency(i2).setTextDirection(textDirectionHeuristic).build();
+        }
+        this.a = textPaint;
+        this.b = textDirectionHeuristic;
+        this.c = i;
+        this.d = i2;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        xt8 xt8Var = this.b;
-        switch (b) {
-            case 0:
-                Context context = xt8Var.getContext();
-                e21.u(context, "https://" + gj7.w1(xt8Var.S1).S2 + "/nft/" + xt8Var.x2.slug);
-                return;
-            case 1:
-                try {
-                    xt8Var.c.performHapticFeedback(3, 2);
-                } catch (Exception unused) {
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof st8) {
+                st8 st8Var = (st8) obj;
+                int i = st8Var.c;
+                TextPaint textPaint = st8Var.a;
+                if (this.c == i && this.d == st8Var.d) {
+                    TextPaint textPaint2 = this.a;
+                    if (textPaint2.getTextSize() == textPaint.getTextSize() && textPaint2.getTextScaleX() == textPaint.getTextScaleX() && textPaint2.getTextSkewX() == textPaint.getTextSkewX() && textPaint2.getLetterSpacing() == textPaint.getLetterSpacing() && TextUtils.equals(textPaint2.getFontFeatureSettings(), textPaint.getFontFeatureSettings()) && textPaint2.getFlags() == textPaint.getFlags()) {
+                        if (Build.VERSION.SDK_INT >= 24) {
+                            if (!textPaint2.getTextLocales().equals(textPaint.getTextLocales())) {
+                                return false;
+                            }
+                        } else if (!textPaint2.getTextLocale().equals(textPaint.getTextLocale())) {
+                            return false;
+                        }
+                        if (textPaint2.getTypeface() == null) {
+                            if (textPaint.getTypeface() != null) {
+                                return false;
+                            }
+                        } else if (!textPaint2.getTypeface().equals(textPaint.getTypeface())) {
+                            return false;
+                        }
+                        if (this.b == st8Var.b) {
+                            return true;
+                        }
+                        return false;
+                    }
+                    return false;
                 }
-                xt8Var.i2.c(xt8Var.E2);
-                return;
-            default:
-                xt8Var.I2[0].setVisibility(8);
-                return;
+                return false;
+            }
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        int i = Build.VERSION.SDK_INT;
+        TextDirectionHeuristic textDirectionHeuristic = this.b;
+        int i2 = this.d;
+        int i3 = this.c;
+        TextPaint textPaint = this.a;
+        if (i >= 24) {
+            return Objects.hash(Float.valueOf(textPaint.getTextSize()), Float.valueOf(textPaint.getTextScaleX()), Float.valueOf(textPaint.getTextSkewX()), Float.valueOf(textPaint.getLetterSpacing()), Integer.valueOf(textPaint.getFlags()), textPaint.getTextLocales(), textPaint.getTypeface(), Boolean.valueOf(textPaint.isElegantTextHeight()), textDirectionHeuristic, Integer.valueOf(i3), Integer.valueOf(i2));
+        }
+        return Objects.hash(Float.valueOf(textPaint.getTextSize()), Float.valueOf(textPaint.getTextScaleX()), Float.valueOf(textPaint.getTextSkewX()), Float.valueOf(textPaint.getLetterSpacing()), Integer.valueOf(textPaint.getFlags()), textPaint.getTextLocale(), textPaint.getTypeface(), Boolean.valueOf(textPaint.isElegantTextHeight()), textDirectionHeuristic, Integer.valueOf(i3), Integer.valueOf(i2));
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("{");
+        StringBuilder sb2 = new StringBuilder("textSize=");
+        TextPaint textPaint = this.a;
+        sb2.append(textPaint.getTextSize());
+        sb.append(sb2.toString());
+        sb.append(", textScaleX=" + textPaint.getTextScaleX());
+        sb.append(", textSkewX=" + textPaint.getTextSkewX());
+        sb.append(", letterSpacing=" + textPaint.getLetterSpacing());
+        sb.append(", elegantTextHeight=" + textPaint.isElegantTextHeight());
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 24) {
+            sb.append(", textLocale=" + textPaint.getTextLocales());
+        } else {
+            sb.append(", textLocale=" + textPaint.getTextLocale());
+        }
+        sb.append(", typeface=" + textPaint.getTypeface());
+        if (i >= 26) {
+            sb.append(", variationSettings=" + textPaint.getFontVariationSettings());
+        }
+        sb.append(", textDir=" + this.b);
+        sb.append(", breakStrategy=" + this.c);
+        sb.append(", hyphenationFrequency=" + this.d);
+        sb.append("}");
+        return sb.toString();
+    }
+
+    public st8(PrecomputedText.Params params) {
+        this.a = params.getTextPaint();
+        this.b = params.getTextDirection();
+        this.c = params.getBreakStrategy();
+        this.d = params.getHyphenationFrequency();
     }
 }

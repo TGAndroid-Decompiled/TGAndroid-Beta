@@ -1,17 +1,25 @@
 package defpackage;
-public final class izg implements mz7 {
-    public static final izg a = new Object();
 
-    static {
-        fhg.l(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, new ilg(1)), 2)), 3)));
+import android.content.Context;
+public final class izg extends a43 {
+    public final do7 b;
+
+    public izg(do7 do7Var) {
+        super((byte) 4);
+        this.b = do7Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
+    public final Object a(Object obj) {
+        phg i51Var;
+        dt5 dt5Var = (dt5) obj;
+        Context b = this.b.b();
+        w75.b.getClass();
+        if (p85.a(b) >= 204700000) {
+            i51Var = new qpf(b, dt5Var);
+        } else {
+            i51Var = new i51(b, dt5Var);
         }
-        throw new ClassCastException();
+        return new fih(dt5Var, i51Var, gbi.c());
     }
 }

@@ -8,19 +8,19 @@ import android.widget.TextView;
 public final class xs0 extends TextView {
     public final byte a;
     public final Paint b;
-    public final wie c;
+    public final ule c;
 
-    public xs0(Context context, wie wieVar, byte b) {
+    public xs0(Context context, ule uleVar, byte b) {
         super(context);
         this.a = b;
         switch (b) {
             case 1:
-                this.c = wieVar;
+                this.c = uleVar;
                 super(context);
                 this.b = new Paint(1);
                 return;
             default:
-                this.c = wieVar;
+                this.c = uleVar;
                 this.b = new Paint(1);
                 return;
         }
@@ -29,14 +29,14 @@ public final class xs0 extends TextView {
     @Override
     public final void dispatchDraw(Canvas canvas) {
         byte b = this.a;
-        wie wieVar = this.c;
+        ule uleVar = this.c;
         switch (b) {
             case 0:
                 int M = nm.M(1.0f) + (getHeight() / 2);
                 int max = Math.max(1, nm.M(0.66f));
                 Layout layout = getLayout();
                 if (layout != null) {
-                    int q1 = aje.q1(0.45f, aje.u0(aje.s6, wieVar));
+                    int q1 = yle.q1(0.45f, yle.u0(yle.s6, uleVar));
                     Paint paint = this.b;
                     paint.setColor(q1);
                     float f = M;
@@ -49,7 +49,7 @@ public final class xs0 extends TextView {
                 super.dispatchDraw(canvas);
                 return;
             default:
-                int q12 = aje.q1(0.8f, aje.u0(aje.t6, wieVar));
+                int q12 = yle.q1(0.8f, yle.u0(yle.t6, uleVar));
                 Paint paint2 = this.b;
                 paint2.setColor(q12);
                 paint2.setStyle(Paint.Style.STROKE);

@@ -1,41 +1,67 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public final class c56 implements DialogInterface.OnDismissListener {
+import android.widget.FrameLayout;
+public final class c56 implements fw3 {
     public final byte a;
-    public final int b;
-    public final ava c;
-    public final Object d;
+    public final FrameLayout b;
+    public final boolean c;
 
-    public c56(ava avaVar, Object obj, int i, byte b) {
+    public c56(FrameLayout frameLayout, boolean z, byte b) {
         this.a = b;
-        this.c = avaVar;
-        this.d = obj;
-        this.b = i;
+        this.b = frameLayout;
+        this.c = z;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
+    public final void a(sza szaVar, boolean z, float f, float f2) {
         byte b = this.a;
-        int i = this.b;
-        Object obj = this.d;
-        ava avaVar = this.c;
+        int i = 8;
+        boolean z2 = this.c;
+        FrameLayout frameLayout = this.b;
         switch (b) {
             case 0:
-                t56 t56Var = (t56) avaVar;
-                if (t56Var.F1 == ((i56) obj)) {
-                    t56Var.F1 = null;
+                u56 u56Var = (u56) frameLayout;
+                k68 k68Var = u56Var.Z0;
+                if (szaVar == u56Var.k1) {
+                    u56Var.k1 = null;
+                    if (!z2) {
+                        k68Var.setVisibility(8);
+                    }
+                    k68Var.setMaskProvider(null);
+                    return;
                 }
-                t56Var.k0(false);
-                t56Var.y0(i);
+                return;
+            case 1:
+                u56 u56Var2 = (u56) frameLayout;
+                h56 h56Var = u56Var2.l1;
+                if (szaVar == u56Var2.r1) {
+                    u56Var2.r1 = null;
+                    if (!z2) {
+                        h56Var.setVisibility(8);
+                        fh8.e(u56Var2.u1).g();
+                        h56Var.getAdapter().f();
+                        return;
+                    }
+                    return;
+                }
                 return;
             default:
-                y58 y58Var = (y58) avaVar;
-                y58Var.U1 = null;
-                if (((boolean[]) obj)[0]) {
-                    y58Var.s0(false);
+                l97 l97Var = (l97) frameLayout;
+                if (!z) {
+                    l97Var.P = null;
+                    if (!z2) {
+                        i = 0;
+                    }
+                    l97Var.setVisibility(i);
+                    if (l97Var.S && z2) {
+                        l97Var.S = false;
+                        l97Var.b.setLayoutManager(l97Var.getNeededLayoutManager());
+                        l97Var.N = true;
+                        l97Var.o(true);
+                        return;
+                    }
+                    return;
                 }
-                y58Var.L0(i);
                 return;
         }
     }

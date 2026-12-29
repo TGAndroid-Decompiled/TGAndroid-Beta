@@ -4,21 +4,21 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 public final class f0c extends TLObject {
-    public String link;
+    public int period;
 
     @Override
     public final String getName() {
-        return "exportedStoryLink";
+        return "defaultHistoryTTL";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.link = inputSerializedData.readString(z);
+        this.period = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1070138683);
-        outputSerializedData.writeString(this.link);
+        outputSerializedData.writeInt32(1135897376);
+        outputSerializedData.writeInt32(this.period);
     }
 }

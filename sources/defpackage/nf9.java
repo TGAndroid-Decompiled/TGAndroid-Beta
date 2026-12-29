@@ -1,41 +1,19 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class nf9 implements Runnable {
-    public final byte a;
-    public final RecyclerView b;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
+public final class nf9 extends l8f {
+    public final int q3;
 
-    public nf9(RecyclerView recyclerView, byte b) {
-        this.a = b;
-        this.b = recyclerView;
+    public nf9(e eVar, mf9 mf9Var, int i) {
+        super(eVar, mf9Var, null, null);
+        this.q3 = i;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        RecyclerView recyclerView = this.b;
-        switch (b) {
-            case 0:
-                if (recyclerView.M && !recyclerView.isLayoutRequested()) {
-                    if (!recyclerView.K) {
-                        recyclerView.requestLayout();
-                        return;
-                    } else if (recyclerView.P) {
-                        recyclerView.O = true;
-                        return;
-                    } else {
-                        recyclerView.s();
-                        return;
-                    }
-                }
-                return;
-            default:
-                tf9 tf9Var = recyclerView.g0;
-                if (tf9Var != null) {
-                    tf9Var.m();
-                }
-                recyclerView.E0 = false;
-                return;
-        }
+    public final void onMeasure(int i, int i2) {
+        int min = Math.min(nm.M(220.0f), View.MeasureSpec.getSize(i));
+        View.MeasureSpec.getSize(i2);
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(min, 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(mvh.b(this.q3, 1, 5) * 48), 1073741824));
     }
 }

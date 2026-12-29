@@ -1,77 +1,111 @@
 package defpackage;
 
-import java.util.Collections;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class rna implements Runnable {
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.Button;
+import android.widget.FrameLayout;
+public final class rna extends FrameLayout {
     public final byte a;
-    public final uqa b;
-    public final TLRPC.TL_error c;
-    public final int d;
-    public final int e;
-    public final TLObject f;
+    public final noa b;
 
-    public rna(uqa uqaVar, TLRPC.TL_error tL_error, int i, int i2, TLObject tLObject, byte b) {
+    public rna(noa noaVar, Context context, byte b) {
+        super(context);
         this.a = b;
-        this.b = uqaVar;
-        this.c = tL_error;
-        this.d = i;
-        this.e = i2;
-        this.f = tLObject;
+        this.b = noaVar;
     }
 
     @Override
-    public final void run() {
+    public final void dispatchDraw(Canvas canvas) {
         switch (this.a) {
             case 0:
-                uqa uqaVar = this.b;
-                yv7.f(uqaVar.k1.getCurrentAccount()).d(new rna(uqaVar, this.c, this.d, this.e, this.f, (byte) 1));
+                noa noaVar = this.b;
+                in0 in0Var = noaVar.Q2;
+                in0Var.setBounds(0, (int) noaVar.o2, getMeasuredWidth(), getMeasuredHeight());
+                in0Var.draw(canvas);
+                canvas.save();
+                canvas.clipRect(0.0f, noaVar.o2, getMeasuredWidth(), getMeasuredHeight());
+                super.dispatchDraw(canvas);
+                canvas.restore();
                 return;
             default:
-                uqa uqaVar2 = this.b;
-                kqa[] kqaVarArr = uqaVar2.i1;
-                if (this.c == null) {
-                    int i = this.e;
-                    kqa kqaVar = kqaVarArr[i];
-                    if (this.d == kqaVar.p) {
-                        tdd tddVar = (tdd) this.f;
-                        kqaVar.e.clear();
-                        int size = tddVar.positions.size();
-                        int i2 = 0;
-                        for (int i3 = 0; i3 < size; i3++) {
-                            nmc nmcVar = tddVar.positions.get(i3);
-                            int i4 = nmcVar.date;
-                            if (i4 != 0) {
-                                ?? obj = new Object();
-                                obj.c = i4;
-                                obj.d = nmcVar.msg_id;
-                                obj.b = nmcVar.offset;
-                                obj.a = ki6.e0(i4, true);
-                                kqaVarArr[i].e.add(obj);
-                            }
-                        }
-                        Collections.sort(kqaVarArr[i].e, new v5a((byte) 8));
-                        kqa kqaVar2 = kqaVarArr[i];
-                        kqaVar2.f[0] = tddVar.count;
-                        kqaVar2.h = true;
-                        if (!kqaVar2.e.isEmpty()) {
-                            while (true) {
-                                spa[] spaVarArr = uqaVar2.b0;
-                                if (i2 < spaVarArr.length) {
-                                    spa spaVar = spaVarArr[i2];
-                                    if (spaVar.y == i) {
-                                        spaVar.b = true;
-                                        uqaVar2.I1(spaVar, true);
-                                    }
-                                    i2++;
-                                }
-                            }
-                        }
-                        uqaVar2.n.f();
-                        return;
+                super.dispatchDraw(canvas);
+                return;
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                noa noaVar = this.b;
+                rna rnaVar = noaVar.l1;
+                float f = noaVar.p2;
+                if (f != 0.0f && f != rnaVar.getTop() + noaVar.p2) {
+                    ValueAnimator valueAnimator = noaVar.q2;
+                    if (valueAnimator != null) {
+                        valueAnimator.cancel();
                     }
+                    float top = noaVar.p2 - (rnaVar.getTop() + noaVar.o2);
+                    noaVar.o2 = top;
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(top, 0.0f);
+                    noaVar.q2 = ofFloat;
+                    ofFloat.addUpdateListener(new f8a(this, (byte) 9));
+                    noaVar.q2.setInterpolator(i63.f);
+                    noaVar.q2.setDuration(200L);
+                    noaVar.q2.start();
+                    noaVar.p2 = 0.0f;
+                }
+                noaVar.M1[1].setTranslationY((-(rnaVar.getMeasuredHeight() - nm.M(48.0f))) + noaVar.o2 + noaVar.n2 + ((1.0f - getAlpha()) * (rnaVar.getMeasuredHeight() - nm.M(48.0f))));
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
+        }
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.a) {
+            case 1:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setText(fj6.G(this.b.O1.m(), "AccDescrShareInChats", new Object[0]));
+                accessibilityNodeInfo.setClassName(Button.class.getName());
+                accessibilityNodeInfo.setLongClickable(true);
+                accessibilityNodeInfo.setClickable(true);
+                return;
+            default:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                return;
+        }
+    }
+
+    @Override
+    public final void setAlpha(float f) {
+        switch (this.a) {
+            case 0:
+                super.setAlpha(f);
+                invalidate();
+                return;
+            default:
+                super.setAlpha(f);
+                return;
+        }
+    }
+
+    @Override
+    public final void setVisibility(int i) {
+        switch (this.a) {
+            case 0:
+                super.setVisibility(i);
+                if (i != 0) {
+                    this.b.M1[1].setTranslationY(0.0f);
                     return;
                 }
+                return;
+            default:
+                super.setVisibility(i);
                 return;
         }
     }

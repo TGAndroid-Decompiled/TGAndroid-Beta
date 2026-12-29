@@ -1,24 +1,14 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public class loc extends tnc {
-    public static final int constructor = -774682074;
-    public int progress;
-
+public final class loc extends koc {
     @Override
-    public String getName() {
-        return "sendMessageUploadPhotoAction";
+    public final String getName() {
+        return "requirementToContactEmpty";
     }
 
     @Override
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.progress = inputSerializedData.readInt32(z);
-    }
-
-    @Override
-    public void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-774682074);
-        outputSerializedData.writeInt32(this.progress);
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(84580409);
     }
 }

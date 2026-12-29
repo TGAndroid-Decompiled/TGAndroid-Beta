@@ -1,71 +1,84 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class m4a extends EditTextBoldCursor {
-    public final rm Q1;
-    public int R1;
-    public final uo S1;
-    public final wie T1;
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashMap;
+public final class m4a extends a43 {
+    public long b;
+    public long[] c;
+    public long[] d;
 
-    public m4a(Context context, wie wieVar) {
-        super(context);
-        this.T1 = wieVar;
-        this.Q1 = new rm(this);
-        uo uoVar = new uo(false, true, true);
-        this.S1 = uoVar;
-        uoVar.n(0.2f, 160L, h63.h);
-        uoVar.w(nm.M(15.33f));
-        uoVar.setCallback(this);
-        uoVar.b = 5;
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int i;
-        super.dispatchDraw(canvas);
-        if (this.R1 < 0) {
-            i = aje.j7;
-        } else {
-            i = aje.J5;
-        }
-        int a = this.Q1.a(aje.u0(i, this.T1), false);
-        uo uoVar = this.S1;
-        uoVar.u(a);
-        uoVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
-        uoVar.draw(canvas);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(36.0f), 1073741824));
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        String valueOf;
-        super.onTextChanged(charSequence, i, i2, i3);
-        uo uoVar = this.S1;
-        if (uoVar != null) {
-            this.R1 = 12 - charSequence.length();
-            uoVar.a();
-            if (this.R1 > 4) {
-                valueOf = "";
+    public static Serializable h(int i, r88 r88Var) {
+        if (i != 0) {
+            boolean z = false;
+            if (i != 1) {
+                if (i != 2) {
+                    if (i != 3) {
+                        if (i != 8) {
+                            if (i != 10) {
+                                if (i != 11) {
+                                    return null;
+                                }
+                                Date date = new Date((long) Double.longBitsToDouble(r88Var.u()));
+                                r88Var.O(2);
+                                return date;
+                            }
+                            int E = r88Var.E();
+                            ArrayList arrayList = new ArrayList(E);
+                            for (int i2 = 0; i2 < E; i2++) {
+                                Serializable h = h(r88Var.A(), r88Var);
+                                if (h != null) {
+                                    arrayList.add(h);
+                                }
+                            }
+                            return arrayList;
+                        }
+                        return i(r88Var);
+                    }
+                    HashMap hashMap = new HashMap();
+                    while (true) {
+                        String j = j(r88Var);
+                        int A = r88Var.A();
+                        if (A == 9) {
+                            return hashMap;
+                        }
+                        Serializable h2 = h(A, r88Var);
+                        if (h2 != null) {
+                            hashMap.put(j, h2);
+                        }
+                    }
+                } else {
+                    return j(r88Var);
+                }
             } else {
-                valueOf = String.valueOf(this.R1);
+                if (r88Var.A() == 1) {
+                    z = true;
+                }
+                return Boolean.valueOf(z);
             }
-            uoVar.t(valueOf, true, true);
+        } else {
+            return Double.valueOf(Double.longBitsToDouble(r88Var.u()));
         }
     }
 
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.S1 && !super.verifyDrawable(drawable)) {
-            return false;
+    public static HashMap i(r88 r88Var) {
+        int E = r88Var.E();
+        HashMap hashMap = new HashMap(E);
+        for (int i = 0; i < E; i++) {
+            String j = j(r88Var);
+            Serializable h = h(r88Var.A(), r88Var);
+            if (h != null) {
+                hashMap.put(j, h);
+            }
         }
-        return true;
+        return hashMap;
+    }
+
+    public static String j(r88 r88Var) {
+        int H = r88Var.H();
+        int i = r88Var.b;
+        r88Var.O(H);
+        return new String(r88Var.a, i, H);
     }
 }

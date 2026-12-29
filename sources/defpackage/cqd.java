@@ -2,24 +2,27 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class cqd extends TLMethod {
-    public h2c channel;
+    public t7c peer;
+    public h8c settings;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override
     public final String getName() {
-        return "channels.convertToGigagroup";
+        return "account.updateNotifySettings";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(187239529);
-        this.channel.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-2067899501);
+        this.peer.serializeToStream(outputSerializedData);
+        this.settings.serializeToStream(outputSerializedData);
     }
 }

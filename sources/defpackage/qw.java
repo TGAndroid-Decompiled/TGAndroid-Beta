@@ -9,8 +9,8 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.l;
-public final class qw extends View implements bhe, mx {
-    public final kp5 a;
+public final class qw extends View implements xje, mx {
+    public final mp5 a;
     public final my b;
     public kx c;
     public kx d;
@@ -19,9 +19,9 @@ public final class qw extends View implements bhe, mx {
     public int h;
     public TL_iv.pageBlockPullquote n;
 
-    public qw(Activity activity, kp5 kp5Var, my myVar) {
+    public qw(Activity activity, mp5 mp5Var, my myVar) {
         super(activity);
-        this.a = kp5Var;
+        this.a = mp5Var;
         this.b = myVar;
     }
 
@@ -41,7 +41,7 @@ public final class qw extends View implements bhe, mx {
         if (i == Integer.MAX_VALUE) {
             return -1;
         }
-        return vs8.i(this.a, 18.0f, i);
+        return nu8.i(this.a, 18.0f, i);
     }
 
     @Override
@@ -60,29 +60,29 @@ public final class qw extends View implements bhe, mx {
         if (i == Integer.MIN_VALUE) {
             return -1;
         }
-        return vs8.D(this.a, 18.0f, i);
+        return nu8.D(this.a, 18.0f, i);
     }
 
     @Override
     public int getLastLineBoundRight() {
         kx kxVar = this.d;
-        kp5 kp5Var = this.a;
+        mp5 mp5Var = this.a;
         if (kxVar != null) {
             int o = kxVar.o() + kxVar.s;
-            kp5Var.getClass();
+            mp5Var.getClass();
             return nm.M(18.0f) + o;
         }
         kx kxVar2 = this.c;
         if (kxVar2 != null) {
             int o2 = kxVar2.o() + kxVar2.s;
-            kp5Var.getClass();
+            mp5Var.getClass();
             return nm.M(18.0f) + o2;
         }
         return -1;
     }
 
     public int getMinWidth() {
-        return vs8.a(this);
+        return nu8.a(this);
     }
 
     @Override
@@ -127,12 +127,12 @@ public final class qw extends View implements bhe, mx {
     public final void onDraw(Canvas canvas) {
         if (this.n != null) {
             kx kxVar = this.c;
-            kp5 kp5Var = this.a;
+            mp5 mp5Var = this.a;
             int i = 0;
             if (kxVar != null) {
                 canvas.save();
                 canvas.translate(this.f, this.h);
-                l.s(kp5Var, canvas, this, 0);
+                l.s(mp5Var, canvas, this, 0);
                 this.c.d(canvas, this);
                 canvas.restore();
                 i = 1;
@@ -140,7 +140,7 @@ public final class qw extends View implements bhe, mx {
             if (this.d != null) {
                 canvas.save();
                 canvas.translate(this.f, this.e);
-                l.s(kp5Var, canvas, this, i);
+                l.s(mp5Var, canvas, this, i);
                 this.d.d(canvas, this);
                 canvas.restore();
             }
@@ -159,12 +159,12 @@ public final class qw extends View implements bhe, mx {
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
         kx kxVar = this.c;
         my myVar = this.b;
-        kp5 kp5Var = this.a;
-        if (kxVar != null && (g2 = l.g(kp5Var, myVar, kxVar)) != null) {
+        mp5 mp5Var = this.a;
+        if (kxVar != null && (g2 = l.g(mp5Var, myVar, kxVar)) != null) {
             spannableStringBuilder.append(g2);
         }
         kx kxVar2 = this.d;
-        if (kxVar2 != null && (g = l.g(kp5Var, myVar, kxVar2)) != null) {
+        if (kxVar2 != null && (g = l.g(mp5Var, myVar, kxVar2)) != null) {
             if (spannableStringBuilder.length() > 0) {
                 spannableStringBuilder.append((CharSequence) ", ");
             }
@@ -173,7 +173,7 @@ public final class qw extends View implements bhe, mx {
         if (spannableStringBuilder.length() == 0) {
             return;
         }
-        spannableStringBuilder.append((CharSequence) ", ").append((CharSequence) ki6.M0(2131754854, null));
+        spannableStringBuilder.append((CharSequence) ", ").append((CharSequence) fj6.M0(2131754854, null));
         accessibilityNodeInfo.setText(spannableStringBuilder);
     }
 
@@ -183,20 +183,20 @@ public final class qw extends View implements bhe, mx {
         int i3;
         int i4;
         int size = View.MeasureSpec.getSize(i);
-        kp5 kp5Var = this.a;
-        kp5Var.getClass();
+        mp5 mp5Var = this.a;
+        mp5Var.getClass();
         this.f = nm.M(18.0f);
-        kp5Var.getClass();
+        mp5Var.getClass();
         this.h = nm.M(8.0f);
         TL_iv.pageBlockPullquote pageblockpullquote = this.n;
         if (pageblockpullquote != null) {
             TL_iv.RichText richText = pageblockpullquote.text;
-            kp5 kp5Var2 = this.a;
+            mp5 mp5Var2 = this.a;
             qwVar = this;
-            kx m = l.m(kp5Var2, qwVar, null, richText, vs8.i(kp5Var2, 36.0f, size), this.h, this.n, this.b);
+            kx m = l.m(mp5Var2, qwVar, null, richText, nu8.i(mp5Var2, 36.0f, size), this.h, this.n, this.b);
             qwVar.c = m;
             if (m != null) {
-                kp5Var.getClass();
+                mp5Var.getClass();
                 i4 = qwVar.c.d.getHeight() + nm.M(8.0f);
                 kx kxVar = qwVar.c;
                 kxVar.s = qwVar.f;
@@ -207,18 +207,18 @@ public final class qw extends View implements bhe, mx {
             i3 = i4;
             qwVar.e = nm.M(2.0f) + i3;
             TL_iv.RichText richText2 = qwVar.n.caption;
-            kp5 kp5Var3 = qwVar.a;
-            kx m2 = l.m(kp5Var3, qwVar, null, richText2, vs8.i(kp5Var3, 36.0f, size), qwVar.e, qwVar.n, qwVar.b);
+            mp5 mp5Var3 = qwVar.a;
+            kx m2 = l.m(mp5Var3, qwVar, null, richText2, nu8.i(mp5Var3, 36.0f, size), qwVar.e, qwVar.n, qwVar.b);
             qwVar.d = m2;
             if (m2 != null) {
-                kp5Var.getClass();
+                mp5Var.getClass();
                 i3 += qwVar.d.d.getHeight() + nm.M(8.0f);
                 kx kxVar2 = qwVar.d;
                 kxVar2.s = qwVar.f;
                 kxVar2.w = qwVar.e;
             }
             if (i3 != 0) {
-                i3 = vs8.D(kp5Var, 8.0f, i3);
+                i3 = nu8.D(mp5Var, 8.0f, i3);
             }
         } else {
             qwVar = this;

@@ -1,26 +1,20 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicReferenceArray;
-public final class pca extends p7a {
-    public final AtomicReferenceArray g;
+import android.content.Context;
+public final class pca extends yca {
+    public final qca O;
 
-    public pca(long j, pca pcaVar, int i) {
-        super(j, pcaVar, i);
-        this.g = new AtomicReferenceArray(oca.f);
+    public pca(qca qcaVar, Context context, ule uleVar) {
+        super(context, uleVar);
+        this.O = qcaVar;
     }
 
     @Override
-    public final int g() {
-        return oca.f;
-    }
-
-    @Override
-    public final void h(int i, hz2 hz2Var) {
-        this.g.set(i, oca.e);
-        i();
-    }
-
-    public final String toString() {
-        return "SemaphoreSegment[id=" + this.d + ", hashCode=" + hashCode() + ']';
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        int measuredHeight = getMeasuredHeight();
+        qca qcaVar = this.O;
+        qcaVar.j2 = nm.M(78.0f) + measuredHeight;
+        qcaVar.i2.G();
     }
 }

@@ -1,26 +1,30 @@
 package defpackage;
+public final class cr9 implements Runnable {
+    public final byte a;
+    public final fs9 b;
+    public final lh9 c;
 
-import android.content.Context;
-import android.view.View;
-public final class cr9 extends c3f {
-    public static final int b = 0;
-
-    static {
-        c3f.h(new c3f());
+    public cr9(fs9 fs9Var, lh9 lh9Var, byte b) {
+        this.a = b;
+        this.b = fs9Var;
+        this.c = lh9Var;
     }
 
     @Override
-    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
-        ((dr9) view).g((nm0) d3fVar.H, (br9) d3fVar.I);
-    }
-
-    @Override
-    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
-        return new dr9(i, wieVar, context);
-    }
-
-    @Override
-    public final boolean f() {
-        return false;
+    public final void run() {
+        byte b = this.a;
+        lh9 lh9Var = this.c;
+        fs9 fs9Var = this.b;
+        switch (b) {
+            case 0:
+                fs9Var.setItemAnimator(lh9Var);
+                return;
+            case 1:
+                fs9Var.setItemAnimator(lh9Var);
+                return;
+            default:
+                fs9Var.setItemAnimator(lh9Var);
+                return;
+        }
     }
 }

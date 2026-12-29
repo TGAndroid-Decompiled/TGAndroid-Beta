@@ -1,41 +1,71 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class n0e extends TLMethod {
-    public int add_offset;
     private int flags;
     public int limit;
-    public int max_id;
-    public int min_id;
-    public int offset_id;
-    public p5c peer;
-    public int top_msg_id;
+    public String link;
+    public int offset_date;
+    public sbc offset_user;
+    public g8c peer;
+    public String q;
+    public boolean requested;
+    public boolean subscription_expired;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return pcd.TLdeserialize(inputSerializedData, i, z);
+        TLObject tLObject;
+        if (-2118733814 != i) {
+            tLObject = null;
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.importers = new ArrayList<>();
+            tLObject2.users = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (kdd) TLObject.TLdeserialize("messages.chatInviteImporters", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.getUnreadPollVotes";
+        return "messages.getChatInviteImporters";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1126722802);
-        outputSerializedData.writeInt32(this.flags);
-        this.peer.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.top_msg_id);
+        boolean z;
+        outputSerializedData.writeInt32(-553329330);
+        boolean z2 = true;
+        int flag = TLObject.setFlag(this.flags, 1, this.requested);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 8, this.subscription_expired);
+        this.flags = flag2;
+        if (this.link != null) {
+            z = true;
+        } else {
+            z = false;
         }
-        outputSerializedData.writeInt32(this.offset_id);
-        outputSerializedData.writeInt32(this.add_offset);
+        int flag3 = TLObject.setFlag(flag2, 2, z);
+        this.flags = flag3;
+        if (this.q == null) {
+            z2 = false;
+        }
+        int flag4 = TLObject.setFlag(flag3, 4, z2);
+        this.flags = flag4;
+        outputSerializedData.writeInt32(flag4);
+        this.peer.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.link);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeString(this.q);
+        }
+        outputSerializedData.writeInt32(this.offset_date);
+        this.offset_user.serializeToStream(outputSerializedData);
         outputSerializedData.writeInt32(this.limit);
-        outputSerializedData.writeInt32(this.max_id);
-        outputSerializedData.writeInt32(this.min_id);
     }
 }

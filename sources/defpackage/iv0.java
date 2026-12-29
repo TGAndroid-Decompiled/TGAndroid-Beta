@@ -5,12 +5,12 @@ import android.view.View;
 import org.telegram.ui.Components.EditTextBoldCursor;
 public final class iv0 implements View.OnFocusChangeListener {
     public final byte a;
-    public final f38 b;
+    public final w48 b;
     public final EditTextBoldCursor c;
 
-    public iv0(f38 f38Var, EditTextBoldCursor editTextBoldCursor, byte b) {
+    public iv0(w48 w48Var, EditTextBoldCursor editTextBoldCursor, byte b) {
         this.a = b;
-        this.b = f38Var;
+        this.b = w48Var;
         this.c = editTextBoldCursor;
     }
 
@@ -18,16 +18,16 @@ public final class iv0 implements View.OnFocusChangeListener {
     public final void onFocusChange(View view, boolean z) {
         byte b = this.a;
         EditTextBoldCursor editTextBoldCursor = this.c;
-        f38 f38Var = this.b;
+        w48 w48Var = this.b;
         switch (b) {
             case 0:
-                f38Var.c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
+                w48Var.c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
                 return;
             case 1:
-                f38Var.c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
+                w48Var.c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
                 return;
             default:
-                f38Var.c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
+                w48Var.c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
                 return;
         }
     }

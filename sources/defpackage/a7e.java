@@ -6,26 +6,21 @@ import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class a7e extends TLMethod {
-    public boolean enabled;
-    private int flags;
-    public p5c peer;
+    public oac stickerset;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override
     public final String getName() {
-        return "payments.toggleChatStarGiftNotifications";
+        return "messages.uninstallStickerSet";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1626009505);
-        int flag = TLObject.setFlag(this.flags, 1, this.enabled);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-110209570);
+        this.stickerset.serializeToStream(outputSerializedData);
     }
 }

@@ -1,95 +1,112 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class poa extends hb4 {
-    public final uua X;
-    public final ooa Y;
-    public final uqa Z;
+public final class poa extends Drawable {
+    public final Paint a;
+    public final ic9 b;
+    public final Drawable c;
+    public final ule d;
+    public int e;
+    public int f;
+    public int g;
 
-    public poa(uqa uqaVar, ooa ooaVar) {
-        super(100, false);
-        this.Z = uqaVar;
-        this.Y = ooaVar;
-        this.X = new Object();
-    }
-
-    @Override
-    public final uua B1(int i) {
-        TLRPC.Document document;
-        int i2;
-        int i3;
-        of9 adapter = this.Y.h.getAdapter();
-        uqa uqaVar = this.Z;
-        kqa[] kqaVarArr = uqaVar.i1;
-        if (adapter == uqaVar.H && !kqaVarArr[5].a.isEmpty()) {
-            document = ((xa7) kqaVarArr[5].a.get(i)).I0();
-        } else {
-            document = null;
-        }
-        uua uuaVar = this.X;
-        uuaVar.b = 100.0f;
-        uuaVar.a = 100.0f;
-        if (document != null) {
-            TLRPC.PhotoSize y = og4.y(document.thumbs, 90, false, null, false);
-            if (y != null && (i2 = y.w) != 0 && (i3 = y.h) != 0) {
-                uuaVar.a = i2;
-                uuaVar.b = i3;
-            }
-            ArrayList<TLRPC.DocumentAttribute> arrayList = document.attributes;
-            for (int i4 = 0; i4 < arrayList.size(); i4++) {
-                TLRPC.DocumentAttribute documentAttribute = arrayList.get(i4);
-                if ((documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
-                    uuaVar.a = documentAttribute.w;
-                    uuaVar.b = documentAttribute.h;
-                    break;
-                }
-            }
-        }
-        return uuaVar;
-    }
-
-    @Override
-    public final void S(ij2 ij2Var, hg9 hg9Var, View view, v4 v4Var) {
-        i75 i75Var;
-        super.S(ij2Var, hg9Var, view, v4Var);
-        AccessibilityNodeInfo accessibilityNodeInfo = v4Var.a;
-        AccessibilityNodeInfo.CollectionItemInfo collectionItemInfo = accessibilityNodeInfo.getCollectionItemInfo();
-        if (collectionItemInfo != null) {
-            i75Var = new i75(collectionItemInfo, (byte) 3);
-        } else {
-            i75Var = null;
-        }
-        if (i75Var != null) {
-            AccessibilityNodeInfo.CollectionItemInfo collectionItemInfo2 = (AccessibilityNodeInfo.CollectionItemInfo) i75Var.b;
-            if (collectionItemInfo2.isHeading()) {
-                accessibilityNodeInfo.setCollectionItemInfo(AccessibilityNodeInfo.CollectionItemInfo.obtain(collectionItemInfo2.getRowIndex(), collectionItemInfo2.getRowSpan(), collectionItemInfo2.getColumnIndex(), collectionItemInfo2.getColumnSpan(), false));
-            }
-        }
-    }
-
-    @Override
-    public final void y0(hg9 hg9Var, int[] iArr) {
-        super.y0(hg9Var, iArr);
-        ooa ooaVar = this.Y;
-        int i = ooaVar.y;
-        if (i != 0 && !uqa.n0(i)) {
-            if (ooaVar.y == 1) {
-                iArr[1] = Math.max(iArr[1], nm.M(56.0f) << 1);
-                return;
-            }
+    public poa(Context context, View view, boolean z, int i, ule uleVar) {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.g = 255;
+        this.d = uleVar;
+        this.e = yle.u0(yle.Qk, uleVar);
+        this.f = yle.u0(yle.Rk, uleVar);
+        paint.setShader(new LinearGradient(0.0f, 0.0f, nm.M(56.0f), nm.M(56.0f), new int[]{this.e, this.f}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
+        if (z) {
+            ic9 ic9Var = new ic9(2131624249, nm.M(42.0f), nm.M(42.0f), true, null);
+            this.b = ic9Var;
+            ic9Var.N(view);
+            nm.i3(new i15(ic9Var, (byte) 8), 450L);
+            this.c = null;
             return;
         }
-        iArr[1] = Math.max(iArr[1], yqa.a(1) << 1);
+        this.b = null;
+        Drawable e = h50.e(context, i);
+        this.c = e;
+        e.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
     }
 
     @Override
-    public final int z() {
-        if (this.Y.h.getAdapter() != this.Z.H) {
-            return 0;
+    public final void draw(Canvas canvas) {
+        float f;
+        Paint paint = this.a;
+        ule uleVar = this.d;
+        try {
+            int u0 = yle.u0(yle.Qk, uleVar);
+            int u02 = yle.u0(yle.Rk, uleVar);
+            if (u0 != this.e || u02 != this.f) {
+                this.e = u0;
+                this.f = u02;
+                paint.setShader(new LinearGradient(0.0f, 0.0f, nm.M(56.0f), nm.M(56.0f), new int[]{u0, u02}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
+            }
+        } catch (Exception e) {
+            ug4.g(e, true);
         }
-        return A();
+        canvas.save();
+        canvas.translate(getBounds().left, getBounds().top);
+        RectF rectF = nm.P;
+        rectF.set(0.0f, 0.0f, getBounds().width(), getBounds().height());
+        paint.setAlpha(this.g);
+        float min = (this.g / 255.0f) * (Math.min(getBounds().width(), getBounds().height()) / 2.0f);
+        canvas.drawRoundRect(rectF, min, min, paint);
+        canvas.restore();
+        Drawable drawable = this.b;
+        if (drawable != null) {
+            f = 20.0f;
+        } else {
+            f = 15.0f;
+        }
+        int M = nm.M(f);
+        Rect rect = nm.Q;
+        rect.set(getBounds().centerX() - M, getBounds().centerY() - M, getBounds().centerX() + M, getBounds().centerY() + M);
+        if (drawable == null) {
+            drawable = this.c;
+        }
+        if (drawable != null) {
+            drawable.setBounds(rect);
+            drawable.setAlpha(this.g);
+            drawable.draw(canvas);
+        }
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return nm.M(56.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return nm.M(56.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.g = i;
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

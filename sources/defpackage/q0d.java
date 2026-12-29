@@ -1,8 +1,14 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
-public final class q0d extends p0d {
+import org.telegram.tgnet.OutputSerializedData;
+public final class q0d extends rvc {
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+    public final String getName() {
+        return "updateSavedRingtones";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1960361625);
     }
 }

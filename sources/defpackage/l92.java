@@ -1,42 +1,6 @@
 package defpackage;
-
-import android.os.SystemClock;
-import android.text.StaticLayout;
-import android.view.View;
-import java.util.ArrayList;
 public final class l92 {
-    public final View a;
-    public final String b;
-    public zfb c;
-    public ArrayList d;
-    public boolean e;
-    public boolean f;
-    public long g;
-    public long h;
-    public float i;
-    public String j;
-    public float k;
-    public StaticLayout l;
-    public float m;
-    public long n;
-
-    public l92(View view, String str) {
-        this.a = view;
-        this.b = str;
-        long uptimeMillis = SystemClock.uptimeMillis();
-        this.h = uptimeMillis;
-        this.n = uptimeMillis;
-    }
-
-    public final void a() {
-        zfb zfbVar = this.c;
-        if (zfbVar != null) {
-            zfbVar.e();
-            this.c = null;
-        }
-        this.d = null;
-        this.e = false;
-        this.l = null;
-        this.j = null;
-    }
+    public String a;
+    public long b;
+    public long c;
 }

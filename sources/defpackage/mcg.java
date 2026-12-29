@@ -1,92 +1,46 @@
 package defpackage;
+public final class mcg extends ucg {
+    public final transient int r;
+    public final transient int s;
+    public final ucg w;
 
-import java.util.AbstractList;
-import java.util.Collection;
-import java.util.List;
-import java.util.RandomAccess;
-public abstract class mcg extends AbstractList implements smg {
-    public boolean a = true;
-
-    @Override
-    public final boolean add(Object obj) {
-        c();
-        return super.add(obj);
+    public mcg(ucg ucgVar, int i, int i2) {
+        super((byte) 2);
+        this.w = ucgVar;
+        this.r = i;
+        this.s = i2;
     }
 
     @Override
-    public boolean addAll(int i, Collection collection) {
-        c();
-        return super.addAll(i, collection);
-    }
-
-    public final void c() {
-        if (this.a) {
-            return;
-        }
-        i1g.a();
+    public final Object get(int i) {
+        ndi.a(i, this.s);
+        return this.w.get(i + this.r);
     }
 
     @Override
-    public void clear() {
-        c();
-        super.clear();
+    public final int q() {
+        return this.w.s() + this.r + this.s;
     }
 
     @Override
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof List)) {
-            return false;
-        }
-        if (!(obj instanceof RandomAccess)) {
-            return super.equals(obj);
-        }
-        List list = (List) obj;
-        int size = size();
-        if (size != list.size()) {
-            return false;
-        }
-        for (int i = 0; i < size; i++) {
-            if (!get(i).equals(list.get(i))) {
-                return false;
-            }
-        }
-        return true;
+    public final int s() {
+        return this.w.s() + this.r;
     }
 
     @Override
-    public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
-        }
-        return i;
+    public final int size() {
+        return this.s;
     }
 
     @Override
-    public final boolean remove(Object obj) {
-        c();
-        return super.remove(obj);
+    public final Object[] v() {
+        return this.w.v();
     }
 
     @Override
-    public final boolean removeAll(Collection collection) {
-        c();
-        return super.removeAll(collection);
-    }
-
-    @Override
-    public final boolean retainAll(Collection collection) {
-        c();
-        return super.retainAll(collection);
-    }
-
-    @Override
-    public boolean addAll(Collection collection) {
-        c();
-        return super.addAll(collection);
+    public final ucg subList(int i, int i2) {
+        ndi.c(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

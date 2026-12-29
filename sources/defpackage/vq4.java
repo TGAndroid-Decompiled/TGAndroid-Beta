@@ -1,40 +1,45 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MenuItem;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ArrayAdapter;
-public final class vq4 extends ArrayAdapter {
-    public final br4 a;
+import android.view.animation.Animation;
+import android.view.animation.Transformation;
+public final class vq4 extends Animation {
+    public final byte a;
+    public final float b;
+    public final float c;
+    public final int d;
+    public final cr4 e;
 
-    public vq4(br4 br4Var, Context context) {
-        super(context, 0);
-        this.a = br4Var;
+    public vq4(cr4 cr4Var, float f, float f2, int i, byte b) {
+        this.a = b;
+        this.e = cr4Var;
+        this.b = f;
+        this.c = f2;
+        this.d = i;
     }
 
     @Override
-    public final View getView(int i, View view, ViewGroup viewGroup) {
-        br4 br4Var = this.a;
-        ar4 ar4Var = br4Var.q;
-        MenuItem menuItem = (MenuItem) getItem(i);
-        int width = br4Var.I.getWidth();
-        boolean z = false;
-        if (view != null) {
-            int i2 = ar4Var.b;
-            if (ar4Var.e.Q.j != null) {
-                z = true;
-            }
-            dr4.e(view, menuItem, z);
-        } else {
-            dr4 dr4Var = ar4Var.e.Q;
-            Context context = ar4Var.d;
-            pq4 pq4Var = dr4.p;
-            view = dr4Var.b(context, menuItem, true, false, false);
-            int i3 = ar4Var.c;
-            view.setPadding(i3, 0, i3, 0);
+    public final void applyTransformation(float f, Transformation transformation) {
+        byte b = this.a;
+        int i = this.d;
+        cr4 cr4Var = this.e;
+        float f2 = this.c;
+        float f3 = this.b;
+        switch (b) {
+            case 0:
+                float z = sh4.z(f2, f3, f, f3);
+                cr4Var.getClass();
+                cr4Var.i.setX(z + (cr4Var.f.getWidth() - i));
+                float f4 = 1.0f - f;
+                cr4Var.l.setAlpha(f4);
+                cr4Var.j.setAlpha(f4);
+                return;
+            default:
+                float z2 = sh4.z(f2, f3, f, f3);
+                cr4Var.getClass();
+                cr4Var.i.setX(z2 + (cr4Var.f.getWidth() - i));
+                cr4Var.l.setAlpha(f);
+                cr4Var.j.setAlpha(f);
+                return;
         }
-        view.setMinimumWidth(width);
-        return view;
     }
 }

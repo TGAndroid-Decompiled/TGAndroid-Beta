@@ -5,23 +5,23 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class yod extends TLMethod {
-    public String phone_code_hash;
-    public String phone_number;
+    public long secure_secret_id;
+    public dac value;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return r5d.a(inputSerializedData, i, z);
+        return xpc.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "auth.resetLoginEmail";
+        return "account.saveSecureValue";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2123760019);
-        outputSerializedData.writeString(this.phone_number);
-        outputSerializedData.writeString(this.phone_code_hash);
+        outputSerializedData.writeInt32(-1986010339);
+        this.value.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.secure_secret_id);
     }
 }

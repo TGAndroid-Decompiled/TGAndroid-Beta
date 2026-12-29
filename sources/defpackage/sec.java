@@ -2,21 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-public final class sec extends ibc {
+public class sec extends aec {
+    public long inviter_id;
+
     @Override
     public final String getName() {
-        return "messageActionSuggestProfilePhoto";
+        return "messageActionChatJoinedByLink";
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.inviter_id = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1474192222);
-        this.photo.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(51520707);
+        outputSerializedData.writeInt64(this.inviter_id);
     }
 }

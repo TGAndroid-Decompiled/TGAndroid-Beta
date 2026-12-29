@@ -2,27 +2,24 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class hnd extends TLMethod {
-    public c5c peer;
-    public q5c settings;
+    public long hash;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+        return d6d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "account.updateNotifySettings";
+        return "account.getChannelDefaultEmojiStatuses";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2067899501);
-        this.peer.serializeToStream(outputSerializedData);
-        this.settings.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(1999087573);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

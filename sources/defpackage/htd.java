@@ -1,40 +1,29 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class htd extends TLMethod {
-    public String q;
+    public y4c channel;
+    public n5c password;
+    public sbc user_id;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -365775695) {
-            if (i != -352114556) {
-                tLObject = null;
-            } else {
-                ?? tLObject2 = new TLObject();
-                tLObject2.peers = new ArrayList<>();
-                tLObject2.chats = new ArrayList<>();
-                tLObject2.users = new ArrayList<>();
-                tLObject = tLObject2;
-            }
-        } else {
-            tLObject = new TLObject();
-        }
-        return (m7d) TLObject.TLdeserialize("contacts.SponsoredPeers", tLObject, inputSerializedData, i, z);
+        return y1d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "contacts.getSponsoredPeers";
+        return "channels.editCreator";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1228356717);
-        outputSerializedData.writeString(this.q);
+        outputSerializedData.writeInt32(-1892102881);
+        this.channel.serializeToStream(outputSerializedData);
+        this.user_id.serializeToStream(outputSerializedData);
+        this.password.serializeToStream(outputSerializedData);
     }
 }

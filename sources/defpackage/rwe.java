@@ -1,35 +1,33 @@
 package defpackage;
 
-import java.util.ArrayDeque;
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class rwe {
-    public final int a;
-    public final dt4 b;
-    public boolean i;
-    public byte[] j;
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public final ArrayList e = new ArrayList();
-    public final ArrayDeque f = new ArrayDeque();
-    public final ArrayDeque g = new ArrayDeque();
-    public final HashMap h = new HashMap();
-    public long k = -9223372036854775807L;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class rwe implements RequestDelegate {
+    public final long a;
+    public final int b;
+    public final wwe c;
 
-    public rwe(int i, dt4 dt4Var) {
-        this.a = i;
-        this.b = dt4Var;
+    public rwe(wwe wweVar, long j, int i) {
+        this.c = wweVar;
+        this.a = j;
+        this.b = i;
     }
 
-    public final int a() {
-        dt4 dt4Var = this.b;
-        if (sm7.i(dt4Var.t)) {
-            int i = dt4Var.P;
-            if (i != -1) {
-                return i;
+    @Override
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tL_error == null) {
+            qcd qcdVar = (qcd) tLObject;
+            wwe wweVar = this.c;
+            mk7 messagesController = wweVar.getMessagesController();
+            int i = qcdVar.pts;
+            int i2 = qcdVar.pts_count;
+            long j = this.a;
+            messagesController.a4(i, i2, j);
+            int i3 = qcdVar.offset;
+            if (i3 > 0) {
+                wweVar.d(this.b, i3, j);
             }
-            return 48000;
         }
-        return 90000;
     }
 }

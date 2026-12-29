@@ -1,9 +1,15 @@
 package defpackage;
-public final class mc7 extends vc9 {
+public final class mc7 implements ubf {
+    public final byte a;
+    public final Object b;
+
+    public mc7(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        setPivotX(getMeasuredWidth());
-        setPivotY(getMeasuredHeight());
+    public final void a(java.lang.Object r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mc7.a(java.lang.Object):void");
     }
 }

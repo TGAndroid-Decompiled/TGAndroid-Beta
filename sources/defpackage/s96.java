@@ -1,37 +1,29 @@
 package defpackage;
-public abstract class s96 {
-    public static final int[] a;
 
-    static {
-        int[] iArr = new int[t96.values().length];
-        try {
-            iArr[t96.ON_CREATE.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
-        }
-        try {
-            iArr[t96.ON_STOP.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            iArr[t96.ON_START.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        try {
-            iArr[t96.ON_PAUSE.ordinal()] = 4;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            iArr[t96.ON_RESUME.ordinal()] = 5;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            iArr[t96.ON_DESTROY.ordinal()] = 6;
-        } catch (NoSuchFieldError unused6) {
-        }
-        try {
-            iArr[t96.ON_ANY.ordinal()] = 7;
-        } catch (NoSuchFieldError unused7) {
-        }
-        a = iArr;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class s96 extends FrameLayout {
+    public TextView a;
+
+    public void setCellHeight(int i) {
+        setLayoutParams(new ViewGroup.LayoutParams(nm.M(54.0f), i));
+    }
+
+    public void setLetter(String str) {
+        this.a.setText(str.toUpperCase());
+    }
+
+    public void setLetterProgress(float f) {
+        TextView textView = this.a;
+        textView.setAlpha(f);
+        float f2 = (0.4f * f) + 0.6f;
+        textView.setScaleX(f2);
+        textView.setScaleY(f2);
+        textView.setTranslationX((1.0f - f) * (-nm.M(10.0f)));
+    }
+
+    public void setLetterTextSize(float f) {
+        this.a.setTextSize(1, f);
     }
 }

@@ -1,76 +1,51 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class fy7 extends la {
-    public int c;
-    public int d;
-    public String e;
-    public String f;
-    public ky7 g;
-    public int h;
-    public boolean i;
+import android.app.Notification;
+import android.os.Parcel;
+public final class fy7 {
+    public final String a;
+    public final int b;
+    public final String c;
+    public final Notification d;
 
-    public static fy7 b(int i, String str, boolean z) {
-        ?? laVar = new la(1, true);
-        laVar.c = i;
-        laVar.e = str;
-        laVar.i = z;
-        return laVar;
+    public fy7(String str, int i, String str2, Notification notification) {
+        this.a = str;
+        this.b = i;
+        this.c = str2;
+        this.d = notification;
     }
 
-    public static fy7 c(int i, String str, String str2) {
-        ?? laVar = new la(5, true);
-        laVar.c = i;
-        laVar.e = str;
-        laVar.f = str2;
-        return laVar;
-    }
-
-    public static fy7 d(int i, String str) {
-        ?? laVar = new la(4, true);
-        laVar.c = i;
-        laVar.e = str;
-        return laVar;
-    }
-
-    @Override
-    public final boolean a(la laVar) {
-        if (this != laVar) {
-            if (fy7.class == laVar.getClass()) {
-                fy7 fy7Var = (fy7) laVar;
-                if (this.c == fy7Var.c && this.d == fy7Var.d && this.h == fy7Var.h && this.i == fy7Var.i && Objects.equals(this.e, fy7Var.e) && Objects.equals(this.f, fy7Var.f) && this.g == fy7Var.g) {
-                    return true;
-                }
-                return false;
+    public final void a(or5 or5Var) {
+        String str = this.a;
+        int i = this.b;
+        String str2 = this.c;
+        mr5 mr5Var = (mr5) or5Var;
+        mr5Var.getClass();
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken(or5.g);
+            obtain.writeString(str);
+            obtain.writeInt(i);
+            obtain.writeString(str2);
+            Notification notification = this.d;
+            if (notification != null) {
+                obtain.writeInt(1);
+                notification.writeToParcel(obtain, 0);
+            } else {
+                obtain.writeInt(0);
             }
-            return false;
+            mr5Var.a.transact(1, obtain, null, 1);
+        } finally {
+            obtain.recycle();
         }
-        return true;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && fy7.class == obj.getClass()) {
-                fy7 fy7Var = (fy7) obj;
-                if (this.c == fy7Var.c && this.h == fy7Var.h) {
-                    if (this.a != 8) {
-                        if (this.d == fy7Var.d && Objects.equals(this.e, fy7Var.e)) {
-                            if (this.a != 6 && !Objects.equals(this.f, fy7Var.f)) {
-                                return false;
-                            }
-                        } else {
-                            return false;
-                        }
-                    }
-                    if (this.g == fy7Var.g) {
-                        return true;
-                    }
-                    return false;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("NotifyTask[packageName:");
+        sb.append(this.a);
+        sb.append(", id:");
+        sb.append(this.b);
+        sb.append(", tag:");
+        return h50.k(sb, this.c, "]");
     }
 }

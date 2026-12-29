@@ -1,77 +1,87 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.DeadObjectException;
-import android.os.RemoteException;
-import com.google.android.gms.common.api.Status;
-import java.util.Set;
-public final class n3g implements z3g {
-    public final b4g a;
+import android.graphics.Rect;
+import android.util.Log;
+import android.view.WindowInsets;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.Field;
+public final class n3g extends r3g {
+    public static Field e = null;
+    public static boolean f = false;
+    public static Constructor g = null;
+    public static boolean h = false;
+    public WindowInsets c;
+    public ex5 d;
 
-    public n3g(b4g b4gVar) {
-        this.a = b4gVar;
+    public n3g() {
+        this.c = k();
     }
 
-    @Override
-    public final void M(int i) {
-        b4g b4gVar = this.a;
-        b4gVar.h();
-        b4gVar.p.I(i);
-    }
-
-    @Override
-    public final ji0 e(ji0 ji0Var) {
-        b4g b4gVar = this.a;
-        try {
-            w3g w3gVar = b4gVar.o;
-            v37 v37Var = w3gVar.Q;
-            ((Set) v37Var.b).add(ji0Var);
-            ji0Var.g.set((u4g) v37Var.c);
-            kp kpVar = ji0Var.o;
-            p75 p75Var = (p75) w3gVar.I.get(kpVar);
-            dvh.i(p75Var, "Appropriate Api was not requested.");
-            if (!p75Var.q() && b4gVar.i.containsKey(kpVar)) {
-                ji0Var.o(new Status(17, null, null, null));
-                return ji0Var;
-            }
+    private static WindowInsets k() {
+        if (!f) {
             try {
-                ji0Var.n(p75Var);
-            } catch (DeadObjectException e) {
-                ji0Var.o(new Status(8, e.getLocalizedMessage(), null, null));
-                throw e;
-            } catch (RemoteException e2) {
-                ji0Var.o(new Status(8, e2.getLocalizedMessage(), null, null));
+                e = WindowInsets.class.getDeclaredField("CONSUMED");
+            } catch (ReflectiveOperationException e2) {
+                Log.i("WindowInsetsCompat", "Could not retrieve WindowInsets.CONSUMED field", e2);
             }
-            return ji0Var;
-        } catch (DeadObjectException unused) {
-            m3g m3gVar = new m3g(this, this);
-            u3g u3gVar = b4gVar.e;
-            u3gVar.sendMessage(u3gVar.obtainMessage(1, m3gVar));
-            return ji0Var;
+            f = true;
+        }
+        Field field = e;
+        if (field != null) {
+            try {
+                WindowInsets windowInsets = (WindowInsets) field.get(null);
+                if (windowInsets != null) {
+                    return new WindowInsets(windowInsets);
+                }
+            } catch (ReflectiveOperationException e3) {
+                Log.i("WindowInsetsCompat", "Could not get value from WindowInsets.CONSUMED field", e3);
+            }
+        }
+        if (!h) {
+            try {
+                g = WindowInsets.class.getConstructor(Rect.class);
+            } catch (ReflectiveOperationException e4) {
+                Log.i("WindowInsetsCompat", "Could not retrieve WindowInsets(Rect) constructor", e4);
+            }
+            h = true;
+        }
+        Constructor constructor = g;
+        if (constructor != null) {
+            try {
+                return (WindowInsets) constructor.newInstance(new Rect());
+            } catch (ReflectiveOperationException e5) {
+                Log.i("WindowInsetsCompat", "Could not invoke WindowInsets(Rect) constructor", e5);
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public b4g b() {
+        a();
+        b4g h2 = b4g.h(null, this.c);
+        ex5[] ex5VarArr = this.b;
+        y3g y3gVar = h2.a;
+        y3gVar.q(ex5VarArr);
+        y3gVar.s(this.d);
+        return h2;
+    }
+
+    @Override
+    public void f(ex5 ex5Var) {
+        this.d = ex5Var;
+    }
+
+    @Override
+    public void h(ex5 ex5Var) {
+        WindowInsets windowInsets = this.c;
+        if (windowInsets != null) {
+            this.c = windowInsets.replaceSystemWindowInsets(ex5Var.a, ex5Var.b, ex5Var.c, ex5Var.d);
         }
     }
 
-    @Override
-    public final boolean j0() {
-        b4g b4gVar = this.a;
-        b4gVar.o.getClass();
-        b4gVar.h();
-        return true;
-    }
-
-    @Override
-    public final void d() {
-    }
-
-    @Override
-    public final void q0() {
-    }
-
-    @Override
-    public final void i(Bundle bundle) {
-    }
-
-    @Override
-    public final void p0(vu2 vu2Var, mp mpVar, boolean z) {
+    public n3g(b4g b4gVar) {
+        super(b4gVar);
+        this.c = b4gVar.g();
     }
 }

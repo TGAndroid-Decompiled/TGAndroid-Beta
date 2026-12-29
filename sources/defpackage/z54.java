@@ -1,37 +1,29 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class z54 implements hz2, Serializable {
-    public static final z54 a = new Object();
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class z54 extends FrameLayout {
+    public int a;
 
-    @Override
-    public final fz2 get(gz2 gz2Var) {
-        gz2Var.getClass();
-        return null;
-    }
-
-    public final int hashCode() {
-        return 0;
+    public z54(Context context) {
+        this(context, 8);
     }
 
     @Override
-    public final hz2 minusKey(gz2 gz2Var) {
-        gz2Var.getClass();
-        return this;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(this.a, 1073741824));
     }
 
-    @Override
-    public final hz2 plus(hz2 hz2Var) {
-        hz2Var.getClass();
-        return hz2Var;
+    public void setHeight(int i) {
+        if (this.a != i) {
+            this.a = i;
+            requestLayout();
+        }
     }
 
-    public final String toString() {
-        return "EmptyCoroutineContext";
-    }
-
-    @Override
-    public final Object fold(Object obj, kx4 kx4Var) {
-        return obj;
+    public z54(Context context, int i) {
+        super(context);
+        this.a = i;
     }
 }

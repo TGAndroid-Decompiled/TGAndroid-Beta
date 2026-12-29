@@ -1,25 +1,51 @@
 package defpackage;
-public final class if9 {
-    public static final if9 a;
-    public static final if9 b;
-    public static final if9[] c;
-    if9 EF0;
 
-    static {
-        Enum r0 = new Enum("FULL_BACKGROUND", 0);
-        Enum r1 = new Enum("SECTION_COLOR_BACKGROUND", 1);
-        ?? r3 = new Enum("OPTIMIZED_BACKGROUND", 2);
-        a = r3;
-        ?? r5 = new Enum("DRAW_VERTICES", 3);
-        b = r5;
-        c = new if9[]{r0, r1, r3, r5};
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+public final class if9 extends FrameLayout implements rle {
+    public final cg0 a;
+    public final tw b;
+    public final Paint c;
+    public bxb d;
+    public final sd0 e;
+
+    public if9(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.e = new sd0((ule) null);
+        cg0 cg0Var = new cg0(getContext());
+        this.a = cg0Var;
+        cg0Var.setRoundRadius(nm.M(30.0f));
+        tw twVar = new tw(context);
+        Paint paint2 = new Paint(1);
+        twVar.b = paint2;
+        twVar.c = twVar.getContext().getDrawable(2131231945);
+        int i = yle.b5;
+        paint2.setColor(yle.v0(null, i, false));
+        this.b = twVar;
+        twVar.setAlpha(0.0f);
+        addView(cg0Var, euh.d(-1, -1.0f, 0, 5.0f, 5.0f, 5.0f, 5.0f));
+        addView(twVar, euh.d(28, 28.0f, 85, 0.0f, 0.0f, 0.0f, 3.0f));
+        paint.setColor(yle.v0(null, i, false));
     }
 
-    public static if9 valueOf(String str) {
-        return (if9) Enum.valueOf(if9.class, str);
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (getMeasuredHeight() / 2.0f) - nm.M(2.0f), this.c);
+        super.dispatchDraw(canvas);
     }
 
-    public static if9[] values() {
-        return (if9[]) c.clone();
+    @Override
+    public final void updateColors() {
+        this.c.setColor(yle.v0(null, yle.b5, false));
+        invalidate();
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -28,7 +28,7 @@ public final class b extends FrameLayout {
     public LinearGradient r;
     public final Matrix s;
     public Paint w;
-    public yw3 x;
+    public zw3 x;
     public boolean y;
 
     public b(Context context, ActionBarLayout actionBarLayout) {
@@ -45,19 +45,19 @@ public final class b extends FrameLayout {
         int paddingLeft = getPaddingLeft();
         int paddingRight = getPaddingRight();
         int paddingBottom = getPaddingBottom();
-        Paint k0 = aje.k0(i);
-        yw3 yw3Var = yw3.c;
-        if (paddingLeft > 0 && this.x != yw3Var) {
+        Paint k0 = yle.k0(i);
+        zw3 zw3Var = zw3.c;
+        if (paddingLeft > 0 && this.x != zw3Var) {
             canvas2 = canvas;
             canvas2.drawRect(0.0f, 0.0f, paddingLeft + 1, getHeight(), k0);
         } else {
             canvas2 = canvas;
         }
-        if (paddingRight > 0 && this.x != yw3Var) {
+        if (paddingRight > 0 && this.x != zw3Var) {
             canvas2.drawRect(getWidth() - (paddingRight + 1), 0.0f, getWidth(), getHeight(), k0);
         }
         if (paddingBottom > 0) {
-            if (this.x == yw3.a || z) {
+            if (this.x == zw3.a || z) {
                 canvas2.drawRect(0.0f, getHeight() - (paddingBottom + 1), getWidth(), getHeight(), k0);
             }
         }
@@ -71,8 +71,8 @@ public final class b extends FrameLayout {
             actionBarLayout.n(this, actionBarLayout.w1);
             return;
         }
-        WeakHashMap weakHashMap = fef.a;
-        vdf.c(this);
+        WeakHashMap weakHashMap = cif.a;
+        shf.c(this);
     }
 
     public final void b() {
@@ -106,25 +106,25 @@ public final class b extends FrameLayout {
                 }
             }
         } catch (Exception e) {
-            tg4.g(e, true);
+            ug4.g(e, true);
         }
     }
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
         int v0;
-        dx5 dx5Var;
+        ex5 ex5Var;
         ActionBarLayout actionBarLayout = this.I;
         if (actionBarLayout.W0) {
             super.dispatchDraw(canvas);
             return;
         }
-        uu3 uu3Var = actionBarLayout.y;
+        vu3 vu3Var = actionBarLayout.y;
         boolean z = false;
-        if (uu3Var != null) {
-            v0 = uu3Var.getInternalNavbarPaint().getColor();
+        if (vu3Var != null) {
+            v0 = vu3Var.getInternalNavbarPaint().getColor();
         } else {
-            v0 = aje.v0(null, aje.U6, false);
+            v0 = yle.v0(null, yle.U6, false);
         }
         boolean z2 = true;
         if (this == actionBarLayout.x) {
@@ -135,12 +135,12 @@ public final class b extends FrameLayout {
             }
             float e = snVar.e(z);
             if (e > 0.0f) {
-                a(canvas, this.H, aje.q1(e, v0));
+                a(canvas, this.H, yle.q1(e, v0));
             }
         } else {
             e lastFragment = actionBarLayout.getLastFragment();
             if (lastFragment != null && !lastFragment.inPreviewMode) {
-                if (this == actionBarLayout.s && this.x != yw3.a) {
+                if (this == actionBarLayout.s && this.x != zw3.a) {
                     int childCount = getChildCount();
                     for (int i = 0; i < childCount; i++) {
                         if (getChildAt(i) instanceof zx) {
@@ -150,9 +150,9 @@ public final class b extends FrameLayout {
                 }
                 z2 = false;
                 a(canvas, z2, v0);
-                if (z2 && this.y && actionBarLayout.u(false) <= 0 && (dx5Var = actionBarLayout.x1) != null && dx5Var.d > 0) {
+                if (z2 && this.y && actionBarLayout.u(false) <= 0 && (ex5Var = actionBarLayout.x1) != null && ex5Var.d > 0) {
                     super.dispatchDraw(canvas);
-                    canvas.drawRect(0.0f, getHeight() - actionBarLayout.x1.d, getWidth(), getHeight(), aje.k0(v0));
+                    canvas.drawRect(0.0f, getHeight() - actionBarLayout.x1.d, getWidth(), getHeight(), yle.k0(v0));
                     return;
                 }
             }
@@ -177,7 +177,7 @@ public final class b extends FrameLayout {
         ActionBarLayout actionBarLayout = this.I;
         zh0 zh0Var = null;
         if (!actionBarLayout.Y0.isEmpty()) {
-            eVar = (e) mq1.n(1, actionBarLayout.Y0);
+            eVar = (e) oq1.n(1, actionBarLayout.Y0);
         } else {
             eVar = null;
         }
@@ -233,7 +233,7 @@ public final class b extends FrameLayout {
                 }
                 this.n = navigationBarColor;
                 this.h = i7;
-                LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, i7, new int[]{aje.q1(0.1f, navigationBarColor), aje.q1(1.0f, navigationBarColor)}, new float[]{0.0f, 0.88f}, Shader.TileMode.CLAMP);
+                LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, i7, new int[]{yle.q1(0.1f, navigationBarColor), yle.q1(1.0f, navigationBarColor)}, new float[]{0.0f, 0.88f}, Shader.TileMode.CLAMP);
                 this.r = linearGradient;
                 this.w.setShader(linearGradient);
             }
@@ -258,12 +258,12 @@ public final class b extends FrameLayout {
     public final void onDraw(Canvas canvas) {
         Canvas canvas2;
         if (this.c != 0) {
-            int i = aje.X5;
-            int v0 = aje.v0(null, i, false);
+            int i = yle.X5;
+            int v0 = yle.v0(null, i, false);
             int i2 = this.e;
             Paint paint = this.d;
             if (i2 != v0) {
-                int v02 = aje.v0(null, i, false);
+                int v02 = yle.v0(null, i, false);
                 this.e = v02;
                 paint.setColor(v02);
             }
@@ -355,7 +355,7 @@ public final class b extends FrameLayout {
         getWindowVisibleDisplayFrame(this.a);
         oz0 oz0Var = actionBarLayout.I;
         if (oz0Var != null) {
-            oz0Var.setCurrentAccount(b6f.w0);
+            oz0Var.setCurrentAccount(t9f.w0);
         }
         int i6 = 0;
         while (true) {
@@ -421,11 +421,11 @@ public final class b extends FrameLayout {
         invalidate();
     }
 
-    public void setShouldHandleBottomInsets(yw3 yw3Var) {
+    public void setShouldHandleBottomInsets(zw3 zw3Var) {
         boolean z;
-        if (this.x != yw3Var) {
-            this.x = yw3Var;
-            if (yw3Var != yw3.a) {
+        if (this.x != zw3Var) {
+            this.x = zw3Var;
+            if (zw3Var != zw3.a) {
                 z = true;
             } else {
                 z = false;
@@ -436,8 +436,8 @@ public final class b extends FrameLayout {
             if (actionBarLayout.w1 != null && getParent() == actionBarLayout) {
                 actionBarLayout.n(this, actionBarLayout.w1);
             } else if (view != null) {
-                WeakHashMap weakHashMap = fef.a;
-                vdf.c(view);
+                WeakHashMap weakHashMap = cif.a;
+                shf.c(view);
             }
         }
     }

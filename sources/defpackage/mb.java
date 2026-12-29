@@ -1,13 +1,13 @@
 package defpackage;
 
 import java.util.List;
-public final class mb implements wb4 {
+public final class mb implements xb4 {
     public final int a;
     public final nb b;
-    public final z68 c;
-    public final z68 d;
-    public final of1 e;
-    public yb4 f;
+    public final r88 c;
+    public final r88 d;
+    public final pf1 e;
+    public zb4 f;
     public long g;
     public long h;
     public int i;
@@ -18,52 +18,52 @@ public final class mb implements wb4 {
     public mb(int i) {
         this.a = (i & 2) != 0 ? i | 1 : i;
         this.b = new nb(0, null, "audio/mp4a-latm", true);
-        this.c = new z68(2048);
+        this.c = new r88(2048);
         this.i = -1;
         this.h = -1L;
-        z68 z68Var = new z68(10);
-        this.d = z68Var;
-        byte[] bArr = z68Var.a;
-        this.e = new of1(bArr.length, bArr);
+        r88 r88Var = new r88(10);
+        this.d = r88Var;
+        byte[] bArr = r88Var.a;
+        this.e = new pf1(bArr.length, bArr);
     }
 
     @Override
-    public final int b(defpackage.xb4 r20, defpackage.o31 r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mb.b(xb4, o31):int");
+    public final int b(defpackage.yb4 r20, defpackage.p31 r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mb.b(yb4, p31):int");
     }
 
     @Override
-    public final boolean c(xb4 xb4Var) {
-        sd3 sd3Var = (sd3) xb4Var;
-        int g = g(sd3Var);
+    public final boolean c(yb4 yb4Var) {
+        td3 td3Var = (td3) yb4Var;
+        int g = g(td3Var);
         int i = g;
         int i2 = 0;
         int i3 = 0;
         do {
-            z68 z68Var = this.d;
-            sd3Var.i(z68Var.a, 0, 2, false);
-            z68Var.N(0);
-            if ((z68Var.H() & 65526) == 65520) {
+            r88 r88Var = this.d;
+            td3Var.i(r88Var.a, 0, 2, false);
+            r88Var.N(0);
+            if ((r88Var.H() & 65526) == 65520) {
                 i2++;
                 if (i2 >= 4 && i3 > 188) {
                     return true;
                 }
-                sd3Var.i(z68Var.a, 0, 4, false);
-                of1 of1Var = this.e;
-                of1Var.l(14);
-                int f = of1Var.f(13);
+                td3Var.i(r88Var.a, 0, 4, false);
+                pf1 pf1Var = this.e;
+                pf1Var.l(14);
+                int f = pf1Var.f(13);
                 if (f <= 6) {
                     i++;
-                    sd3Var.f = 0;
-                    sd3Var.a(i, false);
+                    td3Var.f = 0;
+                    td3Var.a(i, false);
                 } else {
-                    sd3Var.a(f - 6, false);
+                    td3Var.a(f - 6, false);
                     i3 += f;
                 }
             } else {
                 i++;
-                sd3Var.f = 0;
-                sd3Var.a(i, false);
+                td3Var.f = 0;
+                td3Var.a(i, false);
             }
             i2 = 0;
             i3 = 0;
@@ -80,33 +80,33 @@ public final class mb implements wb4 {
 
     @Override
     public final List e() {
-        xr4 xr4Var = dv5.b;
-        return oh9.e;
+        yr4 yr4Var = fv5.b;
+        return gj9.e;
     }
 
     @Override
-    public final void f(yb4 yb4Var) {
-        this.f = yb4Var;
-        this.b.k(yb4Var, new o1f(0, 1));
-        yb4Var.n0();
+    public final void f(zb4 zb4Var) {
+        this.f = zb4Var;
+        this.b.k(zb4Var, new g5f(0, 1));
+        zb4Var.z0();
     }
 
-    public final int g(sd3 sd3Var) {
+    public final int g(td3 td3Var) {
         int i = 0;
         while (true) {
-            z68 z68Var = this.d;
-            sd3Var.i(z68Var.a, 0, 10, false);
-            z68Var.N(0);
-            if (z68Var.D() != 4801587) {
+            r88 r88Var = this.d;
+            td3Var.i(r88Var.a, 0, 10, false);
+            r88Var.N(0);
+            if (r88Var.D() != 4801587) {
                 break;
             }
-            z68Var.O(3);
-            int z = z68Var.z();
+            r88Var.O(3);
+            int z = r88Var.z();
             i += z + 10;
-            sd3Var.a(z, false);
+            td3Var.a(z, false);
         }
-        sd3Var.f = 0;
-        sd3Var.a(i, false);
+        td3Var.f = 0;
+        td3Var.a(i, false);
         if (this.h == -1) {
             this.h = i;
         }
@@ -114,7 +114,7 @@ public final class mb implements wb4 {
     }
 
     @Override
-    public final wb4 a() {
+    public final xb4 a() {
         return this;
     }
 

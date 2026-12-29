@@ -1,46 +1,42 @@
 package defpackage;
 
-import android.view.View;
+import android.content.Context;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class w62 implements xf9 {
-    public final byte a;
-    public final Object b;
+public final class w62 extends r7 {
+    public final byte F0;
+    public final ax7 G0;
 
-    public w62(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public w62(FrameLayout frameLayout, Context context, r6 r6Var, ule uleVar, byte b) {
+        super(context, r6Var, 0, 0, false, uleVar);
+        this.F0 = b;
+        this.G0 = (ax7) frameLayout;
     }
 
     @Override
-    public final void b(View view) {
-        switch (this.a) {
-            case 0:
-                return;
-            default:
-                ((c65) this.b).i++;
-                return;
-        }
-    }
-
-    @Override
-    public final void c(View view) {
-        byte b = this.a;
-        Object obj = this.b;
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        byte b = this.F0;
+        ax7 ax7Var = this.G0;
         switch (b) {
             case 0:
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) obj;
-                if ((view instanceof lg8) && (view.getTag() instanceof Integer)) {
-                    chatAttachAlertPhotoLayout.V.L((lg8) view, ((Integer) view.getTag()).intValue());
-                }
-                boolean z = ChatAttachAlertPhotoLayout.T1;
-                chatAttachAlertPhotoLayout.V0(view, chatAttachAlertPhotoLayout.s0());
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setText(((ChatAttachAlertPhotoLayout) ax7Var).R.getText());
+                return;
+            case 1:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setText(((dz4) ax7Var).H.getText());
                 return;
             default:
-                ((c65) obj).i++;
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setText(((ooe) ax7Var).h.getText());
                 return;
         }
     }
 
-    private final void a(View view) {
+    public w62(ooe ooeVar, Context context, r6 r6Var) {
+        super(context, r6Var, 0);
+        this.F0 = (byte) 2;
+        this.G0 = ooeVar;
     }
 }

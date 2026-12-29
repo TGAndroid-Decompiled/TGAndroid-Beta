@@ -1,24 +1,18 @@
 package defpackage;
 
-import org.telegram.messenger.a;
-public final class oob implements sy7, uy7 {
-    public final qob a;
+import android.graphics.Bitmap;
+public final class oob {
+    public final Bitmap a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
 
-    @Override
-    public final String b(int i) {
-        return this.a.n[i];
-    }
-
-    @Override
-    public final void f(wy7 wy7Var, int i) {
-        qob qobVar = this.a;
-        qobVar.b();
-        fna.n1 = i;
-        a.b.getSharedPreferences("mainconfig", 0).edit().putInt("ChatSwipeAction", fna.n1).apply();
-        qobVar.invalidate();
-        try {
-            wy7Var.performHapticFeedback(3, 2);
-        } catch (Exception unused) {
-        }
+    public oob(Bitmap bitmap, int i, int i2, int i3, int i4) {
+        this.a = bitmap;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
     }
 }

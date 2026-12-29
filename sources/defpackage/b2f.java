@@ -1,32 +1,10 @@
 package defpackage;
 
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class b2f implements Runnable {
-    public final byte a;
-    public final TwoStepVerificationActivity b;
-
-    public b2f(TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
-        this.a = b;
-        this.b = twoStepVerificationActivity;
-    }
-
+import android.view.View;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class b2f extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
     @Override
-    public final void run() {
-        EditTextBoldCursor editTextBoldCursor;
-        byte b = this.a;
-        TwoStepVerificationActivity twoStepVerificationActivity = this.b;
-        switch (b) {
-            case 0:
-                twoStepVerificationActivity.L0();
-                return;
-            default:
-                if (!twoStepVerificationActivity.isFinishing() && !twoStepVerificationActivity.y && (editTextBoldCursor = twoStepVerificationActivity.r) != null && twoStepVerificationActivity.U >= 0) {
-                    editTextBoldCursor.requestFocus();
-                    nm.J3(twoStepVerificationActivity.r);
-                    return;
-                }
-                return;
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (nm.q.y * 0.33f), View.MeasureSpec.getSize(i2)), 1073741824));
     }
 }

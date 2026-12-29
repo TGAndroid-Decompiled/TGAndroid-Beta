@@ -1,12 +1,10 @@
 package defpackage;
+public interface eo2 {
+    void a(boolean z);
 
-import android.content.Context;
-import android.graphics.Bitmap;
-public final class eo2 extends zm8 {
-    public final po2 H;
+    void b();
 
-    public eo2(po2 po2Var, Context context, Bitmap bitmap) {
-        super(context, bitmap);
-        this.H = po2Var;
-    }
+    void c(int i, int i2, boolean z);
+
+    int d(int i);
 }

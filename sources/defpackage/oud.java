@@ -1,35 +1,44 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class oud extends TLMethod {
-    public ArrayList<o3c> posts;
-    public String to_lang;
+    public boolean apply_to_invites;
+    public y4c channel;
+    public boolean enabled;
+    private int flags;
+    public sbc guard_bot;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        ied iedVar;
-        if (870003448 != i) {
-            iedVar = null;
-        } else {
-            iedVar = new ied();
-        }
-        return (ied) TLObject.TLdeserialize("messages.translateResult", iedVar, inputSerializedData, i, z);
+        return y1d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "feed.translatePosts";
+        return "channels.toggleJoinRequest";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-422086306);
-        Vector.serialize(outputSerializedData, this.posts);
-        outputSerializedData.writeString(this.to_lang);
+        boolean z;
+        outputSerializedData.writeInt32(248260120);
+        int flag = TLObject.setFlag(this.flags, 2, this.apply_to_invites);
+        this.flags = flag;
+        if (this.guard_bot != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag2 = TLObject.setFlag(flag, 1, z);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        this.channel.serializeToStream(outputSerializedData);
+        outputSerializedData.writeBool(this.enabled);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.guard_bot.serializeToStream(outputSerializedData);
+        }
     }
 }

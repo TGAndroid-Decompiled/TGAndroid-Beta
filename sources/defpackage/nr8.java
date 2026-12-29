@@ -1,40 +1,40 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.RelativeLayout;
-import org.telegram.ui.PopupNotificationActivity;
-public final class nr8 extends RelativeLayout {
-    public final PopupNotificationActivity a;
+import android.graphics.Canvas;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class nr8 extends dr8 {
+    public final TLRPC.Document b;
+    public final Object c;
 
-    public nr8(PopupNotificationActivity popupNotificationActivity, PopupNotificationActivity popupNotificationActivity2) {
-        super(popupNotificationActivity2);
-        this.a = popupNotificationActivity;
+    public nr8(Object obj, TLRPC.Document document) {
+        boolean z;
+        String str;
+        this.b = document;
+        this.c = obj;
+        dc7.T2(document);
+        ImageReceiver imageReceiver = this.a;
+        if (!dc7.H4(document) && !dc7.b5(document)) {
+            z = false;
+        } else {
+            z = true;
+        }
+        dc7.W2(document, true);
+        tqb f = bt3.f(document, yle.Wc, 1.0f, null);
+        au5 b = au5.b(document);
+        long j = document.size;
+        if (z) {
+            str = "webp";
+        } else {
+            str = null;
+        }
+        imageReceiver.a0(b, "38_38", f, j, str, obj, 0);
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        for (int i5 = 0; i5 < getChildCount(); i5++) {
-            View childAt = getChildAt(i5);
-            if (childAt.getTag() instanceof String) {
-                int left = childAt.getLeft();
-                PopupNotificationActivity popupNotificationActivity = this.a;
-                childAt.layout(left, nm.M(3.0f) + popupNotificationActivity.b.getTop(), childAt.getRight(), popupNotificationActivity.b.getBottom());
-            }
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        PopupNotificationActivity popupNotificationActivity = this.a;
-        int measuredWidth = popupNotificationActivity.b.getMeasuredWidth();
-        int measuredHeight = popupNotificationActivity.b.getMeasuredHeight();
-        for (int i3 = 0; i3 < getChildCount(); i3++) {
-            View childAt = getChildAt(i3);
-            if (childAt.getTag() instanceof String) {
-                childAt.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, 1073741824), View.MeasureSpec.makeMeasureSpec(measuredHeight - nm.M(3.0f), 1073741824));
-            }
-        }
+    public final void c(Canvas canvas, int i, int i2) {
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.g0(0.0f, 0.0f, i, i2);
+        imageReceiver.g(canvas);
     }
 }

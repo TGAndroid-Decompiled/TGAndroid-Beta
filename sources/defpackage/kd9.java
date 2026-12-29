@@ -1,43 +1,33 @@
 package defpackage;
 
-import android.os.Bundle;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class kd9 implements Runnable {
-    public final byte a = 1;
-    public final long b;
-    public final e c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+public final class kd9 extends cg0 {
+    public final boolean K;
+    public final ld9 L;
 
-    public kd9(long j, e eVar) {
-        this.b = j;
-        this.c = eVar;
+    public kd9(ld9 ld9Var, Context context, int i) {
+        super(context);
+        this.L = ld9Var;
+        this.K = i;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        e eVar = this.c;
-        long j = this.b;
-        switch (b) {
-            case 0:
-                eVar.presentFragment(z9b.m0(eVar.getMessagesController().O0(Long.valueOf(-j)), true));
-                return;
-            default:
-                Bundle bundle = new Bundle();
-                if (j >= 0) {
-                    bundle.putLong("user_id", j);
-                } else {
-                    bundle.putLong("chat_id", -j);
-                }
-                bundle.putBoolean("my_profile", true);
-                bundle.putBoolean("open_gifts", true);
-                eVar.presentFragment(new ProfileActivity(bundle, null));
-                return;
+    public final void onDraw(Canvas canvas) {
+        ld9 ld9Var = this.L;
+        r92 r92Var = ld9Var.I;
+        gd7 gd7Var = ld9.L;
+        if (this.K) {
+            r92Var.F.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+            mgb.h(ld9Var.H, canvas, getImageReceiver(), r92Var);
+            return;
         }
+        super.onDraw(canvas);
     }
 
-    public kd9(e eVar, long j) {
-        this.c = eVar;
-        this.b = j;
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return this.L.I.a(this, motionEvent);
     }
 }

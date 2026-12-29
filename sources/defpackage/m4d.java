@@ -1,22 +1,44 @@
 package defpackage;
 
-import java.util.ArrayList;
+import android.graphics.Bitmap;
+import android.graphics.drawable.Drawable;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 public abstract class m4d extends TLObject {
-    public static m4d a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -1707242387) {
-            if (i != -199313886) {
-                tLObject = null;
-            } else {
-                tLObject = new TLObject();
-            }
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.themes = new ArrayList<>();
-            tLObject = tLObject2;
+    public long access_hash;
+    public boolean creator;
+    public boolean dark;
+    public TLRPC.Document document;
+    public int flags;
+    public long id;
+    public boolean isDefault;
+    public boolean pattern;
+    public n4d settings;
+    public String slug;
+    public Bitmap stripedThumb;
+    public Drawable thumbDrawable;
+    public String uploadingImage;
+
+    public static m4d TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tL_wallPaperNoFile_layer128;
+        switch (i) {
+            case -1963717851:
+                tL_wallPaperNoFile_layer128 = new TLRPC.TL_wallPaperNoFile_layer128();
+                break;
+            case -1539849235:
+                tL_wallPaperNoFile_layer128 = new TLObject();
+                break;
+            case -528465642:
+                tL_wallPaperNoFile_layer128 = new TLObject();
+                break;
+            case -263220756:
+                tL_wallPaperNoFile_layer128 = new TLRPC.TL_wallPaper_layer94();
+                break;
+            default:
+                tL_wallPaperNoFile_layer128 = null;
+                break;
         }
-        return (m4d) TLObject.TLdeserialize("account.Themes", tLObject, inputSerializedData, i, z);
+        return (m4d) TLObject.TLdeserialize("WallPaper", tL_wallPaperNoFile_layer128, inputSerializedData, i, z);
     }
 }

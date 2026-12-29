@@ -2,16 +2,16 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class pu0 extends lff {
+public final class pu0 extends ijf {
     public final qu0[] a = new qu0[3];
     public final Context b;
-    public final mf9 c;
+    public final eh9 c;
     public final ru0 d;
 
-    public pu0(ru0 ru0Var, Context context, mf9 mf9Var) {
+    public pu0(ru0 ru0Var, Context context, eh9 eh9Var) {
         this.d = ru0Var;
         this.b = context;
-        this.c = mf9Var;
+        this.c = eh9Var;
     }
 
     @Override
@@ -37,13 +37,13 @@ public final class pu0 extends lff {
     public final CharSequence g(int i) {
         int i2;
         if (i == 1) {
-            i2 = 2131744372;
+            i2 = 2131744339;
         } else if (i == 2) {
-            i2 = 2131744371;
+            i2 = 2131744338;
         } else {
-            i2 = 2131744373;
+            i2 = 2131744340;
         }
-        return ki6.M0(i2, null);
+        return fj6.M0(i2, null);
     }
 
     @Override

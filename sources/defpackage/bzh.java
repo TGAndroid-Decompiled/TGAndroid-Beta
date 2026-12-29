@@ -1,26 +1,17 @@
 package defpackage;
+public final class bzh implements s08 {
+    public static final bzh a = new Object();
 
-import android.content.Context;
-import java.util.ArrayList;
-public final class bzh implements rzh {
-    public final ArrayList a;
-
-    public bzh(Context context, iyh iyhVar) {
-        ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        iyhVar.getClass();
-        arrayList.add(new v0i(context, iyhVar));
+    static {
+        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)), 3)), 4)), 5)));
     }
 
     @Override
-    public final void a(cz czVar) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((rzh) obj).a(czVar);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

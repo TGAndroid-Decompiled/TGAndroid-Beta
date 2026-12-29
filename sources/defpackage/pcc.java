@@ -1,38 +1,36 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class pcc extends ibc {
-    public String transaction_id;
-
-    @Override
-    public final String getName() {
-        return "messageActionGiftTon";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.currency = inputSerializedData.readString(z);
-        this.amount = inputSerializedData.readInt64(z);
-        this.cryptoCurrency = inputSerializedData.readString(z);
-        this.cryptoAmount = inputSerializedData.readInt64(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.transaction_id = inputSerializedData.readString(z);
+public abstract class pcc extends TLObject {
+    public static pcc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        ucc uccVar;
+        switch (i) {
+            case -1715350371:
+                uccVar = new ucc();
+                break;
+            case -1222740358:
+                uccVar = new TLObject();
+                break;
+            case -952869270:
+                uccVar = new TLObject();
+                break;
+            case -146520221:
+                ?? tLObject = new TLObject();
+                tLObject.value = new ArrayList<>();
+                uccVar = tLObject;
+                break;
+            case 736157604:
+                uccVar = new TLObject();
+                break;
+            case 1064139624:
+                uccVar = new TLObject();
+                break;
+            default:
+                uccVar = null;
+                break;
         }
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1465661799);
-        outputSerializedData.writeInt32(this.flags);
-        outputSerializedData.writeString(this.currency);
-        outputSerializedData.writeInt64(this.amount);
-        outputSerializedData.writeString(this.cryptoCurrency);
-        outputSerializedData.writeInt64(this.cryptoAmount);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.transaction_id);
-        }
+        return (pcc) TLObject.TLdeserialize("JSONValue", uccVar, inputSerializedData, i, z);
     }
 }

@@ -1,41 +1,72 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.Components.ColorPicker$RadioButton;
+import android.content.Context;
+import android.graphics.Point;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.Components.q;
-public final class bo2 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final q b;
+public final class bo2 extends EditTextBoldCursor {
+    public final byte Q1;
+    public final int R1;
+    public final q S1;
 
-    public bo2(q qVar, byte b) {
-        this.a = b;
-        this.b = qVar;
+    public bo2(q qVar, Context context, int i, byte b) {
+        super(context);
+        this.Q1 = b;
+        this.S1 = qVar;
+        this.R1 = i;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        q qVar = this.b;
-        switch (b) {
-            case 0:
-                if (qVar.O == qVar.P) {
-                    qVar.K.setVisibility(4);
-                }
-                qVar.H = null;
+    public final boolean getGlobalVisibleRect(Rect rect, Point point) {
+        switch (this.Q1) {
+            case 1:
+                boolean globalVisibleRect = super.getGlobalVisibleRect(rect, point);
+                rect.bottom = nm.M(40.0f) + rect.bottom;
+                return globalVisibleRect;
+            default:
+                return super.getGlobalVisibleRect(rect, point);
+        }
+    }
+
+    @Override
+    public final void invalidate() {
+        switch (this.Q1) {
+            case 1:
+                super.invalidate();
+                this.S1.I[this.R1 - 1].invalidate();
                 return;
             default:
-                ColorPicker$RadioButton[] colorPicker$RadioButtonArr = qVar.w;
-                if (qVar.O == 1) {
-                    qVar.J.setVisibility(4);
-                }
-                for (int i = 0; i < colorPicker$RadioButtonArr.length; i++) {
-                    if (colorPicker$RadioButtonArr[i].getTag(2131296463) == null) {
-                        colorPicker$RadioButtonArr[i].setVisibility(4);
+                super.invalidate();
+                return;
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.Q1) {
+            case 0:
+                EditTextBoldCursor[] editTextBoldCursorArr = this.S1.I;
+                if (getAlpha() == 1.0f && motionEvent.getAction() == 0) {
+                    int i = this.R1 + 1;
+                    if (editTextBoldCursorArr[i].isFocused()) {
+                        nm.J3(editTextBoldCursorArr[i]);
+                    } else {
+                        editTextBoldCursorArr[i].requestFocus();
                     }
                 }
-                qVar.H = null;
-                return;
+                return false;
+            default:
+                if (getAlpha() != 1.0f) {
+                    return false;
+                }
+                if (!isFocused()) {
+                    requestFocus();
+                    return false;
+                }
+                nm.J3(this);
+                return super.onTouchEvent(motionEvent);
         }
     }
 }

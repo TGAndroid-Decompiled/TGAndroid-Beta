@@ -1,39 +1,13 @@
 package defpackage;
-public final class hob {
-    public char a;
-    public String b;
-    public int c;
-    public int d;
+public final class hob extends lob {
+    public final Object c;
 
-    public static void c(char c) {
-        throw new RuntimeException("Unexpected char '" + c + "'.");
+    public hob(Object obj) {
+        this.c = obj;
     }
 
-    public final float a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hob.a():float");
-    }
-
-    public final char b() {
-        int i = this.c;
-        int i2 = this.d;
-        if (i < i2) {
-            i++;
-            this.c = i;
-        }
-        if (i == i2) {
-            return (char) 0;
-        }
-        return this.b.charAt(i);
-    }
-
-    public final void d() {
-        while (true) {
-            int i = this.c;
-            if (i < this.d && Character.isWhitespace(this.b.charAt(i))) {
-                this.a = b();
-            } else {
-                return;
-            }
-        }
+    @Override
+    public final Object c(m25 m25Var) {
+        return this.c;
     }
 }

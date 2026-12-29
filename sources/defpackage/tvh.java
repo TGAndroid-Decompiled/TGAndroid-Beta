@@ -1,19 +1,17 @@
 package defpackage;
+public final class tvh implements s08 {
+    public static final tvh a = new Object();
 
-import android.util.Base64;
-import java.util.LinkedHashMap;
-import org.json.JSONException;
-import org.json.JSONObject;
-public abstract class tvh {
-    public static byte[] a(JSONObject jSONObject) {
-        LinkedHashMap linkedHashMap = j69.a;
-        String optString = jSONObject.optString("challenge", "");
-        optString.getClass();
-        if (optString.length() != 0) {
-            byte[] decode = Base64.decode(optString, 11);
-            decode.getClass();
-            return decode;
+    static {
+        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
         }
-        throw new JSONException("Challenge not found in request or is unexpectedly empty");
+        throw new ClassCastException();
     }
 }

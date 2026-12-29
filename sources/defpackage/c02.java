@@ -1,91 +1,39 @@
 package defpackage;
 
-import android.os.SystemClock;
-import android.view.Choreographer;
-import j$.util.Objects;
 import org.telegram.ui.Components.l;
-import org.telegram.utils.twidget.z;
-import org.webrtc.RenderSynchronizer;
-public final class c02 implements Choreographer.FrameCallback {
+public final class c02 implements Runnable {
     public final byte a;
-    public final Object b;
+    public final l b;
+    public final an5 c;
 
-    public c02(Object obj, byte b) {
+    public c02(l lVar, an5 an5Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = lVar;
+        this.c = an5Var;
     }
 
     @Override
-    public final void doFrame(long j) {
-        boolean z;
-        boolean z2;
+    public final void run() {
         byte b = this.a;
-        Object obj = this.b;
+        an5 an5Var = this.c;
+        l lVar = this.b;
         switch (b) {
             case 0:
-                yz1 yz1Var = ((l) obj).n1.R3;
-                Objects.requireNonNull(yz1Var);
-                nm.h3(new ep1(yz1Var, (byte) 19));
+                lVar.removeView(an5Var);
+                if (lVar.b == an5Var) {
+                    lVar.b = null;
+                    return;
+                }
                 return;
             case 1:
-                nw4 nw4Var = (nw4) obj;
-                if (nw4Var.J.get()) {
-                    long j2 = nw4Var.b;
-                    if (j2 == 0) {
-                        nw4Var.b = j;
-                    } else {
-                        int i = ((j - j2) > 1000000000L ? 1 : ((j - j2) == 1000000000L ? 0 : -1));
-                        int i2 = nw4Var.a;
-                        if (i >= 0) {
-                            nw4Var.c = i2;
-                            nw4Var.f = nw4Var.e.getAndSet(0);
-                            nw4Var.a = 0;
-                            nw4Var.b = j;
-                        } else {
-                            nw4Var.a = i2 + 1;
-                        }
-                    }
-                    Choreographer.getInstance().postFrameCallback(nw4Var.d);
+                lVar.removeView(an5Var);
+                if (lVar.b == an5Var) {
+                    lVar.b = null;
                     return;
                 }
-                return;
-            case 2:
-                er6 er6Var = (er6) obj;
-                er6Var.j = false;
-                er6Var.e();
-                return;
-            case 3:
-                ((Runnable) obj).run();
-                return;
-            case 4:
-                ((RenderSynchronizer) obj).onDisplayRefreshCycleBegin(j);
                 return;
             default:
-                z zVar = (z) obj;
-                zVar.J = false;
-                long j3 = zVar.v;
-                if (!zVar.A && j3 != 0 && zVar.o.compareAndSet(false, true)) {
-                    if (zVar.L && (zVar.r.getAndSet(false) | zVar.q.get())) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    if (zVar.L && zVar.p.getAndSet(false)) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    if (z2) {
-                        zVar.c0 = j;
-                    }
-                    zVar.Z = SystemClock.uptimeMillis();
-                    if (!zVar.a0) {
-                        zVar.a0 = true;
-                        zVar.a.postDelayed(zVar.b0, 5000L);
-                    }
-                    zVar.c.j(j3, ((float) (j - zVar.m)) / 1000000.0f, z2, z, zVar.n.getAndSet(false));
-                    return;
-                }
+                lVar.removeView(an5Var);
                 return;
         }
     }

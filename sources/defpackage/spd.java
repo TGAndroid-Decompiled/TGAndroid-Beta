@@ -1,29 +1,32 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 public final class spd extends TLMethod {
-    public b9c bot;
-    public String custom_method;
-    public vxb params;
+    public ArrayList<Long> other_uids;
+    public String token;
+    public int token_type;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return vxb.a(inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override
     public final String getName() {
-        return "bots.invokeWebViewCustomMethod";
+        return "account.unregisterDevice";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(142591463);
-        this.bot.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.custom_method);
-        this.params.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(1779249670);
+        outputSerializedData.writeInt32(this.token_type);
+        outputSerializedData.writeString(this.token);
+        Vector.serializeLong(outputSerializedData, this.other_uids);
     }
 }

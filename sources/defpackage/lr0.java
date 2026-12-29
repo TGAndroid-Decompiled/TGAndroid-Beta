@@ -7,7 +7,7 @@ import java.util.HashSet;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLRPC;
-public final class lr0 implements w7f {
+public final class lr0 implements nbf {
     public final byte a;
 
     public lr0(byte b) {
@@ -23,21 +23,21 @@ public final class lr0 implements w7f {
                 return;
             case 1:
                 ArrayList arrayList = (ArrayList) obj;
-                o4f o4fVar = (o4f) obj2;
-                ArrayList n = i0f.n();
-                int size = n.size();
+                f8f f8fVar = (f8f) obj2;
+                ArrayList p = x3f.p();
+                int size = p.size();
                 int i = 0;
                 while (i < size) {
-                    Object obj3 = n.get(i);
+                    Object obj3 = p.get(i);
                     i++;
                     int i2 = ct0.b;
-                    d3f M = d3f.M(ct0.class);
-                    M.H = (a0f) obj3;
+                    v6f M = v6f.M(ct0.class);
+                    M.H = (p3f) obj3;
                     arrayList.add(M);
                 }
                 return;
             case 2:
-                ezc ezcVar = (ezc) obj;
+                y1d y1dVar = (y1d) obj;
                 TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
                 return;
             case 3:

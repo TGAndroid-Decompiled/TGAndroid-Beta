@@ -1,14 +1,6 @@
 package defpackage;
-
-import android.view.View;
-public final class yt4 {
-    public boolean a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public Object f;
-    public Object g;
-    public Object h;
-    public View i;
+public final class yt4 implements ea6 {
+    @Override
+    public final void b(ha6 ha6Var, x96 x96Var) {
+    }
 }

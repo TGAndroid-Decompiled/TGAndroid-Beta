@@ -1,40 +1,34 @@
 package defpackage;
-public final class v28 implements n59 {
-    public static final yl7 c = new yl7((byte) 14);
-    public static final rs2 d = new rs2((byte) 6);
-    public bh3 a;
-    public volatile n59 b;
 
-    public v28(yl7 yl7Var, n59 n59Var) {
-        this.a = yl7Var;
-        this.b = n59Var;
-    }
+import android.content.Context;
+public final class v28 implements ubf {
+    public final byte a;
+    public final Context b;
+    public final int c;
+    public final ule d;
+    public final u28 e;
 
-    public final void a(bh3 bh3Var) {
-        n59 n59Var;
-        n59 n59Var2;
-        n59 n59Var3 = this.b;
-        rs2 rs2Var = d;
-        if (n59Var3 != rs2Var) {
-            bh3Var.g(n59Var3);
-            return;
-        }
-        synchronized (this) {
-            n59Var = this.b;
-            if (n59Var != rs2Var) {
-                n59Var2 = n59Var;
-            } else {
-                this.a = new ln6(this.a, bh3Var, (byte) 16);
-                n59Var2 = null;
-            }
-        }
-        if (n59Var2 != null) {
-            bh3Var.g(n59Var);
-        }
+    public v28(Context context, int i, ule uleVar, u28 u28Var, byte b) {
+        this.a = b;
+        this.b = context;
+        this.c = i;
+        this.d = uleVar;
+        this.e = u28Var;
     }
 
     @Override
-    public final Object get() {
-        return this.b.get();
+    public final void a(Object obj) {
+        byte b = this.a;
+        u28 u28Var = this.e;
+        switch (b) {
+            case 0:
+                v41 i = u28Var.i();
+                v38.v(this.b, this.c, this.d, i, (String) obj, null);
+                return;
+            default:
+                v41 i2 = u28Var.i();
+                v38.v(this.b, this.c, this.d, i2, (String) obj, null);
+                return;
+        }
     }
 }

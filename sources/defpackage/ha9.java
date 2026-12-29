@@ -1,8 +1,58 @@
 package defpackage;
-public abstract class ha9 {
-    public static final int[] a = {16843173, 16843551, 16844359, 2130968618, 2130968825};
-    public static final int[] b = {2130968787, 2130968788, 2130968789, 2130968790, 2130968791, 2130968792, 2130968793, 2130968794};
-    public static final int[] c = {16844082, 16844083, 16844095, 16844143, 16844144, 2130968785, 2130968795, 2130968796, 2130968797, 2130968997};
-    public static final int[] d = {16843165, 16843166, 16843169, 16843170, 16843171, 16843172, 16843265, 16843275, 16844048, 16844049, 16844050, 16844051};
-    public static final int[] e = {16843173, 16844052};
+
+import android.text.TextUtils;
+public final class ha9 implements ubf {
+    public final byte a;
+    public final pa9 b;
+    public final String c;
+
+    public ha9(pa9 pa9Var, String str, byte b) {
+        this.a = b;
+        this.b = pa9Var;
+        this.c = str;
+    }
+
+    @Override
+    public final void a(Object obj) {
+        byte b = this.a;
+        boolean z = false;
+        String str = this.c;
+        pa9 pa9Var = this.b;
+        z89 z89Var = (z89) obj;
+        switch (b) {
+            case 0:
+                if (TextUtils.equals(pa9Var.d, str)) {
+                    if (pa9Var.x0 == null) {
+                        z = true;
+                    }
+                    pa9Var.x0 = z89Var;
+                    if (!pa9Var.z0) {
+                        if (z) {
+                            pa9Var.w0.a(z89Var);
+                            pa9Var.invalidate();
+                            return;
+                        }
+                        pa9Var.i1(z89Var);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                if (TextUtils.equals(pa9Var.e, str)) {
+                    pa9Var.y0 = z89Var;
+                    if (pa9Var.z0 && pa9Var.A0 && pa9Var.E0) {
+                        pa9Var.E0 = false;
+                        pa9Var.D0 = System.currentTimeMillis() + 60000;
+                        pa9Var.K2 = -1;
+                    }
+                    if (pa9Var.z0) {
+                        pa9Var.i1(z89Var);
+                        return;
+                    }
+                    return;
+                }
+                return;
+        }
+    }
 }

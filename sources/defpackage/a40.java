@@ -22,28 +22,28 @@ public final class a40 extends d40 {
         Activity activity = this.I;
         switch (b) {
             case 0:
-                bs6 bs6Var = new bs6(activity);
-                cke.X(bs6Var, aje.xj, j40Var.K0);
-                bs6Var.setTextSize(1, 17.0f);
-                bs6Var.setTypeface(nm.o());
-                bs6Var.setEllipsize(TextUtils.TruncateAt.END);
-                bs6Var.setSingleLine(true);
-                return bs6Var;
+                it6 it6Var = new it6(activity);
+                ane.X(it6Var, yle.xj, j40Var.K0);
+                it6Var.setTextSize(1, 17.0f);
+                it6Var.setTypeface(nm.o());
+                it6Var.setEllipsize(TextUtils.TruncateAt.END);
+                it6Var.setSingleLine(true);
+                return it6Var;
             default:
-                bs6 bs6Var2 = new bs6(activity);
-                cke.X(bs6Var2, aje.Bj, j40Var.K0);
-                bs6Var2.setTextSize(1, 13.0f);
-                bs6Var2.setEllipsize(TextUtils.TruncateAt.END);
-                bs6Var2.setSingleLine(true);
-                bs6Var2.setPadding(nm.M(6.0f), 0, nm.M(6.0f), nm.M(1.0f));
-                int i = aje.c6;
-                wu9 W = aje.W(aje.u0(i, j40Var.K0), nm.M(4.0f), nm.M(4.0f));
-                yje M = cke.M(i);
-                wie wieVar = j40Var.K0;
-                bs6Var2.setBackground(W);
-                cke.j(bs6Var2, W, null, M, wieVar);
-                bs6Var2.setOnClickListener(new s(this, bs6Var2, (byte) 21));
-                return bs6Var2;
+                it6 it6Var2 = new it6(activity);
+                ane.X(it6Var2, yle.Bj, j40Var.K0);
+                it6Var2.setTextSize(1, 13.0f);
+                it6Var2.setEllipsize(TextUtils.TruncateAt.END);
+                it6Var2.setSingleLine(true);
+                it6Var2.setPadding(nm.M(6.0f), 0, nm.M(6.0f), nm.M(1.0f));
+                int i = yle.c6;
+                qw9 W = yle.W(yle.u0(i, j40Var.K0), nm.M(4.0f), nm.M(4.0f));
+                wme M = ane.M(i);
+                ule uleVar = j40Var.K0;
+                it6Var2.setBackground(W);
+                ane.j(it6Var2, W, null, M, uleVar);
+                it6Var2.setOnClickListener(new s(this, it6Var2, (byte) 21));
+                return it6Var2;
         }
     }
 }

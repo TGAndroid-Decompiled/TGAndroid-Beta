@@ -1,42 +1,67 @@
 package defpackage;
 
+import android.view.animation.Animation;
+import androidx.mediarouter.app.OverlayListView;
 import java.util.ArrayList;
-import java.util.List;
-import java.util.concurrent.Executor;
-public abstract class e27 extends f27 {
-    public final Object a = new Object();
-    public Executor b;
-    public yd3 c;
-    public j17 d;
-    public ArrayList e;
+public final class e27 implements Animation.AnimationListener {
+    public final byte a;
+    public final n27 b;
 
-    public String j() {
-        return null;
+    public e27(n27 n27Var, byte b) {
+        this.a = b;
+        this.b = n27Var;
     }
 
-    public String k() {
-        return null;
-    }
-
-    public final void l(j17 j17Var, ArrayList arrayList) {
-        if (j17Var != null) {
-            synchronized (this.a) {
-                Executor executor = this.b;
-                if (executor != null) {
-                    executor.execute(new c27(this, this.c, j17Var, arrayList, (byte) 1));
-                } else {
-                    this.d = j17Var;
-                    this.e = new ArrayList(arrayList);
-                }
-            }
-            return;
+    @Override
+    public final void onAnimationEnd(Animation animation) {
+        switch (this.a) {
+            case 0:
+                this.b.j(true);
+                return;
+            default:
+                return;
         }
-        i1g.h("groupRoute must not be null");
     }
 
-    public abstract void m(String str);
+    @Override
+    public final void onAnimationRepeat(Animation animation) {
+        byte b = this.a;
+    }
 
-    public abstract void n(String str);
+    @Override
+    public final void onAnimationStart(Animation animation) {
+        switch (this.a) {
+            case 0:
+                return;
+            default:
+                n27 n27Var = this.b;
+                OverlayListView overlayListView = n27Var.Y;
+                ArrayList arrayList = overlayListView.a;
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    y48 y48Var = (y48) obj;
+                    if (!y48Var.j) {
+                        y48Var.i = overlayListView.getDrawingTime();
+                        y48Var.j = true;
+                    }
+                }
+                n27Var.Y.postDelayed(n27Var.I0, n27Var.B0);
+                return;
+        }
+    }
 
-    public abstract void o(List list);
+    private final void a(Animation animation) {
+    }
+
+    private final void b(Animation animation) {
+    }
+
+    private final void c(Animation animation) {
+    }
+
+    private final void d(Animation animation) {
+    }
 }

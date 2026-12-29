@@ -1,23 +1,14 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-public final class vmc extends umc {
-    public byte[] salt;
-
-    @Override
-    public final String getName() {
-        return "securePasswordKdfAlgoPBKDF2HMACSHA512iter100000";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.salt = inputSerializedData.readByteArray(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1141711456);
-        outputSerializedData.writeByteArray(this.salt);
-    }
+import org.telegram.tgnet.TLObject;
+public abstract class vmc extends TLObject {
+    public static final int a = 0;
+    public long amount;
+    public String bot_url;
+    public boolean can_purchase_upgrade;
+    public String currency;
+    public boolean current;
+    public int months;
+    public String store_product;
+    public String transaction;
 }

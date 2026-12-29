@@ -1,25 +1,38 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class vnd extends TLMethod {
-    public String provider;
+    public long hash;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return e5d.a(inputSerializedData, i, z);
+        TLObject tLObject;
+        if (i != -1718786506) {
+            if (i != 1338514798) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.ids = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (u6d) TLObject.TLdeserialize("account.SavedMusicIds", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "agent.disconnect";
+        return "account.getSavedMusicIds";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1698892007);
-        outputSerializedData.writeString(this.provider);
+        outputSerializedData.writeInt32(-526557265);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

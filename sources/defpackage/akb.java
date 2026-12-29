@@ -1,183 +1,183 @@
 package defpackage;
 
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import org.telegram.messenger.Utilities;
-public final class akb implements GestureDetector.OnGestureListener {
-    public final qkb a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class akb extends wib {
+    public final af9 M;
+    public final zjb N;
+    public final wd9 O;
+    public final ImageReceiver P;
+    public final sn Q;
+    public final uo R;
+    public boolean S;
 
-    public akb(qkb qkbVar) {
-        this.a = qkbVar;
+    public akb(Context context, yib yibVar, wdc wdcVar, sz3 sz3Var) {
+        super(context, yibVar, wdcVar);
+        lsb lsbVar;
+        ArrayList arrayList;
+        zjb zjbVar = new zjb(this);
+        this.N = zjbVar;
+        wd9 wd9Var = new wd9(this);
+        this.O = wd9Var;
+        this.P = new ImageReceiver(this);
+        this.Q = new sn(this);
+        this.R = new uo(false, false, false);
+        af9 e = af9.e(wdcVar.reaction);
+        this.M = e;
+        if (wdcVar.flipped) {
+            zjbVar.b(true, false);
+        }
+        zjbVar.c(getScaleX());
+        wd9Var.e(e);
+        sz3Var.getClass();
+        String str = e.f;
+        str = str == null ? dc7.V(cn.e(sz3Var.b, e.g)) : str;
+        if (str != null && (arrayList = (ArrayList) sz3Var.e.get(str)) != null && !arrayList.isEmpty()) {
+            int min = Math.min(1, arrayList.size());
+            for (int i = 0; i < min; i++) {
+                sz3Var.m((TLRPC.Document) arrayList.get(i));
+            }
+        }
+        if (this.M.f != null && (lsbVar = (lsb) zz6.e0(t9f.w0).r.get(this.M.f)) != null) {
+            this.P.b0(au5.b(lsbVar.center_icon), "40_40_lastreactframe", null, "webp", lsbVar, 1);
+        }
+        uo uoVar = this.R;
+        uoVar.b = 17;
+        uoVar.x(nm.r1("fonts/rcondensedbold.ttf"));
+        this.R.w(nm.M(18.0f));
+        this.R.N = nm.q.x;
+        if (wdcVar.dark) {
+            this.N.a();
+            this.R.u(-1);
+        }
     }
 
     @Override
-    public final boolean onDown(MotionEvent motionEvent) {
-        qkb qkbVar = this.a;
-        qkbVar.j1 = false;
-        if (qkbVar.v(qkbVar.s, motionEvent.getX(), motionEvent.getY(), false)) {
-            return false;
+    public final void a(Canvas canvas) {
+        float f;
+        int i;
+        int measuredWidth = getMeasuredWidth();
+        int measuredHeight = getMeasuredHeight();
+        zjb zjbVar = this.N;
+        zjbVar.setBounds(0, 0, measuredWidth, measuredHeight);
+        zjbVar.draw(canvas);
+        float measuredWidth2 = ((int) (getMeasuredWidth() * 0.61f)) / 2.0f;
+        float centerX = zjbVar.getBounds().centerX() - measuredWidth2;
+        float centerY = zjbVar.getBounds().centerY() - measuredWidth2;
+        float centerX2 = zjbVar.getBounds().centerX() + measuredWidth2;
+        float centerY2 = zjbVar.getBounds().centerY() + measuredWidth2;
+        float height = (zjbVar.getBounds().height() * 0.427f) + zjbVar.getBounds().top;
+        float f2 = height - measuredWidth2;
+        float f3 = height + measuredWidth2;
+        if (this.S) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
         }
-        return true;
+        float f4 = this.Q.f(false, f);
+        Rect rect = nm.Q;
+        rect.set((int) centerX, (int) nm.V1(centerY, f2, f4), (int) centerX2, (int) nm.V1(centerY2, f3, f4));
+        if (zjbVar.a == 1) {
+            i = -1;
+        } else {
+            i = -16777216;
+        }
+        wd9 wd9Var = this.O;
+        wd9Var.d(i);
+        wd9Var.c(rect);
+        wd9Var.a(canvas);
+        float height2 = (zjbVar.getBounds().height() * 0.839f) + zjbVar.getBounds().top;
+        uo uoVar = this.R;
+        uoVar.setBounds(zjbVar.getBounds().left, (int) (height2 - nm.M(10.0f)), zjbVar.getBounds().right, (int) (nm.M(10.0f) + height2));
+        canvas.save();
+        canvas.scale(f4, f4, zjbVar.getBounds().centerX(), height2);
+        uoVar.draw(canvas);
+        canvas.restore();
     }
 
-    @Override
-    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        boolean z;
-        qkb qkbVar = this.a;
-        if (qkbVar.d0 != 0.0f && qkbVar.x1 == null && f2 < -1000.0f && !qkbVar.e0) {
-            qkbVar.e0 = true;
-            try {
-                qkbVar.s.performHapticFeedback(3);
-            } catch (Exception unused) {
-            }
-            qkbVar.R();
-        }
-        if (qkbVar.i0 != 0.0f) {
-            if (f2 < -1000.0f) {
-                qkbVar.k(true);
-            } else if (f2 > 1000.0f) {
-                qkbVar.k(false);
-            } else {
-                if (qkbVar.x.f > 0.5f) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                qkbVar.k(z);
-            }
-        }
-        qkbVar.j1 = true;
-        return false;
-    }
-
-    @Override
-    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        float f3;
-        n41 n41Var;
-        qkb qkbVar = this.a;
-        if (!qkbVar.n0) {
-            return false;
-        }
-        if (qkbVar.p0) {
-            qkbVar.d0 += f2;
-            float M = nm.M(200.0f);
-            if (qkbVar.d0 > M && !qkbVar.e0) {
-                qkbVar.e0 = true;
-                qkbVar.R();
-                try {
-                    qkbVar.s.performHapticFeedback(3);
-                } catch (Exception unused) {
-                }
-            }
-            qkbVar.h0 = Utilities.i(qkbVar.d0 / M, 1.0f, 0.0f);
-            if (qkbVar.r0.getCurrentPeerView() != null) {
-                qkbVar.r0.getCurrentPeerView().invalidate();
-            }
-            if (qkbVar.d0 < 0.0f) {
-                qkbVar.d0 = 0.0f;
-                qkbVar.p0 = false;
-            }
-            return true;
-        }
-        if (qkbVar.g0) {
-            float f4 = qkbVar.i0;
-            if (f4 > qkbVar.x.c && f2 > 0.0f) {
-                qkbVar.i0 = (0.05f * f2) + f4;
-            } else {
-                qkbVar.i0 = f4 + f2;
-            }
-            ekb ekbVar = qkbVar.s;
-            n41 n41Var2 = n41.x;
-            if (n41Var2 != null && n41Var2.h == ekbVar) {
-                n41Var2.b();
-            }
-            if (qkbVar.r0.getCurrentPeerView() != null) {
-                qkbVar.r0.getCurrentPeerView().invalidate();
-            }
-            qkbVar.w.invalidate();
-            if (qkbVar.i0 < 0.0f) {
-                qkbVar.i0 = 0.0f;
-                qkbVar.g0 = false;
-            }
-            return true;
-        }
-        if (qkbVar.Z > 0.8f) {
-            float f5 = -f2;
-            if ((f5 > 0.0f && qkbVar.a0 > 0.0f) || (f5 < 0.0f && qkbVar.a0 < 0.0f)) {
-                f3 = 0.3f;
-                qkbVar.a0 -= f2 * f3;
-                ekb ekbVar2 = qkbVar.s;
-                n41Var = n41.x;
-                if (n41Var != null && n41Var.h == ekbVar2) {
-                    n41Var.b();
-                }
-                qkbVar.V();
-                return true;
-            }
-        }
-        f3 = 0.6f;
-        qkbVar.a0 -= f2 * f3;
-        ekb ekbVar22 = qkbVar.s;
-        n41Var = n41.x;
-        if (n41Var != null) {
-            n41Var.b();
-        }
-        qkbVar.V();
-        return true;
-    }
-
-    @Override
-    public final boolean onSingleTapUp(MotionEvent motionEvent) {
-        bf8 currentPeerView;
-        boolean z;
-        qkb qkbVar = this.a;
-        if (qkbVar.i0 == 0.0f && qkbVar.j0) {
-            if (!qkbVar.y && !qkbVar.O0 && !qkbVar.p1 && !qkbVar.l1 && !qkbVar.m1) {
-                bf8 x = qkbVar.x();
-                if (x == null || !x.s1.f) {
-                    if (motionEvent.getX() > qkbVar.w.getMeasuredWidth() * 0.33f) {
-                        z = true;
+    public final void c(vuc vucVar, boolean z) {
+        boolean z2;
+        boolean z3;
+        float f = 0.0f;
+        sn snVar = this.Q;
+        if (vucVar != null) {
+            for (int i = 0; i < vucVar.reactions.size(); i++) {
+                if (df9.c(vucVar.reactions.get(i).reaction, this.M)) {
+                    if (z && this.S) {
+                        z2 = true;
                     } else {
-                        z = false;
+                        z2 = false;
                     }
-                    bf8 currentPeerView2 = qkbVar.r0.getCurrentPeerView();
-                    if (currentPeerView2 != null && !currentPeerView2.T0(z)) {
-                        if (!qkbVar.r0.E(z)) {
-                            if (z) {
-                                qkbVar.o(true);
-                                return false;
-                            }
-                            pkb pkbVar = qkbVar.D0;
-                            if (pkbVar != null) {
-                                pkbVar.loopBack();
-                                return false;
-                            }
-                        } else {
-                            gkb gkbVar = qkbVar.r0;
-                            gkbVar.P0 = true;
-                            gkbVar.onTouchEvent(MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0));
-                            uaa uaaVar = gkbVar.Q0;
-                            nm.r(uaaVar);
-                            nm.i3(uaaVar, 150L);
-                            return false;
+                    if (vucVar.reactions.get(i).count > 0) {
+                        z3 = true;
+                    } else {
+                        z3 = false;
+                    }
+                    this.S = z3;
+                    this.R.t(nm.p0(vucVar.reactions.get(i).count, 0), z2, true);
+                    if (!z) {
+                        if (this.S) {
+                            f = 1.0f;
                         }
+                        snVar.f(true, f);
+                        return;
                     }
-                }
-            } else {
-                gkb gkbVar2 = qkbVar.r0;
-                if (gkbVar2 != null && (currentPeerView = gkbVar2.getCurrentPeerView()) != null) {
-                    currentPeerView.c0();
+                    return;
                 }
             }
         }
-        return false;
+        this.S = false;
+        invalidate();
+        if (!z) {
+            if (this.S) {
+                f = 1.0f;
+            }
+            snVar.f(true, f);
+        }
+    }
+
+    public cn getAnimatedEmojiDrawable() {
+        return this.O.b;
     }
 
     @Override
-    public final void onLongPress(MotionEvent motionEvent) {
+    public final void invalidate() {
+        super.invalidate();
+        if (getParent() instanceof View) {
+            ((View) getParent()).invalidate();
+        }
     }
 
     @Override
-    public final void onShowPress(MotionEvent motionEvent) {
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.O.b(true);
+        this.P.H();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.O.b(false);
+        this.P.J();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.R.w(Math.min(nm.M(18.0f), getMeasuredHeight() * 0.156f));
+    }
+
+    @Override
+    public void setScaleX(float f) {
+        if (getScaleX() != f) {
+            this.N.c(f);
+            super.setScaleX(f);
+        }
     }
 }

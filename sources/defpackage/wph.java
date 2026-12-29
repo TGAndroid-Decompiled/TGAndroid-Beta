@@ -1,34 +1,17 @@
 package defpackage;
-public final class wph extends g4h {
-    private static final wph zzb;
-    private int zzd;
-    private int zze;
-    private String zzf = "";
+public final class wph implements s08 {
+    public static final wph a = new Object();
 
     static {
-        wph wphVar = new wph();
-        zzb = wphVar;
-        g4h.k(wph.class, wphVar);
+        zkg.l(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, new cpg(1)), 2)));
     }
 
     @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new i2h(zzb);
-                }
-                return new wph();
-            }
-            return new wch(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", btg.h, "zzf"});
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
         }
-        return (byte) 1;
+        throw new ClassCastException();
     }
 }

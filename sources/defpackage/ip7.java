@@ -1,22 +1,47 @@
 package defpackage;
+public final class ip7 {
+    public final byte a;
+    public final byte b;
+    public final float c;
 
-import java.io.FileOutputStream;
-public final class ip7 extends vy2 {
-    public FileOutputStream a;
-    public long b;
-    public Object c;
-    public final k4i d;
-    public int e;
-
-    public ip7(k4i k4iVar, uy2 uy2Var) {
-        super(uy2Var);
-        this.d = k4iVar;
+    public ip7(float f, int i, int i2) {
+        this.a = i;
+        this.b = i2;
+        this.c = f;
     }
 
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= Integer.MIN_VALUE;
-        return this.d.d(null, this);
+    public static ip7 a(int i) {
+        int i2;
+        int i3 = (i >> 13) & 7;
+        if (i3 == 0) {
+            return null;
+        }
+        int i4 = (i >> 10) & 7;
+        int i5 = i & 511;
+        if ((i & 512) != 0) {
+            i2 = -1;
+        } else {
+            i2 = 1;
+        }
+        return new ip7((i5 * i2) / 10.0f, i3, i4);
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof ip7) {
+            ip7 ip7Var = (ip7) obj;
+            if (this.a == ip7Var.a && this.b == ip7Var.b && Float.compare(this.c, ip7Var.c) == 0) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Float.floatToIntBits(this.c) + (((this.a * 31) + this.b) * 31);
+    }
+
+    public final String toString() {
+        return "GainField{name=" + ((int) this.a) + ", originator=" + ((int) this.b) + ", gain=" + this.c + '}';
     }
 }

@@ -1,56 +1,24 @@
 package defpackage;
 
-import android.net.Uri;
-import android.text.TextPaint;
-import android.text.style.URLSpan;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-public class h3f extends URLSpan {
-    public final boolean a;
-    public final she b;
-    public TLObject c;
-    public String d;
+import org.telegram.tgnet.tl.TL_stories;
+public final class h3f implements d66, c66 {
+    public final x3f a;
+    public final TL_stories.StoryItem b;
+    public final v3f c;
 
-    public h3f(String str, she sheVar) {
-        super(str != null ? str.replace((char) 8238, ' ') : str);
-        this.a = false;
-        this.b = sheVar;
+    public h3f(x3f x3fVar, TL_stories.StoryItem storyItem, v3f v3fVar) {
+        this.a = x3fVar;
+        this.b = storyItem;
+        this.c = v3fVar;
     }
 
     @Override
-    public void onClick(View view) {
-        String url = getURL();
-        if (url.startsWith("@")) {
-            e21.r(view.getContext(), Uri.parse("https://t.me/".concat(url.substring(1))), true, true);
-            return;
-        }
-        e21.u(view.getContext(), url);
+    public final void a(String str) {
+        nm.h3(new p1b(this.a, this.b, str, this.c, (byte) 20));
     }
 
     @Override
-    public void updateDrawState(TextPaint textPaint) {
-        boolean z;
-        int i = textPaint.linkColor;
-        int color = textPaint.getColor();
-        super.updateDrawState(textPaint);
-        she sheVar = this.b;
-        if (sheVar != null) {
-            sheVar.a(textPaint);
-        }
-        if (i == color && !this.a) {
-            z = true;
-        } else {
-            z = false;
-        }
-        textPaint.setUnderlineText(z);
-    }
-
-    public h3f(String str, int i) {
-        this(str, (she) null);
-        this.a = true;
-    }
-
-    public h3f(String str) {
-        this(str, (she) null);
+    public final void l(Exception exc) {
+        nm.h3(new bfb(this.a, this.b, this.c, (byte) 22));
     }
 }

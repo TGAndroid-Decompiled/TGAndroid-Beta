@@ -1,29 +1,24 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class tdd extends TLObject {
-    public int count;
-    public ArrayList<nmc> positions;
+    public qoc result;
 
     @Override
     public final String getName() {
-        return "messages.searchResultsPositions";
+        return "messages.composedRichMessageWithAI";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.count = inputSerializedData.readInt32(z);
-        this.positions = Vector.deserialize(inputSerializedData, new ncd((byte) 4), z);
+        this.result = qoc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1404185519);
-        outputSerializedData.writeInt32(this.count);
-        Vector.serialize(outputSerializedData, this.positions);
+        outputSerializedData.writeInt32(1279604680);
+        this.result.serializeToStream(outputSerializedData);
     }
 }

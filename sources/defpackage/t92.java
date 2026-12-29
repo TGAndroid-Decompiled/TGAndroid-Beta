@@ -1,43 +1,20 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class t92 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final u92 b;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class t92 extends m8 {
+    public final v92 p;
 
-    public t92(u92 u92Var, byte b) {
-        this.a = b;
-        this.b = u92Var;
+    public t92(v92 v92Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.p = v92Var;
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 0:
-                this.b.U = null;
-                return;
-            default:
-                super.onAnimationCancel(animator);
-                return;
-        }
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        u92 u92Var = this.b;
-        switch (b) {
-            case 0:
-                if (u92Var.U == animator) {
-                    u92Var.getSubtitleTextView().setVisibility(4);
-                    u92Var.U = null;
-                    return;
-                }
-                return;
-            default:
-                u92Var.U = null;
-                return;
+    public final void dismiss() {
+        d(true);
+        yv1 yv1Var = this.p.K;
+        if (yv1Var != null) {
+            yv1Var.F6(false, true, 0.0f);
         }
     }
 }

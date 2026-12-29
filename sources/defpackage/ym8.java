@@ -1,91 +1,84 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.SurfaceTexture;
-import android.view.TextureView;
-public final class ym8 extends TextureView implements TextureView.SurfaceTextureListener {
-    public SurfaceTexture a;
-    public TextureView.SurfaceTextureListener b;
-    public Runnable c;
-    public long d;
+import android.content.Context;
+import android.widget.FrameLayout;
+import androidx.core.widget.NestedScrollView;
+public final class ym8 extends vke {
+    public boolean a;
+    public float b;
+    public NestedScrollView c;
+    public FrameLayout d;
 
-    public ym8(Activity activity) {
-        super(activity);
-        setOpaque(false);
-        super.setSurfaceTextureListener(this);
+    public ym8(Context context) {
+        super(context);
+        this.a = false;
+        this.b = 1.0f;
+    }
+
+    public final void b(int i, boolean z) {
+        super.setVisibility(i);
+        if (this.a && z) {
+            this.c.setVisibility(i);
+        }
+    }
+
+    @Override
+    public float getAlpha() {
+        if (this.a) {
+            return this.b;
+        }
+        return super.getAlpha();
     }
 
     @Override
     public final void onAttachedToWindow() {
-        if (this.a != null) {
-            SurfaceTexture surfaceTexture = getSurfaceTexture();
-            SurfaceTexture surfaceTexture2 = this.a;
-            if (surfaceTexture != surfaceTexture2) {
-                setSurfaceTexture(surfaceTexture2);
-            }
-        }
         super.onAttachedToWindow();
-    }
-
-    @Override
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        this.a = surfaceTexture;
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.b;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureAvailable(surfaceTexture, i, i2);
+        if (this.d != null && getParent() == this.d) {
+            this.a = true;
+            this.c.setVisibility(getVisibility());
+            this.c.setAlpha(this.b);
+            super.setAlpha(1.0f);
         }
     }
 
     @Override
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        if (surfaceTexture == this.a) {
-            post(new nd8(this, surfaceTexture, (byte) 15));
-            return false;
-        }
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.b;
-        if (surfaceTextureListener != null && !surfaceTextureListener.onSurfaceTextureDestroyed(surfaceTexture)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.b;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureSizeChanged(surfaceTexture, i, i2);
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        if (this.a) {
+            this.a = false;
+            this.c.setVisibility(8);
+            super.setAlpha(this.b);
         }
     }
 
     @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.b;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureUpdated(surfaceTexture);
-        }
-        if (this.c != null) {
-            if (this.d == 0 || surfaceTexture.getTimestamp() != this.d) {
-                Runnable runnable = this.c;
-                this.c = null;
-                runnable.run();
-            }
-        }
-    }
-
-    public void setFirstFrameCallback(Runnable runnable) {
-        long j;
-        this.c = runnable;
-        SurfaceTexture surfaceTexture = this.a;
-        if (surfaceTexture != null) {
-            j = surfaceTexture.getTimestamp();
+    public void setAlpha(float f) {
+        this.b = f;
+        if (this.a) {
+            this.c.setAlpha(f);
         } else {
-            j = 0;
+            super.setAlpha(f);
         }
-        this.d = j;
+    }
+
+    public void setContainer(FrameLayout frameLayout) {
+        this.d = frameLayout;
+    }
+
+    public void setScrollView(NestedScrollView nestedScrollView) {
+        this.c = nestedScrollView;
     }
 
     @Override
-    public void setSurfaceTextureListener(TextureView.SurfaceTextureListener surfaceTextureListener) {
-        this.b = surfaceTextureListener;
+    public void setTranslationY(float f) {
+        super.setTranslationY(f);
+        if (this.a) {
+            this.c.invalidate();
+        }
+    }
+
+    @Override
+    public void setVisibility(int i) {
+        b(i, true);
     }
 }

@@ -1,47 +1,71 @@
 package defpackage;
 
-import org.telegram.messenger.ImageReceiver;
-public final class pp8 extends lp8 {
-    public final uu6 b;
-    public final ufa c;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.animation.AnimationUtils;
+public final class pp8 extends Drawable {
+    public final Paint a;
+    public final int b;
+    public boolean c;
+    public float d;
+    public long e;
+    public View f;
+    public int g = 255;
+    public float h = 300.0f;
 
-    public pp8(ufa ufaVar) {
-        yt5 yt5Var;
-        this.c = ufaVar;
-        uu6 uu6Var = ufaVar.y;
-        this.b = uu6Var;
-        this.a.o0(nm.M(7.0f));
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.m0(0, 0, true);
-        String str = uu6Var.g;
-        int i = uu6Var.C;
-        if (str != null) {
-            yt5Var = yt5.g(str);
-        } else {
-            String str2 = uu6Var.c;
-            if (str2 != null) {
-                yt5Var = yt5.g(str2);
-            } else if (uu6Var.I != null) {
-                if (uu6Var.b && !uu6Var.d()) {
-                    StringBuilder m = emb.m(i, "vthumb://", ":");
-                    m.append(uu6Var.I);
-                    yt5Var = yt5.g(m.toString());
+    public pp8(int i) {
+        this.b = nm.M(i);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(-1);
+    }
+
+    public final void a(boolean z, boolean z2) {
+        float f;
+        if (this.c != z) {
+            this.c = z;
+            if (!z2) {
+                if (z) {
+                    f = 1.0f;
                 } else {
-                    StringBuilder m2 = emb.m(i, "thumb://", ":");
-                    m2.append(uu6Var.I);
-                    yt5Var = yt5.g(m2.toString());
-                    imageReceiver.m0(uu6Var.J, uu6Var.K, true);
+                    f = 0.0f;
                 }
-            } else {
-                imageReceiver.f();
-                yt5Var = null;
+                this.d = f;
             }
+            this.e = AnimationUtils.currentAnimationTimeMillis();
+            invalidateSelf();
         }
-        yt5 yt5Var2 = yt5Var;
-        if (yt5Var2 != null) {
-            imageReceiver.b0(yt5Var2, null, null, null, null, 0);
-        } else {
-            imageReceiver.f();
-        }
+    }
+
+    @Override
+    public final void draw(android.graphics.Canvas r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pp8.draw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return this.b;
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return this.b;
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.g = i;
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

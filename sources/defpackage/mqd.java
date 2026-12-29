@@ -5,25 +5,30 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class mqd extends TLMethod {
-    public h2c channel;
-    public w2c password;
-    public b9c user_id;
+    public g6c file;
+    private int flags;
+    public boolean for_chat;
+    public String mime_type;
+    public n4d settings;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
+        return m4d.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "channels.editCreator";
+        return "account.uploadWallPaper";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1892102881);
-        this.channel.serializeToStream(outputSerializedData);
-        this.user_id.serializeToStream(outputSerializedData);
-        this.password.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-476410109);
+        int flag = TLObject.setFlag(this.flags, 1, this.for_chat);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.file.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.mime_type);
+        this.settings.serializeToStream(outputSerializedData);
     }
 }

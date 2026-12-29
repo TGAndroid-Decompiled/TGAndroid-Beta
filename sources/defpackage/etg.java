@@ -1,17 +1,35 @@
 package defpackage;
-public final class etg implements mz7 {
-    public static final etg a = new Object();
 
-    static {
-        fhg.l(emb.q(rag.class, emb.s(emb.q(rag.class, emb.s(emb.q(rag.class, emb.s(emb.q(rag.class, emb.s(emb.q(rag.class, emb.s(emb.q(rag.class, new k9g(1)), 2)), 3)), 4)), 5)), 6)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class etg extends c4 {
+    public static final Parcelable.Creator<etg> CREATOR = new pvg((byte) 15);
+    public final long a;
+    public final el5[] b;
+    public final int c;
+    public final boolean d;
+
+    public etg(long j, el5[] el5VarArr, int i, boolean z) {
+        this.a = j;
+        this.b = el5VarArr;
+        this.d = z;
+        if (z) {
+            this.c = i;
+        } else {
+            this.c = -1;
+        }
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = n0i.r(parcel, 20293);
+        n0i.q(parcel, 2, 8);
+        parcel.writeLong(this.a);
+        n0i.o(parcel, 3, this.b, i);
+        n0i.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        n0i.q(parcel, 5, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        n0i.s(parcel, r);
     }
 }

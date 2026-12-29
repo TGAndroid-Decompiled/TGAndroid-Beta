@@ -1,103 +1,24 @@
 package defpackage;
 
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
 import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
-public final class q04 extends p04 {
-    public Drawable i;
-    public Drawable j;
-    public StaticLayout k;
-    public float l;
-    public float m;
-    public Paint n;
-    public final t04 o;
+public abstract class q04 {
+    public byte a;
+    public float b;
+    public float c;
+    public float d = 0.0f;
+    public int e = 0;
+    public final RectF f = new RectF();
+    public final m61 g;
+    public final sn h;
 
-    public q04(t04 t04Var, int i, int i2, String str) {
-        super(t04Var);
-        float f;
-        this.o = t04Var;
-        this.a = i;
-        Drawable mutate = t04Var.getContext().getResources().getDrawable(i2).mutate();
-        this.i = mutate;
-        mutate.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        String upperCase = str.toUpperCase();
-        TextPaint textPaint = t04Var.b;
-        StaticLayout staticLayout = new StaticLayout(TextUtils.ellipsize(upperCase, textPaint, nm.q.x * 0.8f, TextUtils.TruncateAt.END), textPaint, 99999, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-        this.k = staticLayout;
-        if (staticLayout.getLineCount() > 0) {
-            f = this.k.getLineWidth(0);
-        } else {
-            f = 0.0f;
-        }
-        this.l = f;
-        this.m = this.k.getLineCount() > 0 ? this.k.getLineLeft(0) : 0.0f;
-        this.b = nm.O(45.6f) + this.l;
-        this.c = nm.O(36.0f);
+    public q04(u04 u04Var) {
+        this.g = new m61(u04Var);
+        this.h = new sn(350L, u04Var, i63.h);
     }
 
-    @Override
-    public final void a(Canvas canvas, float f, float f2) {
-        RectF rectF = this.f;
-        rectF.set(f, f2, this.b + f, this.c + f2);
-        float a = this.g.a(0.05f);
-        canvas.save();
-        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
-        canvas.drawRoundRect(rectF, nm.M(8.0f), nm.M(8.0f), this.o.a);
-        if (this.j != null) {
-            canvas.saveLayerAlpha(rectF, 255, 31);
-        }
-        Drawable drawable = this.i;
-        int i = 0;
-        jz3 jz3Var = drawable;
-        if (drawable == null) {
-            jz3 f3 = nz3.f(null);
-            this.i = f3;
-            boolean B = vs8.B(f3);
-            jz3Var = f3;
-            if (B) {
-                f3.a = false;
-                jz3Var = f3;
-            }
-        }
-        if (jz3Var != null) {
-            float M = nm.M(24.0f) / 2;
-            this.i.setBounds((int) ((rectF.left + nm.M(18.0f)) - M), (int) (((this.c / 2.0f) + rectF.top) - M), (int) (rectF.left + nm.M(18.0f) + M), (int) ((this.c / 2.0f) + rectF.top + M));
-            this.i.draw(canvas);
-        }
-        if (this.j != null) {
-            RectF rectF2 = nm.P;
-            rectF2.set(rectF.left + nm.M(18.55f), ((rectF.top + this.c) - nm.M(5.0f)) - nm.M(12.55f), rectF.left + nm.M(29.45f), rectF.left + nm.M(31.0f));
-            canvas.drawRoundRect(rectF2, nm.M(6.0f), nm.M(6.0f), this.n);
-            this.j.setBounds((int) (rectF.left + nm.M(18.0f)), (int) (((rectF.top + this.c) - nm.M(5.0f)) - nm.M(12.0f)), (int) (rectF.left + nm.M(30.0f)), (int) ((rectF.top + this.c) - nm.M(5.0f)));
-            this.j.draw(canvas);
-            canvas.restore();
-        }
-        float f4 = rectF.left;
-        if (this.i != null) {
-            i = 28;
-        }
-        g59.m(this.k.getHeight(), 2.0f, (this.c / 2.0f) + rectF.top, (f4 + nm.M(6 + i)) - this.m, canvas);
-        this.k.draw(canvas);
-        canvas.restore();
-    }
+    public abstract void a(Canvas canvas, float f, float f2);
 
-    public q04(t04 t04Var, CharSequence charSequence) {
-        super(t04Var);
-        this.o = t04Var;
-        this.a = (byte) 5;
-        TextPaint textPaint = t04Var.b;
-        StaticLayout staticLayout = new StaticLayout(TextUtils.ellipsize(charSequence, textPaint, nm.q.x * 0.8f, TextUtils.TruncateAt.END), textPaint, 99999, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-        this.k = staticLayout;
-        this.l = staticLayout.getLineCount() > 0 ? this.k.getLineWidth(0) : 0.0f;
-        this.m = this.k.getLineCount() > 0 ? this.k.getLineLeft(0) : 0.0f;
-        this.b = nm.O(12.0f) + this.l;
-        this.c = nm.O(36.0f);
+    public void b(boolean z) {
     }
 }

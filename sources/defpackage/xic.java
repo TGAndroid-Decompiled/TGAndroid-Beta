@@ -1,32 +1,29 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public abstract class xic extends TLObject {
-    public String slug;
+public final class xic extends sic {
+    private int flags;
+    public boolean missed;
 
-    public static xic a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        switch (i) {
-            case -2048646399:
-                tLObject = new TLObject();
-                break;
-            case -1615072777:
-                tLObject = new TLObject();
-                break;
-            case -527056480:
-                tLObject = new zic((byte) 0);
-                break;
-            case -84416311:
-                tLObject = new TLObject();
-                break;
-            case 1471006352:
-                tLObject = new zic((byte) 1);
-                break;
-            default:
-                tLObject = null;
-                break;
-        }
-        return (xic) TLObject.TLdeserialize("PhoneCallDiscardReason", tLObject, inputSerializedData, i, z);
+    @Override
+    public final String getName() {
+        return "inputMessagesFilterPhoneCalls";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.missed = TLObject.hasFlag(readInt32, 1);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-2134272152);
+        int flag = TLObject.setFlag(this.flags, 1, this.missed);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
     }
 }

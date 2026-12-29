@@ -1,17 +1,35 @@
 package defpackage;
-public final class qph implements mz7 {
-    public static final qph a = new Object();
+public final class qph extends a8h {
+    private static final qph zzb;
 
     static {
-        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)), 3)), 4)));
+        ?? a8hVar = new a8h();
+        zzb = a8hVar;
+        a8h.k(qph.class, a8hVar);
+    }
+
+    public static qph n() {
+        return zzb;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new c6h(zzb);
+                }
+                return new a8h();
+            }
+            return new qgh(zzb, "\u0004\u0000", null);
         }
-        throw new ClassCastException();
+        return (byte) 1;
     }
 }

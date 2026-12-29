@@ -1,63 +1,94 @@
 package defpackage;
 
-import android.view.ViewTreeObserver;
-public final class tq1 implements ViewTreeObserver.OnPreDrawListener {
-    public final byte a = 1;
-    public boolean b;
-    public final Object c;
-    public final Object d;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.Components.NumberTextView;
+public final class tq1 extends AnimatorListenerAdapter {
+    public final xv1 a;
+    public final boolean b;
+    public final bwa c;
+    public final boolean d;
+    public final ov1 e;
+    public final boolean f;
+    public final yv1 h;
 
-    public tq1(mg5 mg5Var, oe2 oe2Var, boolean z) {
-        this.d = mg5Var;
-        this.c = oe2Var;
+    public tq1(yv1 yv1Var, xv1 xv1Var, boolean z, bwa bwaVar, boolean z2, ov1 ov1Var, boolean z3) {
+        this.h = yv1Var;
+        this.a = xv1Var;
         this.b = z;
+        this.c = bwaVar;
+        this.d = z2;
+        this.e = ov1Var;
+        this.f = z3;
     }
 
     @Override
-    public final boolean onPreDraw() {
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.d;
-        switch (b) {
-            case 0:
-                yv1 yv1Var = (yv1) obj2;
-                ViewTreeObserver viewTreeObserver = (ViewTreeObserver) obj;
-                if (viewTreeObserver.isAlive()) {
-                    viewTreeObserver.removeOnPreDrawListener(this);
-                }
-                xr1 xr1Var = yv1Var.t1;
-                if (xr1Var != null) {
-                    xr1Var.getViewTreeObserver().removeOnPreDrawListener(this);
-                }
-                if (this.b) {
-                    return true;
-                }
-                this.b = true;
-                return yv1Var.Y6();
-            default:
-                mg5 mg5Var = (mg5) obj2;
-                qx qxVar = mg5Var.I1;
-                qxVar.getViewTreeObserver().removeOnPreDrawListener(this);
-                mg5Var.h4 = null;
-                oe2 oe2Var = (oe2) obj;
-                mg5Var.S3.h(oe2Var);
-                if (mg5Var.k2) {
-                    mg5Var.k2 = false;
-                    mg5Var.z0(true);
-                    if (this.b && oe2Var != null) {
-                        qxVar.B0(0);
-                    }
-                    mg5Var.k2 = true;
-                } else {
-                    mg5Var.z0(true);
-                }
-                mg5Var.b.requestLayout();
-                return false;
+    public final void onAnimationEnd(Animator animator) {
+        yv1 yv1Var = this.h;
+        xv1[] xv1VarArr = yv1Var.V2;
+        bwa[] bwaVarArr = yv1Var.W2;
+        cg0[] cg0VarArr = yv1Var.U2;
+        Object tag = yv1Var.Y2.getTag();
+        NumberTextView numberTextView = yv1Var.Y2;
+        if (tag != null) {
+            numberTextView.setVisibility(4);
+            int l7 = yv1Var.l7();
+            yv1Var.Y2.a(Math.min(l7 - 1, Math.max(1, l7 - yv1Var.f5[0])), false);
+        } else {
+            numberTextView.setAlpha(1.0f);
         }
-    }
-
-    public tq1(yv1 yv1Var, ViewTreeObserver viewTreeObserver) {
-        this.d = yv1Var;
-        this.c = viewTreeObserver;
+        yv1Var.Y2.setTranslationY(0.0f);
+        bwaVarArr[0].setTranslationX(0.0f);
+        bwaVarArr[1].setTranslationX(0.0f);
+        yv1Var.Y2.setTranslationX(yv1Var.Z2 + 0.0f);
+        xv1 xv1Var = this.a;
+        xv1Var.setTranslationY(0.0f);
+        bwa bwaVar = this.c;
+        if (!this.b) {
+            xv1Var.setTranslationY(0.0f);
+            bwaVar.setTranslationY(0.0f);
+        }
+        boolean z = this.d;
+        ov1 ov1Var = this.e;
+        if (!z) {
+            ov1Var.setTranslationY(0.0f);
+        }
+        xv1VarArr[0].setTranslationX(0.0f);
+        xv1VarArr[1].setTranslationX(0.0f);
+        cg0VarArr[1].setAlpha(1.0f);
+        cg0VarArr[1].setScaleX(1.0f);
+        cg0VarArr[1].setScaleY(1.0f);
+        cg0VarArr[0].setAlpha(1.0f);
+        cg0VarArr[0].setScaleX(1.0f);
+        cg0VarArr[0].setScaleY(1.0f);
+        bwa bwaVar2 = bwaVarArr[0];
+        bwaVarArr[1] = bwaVar2;
+        bwaVarArr[0] = bwaVar;
+        bwaVar2.setVisibility(4);
+        ov1[] ov1VarArr = yv1Var.X2;
+        ov1 ov1Var2 = ov1VarArr[0];
+        ov1VarArr[1] = ov1Var2;
+        ov1VarArr[0] = ov1Var;
+        ov1Var2.setVisibility(4);
+        xv1 xv1Var2 = xv1VarArr[0];
+        if (xv1Var != xv1Var2) {
+            xv1VarArr[1] = xv1Var2;
+            xv1VarArr[0] = xv1Var;
+            xv1Var2.setVisibility(4);
+        }
+        if (this.f) {
+            cg0VarArr[1].setImageBitmap(null);
+            cg0VarArr[1].setVisibility(4);
+        }
+        cg0 cg0Var = cg0VarArr[1];
+        cg0 cg0Var2 = cg0VarArr[0];
+        cg0VarArr[1] = cg0Var2;
+        cg0VarArr[0] = cg0Var;
+        cg0Var2.setAlpha(1.0f);
+        cg0VarArr[1].setScaleX(1.0f);
+        cg0VarArr[1].setScaleY(1.0f);
+        cg0VarArr[1].setVisibility(4);
+        yv1Var.a3[0] = null;
+        yv1Var.T2 = false;
     }
 }

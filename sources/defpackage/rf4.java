@@ -1,36 +1,48 @@
 package defpackage;
+
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 public final class rf4 implements Runnable {
     public final byte a;
-    public final zf4 b;
-    public final int c;
+    public final ag4 b;
+    public final bg4 c;
 
-    public rf4(zf4 zf4Var, int i, byte b) {
+    public rf4(ag4 ag4Var, bg4 bg4Var, byte b) {
         this.a = b;
-        this.b = zf4Var;
-        this.c = i;
+        this.b = ag4Var;
+        this.c = bg4Var;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        zf4 zf4Var = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                mg4 mg4Var = zf4Var.f0;
-                if (mg4Var != null) {
-                    mg4Var.b(zf4Var, i);
+                ag4 ag4Var = this.b;
+                bg4 bg4Var = this.c;
+                ArrayList arrayList = ag4Var.n;
+                if (arrayList == null) {
+                    arrayList = new ArrayList();
+                    ag4Var.n = arrayList;
                 }
-                zf4Var.i();
-                return;
-            case 1:
-                zf4Var.C0.add(Integer.valueOf(i));
-                return;
-            case 2:
-                zf4Var.C0.remove(Integer.valueOf(i));
+                if (bg4Var != null && !arrayList.contains(bg4Var)) {
+                    ag4Var.n.add(bg4Var);
+                }
+                if (!ag4Var.n.isEmpty()) {
+                    Utilities.d.a(ag4Var.c1);
+                }
+                if (bg4Var != null && ag4Var.X != 1 && ag4Var.X != 0) {
+                    bg4Var.a();
+                    return;
+                }
                 return;
             default:
-                zf4Var.C0.remove(Integer.valueOf(i));
+                ag4 ag4Var2 = this.b;
+                bg4 bg4Var2 = this.c;
+                if (ag4Var2.n != null) {
+                    ug4.d("FileLoadOperation " + ag4Var2.r + " removing stream listener " + bg4Var2);
+                    ag4Var2.n.remove(bg4Var2);
+                    return;
+                }
                 return;
         }
     }

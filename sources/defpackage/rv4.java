@@ -1,28 +1,28 @@
 package defpackage;
-public final class rv4 {
-    public int a;
-    public zt4 b;
-    public boolean c = false;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public u96 h;
-    public u96 i;
 
-    public rv4(int i, zt4 zt4Var) {
-        this.a = i;
-        this.b = zt4Var;
-        u96 u96Var = u96.e;
-        this.h = u96Var;
-        this.i = u96Var;
+import android.util.Log;
+public abstract class rv4 {
+    public static final qv4 a = qv4.a;
+
+    public static qv4 a(au4 au4Var) {
+        while (au4Var != null) {
+            if (au4Var.t()) {
+                au4Var.p();
+            }
+            au4Var = au4Var.Q;
+        }
+        return a;
     }
 
-    public rv4(int i, zt4 zt4Var, int i2) {
-        this.a = i;
-        this.b = zt4Var;
-        u96 u96Var = u96.e;
-        this.h = u96Var;
-        this.i = u96Var;
+    public static void b(hv4 hv4Var) {
+        if (cv4.K(3)) {
+            Log.d("FragmentManager", "StrictMode violation in ".concat(hv4Var.a.getClass().getName()), hv4Var);
+        }
+    }
+
+    public static final void c(au4 au4Var, String str) {
+        str.getClass();
+        b(new hv4(au4Var, "Attempting to reuse fragment " + au4Var + " with previous ID " + str));
+        a(au4Var).getClass();
     }
 }

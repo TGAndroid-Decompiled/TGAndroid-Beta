@@ -1,31 +1,39 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class j1e extends TLMethod {
-    public int flags;
-    public p5c peer;
-    public int top_msg_id;
+    public long hash;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return w9d.a(inputSerializedData, i, z);
+        TLObject tLObject;
+        if (i != -1634752813) {
+            if (i != 750063767) {
+                tLObject = null;
+            } else {
+                ?? tLObject2 = new TLObject();
+                tLObject2.packs = new ArrayList<>();
+                tLObject2.stickers = new ArrayList<>();
+                tLObject = tLObject2;
+            }
+        } else {
+            tLObject = new TLObject();
+        }
+        return (oed) TLObject.TLdeserialize("messages.FavedStickers", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.readPollVotes";
+        return "messages.getFavedStickers";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(388019416);
-        outputSerializedData.writeInt32(this.flags);
-        this.peer.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.top_msg_id);
-        }
+        outputSerializedData.writeInt32(82946729);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

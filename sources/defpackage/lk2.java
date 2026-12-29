@@ -1,10 +1,21 @@
 package defpackage;
-public final class lk2 extends Exception {
-    public lk2(java.lang.String r1, java.lang.String r2) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lk2.<init>(java.lang.String, java.lang.String):void");
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class lk2 extends c4 {
+    public static final Parcelable.Creator<lk2> CREATOR = new y41((byte) 6);
+    public final boolean a;
+
+    public lk2(boolean z) {
+        this.a = z;
     }
 
-    public lk2(String str) {
-        this("android.credentials.ClearCredentialStateException.TYPE_UNKNOWN", str);
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = n0i.r(parcel, 20293);
+        n0i.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        n0i.s(parcel, r);
     }
 }

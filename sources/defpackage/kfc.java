@@ -1,37 +1,34 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public abstract class kfc extends TLObject {
-    public boolean big;
-    public int date;
-    public boolean dateIsSeen;
-    public int flags;
-    public boolean my;
-    public cic peer_id;
-    public TLRPC.Reaction reaction;
-    public boolean unread;
+public class kfc extends aec {
+    public boolean stars;
+    public int unclaimed_count;
+    public int winners_count;
 
-    public static kfc TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        switch (i) {
-            case -1938180548:
-                tLObject = new TLObject();
-                break;
-            case -1826077446:
-                tLObject = new TLRPC.TL_messagePeerReaction_layer137();
-                break;
-            case -1319698788:
-                tLObject = new TLRPC.TL_messagePeerReaction_layer154();
-                break;
-            case 1370914559:
-                tLObject = new TLRPC.TL_messagePeerReaction_layer144();
-                break;
-            default:
-                tLObject = null;
-                break;
-        }
-        return (kfc) TLObject.TLdeserialize("MessagePeerReaction", tLObject, inputSerializedData, i, z);
+    @Override
+    public final String getName() {
+        return "messageActionGiveawayResults";
+    }
+
+    @Override
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.stars = TLObject.hasFlag(readInt32, 1);
+        this.winners_count = inputSerializedData.readInt32(z);
+        this.unclaimed_count = inputSerializedData.readInt32(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-2015170219);
+        int flag = TLObject.setFlag(this.flags, 1, this.stars);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(this.winners_count);
+        outputSerializedData.writeInt32(this.unclaimed_count);
     }
 }

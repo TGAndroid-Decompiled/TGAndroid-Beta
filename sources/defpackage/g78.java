@@ -1,67 +1,80 @@
 package defpackage;
 
-import org.telegram.ui.PasscodeActivity;
-public final class g78 implements Runnable {
-    public final byte a;
-    public final PasscodeActivity b;
+import android.app.Activity;
+import android.content.Context;
+import android.os.Build;
+public final class g78 extends w04 {
+    public final int C1;
+    public final q78 D1;
 
-    public g78(PasscodeActivity passcodeActivity, byte b) {
-        this.a = b;
-        this.b = passcodeActivity;
+    public g78(q78 q78Var, Context context, jr5 jr5Var, int i) {
+        super(jr5Var, context, false, false);
+        this.D1 = q78Var;
+        this.C1 = i;
     }
 
     @Override
-    public final void run() {
-        long j;
-        byte b = this.a;
-        PasscodeActivity passcodeActivity = this.b;
-        switch (b) {
-            case 0:
-                passcodeActivity.n.postDelayed(passcodeActivity.W, 3000L);
-                passcodeActivity.V = true;
-                return;
-            case 1:
-                mj4 mj4Var = passcodeActivity.Z;
-                if (mj4Var != null) {
-                    nm.h3(mj4Var);
-                    passcodeActivity.Z = null;
+    public final boolean A0(java.lang.Integer r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.g78.A0(java.lang.Integer):boolean");
+    }
+
+    @Override
+    public final boolean B0(Runnable runnable) {
+        rlb rlbVar = ((wkb) this.D1).k2;
+        Activity activity = rlbVar.b;
+        if (activity != null) {
+            if (Build.VERSION.SDK_INT >= 33) {
+                if (activity.checkSelfPermission("android.permission.READ_MEDIA_AUDIO") != 0) {
+                    activity.requestPermissions(new String[]{"android.permission.READ_MEDIA_AUDIO"}, 115);
+                    rlbVar.C2 = (l23) runnable;
+                    return false;
                 }
-                passcodeActivity.finishFragment();
-                return;
-            case 2:
-                passcodeActivity.presentFragment(new PasscodeActivity(0), true);
-                tc6 tc6Var = passcodeActivity.Y;
-                if (tc6Var != null) {
-                    nm.h3(tc6Var);
-                    passcodeActivity.Y = null;
-                    return;
-                }
-                return;
-            case 3:
-                g78 g78Var = new g78(passcodeActivity, (byte) 4);
-                if (passcodeActivity.y0()) {
-                    j = 150;
-                } else {
-                    j = 1000;
-                }
-                nm.i3(g78Var, j);
-                return;
-            case 4:
-                if (passcodeActivity.y0()) {
-                    for (hm2 hm2Var : passcodeActivity.n.f) {
-                        hm2Var.B(0.0f);
-                    }
-                    return;
-                }
-                passcodeActivity.f.a(0.0f);
-                return;
-            case 5:
-                passcodeActivity.V = false;
-                nm.W3(passcodeActivity.r, false);
-                return;
-            default:
-                passcodeActivity.F0();
-                return;
+                return true;
+            } else if (activity.checkSelfPermission("android.permission.READ_EXTERNAL_STORAGE") != 0) {
+                activity.requestPermissions(new String[]{"android.permission.READ_EXTERNAL_STORAGE"}, 115);
+                rlbVar.C2 = (l23) runnable;
+                return false;
+            } else {
+                return true;
+            }
         }
+        return true;
+    }
+
+    @Override
+    public final void h0() {
+        this.D1.L0(this.C1);
+    }
+
+    @Override
+    public final boolean z0(Integer num) {
+        m78 m78Var = this.D1.v0;
+        if (num.intValue() == 3) {
+            int i = 0;
+            for (int i2 = 0; i2 < m78Var.getChildCount(); i2++) {
+                if (m78Var.getChildAt(i2) instanceof zd9) {
+                    i++;
+                }
+            }
+            int f = mk7.w1(this.a).r4.P1.f();
+            uy0 uy0Var = this.c;
+            if (i >= f && !t9f.h(this.a).p()) {
+                String G = fj6.G(mk7.w1(this.a).r4.Q1.f(), "StoryPremiumWidgets2", new Object[0]);
+                try {
+                    uy0Var.performHapticFeedback(3);
+                } catch (Exception unused) {
+                }
+                new v41(uy0Var, this.K0).I(2131624228, fj6.M0(2131748841, null), nm.S2(G, yle.Rc, 0, new xy3(this, (byte) 4), this.K0)).k(true);
+                return false;
+            } else if (i >= mk7.w1(this.a).r4.Q1.f()) {
+                try {
+                    uy0Var.performHapticFeedback(3);
+                } catch (Exception unused2) {
+                }
+                new v41(uy0Var, this.K0).I(2131623982, fj6.M0(2131748614, "LimitReached"), fj6.G(mk7.w1(this.a).r4.Q1.f(), "StoryReactionsWidgetLimit2", new Object[0])).k(true);
+                return false;
+            }
+        }
+        return true;
     }
 }

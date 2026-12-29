@@ -4,30 +4,27 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 public final class xrd extends TLMethod {
-    public h2c channel;
-    private int flags;
-    public boolean profiles_enabled;
-    public boolean signatures_enabled;
+    public sbc bot;
+    public String lang_code;
+    public TLRPC.InputMedia media;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
+        return utb.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "channels.toggleSignatures";
+        return "bots.addPreviewMedia";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1099781276);
-        int flag = TLObject.setFlag(this.flags, 1, this.signatures_enabled);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.profiles_enabled);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        this.channel.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(397326170);
+        this.bot.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.lang_code);
+        this.media.serializeToStream(outputSerializedData);
     }
 }

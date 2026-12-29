@@ -1,39 +1,26 @@
 package defpackage;
 
-import java.util.HashSet;
-import java.util.concurrent.atomic.AtomicInteger;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class jif implements RequestDelegate {
-    public final byte a;
-    public final VoIPService b;
-    public final long c;
-    public final HashSet d;
-    public final AtomicInteger e;
-    public final int f;
-    public final String g;
-
-    public jif(VoIPService voIPService, long j, HashSet hashSet, AtomicInteger atomicInteger, int i, String str, byte b) {
-        this.a = b;
-        this.b = voIPService;
-        this.c = j;
-        this.d = hashSet;
-        this.e = atomicInteger;
-        this.f = i;
-        this.g = str;
+import android.content.Context;
+public final class jif implements z33, pig, jw3, qs2, tki {
+    @Override
+    public final int a(Context context, String str, boolean z) {
+        return lw3.d(context, str, z);
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
-            case 0:
-                this.b.lambda$startConferenceGroupCall$46(this.c, this.d, this.e, this.f, this.g, tLObject, tL_error);
-                return;
-            default:
-                this.b.lambda$startConferenceGroupCall$54(this.c, this.d, this.e, this.f, this.g, tLObject, tL_error);
-                return;
-        }
+    public final int b(Context context, String str) {
+        return lw3.a(context, str);
+    }
+
+    @Override
+    public final byte[] c(int i, int i2, byte[] bArr) {
+        byte[] bArr2 = new byte[i2];
+        System.arraycopy(bArr, i, bArr2, 0, i2);
+        return bArr2;
+    }
+
+    @Override
+    public final Object q0(vn2 vn2Var) {
+        return new uj9(vn2Var.e(ach.class));
     }
 }

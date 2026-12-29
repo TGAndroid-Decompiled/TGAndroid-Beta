@@ -1,23 +1,15 @@
 package defpackage;
+public abstract class uyg {
+    public static final nyg a;
+    public static final nyg b;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class uyg extends c4 {
-    public static final Parcelable.Creator<uyg> CREATOR = new urg((byte) 27);
-    public final int a;
-    public final cbh b;
-
-    public uyg(int i, cbh cbhVar) {
-        this.a = i;
-        this.b = cbhVar;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = wwh.r(parcel, 20293);
-        wwh.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        wwh.k(parcel, 3, this.b, i);
-        wwh.s(parcel, r);
+    static {
+        nyg nygVar = null;
+        try {
+            nygVar = (nyg) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
+        }
+        a = nygVar;
+        b = new Object();
     }
 }

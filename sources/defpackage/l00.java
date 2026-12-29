@@ -28,11 +28,11 @@ public final class l00 implements View.OnClickListener {
                 t00 t00Var = (t00) obj;
                 e T = LaunchActivity.T();
                 if (T != null) {
-                    if (!n6f.C(j)) {
+                    if (!faf.C(j)) {
                         Bundle bundle = new Bundle();
                         if (j > 0) {
                             bundle.putLong("user_id", j);
-                            if (j == b6f.h(t00Var.a).e()) {
+                            if (j == t9f.h(t00Var.a).e()) {
                                 bundle.putBoolean("my_profile", true);
                             }
                         } else {
@@ -51,46 +51,46 @@ public final class l00 implements View.OnClickListener {
                 t00Var.dismiss();
                 return;
             case 1:
-                zm3 zm3Var = (zm3) obj;
-                gj7 messagesController = zm3Var.getMessagesController();
+                an3 an3Var = (an3) obj;
+                mk7 messagesController = an3Var.getMessagesController();
                 long j2 = this.b;
                 boolean t2 = messagesController.t2(j2, 0L, null);
                 if (!t2) {
-                    zm3Var.getNotificationsController().T(j2, 3, 0L);
+                    an3Var.getNotificationsController().T(j2, 3, 0L);
                 } else {
-                    zm3Var.getNotificationsController().T(j2, 4, 0L);
+                    an3Var.getNotificationsController().T(j2, 4, 0L);
                 }
-                u41.A(zm3Var, !t2, null).j();
-                zm3Var.finishPreviewFragment();
+                v41.A(an3Var, !t2, null).j();
+                an3Var.finishPreviewFragment();
                 return;
             case 2:
-                w45 w45Var = (w45) obj;
+                x45 x45Var = (x45) obj;
                 e T2 = LaunchActivity.T();
                 if (T2 != null) {
-                    w45Var.dismiss();
+                    x45Var.dismiss();
                     T2.presentFragment(ProfileActivity.m3(j));
                     return;
                 }
                 return;
             case 3:
-                g36 g36Var = (g36) obj;
-                g36Var.dismiss();
+                h36 h36Var = (h36) obj;
+                h36Var.dismiss();
                 ?? tLMethod = new TLMethod();
-                tLMethod.hash = g36Var.l1;
-                ConnectionsManager.getInstance(g36Var.a).sendRequestTyped(tLMethod, null, new a15(g36Var, this.b, (Object) tLMethod, (byte) 1), 2);
+                tLMethod.hash = h36Var.l1;
+                ConnectionsManager.getInstance(h36Var.a).sendRequestTyped(tLMethod, null, new b15(h36Var, this.b, (Object) tLMethod, (byte) 1), 2);
                 return;
             case 4:
-                bf8 bf8Var = (bf8) obj;
+                tg8 tg8Var = (tg8) obj;
                 Bundle bundle2 = new Bundle();
                 if (j >= 0) {
                     bundle2.putLong("user_id", j);
                 } else {
                     bundle2.putLong("chat_id", -j);
                 }
-                bf8Var.n0.L(new ProfileActivity(bundle2, null));
+                tg8Var.n0.L(new ProfileActivity(bundle2, null));
                 return;
             default:
-                ((zd9) obj).f.a(Long.valueOf(j));
+                ((rf9) obj).f.a(Long.valueOf(j));
                 return;
         }
     }

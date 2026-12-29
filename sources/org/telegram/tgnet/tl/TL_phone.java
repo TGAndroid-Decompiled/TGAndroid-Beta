@@ -5,7 +5,7 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 public class TL_phone {
 
-    public static class TL_phoneCallProtocol_layer110 extends djc {
+    public static class TL_phoneCallProtocol_layer110 extends vlc {
         public static final int constructor = -1564789301;
 
         @Override
@@ -36,7 +36,7 @@ public class TL_phone {
         public boolean anonymous;
         public int flags;
         public boolean my;
-        public cic peer_id;
+        public ukc peer_id;
         public long stars;
         public boolean top;
 
@@ -58,7 +58,7 @@ public class TL_phone {
             this.my = TLObject.hasFlag(this.flags, 2);
             this.anonymous = TLObject.hasFlag(this.flags, 4);
             if (TLObject.hasFlag(this.flags, 8)) {
-                this.peer_id = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.peer_id = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             this.stars = inputSerializedData.readInt64(z);
         }

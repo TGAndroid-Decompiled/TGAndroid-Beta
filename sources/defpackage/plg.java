@@ -1,20 +1,17 @@
 package defpackage;
-public final class plg implements Runnable {
-    public final wqg a;
-    public final dpg b;
+public final class plg implements s08 {
+    public static final plg a = new Object();
 
-    public plg(wqg wqgVar, dpg dpgVar) {
-        this.a = wqgVar;
-        this.b = dpgVar;
+    static {
+        zkg.l(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, new edg(1)), 2)), 3)));
     }
 
     @Override
-    public final void run() {
-        if (this.a.a == this) {
-            dpg dpgVar = this.b;
-            if (gmg.h.f(this.a, this, wqg.h(dpgVar))) {
-                wqg.j(this.a);
-            }
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

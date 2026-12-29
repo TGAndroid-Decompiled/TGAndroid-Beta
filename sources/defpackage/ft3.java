@@ -1,16 +1,16 @@
 package defpackage;
-public final class ft3 implements m59 {
+public final class ft3 implements d79 {
     public static final Object c = new Object();
-    public volatile m59 a;
+    public volatile d79 a;
     public volatile Object b;
 
-    public static m59 a(m59 m59Var) {
-        if (m59Var instanceof ft3) {
-            return m59Var;
+    public static d79 a(d79 d79Var) {
+        if (d79Var instanceof ft3) {
+            return d79Var;
         }
         ?? obj = new Object();
         obj.b = c;
-        obj.a = m59Var;
+        obj.a = d79Var;
         return obj;
     }
 

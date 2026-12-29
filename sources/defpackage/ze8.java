@@ -1,92 +1,177 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
-public final class ze8 {
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public final Drawable d;
-    public final Drawable e;
-    public final ColorDrawable f;
-    public final qq g = new qq((byte) 1);
-    public final RectF h = new RectF();
-    public final RectF i = new RectF();
-    public final RectF j = new RectF();
-    public final RectF k = new RectF();
-    public final Paint l = new Paint();
-    public final Drawable m;
-    public final Drawable n;
-    public final Drawable o;
-    public final Drawable p;
-    public final Drawable q;
-    public final Drawable r;
-    public final Drawable s;
-    public final pa9 t;
-    public final pa9 u;
+import java.util.ArrayList;
+import java.util.Arrays;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+public final class ze8 implements re, q61 {
+    public final byte a;
+    public final tg8 b;
 
-    public ze8(Context context) {
-        this.m = context.getDrawable(2131231770);
-        this.o = context.getDrawable(2131231756);
-        this.n = context.getDrawable(2131231767);
-        Drawable drawable = context.getDrawable(2131231757);
-        this.p = drawable;
-        drawable.setColorFilter(new PorterDuffColorFilter(-53704, PorterDuff.Mode.MULTIPLY));
-        this.q = context.getDrawable(2131231762);
-        this.r = context.getDrawable(2131231909);
-        this.s = context.getDrawable(2131232123);
-        this.u = new pa9(2131624107, nm.M(28.0f), nm.M(28.0f), true, null);
-        pa9 pa9Var = new pa9(2131624107, nm.M(28.0f), nm.M(28.0f), true, null);
-        this.t = pa9Var;
-        pa9Var.J(20, false, true);
-        pa9Var.stop();
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setColor(1442840575);
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        paint2.setColor(-1);
-        int p = ro2.p(-16777216, 102);
-        this.d = context.getDrawable(2131232754);
-        this.e = context.getDrawable(2131232753);
-        Paint paint3 = new Paint();
-        this.c = paint3;
-        paint3.setColor(p);
-        this.f = new ColorDrawable(ro2.f(0.1f, -16777216, -1));
+    public ze8(tg8 tg8Var, byte b) {
+        this.a = b;
+        this.b = tg8Var;
     }
 
-    public final void a(boolean z, boolean z2) {
-        int i;
-        int i2 = 20;
-        pa9 pa9Var = this.u;
-        if (!z2) {
-            if (z) {
-                i = 20;
-            } else {
-                i = 0;
-            }
-            pa9Var.J(i, false, false);
-            if (!z) {
-                i2 = 0;
-            }
-            pa9Var.L(i2);
-        } else if (z) {
-            if (pa9Var.e0 > 20) {
-                pa9Var.J(0, false, false);
-            }
-            pa9Var.L(20);
-            pa9Var.start();
-        } else {
-            int i3 = pa9Var.e0;
-            if (i3 != 0 && i3 < 43) {
-                pa9Var.L(43);
-                pa9Var.start();
-            }
+    @Override
+    public final void g(int i) {
+        if (i == 0) {
+            this.b.D0();
+        }
+    }
+
+    @Override
+    public final void u(ze zeVar, int i) {
+        dxb dxbVar;
+        flc flcVar;
+        l2d l2dVar;
+        TL_stories.StoryItem storyItem;
+        byte b = this.a;
+        tg8 tg8Var = this.b;
+        switch (b) {
+            case 0:
+                sg8 sg8Var = tg8Var.s1;
+                dxb dxbVar2 = null;
+                if (sg8Var.f && (storyItem = sg8Var.a) != null) {
+                    TLRPC.MessageMedia messageMedia = storyItem.media;
+                    if (messageMedia instanceof TLRPC.TL_messageMediaVideoStream) {
+                        y6c y6cVar = ((TLRPC.TL_messageMediaVideoStream) messageMedia).call;
+                        wg6 wg6Var = wg6.Q;
+                        if (wg6Var != null && wg6Var.i(y6cVar)) {
+                            wg6.Q.h();
+                            if (wg6.Q != null) {
+                                wg6.Q = null;
+                                ex7.f(tg8Var.g2).k(178, Long.valueOf(wg6.Q.j()));
+                            }
+                        }
+                    }
+                }
+                TL_stories.StoryItem storyItem2 = sg8Var.a;
+                if (storyItem2 instanceof ifb) {
+                    jfb jfbVar = ((ifb) storyItem2).a;
+                    TLRPC.MessageMedia messageMedia2 = storyItem2.media;
+                    jfbVar.getClass();
+                    jfbVar.F(new ArrayList(Arrays.asList(messageMedia2)));
+                } else if (storyItem2 != null) {
+                    tg8 tg8Var2 = sg8Var.k;
+                    xfb xfbVar = tg8Var2.w1;
+                    long j = tg8Var2.f1;
+                    sp6 sp6Var = xfbVar.i;
+                    int i2 = xfbVar.a;
+                    if (!(storyItem2 instanceof TL_stories.TL_storyItemDeleted)) {
+                        int i3 = 0;
+                        while (i3 < 2) {
+                            if (i3 == 0) {
+                                dxb dxbVar3 = dxbVar2;
+                                dxbVar = dxbVar3;
+                                flcVar = (flc) sp6Var.f(j);
+                                l2dVar = dxbVar3;
+                            } else if (j >= 0) {
+                                l2d c2 = mk7.w1(i2).c2(j);
+                                if (c2 != null) {
+                                    l2dVar = c2;
+                                    flcVar = c2.stories;
+                                    dxbVar = dxbVar2;
+                                } else {
+                                    dxbVar = dxbVar2;
+                                    l2dVar = c2;
+                                    flcVar = dxbVar;
+                                }
+                            } else {
+                                dxb P0 = mk7.w1(i2).P0(-j);
+                                if (P0 != null) {
+                                    dxbVar = P0;
+                                    flcVar = P0.stories;
+                                    l2dVar = dxbVar2;
+                                } else {
+                                    dxb dxbVar4 = dxbVar2;
+                                    dxbVar = P0;
+                                    flcVar = dxbVar4;
+                                    l2dVar = dxbVar4;
+                                }
+                            }
+                            if (flcVar != null) {
+                                int i4 = 0;
+                                while (true) {
+                                    if (i4 < flcVar.stories.size()) {
+                                        if (flcVar.stories.get(i4).id == storyItem2.id) {
+                                            flcVar.stories.remove(i4);
+                                            if (flcVar.stories.size() == 0) {
+                                                if (!xfbVar.L(j)) {
+                                                    sp6Var.l(j);
+                                                    xfbVar.g.remove(flcVar);
+                                                    xfbVar.h.remove(flcVar);
+                                                }
+                                                if (j > 0) {
+                                                    k2d b2 = mk7.w1(i2).b2(Long.valueOf(j));
+                                                    if (b2 != null) {
+                                                        b2.stories_unavailable = true;
+                                                    }
+                                                } else {
+                                                    bxb O0 = mk7.w1(i2).O0(Long.valueOf(-j));
+                                                    if (O0 != null) {
+                                                        O0.stories_unavailable = true;
+                                                    }
+                                                }
+                                            }
+                                        } else {
+                                            i4++;
+                                        }
+                                    }
+                                }
+                            }
+                            if (dxbVar != null) {
+                                cn7.c0(i2).U1(dxbVar, false);
+                            }
+                            if (l2dVar != 0) {
+                                cn7.c0(i2).r2(l2dVar, false);
+                            }
+                            i3++;
+                            dxbVar2 = null;
+                        }
+                        ade adeVar = new ade();
+                        adeVar.peer = mk7.w1(i2).n1(j);
+                        adeVar.id.add(Integer.valueOf(storyItem2.id));
+                        ConnectionsManager.getInstance(i2).sendRequest(adeVar, new afb(xfbVar, (byte) 3));
+                        igb igbVar = xfbVar.k;
+                        igbVar.b.a.b(new ggb(igbVar, j, storyItem2.id, (byte) 0));
+                        ex7.f(i2).k(334, new Object[0]);
+                        mk7.w1(i2).B();
+                        xfbVar.n0(j, Arrays.asList(storyItem2));
+                    }
+                } else {
+                    wfb wfbVar = sg8Var.b;
+                    if (wfbVar != null) {
+                        wfbVar.a();
+                    }
+                }
+                tg8Var.b1();
+                if (tg8Var.o1 && tg8Var.e1 == 0) {
+                    ((cmb) tg8Var.u1).j();
+                    return;
+                }
+                int i5 = tg8Var.n1;
+                int i6 = tg8Var.e1;
+                if (i5 >= i6) {
+                    tg8Var.n1 = i6 - 1;
+                } else if (i5 < 0) {
+                    tg8Var.n1 = 0;
+                }
+                tg8Var.W0(false);
+                lmb lmbVar = tg8Var.n0;
+                if (lmbVar != null) {
+                    lmbVar.n();
+                    return;
+                }
+                return;
+            default:
+                nf8 nf8Var = tg8Var.F1;
+                if (nf8Var != null) {
+                    nf8Var.I();
+                    return;
+                }
+                return;
         }
     }
 }

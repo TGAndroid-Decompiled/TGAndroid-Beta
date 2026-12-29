@@ -1,17 +1,18 @@
 package defpackage;
-public final class i0h implements mz7 {
-    public static final i0h a = new Object();
 
-    static {
-        fhg.l(emb.q(rag.class, emb.s(emb.q(rag.class, emb.s(emb.q(rag.class, new k9g(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
+import java.io.Closeable;
+public abstract class i0h {
+    public static final void a(Closeable closeable, Throwable th) {
+        if (closeable != null) {
+            if (th == null) {
+                closeable.close();
+                return;
+            }
+            try {
+                closeable.close();
+            } catch (Throwable th2) {
+                unh.a(th, th2);
+            }
         }
-        throw new ClassCastException();
     }
 }

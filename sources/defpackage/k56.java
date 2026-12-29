@@ -1,29 +1,30 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class k56 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final t56 b;
+import android.content.Context;
+import android.graphics.PointF;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.PhotoViewer;
+public final class k56 extends qdb {
+    public final u56 D0;
 
-    public k56(t56 t56Var, byte b) {
-        this.a = b;
-        this.b = t56Var;
+    public k56(u56 u56Var, Context context, PointF pointF, float f, float f2, owa owaVar, TLRPC.Document document, Object obj) {
+        super(context, pointF, f, f2, owaVar, document, obj);
+        this.D0 = u56Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        t56 t56Var = this.b;
-        switch (b) {
-            case 0:
-                t56Var.O1.setTranslationY(0.0f);
-                return;
-            default:
-                t56Var.R1 = false;
-                t56Var.O1.setTranslationY(0.0f);
-                t56Var.d0();
-                return;
+    public final void q(ic9 ic9Var) {
+        PhotoViewer photoViewer = ((jm8) this.D0).Y1;
+        yff yffVar = photoViewer.J2;
+        if (yffVar == null) {
+            return;
         }
+        long S = yffVar.S();
+        long j = photoViewer.A8;
+        long j2 = 0;
+        if (j > 0) {
+            j2 = j / 1000;
+        }
+        ic9Var.Q(S - j2);
     }
 }

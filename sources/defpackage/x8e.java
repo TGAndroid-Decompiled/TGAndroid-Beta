@@ -1,45 +1,40 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class x8e extends TLMethod {
-    public h4c call;
-    public int flags;
-    public boolean start;
-    public String title;
-    public boolean video;
-    public boolean video_portrait;
+    public long hash;
+    public g8c peer;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
+        TLObject tLObject;
+        if (i != -1977011469) {
+            if (i != -1598402793) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.collections = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (iid) TLObject.TLdeserialize("payments.StarGiftCollections", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "phone.toggleGroupCallRecord";
+        return "payments.getStarGiftCollections";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-248985848);
-        boolean z = true;
-        int flag = TLObject.setFlag(this.flags, 1, this.start);
-        this.flags = flag;
-        if (this.title == null) {
-            z = false;
-        }
-        int flag2 = TLObject.setFlag(flag, 2, z);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        this.call.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeString(this.title);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeBool(this.video_portrait);
-        }
+        outputSerializedData.writeInt32(-1743023651);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

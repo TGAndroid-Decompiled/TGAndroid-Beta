@@ -1,5 +1,5 @@
 package defpackage;
-public final class o60 implements qnb {
+public final class o60 implements ypb {
     public final byte a;
 
     public o60(byte b) {

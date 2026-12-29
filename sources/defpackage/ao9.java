@@ -1,41 +1,33 @@
 package defpackage;
-
-import android.os.SystemClock;
-public final class ao9 implements Runnable {
+public abstract class ao9 extends oh0 implements vx4 {
     public final byte a;
-    public final do9 b;
 
-    public ao9(do9 do9Var, byte b) {
-        this.a = b;
-        this.b = do9Var;
+    public ao9(int i, wy2 wy2Var) {
+        super(wy2Var);
+        if (wy2Var != null && wy2Var.getContext() != a64.a) {
+            ej6.j("Coroutines with restricted suspension must have EmptyCoroutineContext");
+            throw null;
+        } else {
+            this.a = i;
+        }
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        do9 do9Var = this.b;
-        switch (b) {
-            case 0:
-                if (do9Var.D2 >= 0) {
-                    long uptimeMillis = (do9Var.C2 + 500) - SystemClock.uptimeMillis();
-                    if (uptimeMillis > 0 && do9Var.isFocused()) {
-                        do9Var.postDelayed(this, uptimeMillis);
-                        return;
-                    }
-                    int i = do9Var.D2;
-                    do9Var.D2 = -1;
-                    do9Var.setInputType(i);
-                    return;
-                }
-                return;
-            default:
-                if (aje.g1()) {
-                    do9Var.postDelayed(this, 100L);
-                    return;
-                } else {
-                    do9Var.K();
-                    return;
-                }
+    public final int getArity() {
+        return this.a;
+    }
+
+    @Override
+    public final jz2 getContext() {
+        return a64.a;
+    }
+
+    @Override
+    public final String toString() {
+        if (getCompletion() == null) {
+            pi9.a.getClass();
+            return qi9.a(this);
         }
+        return super.toString();
     }
 }

@@ -10,15 +10,15 @@ public final class ds0 extends cs0 {
 
     @Override
     public final int a() {
-        lac lacVar = this.a.style;
-        if (lacVar != null) {
-            if (lacVar.bg_success) {
+        cdc cdcVar = this.a.style;
+        if (cdcVar != null) {
+            if (cdcVar.bg_success) {
                 return 3;
             }
-            if (lacVar.bg_danger) {
+            if (cdcVar.bg_danger) {
                 return 4;
             }
-            if (lacVar.bg_primary) {
+            if (cdcVar.bg_primary) {
                 return 2;
             }
             return 1;
@@ -28,9 +28,9 @@ public final class ds0 extends cs0 {
 
     @Override
     public final long b() {
-        lac lacVar = this.a.style;
-        if (lacVar != null) {
-            return lacVar.icon;
+        cdc cdcVar = this.a.style;
+        if (cdcVar != null) {
+            return cdcVar.icon;
         }
         return 0L;
     }

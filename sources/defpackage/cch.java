@@ -1,17 +1,24 @@
 package defpackage;
-public final class cch implements mz7 {
-    public static final cch a = new Object();
 
-    static {
-        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)), 3)), 4)), 5)));
+import android.os.Bundle;
+public final class cch extends tag {
+    public final hi0 g;
+
+    public cch(hi0 hi0Var, int i, Bundle bundle) {
+        super(hi0Var, i, bundle);
+        this.g = hi0Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final boolean a() {
+        this.g.o.a(wu2.f);
+        return true;
+    }
+
+    @Override
+    public final void b(wu2 wu2Var) {
+        hi0 hi0Var = this.g;
+        hi0Var.o.a(wu2Var);
+        hi0Var.s(wu2Var);
     }
 }

@@ -1,64 +1,31 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class vvc extends zsc {
-    private int flags;
-    public int msg_id;
-    public cic peer;
-    public ojc poll;
-    public long poll_id;
-    public rjc results;
-    public int top_msg_id;
+import org.telegram.tgnet.Vector;
+public final class vvc extends rvc {
+    public long bot_id;
+    public ArrayList<tsb> commands;
+    public ukc peer;
 
     @Override
     public final String getName() {
-        return "updateMessagePoll";
+        return "updateBotCommands";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        if (TLObject.hasFlag(readInt32, 2)) {
-            this.peer = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.msg_id = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.top_msg_id = inputSerializedData.readInt32(z);
-        }
-        this.poll_id = inputSerializedData.readInt64(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.poll = ojc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        this.results = rjc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.peer = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.bot_id = inputSerializedData.readInt64(z);
+        this.commands = Vector.deserialize(inputSerializedData, new rfe((byte) 0), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(-699641301);
-        int i = this.flags;
-        if (this.poll != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 1, z);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.msg_id);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeInt32(this.top_msg_id);
-        }
-        outputSerializedData.writeInt64(this.poll_id);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.poll.serializeToStream(outputSerializedData);
-        }
-        this.results.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(1299263278);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.bot_id);
+        Vector.serialize(outputSerializedData, this.commands);
     }
 }

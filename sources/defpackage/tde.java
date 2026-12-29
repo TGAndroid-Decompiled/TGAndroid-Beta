@@ -1,43 +1,35 @@
 package defpackage;
-public final class tde {
-    public final byte a;
 
-    public tde(byte b) {
-        this.a = b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class tde extends TLMethod {
+    public boolean add_to_recent;
+    private int flags;
+    public g8c peer;
+    public TLRPC.Reaction reaction;
+    public int story_id;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return y1d.a(inputSerializedData, i, z);
     }
 
-    public final int a(aee aeeVar, int i) {
-        switch (this.a) {
-            case 0:
-            case 3:
-            default:
-                return Integer.MIN_VALUE;
-            case 1:
-                return 0;
-            case 2:
-                return i;
-        }
+    @Override
+    public final String getName() {
+        return "stories.sendReaction";
     }
 
-    public final int b(aee aeeVar, int i) {
-        switch (this.a) {
-            case 0:
-                return Integer.MIN_VALUE;
-            case 1:
-            case 3:
-            default:
-                return 0;
-            case 2:
-                return i;
-        }
-    }
-
-    public final int c(int i, int i2) {
-        switch (this.a) {
-            case 4:
-                return i2;
-            default:
-                return i;
-        }
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2144810674);
+        int flag = TLObject.setFlag(this.flags, 1, this.add_to_recent);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.story_id);
+        this.reaction.serializeToStream(outputSerializedData);
     }
 }

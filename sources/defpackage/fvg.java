@@ -1,14 +1,17 @@
 package defpackage;
+public final class fvg implements s08 {
+    public static final fvg a = new Object();
 
-import android.os.IInterface;
-public interface fvg extends IInterface {
-    boolean getBooleanFlagValue(String str, boolean z, int i);
+    static {
+        zkg.l(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, new icg(1)), 2)), 3)));
+    }
 
-    int getIntFlagValue(String str, int i, int i2);
-
-    long getLongFlagValue(String str, long j, int i);
-
-    String getStringFlagValue(String str, String str2, int i);
-
-    void init(nr5 nr5Var);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

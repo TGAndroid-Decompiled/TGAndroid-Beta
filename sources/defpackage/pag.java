@@ -1,4 +1,3 @@
 package defpackage;
-public interface pag {
-    Object zzp();
+public final class pag extends i5g {
 }

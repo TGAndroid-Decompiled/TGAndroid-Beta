@@ -1,36 +1,36 @@
 package defpackage;
 
-import java.io.File;
-import java.util.LinkedHashSet;
-public final class t93 extends x56 implements uw4 {
-    public final byte b;
-    public final oa3 c;
+import java.io.Serializable;
+import java.util.Iterator;
+public final class t93 extends lqb implements xw4 {
+    public Object a;
+    public Serializable b;
+    public Object c;
+    public Object d;
+    public Iterator e;
+    public int f;
+    public byte h;
+    public final pa3 n;
+    public final zzf r;
 
-    public t93(oa3 oa3Var, byte b) {
-        super(0);
-        this.b = b;
-        this.c = oa3Var;
+    public t93(pa3 pa3Var, zzf zzfVar, wy2 wy2Var) {
+        super(1, wy2Var);
+        this.n = pa3Var;
+        this.r = zzfVar;
     }
 
     @Override
-    public final Object invoke() {
-        switch (this.b) {
-            case 0:
-                return ((yh4) this.c.j.getValue()).c;
-            default:
-                vh4 vh4Var = this.c.a;
-                File canonicalFile = ((File) vh4Var.c.invoke()).getCanonicalFile();
-                synchronized (vh4.e) {
-                    String absolutePath = canonicalFile.getAbsolutePath();
-                    LinkedHashSet linkedHashSet = vh4.d;
-                    if (!linkedHashSet.contains(absolutePath)) {
-                        absolutePath.getClass();
-                        linkedHashSet.add(absolutePath);
-                    } else {
-                        throw new IllegalStateException(("There are multiple DataStores active for the same file: " + absolutePath + ". You should either maintain your DataStore as a singleton or confirm that there is no two DataStore's active on the same file (by confirming that the scope is cancelled).").toString());
-                    }
-                }
-                return new yh4(canonicalFile, vh4Var.a, (ny5) vh4Var.b.invoke(canonicalFile), new uh4(canonicalFile, (byte) 0));
-        }
+    public final wy2 create(wy2 wy2Var) {
+        return new t93(this.n, this.r, wy2Var);
+    }
+
+    @Override
+    public final Object invoke(Object obj) {
+        return ((t93) create((wy2) obj)).invokeSuspend(a8f.a);
+    }
+
+    @Override
+    public final java.lang.Object invokeSuspend(java.lang.Object r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.t93.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 }

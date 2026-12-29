@@ -1,14 +1,23 @@
 package defpackage;
 
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class znc extends tnc {
+public final class znc extends xnc {
     @Override
     public final String getName() {
-        return "sendMessageGamePlayAction";
+        return "recentMeUrlChatInvite";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.url = inputSerializedData.readString(z);
+        this.chat_invite = lyb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-580219064);
+        outputSerializedData.writeInt32(-347535331);
+        outputSerializedData.writeString(this.url);
+        this.chat_invite.serializeToStream(outputSerializedData);
     }
 }

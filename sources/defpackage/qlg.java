@@ -1,15 +1,17 @@
 package defpackage;
-public final class qlg extends Throwable {
-    public final byte a;
+public final class qlg implements s08 {
+    public static final qlg a = new Object();
 
-    public qlg(String str, byte b) {
-        super(str);
-        this.a = b;
+    static {
+        zkg.l(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, new icg(1)), 2)), 3)));
     }
 
     @Override
-    public final Throwable fillInStackTrace() {
-        byte b = this.a;
-        return this;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

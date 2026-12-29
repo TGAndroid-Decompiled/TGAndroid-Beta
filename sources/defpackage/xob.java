@@ -1,4 +1,3 @@
 package defpackage;
-public interface xob {
-    Object h();
+public final class xob extends vb3 {
 }

@@ -2,20 +2,23 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public class z0d extends qzc {
+import org.telegram.tgnet.tl.TL_stars;
+public final class z0d extends rvc {
+    public TL_stars.StarsAmount balance;
+
     @Override
     public final String getName() {
-        return "userEmpty";
+        return "updateStarsBalance";
     }
 
     @Override
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.id = inputSerializedData.readInt64(z);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.balance = TL_stars.StarsAmount.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-742634630);
-        outputSerializedData.writeInt64(this.id);
+        outputSerializedData.writeInt32(1317053305);
+        this.balance.serializeToStream(outputSerializedData);
     }
 }

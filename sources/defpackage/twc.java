@@ -2,22 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class twc extends zsc {
-    public wic phone_call;
+public final class twc extends rvc {
+    public tyb participants;
 
     @Override
     public final String getName() {
-        return "updatePhoneCall";
+        return "updateChatParticipants";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.phone_call = wic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.participants = tyb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1425052898);
-        this.phone_call.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(125178264);
+        this.participants.serializeToStream(outputSerializedData);
     }
 }

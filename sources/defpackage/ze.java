@@ -31,14 +31,14 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public class ze extends Dialog implements Drawable.Callback, uv7 {
+public class ze extends Dialog implements Drawable.Callback, ax7 {
     public static final int n1 = 0;
-    public e86 A0;
+    public h86 A0;
     public boolean B0;
     public final Drawable C0;
     public final Rect D0;
     public final float E0;
-    public y65 F0;
+    public z65 F0;
     public final Matrix G0;
     public final BitmapDrawable[] H;
     public in0 H0;
@@ -62,8 +62,8 @@ public class ze extends Dialog implements Drawable.Callback, uv7 {
     public boolean Q0;
     public DialogInterface.OnDismissListener R;
     public float R0;
-    public d8f S;
-    public final wie S0;
+    public ubf S;
+    public final ule S0;
     public CharSequence[] T;
     public boolean T0;
     public int[] U;
@@ -87,13 +87,13 @@ public class ze extends Dialog implements Drawable.Callback, uv7 {
     public TextView c;
     public byte c0;
     public int c1;
-    public ry3 d;
+    public sy3 d;
     public HashMap d0;
     public int d1;
     public int e;
     public short e0;
     public int e1;
-    public vxa f;
+    public qza f;
     public Drawable f0;
     public int f1;
     public int g0;
@@ -101,7 +101,7 @@ public class ze extends Dialog implements Drawable.Callback, uv7 {
     public TextView h;
     public int h0;
     public boolean h1;
-    public wie i0;
+    public ule i0;
     public boolean i1;
     public final byte j0;
     public ye j1;
@@ -111,9 +111,9 @@ public class ze extends Dialog implements Drawable.Callback, uv7 {
     public boolean l1;
     public boolean m0;
     public final ve m1;
-    public ry3 n;
+    public sy3 n;
     public boolean n0;
-    public sa9 o0;
+    public lc9 o0;
     public CharSequence p0;
     public re q0;
     public FrameLayout r;
@@ -121,17 +121,17 @@ public class ze extends Dialog implements Drawable.Callback, uv7 {
     public FrameLayout s;
     public re s0;
     public String t0;
-    public uq9 u0;
+    public ns9 u0;
     public String v0;
     public he w;
     public re w0;
     public LinearLayout x;
     public ViewGroup x0;
     public le y;
-    public ib6 y0;
+    public mb6 y0;
     public TextView z0;
 
-    public ze(int i, wie wieVar, Context context) {
+    public ze(int i, ule uleVar, Context context) {
         super(context, 2131755352);
         boolean z;
         boolean z2;
@@ -142,7 +142,7 @@ public class ze extends Dialog implements Drawable.Callback, uv7 {
         this.I = new boolean[2];
         this.J = new AnimatorSet[2];
         this.K = (byte) 12;
-        this.M = aje.B5;
+        this.M = yle.B5;
         this.e0 = (short) 132;
         this.h0 = -1;
         this.l0 = true;
@@ -160,9 +160,9 @@ public class ze extends Dialog implements Drawable.Callback, uv7 {
         this.k1 = true;
         this.l1 = true;
         this.m1 = new ve(this, (byte) 0);
-        this.S0 = wieVar;
+        this.S0 = uleVar;
         this.j0 = i;
-        int i2 = aje.b5;
+        int i2 = yle.b5;
         this.c1 = i2;
         int f2 = f(i2);
         this.V0 = f2;
@@ -171,7 +171,7 @@ public class ze extends Dialog implements Drawable.Callback, uv7 {
         } else {
             z = false;
         }
-        if (fna.o() >= 2 && ((Build.VERSION.SDK_INT < 31 || crh.e(256)) && z)) {
+        if (apa.o() >= 2 && ((Build.VERSION.SDK_INT < 31 || tuh.e(256)) && z)) {
             z2 = true;
         } else {
             z2 = false;
@@ -235,10 +235,10 @@ public class ze extends Dialog implements Drawable.Callback, uv7 {
         } catch (Throwable unused) {
         }
         nm.r(this.N0);
-        y65 y65Var = this.F0;
-        if (y65Var != null) {
-            Bitmap bitmap = y65Var.f;
-            y65Var.b(null);
+        z65 z65Var = this.F0;
+        if (z65Var != null) {
+            Bitmap bitmap = z65Var.f;
+            z65Var.b(null);
             if (bitmap != null) {
                 bitmap.recycle();
             }
@@ -257,25 +257,25 @@ public class ze extends Dialog implements Drawable.Callback, uv7 {
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        ry3 ry3Var;
-        if (i == yv7.r4 && (ry3Var = this.n) != null) {
-            ry3Var.invalidate();
+        sy3 sy3Var;
+        if (i == ex7.r4 && (sy3Var = this.n) != null) {
+            sy3Var.invalidate();
         }
     }
 
     @Override
     public void dismiss() {
         Activity X;
-        d8f d8fVar = this.S;
+        ubf ubfVar = this.S;
         boolean z = false;
         View view = null;
-        if (d8fVar != null) {
+        if (ubfVar != null) {
             this.S = null;
-            d8fVar.a(new ce(this, (byte) 0));
+            ubfVar.a(new ce(this, (byte) 0));
         } else if (this.i1) {
         } else {
             this.i1 = true;
-            yv7.e().n(this, yv7.r4);
+            ex7.e().n(this, ex7.r4);
             DialogInterface.OnDismissListener onDismissListener = this.R;
             if (onDismissListener != null) {
                 onDismissListener.onDismiss(this);
@@ -297,7 +297,7 @@ public class ze extends Dialog implements Drawable.Callback, uv7 {
                         yeVar.b = true;
                         yeVar.e++;
                         yeVar.c = false;
-                        if (Build.VERSION.SDK_INT < 30 || !asa.y(view, new b1(yeVar, (byte) 12))) {
+                        if (Build.VERSION.SDK_INT < 30 || !tta.y(view, new b1(yeVar, (byte) 12))) {
                             z = true;
                         }
                         yeVar.d = z;
@@ -356,30 +356,30 @@ public class ze extends Dialog implements Drawable.Callback, uv7 {
     }
 
     public int f(int i) {
-        return aje.u0(i, this.S0);
+        return yle.u0(i, this.S0);
     }
 
     public final android.view.View g(boolean r33) {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.ze.g(boolean):android.view.View");
     }
 
-    public final d21 h(int i, boolean z, boolean z2) {
+    public final e21 h(int i, boolean z, boolean z2) {
         View d = d(i);
         if (z2) {
             this.n0 = false;
         }
         de deVar = new de(d, (byte) 0);
-        eg7 eg7Var = new eg7(this, d, z, (byte) 4);
+        lh7 lh7Var = new lh7(this, d, z, (byte) 4);
         ?? obj = new Object();
         obj.a = deVar;
-        obj.c = eg7Var;
+        obj.c = lh7Var;
         return obj;
     }
 
     public final void i() {
         TextView textView = (TextView) d(-1);
         if (textView != null) {
-            cke.X(textView, aje.k7, this.m1);
+            ane.X(textView, yle.k7, this.m1);
         }
     }
 
@@ -433,7 +433,7 @@ public class ze extends Dialog implements Drawable.Callback, uv7 {
         try {
             animatorSetArr[i].start();
         } catch (Exception e) {
-            tg4.g(e, true);
+            ug4.g(e, true);
         }
     }
 
@@ -482,21 +482,21 @@ public class ze extends Dialog implements Drawable.Callback, uv7 {
         this.X = str;
         if (this.n != null) {
             boolean isEmpty = TextUtils.isEmpty(str);
-            ry3 ry3Var = this.n;
+            sy3 sy3Var = this.n;
             if (!isEmpty) {
-                ry3Var.setText(this.X);
+                sy3Var.setText(this.X);
                 this.n.setVisibility(0);
                 return;
             }
-            ry3Var.setVisibility(8);
+            sy3Var.setVisibility(8);
         }
     }
 
     public final void o(int i) {
         this.k0 = i;
-        ib6 ib6Var = this.y0;
-        if (ib6Var != null) {
-            ib6Var.a(true, i / 100.0f);
+        mb6 mb6Var = this.y0;
+        if (mb6Var != null) {
+            mb6Var.a(true, i / 100.0f);
             this.z0.setText(String.format("%d%%", Integer.valueOf(this.k0)));
         }
     }
@@ -504,9 +504,9 @@ public class ze extends Dialog implements Drawable.Callback, uv7 {
     @Override
     public final void onBackPressed() {
         super.onBackPressed();
-        e86 e86Var = this.A0;
-        if (e86Var != null) {
-            e86Var.u(this, -2);
+        h86 h86Var = this.A0;
+        if (h86Var != null) {
+            h86Var.u(this, -2);
         }
     }
 
@@ -514,7 +514,7 @@ public class ze extends Dialog implements Drawable.Callback, uv7 {
     public final void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         g(true);
-        yv7.e().b(this, yv7.r4);
+        ex7.e().b(this, ex7.r4);
     }
 
     @Override
@@ -528,25 +528,25 @@ public class ze extends Dialog implements Drawable.Callback, uv7 {
 
     public final void p(int i) {
         this.h1 = true;
-        vxa vxaVar = this.f;
-        if (vxaVar != null) {
-            vxaVar.setTextColor(i);
+        qza qzaVar = this.f;
+        if (qzaVar != null) {
+            qzaVar.setTextColor(i);
         }
-        ry3 ry3Var = this.n;
-        if (ry3Var != null) {
-            ry3Var.setTextColor(i);
+        sy3 sy3Var = this.n;
+        if (sy3Var != null) {
+            sy3Var.setTextColor(i);
         }
     }
 
     public final void q() {
         if (this.m0 && this.O == null) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.S0, getContext());
-            String M0 = ki6.M0(2131744285, null);
+            String M0 = fj6.M0(2131744252, null);
             ze zeVar = alertDialog$Builder.a;
             zeVar.V = M0;
-            zeVar.X = ki6.M0(2131744286, null);
-            alertDialog$Builder.j(ki6.M0(2131742658, null), null);
-            alertDialog$Builder.g(ki6.M0(2131744294, null), new fe(this));
+            zeVar.X = fj6.M0(2131744253, null);
+            alertDialog$Builder.j(fj6.M0(2131742623, null), null);
+            alertDialog$Builder.g(fj6.M0(2131744261, null), new fe(this));
             alertDialog$Builder.i(new n1(this, (byte) 1));
             try {
                 this.O = alertDialog$Builder.o();
@@ -562,10 +562,10 @@ public class ze extends Dialog implements Drawable.Callback, uv7 {
     }
 
     public final void s() {
-        sa9 sa9Var;
+        lc9 lc9Var;
         int u0;
-        if (this.h0 >= 0 && this.d0 != null && (sa9Var = this.o0) != null && sa9Var.getAnimatedDrawable() != null && (u0 = aje.u0(this.h0, this.i0)) != this.d1) {
-            pa9 animatedDrawable = this.o0.getAnimatedDrawable();
+        if (this.h0 >= 0 && this.d0 != null && (lc9Var = this.o0) != null && lc9Var.getAnimatedDrawable() != null && (u0 = yle.u0(this.h0, this.i0)) != this.d1) {
+            ic9 animatedDrawable = this.o0.getAnimatedDrawable();
             for (Map.Entry entry : this.d0.entrySet()) {
                 if (entry.getValue() != null && ((Integer) entry.getValue()).intValue() == this.d1) {
                     entry.setValue(Integer.valueOf(u0));
@@ -608,9 +608,9 @@ public class ze extends Dialog implements Drawable.Callback, uv7 {
     @Override
     public final void setTitle(CharSequence charSequence) {
         this.V = charSequence;
-        vxa vxaVar = this.f;
-        if (vxaVar != null) {
-            vxaVar.setText(charSequence);
+        qza qzaVar = this.f;
+        if (qzaVar != null) {
+            qzaVar.setText(charSequence);
         }
     }
 

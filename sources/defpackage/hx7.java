@@ -1,139 +1,32 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-import android.view.View;
-import java.util.HashSet;
-public final class hx7 extends View implements tie {
-    public final Paint a;
-    public final Paint b;
-    public final sn c;
-    public final uo d;
-    public int e;
-    public float f;
-    public ValueAnimator h;
-
-    public hx7(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        h63 h63Var = h63.h;
-        this.c = new sn(this, 0L, 320L, h63Var);
-        uo uoVar = new uo(false, true, true);
-        this.d = uoVar;
-        this.f = 1.0f;
-        paint.setColor(aje.v0(null, aje.xi, false));
-        paint2.setColor(aje.v0(null, aje.b5, false));
-        paint2.setStyle(Paint.Style.STROKE);
-        paint2.setStrokeWidth(nm.M(4.0f));
-        uoVar.setCallback(this);
-        uoVar.n(0.35f, 200L, h63Var);
-        Paint.Style style = Paint.Style.FILL_AND_STROKE;
-        TextPaint textPaint = uoVar.a;
-        textPaint.setStyle(style);
-        textPaint.setStrokeWidth(nm.M(0.24f));
-        textPaint.setStrokeJoin(Paint.Join.ROUND);
-        uoVar.w(nm.M(13.3f));
-        uoVar.u(aje.v0(null, aje.Bi, false));
-        uoVar.N = nm.M(64.0f);
-        uoVar.b = 1;
+import android.app.Notification;
+import android.media.session.MediaSession;
+import android.support.v4.media.session.MediaSessionCompat$Token;
+public abstract class hx7 {
+    public static Notification.MediaStyle a() {
+        return new Notification.MediaStyle();
     }
 
-    public final boolean a(int i) {
-        boolean z;
-        String str;
-        int i2 = this.e;
-        if (i2 == i) {
-            return false;
+    public static Notification.MediaStyle b(Notification.MediaStyle mediaStyle, int[] iArr, MediaSessionCompat$Token mediaSessionCompat$Token) {
+        if (iArr != null) {
+            e(mediaStyle, iArr);
         }
-        if (i2 < i) {
-            z = true;
-        } else {
-            z = false;
+        if (mediaSessionCompat$Token != null) {
+            c(mediaStyle, (MediaSession.Token) mediaSessionCompat$Token.b);
         }
-        this.e = i;
-        if (i > 0) {
-            str = String.valueOf(i);
-        } else {
-            str = "";
-        }
-        this.d.t(str, true, true);
-        if (z) {
-            ValueAnimator valueAnimator = this.h;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.h = null;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            this.h = ofFloat;
-            ofFloat.addUpdateListener(new ja6(this, (byte) 10));
-            this.h.addListener(new gx7(this, (byte) 0));
-            h50.p(2.0f, this.h);
-            this.h.setDuration(200L);
-            this.h.start();
-        }
-        return z;
+        return mediaStyle;
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        if (this.e > 0) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        float f2 = this.c.f(false, f);
-        canvas.save();
-        float f3 = this.f;
-        canvas.scale(f3 * f2, f3 * f2, getWidth() / 2.0f, getHeight() / 2.0f);
-        uo uoVar = this.d;
-        float O = nm.O(12.66f) + uoVar.c();
-        float O2 = nm.O(20.3f);
-        RectF rectF = nm.P;
-        rectF.set((getWidth() - O) / 2.0f, (getHeight() - O2) / 2.0f, (getWidth() + O) / 2.0f, (getHeight() + O2) / 2.0f);
-        int i = (int) (f2 * 255.0f);
-        Paint paint = this.b;
-        paint.setAlpha(i);
-        canvas.drawRoundRect(rectF, nm.M(30.0f), nm.M(30.0f), paint);
-        Paint paint2 = this.a;
-        paint2.setAlpha(i);
-        canvas.drawRoundRect(rectF, nm.M(30.0f), nm.M(30.0f), paint2);
-        canvas.save();
-        canvas.translate(0.0f, -nm.M(1.0f));
-        uoVar.setBounds(0, 0, getWidth(), getHeight());
-        uoVar.draw(canvas);
-        canvas.restore();
-        canvas.restore();
+    public static void c(Notification.MediaStyle mediaStyle, MediaSession.Token token) {
+        mediaStyle.setMediaSession(token);
     }
 
-    @Override
-    public final void updateColors() {
-        try {
-            this.a.setColor(aje.v0(null, aje.xi, false));
-            this.b.setColor(aje.v0(null, aje.b5, false));
-            invalidate();
-        } catch (Exception e) {
-            tg4.g(e, true);
-        }
+    public static void d(Notification.Builder builder, Notification.MediaStyle mediaStyle) {
+        builder.setStyle(mediaStyle);
     }
 
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.d && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public static void e(Notification.MediaStyle mediaStyle, int... iArr) {
+        mediaStyle.setShowActionsInCompactView(iArr);
     }
 }

@@ -1,92 +1,56 @@
 package defpackage;
 
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.SurfaceTexture;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.ui.LaunchActivity;
-public interface um8 {
-    void B(Rect rect);
+import android.graphics.Path;
+import org.telegram.ui.PhotoViewer;
+public final class um8 extends ocb {
+    private final Path w0;
+    public boolean x0;
+    public final sn y0;
+    public final PhotoViewer z0;
 
-    View C(LaunchActivity launchActivity);
+    public um8(PhotoViewer photoViewer) {
+        super(photoViewer.r5, photoViewer.I, photoViewer.z2, photoViewer.f0);
+        this.z0 = photoViewer;
+        this.w0 = new Path();
+        this.y0 = new sn(this, 0L, 420L, i63.h);
+    }
 
-    void D(View view);
+    public final void m(boolean z, boolean z2) {
+        this.x0 = z;
+        if (!z2) {
+            this.y0.g(z, true);
+        }
+        invalidate();
+    }
 
-    boolean E();
+    @Override
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        this.w0.rewind();
+        Path.Direction direction = Path.Direction.CW;
+        this.w0.addRoundRect(this.q0, nm.M(this.u0), nm.M(this.u0), direction);
+        canvas.clipPath(this.w0);
+        canvas.translate(-getX(), -getY());
+        PhotoViewer photoViewer = this.z0;
+        if (this == photoViewer.x5 || this == photoViewer.y5) {
+            canvas.translate(-photoViewer.w5.getX(), -photoViewer.w5.getY());
+        }
+        photoViewer.P(canvas, this.p0, -13948117, 855638016, false, true, false);
+        float e = this.y0.e(this.x0);
+        if (e > 0.0f) {
+            canvas.drawColor(yle.q1(e, -1));
+        }
+        setTextColor(so2.f(e, -1, -16777216));
+        canvas.restore();
+        super.onDraw(canvas);
+    }
 
-    void F(View view);
-
-    View G();
-
-    boolean H();
-
-    void I(ym8 ym8Var);
-
-    int J();
-
-    void K();
-
-    int L();
-
-    void N(float f);
-
-    boolean P();
-
-    boolean Q();
-
-    po8 S();
-
-    boolean T();
-
-    void U();
-
-    void X(View view);
-
-    void Y();
-
-    int Z();
-
-    yw9 a0();
-
-    void b();
-
-    float b0();
-
-    void d(long j);
-
-    void d0(int i, ArrayList arrayList);
-
-    boolean g();
-
-    long getDuration();
-
-    void h0(Canvas canvas, int i, int i2);
-
-    void i();
-
-    boolean i0();
-
-    boolean j0();
-
-    long k();
-
-    boolean k0();
-
-    void l(View view);
-
-    void l0(int i);
-
-    int q();
-
-    void r(SurfaceTexture surfaceTexture, Bitmap bitmap);
-
-    boolean s();
-
-    boolean u();
-
-    boolean x(boolean z, float f, j7a j7aVar);
-
-    boolean z();
+    @Override
+    public final void onDrawForeground(Canvas canvas) {
+        canvas.save();
+        canvas.clipPath(this.w0);
+        super.onDrawForeground(canvas);
+        canvas.restore();
+    }
 }

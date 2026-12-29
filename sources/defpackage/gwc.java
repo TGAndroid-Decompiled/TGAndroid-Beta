@@ -2,29 +2,28 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-public final class gwc extends zsc {
-    public TLRPC.Message message;
-    public int pts;
-    public int pts_count;
+public final class gwc extends rvc {
+    public long channel_id;
+    public int id;
+    public int views;
 
     @Override
     public final String getName() {
-        return "updateNewMessage";
+        return "updateChannelMessageViews";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.message = TLRPC.Message.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.pts = inputSerializedData.readInt32(z);
-        this.pts_count = inputSerializedData.readInt32(z);
+        this.channel_id = inputSerializedData.readInt64(z);
+        this.id = inputSerializedData.readInt32(z);
+        this.views = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(522914557);
-        this.message.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.pts);
-        outputSerializedData.writeInt32(this.pts_count);
+        outputSerializedData.writeInt32(-232346616);
+        outputSerializedData.writeInt64(this.channel_id);
+        outputSerializedData.writeInt32(this.id);
+        outputSerializedData.writeInt32(this.views);
     }
 }

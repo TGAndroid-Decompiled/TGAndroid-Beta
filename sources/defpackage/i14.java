@@ -1,66 +1,61 @@
 package defpackage;
 
-import android.text.InputFilter;
-import android.text.Selection;
-import android.text.Spannable;
-import android.widget.TextView;
-import java.lang.ref.WeakReference;
-public final class i14 extends z04 {
-    public final WeakReference a;
-    public final WeakReference b;
+import android.os.Bundle;
+import android.text.Editable;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
+import android.view.inputmethod.InputConnectionWrapper;
+import android.widget.EditText;
+public final class i14 extends InputConnectionWrapper {
+    public final EditText a;
+    public final lo7 b;
 
-    public i14(TextView textView, j14 j14Var) {
-        this.a = new WeakReference(textView);
-        this.b = new WeakReference(j14Var);
+    public i14(EditText editText, InputConnection inputConnection, EditorInfo editorInfo) {
+        super(inputConnection, false);
+        int i;
+        ?? obj = new Object();
+        this.a = editText;
+        this.b = obj;
+        if (d14.j != null) {
+            d14 a = d14.a();
+            if (a.b() != 1 || editorInfo == null) {
+                return;
+            }
+            if (editorInfo.extras == null) {
+                editorInfo.extras = new Bundle();
+            }
+            zk zkVar = a.e;
+            zkVar.getClass();
+            Bundle bundle = editorInfo.extras;
+            sn7 sn7Var = (sn7) ((zia) zkVar.c).b;
+            int a2 = sn7Var.a(4);
+            if (a2 != 0) {
+                i = sn7Var.b.getInt(a2 + sn7Var.a);
+            } else {
+                i = 0;
+            }
+            bundle.putInt("android.support.text.emoji.emojiCompat_metadataVersion", i);
+            editorInfo.extras.putBoolean("android.support.text.emoji.emojiCompat_replaceAll", false);
+        }
     }
 
     @Override
-    public final void a() {
-        InputFilter[] filters;
-        int length;
-        TextView textView = (TextView) this.a.get();
-        InputFilter inputFilter = (InputFilter) this.b.get();
-        if (inputFilter != null && textView != null && (filters = textView.getFilters()) != null) {
-            for (InputFilter inputFilter2 : filters) {
-                if (inputFilter2 == inputFilter) {
-                    if (textView.isAttachedToWindow()) {
-                        CharSequence text = textView.getText();
-                        c14 a = c14.a();
-                        if (text == null) {
-                            length = 0;
-                        } else {
-                            a.getClass();
-                            length = text.length();
-                        }
-                        CharSequence e = a.e(0, length, text);
-                        if (text != e) {
-                            int selectionStart = Selection.getSelectionStart(e);
-                            int selectionEnd = Selection.getSelectionEnd(e);
-                            textView.setText(e);
-                            if (e instanceof Spannable) {
-                                Spannable spannable = (Spannable) e;
-                                if (selectionStart >= 0) {
-                                    if (selectionEnd >= 0) {
-                                        Selection.setSelection(spannable, selectionStart, selectionEnd);
-                                        return;
-                                    } else {
-                                        Selection.setSelection(spannable, selectionStart);
-                                        return;
-                                    }
-                                } else if (selectionEnd >= 0) {
-                                    Selection.setSelection(spannable, selectionEnd);
-                                    return;
-                                } else {
-                                    return;
-                                }
-                            }
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-            }
+    public final boolean deleteSurroundingText(int i, int i2) {
+        Editable editableText = this.a.getEditableText();
+        this.b.getClass();
+        if (!ey3.q(this, editableText, i, i2, false) && !super.deleteSurroundingText(i, i2)) {
+            return false;
         }
+        return true;
+    }
+
+    @Override
+    public final boolean deleteSurroundingTextInCodePoints(int i, int i2) {
+        Editable editableText = this.a.getEditableText();
+        this.b.getClass();
+        if (ey3.q(this, editableText, i, i2, true) || super.deleteSurroundingTextInCodePoints(i, i2)) {
+            return true;
+        }
+        return false;
     }
 }

@@ -33,9 +33,9 @@ public final class vu0 implements RequestDelegate {
                                 if (tLObject2 instanceof Vector) {
                                     Vector vector = (Vector) tLObject2;
                                     for (int i = 0; i < vector.objects.size(); i++) {
-                                        bv0Var2.j.add((qzc) vector.objects.get(i));
+                                        bv0Var2.j.add((k2d) vector.objects.get(i));
                                     }
-                                    gj7.w1(bv0Var2.a).q4(bv0Var2.j, false);
+                                    mk7.w1(bv0Var2.a).o4(bv0Var2.j, false);
                                     return;
                                 }
                                 return;
@@ -43,12 +43,12 @@ public final class vu0 implements RequestDelegate {
                                 int i2 = bv0Var2.a;
                                 bv0Var2.l = new ArrayList();
                                 bv0Var2.k = false;
-                                if (tLObject2 instanceof uad) {
-                                    uad uadVar = (uad) tLObject2;
-                                    gj7.w1(i2).j4(uadVar.chats, false);
-                                    bv0Var2.l.addAll(uadVar.chats);
+                                if (tLObject2 instanceof odd) {
+                                    odd oddVar = (odd) tLObject2;
+                                    mk7.w1(i2).h4(oddVar.chats, false);
+                                    bv0Var2.l.addAll(oddVar.chats);
                                 }
-                                yv7.f(i2).k(245, new Object[0]);
+                                ex7.f(i2).k(245, new Object[0]);
                                 return;
                         }
                     }
@@ -68,9 +68,9 @@ public final class vu0 implements RequestDelegate {
                                 if (tLObject2 instanceof Vector) {
                                     Vector vector = (Vector) tLObject2;
                                     for (int i = 0; i < vector.objects.size(); i++) {
-                                        bv0Var2.j.add((qzc) vector.objects.get(i));
+                                        bv0Var2.j.add((k2d) vector.objects.get(i));
                                     }
-                                    gj7.w1(bv0Var2.a).q4(bv0Var2.j, false);
+                                    mk7.w1(bv0Var2.a).o4(bv0Var2.j, false);
                                     return;
                                 }
                                 return;
@@ -78,12 +78,12 @@ public final class vu0 implements RequestDelegate {
                                 int i2 = bv0Var2.a;
                                 bv0Var2.l = new ArrayList();
                                 bv0Var2.k = false;
-                                if (tLObject2 instanceof uad) {
-                                    uad uadVar = (uad) tLObject2;
-                                    gj7.w1(i2).j4(uadVar.chats, false);
-                                    bv0Var2.l.addAll(uadVar.chats);
+                                if (tLObject2 instanceof odd) {
+                                    odd oddVar = (odd) tLObject2;
+                                    mk7.w1(i2).h4(oddVar.chats, false);
+                                    bv0Var2.l.addAll(oddVar.chats);
                                 }
-                                yv7.f(i2).k(245, new Object[0]);
+                                ex7.f(i2).k(245, new Object[0]);
                                 return;
                         }
                     }

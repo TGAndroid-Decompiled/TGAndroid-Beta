@@ -2,32 +2,26 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class ndc extends kdc {
-    public final byte a;
+public abstract class ndc extends TLObject {
+    public int flags;
+    public double h;
+    public double radius;
+    public double rotation;
+    public double w;
+    public double x;
+    public double y;
 
-    public ndc(byte b) {
-        this.a = b;
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        switch (this.a) {
-            case 0:
-                this.currency = inputSerializedData.readString(z);
-                this.total_amount = inputSerializedData.readInt64(z);
-                return;
-            default:
-                int readInt32 = inputSerializedData.readInt32(z) & (-17);
-                this.flags = readInt32;
-                this.recurring_init = TLObject.hasFlag(readInt32, 4);
-                this.recurring_used = TLObject.hasFlag(this.flags, 8);
-                this.currency = inputSerializedData.readString(z);
-                this.total_amount = inputSerializedData.readInt64(z);
-                if (TLObject.hasFlag(this.flags, 1)) {
-                    this.invoice_slug = inputSerializedData.readString(z);
-                    return;
-                }
-                return;
+    public static ndc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -808853502) {
+            if (i != 64088654) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            tLObject = new TLObject();
         }
+        return (ndc) TLObject.TLdeserialize("MediaAreaCoordinates", tLObject, inputSerializedData, i, z);
     }
 }

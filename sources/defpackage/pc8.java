@@ -1,282 +1,226 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
 import android.graphics.RectF;
-import android.view.View;
+import android.widget.TextView;
+import android.widget.Toast;
 import java.util.ArrayList;
 import java.util.HashSet;
-public final class pc8 extends View implements tie {
-    public final wie a;
-    public final Paint b;
-    public final byte c;
-    public final int d;
-    public boolean e;
-    public oc8[] f;
-    public final int[] h;
-    public final Paint n;
-    public boolean r;
-    public int s;
-    public d8f w;
-    public oc8 x;
+import java.util.List;
+import org.json.JSONException;
+import org.json.JSONObject;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PrivacySettingsActivity;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.SessionsActivity;
+import org.telegram.ui.TwoStepVerificationActivity;
+import org.telegram.ui.m;
+public final class pc8 implements RequestDelegate {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
 
-    public pc8(int i, int i2, wie wieVar, Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        this.h = new int[]{5, 3, 1, 0, 2, 4, 6, -1};
-        this.n = new Paint(1);
-        this.r = true;
-        this.s = 0;
-        this.c = i;
-        this.d = i2;
-        this.a = wieVar;
+    public pc8(ax7 ax7Var, Object obj, String str, byte b) {
+        this.a = b;
+        this.b = ax7Var;
+        this.d = obj;
+        this.c = str;
     }
 
-    public final void a(int i, boolean z) {
-        boolean z2;
-        this.s = i;
-        if (this.f != null) {
-            int i2 = 0;
-            while (true) {
-                oc8[] oc8VarArr = this.f;
-                if (i2 < oc8VarArr.length) {
-                    oc8 oc8Var = oc8VarArr[i2];
-                    if (oc8Var.o == i) {
-                        z2 = true;
+    @Override
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        dc7 dc7Var = null;
+        r1 = null;
+        r1 = null;
+        em1 em1Var = null;
+        dc7Var = null;
+        boolean z = true;
+        switch (this.a) {
+            case 0:
+                m mVar = (m) this.b;
+                mVar.getClass();
+                nm.h3(new rm7(mVar, tL_error, tLObject, (String) this.c, (rnd) this.d, (byte) 5));
+                return;
+            case 1:
+                nm.h3(new f57((og8) this.b, tLObject, (TL_stories.StoryItem) this.c, (ubf) this.d, (byte) 20));
+                return;
+            case 2:
+                nm.h3(new f57((hl8) this.b, tLObject, (t9f) this.c, (TLRPC.Photo) this.d, (byte) 24));
+                return;
+            case 3:
+                nm.h3(new rm7((sx8) this.b, tLObject, (l2d) this.c, (osb) this.d, tL_error, (byte) 11));
+                return;
+            case 4:
+                PrivacySettingsActivity privacySettingsActivity = (PrivacySettingsActivity) this.b;
+                privacySettingsActivity.getClass();
+                nm.h3(new f57(privacySettingsActivity, (ze) this.c, tLObject, (fpd) this.d, (byte) 28));
+                return;
+            case 5:
+                z09 z09Var = (z09) this.d;
+                RectF rectF = ProfileActivity.o7;
+                nm.h3(new rm7((ProfileActivity) this.b, tLObject, (a4d) this.c, z09Var, tL_error, (byte) 13));
+                return;
+            case 6:
+                k2d k2dVar = (k2d) this.d;
+                RectF rectF2 = ProfileActivity.o7;
+                nm.h3(new rm7((ProfileActivity) this.b, tLObject, (String) this.c, k2dVar, tL_error, (byte) 14));
+                return;
+            case 7:
+                osb osbVar = (osb) this.d;
+                RectF rectF3 = ProfileActivity.o7;
+                nm.h3(new rm7((ProfileActivity) this.b, tLObject, (l2d) this.c, osbVar, tL_error, (byte) 15));
+                return;
+            case 8:
+                nm.h3(new pz8((h19) this.b, tLObject, (t9f) this.c, (TLRPC.Photo) this.d, (byte) 4));
+                return;
+            case 9:
+                nm.h3(new rm7((jb9) this.b, tLObject, (ArrayList) this.c, (x5e) this.d, tL_error, (byte) 18));
+                return;
+            case 10:
+                nm.h3(new rm7((yba) this.b, tL_error, tLObject, (TwoStepVerificationActivity) this.c, (k2d) this.d, (byte) 21));
+                return;
+            case 11:
+                nm.h3(new rm7((xea) this.b, tLObject, (fbc) this.c, tL_error, (o7e) this.d, (byte) 23));
+                return;
+            case 12:
+                nm.h3(new pz8((oha) this.b, tLObject, (aha) this.d, (String) this.c, (byte) 17));
+                return;
+            case 13:
+                oha ohaVar = (oha) this.b;
+                e eVar = (e) this.c;
+                xzd xzdVar = (xzd) this.d;
+                if (tL_error == null) {
+                    ohaVar.getMessagesController().d4((y1d) tLObject, false);
+                    return;
+                } else {
+                    nm.h3(new wga(ohaVar, tL_error, eVar, xzdVar, (byte) 1));
+                    return;
+                }
+            case 14:
+                nm.h3(new tfa((oha) this.b, (String) this.c, (List) this.d, (byte) 1));
+                return;
+            case 15:
+                SessionsActivity sessionsActivity = (SessionsActivity) this.b;
+                sessionsActivity.getClass();
+                nm.h3(new pz8((Object) sessionsActivity, (Object) ((ze) this.c), tL_error, (Object) ((isb) this.d), (byte) 21));
+                return;
+            case 16:
+                SessionsActivity sessionsActivity2 = (SessionsActivity) this.b;
+                sessionsActivity2.getClass();
+                nm.h3(new pz8((Object) sessionsActivity2, (Object) ((ze) this.c), tL_error, (Object) ((y4d) this.d), (byte) 20));
+                return;
+            case 17:
+                nm.h3(new pz8(tLObject, (boolean[]) this.b, (pv0) this.c, (l2d) this.d));
+                return;
+            case 18:
+                Utilities.d.b(new rm7((ava) this.b, tLObject, tL_error, (HashSet) this.c, (uka) this.d, (byte) 27));
+                return;
+            case 19:
+                v4b v4bVar = (v4b) this.b;
+                e21 e21Var = (e21) this.c;
+                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) this.d;
+                if (tLObject instanceof y1d) {
+                    mk7.w1(v4bVar.a).d4((y1d) tLObject, false);
+                    nm.h3(new uka(v4bVar, e21Var, tL_starGiftUnique, (byte) 14));
+                    return;
+                } else if (tL_error != null) {
+                    if (tL_error.text.startsWith("STARGIFT_RESELL_TOO_EARLY_")) {
+                        nm.h3(new l3a(v4bVar, e21Var, Long.parseLong(tL_error.text.substring(26)), (byte) 2));
+                        return;
                     } else {
-                        z2 = false;
+                        nm.h3(new uka(v4bVar, e21Var, tL_error));
+                        return;
                     }
-                    oc8Var.m = z2;
-                    if (!z) {
-                        oc8Var.n.g(z2, true);
-                    }
-                    oc8Var.r.invalidate();
-                    i2++;
                 } else {
                     return;
                 }
-            }
-        }
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.f != null) {
-            int i = 0;
-            while (true) {
-                oc8[] oc8VarArr = this.f;
-                if (i >= oc8VarArr.length) {
-                    break;
-                }
-                oc8VarArr[i].a(canvas);
-                i++;
-            }
-        }
-        if (this.r) {
-            int u0 = aje.u0(aje.X6, this.a);
-            Paint paint = this.n;
-            paint.setColor(u0);
-            canvas.drawRect(nm.M(21.0f), getMeasuredHeight() - 1, getMeasuredWidth() - nm.M(21.0f), getMeasuredHeight(), paint);
-        }
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(android.view.MotionEvent r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pc8.dispatchTouchEvent(android.view.MotionEvent):boolean");
-    }
-
-    public int getColorId() {
-        return this.s;
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        l01 l01Var;
-        int size;
-        int i3;
-        boolean z;
-        int i4;
-        boolean z2;
-        int size2 = View.MeasureSpec.getSize(i);
-        gj7 w1 = gj7.w1(this.d);
-        byte b = this.c;
-        if (b == 1) {
-            l01Var = w1.K3;
-        } else {
-            l01Var = w1.L3;
-        }
-        if (l01Var == null) {
-            size = 0;
-        } else {
-            size = ((ArrayList) l01Var.d).size();
-        }
-        int i5 = 8;
-        byte b2 = 2;
-        if (b == 2) {
-            size = 8;
-        }
-        if (b != 2 && b == 1) {
-            i5 = 7;
-        }
-        float f = size2;
-        float f2 = i5;
-        float f3 = i5 + 1;
-        float min = Math.min(nm.M(54.0f), f / ((f3 * 0.28947f) + f2));
-        float min2 = Math.min(0.28947f * min, nm.M(8.0f));
-        float min3 = Math.min(0.31578946f * min, nm.M(11.33f));
-        boolean z3 = true;
-        setMeasuredDimension(size2, (int) (((i3 + 1) * min3) + ((size / i5) * min)));
-        oc8[] oc8VarArr = this.f;
-        if (oc8VarArr == null || oc8VarArr.length != size) {
-            this.f = new oc8[size];
-            int i6 = 0;
-            while (i6 < size) {
-                this.f[i6] = new oc8(this);
-                if (b == b2) {
-                    oc8 oc8Var = this.f[i6];
-                    int i7 = this.h[i6];
-                    oc8Var.o = i7;
-                    if (i7 < 0) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    oc8Var.h = z;
-                    if (i7 < 0) {
-                        i4 = aje.W7;
-                    } else {
-                        int[] iArr = aje.l8;
-                        i4 = iArr[i7 % iArr.length];
-                    }
-                    int u0 = aje.u0(i4, this.a);
-                    oc8Var.g = false;
-                    oc8Var.f = false;
-                    oc8Var.a.setColor(u0);
-                } else if (l01Var != null) {
-                    ArrayList arrayList = (ArrayList) l01Var.d;
-                    if (i6 >= 0 && i6 < arrayList.size()) {
-                        this.f[i6].o = ((xi7) arrayList.get(i6)).c;
-                        this.f[i6].b((xi7) arrayList.get(i6));
+            case 20:
+                v4b v4bVar2 = (v4b) this.b;
+                ugc ugcVar = (ugc) this.c;
+                ze zeVar = (ze) this.d;
+                if (tLObject instanceof ifd) {
+                    ifd ifdVar = (ifd) tLObject;
+                    mk7.w1(v4bVar2.a).o4(ifdVar.users, false);
+                    mk7.w1(v4bVar2.a).h4(ifdVar.chats, false);
+                    int i = 0;
+                    while (true) {
+                        if (i < ifdVar.messages.size()) {
+                            TLRPC.Message message = ifdVar.messages.get(i);
+                            if (message != null && !(message instanceof TLRPC.TL_messageEmpty) && message.id == ugcVar.upgrade_msg_id) {
+                                dc7Var = new dc7(v4bVar2.a, message, false, false);
+                                dc7Var.b6();
+                            } else {
+                                i++;
+                            }
+                        }
                     }
                 }
-                i6++;
-                b2 = 2;
-            }
-        }
-        float f4 = ((f - ((f3 * min2) + (f2 * min))) / 2.0f) + min2;
-        if (this.f != null) {
-            int i8 = 0;
-            float f5 = f4;
-            float f6 = min3;
-            while (i8 < this.f.length) {
-                RectF rectF = nm.P;
-                rectF.set(f5, f6, f5 + min, f6 + min);
-                this.f[i8].p.set(rectF);
-                rectF.inset((-min2) / 2.0f, (-min3) / 2.0f);
-                this.f[i8].q.set(rectF);
-                oc8 oc8Var2 = this.f[i8];
-                if (oc8Var2.o == this.s) {
-                    z2 = z3;
+                if (dc7Var != null) {
+                    nm.h3(new uka(v4bVar2, zeVar, dc7Var, (byte) 19));
+                    return;
                 } else {
-                    z2 = false;
+                    nm.h3(new ce(zeVar, (byte) 7));
+                    return;
                 }
-                oc8Var2.m = z2;
-                boolean z4 = z3;
-                oc8Var2.n.g(z2, z4);
-                oc8Var2.r.invalidate();
-                if (i8 % i5 == i5 - 1) {
-                    f6 += min + min3;
-                    f5 = f4;
-                } else {
-                    f5 = min + min2 + f5;
-                }
-                i8++;
-                z3 = z4;
-            }
-        }
-    }
-
-    public void setCloseAsLock(boolean z) {
-        this.e = z;
-    }
-
-    public void setDivider(boolean z) {
-        this.r = z;
-        invalidate();
-    }
-
-    public void setOnColorClick(d8f d8fVar) {
-        this.w = d8fVar;
-    }
-
-    @Override
-    public final void updateColors() {
-        l01 l01Var;
-        boolean z;
-        int i;
-        if (this.f == null) {
-            return;
-        }
-        gj7 w1 = gj7.w1(this.d);
-        byte b = this.c;
-        if (b == 1) {
-            l01Var = w1.K3;
-        } else {
-            l01Var = w1.L3;
-        }
-        int i2 = 0;
-        while (true) {
-            oc8[] oc8VarArr = this.f;
-            if (i2 < oc8VarArr.length) {
-                wie wieVar = this.a;
-                int[] iArr = this.h;
-                if (b == 2) {
-                    oc8 oc8Var = oc8VarArr[i2];
-                    int i3 = iArr[i2];
-                    oc8Var.o = i3;
-                    if (i3 < 0) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    oc8Var.h = z;
-                    if (i3 < 0) {
-                        i = aje.W7;
-                    } else {
-                        int[] iArr2 = aje.l8;
-                        i = iArr2[i3 % iArr2.length];
-                    }
-                    int u0 = aje.u0(i, wieVar);
-                    oc8Var.g = false;
-                    oc8Var.f = false;
-                    oc8Var.a.setColor(u0);
-                } else if (i2 < 7 && b == 1) {
-                    oc8 oc8Var2 = oc8VarArr[i2];
-                    int i4 = iArr[i2];
-                    oc8Var2.o = i4;
-                    int u02 = aje.u0(aje.l8[i4], wieVar);
-                    oc8Var2.g = false;
-                    oc8Var2.f = false;
-                    oc8Var2.a.setColor(u02);
-                } else if (l01Var != null) {
-                    ArrayList arrayList = (ArrayList) l01Var.d;
-                    if (i2 >= 0 && i2 < arrayList.size()) {
-                        this.f[i2].o = ((xi7) arrayList.get(i2)).c;
-                        this.f[i2].b((xi7) arrayList.get(i2));
-                    }
-                }
-                i2++;
-            } else {
-                invalidate();
+            case 21:
+                nm.h3(new pz8((v4b) this.b, tLObject, (TL_wallet.nftItem) this.d, (String) this.c, (byte) 29));
                 return;
-            }
+            case 22:
+                nm.h3(new rm7((h7b) this.b, tL_error, (kg2) this.c, tLObject, (q7c) this.d, (byte) 29));
+                return;
+            case 23:
+                nm.h3(new g6b((h7b) this.b, tL_error, (nbf) this.c, tLObject, (q7c) this.d));
+                return;
+            case 24:
+                nm.h3(new rm7((h7b) this.b, tL_error, (b15) this.c, tLObject, (q7c) this.d, (byte) 28));
+                return;
+            case 25:
+                ebb ebbVar = (ebb) this.b;
+                String str = (String) this.c;
+                uy uyVar = (uy) this.d;
+                if (tLObject instanceof ztc) {
+                    try {
+                        JSONObject jSONObject = new JSONObject(((ztc) tLObject).json.data);
+                        fbb fbbVar = ebbVar.r;
+                        byte b = fbbVar.i;
+                        if (fbbVar != ebbVar.x.x) {
+                            z = false;
+                        }
+                        em1Var = sbb.n0(jSONObject, b, z);
+                    } catch (JSONException e) {
+                        e.printStackTrace();
+                    }
+                } else if (tLObject instanceof buc) {
+                    Toast.makeText(ebbVar.getContext(), ((buc) tLObject).error, 1).show();
+                }
+                nm.h3(new p1b(ebbVar, em1Var, str, uyVar, (byte) 5));
+                return;
+            case 26:
+                nm.h3(new g6b((meb) this.b, (String) this.c, tL_error, tLObject, (TextView) this.d));
+                return;
+            case 27:
+                nm.h3(new g6b((sjb) this.b, (ze) this.c, tLObject, (abe) this.d, tL_error, (byte) 7));
+                return;
+            case 28:
+                nm.h3(new g6b((ipb) this.b, tLObject, (l2d) this.c, (osb) this.d, tL_error, (byte) 8));
+                return;
+            default:
+                nm.h3(new p1b(tLObject, (wle) this.b, (xle) this.c, (TLRPC.TL_theme) this.d, (byte) 15));
+                return;
         }
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public pc8(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 }

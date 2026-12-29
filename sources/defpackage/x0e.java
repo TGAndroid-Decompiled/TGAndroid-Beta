@@ -1,40 +1,25 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class x0e extends TLMethod {
-    public boolean archived;
-    public x7c stickerset;
+    public int hash;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != 904138920) {
-            if (i != 946083368) {
-                tLObject = null;
-            } else {
-                tLObject = new TLObject();
-            }
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.sets = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (aed) TLObject.TLdeserialize("messages.StickerSetInstallResult", tLObject, inputSerializedData, i, z);
+        return hed.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.installStickerSet";
+        return "messages.getEmojiGroups";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-946871200);
-        this.stickerset.serializeToStream(outputSerializedData);
-        outputSerializedData.writeBool(this.archived);
+        outputSerializedData.writeInt32(1955122779);
+        outputSerializedData.writeInt32(this.hash);
     }
 }

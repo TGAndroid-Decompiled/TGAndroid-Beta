@@ -10,38 +10,38 @@ import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
-public final class y0 extends FrameLayout implements tie {
+public final class y0 extends FrameLayout implements rle {
     public final int a;
-    public final wie b;
+    public final ule b;
     public int c;
     public boolean d;
-    public lpb e;
+    public srb e;
     public boolean f;
     public final cg0 h;
     public final TextView n;
     public float r;
 
-    public y0(int i, wie wieVar, Context context) {
+    public y0(int i, ule uleVar, Context context) {
         super(context);
         this.d = true;
         this.a = i;
-        this.b = wieVar;
+        this.b = uleVar;
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setClipToPadding(false);
         linearLayout.setOrientation(1);
-        addView(linearLayout, nqh.d(-2, -2.0f, 17, 0.0f, 2.0f, 0.0f, 2.0f));
+        addView(linearLayout, euh.d(-2, -2.0f, 17, 0.0f, 2.0f, 0.0f, 2.0f));
         cg0 cg0Var = new cg0(context);
         this.h = cg0Var;
-        yv7.i(cg0Var);
-        linearLayout.addView(cg0Var, nqh.t(24, 24, 49, 0, 4, 0, 0));
+        ex7.i(cg0Var);
+        linearLayout.addView(cg0Var, euh.t(24, 24, 49, 0, 4, 0, 0));
         TextView textView = new TextView(context);
         this.n = textView;
         textView.setTypeface(nm.o());
         textView.setTextSize(1, 12.0f);
         textView.setGravity(17);
         textView.setSingleLine();
-        linearLayout.addView(textView, nqh.t(-2, -2, 49, 0, 2, 0, 0));
-        cxh.b(this, 0.05f, 1.5f);
+        linearLayout.addView(textView, euh.t(-2, -2, 49, 0, 2, 0, 0));
+        u0i.b(this, 0.05f, 1.5f);
         b(true, 0.0f);
     }
 
@@ -50,13 +50,13 @@ public final class y0 extends FrameLayout implements tie {
         this.f = true;
         cg0 cg0Var = this.h;
         cg0Var.setColorFilter(null);
-        cg0Var.setImageDrawable(nz3.g(str));
+        cg0Var.setImageDrawable(oz3.g(str));
         this.n.setText(charSequence);
         int i2 = this.a;
         if (ConnectionsManager.getInstance(i2).isTestBackend()) {
             i = 0;
             while (i < 4) {
-                if (b6f.h(i).o() && !ConnectionsManager.getInstance(i).isTestBackend()) {
+                if (t9f.h(i).o() && !ConnectionsManager.getInstance(i).isTestBackend()) {
                     break;
                 }
                 i++;
@@ -68,15 +68,15 @@ public final class y0 extends FrameLayout implements tie {
         } else if (!TextUtils.isEmpty(str)) {
             ?? tLObject = new TLObject();
             tLObject.short_name = "RestrictedEmoji";
-            sy6.e0(i).n0(tLObject, null, false, false, new x0(this, str, (byte) 0));
+            zz6.e0(i).n0(tLObject, null, false, false, new x0(this, str, (byte) 0));
         }
     }
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(aje.A6));
-        hashSet.add(Integer.valueOf(aje.xi));
-        hashSet.add(Integer.valueOf(aje.c6));
+        hashSet.add(Integer.valueOf(yle.A6));
+        hashSet.add(Integer.valueOf(yle.xi));
+        hashSet.add(Integer.valueOf(yle.c6));
     }
 
     public final void b(boolean z, float f) {
@@ -85,12 +85,12 @@ public final class y0 extends FrameLayout implements tie {
             return;
         }
         this.r = f;
-        int i = aje.A6;
-        wie wieVar = this.b;
-        int u0 = aje.u0(i, wieVar);
-        int i2 = aje.xi;
-        int f2 = ro2.f(f, u0, aje.u0(i2, wieVar));
-        int f3 = ro2.f(f, aje.u0(i, wieVar), aje.u0(i2, wieVar));
+        int i = yle.A6;
+        ule uleVar = this.b;
+        int u0 = yle.u0(i, uleVar);
+        int i2 = yle.xi;
+        int f2 = so2.f(f, u0, yle.u0(i2, uleVar));
+        int f3 = so2.f(f, yle.u0(i, uleVar), yle.u0(i2, uleVar));
         if (!this.f) {
             porterDuffColorFilter = new PorterDuffColorFilter(f2, PorterDuff.Mode.SRC_IN);
         } else {
@@ -108,13 +108,13 @@ public final class y0 extends FrameLayout implements tie {
         int u0;
         b(true, this.r);
         boolean z = this.d;
-        wie wieVar = this.b;
+        ule uleVar = this.b;
         if (z) {
-            u0 = aje.q1(0.1f, aje.u0(aje.xi, wieVar));
+            u0 = yle.q1(0.1f, yle.u0(yle.xi, uleVar));
         } else {
-            u0 = aje.u0(aje.c6, wieVar);
+            u0 = yle.u0(yle.c6, uleVar);
         }
         int i = this.c;
-        setBackground(aje.W(u0, i, i));
+        setBackground(yle.W(u0, i, i));
     }
 }

@@ -2,25 +2,23 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class dkd extends TLMethod {
-    public String reason;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
-    }
+public final class dkd extends TLObject {
+    public String short_name;
 
     @Override
     public final String getName() {
-        return "account.deleteAccount";
+        return "stickers.suggestedShortName";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.short_name = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1099779595);
-        outputSerializedData.writeString(this.reason);
+        outputSerializedData.writeInt32(-2046910401);
+        outputSerializedData.writeString(this.short_name);
     }
 }

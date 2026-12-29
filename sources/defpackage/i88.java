@@ -1,85 +1,105 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.DialogInterface;
-import android.os.Bundle;
-import android.util.Base64;
-import org.json.JSONObject;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-public final class i88 implements c43 {
-    public final io6 a;
-    public final Context b;
+import android.graphics.Color;
+import java.util.Arrays;
+public final class i88 {
+    public final int a;
+    public final int b;
     public final int c;
+    public final int d;
+    public final int e;
+    public boolean f;
+    public int g;
+    public int h;
+    public float[] i;
 
-    public i88(io6 io6Var, Context context, int i) {
-        this.a = io6Var;
-        this.b = context;
-        this.c = i;
+    public i88(int i, int i2) {
+        this.a = Color.red(i);
+        this.b = Color.green(i);
+        this.c = Color.blue(i);
+        this.d = i;
+        this.e = i2;
     }
 
-    @Override
-    public final void onResult(Object obj) {
-        final io6 io6Var = this.a;
-        z33 z33Var = ((t05) obj).a;
-        ?? tLMethod = new TLMethod();
-        tLMethod.credential = new TLObject();
-        try {
-            JSONObject jSONObject = new JSONObject(((Bundle) z33Var.a).getString("androidx.credentials.BUNDLE_KEY_AUTHENTICATION_RESPONSE_JSON"));
-            tLMethod.credential.id = jSONObject.getString("id");
-            tLMethod.credential.raw_id = jSONObject.getString("rawId");
-            JSONObject jSONObject2 = jSONObject.getJSONObject("response");
-            ?? tLObject = new TLObject();
-            ?? tLObject2 = new TLObject();
-            tLObject.client_data = tLObject2;
-            tLObject2.data = new String(Base64.decode(jSONObject2.getString("clientDataJSON"), 8));
-            tLObject.authenticator_data = Base64.decode(jSONObject2.getString("authenticatorData"), 8);
-            tLObject.signature = Base64.decode(jSONObject2.getString("signature"), 8);
-            String str = new String(Base64.decode(jSONObject2.getString("userHandle"), 8));
-            tLObject.user_handle = str;
-            int parseInt = Integer.parseInt(str.split(":")[0]);
-            final long parseLong = Long.parseLong(tLObject.user_handle.split(":")[1]);
-            tLMethod.credential.response = tLObject;
-            ze zeVar = new ze(3, null, this.b);
-            zeVar.r(500L);
-            int i = this.c;
-            if (parseInt != ConnectionsManager.getInstance(i).getCurrentDatacenterId()) {
-                int currentDatacenterId = ConnectionsManager.getInstance(i).getCurrentDatacenterId();
-                long currentAuthKeyId = ConnectionsManager.getInstance(i).getCurrentAuthKeyId();
-                ConnectionsManager.getInstance(i).setDefaultDatacenterId(parseInt);
-                tLMethod.flags |= 1;
-                tLMethod.from_dc_id = currentDatacenterId;
-                tLMethod.from_auth_key_id = currentAuthKeyId;
+    public final void a() {
+        int p;
+        int p2;
+        if (!this.f) {
+            int i = this.d;
+            int i2 = so2.i(4.5f, -1, i);
+            int i3 = so2.i(3.0f, -1, i);
+            if (i2 != -1 && i3 != -1) {
+                this.h = so2.p(-1, i2);
+                this.g = so2.p(-1, i3);
+                this.f = true;
+                return;
             }
-            final int sendRequestTyped = ConnectionsManager.getInstance(i).sendRequestTyped(tLMethod, new lc((byte) 0), new a15(zeVar, io6Var, parseLong, (byte) 4), parseInt, 72);
-            final int i2 = this.c;
-            zeVar.setOnCancelListener(new DialogInterface.OnCancelListener() {
-                @Override
-                public final void onCancel(DialogInterface dialogInterface) {
-                    ConnectionsManager.getInstance(i2).cancelRequest(sendRequestTyped, true);
-                    io6Var.a(Long.valueOf(parseLong), null, "CANCELLED");
-                }
-            });
-        } catch (Exception e) {
-            tg4.g(e, true);
-            io6Var.a(0L, null, e.getMessage());
+            int i4 = so2.i(4.5f, -16777216, i);
+            int i5 = so2.i(3.0f, -16777216, i);
+            if (i4 != -1 && i5 != -1) {
+                this.h = so2.p(-16777216, i4);
+                this.g = so2.p(-16777216, i5);
+                this.f = true;
+                return;
+            }
+            if (i2 != -1) {
+                p = so2.p(-1, i2);
+            } else {
+                p = so2.p(-16777216, i4);
+            }
+            this.h = p;
+            if (i3 != -1) {
+                p2 = so2.p(-1, i3);
+            } else {
+                p2 = so2.p(-16777216, i5);
+            }
+            this.g = p2;
+            this.f = true;
         }
     }
 
-    @Override
-    public final void r(Object obj) {
-        q05 q05Var = (q05) obj;
-        boolean z = q05Var instanceof cv7;
-        io6 io6Var = this.a;
-        if (z) {
-            io6Var.a(0L, null, "EMPTY");
-        } else if (q05Var instanceof n05) {
-            io6Var.a(0L, null, "CANCELLED");
-        } else if (q05Var instanceof r05) {
-            io6Var.a(0L, null, "CANCELLED");
-        } else if (q05Var != null) {
-            io6Var.a(0L, null, q05Var.getMessage());
+    public final float[] b() {
+        float[] fArr = this.i;
+        if (fArr == null) {
+            fArr = new float[3];
+            this.i = fArr;
         }
+        so2.c(this.a, this.b, this.c, fArr);
+        return this.i;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && i88.class == obj.getClass()) {
+            i88 i88Var = (i88) obj;
+            if (this.e == i88Var.e && this.d == i88Var.d) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return (this.d * 31) + this.e;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(i88.class.getSimpleName());
+        sb.append(" [RGB: #");
+        sb.append(Integer.toHexString(this.d));
+        sb.append("] [HSL: ");
+        sb.append(Arrays.toString(b()));
+        sb.append("] [Population: ");
+        sb.append(this.e);
+        sb.append("] [Title Text: #");
+        a();
+        sb.append(Integer.toHexString(this.g));
+        sb.append("] [Body Text: #");
+        a();
+        sb.append(Integer.toHexString(this.h));
+        sb.append(']');
+        return sb.toString();
     }
 }

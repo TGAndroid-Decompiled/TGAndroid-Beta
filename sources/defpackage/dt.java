@@ -19,11 +19,11 @@ public final class dt {
         if (this != obj) {
             if (obj instanceof dt) {
                 dt dtVar = (dt) obj;
-                if (uy5.a(this.a, dtVar.a)) {
+                if (vy5.a(this.a, dtVar.a)) {
                     String str = Build.MODEL;
-                    if (uy5.a(str, str)) {
+                    if (vy5.a(str, str)) {
                         String str2 = Build.VERSION.RELEASE;
-                        if (!uy5.a(str2, str2) || !this.b.equals(dtVar.b)) {
+                        if (!vy5.a(str2, str2) || !this.b.equals(dtVar.b)) {
                             return false;
                         }
                         return true;
@@ -38,11 +38,11 @@ public final class dt {
     }
 
     public final int hashCode() {
-        int k = du2.k((((Build.MODEL.hashCode() + (this.a.hashCode() * 31)) * 31) + 48517567) * 31, 31, Build.VERSION.RELEASE);
-        return this.b.hashCode() + ((wk6.LOG_ENVIRONMENT_PROD.hashCode() + k) * 31);
+        int k = eu2.k((((Build.MODEL.hashCode() + (this.a.hashCode() * 31)) * 31) + 48517567) * 31, 31, Build.VERSION.RELEASE);
+        return this.b.hashCode() + ((rl6.LOG_ENVIRONMENT_PROD.hashCode() + k) * 31);
     }
 
     public final String toString() {
-        return "ApplicationInfo(appId=" + this.a + ", deviceModel=" + Build.MODEL + ", sessionSdkVersion=3.0.8, osVersion=" + Build.VERSION.RELEASE + ", logEnvironment=" + wk6.LOG_ENVIRONMENT_PROD + ", androidAppInfo=" + this.b + ')';
+        return "ApplicationInfo(appId=" + this.a + ", deviceModel=" + Build.MODEL + ", sessionSdkVersion=3.0.8, osVersion=" + Build.VERSION.RELEASE + ", logEnvironment=" + rl6.LOG_ENVIRONMENT_PROD + ", androidAppInfo=" + this.b + ')';
     }
 }

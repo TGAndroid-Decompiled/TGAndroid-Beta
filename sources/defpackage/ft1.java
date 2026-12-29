@@ -1,8 +1,13 @@
 package defpackage;
-public final class ft1 {
-    public final yv1 a;
+public final class ft1 extends bb2 {
+    public boolean Y0;
 
-    public ft1(yv1 yv1Var) {
-        this.a = yv1Var;
+    @Override
+    public final void onBecomeFullyVisible() {
+        super.onBecomeFullyVisible();
+        if (!this.Y0) {
+            v0();
+            this.Y0 = true;
+        }
     }
 }

@@ -1,29 +1,36 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 public final class lzd extends TLMethod {
-    public int msg_id;
-    public p5c peer;
-    public long poll_hash;
+    public static final int a = 0;
+    public ArrayList<Integer> id = new ArrayList<>();
+    public g8c peer;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
+        return y1d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.getPollResults";
+        return "messages.deleteScheduledMessages";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.peer = g8c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.id = Vector.deserializeInt(inputSerializedData, z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-308026565);
+        outputSerializedData.writeInt32(1504586518);
         this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.msg_id);
-        outputSerializedData.writeInt64(this.poll_hash);
+        Vector.serializeInt(outputSerializedData, this.id);
     }
 }

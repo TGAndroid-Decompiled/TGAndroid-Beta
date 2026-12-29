@@ -1,54 +1,48 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-public final class wj2 {
-    public final RectF a = new RectF();
-    public final Paint b;
-    public final Paint c;
-    public final Paint d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
-    public int[] i;
-    public int j;
-    public float k;
-    public float l;
-    public float m;
-    public boolean n;
-    Path o;
-    public float p;
-    public float q;
-    public int r;
-    public int s;
-    public int t;
-    public int u;
+import android.animation.Animator;
+public final class wj2 implements Animator.AnimatorListener {
+    public final xj2 a;
+    public final zj2 b;
 
-    public wj2() {
-        Paint paint = new Paint();
-        this.b = paint;
-        Paint paint2 = new Paint();
-        this.c = paint2;
-        Paint paint3 = new Paint();
-        this.d = paint3;
-        this.e = 0.0f;
-        this.f = 0.0f;
-        this.g = 0.0f;
-        this.h = 5.0f;
-        this.p = 1.0f;
-        this.t = 255;
-        paint.setStrokeCap(Paint.Cap.SQUARE);
-        paint.setAntiAlias(true);
-        paint.setStyle(Paint.Style.STROKE);
-        paint2.setStyle(Paint.Style.FILL);
-        paint2.setAntiAlias(true);
-        paint3.setColor(0);
+    public wj2(zj2 zj2Var, xj2 xj2Var) {
+        this.b = zj2Var;
+        this.a = xj2Var;
     }
 
-    public final void a(int i) {
-        this.j = i;
-        this.u = this.i[i];
+    @Override
+    public final void onAnimationRepeat(Animator animator) {
+        zj2 zj2Var = this.b;
+        xj2 xj2Var = this.a;
+        zj2Var.a(1.0f, xj2Var, true);
+        xj2Var.k = xj2Var.e;
+        xj2Var.l = xj2Var.f;
+        xj2Var.m = xj2Var.g;
+        xj2Var.a((xj2Var.j + 1) % xj2Var.i.length);
+        if (zj2Var.f) {
+            zj2Var.f = false;
+            animator.cancel();
+            animator.setDuration(1332L);
+            animator.start();
+            if (xj2Var.n) {
+                xj2Var.n = false;
+                return;
+            }
+            return;
+        }
+        zj2Var.e += 1.0f;
+    }
+
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        this.b.e = 0.0f;
+    }
+
+    @Override
+    public final void onAnimationCancel(Animator animator) {
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
     }
 }

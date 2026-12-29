@@ -1,28 +1,30 @@
 package defpackage;
-
-import android.content.DialogInterface;
-public final class c36 implements DialogInterface.OnDismissListener {
+public final class c36 implements Runnable {
     public final byte a;
-    public final g36 b;
-    public final boolean c;
+    public final h36 b;
+    public final ndd c;
+    public final long d;
 
-    public c36(g36 g36Var, boolean z, byte b) {
+    public c36(h36 h36Var, ndd nddVar, long j, byte b) {
         this.a = b;
-        this.b = g36Var;
-        this.c = z;
+        this.b = h36Var;
+        this.c = nddVar;
+        this.d = j;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
+    public final void run() {
         byte b = this.a;
-        boolean z = this.c;
-        g36 g36Var = this.b;
+        ndd nddVar = this.c;
+        h36 h36Var = this.b;
         switch (b) {
             case 0:
-                g36.A0(g36Var.getContext(), g36Var.m1, g36Var.r1, z);
+                mk7.w1(h36Var.a).o4(nddVar.users, false);
+                xr0.b(h36Var.a).c(this.d, nddVar.bot_id, nddVar.query_id, false);
                 return;
             default:
-                g36.A0(g36Var.getContext(), g36Var.m1, g36Var.r1, z);
+                mk7.w1(h36Var.a).o4(nddVar.users, false);
+                xr0.b(h36Var.a).c(this.d, nddVar.bot_id, nddVar.query_id, false);
                 return;
         }
     }

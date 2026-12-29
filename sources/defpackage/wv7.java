@@ -1,72 +1,60 @@
 package defpackage;
+public final class wv7 extends re3 {
+    public final yv7 F;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.HashSet;
-public final class wv7 extends ArrayList {
-    public HashSet a;
+    public wv7(yv7 yv7Var) {
+        this.F = yv7Var;
+    }
 
     @Override
-    public final boolean add(Object obj) {
-        if (this.a.add(obj)) {
-            return super.add(obj);
+    public final long K(long j, long j2, long j3) {
+        long j4;
+        long j5 = 0;
+        if (j > 0) {
+            j4 = 150;
+        } else {
+            j4 = 0;
         }
-        return false;
-    }
-
-    @Override
-    public final boolean addAll(Collection collection) {
-        boolean z = false;
-        for (Object obj : collection) {
-            if (add(obj)) {
-                z = true;
-            }
+        if (j2 > 0 || j3 > 0) {
+            j5 = 150;
         }
-        return z;
+        return j4 + j5;
     }
 
     @Override
-    public final void clear() {
-        this.a.clear();
-        super.clear();
+    public final long L() {
+        return 150L;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        return this.a.contains(obj);
-    }
-
-    @Override
-    public final boolean remove(Object obj) {
-        if (this.a.remove(obj)) {
-            return super.remove(obj);
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean removeAll(Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final void add(int i, Object obj) {
-        if (this.a.add(obj)) {
-            super.add(i, obj);
+    public final void M() {
+        xa xaVar = this.F.a;
+        if (xaVar != null) {
+            xaVar.invalidate();
         }
     }
 
     @Override
-    public final Object remove(int i) {
-        Object remove = super.remove(i);
-        if (remove != null) {
-            this.a.remove(remove);
+    public final void O() {
+        xa xaVar = this.F.a;
+        if (xaVar != null) {
+            xaVar.invalidate();
         }
-        return remove;
     }
 
     @Override
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException();
+    public final void P(ci9 ci9Var) {
+        xa xaVar = this.F.a;
+        if (xaVar != null) {
+            xaVar.invalidate();
+        }
+    }
+
+    @Override
+    public final void Q() {
+        xa xaVar = this.F.a;
+        if (xaVar != null) {
+            xaVar.invalidate();
+        }
     }
 }

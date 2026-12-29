@@ -1,5 +1,5 @@
 package defpackage;
-public final class qc implements we6, nv2 {
+public final class qc implements af6, ov2 {
     public final byte a;
     public final float b;
 
@@ -12,19 +12,19 @@ public final class qc implements we6, nv2 {
     public final void accept(Object obj) {
         byte b = this.a;
         float f = this.b;
-        ap8 ap8Var = (ap8) obj;
+        sq8 sq8Var = (sq8) obj;
         switch (b) {
             case 3:
-                ap8Var.e(f);
+                sq8Var.e(f);
                 return;
             default:
-                ap8Var.R(f);
+                sq8Var.R(f);
                 return;
         }
     }
 
     @Override
     public final void invoke(Object obj) {
-        ((no8) obj).q(this.b);
+        ((fq8) obj).q(this.b);
     }
 }

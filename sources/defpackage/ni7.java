@@ -1,69 +1,61 @@
 package defpackage;
 
 import java.util.ArrayList;
-import org.telegram.messenger.support.LongSparseIntArray;
-public final class ni7 {
-    public static int q = 10;
-    public int a;
-    public String b;
-    public int d;
-    public volatile int e;
-    public int f;
-    public int g;
-    public int m;
-    public boolean n;
-    public final int o;
-    public boolean p;
-    public ArrayList c = new ArrayList();
-    public ArrayList h = new ArrayList();
-    public ArrayList i = new ArrayList();
-    public final LongSparseIntArray j = new LongSparseIntArray();
-    public final ArrayList k = new ArrayList();
-    public final ArrayList l = new ArrayList();
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class ni7 implements RequestDelegate {
+    public final byte a = 1;
+    public final int b;
+    public final boolean c;
+    public final k2d d;
+    public final ax7 e;
+    public final Object f;
 
-    public ni7() {
-        int i = q;
-        q = i + 1;
-        this.o = i;
+    public ni7(mk7 mk7Var, int i, bxb bxbVar, k2d k2dVar, boolean z) {
+        this.e = mk7Var;
+        this.b = i;
+        this.f = bxbVar;
+        this.d = k2dVar;
+        this.c = z;
     }
 
-    public final boolean a(j5 j5Var, long j) {
-        yxb yxbVar = (yxb) gj7.w1(j5Var.a).W.f(j);
-        if (yxbVar == null) {
-            return false;
+    @Override
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        long j;
+        byte b = this.a;
+        Object obj = this.f;
+        ax7 ax7Var = this.e;
+        switch (b) {
+            case 0:
+                mk7 mk7Var = (mk7) ax7Var;
+                bxb bxbVar = (bxb) obj;
+                mk7Var.getClass();
+                if (tL_error == null) {
+                    ArrayList arrayList = new ArrayList();
+                    arrayList.add(Integer.valueOf(this.b));
+                    cn7 messagesStorage = mk7Var.getMessagesStorage();
+                    if (bxbVar != null) {
+                        j = -bxbVar.id;
+                    } else {
+                        j = this.d.id;
+                    }
+                    messagesStorage.k2(j, arrayList, !this.c, -1, 0, false, null);
+                    mk7Var.d4((y1d) tLObject, false);
+                    return;
+                }
+                return;
+            default:
+                nm.h3(new da5((kj8) ax7Var, (String) obj, this.b, tLObject, this.c, this.d));
+                return;
         }
-        return b(j5Var, j, yxbVar, false);
     }
 
-    public final boolean b(defpackage.j5 r10, long r11, defpackage.yxb r13, boolean r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ni7.b(j5, long, yxb, boolean):boolean");
-    }
-
-    public final boolean c() {
-        int i = this.g;
-        int i2 = gj7.A5;
-        if ((i & 512) > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean d() {
-        if (this.a == 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean e() {
-        if (c()) {
-            int i = this.g;
-            int i2 = gj7.A5;
-            if ((i & 1024) > 0) {
-                return true;
-            }
-            return false;
-        }
-        return false;
+    public ni7(kj8 kj8Var, String str, int i, boolean z, k2d k2dVar) {
+        this.e = kj8Var;
+        this.f = str;
+        this.b = i;
+        this.c = z;
+        this.d = k2dVar;
     }
 }

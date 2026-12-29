@@ -1,54 +1,56 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
-public final class asb extends TLObject {
-    public boolean contacts;
-    public boolean exclude_selected;
-    public boolean existing_chats;
-    public int flags;
-    public boolean new_chats;
-    public boolean non_contacts;
-    public ArrayList<Long> users = new ArrayList<>();
+public class asb extends wrb {
+    public static final int constructor = -653423106;
 
     @Override
-    public final String getName() {
-        return "businessRecipients";
+    public String getName() {
+        return "attachMenuBot";
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
         int readInt32 = inputSerializedData.readInt32(z);
         this.flags = readInt32;
-        this.existing_chats = TLObject.hasFlag(readInt32, 1);
-        this.new_chats = TLObject.hasFlag(this.flags, 2);
-        this.contacts = TLObject.hasFlag(this.flags, 4);
-        this.non_contacts = TLObject.hasFlag(this.flags, 8);
-        this.exclude_selected = TLObject.hasFlag(this.flags, 32);
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.users = Vector.deserializeLong(inputSerializedData, z);
+        this.inactive = TLObject.hasFlag(readInt32, 1);
+        this.has_settings = TLObject.hasFlag(this.flags, 2);
+        this.request_write_access = TLObject.hasFlag(this.flags, 4);
+        this.show_in_attach_menu = TLObject.hasFlag(this.flags, 8);
+        this.show_in_side_menu = TLObject.hasFlag(this.flags, 16);
+        this.side_menu_disclaimer_needed = TLObject.hasFlag(this.flags, 32);
+        this.bot_id = inputSerializedData.readInt64(z);
+        this.short_name = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.peer_types = Vector.deserializeEnum(inputSerializedData, new nfe((byte) 0), z);
         }
+        this.icons = Vector.deserialize(inputSerializedData, new nfe((byte) 1), z);
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(554733559);
-        int flag = TLObject.setFlag(this.flags, 1, this.existing_chats);
+    public void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-653423106);
+        int flag = TLObject.setFlag(this.flags, 1, this.inactive);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.new_chats);
+        int flag2 = TLObject.setFlag(flag, 2, this.has_settings);
         this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 4, this.contacts);
+        int flag3 = TLObject.setFlag(flag2, 4, this.request_write_access);
         this.flags = flag3;
-        int flag4 = TLObject.setFlag(flag3, 8, this.non_contacts);
+        int flag4 = TLObject.setFlag(flag3, 8, this.show_in_attach_menu);
         this.flags = flag4;
-        int flag5 = TLObject.setFlag(flag4, 32, this.exclude_selected);
+        int flag5 = TLObject.setFlag(flag4, 16, this.show_in_side_menu);
         this.flags = flag5;
-        outputSerializedData.writeInt32(flag5);
-        if (TLObject.hasFlag(this.flags, 16)) {
-            Vector.serializeLong(outputSerializedData, this.users);
+        int flag6 = TLObject.setFlag(flag5, 32, this.side_menu_disclaimer_needed);
+        this.flags = flag6;
+        outputSerializedData.writeInt32(flag6);
+        outputSerializedData.writeInt64(this.bot_id);
+        outputSerializedData.writeString(this.short_name);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            Vector.serializeEnum(outputSerializedData, this.peer_types);
         }
+        Vector.serialize(outputSerializedData, this.icons);
     }
 }

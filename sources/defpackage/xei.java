@@ -1,56 +1,35 @@
 package defpackage;
+public final class xei extends pki {
+    private static final xei zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-import java.util.Arrays;
-public final class xei extends c4 {
-    public static final Parcelable.Creator<xei> CREATOR = new d2i((byte) 24);
-    public final boolean a;
-    public final ArrayList b;
-
-    public xei(ArrayList arrayList, boolean z) {
-        this.a = z;
-        this.b = arrayList;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && xei.class == obj.getClass()) {
-                xei xeiVar = (xei) obj;
-                if (this.a == xeiVar.a) {
-                    ArrayList arrayList = xeiVar.b;
-                    ArrayList arrayList2 = this.b;
-                    if (arrayList2 != arrayList) {
-                        if (arrayList2 != null && arrayList2.equals(arrayList)) {
-                            return true;
-                        }
-                        return false;
-                    }
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b});
-    }
-
-    public final String toString() {
-        String valueOf = String.valueOf(this.b);
-        return "AppWearDetailsParcelable{isWatchface=" + this.a + ", watchfaceCategories=" + valueOf + "}";
+    static {
+        ?? pkiVar = new pki();
+        zzb = pkiVar;
+        pki.e(xei.class, pkiVar);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = wwh.r(parcel, 20293);
-        wwh.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        wwh.n(parcel, 2, this.b);
-        wwh.s(parcel, r);
+    public final Object h(int i, pki pkiVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new oki(zzb);
+                }
+                return new pki();
+            }
+            return new mmi(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001င\u0000\u0002᠌\u0001\u0003င\u0002", new Object[]{"zzd", "zze", "zzf", wki.w, "zzg"});
+        }
+        return (byte) 1;
     }
 }

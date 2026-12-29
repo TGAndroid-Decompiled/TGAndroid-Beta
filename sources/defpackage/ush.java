@@ -1,30 +1,32 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class ush {
-    public final ksh a;
-    public final Integer b;
-
-    public ush(ck9 ck9Var) {
-        this.a = (ksh) ck9Var.b;
-        this.b = (Integer) ck9Var.c;
+import android.os.IBinder;
+import android.os.IInterface;
+public final class ush extends q75 {
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.clearcut.internal.IClearcutLoggerService");
+        if (queryLocalInterface instanceof ebi) {
+            return (ebi) queryLocalInterface;
+        }
+        return new ebi(iBinder);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof ush)) {
-            return false;
-        }
-        ush ushVar = (ush) obj;
-        if (tth.a(this.a, ushVar.a) && tth.a(this.b, ushVar.b) && tth.a(null, null) && tth.a(null, null)) {
-            return true;
-        }
-        return false;
+    @Override
+    public final int i() {
+        return 11925000;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
+    @Override
+    public final String l() {
+        return "com.google.android.gms.clearcut.internal.IClearcutLoggerService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.clearcut.service.START";
     }
 }

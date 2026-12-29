@@ -1,85 +1,150 @@
 package defpackage;
 
-import java.util.Arrays;
-import java.util.List;
-import java.util.Map;
-public abstract class ka7 {
-    public static final char[] a;
+import android.content.ComponentName;
+import android.content.Intent;
+import android.view.KeyEvent;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.view.SubMenu;
+import j$.util.Objects;
+public final class ka7 implements Menu {
+    public final h16 a;
+    public final vw0 b;
+    public final Runnable c;
+    public final wh0 d;
 
-    static {
-        char[] cArr = new char[80];
-        a = cArr;
-        Arrays.fill(cArr, ' ');
+    public ka7(h16 h16Var, ox3 ox3Var) {
+        Objects.requireNonNull(ox3Var);
+        vw0 vw0Var = new vw0(ox3Var, (byte) 1);
+        Runnable onPremiumMenuLockClickListener = ox3Var.getOnPremiumMenuLockClickListener();
+        wh0 wh0Var = new wh0(ox3Var, (byte) 4);
+        this.a = h16Var;
+        this.b = vw0Var;
+        this.c = onPremiumMenuLockClickListener;
+        this.d = wh0Var;
     }
 
-    public static void a(int i, StringBuilder sb) {
-        while (i > 0) {
-            int i2 = 80;
-            if (i <= 80) {
-                i2 = i;
-            }
-            sb.append(a, 0, i2);
-            i -= i2;
-        }
-    }
-
-    public static void b(StringBuilder sb, int i, String str, Object obj) {
-        if (obj instanceof List) {
-            for (Object obj2 : (List) obj) {
-                b(sb, i, str, obj2);
-            }
-        } else if (obj instanceof Map) {
-            for (Map.Entry entry : ((Map) obj).entrySet()) {
-                b(sb, i, str, entry);
-            }
-        } else {
-            sb.append('\n');
-            a(i, sb);
-            if (!str.isEmpty()) {
-                StringBuilder sb2 = new StringBuilder();
-                sb2.append(Character.toLowerCase(str.charAt(0)));
-                for (int i2 = 1; i2 < str.length(); i2++) {
-                    char charAt = str.charAt(i2);
-                    if (Character.isUpperCase(charAt)) {
-                        sb2.append("_");
-                    }
-                    sb2.append(Character.toLowerCase(charAt));
+    @Override
+    public final MenuItem add(int i, int i2, int i3, CharSequence charSequence) {
+        if (i2 != 2131296504 || ((Boolean) this.d.run()).booleanValue()) {
+            Runnable runnable = this.c;
+            if ((i2 != 2131296505 || runnable == null) && (runnable == null || !er4.r.contains(Integer.valueOf(i2)) || !mk7.w1(t9f.w0).R3())) {
+                l23 l23Var = new l23(this, i2, (byte) 25);
+                h16 h16Var = this.a;
+                h16Var.b(0, charSequence, l23Var, false);
+                if (runnable != null && er4.r.contains(Integer.valueOf(i2))) {
+                    h16Var.P(runnable);
                 }
-                str = sb2.toString();
-            }
-            sb.append(str);
-            if (obj instanceof String) {
-                sb.append(": \"");
-                g71 g71Var = g71.c;
-                sb.append(zzh.a(new g71(((String) obj).getBytes(py5.a))));
-                sb.append('\"');
-            } else if (obj instanceof g71) {
-                sb.append(": \"");
-                sb.append(zzh.a((g71) obj));
-                sb.append('\"');
-            } else if (obj instanceof b05) {
-                sb.append(" {");
-                c((b05) obj, sb, i + 2);
-                sb.append("\n");
-                a(i, sb);
-                sb.append("}");
-            } else if (obj instanceof Map.Entry) {
-                sb.append(" {");
-                Map.Entry entry2 = (Map.Entry) obj;
-                int i3 = i + 2;
-                b(sb, i3, "key", entry2.getKey());
-                b(sb, i3, "value", entry2.getValue());
-                sb.append("\n");
-                a(i, sb);
-                sb.append("}");
-            } else {
-                sb.append(": ");
-                sb.append(obj);
             }
         }
+        return null;
     }
 
-    public static void c(defpackage.b05 r21, java.lang.StringBuilder r22, int r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ka7.c(b05, java.lang.StringBuilder, int):void");
+    @Override
+    public final int addIntentOptions(int i, int i2, int i3, ComponentName componentName, Intent[] intentArr, Intent intent, int i4, MenuItem[] menuItemArr) {
+        return 0;
+    }
+
+    @Override
+    public final SubMenu addSubMenu(CharSequence charSequence) {
+        return null;
+    }
+
+    @Override
+    public final MenuItem findItem(int i) {
+        return null;
+    }
+
+    @Override
+    public final MenuItem getItem(int i) {
+        return null;
+    }
+
+    @Override
+    public final boolean hasVisibleItems() {
+        return false;
+    }
+
+    @Override
+    public final boolean isShortcutKey(int i, KeyEvent keyEvent) {
+        return false;
+    }
+
+    @Override
+    public final boolean performIdentifierAction(int i, int i2) {
+        return false;
+    }
+
+    @Override
+    public final boolean performShortcut(int i, KeyEvent keyEvent, int i2) {
+        return false;
+    }
+
+    @Override
+    public final int size() {
+        return 0;
+    }
+
+    @Override
+    public final SubMenu addSubMenu(int i) {
+        return null;
+    }
+
+    @Override
+    public final SubMenu addSubMenu(int i, int i2, int i3, CharSequence charSequence) {
+        return null;
+    }
+
+    @Override
+    public final SubMenu addSubMenu(int i, int i2, int i3, int i4) {
+        return null;
+    }
+
+    @Override
+    public final void clear() {
+    }
+
+    @Override
+    public final void close() {
+    }
+
+    @Override
+    public final void removeGroup(int i) {
+    }
+
+    @Override
+    public final void removeItem(int i) {
+    }
+
+    @Override
+    public final void setQwertyMode(boolean z) {
+    }
+
+    @Override
+    public final void setGroupEnabled(int i, boolean z) {
+    }
+
+    @Override
+    public final void setGroupVisible(int i, boolean z) {
+    }
+
+    @Override
+    public final void setGroupCheckable(int i, boolean z, boolean z2) {
+    }
+
+    @Override
+    public final MenuItem add(CharSequence charSequence) {
+        return null;
+    }
+
+    @Override
+    public final MenuItem add(int i) {
+        return null;
+    }
+
+    @Override
+    public final MenuItem add(int i, int i2, int i3, int i4) {
+        add(i, i2, i3, fj6.M0(i4, null));
+        return null;
     }
 }

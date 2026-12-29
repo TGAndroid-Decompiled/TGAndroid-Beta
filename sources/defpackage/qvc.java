@@ -2,22 +2,36 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class qvc extends zsc {
-    public String lang_code;
+import org.telegram.tgnet.TLObject;
+public final class qvc extends TLObject {
+    public int offset;
+    public int time_ms;
+
+    public static qvc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (202388210 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (qvc) TLObject.TLdeserialize("transcriptionTimestamp", tLObject, inputSerializedData, i, z);
+    }
 
     @Override
     public final String getName() {
-        return "updateLangPackTooLong";
+        return "transcriptionTimestamp";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.lang_code = inputSerializedData.readString(z);
+        this.offset = inputSerializedData.readInt32(z);
+        this.time_ms = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1180041828);
-        outputSerializedData.writeString(this.lang_code);
+        outputSerializedData.writeInt32(202388210);
+        outputSerializedData.writeInt32(this.offset);
+        outputSerializedData.writeInt32(this.time_ms);
     }
 }

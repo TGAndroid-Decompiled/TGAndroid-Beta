@@ -1,23 +1,16 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-public final class ftb extends esb {
-    public xzb invite;
-
-    @Override
-    public final String getName() {
-        return "channelAdminLogEventActionExportedInviteRevoke";
-    }
-
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class ftb extends etb {
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.invite = xzb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1091179342);
-        this.invite.serializeToStream(outputSerializedData);
+        this.flags = (inputSerializedData.readInt32(z) & (-10)) | 2;
+        this.geo = k3c.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.period = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.reply_markup = TLRPC.ReplyMarkup.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
     }
 }

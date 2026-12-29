@@ -1,48 +1,19 @@
 package defpackage;
+public final class v83 extends g2 {
+    public static final be3 e;
 
-import java.nio.ByteBuffer;
-import java.nio.channels.WritableByteChannel;
-public final class v83 extends a2 {
-    public final byte f;
-
-    public v83(String str, byte b) {
-        super(str);
-        this.f = b;
+    static {
+        nc4 nc4Var = new nc4(v83.class, "DataEntryUrlBox.java");
+        e = nc4Var.e(nc4Var.d("toString", "com.coremedia.iso.boxes.DataEntryUrlBox", "", "", "java.lang.String"));
     }
 
     @Override
-    public final void getBox(WritableByteChannel writableByteChannel) {
-        switch (this.f) {
-            case 1:
-                writableByteChannel.write(e());
-                ByteBuffer allocate = ByteBuffer.allocate(8);
-                mph.f(0, allocate);
-                mph.e(0, allocate);
-                allocate.putInt(this.b.size());
-                writableByteChannel.write((ByteBuffer) allocate.rewind());
-                d(writableByteChannel);
-                return;
-            default:
-                super.getBox(writableByteChannel);
-                return;
-        }
+    public final long getContentSize() {
+        return 4L;
     }
 
-    @Override
-    public final long getSize() {
-        int i;
-        switch (this.f) {
-            case 1:
-                long b = b();
-                long j = 8 + b;
-                if (b + 16 >= 4294967296L) {
-                    i = 16;
-                } else {
-                    i = 8;
-                }
-                return j + i;
-            default:
-                return super.getSize();
-        }
+    public final String toString() {
+        oq1.q(nc4.b(e, this, this));
+        return "DataEntryUrlBox[]";
     }
 }

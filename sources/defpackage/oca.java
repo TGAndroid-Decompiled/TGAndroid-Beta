@@ -1,9 +1,28 @@
 package defpackage;
-public abstract class oca {
-    public static final int a = izh.b(100, 12, "kotlinx.coroutines.semaphore.maxSpinCycles");
-    public static final lv2 b = new lv2("PERMIT", (byte) 3);
-    public static final lv2 c = new lv2("TAKEN", (byte) 3);
-    public static final lv2 d = new lv2("BROKEN", (byte) 3);
-    public static final lv2 e = new lv2("CANCELLED", (byte) 3);
-    public static final int f = izh.b(16, 12, "kotlinx.coroutines.semaphore.segmentSize");
+
+import j$.util.Objects;
+public final class oca implements Runnable {
+    public final byte a;
+    public final Object b;
+
+    public oca(m8g m8gVar) {
+        this.a = (byte) 28;
+        Objects.requireNonNull(m8gVar);
+        this.b = m8gVar;
+    }
+
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.oca.run():void");
+    }
+
+    public oca(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    public oca(j9g j9gVar, ne neVar) {
+        this.a = (byte) 29;
+        this.b = neVar;
+    }
 }

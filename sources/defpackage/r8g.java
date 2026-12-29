@@ -1,37 +1,16 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class r8g extends p75 {
-    @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
-        if (queryLocalInterface instanceof s7g) {
-            return (s7g) queryLocalInterface;
-        }
-        return new s7g(iBinder);
-    }
+import com.google.android.gms.common.api.Scope;
+public abstract class r8g {
+    public static final sy5 a;
+    public static final mp b;
 
-    @Override
-    public final int i() {
-        return 12600000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.icing.LIGHTWEIGHT_INDEX_SERVICE";
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
+    static {
+        ?? obj = new Object();
+        sy5 sy5Var = new sy5((byte) 2);
+        a = sy5Var;
+        new Scope(1, "profile");
+        new Scope(1, "email");
+        b = new mp("SignIn.API", sy5Var, obj);
     }
 }

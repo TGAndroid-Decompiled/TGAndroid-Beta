@@ -5,25 +5,42 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class lwd extends TLMethod {
-    public int msg_id;
-    public byte[] option;
-    public p5c peer;
+    private int flags;
+    public String referer;
+    public String username;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
+        fad fadVar;
+        if (2131196633 != i) {
+            fadVar = null;
+        } else {
+            fadVar = new fad();
+        }
+        return (fad) TLObject.TLdeserialize("contacts.resolvedPeer", fadVar, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.deletePollAnswer";
+        return "contacts.resolveUsername";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1400568411);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.msg_id);
-        outputSerializedData.writeByteArray(this.option);
+        boolean z;
+        outputSerializedData.writeInt32(1918565308);
+        int i = this.flags;
+        if (this.referer != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeString(this.username);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.referer);
+        }
     }
 }

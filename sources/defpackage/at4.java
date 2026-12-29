@@ -1,31 +1,19 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import android.text.style.UpdateAppearance;
-public class at4 extends CharacterStyle implements UpdateAppearance {
-    public int a;
-    public int b;
-    public float c;
-    public final wie d;
+import android.net.Uri;
+public final class at4 {
+    public final Uri a;
+    public final int b;
+    public final int c;
+    public final boolean d;
+    public final int e;
 
-    public at4(int i, wie wieVar) {
-        this.c = 1.0f;
+    public at4(Uri uri, int i, int i2, boolean z, int i3) {
+        uri.getClass();
+        this.a = uri;
         this.b = i;
-        this.d = wieVar;
-    }
-
-    @Override
-    public void updateDrawState(TextPaint textPaint) {
-        this.a = aje.q1(this.c, aje.u0(this.b, this.d));
-        int color = textPaint.getColor();
-        int i = this.a;
-        if (color != i) {
-            textPaint.setColor(i);
-        }
-    }
-
-    public at4(int i) {
-        this(i, null);
+        this.c = i2;
+        this.d = z;
+        this.e = i3;
     }
 }

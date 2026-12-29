@@ -4,42 +4,55 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
-public class yhd extends xhd {
-    public static final int constructor = 1507299269;
+public final class yhd extends whd {
+    private int flags;
 
     @Override
-    public String getName() {
-        return "stories.storyViewsList";
+    public final String getName() {
+        return "payments.paymentReceiptStars";
     }
 
     @Override
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
         this.flags = inputSerializedData.readInt32(z);
-        this.count = inputSerializedData.readInt32(z);
-        this.views_count = inputSerializedData.readInt32(z);
-        this.forwards_count = inputSerializedData.readInt32(z);
-        this.reactions_count = inputSerializedData.readInt32(z);
-        this.views = Vector.deserialize(inputSerializedData, new vce((byte) 22), z);
-        this.chats = Vector.deserialize(inputSerializedData, new wbe((byte) 13), z);
-        this.users = Vector.deserialize(inputSerializedData, new wbe((byte) 6), z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.next_offset = inputSerializedData.readString(z);
+        this.date = inputSerializedData.readInt32(z);
+        this.bot_id = inputSerializedData.readInt64(z);
+        this.title = inputSerializedData.readString(z);
+        this.description = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.photo = z4d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
+        this.invoice = lcc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.currency = inputSerializedData.readString(z);
+        this.total_amount = inputSerializedData.readInt64(z);
+        this.transaction_id = inputSerializedData.readString(z);
+        this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
     }
 
     @Override
-    public void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1507299269);
-        outputSerializedData.writeInt32(this.flags);
-        outputSerializedData.writeInt32(this.count);
-        outputSerializedData.writeInt32(this.views_count);
-        outputSerializedData.writeInt32(this.forwards_count);
-        outputSerializedData.writeInt32(this.reactions_count);
-        Vector.serialize(outputSerializedData, this.views);
-        Vector.serialize(outputSerializedData, this.chats);
-        Vector.serialize(outputSerializedData, this.users);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.next_offset);
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(-625215430);
+        int i = this.flags;
+        if (this.photo != null) {
+            z = true;
+        } else {
+            z = false;
         }
+        int flag = TLObject.setFlag(i, 4, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(this.date);
+        outputSerializedData.writeInt64(this.bot_id);
+        outputSerializedData.writeString(this.title);
+        outputSerializedData.writeString(this.description);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.photo.serializeToStream(outputSerializedData);
+        }
+        this.invoice.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.currency);
+        outputSerializedData.writeInt64(this.total_amount);
+        outputSerializedData.writeString(this.transaction_id);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

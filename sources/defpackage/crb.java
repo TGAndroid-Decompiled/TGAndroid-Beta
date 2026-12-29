@@ -1,34 +1,46 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class crb extends tqb {
-    private int flags;
+import java.nio.ByteBuffer;
+public final class crb extends g2 {
+    public static final be3 f;
+    public static final be3 h;
+    public long[] e;
 
-    @Override
-    public final String getName() {
-        return "botInlineMessageRichMessage";
+    static {
+        nc4 nc4Var = new nc4(crb.class, "SyncSampleBox.java");
+        nc4Var.e(nc4Var.d("getSampleNumber", "com.coremedia.iso.boxes.SyncSampleBox", "", "", "[J"));
+        f = nc4Var.e(nc4Var.d("toString", "com.coremedia.iso.boxes.SyncSampleBox", "", "", "java.lang.String"));
+        h = nc4Var.e(nc4Var.d("setSampleNumber", "com.coremedia.iso.boxes.SyncSampleBox", "[J", "sampleNumber", "void"));
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        if (TLObject.hasFlag(readInt32, 4)) {
-            this.reply_markup = TLRPC.ReplyMarkup.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        int a = zxg.a(ysh.g(byteBuffer));
+        this.e = new long[a];
+        for (int i = 0; i < a; i++) {
+            this.e[i] = ysh.g(byteBuffer);
         }
-        this.rich_message = ylc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(174161531);
-        outputSerializedData.writeInt32(this.flags);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.reply_markup.serializeToStream(outputSerializedData);
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt(this.e.length);
+        for (long j : this.e) {
+            byteBuffer.putInt((int) j);
         }
-        this.rich_message.serializeToStream(outputSerializedData);
+    }
+
+    @Override
+    public final long getContentSize() {
+        return (this.e.length << 2) + 8;
+    }
+
+    public final String toString() {
+        zia b = nc4.b(f, this, this);
+        zl9.a().getClass();
+        zl9.b(b);
+        return mob.k(new StringBuilder("SyncSampleBox[entryCount="), this.e.length, "]");
     }
 }

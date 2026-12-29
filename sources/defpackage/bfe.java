@@ -1,34 +1,46 @@
 package defpackage;
 
-import java.util.concurrent.TimeUnit;
-public abstract class bfe {
-    public static final String a;
-    public static final long b;
-    public static final int c;
-    public static final int d;
-    public static final long e;
-    public static final q7i f;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class bfe extends TLMethod {
+    public byte[] data_gasless;
+    public byte[] data_normal;
+    private int flags;
+    public String gaslessMessageBodyHash;
+    public String normalMessageBodyHash;
+    public long random_id;
+    public sbc user_id;
 
-    static {
-        String str;
-        int i = ipb.a;
-        try {
-            str = System.getProperty("kotlinx.coroutines.scheduler.default.name");
-        } catch (SecurityException unused) {
-            str = null;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return y1d.a(inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "wallet.sendTransfer";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(-639247902);
+        int i = this.flags;
+        if (this.data_gasless != null) {
+            z = true;
+        } else {
+            z = false;
         }
-        if (str == null) {
-            str = "DefaultDispatcher";
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeByteArray(this.data_normal);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeByteArray(this.data_gasless);
         }
-        a = str;
-        b = izh.a("kotlinx.coroutines.scheduler.resolution.ns", 100000L, 1L, Long.MAX_VALUE);
-        int i2 = ipb.a;
-        if (i2 < 2) {
-            i2 = 2;
-        }
-        c = izh.b(i2, 8, "kotlinx.coroutines.scheduler.core.pool.size");
-        d = izh.b(2097150, 4, "kotlinx.coroutines.scheduler.max.pool.size");
-        e = TimeUnit.SECONDS.toNanos(izh.a("kotlinx.coroutines.scheduler.keep.alive.sec", 60L, 1L, Long.MAX_VALUE));
-        f = q7i.d;
+        this.user_id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.random_id);
     }
 }

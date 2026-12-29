@@ -1,17 +1,26 @@
 package defpackage;
-public final class rhh implements mz7 {
-    public static final rhh a = new Object();
-
-    static {
-        fhg.l(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, new ilg(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
+public abstract class rhh {
+    public static final void a(jz2 jz2Var, Throwable th) {
+        Throwable runtimeException;
+        for (kl klVar : nz2.a) {
+            try {
+                klVar.d(th);
+            } catch (Throwable th2) {
+                if (th == th2) {
+                    runtimeException = th;
+                } else {
+                    runtimeException = new RuntimeException("Exception while trying to handle coroutine exception", th2);
+                    unh.a(runtimeException, th);
+                }
+                Thread currentThread = Thread.currentThread();
+                currentThread.getUncaughtExceptionHandler().uncaughtException(currentThread, runtimeException);
+            }
         }
-        throw new ClassCastException();
+        try {
+            unh.a(th, new li3(jz2Var));
+        } catch (Throwable unused) {
+        }
+        Thread currentThread2 = Thread.currentThread();
+        currentThread2.getUncaughtExceptionHandler().uncaughtException(currentThread2, th);
     }
 }

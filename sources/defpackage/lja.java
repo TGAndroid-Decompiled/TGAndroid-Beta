@@ -1,99 +1,89 @@
 package defpackage;
+public final class lja {
+    public static final kja Companion = new Object();
+    public final Boolean a;
+    public final Double b;
+    public final Integer c;
+    public final Integer d;
+    public final Long e;
 
-import java.util.AbstractSet;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Set;
-public abstract class lja extends AbstractSet {
-    public final byte a;
-
-    @Override
-    public final boolean add(Object obj) {
-        switch (this.a) {
-            case 1:
-                throw new UnsupportedOperationException();
-            default:
-                return super.add(obj);
+    public lja(int i, Boolean bool, Double d, Integer num, Integer num2, Long l) {
+        if (31 == (i & 31)) {
+            this.a = bool;
+            this.b = d;
+            this.c = num;
+            this.d = num2;
+            this.e = l;
+            return;
         }
+        lyh.a(i, 31, jja.a.d());
+        throw null;
     }
 
-    @Override
-    public final boolean addAll(Collection collection) {
-        switch (this.a) {
-            case 1:
-                throw new UnsupportedOperationException();
-            default:
-                return super.addAll(collection);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof lja)) {
+            return false;
+        }
+        lja ljaVar = (lja) obj;
+        if (vy5.a(this.a, ljaVar.a) && vy5.a(this.b, ljaVar.b) && vy5.a(this.c, ljaVar.c) && vy5.a(this.d, ljaVar.d) && vy5.a(this.e, ljaVar.e)) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public void clear() {
-        switch (this.a) {
-            case 1:
-                throw new UnsupportedOperationException();
-            default:
-                super.clear();
-                return;
+    public final int hashCode() {
+        int hashCode;
+        int hashCode2;
+        int hashCode3;
+        int hashCode4;
+        int i = 0;
+        Boolean bool = this.a;
+        if (bool == null) {
+            hashCode = 0;
+        } else {
+            hashCode = bool.hashCode();
         }
+        int i2 = hashCode * 31;
+        Double d = this.b;
+        if (d == null) {
+            hashCode2 = 0;
+        } else {
+            hashCode2 = d.hashCode();
+        }
+        int i3 = (i2 + hashCode2) * 31;
+        Integer num = this.c;
+        if (num == null) {
+            hashCode3 = 0;
+        } else {
+            hashCode3 = num.hashCode();
+        }
+        int i4 = (i3 + hashCode3) * 31;
+        Integer num2 = this.d;
+        if (num2 == null) {
+            hashCode4 = 0;
+        } else {
+            hashCode4 = num2.hashCode();
+        }
+        int i5 = (i4 + hashCode4) * 31;
+        Long l = this.e;
+        if (l != null) {
+            i = l.hashCode();
+        }
+        return i5 + i;
     }
 
-    @Override
-    public boolean remove(Object obj) {
-        switch (this.a) {
-            case 1:
-                throw new UnsupportedOperationException();
-            default:
-                return super.remove(obj);
-        }
+    public final String toString() {
+        return "SessionConfigs(sessionsEnabled=" + this.a + ", sessionSamplingRate=" + this.b + ", sessionTimeoutSeconds=" + this.c + ", cacheDurationSeconds=" + this.d + ", cacheUpdatedTimeSeconds=" + this.e + ')';
     }
 
-    @Override
-    public boolean removeAll(Collection collection) {
-        switch (this.a) {
-            case 0:
-                collection.getClass();
-                if (collection instanceof nv5) {
-                    collection = ((uh9) ((nv5) collection)).o();
-                }
-                boolean z = false;
-                if ((collection instanceof Set) && collection.size() > size()) {
-                    Iterator<E> it = iterator();
-                    while (it.hasNext()) {
-                        if (collection.contains(it.next())) {
-                            it.remove();
-                            z = true;
-                        }
-                    }
-                } else {
-                    for (Object obj : collection) {
-                        z |= remove(obj);
-                    }
-                }
-                return z;
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                return b4i.b(this, collection);
-            default:
-                return f4i.a(this, collection);
-        }
-    }
-
-    @Override
-    public boolean retainAll(Collection collection) {
-        switch (this.a) {
-            case 0:
-                collection.getClass();
-                return super.retainAll(collection);
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                collection.getClass();
-                return super.retainAll(collection);
-            default:
-                collection.getClass();
-                return super.retainAll(collection);
-        }
+    public lja(Boolean bool, Double d, Integer num, Integer num2, Long l) {
+        this.a = bool;
+        this.b = d;
+        this.c = num;
+        this.d = num2;
+        this.e = l;
     }
 }

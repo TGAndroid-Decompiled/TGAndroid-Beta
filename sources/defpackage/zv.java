@@ -7,7 +7,7 @@ import java.util.HashMap;
 import org.telegram.messenger.a;
 import org.telegram.ui.h;
 import org.telegram.ui.l;
-public final class zv implements xvf {
+public final class zv implements szf {
     public final h a;
 
     public zv(h hVar) {
@@ -19,11 +19,11 @@ public final class zv implements xvf {
         h hVar = this.a;
         l lVar = hVar.y;
         if (z) {
-            lVar.V.addView(lVar.U, nqh.c(-1.0f, -1));
+            lVar.V.addView(lVar.U, euh.c(-1.0f, -1));
             lVar.V.setVisibility(0);
             lVar.V.a(f, i);
             lVar.J0 = hVar.b;
-            lVar.T.addView(view, nqh.c(-1.0f, -1));
+            lVar.T.addView(view, euh.c(-1.0f, -1));
             lVar.T.setVisibility(0);
         } else {
             lVar.V.removeView(lVar.U);
@@ -56,31 +56,31 @@ public final class zv implements xvf {
     }
 
     @Override
-    public final void g(awf awfVar, boolean z) {
+    public final void g(vzf vzfVar, boolean z) {
         l lVar = this.a.y;
         if (z) {
-            awf awfVar2 = lVar.I0;
-            if (awfVar2 != null && awfVar2 != awfVar) {
-                awfVar2.a.f0();
-                awfVar2.n();
-                awfVar2.j0.d(true, true);
+            vzf vzfVar2 = lVar.I0;
+            if (vzfVar2 != null && vzfVar2 != vzfVar) {
+                vzfVar2.a.f0();
+                vzfVar2.n();
+                vzfVar2.j0.d(true, true);
             }
-            lVar.I0 = awfVar;
+            lVar.I0 = vzfVar;
             try {
                 lVar.P.getWindow().addFlags(128);
                 return;
             } catch (Exception e) {
-                tg4.g(e, true);
+                ug4.g(e, true);
                 return;
             }
         }
-        if (lVar.I0 == awfVar) {
+        if (lVar.I0 == vzfVar) {
             lVar.I0 = null;
         }
         try {
             lVar.P.getWindow().clearFlags(128);
         } catch (Exception e2) {
-            tg4.g(e2, true);
+            ug4.g(e2, true);
         }
     }
 
@@ -99,6 +99,6 @@ public final class zv implements xvf {
     }
 
     @Override
-    public final void a(boolean z, svf svfVar, float f, boolean z2) {
+    public final void a(boolean z, ozf ozfVar, float f, boolean z2) {
     }
 }

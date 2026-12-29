@@ -1,12 +1,26 @@
 package defpackage;
-public final class y34 extends yv1 {
+
+import android.content.Context;
+public final class y34 extends yb6 {
+    public final int r;
+
+    public y34(Context context, int i) {
+        super(context);
+        this.r = i;
+    }
+
     @Override
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        rs1 rs1Var;
-        super.onTransitionAnimationEnd(z, z2);
-        if (z && (rs1Var = this.e0) != null) {
-            rs1Var.n2();
-            this.e0.postDelayed(new wy3(this, (byte) 10), 100L);
-        }
+    public final int i(int i, int i2, int i3, int i4, int i5) {
+        return super.i(i, i2, i3, i4, i5) + this.r;
+    }
+
+    @Override
+    public final int m(int i) {
+        return super.m(i) << 4;
+    }
+
+    @Override
+    public final int p() {
+        return -1;
     }
 }

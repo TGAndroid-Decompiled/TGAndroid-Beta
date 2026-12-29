@@ -1,3 +1,3 @@
 package defpackage;
-public final class z3 extends dog {
+public final class z3 extends srg {
 }

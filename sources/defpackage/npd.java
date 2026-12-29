@@ -1,37 +1,28 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class npd extends TLMethod {
-    public b9c bot;
-    public String lang_code;
+    public boolean paused;
+    public g8c peer;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (212278628 != i) {
-            tLObject = null;
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.media = new ArrayList<>();
-            tLObject2.lang_codes = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (i6d) TLObject.TLdeserialize("bots.previewInfo", tLObject, inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override
     public final String getName() {
-        return "bots.getPreviewInfo";
+        return "account.toggleConnectedBotPaused";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1111143341);
-        this.bot.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.lang_code);
+        outputSerializedData.writeInt32(1684934807);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeBool(this.paused);
     }
 }

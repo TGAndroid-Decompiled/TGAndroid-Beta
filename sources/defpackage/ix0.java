@@ -16,53 +16,53 @@ import java.util.Arrays;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.LaunchActivity;
-public final class ix0 implements um8 {
+public final class ix0 implements mo8 {
     public static ix0 e;
     public float a;
     public Object b = new SparseIntArray();
     public Object c = new SparseIntArray();
-    public Serializable d = {aje.A6, aje.o8, aje.A8, aje.y8, aje.z8, aje.C5, aje.rj};
+    public Serializable d = {yle.A6, yle.o8, yle.A8, yle.y8, yle.z8, yle.C5, yle.rj};
 
-    public static ArrayList a(long j, ne2 ne2Var) {
-        we5 we5Var;
-        ArrayList arrayList = ne2Var.f;
+    public static ArrayList a(long j, oe2 oe2Var) {
+        ye5 ye5Var;
+        ArrayList arrayList = oe2Var.f;
         ArrayList arrayList2 = new ArrayList();
-        mg5 mg5Var = mg5.r5;
-        oe2 oe2Var = null;
-        if (mg5Var != null && (we5Var = mg5Var.S3) != null && we5Var.b) {
-            oe2Var = we5Var.e;
+        og5 og5Var = og5.r5;
+        pe2 pe2Var = null;
+        if (og5Var != null && (ye5Var = og5Var.S3) != null && ye5Var.b) {
+            pe2Var = ye5Var.e;
         }
-        if (oe2Var != null && e(ne2Var, oe2Var, j)) {
-            arrayList2.add(oe2Var);
+        if (pe2Var != null && e(oe2Var, pe2Var, j)) {
+            arrayList2.add(pe2Var);
         }
         for (int i = 0; i < arrayList.size(); i++) {
-            oe2 oe2Var2 = (oe2) arrayList.get(i);
-            if (oe2Var2 != oe2Var && e(ne2Var, oe2Var2, j)) {
-                arrayList2.add(oe2Var2);
+            pe2 pe2Var2 = (pe2) arrayList.get(i);
+            if (pe2Var2 != pe2Var && e(oe2Var, pe2Var2, j)) {
+                arrayList2.add(pe2Var2);
             }
         }
         return arrayList2;
     }
 
-    public static boolean e(ne2 ne2Var, oe2 oe2Var, long j) {
-        d1c d1cVar;
-        e1c e1cVar;
+    public static boolean e(oe2 oe2Var, pe2 pe2Var, long j) {
+        u3c u3cVar;
+        v3c v3cVar;
         String str;
-        if (oe2Var != ne2Var.z && (d1cVar = oe2Var.a) != null && !d1cVar.self) {
-            long G1 = xa7.G1(d1cVar.peer);
-            if (G1 != j && ne2Var.d.f(G1) != null) {
-                boolean z = oe2Var.b;
-                d1c d1cVar2 = oe2Var.a;
+        if (pe2Var != oe2Var.z && (u3cVar = pe2Var.a) != null && !u3cVar.self) {
+            long G1 = dc7.G1(u3cVar.peer);
+            if (G1 != j && oe2Var.d.f(G1) != null) {
+                boolean z = pe2Var.b;
+                u3c u3cVar2 = pe2Var.a;
                 if (z) {
-                    e1cVar = d1cVar2.presentation;
+                    v3cVar = u3cVar2.presentation;
                 } else {
-                    e1cVar = d1cVar2.video;
+                    v3cVar = u3cVar2.video;
                 }
-                if (e1cVar != null) {
+                if (v3cVar != null) {
                     if (z) {
-                        str = d1cVar2.presentationEndpoint;
+                        str = u3cVar2.presentationEndpoint;
                     } else {
-                        str = d1cVar2.videoEndpoint;
+                        str = u3cVar2.videoEndpoint;
                     }
                     if (str != null) {
                         return true;
@@ -77,31 +77,31 @@ public final class ix0 implements um8 {
     }
 
     public static void f() {
-        xm8 xm8Var;
+        po8 po8Var;
         ?? r4;
         ix0 ix0Var = e;
-        if (ix0Var != null && (xm8Var = (xm8) ix0Var.b) != null && xm8Var.f()) {
-            rh5 rh5Var = rh5.i0;
-            xm8 xm8Var2 = (xm8) e.b;
+        if (ix0Var != null && (po8Var = (po8) ix0Var.b) != null && po8Var.f()) {
+            th5 th5Var = th5.i0;
+            po8 po8Var2 = (po8) e.b;
             boolean z = false;
-            if (rh5Var != null) {
+            if (th5Var != null) {
                 r4 = 1;
             } else {
                 r4 = 0;
             }
-            if (rh5Var != null && rh5Var.r) {
+            if (th5Var != null && th5Var.r) {
                 z = true;
             }
-            byte b = xm8Var2.c;
+            byte b = po8Var2.c;
             if (b != 3) {
-                xm8Var2.g = r4;
-                xm8Var2.h = z;
+                po8Var2.g = r4;
+                po8Var2.h = z;
                 if (b == 2) {
-                    xm8Var2.d = r4;
+                    po8Var2.d = r4;
                 } else {
-                    xm8Var2.c = r4;
+                    po8Var2.c = r4;
                 }
-                xm8Var2.b.d();
+                po8Var2.b.d();
             }
         }
     }
@@ -109,9 +109,9 @@ public final class ix0 implements um8 {
     public static void h() {
         float f;
         String str;
-        oz9.m();
+        h1a.m();
         VoIPService sharedInstance = VoIPService.getSharedInstance();
-        ne2 ne2Var = null;
+        oe2 oe2Var = null;
         if (sharedInstance != null && sharedInstance.groupCall != null && !sharedInstance.isHangingUp()) {
             ix0 ix0Var = e;
             ix0 ix0Var2 = ix0Var;
@@ -121,44 +121,44 @@ public final class ix0 implements um8 {
                 e = obj;
                 ix0Var2 = obj;
             }
-            xm8 xm8Var = (xm8) ix0Var2.b;
-            if (xm8Var == null || !xm8Var.f()) {
-                e.b = we3.b().h(e);
+            po8 po8Var = (po8) ix0Var2.b;
+            if (po8Var == null || !po8Var.f()) {
+                e.b = xe3.b().h(e);
                 f();
             }
             ix0 ix0Var3 = e;
-            if (((xh5) ix0Var3.c) == null) {
+            if (((zh5) ix0Var3.c) == null) {
                 VoIPService sharedInstance2 = VoIPService.getSharedInstance();
                 VoIPService sharedInstance3 = VoIPService.getSharedInstance();
                 if (sharedInstance3 != null) {
-                    ne2Var = sharedInstance3.groupCall;
+                    oe2Var = sharedInstance3.groupCall;
                 }
-                if (sharedInstance2 != null && ne2Var != null) {
-                    ArrayList a = a(sharedInstance2.getSelfId(), ne2Var);
+                if (sharedInstance2 != null && oe2Var != null) {
+                    ArrayList a = a(sharedInstance2.getSelfId(), oe2Var);
                     int max = Math.max(1, a.size());
                     float[] fArr = new float[max];
                     float[] fArr2 = new float[max];
                     Arrays.fill(fArr2, 1.0f);
                     StringBuilder sb = new StringBuilder();
                     for (int i = 0; i < a.size(); i++) {
-                        oe2 oe2Var = (oe2) a.get(i);
-                        float f2 = oe2Var.c;
+                        pe2 pe2Var = (pe2) a.get(i);
+                        float f2 = pe2Var.c;
                         if (f2 <= 0.0f) {
                             f2 = 0.0f;
                         }
                         fArr[i] = f2;
-                        boolean z = oe2Var.b;
+                        boolean z = pe2Var.b;
                         if (z) {
                             f = 2.0f;
                         } else {
                             f = 1.0f;
                         }
                         fArr2[i] = f;
-                        d1c d1cVar = oe2Var.a;
+                        u3c u3cVar = pe2Var.a;
                         if (z) {
-                            str = d1cVar.presentationEndpoint;
+                            str = u3cVar.presentationEndpoint;
                         } else {
-                            str = d1cVar.videoEndpoint;
+                            str = u3cVar.videoEndpoint;
                         }
                         sb.append(str);
                         sb.append(':');
@@ -168,20 +168,20 @@ public final class ix0 implements um8 {
                     String sb2 = sb.toString();
                     if (!sb2.equals((String) ix0Var3.d)) {
                         ix0Var3.d = sb2;
-                        ix0Var3.a = nsh.a(fArr, fArr2, 0.45f, 2.35f, null, 0.0f).a;
+                        ix0Var3.a = gwh.a(fArr, fArr2, 0.45f, 2.35f, null, 0.0f).a;
                     }
                 }
             }
-            ((xm8) e.b).e();
+            ((po8) e.b).e();
             return;
         }
         ix0 ix0Var4 = e;
         if (ix0Var4 != null) {
             e = null;
-            xm8 xm8Var2 = (xm8) ix0Var4.b;
-            if (xm8Var2 != null) {
+            po8 po8Var2 = (po8) ix0Var4.b;
+            if (po8Var2 != null) {
                 ix0Var4.b = null;
-                xm8Var2.h();
+                po8Var2.h();
             }
         }
     }
@@ -193,13 +193,13 @@ public final class ix0 implements um8 {
 
     @Override
     public final View C(LaunchActivity launchActivity) {
-        return new xh5(this, launchActivity);
+        return new zh5(this, launchActivity);
     }
 
     @Override
     public final void D(View view) {
-        ((xh5) view).h();
-        if (((xh5) this.c) == view) {
+        ((zh5) view).h();
+        if (((zh5) this.c) == view) {
             this.c = null;
         }
     }
@@ -216,7 +216,7 @@ public final class ix0 implements um8 {
 
     @Override
     public final boolean H() {
-        if (mg5.r5 != null && mg5.s5) {
+        if (og5.r5 != null && og5.s5) {
             return true;
         }
         return false;
@@ -230,9 +230,9 @@ public final class ix0 implements um8 {
     @Override
     public final int L() {
         float f;
-        xh5 xh5Var = (xh5) this.c;
-        if (xh5Var != null) {
-            f = xh5Var.n;
+        zh5 zh5Var = (zh5) this.c;
+        if (zh5Var != null) {
+            f = zh5Var.n;
         } else {
             f = this.a;
         }
@@ -241,17 +241,17 @@ public final class ix0 implements um8 {
 
     @Override
     public final boolean P() {
-        ne2 ne2Var;
+        oe2 oe2Var;
         VoIPService sharedInstance = VoIPService.getSharedInstance();
         VoIPService sharedInstance2 = VoIPService.getSharedInstance();
         if (sharedInstance2 != null) {
-            ne2Var = sharedInstance2.groupCall;
+            oe2Var = sharedInstance2.groupCall;
         } else {
-            ne2Var = null;
+            oe2Var = null;
         }
-        if (sharedInstance != null && ne2Var != null && !sharedInstance.isHangingUp() && !ne2Var.k()) {
-            a1c a1cVar = ne2Var.b;
-            if (a1cVar == null || !a1cVar.rtmp_stream) {
+        if (sharedInstance != null && oe2Var != null && !sharedInstance.isHangingUp() && !oe2Var.k()) {
+            r3c r3cVar = oe2Var.b;
+            if (r3cVar == null || !r3cVar.rtmp_stream) {
                 return true;
             }
             return false;
@@ -265,7 +265,7 @@ public final class ix0 implements um8 {
     }
 
     @Override
-    public final po8 S() {
+    public final hq8 S() {
         return null;
     }
 
@@ -277,11 +277,11 @@ public final class ix0 implements um8 {
     @Override
     public final void U() {
         this.b = null;
-        mg5 mg5Var = mg5.r5;
-        if (mg5Var != null && mg5Var.getWindow() != null) {
-            mg5Var.getWindow().getDecorView().setVisibility(0);
+        og5 og5Var = og5.r5;
+        if (og5Var != null && og5Var.getWindow() != null) {
+            og5Var.getWindow().getDecorView().setVisibility(0);
         }
-        nm.h3(new wq3((byte) 14));
+        nm.h3(new xq3((byte) 14));
     }
 
     @Override
@@ -291,50 +291,45 @@ public final class ix0 implements um8 {
         if (sharedInstance != null && sharedInstance.getVideoState(false) != 0) {
             z = true;
         }
-        ttg.a = z;
-        this.c = (xh5) view;
-        mg5 mg5Var = mg5.r5;
-        if (mg5Var != null) {
-            mg5Var.i1();
-            if (mg5Var.getWindow() != null) {
-                mg5Var.getWindow().getDecorView().setVisibility(4);
+        ixg.a = z;
+        this.c = (zh5) view;
+        og5 og5Var = og5.r5;
+        if (og5Var != null) {
+            og5Var.i1();
+            if (og5Var.getWindow() != null) {
+                og5Var.getWindow().getDecorView().setVisibility(4);
             }
         }
-        xh5 xh5Var = (xh5) this.c;
-        if (!xh5Var.w) {
-            xh5Var.w = true;
-            xh5Var.x = SystemClock.elapsedRealtime();
+        zh5 zh5Var = (zh5) this.c;
+        if (!zh5Var.w) {
+            zh5Var.w = true;
+            zh5Var.x = SystemClock.elapsedRealtime();
             VoIPService.getSharedInstance();
-            xh5Var.K = ttg.c();
-            xh5Var.f.a();
-            xh5Var.i(true);
-            nm.i3(xh5Var.M, 250L);
+            zh5Var.K = ixg.c();
+            zh5Var.f.a();
+            zh5Var.i(true);
+            nm.i3(zh5Var.M, 250L);
         }
-        rh5.k(view.getContext());
+        th5.k(view.getContext());
     }
 
     @Override
-    public final int Z() {
+    public final int a0() {
         return 1000;
     }
 
     @Override
-    public final yw9 a0() {
+    public final sy9 b0() {
         return null;
     }
 
-    @Override
-    public final float b0() {
-        return 0.0f;
-    }
-
     public final int c(int i) {
-        return ro2.f(this.a, ((SparseIntArray) this.b).get(i), ((SparseIntArray) this.c).get(i));
+        return so2.f(this.a, ((SparseIntArray) this.b).get(i), ((SparseIntArray) this.c).get(i));
     }
 
     @Override
-    public final void d0(int i, ArrayList arrayList) {
-        ttg.a(i, arrayList, true);
+    public final float d0() {
+        return 0.0f;
     }
 
     @Override
@@ -343,31 +338,31 @@ public final class ix0 implements um8 {
     }
 
     @Override
+    public final void g0(int i, ArrayList arrayList) {
+        ixg.a(i, arrayList, true);
+    }
+
+    @Override
     public final long getDuration() {
         return 0L;
     }
 
-    @Override
-    public final boolean i0() {
-        return false;
-    }
-
     public final void j(a aVar, float f) {
         this.a = f;
-        int i = aje.A6;
+        int i = yle.A6;
         aVar.setTitleColor(c(i));
-        aVar.setSubtitleColor(aje.q1(0.45f, c(i)));
+        aVar.setSubtitleColor(yle.q1(0.45f, c(i)));
         aVar.M(c(i), false);
         ImageView imageView = aVar.e;
         if (imageView != null) {
             imageView.setColorFilter(new PorterDuffColorFilter(c(i), PorterDuff.Mode.SRC_IN));
         }
-        aVar.L(c(aje.o8), false);
+        aVar.L(c(yle.o8), false);
     }
 
     @Override
     public final boolean j0() {
-        return true;
+        return false;
     }
 
     @Override
@@ -382,30 +377,29 @@ public final class ix0 implements um8 {
 
     @Override
     public final void l(View view) {
-        ttg.a = false;
-        ((xh5) view).h();
-        xh5 xh5Var = (xh5) this.c;
-        if (xh5Var == view) {
-            this.a = xh5Var.n;
+        ixg.a = false;
+        ((zh5) view).h();
+        zh5 zh5Var = (zh5) this.c;
+        if (zh5Var == view) {
+            this.a = zh5Var.n;
             this.c = null;
         }
-        mg5 mg5Var = mg5.r5;
-        if (mg5Var != null) {
-            if (mg5Var.getWindow() != null) {
-                mg5Var.getWindow().getDecorView().setVisibility(0);
+        og5 og5Var = og5.r5;
+        if (og5Var != null) {
+            if (og5Var.getWindow() != null) {
+                og5Var.getWindow().getDecorView().setVisibility(0);
             }
-            mg5Var.j1();
+            og5Var.j1();
         }
-        rh5.k(view.getContext());
+        th5.k(view.getContext());
     }
 
     @Override
-    public final void l0(int i) {
-        ttg.b(i, true);
-        nm.i3(new wq3((byte) 14), 300L);
+    public final boolean l0() {
+        return true;
     }
 
-    public final void m(SparseIntArray sparseIntArray, int i, wie wieVar) {
+    public final void m(SparseIntArray sparseIntArray, int i, ule uleVar) {
         int i2;
         int i3;
         int[] iArr = (int[]) this.d;
@@ -413,32 +407,38 @@ public final class ix0 implements um8 {
         if (i == 0) {
             while (i4 < iArr.length) {
                 int i5 = iArr[i4];
-                sparseIntArray.put(i5, aje.u0(i5, wieVar));
+                sparseIntArray.put(i5, yle.u0(i5, uleVar));
                 i4++;
             }
             return;
         }
-        if (ro2.h(i) < 0.5d) {
+        if (so2.h(i) < 0.5d) {
             i2 = -1;
         } else {
             i2 = -16777216;
         }
-        int p = ro2.p(i2, 60);
+        int p = so2.p(i2, 60);
         while (i4 < iArr.length) {
             int i6 = iArr[i4];
-            if (i6 != aje.A8 && i6 != aje.y8 && i6 != aje.z8 && i6 != (i3 = aje.C5)) {
-                if (i6 == aje.rj) {
-                    sparseIntArray.put(i6, ro2.f(0.5f, i, i2));
-                } else if (i6 != aje.o8 && i6 != i3) {
+            if (i6 != yle.A8 && i6 != yle.y8 && i6 != yle.z8 && i6 != (i3 = yle.C5)) {
+                if (i6 == yle.rj) {
+                    sparseIntArray.put(i6, so2.f(0.5f, i, i2));
+                } else if (i6 != yle.o8 && i6 != i3) {
                     sparseIntArray.put(i6, i2);
                 } else {
                     sparseIntArray.put(i6, p);
                 }
             } else {
-                sparseIntArray.put(i6, aje.u0(i6, wieVar));
+                sparseIntArray.put(i6, yle.u0(i6, uleVar));
             }
             i4++;
         }
+    }
+
+    @Override
+    public final void m0(int i) {
+        ixg.b(i, true);
+        nm.i3(new xq3((byte) 14), 300L);
     }
 
     @Override
@@ -462,7 +462,7 @@ public final class ix0 implements um8 {
     }
 
     @Override
-    public final boolean x(boolean z, float f, j7a j7aVar) {
+    public final boolean x(boolean z, float f, e9a e9aVar) {
         return false;
     }
 
@@ -492,7 +492,7 @@ public final class ix0 implements um8 {
     }
 
     @Override
-    public final void I(ym8 ym8Var) {
+    public final void I(qo8 qo8Var) {
     }
 
     @Override
@@ -504,6 +504,6 @@ public final class ix0 implements um8 {
     }
 
     @Override
-    public final void h0(Canvas canvas, int i, int i2) {
+    public final void i0(Canvas canvas, int i, int i2) {
     }
 }

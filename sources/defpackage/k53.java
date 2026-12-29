@@ -1,174 +1,183 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.SystemClock;
-import android.view.MotionEvent;
 import android.view.ScaleGestureDetector;
-import android.view.VelocityTracker;
-import android.view.ViewConfiguration;
-public final class k53 {
-    public final ScaleGestureDetector a;
-    public y53 b;
-    public float c;
-    public float d;
-    public final float f;
-    public VelocityTracker g;
-    public boolean h;
-    public long k;
-    public boolean l;
-    public final float e = nm.M(1.0f);
-    public int i = -1;
-    public int j = 0;
+import android.view.WindowManager;
+import android.widget.ImageView;
+import java.util.ArrayList;
+import org.telegram.ui.Components.Crop.CropAreaView;
+public final class k53 implements ScaleGestureDetector.OnScaleGestureListener {
+    public final byte a;
+    public final Object b;
 
-    public k53(Context context) {
-        this.f = ViewConfiguration.get(context).getScaledMinimumFlingVelocity();
-        this.a = new ScaleGestureDetector(context, new j53(this, (byte) 0));
+    public k53(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final void a(MotionEvent motionEvent) {
-        float x;
-        float y;
-        float x2;
-        float y2;
-        float x3;
-        float y3;
-        x53 x53Var;
-        int i;
-        this.a.onTouchEvent(motionEvent);
-        int action = motionEvent.getAction() & 255;
-        boolean z = true;
-        if (action != 0) {
-            if (action != 1 && action != 3) {
-                if (action == 6) {
-                    int action2 = (motionEvent.getAction() & 65280) >> 8;
-                    if (motionEvent.getPointerId(action2) == this.i) {
-                        if (action2 == 0) {
-                            i = 1;
-                        } else {
-                            i = 0;
-                        }
-                        this.i = motionEvent.getPointerId(i);
-                        this.c = motionEvent.getX(i);
-                        this.d = motionEvent.getY(i);
-                    }
-                }
-            } else {
-                if (!this.h && SystemClock.elapsedRealtime() - this.k < 800 && (x53Var = this.b.Q) != null) {
-                    x53Var.h1();
-                }
-                this.i = -1;
-            }
+    public final void b() {
+        float f;
+        pq4 pq4Var = (pq4) this.b;
+        WindowManager.LayoutParams layoutParams = pq4Var.g;
+        int i = (int) (pq4Var.i() * pq4Var.D);
+        layoutParams.width = i;
+        pq4Var.B = i;
+        mo8 mo8Var = pq4Var.b;
+        int L = mo8Var.L();
+        int a0 = mo8Var.a0();
+        if (L > 0 && a0 > 0) {
+            f = a0 / L;
         } else {
-            this.i = motionEvent.getPointerId(0);
-            this.k = SystemClock.elapsedRealtime();
+            f = 0.5625f;
         }
-        int i2 = this.i;
-        if (i2 == -1) {
-            i2 = 0;
+        int j = (int) (((int) (pq4.j(f) * f)) * pq4Var.D);
+        layoutParams.height = j;
+        pq4Var.C = j;
+        pq4Var.v();
+        pq4Var.a.b.d();
+    }
+
+    @Override
+    public final boolean onScale(ScaleGestureDetector scaleGestureDetector) {
+        int i;
+        float f;
+        int i2;
+        float n;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                float scaleFactor = scaleGestureDetector.getScaleFactor();
+                if (Float.isNaN(scaleFactor) || Float.isInfinite(scaleFactor)) {
+                    return false;
+                }
+                z53 z53Var = ((l53) obj).b;
+                float focusX = scaleGestureDetector.getFocusX();
+                float focusY = scaleGestureDetector.getFocusY();
+                CropAreaView cropAreaView = z53Var.a;
+                ImageView imageView = z53Var.b;
+                if (z53Var.J) {
+                    return true;
+                }
+                float f2 = z53Var.P.e;
+                if (f2 * scaleFactor > 30.0f) {
+                    scaleFactor = 30.0f / f2;
+                }
+                if (!z53Var.r) {
+                    i = nm.m;
+                } else {
+                    i = 0;
+                }
+                z53Var.P.f(scaleFactor, z53Var.P.b() * ((focusX - (imageView.getWidth() / 2)) / cropAreaView.getCropWidth()), z53Var.P.a() * (sh4.y((imageView.getHeight() - z53Var.H) - i, z53Var.I, 2.0f, focusY) / cropAreaView.getCropHeight()));
+                z53Var.r(false);
+                return true;
+            default:
+                pq4 pq4Var = (pq4) obj;
+                pq4Var.D = mvh.a(scaleGestureDetector.getScaleFactor() * pq4Var.D, 0.75f, pq4Var.E);
+                pq4Var.B = (int) (pq4Var.i() * pq4Var.D);
+                mo8 mo8Var = pq4Var.b;
+                int L = mo8Var.L();
+                int a0 = mo8Var.a0();
+                if (L > 0 && a0 > 0) {
+                    f = a0 / L;
+                } else {
+                    f = 0.5625f;
+                }
+                pq4Var.C = (int) (((int) (pq4.j(f) * f)) * pq4Var.D);
+                nm.h3(new al4(this, (byte) 9));
+                if (scaleGestureDetector.getFocusX() >= nm.q.x / 2.0f) {
+                    n = (i2 - pq4Var.B) - pq4.n();
+                } else {
+                    n = pq4.n();
+                }
+                sza szaVar = pq4Var.H;
+                if (!szaVar.f) {
+                    szaVar.b = pq4Var.F;
+                    szaVar.c = true;
+                    szaVar.m.i = n;
+                } else {
+                    szaVar.m.i = n;
+                }
+                szaVar.h();
+                float focusY2 = scaleGestureDetector.getFocusY();
+                float f3 = pq4Var.C;
+                float e = pq4.e(focusY2 - (f3 / 2.0f), f3);
+                sza szaVar2 = pq4Var.I;
+                if (!szaVar2.f) {
+                    szaVar2.b = pq4Var.G;
+                    szaVar2.c = true;
+                    szaVar2.m.i = e;
+                } else {
+                    szaVar2.m.i = e;
+                }
+                szaVar2.h();
+                return true;
         }
-        this.j = motionEvent.findPointerIndex(i2);
-        int action3 = motionEvent.getAction();
-        if (action3 != 0) {
-            if (action3 != 1) {
-                if (action3 != 2) {
-                    if (action3 == 3) {
-                        VelocityTracker velocityTracker = this.g;
-                        if (velocityTracker != null) {
-                            velocityTracker.recycle();
-                            this.g = null;
-                        }
-                        this.l = false;
-                        this.h = false;
-                        return;
-                    }
+    }
+
+    @Override
+    public final boolean onScaleBegin(ScaleGestureDetector scaleGestureDetector) {
+        float f;
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                pq4 pq4Var = (pq4) this.b;
+                WindowManager.LayoutParams layoutParams = pq4Var.g;
+                mo8 mo8Var = pq4Var.b;
+                if (pq4Var.v) {
+                    pq4Var.v = false;
+                    pq4Var.S = false;
+                    mo8Var.K();
+                    nm.r(pq4Var.U);
+                }
+                pq4Var.w = true;
+                layoutParams.width = (int) (pq4Var.i() * pq4Var.E);
+                int L = mo8Var.L();
+                int a0 = mo8Var.a0();
+                if (L > 0 && a0 > 0) {
+                    f = a0 / L;
+                } else {
+                    f = 0.5625f;
+                }
+                layoutParams.height = (int) (((int) (pq4.j(f) * f)) * pq4Var.E);
+                pq4Var.v();
+                break;
+        }
+        return true;
+    }
+
+    @Override
+    public final void onScaleEnd(ScaleGestureDetector scaleGestureDetector) {
+        switch (this.a) {
+            case 0:
+                return;
+            default:
+                pq4 pq4Var = (pq4) this.b;
+                mq4 c = mq4.c(pq4Var.d);
+                c.a.edit().putFloat("scale_factor", pq4Var.D).apply();
+                if (!pq4Var.H.f && !pq4Var.I.f) {
+                    b();
                     return;
                 }
-            } else {
-                if (this.h) {
-                    if (this.g != null) {
-                        try {
-                            x3 = motionEvent.getX(this.j);
-                        } catch (Exception unused) {
-                            x3 = motionEvent.getX();
-                        }
-                        this.c = x3;
-                        try {
-                            y3 = motionEvent.getY(this.j);
-                        } catch (Exception unused2) {
-                            y3 = motionEvent.getY();
-                        }
-                        this.d = y3;
-                        this.g.addMovement(motionEvent);
-                        this.g.computeCurrentVelocity(1000);
-                        if (Math.max(Math.abs(this.g.getXVelocity()), Math.abs(this.g.getYVelocity())) >= this.f) {
-                            this.b.getClass();
-                        }
-                    }
-                    this.h = false;
+                ArrayList arrayList = new ArrayList();
+                kq4 kq4Var = new kq4(this, arrayList);
+                sza szaVar = pq4Var.H;
+                if (!szaVar.f) {
+                    arrayList.add(szaVar);
+                } else {
+                    szaVar.a(kq4Var);
                 }
-                VelocityTracker velocityTracker2 = this.g;
-                if (velocityTracker2 != null) {
-                    velocityTracker2.recycle();
-                    this.g = null;
+                sza szaVar2 = pq4Var.I;
+                if (!szaVar2.f) {
+                    arrayList.add(szaVar2);
+                    return;
+                } else {
+                    szaVar2.a(kq4Var);
+                    return;
                 }
-                this.l = false;
-                return;
-            }
         }
-        if (!this.l) {
-            VelocityTracker obtain = VelocityTracker.obtain();
-            this.g = obtain;
-            if (obtain != null) {
-                obtain.addMovement(motionEvent);
-            }
-            try {
-                x2 = motionEvent.getX(this.j);
-            } catch (Exception unused3) {
-                x2 = motionEvent.getX();
-            }
-            this.c = x2;
-            try {
-                y2 = motionEvent.getY(this.j);
-            } catch (Exception unused4) {
-                y2 = motionEvent.getY();
-            }
-            this.d = y2;
-            this.h = false;
-            this.l = true;
-            return;
-        }
-        try {
-            x = motionEvent.getX(this.j);
-        } catch (Exception unused5) {
-            x = motionEvent.getX();
-        }
-        try {
-            y = motionEvent.getY(this.j);
-        } catch (Exception unused6) {
-            y = motionEvent.getY();
-        }
-        float f = x - this.c;
-        float f2 = y - this.d;
-        boolean z2 = this.h;
-        if (!z2) {
-            if (((float) Math.sqrt((f2 * f2) + (f * f))) < this.e) {
-                z = false;
-            }
-            this.h = z;
-            z2 = z;
-        }
-        if (z2) {
-            y53 y53Var = this.b;
-            if (!y53Var.J) {
-                y53Var.P.g(f, f2);
-                y53Var.r(false);
-            }
-            this.c = x;
-            this.d = y;
-            VelocityTracker velocityTracker3 = this.g;
-            if (velocityTracker3 != null) {
-                velocityTracker3.addMovement(motionEvent);
-            }
-        }
+    }
+
+    private final void a(ScaleGestureDetector scaleGestureDetector) {
     }
 }

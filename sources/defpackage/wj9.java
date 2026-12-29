@@ -1,10 +1,19 @@
 package defpackage;
+public final class wj9 extends xy2 {
+    public tr7 a;
+    public Object b;
+    public final xj9 c;
+    public int d;
 
-import android.app.Activity;
-import defpackage.xj9;
-public final class wj9 {
-    public static void a(Activity activity) {
-        activity.getClass();
-        activity.registerActivityLifecycleCallbacks(new xj9.a());
+    public wj9(xj9 xj9Var, xy2 xy2Var) {
+        super(xy2Var);
+        this.c = xj9Var;
+    }
+
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.d |= Integer.MIN_VALUE;
+        return this.c.a(this);
     }
 }

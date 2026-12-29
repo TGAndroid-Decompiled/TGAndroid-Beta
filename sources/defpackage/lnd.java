@@ -2,25 +2,24 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class lnd extends TLMethod {
-    public boolean offline;
+    public long hash;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+        return z1c.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "account.updateStatus";
+        return "account.getDefaultBackgroundEmojis";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1713919532);
-        outputSerializedData.writeBool(this.offline);
+        outputSerializedData.writeInt32(-1509246514);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

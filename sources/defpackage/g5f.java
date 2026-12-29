@@ -1,127 +1,45 @@
 package defpackage;
+public final class g5f {
+    public final String a;
+    public final int b;
+    public final short c;
+    public int d;
+    public String e;
 
-import sun.misc.Unsafe;
-public final class g5f extends i5f {
-    public final byte b;
-
-    public g5f(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
-    }
-
-    @Override
-    public final boolean a(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                if (j5f.g) {
-                    return j5f.e(j, obj);
-                }
-                if (((byte) ((j5f.f((-4) & j, obj) >>> ((int) ((j & 3) << 3))) & 255)) != 0) {
-                    return true;
-                }
-                return false;
-            default:
-                if (j5f.g) {
-                    return j5f.e(j, obj);
-                }
-                if (((byte) ((j5f.f((-4) & j, obj) >>> ((int) ((j & 3) << 3))) & 255)) != 0) {
-                    return true;
-                }
-                return false;
+    public g5f(int i, int i2, int i3) {
+        String str;
+        if (i == Integer.MIN_VALUE) {
+            str = "";
+        } else {
+            str = oq1.o(i, "/");
         }
+        this.a = str;
+        this.b = i2;
+        this.c = i3;
+        this.d = Integer.MIN_VALUE;
+        this.e = "";
     }
 
-    @Override
-    public final double b(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                return Double.longBitsToDouble(this.a.getLong(obj, j));
-            default:
-                return Double.longBitsToDouble(this.a.getLong(obj, j));
+    public final void a() {
+        int i;
+        int i2 = this.d;
+        if (i2 == Integer.MIN_VALUE) {
+            i = this.b;
+        } else {
+            i = i2 + this.c;
         }
+        this.d = i;
+        this.e = this.a + this.d;
     }
 
-    @Override
-    public final float c(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                return Float.intBitsToFloat(this.a.getInt(obj, j));
-            default:
-                return Float.intBitsToFloat(this.a.getInt(obj, j));
+    public final void b() {
+        if (this.d != Integer.MIN_VALUE) {
+            return;
         }
+        rfe.b("generateNewId() must be called before retrieving ids.");
     }
 
-    @Override
-    public final void d(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (j5f.g) {
-                    j5f.k(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    j5f.l(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-            default:
-                if (j5f.g) {
-                    j5f.k(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    j5f.l(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-        }
-    }
-
-    @Override
-    public final void e(long j, Object obj, byte b) {
-        switch (this.b) {
-            case 0:
-                if (j5f.g) {
-                    j5f.k(j, obj, b);
-                    return;
-                } else {
-                    j5f.l(j, obj, b);
-                    return;
-                }
-            default:
-                if (j5f.g) {
-                    j5f.k(j, obj, b);
-                    return;
-                } else {
-                    j5f.l(j, obj, b);
-                    return;
-                }
-        }
-    }
-
-    @Override
-    public final void f(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-        }
-    }
-
-    @Override
-    public final void g(Object obj, long j, float f) {
-        switch (this.b) {
-            case 0:
-                this.a.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-            default:
-                this.a.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-        }
-    }
-
-    @Override
-    public final boolean i() {
-        byte b = this.b;
-        return false;
+    public g5f(int i, int i2) {
+        this(Integer.MIN_VALUE, i, i2);
     }
 }

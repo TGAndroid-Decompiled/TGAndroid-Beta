@@ -2,7 +2,7 @@ package defpackage;
 
 import android.graphics.Point;
 import android.view.View;
-public final class ly0 extends j32 {
+public final class ly0 extends k32 {
     @Override
     public final void onMeasure(int i, int i2) {
         if (nm.S1() && !nm.E && !nm.R1()) {

@@ -1,95 +1,71 @@
 package defpackage;
 
-import android.os.IInterface;
-import android.os.Parcel;
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-import com.google.android.gms.common.api.Status;
-public abstract class j3g extends n1g implements IInterface {
-    public final byte b;
+import android.os.Build;
+import android.view.WindowInsets;
+import android.view.WindowInsetsAnimation;
+import android.view.WindowInsetsAnimation$Callback;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+public final class j3g extends WindowInsetsAnimation$Callback {
+    public final y2g a;
+    public List b;
+    public ArrayList c;
+    public final HashMap d;
 
-    public j3g(byte b) {
-        super("com.google.android.gms.common.moduleinstall.internal.IModuleInstallCallbacks", (byte) 1);
-        this.b = b;
-        switch (b) {
-            case 1:
-                super("com.google.android.gms.signin.internal.ISignInCallbacks", (byte) 1);
-                return;
-            default:
-                return;
+    public j3g(y2g y2gVar) {
+        super(0);
+        this.d = new HashMap();
+        this.a = y2gVar;
+    }
+
+    public final m3g a(WindowInsetsAnimation windowInsetsAnimation) {
+        HashMap hashMap = this.d;
+        m3g m3gVar = (m3g) hashMap.get(windowInsetsAnimation);
+        if (m3gVar == null) {
+            m3gVar = new m3g(0, null, 0L);
+            if (Build.VERSION.SDK_INT >= 30) {
+                m3gVar.a = new k3g(windowInsetsAnimation);
+            }
+            hashMap.put(windowInsetsAnimation, m3gVar);
         }
+        return m3gVar;
     }
 
-    public void T(Status status, jn7 jn7Var) {
-        throw new UnsupportedOperationException();
+    public final void onEnd(WindowInsetsAnimation windowInsetsAnimation) {
+        this.a.b(a(windowInsetsAnimation));
+        this.d.remove(windowInsetsAnimation);
     }
 
-    public abstract void U(m5g m5gVar);
-
-    public void V(Status status, ln7 ln7Var) {
-        throw new UnsupportedOperationException();
+    public final void onPrepare(WindowInsetsAnimation windowInsetsAnimation) {
+        this.a.c(a(windowInsetsAnimation));
     }
 
-    @Override
-    public final boolean b(int i, Parcel parcel, Parcel parcel2) {
-        switch (this.b) {
-            case 0:
-                if (i != 1) {
-                    if (i != 2) {
-                        if (i != 3) {
-                            if (i == 4) {
-                                Status status = (Status) o4g.a(parcel, Status.CREATOR);
-                                o4g.d(parcel);
-                                i1g.a();
-                            }
-                        } else {
-                            Status status2 = (Status) o4g.a(parcel, Status.CREATOR);
-                            kn7 kn7Var = (kn7) o4g.a(parcel, kn7.CREATOR);
-                            o4g.d(parcel);
-                            i1g.a();
-                        }
-                        return false;
-                    }
-                    o4g.d(parcel);
-                    V((Status) o4g.a(parcel, Status.CREATOR), (ln7) o4g.a(parcel, ln7.CREATOR));
-                    return true;
-                }
-                o4g.d(parcel);
-                T((Status) o4g.a(parcel, Status.CREATOR), (jn7) o4g.a(parcel, jn7.CREATOR));
-                return true;
-            default:
-                switch (i) {
-                    case 3:
-                        vu2 vu2Var = (vu2) o4g.a(parcel, vu2.CREATOR);
-                        k3g k3gVar = (k3g) o4g.a(parcel, k3g.CREATOR);
-                        o4g.d(parcel);
-                        break;
-                    case 4:
-                        Status status3 = (Status) o4g.a(parcel, Status.CREATOR);
-                        o4g.d(parcel);
-                        break;
-                    case 5:
-                    default:
-                        return false;
-                    case 6:
-                        Status status4 = (Status) o4g.a(parcel, Status.CREATOR);
-                        o4g.d(parcel);
-                        break;
-                    case 7:
-                        Status status5 = (Status) o4g.a(parcel, Status.CREATOR);
-                        GoogleSignInAccount googleSignInAccount = (GoogleSignInAccount) o4g.a(parcel, GoogleSignInAccount.CREATOR);
-                        o4g.d(parcel);
-                        break;
-                    case 8:
-                        o4g.d(parcel);
-                        U((m5g) o4g.a(parcel, m5g.CREATOR));
-                        break;
-                    case 9:
-                        e5g e5gVar = (e5g) o4g.a(parcel, e5g.CREATOR);
-                        o4g.d(parcel);
-                        break;
-                }
-                parcel2.writeNoException();
-                return true;
+    public final WindowInsets onProgress(WindowInsets windowInsets, List list) {
+        ArrayList arrayList = this.c;
+        if (arrayList == null) {
+            ArrayList arrayList2 = new ArrayList(list.size());
+            this.c = arrayList2;
+            this.b = DesugarCollections.unmodifiableList(arrayList2);
+        } else {
+            arrayList.clear();
         }
+        for (int size = list.size() - 1; size >= 0; size--) {
+            WindowInsetsAnimation windowInsetsAnimation = (WindowInsetsAnimation) list.get(size);
+            m3g a = a(windowInsetsAnimation);
+            a.a.d(windowInsetsAnimation.getFraction());
+            this.c.add(a);
+        }
+        b4g h = b4g.h(null, windowInsets);
+        this.a.d(h, this.b);
+        return h.g();
+    }
+
+    public final WindowInsetsAnimation.Bounds onStart(WindowInsetsAnimation windowInsetsAnimation, WindowInsetsAnimation.Bounds bounds) {
+        ul9 e = this.a.e(a(windowInsetsAnimation), new ul9(bounds));
+        e.getClass();
+        pf3.d();
+        return pf3.a(((ex5) e.b).d(), ((ex5) e.c).d());
     }
 }

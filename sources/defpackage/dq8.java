@@ -1,51 +1,52 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.ActionMode;
+import android.os.Bundle;
 import java.util.ArrayList;
-public final class dq8 extends lq8 {
-    public final gq8 J;
+public final class dq8 {
+    public static final dq8 b = new cq8().b();
+    public static final String c;
+    public final dp4 a;
 
-    public dq8(gq8 gq8Var, Context context, int i) {
-        super(context, i, null, null);
-        this.J = gq8Var;
+    static {
+        String str = lbf.a;
+        c = "0";
     }
 
-    @Override
-    public final void j(boolean z) {
-        this.J.d.w0(this, z);
+    public dq8(dp4 dp4Var) {
+        this.a = dp4Var;
     }
 
-    @Override
-    public final void k(lq8 lq8Var) {
-        this.J.d.x0(lq8Var);
+    public final boolean a(int i) {
+        return this.a.a.get(i);
     }
 
-    @Override
-    public final boolean m(ArrayList arrayList) {
-        iq8 iq8Var = this.J.d;
-        if (arrayList.isEmpty()) {
+    public final Bundle b() {
+        Bundle bundle = new Bundle();
+        ArrayList<Integer> arrayList = new ArrayList<>();
+        int i = 0;
+        while (true) {
+            dp4 dp4Var = this.a;
+            if (i < dp4Var.a.size()) {
+                arrayList.add(Integer.valueOf(dp4Var.a(i)));
+                i++;
+            } else {
+                bundle.putIntegerArrayList(c, arrayList);
+                return bundle;
+            }
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof dq8)) {
             return false;
         }
-        p00 p00Var = this.d;
-        p00Var.getText().replace(p00Var.getSelectionStart(), p00Var.getSelectionEnd(), (CharSequence) arrayList.remove(0));
-        int i = 0;
-        while (!arrayList.isEmpty() && i < iq8Var.n) {
-            for (int length = iq8Var.w.length - 1; length > i; length--) {
-                CharSequence[] charSequenceArr = iq8Var.w;
-                charSequenceArr[length] = charSequenceArr[length - 1];
-            }
-            iq8Var.w[i] = (CharSequence) arrayList.remove(0);
-            iq8Var.H++;
-            i++;
-        }
-        iq8Var.D0();
-        iq8Var.k0 = (iq8Var.r0 + i) - 1;
-        iq8Var.b.f();
-        return true;
+        return this.a.equals(((dq8) obj).a);
     }
 
-    @Override
-    public final void h(p00 p00Var, ActionMode actionMode) {
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

@@ -1,13 +1,18 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class mh9 extends c4 {
-    public static final Parcelable.Creator<mh9> CREATOR = new r37((byte) 16);
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+public abstract class mh9 {
+    public void d(Rect rect, View view, RecyclerView recyclerView, zh9 zh9Var) {
+        ((oh9) view.getLayoutParams()).a();
+        rect.set(0, 0, 0, 0);
+    }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        wwh.s(parcel, wwh.r(parcel, 20293));
+    public void f(Canvas canvas, RecyclerView recyclerView) {
+    }
+
+    public void g(Canvas canvas, RecyclerView recyclerView) {
     }
 }

@@ -9,7 +9,7 @@ public final class io0 {
         if (!this.a) {
             synchronized (this) {
                 if (!this.a) {
-                    SharedPreferences sharedPreferences = fka.a;
+                    SharedPreferences sharedPreferences = ama.a;
                     sharedPreferences.contains("round_video_composition");
                     this.b = sharedPreferences.getBoolean("round_video_composition", true);
                     this.a = true;

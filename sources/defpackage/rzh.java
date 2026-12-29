@@ -1,4 +1,15 @@
 package defpackage;
-public interface rzh {
-    void a(cz czVar);
+
+import android.view.View;
+public abstract class rzh {
+    public abstract void a();
+
+    public void b() {
+    }
+
+    public void c() {
+    }
+
+    public void d(View view) {
+    }
 }

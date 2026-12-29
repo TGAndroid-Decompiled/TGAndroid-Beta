@@ -17,8 +17,8 @@ import android.widget.FrameLayout;
 import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class uz extends FrameLayout implements tie {
-    public final b99 a;
+public final class uz extends FrameLayout implements rle {
+    public final ua9 a;
     public final Paint b;
     public AnimatorSet c;
     public boolean d;
@@ -35,7 +35,7 @@ public final class uz extends FrameLayout implements tie {
         this.w = xzVar;
         this.b = new Paint();
         this.e = -1;
-        this.a = new b99((byte) 3);
+        this.a = new ua9((byte) 3);
         setWillNotDraw(false);
     }
 
@@ -50,9 +50,9 @@ public final class uz extends FrameLayout implements tie {
         ofFloat.addUpdateListener(new f0(this, (byte) 11));
         this.c.playTogether(ObjectAnimator.ofFloat(xzVar.d, View.TRANSLATION_Y, 0.0f), ofFloat);
         this.c.setDuration((int) (Math.min(1.0f, Math.max(0.0f, translationY) / d1) * 250.0f));
-        this.c.setInterpolator(h63.f);
+        this.c.setInterpolator(i63.f);
         this.c.addListener(new g0(this, (byte) 16));
-        yv7.e().k(yv7.l1, 512);
+        ex7.e().k(ex7.l1, 512);
         this.c.start();
     }
 
@@ -69,12 +69,12 @@ public final class uz extends FrameLayout implements tie {
         if (xzVar.Q) {
             return false;
         }
-        v22 v22Var = (v22) xzVar;
-        if (!v22Var.K1.v(motionEvent)) {
-            if (v22Var.K1.d() && motionEvent != null && ((motionEvent.getAction() == 0 || motionEvent.getAction() == 2) && !this.d && motionEvent.getPointerCount() == 1)) {
+        w22 w22Var = (w22) xzVar;
+        if (!w22Var.K1.v(motionEvent)) {
+            if (w22Var.K1.d() && motionEvent != null && ((motionEvent.getAction() == 0 || motionEvent.getAction() == 2) && !this.d && motionEvent.getPointerCount() == 1)) {
                 if (xzVar.n(motionEvent.getX(), motionEvent.getY())) {
-                    if (v22Var.K1.z()) {
-                        v22Var.dismiss();
+                    if (w22Var.K1.z()) {
+                        w22Var.dismiss();
                         return true;
                     }
                 } else {
@@ -137,7 +137,7 @@ public final class uz extends FrameLayout implements tie {
         try {
             return super.drawChild(canvas, view, j);
         } catch (Exception e) {
-            tg4.g(e, true);
+            ug4.g(e, true);
             return true;
         }
     }
@@ -182,9 +182,9 @@ public final class uz extends FrameLayout implements tie {
     public final void onDraw(Canvas canvas) {
         Canvas canvas2;
         xz xzVar = this.w;
-        f22 f22Var = xzVar.d;
-        if (f22Var != null) {
-            float left = f22Var.getLeft() + xzVar.w;
+        g22 g22Var = xzVar.d;
+        if (g22Var != null) {
+            float left = g22Var.getLeft() + xzVar.w;
             float right = xzVar.d.getRight() - xzVar.w;
             if (left > 0.0f) {
                 canvas2 = canvas;
@@ -215,29 +215,29 @@ public final class uz extends FrameLayout implements tie {
         Rect rect = xzVar.m0;
         boolean z5 = true;
         xzVar.T--;
-        f22 f22Var = xzVar.d;
+        g22 g22Var = xzVar.d;
         boolean z6 = false;
-        if (f22Var != null) {
-            int measuredHeight = (i4 - i2) - f22Var.getMeasuredHeight();
+        if (g22Var != null) {
+            int measuredHeight = (i4 - i2) - g22Var.getMeasuredHeight();
             wz wzVar = xzVar.W;
             int i10 = wzVar.b;
             int i11 = i3 - i;
             int measuredWidth2 = ((((i11 - i10) - wzVar.d) - xzVar.d.getMeasuredWidth()) / 2) + i10;
             if (xzVar.g(rect) && rect.width() < i11) {
-                measuredWidth2 = trh.b(rect.centerX() - (xzVar.d.getMeasuredWidth() / 2), 0, Math.max(0, i11 - xzVar.d.getMeasuredWidth()));
+                measuredWidth2 = mvh.b(rect.centerX() - (xzVar.d.getMeasuredWidth() / 2), 0, Math.max(0, i11 - xzVar.d.getMeasuredWidth()));
             }
-            f22 f22Var2 = xzVar.d;
-            f22Var2.layout(measuredWidth2, measuredHeight, f22Var2.getMeasuredWidth() + measuredWidth2, xzVar.d.getMeasuredHeight() + measuredHeight);
+            g22 g22Var2 = xzVar.d;
+            g22Var2.layout(measuredWidth2, measuredHeight, g22Var2.getMeasuredWidth() + measuredWidth2, xzVar.d.getMeasuredHeight() + measuredHeight);
         }
         int childCount = getChildCount();
         int i12 = 0;
         while (i12 < childCount) {
             View childAt = getChildAt(i12);
             if (childAt.getVisibility() != 8 && childAt != xzVar.d) {
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((v22) xzVar).s1;
-                k1g k1gVar = chatAttachAlertPhotoLayout.A0;
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((w22) xzVar).s1;
+                e5g e5gVar = chatAttachAlertPhotoLayout.A0;
                 ie ieVar = chatAttachAlertPhotoLayout.y0;
-                q62 q62Var = chatAttachAlertPhotoLayout.N;
+                r62 r62Var = chatAttachAlertPhotoLayout.N;
                 TextView textView = chatAttachAlertPhotoLayout.E0;
                 int i13 = i3 - i;
                 int i14 = i4 - i2;
@@ -255,34 +255,34 @@ public final class uz extends FrameLayout implements tie {
                 }
                 if (childAt == ieVar) {
                     if (z4) {
-                        if (q62Var.getVisibility() == 0) {
-                            ieVar.layout(0, ss6.A(222.0f, i4, i15), i13, ss6.A(96.0f, i4, i15));
+                        if (r62Var.getVisibility() == 0) {
+                            ieVar.layout(0, zt6.A(222.0f, i4, i15), i13, zt6.A(96.0f, i4, i15));
                         } else {
-                            ieVar.layout(0, ss6.A(126.0f, i4, i15), i13, i4 - i15);
+                            ieVar.layout(0, zt6.A(126.0f, i4, i15), i13, i4 - i15);
                         }
-                    } else if (q62Var.getVisibility() == 0) {
-                        ieVar.layout(ss6.A(222.0f, i5, i15), 0, i5 - nm.M(96.0f), i14 - i15);
+                    } else if (r62Var.getVisibility() == 0) {
+                        ieVar.layout(zt6.A(222.0f, i5, i15), 0, i5 - nm.M(96.0f), i14 - i15);
                     } else {
-                        ieVar.layout(ss6.A(126.0f, i5, i15), 0, i5, i14 - i15);
+                        ieVar.layout(zt6.A(126.0f, i5, i15), 0, i5, i14 - i15);
                     }
-                } else if (childAt == k1gVar) {
+                } else if (childAt == e5gVar) {
                     if (z4) {
-                        if (q62Var.getVisibility() == 0) {
-                            k1gVar.layout(0, ss6.A(310.0f, i4, i15), i13, ss6.A(260.0f, i4, i15));
+                        if (r62Var.getVisibility() == 0) {
+                            e5gVar.layout(0, zt6.A(310.0f, i4, i15), i13, zt6.A(260.0f, i4, i15));
                         } else {
-                            k1gVar.layout(0, ss6.A(176.0f, i4, i15), i13, ss6.A(126.0f, i4, i15));
+                            e5gVar.layout(0, zt6.A(176.0f, i4, i15), i13, zt6.A(126.0f, i4, i15));
                         }
-                    } else if (q62Var.getVisibility() == 0) {
-                        k1gVar.layout(ss6.A(310.0f, i5, i15), 0, i5 - nm.M(260.0f), i14 - i15);
+                    } else if (r62Var.getVisibility() == 0) {
+                        e5gVar.layout(zt6.A(310.0f, i5, i15), 0, i5 - nm.M(260.0f), i14 - i15);
                     } else {
-                        k1gVar.layout(ss6.A(176.0f, i5, i15), 0, i5 - nm.M(126.0f), i14 - i15);
+                        e5gVar.layout(zt6.A(176.0f, i5, i15), 0, i5 - nm.M(126.0f), i14 - i15);
                     }
                 } else if (childAt == textView) {
                     if (z4) {
                         M = (i13 - textView.getMeasuredWidth()) / 2;
                         int M2 = i4 - nm.M(167.0f);
                         textView.setRotation(0.0f);
-                        if (q62Var.getVisibility() == 0) {
+                        if (r62Var.getVisibility() == 0) {
                             M2 -= nm.M(96.0f);
                         }
                         measuredWidth = M2 - i15;
@@ -290,14 +290,14 @@ public final class uz extends FrameLayout implements tie {
                         M = i5 - nm.M(167.0f);
                         measuredWidth = (textView.getMeasuredWidth() / 2) + (i14 / 2);
                         textView.setRotation(-90.0f);
-                        if (q62Var.getVisibility() == 0) {
+                        if (r62Var.getVisibility() == 0) {
                             M -= nm.M(96.0f);
                         }
                     }
                     textView.layout(M, measuredWidth, textView.getMeasuredWidth() + M, textView.getMeasuredHeight() + measuredWidth);
-                } else if (childAt == q62Var) {
+                } else if (childAt == r62Var) {
                     if (z4) {
-                        int A = ss6.A(88.0f, i14, i15);
+                        int A = zt6.A(88.0f, i14, i15);
                         z3 = false;
                         childAt.layout(0, A, childAt.getMeasuredWidth(), childAt.getMeasuredHeight() + A);
                     } else {
@@ -378,18 +378,18 @@ public final class uz extends FrameLayout implements tie {
         xzVar.j0 = size;
         xzVar.k0 = size2;
         if (z) {
-            v22 v22Var = (v22) xzVar;
-            v22Var.E3 = 0;
-            v22Var.F3 = 0;
-            j22 j22Var = v22Var.K1;
-            if (j22Var != null) {
-                j22Var.S();
+            w22 w22Var = (w22) xzVar;
+            w22Var.E3 = 0;
+            w22Var.F3 = 0;
+            k22 k22Var = w22Var.K1;
+            if (k22Var != null) {
+                k22Var.S();
             }
-            j22 j22Var2 = v22Var.L1;
-            if (j22Var2 != null && j22Var2 != v22Var.K1) {
-                j22Var2.S();
+            k22 k22Var2 = w22Var.L1;
+            if (k22Var2 != null && k22Var2 != w22Var.K1) {
+                k22Var2.S();
             }
-            v22Var.J();
+            w22Var.J();
         }
         uzVar.setMeasuredDimension(size, size2);
         wz wzVar = xzVar.W;
@@ -418,19 +418,19 @@ public final class uz extends FrameLayout implements tie {
         while (i6 < childCount) {
             View childAt = uzVar.getChildAt(i6);
             if (childAt.getVisibility() != 8 && childAt != xzVar.d) {
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((v22) xzVar).s1;
-                g72 g72Var = chatAttachAlertPhotoLayout.P;
-                q62 q62Var = chatAttachAlertPhotoLayout.N;
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((w22) xzVar).s1;
+                h72 h72Var = chatAttachAlertPhotoLayout.P;
+                r62 r62Var = chatAttachAlertPhotoLayout.N;
                 lt ltVar = chatAttachAlertPhotoLayout.O;
                 if (size < size2) {
                     z3 = true;
                 } else {
                     z3 = false;
                 }
-                b72 b72Var = chatAttachAlertPhotoLayout.h0;
-                if (childAt == b72Var) {
+                c72 c72Var = chatAttachAlertPhotoLayout.h0;
+                if (childAt == c72Var) {
                     if (chatAttachAlertPhotoLayout.q0 && !chatAttachAlertPhotoLayout.s0) {
-                        b72Var.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
+                        c72Var.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
                     }
                     uzVar.measureChildWithMargins(childAt, View.MeasureSpec.makeMeasureSpec(size, 1073741824), 0, View.MeasureSpec.makeMeasureSpec(size2, 1073741824), 0);
                 } else {
@@ -442,29 +442,29 @@ public final class uz extends FrameLayout implements tie {
                             ieVar.measure(View.MeasureSpec.makeMeasureSpec(nm.M(126.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
                         }
                     } else {
-                        k1g k1gVar = chatAttachAlertPhotoLayout.A0;
-                        if (childAt == k1gVar) {
+                        e5g e5gVar = chatAttachAlertPhotoLayout.A0;
+                        if (childAt == e5gVar) {
                             if (z3) {
-                                k1gVar.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(50.0f), 1073741824));
+                                e5gVar.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(50.0f), 1073741824));
                             } else {
-                                k1gVar.measure(View.MeasureSpec.makeMeasureSpec(nm.M(50.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
+                                e5gVar.measure(View.MeasureSpec.makeMeasureSpec(nm.M(50.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
                             }
                         } else {
-                            if (childAt == q62Var) {
+                            if (childAt == r62Var) {
                                 chatAttachAlertPhotoLayout.Y0 = true;
                                 if (z3) {
-                                    q62Var.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(80.0f), 1073741824));
+                                    r62Var.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(80.0f), 1073741824));
                                     if (ltVar.o) {
-                                        q62Var.setPadding(nm.M(8.0f), 0, nm.M(8.0f), 0);
+                                        r62Var.setPadding(nm.M(8.0f), 0, nm.M(8.0f), 0);
                                         ltVar.i1(0);
-                                        g72Var.f();
+                                        h72Var.f();
                                     }
                                 } else {
-                                    q62Var.measure(View.MeasureSpec.makeMeasureSpec(nm.M(80.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
+                                    r62Var.measure(View.MeasureSpec.makeMeasureSpec(nm.M(80.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
                                     if (!ltVar.o) {
-                                        q62Var.setPadding(0, nm.M(8.0f), 0, nm.M(8.0f));
+                                        r62Var.setPadding(0, nm.M(8.0f), 0, nm.M(8.0f));
                                         ltVar.i1(1);
-                                        g72Var.f();
+                                        h72Var.f();
                                     }
                                 }
                                 chatAttachAlertPhotoLayout.Y0 = false;
@@ -487,7 +487,7 @@ public final class uz extends FrameLayout implements tie {
     @Override
     public final boolean onNestedPreFling(View view, float f, float f2) {
         xz xzVar = this.w;
-        if (!xzVar.Q && ((v22) xzVar).O3 && f2 < 0.0f) {
+        if (!xzVar.Q && ((w22) xzVar).O3 && f2 < 0.0f) {
             return true;
         }
         return false;
@@ -495,18 +495,18 @@ public final class uz extends FrameLayout implements tie {
 
     @Override
     public final void onNestedPreScroll(View view, int i, int i2, int[] iArr) {
-        j22 j22Var;
+        k22 k22Var;
         int currentItemTop;
         int max;
         xz xzVar = this.w;
         if (!xzVar.Q && i2 != 0) {
-            v22 v22Var = (v22) xzVar;
+            w22 w22Var = (w22) xzVar;
             int i3 = 0;
             if (i2 < 0) {
-                if (v22Var.O3) {
+                if (w22Var.O3) {
                     i3 = i2;
-                } else if (v22Var.y0(view) && (currentItemTop = (j22Var = v22Var.K1).getCurrentItemTop()) != Integer.MAX_VALUE && (-i2) > (max = Math.max(0, v22Var.o0(j22Var) - currentItemTop))) {
-                    v22Var.u0();
+                } else if (w22Var.y0(view) && (currentItemTop = (k22Var = w22Var.K1).getCurrentItemTop()) != Integer.MAX_VALUE && (-i2) > (max = Math.max(0, w22Var.o0(k22Var) - currentItemTop))) {
+                    w22Var.u0();
                     i3 = i2 + max;
                 }
             }
@@ -519,13 +519,13 @@ public final class uz extends FrameLayout implements tie {
             b();
             if (xzVar.d.getTranslationY() > 0.0f && i2 > 0) {
                 iArr[1] = i2;
-                ((v22) xzVar).d0();
+                ((w22) xzVar).d0();
                 if (!this.n) {
                     this.n = true;
                     this.r = xzVar.d.getTranslationY();
                 }
-                f22 f22Var = xzVar.d;
-                f22Var.setTranslationY(Math.max(0.0f, f22Var.getTranslationY() - i2));
+                g22 g22Var = xzVar.d;
+                g22Var.setTranslationY(Math.max(0.0f, g22Var.getTranslationY() - i2));
                 invalidate();
             }
         }
@@ -538,12 +538,12 @@ public final class uz extends FrameLayout implements tie {
         if (!xzVar.Q) {
             if (i4 < 0 && xzVar.d.getTranslationY() == 0.0f) {
                 int i6 = -i4;
-                v22 v22Var = (v22) xzVar;
-                if (!v22Var.O3 && !v22Var.y0(view)) {
+                w22 w22Var = (w22) xzVar;
+                if (!w22Var.O3 && !w22Var.y0(view)) {
                     i5 = 0;
                 } else {
-                    if (!v22Var.O3) {
-                        v22Var.u0();
+                    if (!w22Var.O3) {
+                        w22Var.u0();
                     }
                     i5 = i6;
                 }
@@ -552,13 +552,13 @@ public final class uz extends FrameLayout implements tie {
             if (xzVar.M && !this.f) {
                 b();
                 if (i4 != 0) {
-                    ((v22) xzVar).d0();
+                    ((w22) xzVar).d0();
                     if (!this.n) {
                         this.n = true;
                         this.r = xzVar.d.getTranslationY();
                     }
-                    f22 f22Var = xzVar.d;
-                    f22Var.setTranslationY(Math.max(0.0f, f22Var.getTranslationY() - i4));
+                    g22 g22Var = xzVar.d;
+                    g22Var.setTranslationY(Math.max(0.0f, g22Var.getTranslationY() - i4));
                     invalidate();
                 }
             }
@@ -570,10 +570,10 @@ public final class uz extends FrameLayout implements tie {
         boolean z;
         this.a.b = i;
         xz xzVar = this.w;
-        v22 v22Var = (v22) xzVar;
+        w22 w22Var = (w22) xzVar;
         boolean z2 = false;
-        v22Var.O3 = false;
-        if (!xzVar.Q && v22Var.y0(view2)) {
+        w22Var.O3 = false;
+        if (!xzVar.Q && w22Var.y0(view2)) {
             z = true;
         } else {
             z = false;
@@ -595,8 +595,8 @@ public final class uz extends FrameLayout implements tie {
         xz xzVar = this.w;
         if (!xzVar.Q) {
             if (!xzVar.M) {
-                v22 v22Var = (v22) xzVar;
-                if (!v22Var.O3 && !v22Var.y0(view2)) {
+                w22 w22Var = (w22) xzVar;
+                if (!w22Var.O3 && !w22Var.y0(view2)) {
                     return false;
                 }
             }
@@ -684,18 +684,18 @@ public final class uz extends FrameLayout implements tie {
 
     @Override
     public final void updateColors() {
-        v22 v22Var = (v22) this.w;
+        w22 w22Var = (w22) this.w;
         try {
-            v22Var.N();
-            v22Var.o1();
-            int u0 = aje.u0(aje.d5, v22Var.a);
-            r7 r7Var = v22Var.z2;
-            if (r7Var != null && u0 != v22Var.Y3) {
-                v22Var.Y3 = u0;
+            w22Var.N();
+            w22Var.o1();
+            int u0 = yle.u0(yle.d5, w22Var.a);
+            r7 r7Var = w22Var.z2;
+            if (r7Var != null && u0 != w22Var.Y3) {
+                w22Var.Y3 = u0;
                 r7Var.setIconColor(u0);
             }
         } catch (Exception e) {
-            tg4.g(e, true);
+            ug4.g(e, true);
         }
     }
 

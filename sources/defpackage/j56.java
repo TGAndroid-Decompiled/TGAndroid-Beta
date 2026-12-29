@@ -1,30 +1,26 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.PointF;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.PhotoViewer;
-public final class j56 extends xbb {
-    public final t56 D0;
+public final class j56 extends w04 {
+    public final u56 C1;
 
-    public j56(t56 t56Var, Context context, PointF pointF, float f, float f2, uua uuaVar, TLRPC.Document document, Object obj) {
-        super(context, pointF, f, f2, uuaVar, document, obj);
-        this.D0 = t56Var;
+    public j56(u56 u56Var, Context context, v46 v46Var) {
+        super(v46Var, context, false, false);
+        this.C1 = u56Var;
     }
 
     @Override
-    public final void q(pa9 pa9Var) {
-        PhotoViewer photoViewer = ((rk8) this.D0).Y1;
-        ccf ccfVar = photoViewer.J2;
-        if (ccfVar == null) {
-            return;
+    public final boolean A0(Integer num) {
+        if (num.intValue() == 6) {
+            wd1 wd1Var = this.C1.E1;
+            if (wd1Var != null && wd1Var.c()) {
+                return true;
+            }
+            return false;
+        } else if (num.intValue() == 2) {
+            return true;
+        } else {
+            return false;
         }
-        long S = ccfVar.S();
-        long j = photoViewer.w8;
-        long j2 = 0;
-        if (j > 0) {
-            j2 = j / 1000;
-        }
-        pa9Var.Q(S - j2);
     }
 }

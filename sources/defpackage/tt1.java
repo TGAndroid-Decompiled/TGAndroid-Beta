@@ -1,31 +1,63 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-public final class tt1 extends qhe {
-    public final yv1 O;
+import java.util.ArrayList;
+public final class tt1 implements Runnable {
+    public final byte a;
+    public final boolean b;
+    public final int c;
+    public final Object d;
+    public final Object e;
 
-    public tt1(yv1 yv1Var, wie wieVar, Activity activity) {
-        super(activity, wieVar);
-        this.O = yv1Var;
-    }
-
-    public final void d() {
-        int i = -(nm.M(16.0f) + getMeasuredHeight());
-        yv1 yv1Var = this.O;
-        int top = yv1Var.e0.getTop() - yv1Var.q1.getMeasuredHeight();
-        setTranslationY(top - ((1.0f - getPrepareProgress()) * (top + i)));
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        d();
+    public tt1(zz6 zz6Var, int i, boolean z, ubf ubfVar) {
+        this.a = (byte) 8;
+        this.d = zz6Var;
+        this.c = i;
+        this.b = z;
+        this.e = ubfVar;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        d();
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tt1.run():void");
+    }
+
+    public tt1(gj2 gj2Var, boolean z, ArrayList arrayList, int i) {
+        this.a = (byte) 0;
+        this.d = gj2Var;
+        this.b = z;
+        this.e = arrayList;
+        this.c = i;
+    }
+
+    public tt1(ixa ixaVar, boolean z, int i, pd2 pd2Var) {
+        this.a = (byte) 10;
+        this.d = ixaVar;
+        this.b = z;
+        this.c = i;
+        this.e = pd2Var;
+    }
+
+    public tt1(Object obj, int i, Object obj2, boolean z, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.c = i;
+        this.e = obj2;
+        this.b = z;
+    }
+
+    public tt1(Object obj, Object obj2, int i, boolean z, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.e = obj2;
+        this.c = i;
+        this.b = z;
+    }
+
+    public tt1(Object obj, Object obj2, boolean z, int i, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.e = obj2;
+        this.b = z;
+        this.c = i;
     }
 }

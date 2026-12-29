@@ -1,4 +1,9 @@
 package defpackage;
+
+import android.content.Context;
+import java.util.List;
 public interface kw5 {
-    jw5 h(dy3 dy3Var);
+    List a();
+
+    Object b(Context context);
 }

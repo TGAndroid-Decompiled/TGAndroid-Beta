@@ -1,35 +1,28 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class j7d extends TLObject {
-    public ArrayList<tub> chats;
-    public ArrayList<cic> my_results;
-    public ArrayList<cic> results;
-    public ArrayList<qzc> users;
+    public static final int a = 0;
+    public byte[] tmp_password;
+    public int valid_until;
 
     @Override
     public final String getName() {
-        return "contacts.found";
+        return "account.tmpPassword";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.my_results = Vector.deserialize(inputSerializedData, new j57((byte) 26), z);
-        this.results = Vector.deserialize(inputSerializedData, new j57((byte) 26), z);
-        this.chats = Vector.deserialize(inputSerializedData, new wbe((byte) 13), z);
-        this.users = Vector.deserialize(inputSerializedData, new wbe((byte) 6), z);
+        this.tmp_password = inputSerializedData.readByteArray(z);
+        this.valid_until = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1290580579);
-        Vector.serialize(outputSerializedData, this.my_results);
-        Vector.serialize(outputSerializedData, this.results);
-        Vector.serialize(outputSerializedData, this.chats);
-        Vector.serialize(outputSerializedData, this.users);
+        outputSerializedData.writeInt32(-614138572);
+        outputSerializedData.writeByteArray(this.tmp_password);
+        outputSerializedData.writeInt32(this.valid_until);
     }
 }

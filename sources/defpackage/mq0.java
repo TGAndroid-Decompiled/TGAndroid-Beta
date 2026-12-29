@@ -17,7 +17,7 @@ import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Wallet.c;
-public final class mq0 implements y7f {
+public final class mq0 implements pbf {
     public final byte a;
     public final Object b;
     public final Object c;
@@ -35,7 +35,7 @@ public final class mq0 implements y7f {
         String str;
         long j;
         long j2;
-        bjb bjbVar;
+        wkb wkbVar;
         long j3 = 0;
         String str2 = "NULL_ERROR";
         boolean z2 = true;
@@ -43,7 +43,7 @@ public final class mq0 implements y7f {
         switch (this.a) {
             case 0:
                 qq0 qq0Var = (qq0) this.b;
-                w7f w7fVar = (w7f) this.c;
+                nbf nbfVar = (nbf) this.c;
                 Boolean bool = (Boolean) obj;
                 el0 el0Var = (el0) obj2;
                 fl0 fl0Var = (fl0) obj3;
@@ -60,21 +60,21 @@ public final class mq0 implements y7f {
                             throw new RuntimeException("No cryptoObject found");
                         }
                     } catch (Exception e) {
-                        tg4.g(e, true);
+                        ug4.g(e, true);
                         bool = Boolean.FALSE;
                     }
                 }
-                w7fVar.a(bool, str3);
+                nbfVar.a(bool, str3);
                 return;
             case 1:
-                ab2 ab2Var = (ab2) this.b;
+                bb2 bb2Var = (bb2) this.b;
                 View view = (View) this.c;
-                ab2Var.getClass();
-                ab2Var.J0 = ((Boolean) obj).booleanValue();
-                ab2Var.L0 = ((Boolean) obj2).booleanValue();
-                ab2Var.M0 = ((Boolean) obj3).booleanValue();
-                od0 od0Var = ab2Var.e;
-                if (ab2Var.J0) {
+                bb2Var.getClass();
+                bb2Var.J0 = ((Boolean) obj).booleanValue();
+                bb2Var.L0 = ((Boolean) obj2).booleanValue();
+                bb2Var.M0 = ((Boolean) obj3).booleanValue();
+                od0 od0Var = bb2Var.e;
+                if (bb2Var.J0) {
                     f = 16.0f;
                 } else {
                     f = 32.0f;
@@ -91,13 +91,13 @@ public final class mq0 implements y7f {
                     od0Var.y.setDuration(200L);
                     od0Var.y.start();
                 }
-                ((tfe) view).setChecked(ab2Var.J0);
-                ab2Var.C0(false, true);
-                if (!ab2Var.S0) {
-                    tub tubVar = ab2Var.B0;
-                    if (tubVar.forum != ab2Var.J0 || tubVar.forum_tabs != ab2Var.L0 || tubVar.forum_sidebar != ab2Var.M0) {
-                        if (!pe2.T(tubVar) && ab2Var.J0) {
-                            Context parentActivity = ab2Var.getParentActivity();
+                ((pie) view).setChecked(bb2Var.J0);
+                bb2Var.C0(false, true);
+                if (!bb2Var.S0) {
+                    bxb bxbVar = bb2Var.B0;
+                    if (bxbVar.forum != bb2Var.J0 || bxbVar.forum_tabs != bb2Var.L0 || bxbVar.forum_sidebar != bb2Var.M0) {
+                        if (!qe2.T(bxbVar) && bb2Var.J0) {
+                            Context parentActivity = bb2Var.getParentActivity();
                             if (parentActivity == null) {
                                 parentActivity = LaunchActivity.N1;
                             }
@@ -106,29 +106,29 @@ public final class mq0 implements y7f {
                             }
                             if (parentActivity != null) {
                                 ze zeVar = new ze(3, null, parentActivity);
-                                ab2Var.S0 = true;
+                                bb2Var.S0 = true;
                                 zeVar.r(250L);
-                                ab2Var.getMessagesController().R(ab2Var.getParentActivity(), ab2Var.A0, ab2Var, new e92(ab2Var, zeVar, (byte) 1), null);
+                                bb2Var.getMessagesController().R(bb2Var.getParentActivity(), bb2Var.A0, bb2Var, new f92(bb2Var, zeVar, (byte) 1), null);
                                 return;
                             }
                             return;
                         }
-                        tub tubVar2 = ab2Var.B0;
-                        if (tubVar2.forum_tabs != ab2Var.L0) {
+                        bxb bxbVar2 = bb2Var.B0;
+                        if (bxbVar2.forum_tabs != bb2Var.L0) {
                             z = true;
                         } else {
                             z = false;
                         }
-                        if (tubVar2.forum_sidebar == ab2Var.M0) {
+                        if (bxbVar2.forum_sidebar == bb2Var.M0) {
                             z2 = false;
                         }
-                        ab2Var.getMessagesController().v5(ab2Var.A0, ab2Var.J0, ab2Var.L0, ab2Var.M0);
-                        tub tubVar3 = ab2Var.B0;
-                        tubVar3.forum = ab2Var.J0;
-                        tubVar3.forum_tabs = ab2Var.L0;
-                        tubVar3.forum_sidebar = ab2Var.M0;
+                        bb2Var.getMessagesController().t5(bb2Var.A0, bb2Var.J0, bb2Var.L0, bb2Var.M0);
+                        bxb bxbVar3 = bb2Var.B0;
+                        bxbVar3.forum = bb2Var.J0;
+                        bxbVar3.forum_tabs = bb2Var.L0;
+                        bxbVar3.forum_sidebar = bb2Var.M0;
                         if (z || z2) {
-                            ab2Var.D0(z);
+                            bb2Var.D0(z);
                             return;
                         }
                         return;
@@ -138,23 +138,23 @@ public final class mq0 implements y7f {
                 return;
             case 2:
                 final c cVar = (c) this.b;
-                w7f w7fVar2 = (w7f) this.c;
-                gjd gjdVar = (gjd) obj;
+                nbf nbfVar2 = (nbf) this.c;
+                amd amdVar = (amd) obj;
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                w2c w2cVar = (w2c) obj3;
-                if (gjdVar == null) {
+                n5c n5cVar = (n5c) obj3;
+                if (amdVar == null) {
                     c.o("getSecretPhrase: no secret parts: ".concat((tL_error == null || (r1 = tL_error.text) == null) ? "NULL_ERROR" : "NULL_ERROR"));
                     if (tL_error != null && (str = tL_error.text) != null) {
                         str2 = str;
                     }
-                    w7fVar2.a(null, str2);
+                    nbfVar2.a(null, str2);
                     return;
                 }
-                final x95 x95Var = new x95(w7fVar2, (byte) 0);
-                ArrayList<Integer> arrayList = gjdVar.dcs;
+                final y95 y95Var = new y95(nbfVar2, (byte) 0);
+                ArrayList<Integer> arrayList = amdVar.dcs;
                 if (arrayList.size() <= 0) {
                     c.o("getSecretPhrase: no secret parts, zero dcs");
-                    x95Var.a(null, "WALLET_SECRET_PARTS_EMPTY");
+                    y95Var.a(null, "WALLET_SECRET_PARTS_EMPTY");
                     return;
                 }
                 final ze zeVar2 = new ze(3, null, c.E());
@@ -162,29 +162,29 @@ public final class mq0 implements y7f {
                 final long key_generate_temporary_private_key = ConferenceCall.key_generate_temporary_private_key();
                 byte[] key_to_public_key = ConferenceCall.key_to_public_key(key_generate_temporary_private_key);
                 final boolean[] zArr = new boolean[arrayList.size()];
-                final ajd[] ajdVarArr = new ajd[arrayList.size()];
+                final uld[] uldVarArr = new uld[arrayList.size()];
                 final TLRPC.TL_error[] tL_errorArr = new TLRPC.TL_error[arrayList.size()];
                 for (final int i = 0; i < arrayList.size(); i++) {
                     final int intValue = arrayList.get(i).intValue();
                     c.V("getSecretPhrase: requesting " + i + " part from dc" + intValue);
                     ?? tLMethod = new TLMethod();
-                    tLMethod.token = gjdVar.token;
+                    tLMethod.token = amdVar.token;
                     tLMethod.public_key = key_to_public_key;
-                    ConnectionsManager.getInstance(cVar.a).sendRequestTyped(tLMethod, new lc((byte) 0), new w7f() {
+                    ConnectionsManager.getInstance(cVar.a).sendRequestTyped(tLMethod, new lc((byte) 0), new nbf() {
                         @Override
                         public final void a(Object obj4, Object obj5) {
                             c cVar2 = c.this;
                             boolean[] zArr2 = zArr;
                             int i2 = i;
-                            ajd[] ajdVarArr2 = ajdVarArr;
+                            uld[] uldVarArr2 = uldVarArr;
                             TLRPC.TL_error[] tL_errorArr2 = tL_errorArr;
                             int i3 = intValue;
                             long j4 = key_generate_temporary_private_key;
-                            x95 x95Var2 = x95Var;
+                            y95 y95Var2 = y95Var;
                             ze zeVar3 = zeVar2;
                             boolean z3 = true;
                             zArr2[i2] = true;
-                            ajdVarArr2[i2] = (ajd) obj4;
+                            uldVarArr2[i2] = (uld) obj4;
                             tL_errorArr2[i2] = (TLRPC.TL_error) obj5;
                             c.V("getSecretPhrase: received " + i2 + " part from dc" + i3);
                             for (int i4 = 0; i4 < zArr2.length; i4++) {
@@ -196,12 +196,12 @@ public final class mq0 implements y7f {
                                 return;
                             }
                             c.V("getSecretPhrase: received all parts");
-                            p pVar = new p(cVar2, zeVar3, x95Var2, (byte) 19);
-                            for (int i5 = 0; i5 < ajdVarArr2.length; i5++) {
-                                ajd ajdVar = ajdVarArr2[i5];
-                                if (ajdVar == null) {
+                            p pVar = new p(cVar2, zeVar3, y95Var2, (byte) 19);
+                            for (int i5 = 0; i5 < uldVarArr2.length; i5++) {
+                                uld uldVar = uldVarArr2[i5];
+                                if (uldVar == null) {
                                     TLRPC.TL_error tL_error2 = tL_errorArr2[i5];
-                                    StringBuilder m = emb.m(i5, "getSecretPhrase: part ", ": ");
+                                    StringBuilder m = mob.m(i5, "getSecretPhrase: part ", ": ");
                                     String str5 = tL_error2.text;
                                     String str6 = "NULL_ERROR";
                                     if (str5 == null) {
@@ -215,26 +215,26 @@ public final class mq0 implements y7f {
                                     }
                                     pVar.a(null, str6);
                                     return;
-                                } else if (ajdVar.data.length < 33) {
-                                    StringBuilder m2 = emb.m(i5, "getSecretPhrase: part ", " length < 33 (len=");
-                                    m2.append(ajdVarArr2[i5].data.length);
+                                } else if (uldVar.data.length < 33) {
+                                    StringBuilder m2 = mob.m(i5, "getSecretPhrase: part ", " length < 33 (len=");
+                                    m2.append(uldVarArr2[i5].data.length);
                                     m2.append(")");
                                     c.o(m2.toString());
                                     pVar.a(null, "WALLET_PART_" + i5 + "_INVALID");
                                     return;
                                 }
                             }
-                            Utilities.d.b(new kg7(cVar2, ajdVarArr2, j4, pVar, (byte) 8));
+                            Utilities.d.b(new qh7(cVar2, uldVarArr2, j4, pVar, (byte) 8));
                         }
                     }, intValue, 0);
                 }
                 return;
             case 3:
                 c cVar2 = (c) this.b;
-                pqf pqfVar = (pqf) this.c;
-                a2d a2dVar = (a2d) obj;
+                iuf iufVar = (iuf) this.c;
+                u4d u4dVar = (u4d) obj;
                 TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                w2c w2cVar2 = (w2c) obj3;
+                n5c n5cVar2 = (n5c) obj3;
                 if (tL_error2 != null) {
                     String str5 = tL_error2.text;
                     if (str5 == null) {
@@ -245,61 +245,61 @@ public final class mq0 implements y7f {
                     if (str6 != null) {
                         str2 = str6;
                     }
-                    pqfVar.a(str2);
+                    iufVar.a(str2);
                     return;
                 }
-                cVar2.G0(a2dVar);
-                pqfVar.a(null);
+                cVar2.G0(u4dVar);
+                iufVar.a(null);
                 return;
             case 4:
                 c cVar3 = (c) this.b;
-                kqf kqfVar = (kqf) this.c;
-                a2d a2dVar2 = (a2d) obj;
+                duf dufVar = (duf) this.c;
+                u4d u4dVar2 = (u4d) obj;
                 TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
-                w2c w2cVar3 = (w2c) obj3;
+                n5c n5cVar3 = (n5c) obj3;
                 if (tL_error3 != null) {
                     String str7 = tL_error3.text;
                     if (str7 != null) {
                         str2 = str7;
                     }
-                    kqfVar.a(str2);
+                    dufVar.a(str2);
                     return;
                 }
-                cVar3.G0(a2dVar2);
+                cVar3.G0(u4dVar2);
                 cVar3.f0();
-                kqfVar.a(null);
+                dufVar.a(null);
                 return;
             case 5:
-                qd8 qd8Var = (qd8) this.b;
-                ig6 ig6Var = (ig6) this.c;
+                if8 if8Var = (if8) this.b;
+                mg6 mg6Var = (mg6) this.c;
                 Boolean bool2 = (Boolean) obj;
                 Boolean bool3 = (Boolean) obj3;
-                int i2 = qd8Var.R;
+                int i2 = if8Var.R;
                 if (((Boolean) obj2).booleanValue()) {
                     ?? tLMethod2 = new TLMethod();
-                    tLMethod2.call = qd8Var.S;
-                    tLMethod2.participant = gj7.w1(i2).n1(ig6Var.c);
+                    tLMethod2.call = if8Var.S;
+                    tLMethod2.participant = mk7.w1(i2).n1(mg6Var.c);
                     tLMethod2.report_spam = bool2.booleanValue();
                     ConnectionsManager.getInstance(i2).sendRequest(tLMethod2, null);
-                    long j4 = ig6Var.c;
-                    ArrayList arrayList2 = qd8Var.r;
-                    ArrayList arrayList3 = qd8Var.s;
+                    long j4 = mg6Var.c;
+                    ArrayList arrayList2 = if8Var.r;
+                    ArrayList arrayList3 = if8Var.s;
                     int i3 = 0;
                     boolean z3 = false;
                     while (i3 < arrayList2.size()) {
-                        if (((ig6) arrayList2.get(i3)).c == j4) {
-                            ig6 ig6Var2 = (ig6) arrayList2.get(i3);
+                        if (((mg6) arrayList2.get(i3)).c == j4) {
+                            mg6 mg6Var2 = (mg6) arrayList2.get(i3);
                             j2 = j3;
                             int i4 = 0;
                             while (true) {
                                 if (i4 < arrayList3.size()) {
-                                    if (((jg6) arrayList3.get(i4)).f.contains(ig6Var2)) {
-                                        ((jg6) arrayList3.get(i4)).f.remove(ig6Var2);
-                                        if (((jg6) arrayList3.get(i4)).f.isEmpty()) {
+                                    if (((ng6) arrayList3.get(i4)).f.contains(mg6Var2)) {
+                                        ((ng6) arrayList3.get(i4)).f.remove(mg6Var2);
+                                        if (((ng6) arrayList3.get(i4)).f.isEmpty()) {
                                             arrayList3.remove(i4);
                                             z3 = true;
                                         } else {
-                                            qd8Var.l();
+                                            if8Var.l();
                                         }
                                     } else {
                                         i4++;
@@ -307,7 +307,7 @@ public final class mq0 implements y7f {
                                 }
                             }
                             arrayList2.remove(i3);
-                            qd8Var.e.O(true);
+                            if8Var.e.O(true);
                             i3--;
                         } else {
                             j2 = j3;
@@ -318,68 +318,68 @@ public final class mq0 implements y7f {
                     j = j3;
                     if (z3) {
                         ConnectionsManager.getInstance(i2).getCurrentTime();
-                        Collections.sort(arrayList3, new a23(qd8Var));
-                        qd8Var.n.O(true);
-                        qd8Var.s();
+                        Collections.sort(arrayList3, new wf6(if8Var, (byte) 0));
+                        if8Var.n.O(true);
+                        if8Var.s();
                     }
                 } else {
                     j = 0;
-                    r7e r7eVar = new r7e();
-                    r7eVar.call = qd8Var.S;
-                    r7eVar.messages.add(Integer.valueOf(ig6Var.a));
-                    ConnectionsManager.getInstance(i2).sendRequest(r7eVar, null);
-                    qd8Var.b(ig6Var.a);
+                    oae oaeVar = new oae();
+                    oaeVar.call = if8Var.S;
+                    oaeVar.messages.add(Integer.valueOf(mg6Var.a));
+                    ConnectionsManager.getInstance(i2).sendRequest(oaeVar, null);
+                    if8Var.b(mg6Var.a);
                 }
                 if (bool3.booleanValue()) {
-                    if (qd8Var.Q >= j) {
-                        gj7.w1(i2).u(qd8Var.Q);
+                    if (if8Var.Q >= j) {
+                        mk7.w1(i2).u(if8Var.Q);
                         return;
                     } else {
-                        gj7.w1(i2).d0(-qd8Var.Q, gj7.w1(i2).n1(ig6Var.c), true, null);
+                        mk7.w1(i2).d0(-if8Var.Q, mk7.w1(i2).n1(mg6Var.c), true, null);
                         return;
                     }
                 }
                 return;
             default:
-                njb njbVar = (njb) this.b;
-                md1 md1Var = (md1) this.c;
+                ilb ilbVar = (ilb) this.b;
+                nd1 nd1Var = (nd1) this.c;
                 File file = (File) obj;
                 String str8 = (String) obj2;
                 Long l = (Long) obj3;
-                xjb xjbVar = njbVar.V1;
-                mjb mjbVar = xjbVar.b1;
-                if (mjbVar != null) {
-                    mjbVar.S = false;
-                    mjbVar.b();
-                    mjb mjbVar2 = xjbVar.b1;
-                    mjbVar2.m(0L);
-                    qne qneVar = mjbVar2.J;
-                    if (qneVar != null) {
-                        qneVar.setProgress(0L);
+                rlb rlbVar = ilbVar.V1;
+                hlb hlbVar = rlbVar.b1;
+                if (hlbVar != null) {
+                    hlbVar.S = false;
+                    hlbVar.b();
+                    hlb hlbVar2 = rlbVar.b1;
+                    hlbVar2.m(0L);
+                    rqe rqeVar = hlbVar2.J;
+                    if (rqeVar != null) {
+                        rqeVar.setProgress(0L);
                     }
                 }
-                kgb kgbVar = xjbVar.O1;
-                if (kgbVar != null) {
-                    kgbVar.o0 = file;
-                    kgbVar.p0 = str8;
-                    kgbVar.q0 = l.longValue();
-                    kgb kgbVar2 = xjbVar.O1;
-                    kgbVar2.s0 = 0.0f;
-                    kgbVar2.t0 = 1.0f;
-                    kgbVar2.r0 = 0L;
-                    kgbVar2.u0 = 1.0f;
-                    xjbVar.t();
-                    if (xjbVar.b1 != null && (bjbVar = xjbVar.z1) != null) {
-                        by9 d0 = bjbVar.d0(xjbVar.O1.p0, true);
-                        njbVar.setHasRoundVideo(true);
-                        xjbVar.b1.s(xjbVar.O1, d0, true);
-                        nm.r(md1Var.h);
-                        md1Var.a.destroy(true, null);
+                fib fibVar = rlbVar.O1;
+                if (fibVar != null) {
+                    fibVar.o0 = file;
+                    fibVar.p0 = str8;
+                    fibVar.q0 = l.longValue();
+                    fib fibVar2 = rlbVar.O1;
+                    fibVar2.s0 = 0.0f;
+                    fibVar2.t0 = 1.0f;
+                    fibVar2.r0 = 0L;
+                    fibVar2.u0 = 1.0f;
+                    rlbVar.t();
+                    if (rlbVar.b1 != null && (wkbVar = rlbVar.z1) != null) {
+                        uz9 d0 = wkbVar.d0(rlbVar.O1.p0, true);
+                        ilbVar.setHasRoundVideo(true);
+                        rlbVar.b1.s(rlbVar.O1, d0, true);
+                        nm.r(nd1Var.h);
+                        nd1Var.a.destroy(true, null);
                         d0.setDraw(false);
-                        md1Var.post(new or9(md1Var, d0, (byte) 10));
+                        nd1Var.post(new po9(nd1Var, d0, (byte) 15));
                         return;
                     }
-                    md1Var.a(false);
+                    nd1Var.a(false);
                     return;
                 }
                 return;

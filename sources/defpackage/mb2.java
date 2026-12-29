@@ -1,146 +1,55 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-public final class mb2 extends kf9 {
-    public static final int m3 = 0;
-    public final vc i3;
-    public boolean j3;
-    public final Paint k3;
-    public final nb2 l3;
+import android.widget.ScrollView;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class mb2 implements qg9 {
+    public final nb2 a;
 
-    public mb2(nb2 nb2Var, Context context) {
-        super(context, null);
-        this.l3 = nb2Var;
-        this.j3 = false;
-        this.k3 = new Paint(1);
-        vc vcVar = new vc(this, (byte) 3);
-        this.i3 = vcVar;
-        setAdapter(vcVar);
-        setLayoutManager(new tb6());
-        setOnItemClickListener(new lb2(this));
-        new m16(new t30(this, (byte) 4)).h(this);
+    public mb2(nb2 nb2Var) {
+        this.a = nb2Var;
     }
 
-    public final void I1(g1d g1dVar, boolean z, boolean z2) {
-        g1d g1dVar2;
-        int min;
-        nb2 nb2Var = this.l3;
-        ArrayList arrayList = nb2Var.R;
-        int i = 0;
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            if (arrayList.get(i2) == g1dVar) {
-                int i3 = i2 + 1;
-                if (i2 >= 0 && i2 < arrayList.size() && (g1dVar2 = (g1d) arrayList.get(i2)) != null) {
-                    int i4 = -1;
-                    if (g1dVar2.active != z) {
-                        g1dVar2.active = z;
-                        if (z) {
-                            int i5 = 0;
-                            while (true) {
-                                if (i5 < arrayList.size()) {
-                                    if (!((g1d) arrayList.get(i5)).active) {
-                                        break;
-                                    }
-                                    i5++;
-                                } else {
-                                    i5 = -1;
-                                    break;
-                                }
-                            }
-                            if (i5 >= 0) {
-                                min = Math.max(0, i5 - 1);
-                                i4 = min + 1;
-                            }
-                        } else {
-                            int i6 = -1;
-                            for (int i7 = 0; i7 < arrayList.size(); i7++) {
-                                if (((g1d) arrayList.get(i7)).active) {
-                                    i6 = i7;
-                                }
-                            }
-                            if (i6 >= 0) {
-                                min = Math.min(arrayList.size() - 1, i6 + 1);
-                                i4 = min + 1;
-                            }
-                        }
-                    }
-                    int i8 = 0;
-                    while (true) {
-                        if (i8 >= getChildCount()) {
-                            break;
-                        }
-                        View childAt = getChildAt(i8);
-                        if (RecyclerView.U(childAt) == i3) {
-                            if (z2) {
-                                nm.E3(childAt);
-                            }
-                            if (childAt instanceof ig1) {
-                                ig1 ig1Var = (ig1) childAt;
-                                ig1Var.setLoading(nb2Var.T.contains(g1dVar2.username));
-                                g1d g1dVar3 = ig1Var.w;
-                                if (g1dVar3 != null) {
-                                    ig1Var.a(g1dVar3, ig1Var.x, true, ig1Var.y);
-                                }
-                            }
-                        } else {
-                            i8++;
-                        }
-                    }
-                    if (i4 >= 0 && i3 != i4) {
-                        int i9 = i4 - 1;
-                        vc vcVar = this.i3;
-                        ArrayList arrayList2 = ((mb2) vcVar.d).l3.R;
-                        if (i2 < arrayList2.size() && i9 < arrayList2.size()) {
-                            arrayList2.add(i9, (g1d) arrayList2.remove(i2));
-                            vcVar.j(i3, i4);
-                            while (i < arrayList2.size()) {
-                                i++;
-                                vcVar.g(i);
-                            }
-                            return;
-                        }
-                        return;
-                    }
-                    return;
+    @Override
+    public final void f(int i, View view) {
+        a4d a4dVar;
+        int i2;
+        int i3;
+        int i4;
+        nb2 nb2Var = this.a;
+        ob2 ob2Var = nb2Var.l3;
+        if ((view instanceof jg1) && (a4dVar = ((jg1) view).w) != null) {
+            if (a4dVar.editable) {
+                if (ob2Var.fragmentView instanceof ScrollView) {
+                    ob2Var.a.smoothScrollTo(0, ob2Var.H.getTop() - nm.M(128.0f));
                 }
+                ob2Var.b.requestFocus();
+                nm.J3(ob2Var.b);
                 return;
             }
-        }
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        int U;
-        int size = this.l3.R.size();
-        int i = Integer.MAX_VALUE;
-        int i2 = Integer.MIN_VALUE;
-        for (int i3 = 0; i3 < getChildCount(); i3++) {
-            View childAt = getChildAt(i3);
-            if (childAt != null && (U = RecyclerView.U(childAt)) >= 1 && U <= size) {
-                i = Math.min(childAt.getTop(), i);
-                i2 = Math.max(childAt.getBottom(), i2);
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ob2Var.getResourceProvider(), nb2Var.getContext());
+            if (a4dVar.active) {
+                i2 = 2131743079;
+            } else {
+                i2 = 2131743086;
             }
+            String M0 = fj6.M0(i2, null);
+            ze zeVar = alertDialog$Builder.a;
+            zeVar.V = M0;
+            if (a4dVar.active) {
+                i3 = 2131743078;
+            } else {
+                i3 = 2131743085;
+            }
+            zeVar.X = fj6.M0(i3, null);
+            if (a4dVar.active) {
+                i4 = 2131748967;
+            } else {
+                i4 = 2131744876;
+            }
+            alertDialog$Builder.j(fj6.M0(i4, null), new ag(this, a4dVar, view, (byte) 27));
+            alertDialog$Builder.g(fj6.M0(2131752532, null), new ay1((byte) 12));
+            alertDialog$Builder.o();
         }
-        if (i < i2) {
-            int u0 = aje.u0(aje.X5, this.r2);
-            Paint paint = this.k3;
-            paint.setColor(u0);
-            canvas2 = canvas;
-            canvas2.drawRect(0.0f, i, getWidth(), i2, paint);
-        } else {
-            canvas2 = canvas;
-        }
-        super.dispatchDraw(canvas2);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, -2137483649);
     }
 }

@@ -1,133 +1,90 @@
 package defpackage;
-public final class zu8 implements Runnable {
-    public final byte a;
-    public final av8 b;
 
-    public zu8(av8 av8Var, byte b) {
-        this.a = b;
-        this.b = av8Var;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewConfiguration;
+import java.lang.reflect.Field;
+public final class zu8 extends ajf {
+    public long A0;
+    public boolean B0;
+    public final yu8 C0;
+    public final dv8 D0;
+
+    public zu8(dv8 dv8Var, Context context) {
+        super(context);
+        this.D0 = dv8Var;
+        try {
+            Field declaredField = ajf.class.getDeclaredField("r");
+            declaredField.setAccessible(true);
+            yu8 yu8Var = new yu8(this, getContext());
+            this.C0 = yu8Var;
+            declaredField.set(this, yu8Var);
+        } catch (Exception e) {
+            ug4.g(e, true);
+        }
+    }
+
+    public final boolean A(MotionEvent motionEvent) {
+        yu8 yu8Var;
+        if (motionEvent.getAction() == 0) {
+            this.A0 = System.currentTimeMillis();
+            return true;
+        }
+        if (motionEvent.getAction() == 1) {
+            if (System.currentTimeMillis() - this.A0 <= ViewConfiguration.getTapTimeout() && (yu8Var = this.C0) != null && yu8Var.isFinished()) {
+                this.B0 = true;
+                int i = (motionEvent.getX() > (getWidth() * 0.45f) ? 1 : (motionEvent.getX() == (getWidth() * 0.45f) ? 0 : -1));
+                dv8 dv8Var = this.D0;
+                int i2 = dv8Var.z1;
+                if (i > 0) {
+                    if (i2 + 1 < dv8Var.m1.size()) {
+                        x(dv8Var.z1 + 1, true);
+                    }
+                } else {
+                    int i3 = i2 - 1;
+                    if (i3 >= 0) {
+                        x(i3, true);
+                    }
+                }
+                this.B0 = false;
+                return false;
+            }
+        } else if (motionEvent.getAction() == 3) {
+            this.A0 = -1L;
+        }
+        return false;
     }
 
     @Override
-    public final void run() {
-        boolean z;
-        byte b = this.a;
-        boolean z2 = true;
-        av8 av8Var = this.b;
-        switch (b) {
-            case 0:
-                av8Var.r();
-                return;
-            case 1:
-                av8Var.m(0L);
-                return;
-            case 2:
-                zu8 zu8Var = av8Var.O;
-                ccf ccfVar = av8Var.e;
-                if (ccfVar != null && av8Var.J != null) {
-                    long S = ccfVar.S();
-                    if (av8Var.getDuration() > 1) {
-                        float duration = ((float) S) / ((float) av8Var.getDuration());
-                        if (!av8Var.J.s1) {
-                            kgb kgbVar = av8Var.d;
-                            if ((duration < kgbVar.Z || duration > kgbVar.a0) && System.currentTimeMillis() - av8Var.N > 500) {
-                                av8Var.N = System.currentTimeMillis();
-                                ccf ccfVar2 = av8Var.e;
-                                S = av8Var.d.Z * ((float) av8Var.getDuration());
-                                ccfVar2.p0(S, false);
-                                av8Var.w(true);
-                                av8Var.y(true);
-                                av8Var.J.setProgress(av8Var.e.S());
-                            }
-                        }
-                        if (S < av8Var.M) {
-                            z = true;
-                        } else {
-                            z = false;
-                        }
-                        av8Var.w(z);
-                        if (S >= av8Var.M) {
-                            z2 = false;
-                        }
-                        av8Var.y(z2);
-                        av8Var.J.setProgress(av8Var.e.S());
-                    } else {
-                        av8Var.J.setProgress(av8Var.e.S());
-                    }
-                    if (av8Var.e.c0()) {
-                        nm.r(zu8Var);
-                        nm.i3(zu8Var, 1000.0f / nm.r);
-                    }
-                    av8Var.M = S;
-                    return;
-                }
-                return;
-            case 3:
-                zu8 zu8Var2 = av8Var.P;
-                if (av8Var.H != null && av8Var.e == null && av8Var.y == null && av8Var.J != null && !av8Var.i()) {
-                    long S2 = av8Var.H.S();
-                    kgb kgbVar2 = av8Var.d;
-                    if (kgbVar2 != null) {
-                        float f = (float) S2;
-                        float f2 = kgbVar2.E;
-                        float f3 = (float) kgbVar2.C;
-                        if ((f < f2 * f3 || f > kgbVar2.F * f3) && System.currentTimeMillis() - av8Var.N > 500) {
-                            av8Var.N = System.currentTimeMillis();
-                            ccf ccfVar3 = av8Var.H;
-                            kgb kgbVar3 = av8Var.d;
-                            S2 = kgbVar3.E * ((float) kgbVar3.C);
-                            ccfVar3.p0(S2, false);
-                        }
-                    }
-                    av8Var.J.setProgress(S2);
-                    if (av8Var.H.c0()) {
-                        nm.r(zu8Var2);
-                        nm.i3(zu8Var2, 1000.0f / nm.r);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 4:
-                zu8 zu8Var3 = av8Var.Q;
-                if (av8Var.y != null && av8Var.e == null && !av8Var.i() && av8Var.J != null) {
-                    long S3 = av8Var.y.S();
-                    kgb kgbVar4 = av8Var.d;
-                    if (kgbVar4 != null) {
-                        float f4 = (float) S3;
-                        float f5 = kgbVar4.s0;
-                        float f6 = (float) kgbVar4.q0;
-                        if ((f4 < f5 * f6 || f4 > kgbVar4.t0 * f6) && System.currentTimeMillis() - av8Var.N > 500) {
-                            av8Var.N = System.currentTimeMillis();
-                            ccf ccfVar4 = av8Var.y;
-                            kgb kgbVar5 = av8Var.d;
-                            S3 = kgbVar5.s0 * ((float) kgbVar5.q0);
-                            ccfVar4.p0(S3, false);
-                            av8Var.w(true);
-                        }
-                    }
-                    av8Var.J.setProgress(S3);
-                    if (av8Var.y.c0()) {
-                        nm.r(zu8Var3);
-                        nm.i3(zu8Var3, 1000.0f / nm.r);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                z9f z9fVar = av8Var.n;
-                if (z9fVar != null) {
-                    lk4 lk4Var = z9fVar.b;
-                    if (lk4Var != null) {
-                        lk4Var.postRunnable(new jk4(lk4Var, (byte) 0));
-                    }
-                    z9fVar.a = null;
-                    av8Var.removeView(av8Var.n);
-                    av8Var.n = null;
-                    return;
-                }
-                return;
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        try {
+            A(motionEvent);
+            return super.onInterceptTouchEvent(motionEvent);
+        } catch (Exception unused) {
+            return false;
         }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int M = nm.M(100.0f);
+        if (getChildCount() > 0) {
+            getChildAt(0).measure(i, 0);
+            M = getChildAt(0).getMeasuredHeight();
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(M + this.D0.E1, 1073741824));
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!this.D0.u1) {
+            boolean A = A(motionEvent);
+            if (!super.onTouchEvent(motionEvent) && !A) {
+                return false;
+            }
+            return true;
+        }
+        return false;
     }
 }

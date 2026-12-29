@@ -1,5 +1,23 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-public abstract class i9c extends TLObject {
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class i9c extends h9c {
+    public String shortcut;
+
+    @Override
+    public final String getName() {
+        return "inputQuickReplyShortcut";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.shortcut = inputSerializedData.readString(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(609840449);
+        outputSerializedData.writeString(this.shortcut);
+    }
 }

@@ -1,22 +1,30 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public abstract class f5d extends TLObject {
-    public ArrayList<qzc> users = new ArrayList<>();
+public class f5d extends d5d {
+    @Override
+    public final String getName() {
+        return "webPageEmpty";
+    }
 
-    public static f5d a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject f5dVar;
-        if (i != -1040948989) {
-            if (i != 1822232318) {
-                f5dVar = null;
-            } else {
-                f5dVar = new g5d();
-            }
-        } else {
-            f5dVar = new f5d();
+    @Override
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.id = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.url = inputSerializedData.readString(z);
         }
-        return (f5d) TLObject.TLdeserialize("aicompose.Tones", f5dVar, inputSerializedData, i, z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(555358088);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeInt64(this.id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.url);
+        }
     }
 }

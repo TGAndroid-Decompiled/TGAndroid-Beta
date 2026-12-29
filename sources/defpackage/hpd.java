@@ -2,33 +2,25 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class hpd extends TLMethod {
-    private int flags;
-    public b9c manager_id;
-    public String name;
-    public String username;
-    public boolean via_deeplink;
+    public boolean silent;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return qzc.TLdeserialize(inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override
     public final String getName() {
-        return "bots.createBot";
+        return "account.setContactSignUpNotification";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-441352405);
-        int flag = TLObject.setFlag(this.flags, 1, this.via_deeplink);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeString(this.name);
-        outputSerializedData.writeString(this.username);
-        this.manager_id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-806076575);
+        outputSerializedData.writeBool(this.silent);
     }
 }

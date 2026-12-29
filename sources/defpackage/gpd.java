@@ -6,26 +6,21 @@ import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class gpd extends TLMethod {
-    public boolean additional;
-    private int flags;
-    public String username;
+    public int authorization_ttl_days;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override
     public final String getName() {
-        return "bots.checkUsername";
+        return "account.setAuthorizationTTL";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-475247519);
-        int flag = TLObject.setFlag(this.flags, 1, this.additional);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeString(this.username);
+        outputSerializedData.writeInt32(-1081501024);
+        outputSerializedData.writeInt32(this.authorization_ttl_days);
     }
 }

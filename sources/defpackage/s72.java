@@ -1,38 +1,29 @@
 package defpackage;
-
-import org.telegram.tgnet.TLRPC;
-public final class s72 implements y52, re, vl7 {
+public final class s72 implements Runnable {
     public final byte a;
-    public final d8f b;
+    public final p82 b;
+    public final int c;
 
-    public s72(d8f d8fVar, byte b) {
+    public s72(p82 p82Var, int i, byte b) {
         this.a = b;
-        this.b = d8fVar;
+        this.b = p82Var;
+        this.c = i;
     }
 
     @Override
-    public final void a(String str) {
-        this.b.a(str);
-    }
-
-    @Override
-    public final void c(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
-        this.b.a(new sp8(messageMedia));
-    }
-
-    @Override
-    public final void u(ze zeVar, int i) {
+    public final void run() {
         byte b = this.a;
-        d8f d8fVar = this.b;
+        int i = this.c;
+        p82 p82Var = this.b;
         switch (b) {
+            case 0:
+                p82Var.w0(i, null);
+                return;
             case 1:
-                if (d8fVar != null) {
-                    d8fVar.a(Boolean.FALSE);
-                    return;
-                }
+                p82Var.s0(i);
                 return;
             default:
-                d8fVar.a(zeVar.h(i, true, true));
+                p82Var.w0(i, null);
                 return;
         }
     }

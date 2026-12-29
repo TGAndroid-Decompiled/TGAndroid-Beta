@@ -1,58 +1,31 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class d1b extends AnimatorListenerAdapter {
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class d1b implements RequestDelegate {
     public final byte a;
-    public final dc8 b;
-    public final c3b c;
+    public final v4b b;
+    public final TwoStepVerificationActivity c;
+    public final boolean d;
 
-    public d1b(c3b c3bVar, int i, dc8 dc8Var) {
-        this.c = c3bVar;
-        this.a = i;
-        this.b = dc8Var;
+    public d1b(v4b v4bVar, TwoStepVerificationActivity twoStepVerificationActivity, boolean z, byte b) {
+        this.a = b;
+        this.b = v4bVar;
+        this.c = twoStepVerificationActivity;
+        this.d = z;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        int i;
-        int i2;
-        int i3;
-        c3b c3bVar = this.c;
-        c3bVar.O1();
-        l1b l1bVar = c3bVar.a2;
-        int i4 = 8;
-        byte b = this.a;
-        if (b == 0) {
-            i = 0;
-        } else {
-            i = 8;
-        }
-        l1bVar.setVisibility(i);
-        l1b l1bVar2 = c3bVar.p2;
-        if (b == 1) {
-            i2 = 0;
-        } else {
-            i2 = 8;
-        }
-        l1bVar2.setVisibility(i2);
-        l1b l1bVar3 = c3bVar.y2;
-        if (b == 2) {
-            i3 = 0;
-        } else {
-            i3 = 8;
-        }
-        l1bVar3.setVisibility(i3);
-        l1b l1bVar4 = c3bVar.A2;
-        if (b == 3) {
-            i4 = 0;
-        }
-        l1bVar4.setVisibility(i4);
-        c3bVar.F2();
-        c3bVar.d3 = null;
-        dc8 dc8Var = this.b;
-        if (dc8Var != null) {
-            dc8Var.run();
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        switch (this.a) {
+            case 0:
+                nm.h3(new k1b(this.b, tL_error, this.c, tLObject, this.d));
+                return;
+            default:
+                nm.h3(new k1b(this.b, tLObject, this.c, this.d, tL_error));
+                return;
         }
     }
 }

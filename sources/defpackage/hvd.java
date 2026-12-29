@@ -2,26 +2,25 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class hvd extends TLMethod {
-    public String lang_code;
-    public String lang_pack;
+    public m5c chatlist;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return nac.a(inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override
     public final String getName() {
-        return "langpack.getLangPack";
+        return "chatlists.hideChatlistUpdates";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-219008246);
-        outputSerializedData.writeString(this.lang_pack);
-        outputSerializedData.writeString(this.lang_code);
+        outputSerializedData.writeInt32(1726252795);
+        this.chatlist.serializeToStream(outputSerializedData);
     }
 }

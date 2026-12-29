@@ -1,50 +1,50 @@
 package defpackage;
-public final class ykg implements ssg {
-    public static final ykg b = new ykg((byte) 0);
-    public final byte a;
+public final class ykg extends elg {
+    public final transient int c;
+    public final transient int d;
+    public final elg e;
 
-    public ykg(byte b2) {
-        this.a = b2;
+    public ykg(elg elgVar, int i, int i2) {
+        this.e = elgVar;
+        this.c = i;
+        this.d = i2;
     }
 
     @Override
-    public final boolean zza(Class cls) {
-        switch (this.a) {
-            case 0:
-                return blg.class.isAssignableFrom(cls);
-            default:
-                return false;
-        }
+    public final int g() {
+        return this.e.h() + this.c + this.d;
     }
 
     @Override
-    public final jwg zzb(Class cls) {
-        String str;
-        String str2;
-        switch (this.a) {
-            case 0:
-                if (!blg.class.isAssignableFrom(cls)) {
-                    String name = cls.getName();
-                    if (name.length() != 0) {
-                        str2 = "Unsupported message type: ".concat(name);
-                    } else {
-                        str2 = new String("Unsupported message type: ");
-                    }
-                    throw new IllegalArgumentException(str2);
-                }
-                try {
-                    return (jwg) blg.d(cls.asSubclass(blg.class)).a(3);
-                } catch (Exception e) {
-                    String name2 = cls.getName();
-                    if (name2.length() != 0) {
-                        str = "Unable to get message info for ".concat(name2);
-                    } else {
-                        str = new String("Unable to get message info for ");
-                    }
-                    throw new RuntimeException(str, e);
-                }
-            default:
-                throw new IllegalStateException("This should never be called.");
-        }
+    public final Object get(int i) {
+        l7i.a(i, this.d);
+        return this.e.get(i + this.c);
+    }
+
+    @Override
+    public final int h() {
+        return this.e.h() + this.c;
+    }
+
+    @Override
+    public final boolean l() {
+        return true;
+    }
+
+    @Override
+    public final Object[] m() {
+        return this.e.m();
+    }
+
+    @Override
+    public final elg subList(int i, int i2) {
+        l7i.c(i, i2, this.d);
+        int i3 = this.c;
+        return this.e.subList(i + i3, i2 + i3);
+    }
+
+    @Override
+    public final int size() {
+        return this.d;
     }
 }

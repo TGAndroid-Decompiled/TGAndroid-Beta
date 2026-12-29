@@ -24,35 +24,35 @@ public final class ty0 implements ValueAnimator.AnimatorUpdateListener {
                 ((dz0) obj).t0(i2, intValue, intValue);
                 return;
             case 1:
-                zx3 zx3Var = (zx3) obj;
+                ay3 ay3Var = (ay3) obj;
                 float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zx3Var.d.setTranslationY(floatValue);
+                ay3Var.d.setTranslationY(floatValue);
                 float f = 1.0f - (floatValue / i2);
-                zx3Var.b0 = f;
-                if (i2 > 0 && ((i = zx3Var.O) == 2 || i == 3)) {
-                    zx3Var.d.setAlpha(f);
+                ay3Var.b0 = f;
+                if (i2 > 0 && ((i = ay3Var.O) == 2 || i == 3)) {
+                    ay3Var.d.setAlpha(f);
                 }
-                zx3Var.c();
+                ay3Var.c();
                 return;
             case 2:
-                pe9 pe9Var = (pe9) ((y42) obj).d;
-                pe9Var.b.put(i2, (Float) valueAnimator.getAnimatedValue());
-                pe9Var.d = true;
-                pe9Var.a.invalidate();
+                hg9 hg9Var = (hg9) ((z42) obj).d;
+                hg9Var.b.put(i2, (Float) valueAnimator.getAnimatedValue());
+                hg9Var.d = true;
+                hg9Var.a.invalidate();
                 return;
             case 3:
-                pxa pxaVar = (pxa) obj;
+                kza kzaVar = (kza) obj;
                 float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                pxaVar.n = floatValue2;
-                pxaVar.setAlpha((int) ((1.0f - floatValue2) * i2));
-                pxaVar.p = true;
-                pxaVar.invalidateSelf();
+                kzaVar.n = floatValue2;
+                kzaVar.setAlpha((int) ((1.0f - floatValue2) * i2));
+                kzaVar.p = true;
+                kzaVar.invalidateSelf();
                 return;
             default:
-                od2 od2Var = (od2) obj;
+                pd2 pd2Var = (pd2) obj;
                 float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (od2Var.getMessageObject() != null && od2Var.getMessageObject().j1() == i2) {
-                    od2Var.setSelectedBackgroundProgress(floatValue3);
+                if (pd2Var.getMessageObject() != null && pd2Var.getMessageObject().j1() == i2) {
+                    pd2Var.setSelectedBackgroundProgress(floatValue3);
                     return;
                 }
                 return;

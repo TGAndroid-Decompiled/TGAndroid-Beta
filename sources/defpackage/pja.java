@@ -1,57 +1,36 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.Toast;
-public final class pja implements View.OnClickListener {
-    public final byte a;
-    public final zja b;
+import java.io.FileInputStream;
+import java.io.IOException;
+public final class pja implements sia {
+    public final zja a;
 
-    public pja(zja zjaVar, byte b) {
-        this.a = b;
-        this.b = zjaVar;
+    public pja(zja zjaVar) {
+        zjaVar.getClass();
+        this.a = zjaVar;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        zja zjaVar = this.b;
-        switch (b) {
-            case 0:
-                e21.u(zjaVar.getParentActivity(), (String) zjaVar.getMessagesController().r4.E2.g);
-                zjaVar.getMessagesController().C4(0L, "PREMIUM_GRACE");
-                return;
-            case 1:
-                zjaVar.getClass();
-                zjaVar.presentFragment(new v8(3));
-                return;
-            case 2:
-                zjaVar.getMessagesController().C4(0L, "VALIDATE_PHONE_NUMBER");
-                return;
-            case 3:
-                zjaVar.getClass();
-                zjaVar.presentFragment(new q2f(8, null));
-                return;
-            case 4:
-                zjaVar.getMessagesController().C4(0L, "VALIDATE_PASSWORD");
-                return;
-            case 5:
-                zjaVar.l0();
-                return;
-            default:
-                int i = zjaVar.U + 1;
-                zjaVar.U = i;
-                if (i < 2) {
-                    boolean z = y21.a;
-                    try {
-                        Toast.makeText(zjaVar.getParentActivity(), ki6.M0(2131751548, null), 0).show();
-                        return;
-                    } catch (Exception e) {
-                        tg4.g(e, true);
-                        return;
-                    }
-                }
-                zjaVar.presentFragment(new q4f());
-                return;
+    public final Object f() {
+        return new oja(this.a.a(null), null, null);
+    }
+
+    @Override
+    public final void h(Object obj, i7f i7fVar) {
+        byte[] bytes = n36.d.b(oja.Companion.serializer(), (oja) obj).getBytes(am1.a);
+        bytes.getClass();
+        i7fVar.a.write(bytes);
+    }
+
+    @Override
+    public final Object n0(FileInputStream fileInputStream) {
+        try {
+            n36 n36Var = n36.d;
+            String str = new String(hxg.b(fileInputStream), am1.a);
+            fm5 fm5Var = n36Var.b;
+            return (oja) n36Var.a(oja.Companion.serializer(), str);
+        } catch (Exception e) {
+            throw new IOException("Cannot parse session data", e);
         }
     }
 }

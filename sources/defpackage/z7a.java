@@ -1,34 +1,52 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
-public final class z7a implements re, oe9 {
-    public final v9a a;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import org.telegram.ui.SecretMediaViewer;
+public final class z7a extends AnimatorListenerAdapter {
+    public final byte a;
+    public final SecretMediaViewer b;
 
-    public z7a(v9a v9aVar) {
-        this.a = v9aVar;
+    public z7a(SecretMediaViewer secretMediaViewer, byte b) {
+        this.a = b;
+        this.b = secretMediaViewer;
     }
 
     @Override
-    public final void c() {
-        this.a.k();
-    }
-
-    @Override
-    public final void u(ze zeVar, int i) {
-        v9a v9aVar = this.a;
-        int i2 = v9aVar.c0;
-        ConnectionsManager.getInstance(i2).sendRequest(new TLMethod<>(), null);
-        sy6 e0 = sy6.e0(i2);
-        ArrayList[] arrayListArr = e0.I0;
-        ArrayList arrayList = arrayListArr[0];
-        if (arrayList != null) {
-            arrayList.clear();
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        SecretMediaViewer secretMediaViewer = this.b;
+        switch (b) {
+            case 0:
+                Runnable runnable = secretMediaViewer.q0;
+                if (runnable != null) {
+                    runnable.run();
+                    secretMediaViewer.q0 = null;
+                    return;
+                }
+                return;
+            case 1:
+                AnimatorSet animatorSet = secretMediaViewer.K;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    secretMediaViewer.J.setVisibility(8);
+                    secretMediaViewer.K = null;
+                    secretMediaViewer.c0.scrollTo(0, 0);
+                    return;
+                }
+                return;
+            case 2:
+                Runnable runnable2 = secretMediaViewer.q0;
+                if (runnable2 != null) {
+                    runnable2.run();
+                    secretMediaViewer.q0 = null;
+                    return;
+                }
+                return;
+            default:
+                secretMediaViewer.M0 = null;
+                secretMediaViewer.e.invalidate();
+                return;
         }
-        e0.H0[0] = 0;
-        e0.getMessagesStorage().a.b(new fy6(e0, (byte) 8));
-        ArrayList arrayList2 = arrayListArr[0];
-        v9aVar.A(false, true, true);
     }
 }

@@ -1,45 +1,19 @@
 package defpackage;
 
-import java.io.IOException;
-import java.io.InterruptedIOException;
-import java.net.SocketTimeoutException;
-public class yo5 extends k93 {
-    public final byte b;
+import java.util.Map;
+public abstract class yo5 {
+    public final String a;
+    public final int b;
+    public final Map c;
+    public int d = -1;
 
-    public yo5(java.io.IOException r2, int r3, int r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yo5.<init>(java.io.IOException, int, int):void");
+    public yo5(int i, String str, Map map) {
+        this.a = str;
+        this.b = i;
+        this.c = map;
     }
 
-    public static yo5 a(IOException iOException, int i) {
-        int i2;
-        String message = iOException.getMessage();
-        if (iOException instanceof SocketTimeoutException) {
-            i2 = 2002;
-        } else if (iOException instanceof InterruptedIOException) {
-            i2 = 1004;
-        } else if (message != null && iqg.c(message).matches("cleartext.*not permitted.*")) {
-            i2 = 2007;
-        } else {
-            i2 = 2001;
-        }
-        if (i2 == 2007) {
-            return new yo5("Cleartext HTTP traffic not permitted. See https://developer.android.com/guide/topics/media/issues/cleartext-not-permitted", iOException, 2007);
-        }
-        return new yo5(iOException, i2, i);
-    }
-
-    public yo5(String str, int i) {
-        super(str, i == 2000 ? 2001 : i);
-        this.b = (byte) 1;
-    }
-
-    public yo5() {
-        super(2008);
-        this.b = (byte) 1;
-    }
-
-    public yo5(String str, IOException iOException, int i) {
-        super(str, iOException, i == 2000 ? 2001 : i);
-        this.b = (byte) 1;
+    public Map a() {
+        return this.c;
     }
 }

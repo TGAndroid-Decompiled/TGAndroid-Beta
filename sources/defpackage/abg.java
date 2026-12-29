@@ -1,28 +1,24 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class abg extends a9g {
-    public final transient Object[] r;
-    public final transient boolean s;
-    public final transient int w;
+import android.graphics.PointF;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class abg extends c4 {
+    public static final Parcelable.Creator<abg> CREATOR = new img((byte) 4);
+    public final PointF[] a;
+    public final int b;
 
-    public abg(int i, int i2, Object[] objArr) {
-        super((byte) 2);
-        this.r = objArr;
-        this.s = i;
-        this.w = i2;
+    public abg(PointF[] pointFArr, int i) {
+        this.a = pointFArr;
+        this.b = i;
     }
 
     @Override
-    public final Object get(int i) {
-        v9i.a(i, this.w);
-        Object obj = this.r[(i << 1) + (this.s ? 1 : 0)];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override
-    public final int size() {
-        return this.w;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = n0i.r(parcel, 20293);
+        n0i.o(parcel, 2, this.a, i);
+        n0i.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        n0i.s(parcel, r);
     }
 }

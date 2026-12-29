@@ -32,7 +32,7 @@ public final class p9 implements Application.ActivityLifecycleCallbacks {
             try {
                 Object obj2 = q9.c.get(activity);
                 if (obj2 == obj && activity.hashCode() == this.c) {
-                    q9.g.postAtFrontOfQueue(new zng(q9.b.get(activity), obj2, (byte) 2));
+                    q9.g.postAtFrontOfQueue(new trg(q9.b.get(activity), obj2, (byte) 2));
                     this.f = true;
                     this.a = null;
                 }

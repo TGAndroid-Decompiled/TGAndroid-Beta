@@ -14,7 +14,7 @@ public class TL_iv {
         public boolean bottom;
         public int cachedHeight;
         public int cachedWidth;
-        public ghc caption;
+        public yjc caption;
         public boolean first;
         public int groupId;
         public int level;
@@ -230,14 +230,14 @@ public class TL_iv {
         }
     }
 
-    public static class TL_pageFull_layer67 extends shc {
+    public static class TL_pageFull_layer67 extends kkc {
         public static final int constructor = -677274263;
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.blocks = Vector.deserialize(inputSerializedData, new vce((byte) 2), z);
-            this.photos = Vector.deserialize(inputSerializedData, new vce((byte) 3), z);
-            this.documents = Vector.deserialize(inputSerializedData, new wbe((byte) 11), z);
+            this.blocks = Vector.deserialize(inputSerializedData, new rfe((byte) 1), z);
+            this.photos = Vector.deserialize(inputSerializedData, new rfe((byte) 2), z);
+            this.documents = Vector.deserialize(inputSerializedData, new nfe((byte) 10), z);
         }
 
         @Override
@@ -249,14 +249,14 @@ public class TL_iv {
         }
     }
 
-    public static class TL_pageFull_layer82 extends shc {
+    public static class TL_pageFull_layer82 extends kkc {
         public static final int constructor = 1433323434;
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.blocks = Vector.deserialize(inputSerializedData, new vce((byte) 2), z);
-            this.photos = Vector.deserialize(inputSerializedData, new vce((byte) 3), z);
-            this.documents = Vector.deserialize(inputSerializedData, new wbe((byte) 11), z);
+            this.blocks = Vector.deserialize(inputSerializedData, new rfe((byte) 1), z);
+            this.photos = Vector.deserialize(inputSerializedData, new rfe((byte) 2), z);
+            this.documents = Vector.deserialize(inputSerializedData, new nfe((byte) 10), z);
         }
 
         @Override
@@ -268,13 +268,13 @@ public class TL_iv {
         }
     }
 
-    public static class TL_pageListOrderedItemBlocks_layer226 extends nhc {
+    public static class TL_pageListOrderedItemBlocks_layer226 extends fkc {
         public static final int constructor = -1730311882;
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.num = inputSerializedData.readString(z);
-            this.blocks = Vector.deserialize(inputSerializedData, new vce((byte) 2), z);
+            this.blocks = Vector.deserialize(inputSerializedData, new rfe((byte) 1), z);
         }
 
         @Override
@@ -285,7 +285,7 @@ public class TL_iv {
         }
     }
 
-    public static class TL_pageListOrderedItemText_layer226 extends ohc {
+    public static class TL_pageListOrderedItemText_layer226 extends gkc {
         public static final int constructor = 1577484359;
 
         @Override
@@ -308,9 +308,9 @@ public class TL_iv {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.part = true;
-            this.blocks = Vector.deserialize(inputSerializedData, new vce((byte) 2), z);
-            this.photos = Vector.deserialize(inputSerializedData, new vce((byte) 3), z);
-            this.documents = Vector.deserialize(inputSerializedData, new wbe((byte) 11), z);
+            this.blocks = Vector.deserialize(inputSerializedData, new rfe((byte) 1), z);
+            this.photos = Vector.deserialize(inputSerializedData, new rfe((byte) 2), z);
+            this.documents = Vector.deserialize(inputSerializedData, new nfe((byte) 10), z);
         }
 
         @Override
@@ -322,15 +322,15 @@ public class TL_iv {
         }
     }
 
-    public static class TL_pagePart_layer82 extends shc {
+    public static class TL_pagePart_layer82 extends kkc {
         public static final int constructor = -1908433218;
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.part = true;
-            this.blocks = Vector.deserialize(inputSerializedData, new vce((byte) 2), z);
-            this.photos = Vector.deserialize(inputSerializedData, new vce((byte) 3), z);
-            this.documents = Vector.deserialize(inputSerializedData, new wbe((byte) 11), z);
+            this.blocks = Vector.deserialize(inputSerializedData, new rfe((byte) 1), z);
+            this.photos = Vector.deserialize(inputSerializedData, new rfe((byte) 2), z);
+            this.documents = Vector.deserialize(inputSerializedData, new nfe((byte) 10), z);
         }
 
         @Override
@@ -342,7 +342,7 @@ public class TL_iv {
         }
     }
 
-    public static class TL_page_layer88 extends shc {
+    public static class TL_page_layer88 extends kkc {
         public static final int constructor = -241590104;
 
         @Override
@@ -352,9 +352,9 @@ public class TL_iv {
             this.part = TLObject.hasFlag(readInt32, 1);
             this.rtl = TLObject.hasFlag(this.flags, 2);
             this.v2 = TLObject.hasFlag(this.flags, 4);
-            this.blocks = Vector.deserialize(inputSerializedData, new vce((byte) 2), z);
-            this.photos = Vector.deserialize(inputSerializedData, new vce((byte) 3), z);
-            this.documents = Vector.deserialize(inputSerializedData, new wbe((byte) 11), z);
+            this.blocks = Vector.deserialize(inputSerializedData, new rfe((byte) 1), z);
+            this.photos = Vector.deserialize(inputSerializedData, new rfe((byte) 2), z);
+            this.documents = Vector.deserialize(inputSerializedData, new nfe((byte) 10), z);
         }
 
         @Override
@@ -375,18 +375,18 @@ public class TL_iv {
 
     public static class inputPageBlockMap extends PageBlock {
         public static final int constructor = 1464557951;
-        public f4c geo;
+        public w6c geo;
         public int h;
         public int w;
         public int zoom;
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.geo = f4c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.geo = w6c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.zoom = inputSerializedData.readInt32(z);
             this.w = inputSerializedData.readInt32(z);
             this.h = inputSerializedData.readInt32(z);
-            this.caption = ghc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.caption = yjc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
 
         @Override
@@ -423,7 +423,7 @@ public class TL_iv {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.audio_id = inputSerializedData.readInt64(z);
-            this.caption = ghc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.caption = yjc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
 
         @Override
@@ -531,7 +531,7 @@ public class TL_iv {
             int readInt32 = inputSerializedData.readInt32(z);
             this.flags = readInt32;
             this.collapsed = TLObject.hasFlag(readInt32, 1);
-            this.blocks = Vector.deserialize(inputSerializedData, new vce((byte) 2), z);
+            this.blocks = Vector.deserialize(inputSerializedData, new rfe((byte) 1), z);
             this.caption = RichText.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
 
@@ -551,7 +551,7 @@ public class TL_iv {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.blocks = Vector.deserialize(inputSerializedData, new vce((byte) 2), z);
+            this.blocks = Vector.deserialize(inputSerializedData, new rfe((byte) 1), z);
             ((pageBlockBlockquoteBlocks) this).caption = RichText.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
 
@@ -595,7 +595,7 @@ public class TL_iv {
             this.align_left = TLObject.hasFlag(readInt32, 1);
             this.align_center = TLObject.hasFlag(this.flags, 2);
             this.align_right = TLObject.hasFlag(this.flags, 4);
-            this.buttons = Vector.deserialize(inputSerializedData, new vce((byte) 4), z);
+            this.buttons = Vector.deserialize(inputSerializedData, new rfe((byte) 3), z);
         }
 
         @Override
@@ -614,11 +614,11 @@ public class TL_iv {
 
     public static class pageBlockChannel extends PageBlock {
         public static final int constructor = -283684427;
-        public tub channel;
+        public bxb channel;
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.channel = tub.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.channel = bxb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
 
         @Override
@@ -634,8 +634,8 @@ public class TL_iv {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.items = Vector.deserialize(inputSerializedData, new vce((byte) 2), z);
-            this.caption = ghc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.items = Vector.deserialize(inputSerializedData, new rfe((byte) 1), z);
+            this.caption = yjc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
 
         @Override
@@ -651,7 +651,7 @@ public class TL_iv {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.items = Vector.deserialize(inputSerializedData, new vce((byte) 2), z);
+            this.items = Vector.deserialize(inputSerializedData, new rfe((byte) 1), z);
             ?? tLObject = new TLObject();
             this.caption = tLObject;
             tLObject.text = RichText.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -694,7 +694,7 @@ public class TL_iv {
             int readInt32 = inputSerializedData.readInt32(z);
             this.flags = readInt32;
             this.open = TLObject.hasFlag(readInt32, 1);
-            this.blocks = Vector.deserialize(inputSerializedData, new vce((byte) 2), z);
+            this.blocks = Vector.deserialize(inputSerializedData, new rfe((byte) 1), z);
             this.title = RichText.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
 
@@ -725,7 +725,7 @@ public class TL_iv {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.document_id = inputSerializedData.readInt64(z);
-            this.caption = ghc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.caption = yjc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
 
         @Override
@@ -768,7 +768,7 @@ public class TL_iv {
             if (TLObject.hasFlag(this.flags, 32)) {
                 this.h = inputSerializedData.readInt32(z);
             }
-            this.caption = ghc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.caption = yjc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
 
         @Override
@@ -814,8 +814,8 @@ public class TL_iv {
             this.author_photo_id = inputSerializedData.readInt64(z);
             this.author = inputSerializedData.readString(z);
             this.date = inputSerializedData.readInt32(z);
-            this.blocks = Vector.deserialize(inputSerializedData, new vce((byte) 2), z);
-            this.caption = ghc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.blocks = Vector.deserialize(inputSerializedData, new rfe((byte) 1), z);
+            this.caption = yjc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
 
         @Override
@@ -841,7 +841,7 @@ public class TL_iv {
             this.author_photo_id = inputSerializedData.readInt64(z);
             this.author = inputSerializedData.readString(z);
             this.date = inputSerializedData.readInt32(z);
-            this.blocks = Vector.deserialize(inputSerializedData, new vce((byte) 2), z);
+            this.blocks = Vector.deserialize(inputSerializedData, new rfe((byte) 1), z);
             ?? tLObject = new TLObject();
             this.caption = tLObject;
             tLObject.text = RichText.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -1090,12 +1090,12 @@ public class TL_iv {
 
     public static class pageBlockList extends PageBlock {
         public static final int constructor = -454524911;
-        public ArrayList<hhc> items = new ArrayList<>();
+        public ArrayList<zjc> items = new ArrayList<>();
         public boolean ordered;
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.items = Vector.deserialize(inputSerializedData, new vce((byte) 5), z);
+            this.items = Vector.deserialize(inputSerializedData, new rfe((byte) 4), z);
         }
 
         @Override
@@ -1111,9 +1111,9 @@ public class TL_iv {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.ordered = inputSerializedData.readBool(z);
-            ArrayList deserialize = Vector.deserialize(inputSerializedData, new dm9((byte) 1), z);
-            int size = deserialize.size();
             int i = 0;
+            ArrayList deserialize = Vector.deserialize(inputSerializedData, new yu9((byte) 0), z);
+            int size = deserialize.size();
             while (i < size) {
                 Object obj = deserialize.get(i);
                 i++;
@@ -1128,15 +1128,15 @@ public class TL_iv {
             outputSerializedData.writeInt32(978896884);
             outputSerializedData.writeBool(this.ordered);
             ArrayList arrayList = new ArrayList(this.items.size());
-            ArrayList<hhc> arrayList2 = this.items;
+            ArrayList<zjc> arrayList2 = this.items;
             int size = arrayList2.size();
             int i = 0;
             while (i < size) {
-                hhc hhcVar = arrayList2.get(i);
+                zjc zjcVar = arrayList2.get(i);
                 i++;
-                hhc hhcVar2 = hhcVar;
-                if (hhcVar2 instanceof khc) {
-                    arrayList.add(((khc) hhcVar2).text);
+                zjc zjcVar2 = zjcVar;
+                if (zjcVar2 instanceof ckc) {
+                    arrayList.add(((ckc) zjcVar2).text);
                 }
             }
             Vector.serialize(outputSerializedData, arrayList);
@@ -1145,18 +1145,18 @@ public class TL_iv {
 
     public static class pageBlockMap extends PageBlock {
         public static final int constructor = -1538310410;
-        public t0c geo;
+        public k3c geo;
         public int h;
         public int w;
         public int zoom;
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.geo = t0c.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.geo = k3c.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.zoom = inputSerializedData.readInt32(z);
             this.w = inputSerializedData.readInt32(z);
             this.h = inputSerializedData.readInt32(z);
-            this.caption = ghc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.caption = yjc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
 
         @Override
@@ -1189,7 +1189,7 @@ public class TL_iv {
     public static class pageBlockOrderedList extends PageBlock {
         public static final int constructor = 534181569;
         public int flags;
-        public ArrayList<mhc> items = new ArrayList<>();
+        public ArrayList<ekc> items = new ArrayList<>();
         public boolean reversed;
         public int start;
         public String type;
@@ -1199,7 +1199,7 @@ public class TL_iv {
             int readInt32 = inputSerializedData.readInt32(z);
             this.flags = readInt32;
             this.reversed = TLObject.hasFlag(readInt32, 4);
-            this.items = Vector.deserialize(inputSerializedData, new vce((byte) 6), z);
+            this.items = Vector.deserialize(inputSerializedData, new rfe((byte) 5), z);
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.start = inputSerializedData.readInt32(z);
             }
@@ -1229,7 +1229,7 @@ public class TL_iv {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.items = Vector.deserialize(inputSerializedData, new vce((byte) 6), z);
+            this.items = Vector.deserialize(inputSerializedData, new rfe((byte) 5), z);
         }
 
         @Override
@@ -1268,7 +1268,7 @@ public class TL_iv {
             this.flags = readInt32;
             this.spoiler = TLObject.hasFlag(readInt32, 2);
             this.photo_id = inputSerializedData.readInt64(z);
-            this.caption = ghc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.caption = yjc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.url = inputSerializedData.readString(z);
             }
@@ -1357,13 +1357,13 @@ public class TL_iv {
 
     public static class pageBlockRelatedArticles extends PageBlock {
         public static final int constructor = 370236054;
-        public ArrayList<phc> articles = new ArrayList<>();
+        public ArrayList<hkc> articles = new ArrayList<>();
         public RichText title;
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.title = RichText.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.articles = Vector.deserialize(inputSerializedData, new vce((byte) 7), z);
+            this.articles = Vector.deserialize(inputSerializedData, new rfe((byte) 6), z);
         }
 
         @Override
@@ -1380,8 +1380,8 @@ public class TL_iv {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.items = Vector.deserialize(inputSerializedData, new vce((byte) 2), z);
-            this.caption = ghc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.items = Vector.deserialize(inputSerializedData, new rfe((byte) 1), z);
+            this.caption = yjc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
 
         @Override
@@ -1397,7 +1397,7 @@ public class TL_iv {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.items = Vector.deserialize(inputSerializedData, new vce((byte) 2), z);
+            this.items = Vector.deserialize(inputSerializedData, new rfe((byte) 1), z);
             ?? tLObject = new TLObject();
             this.caption = tLObject;
             tLObject.text = RichText.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -1447,7 +1447,7 @@ public class TL_iv {
         public boolean bordered;
         public boolean compact;
         public int flags;
-        public ArrayList<rhc> rows = new ArrayList<>();
+        public ArrayList<jkc> rows = new ArrayList<>();
         public boolean striped;
         public RichText title;
 
@@ -1459,7 +1459,7 @@ public class TL_iv {
             this.striped = TLObject.hasFlag(this.flags, 2);
             this.compact = TLObject.hasFlag(this.flags, 4);
             this.title = RichText.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.rows = Vector.deserialize(inputSerializedData, new vce((byte) 8), z);
+            this.rows = Vector.deserialize(inputSerializedData, new rfe((byte) 7), z);
         }
 
         @Override
@@ -1532,7 +1532,7 @@ public class TL_iv {
             this.loop = TLObject.hasFlag(this.flags, 2);
             this.spoiler = TLObject.hasFlag(this.flags, 4);
             this.video_id = inputSerializedData.readInt64(z);
-            this.caption = ghc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.caption = yjc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
 
         @Override
@@ -1690,12 +1690,12 @@ public class TL_iv {
     public static class textButton extends RichText implements TL_keyboard.KeyboardButtonProto {
         public static final int constructor = -1345872682;
         public int flags;
-        public xlc style;
+        public poc style;
         public TL_keyboard.InlineButtonType type;
 
         @Override
         public final byte[] getData() {
-            return emb.b(this);
+            return mob.b(this);
         }
 
         @Override
@@ -1714,7 +1714,7 @@ public class TL_iv {
 
         @Override
         public final String getUrl() {
-            return emb.c(this);
+            return mob.c(this);
         }
 
         @Override
@@ -1730,7 +1730,7 @@ public class TL_iv {
                 } else {
                     tLObject = new TLObject();
                 }
-                this.style = (xlc) TLObject.TLdeserialize("richButtonStyle", tLObject, inputSerializedData, readInt32, z);
+                this.style = (poc) TLObject.TLdeserialize("richButtonStyle", tLObject, inputSerializedData, readInt32, z);
             }
         }
 
@@ -1775,7 +1775,7 @@ public class TL_iv {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.texts = Vector.deserialize(inputSerializedData, new dm9((byte) 1), z);
+            this.texts = Vector.deserialize(inputSerializedData, new yu9((byte) 0), z);
         }
 
         @Override
@@ -2204,7 +2204,7 @@ public class TL_iv {
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.id = inputSerializedData.readString(z);
             }
-            this.blocks = Vector.deserialize(inputSerializedData, new vce((byte) 2), z);
+            this.blocks = Vector.deserialize(inputSerializedData, new rfe((byte) 1), z);
         }
 
         @Override

@@ -1,28 +1,67 @@
 package defpackage;
-public final class bfi {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final yfg e;
-    public final String f;
-    public final Boolean g;
-    public final Boolean h;
-    public final Boolean i;
-    public final Integer j;
-    public final Integer k;
 
-    public bfi(quh quhVar) {
-        this.a = quhVar.a;
-        this.b = quhVar.b;
-        this.c = quhVar.c;
-        this.d = quhVar.d;
-        this.e = (yfg) quhVar.k;
-        this.f = quhVar.e;
-        this.g = quhVar.f;
-        this.h = quhVar.g;
-        this.i = quhVar.h;
-        this.j = quhVar.i;
-        this.k = quhVar.j;
+import android.os.Parcel;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class bfi extends uhe implements ki0 {
+    public TaskCompletionSource d;
+    public final fng[] e;
+
+    public bfi(fng[] fngVarArr) {
+        super(null, false, 9004);
+        this.e = fngVarArr;
+    }
+
+    @Override
+    public final void a(do9 do9Var) {
+        y50 y50Var;
+        Status status = (Status) do9Var;
+        boolean b = status.b();
+        TaskCompletionSource taskCompletionSource = this.d;
+        if (b) {
+            taskCompletionSource.setResult(null);
+            return;
+        }
+        String str = status.b;
+        str = (str == null || str.isEmpty()) ? "User Action indexing error, please try again." : "User Action indexing error, please try again.";
+        switch (status.a) {
+            case 17510:
+                y50Var = new y50(str);
+                break;
+            case 17511:
+                y50Var = new y50(str);
+                break;
+            case 17512:
+            default:
+                y50Var = new y50(str);
+                break;
+            case 17513:
+                y50Var = new y50(str);
+                break;
+            case 17514:
+                y50Var = new y50(str);
+                break;
+        }
+        taskCompletionSource.setException(y50Var);
+    }
+
+    @Override
+    public final void c(q75 q75Var, TaskCompletionSource taskCompletionSource) {
+        this.d = taskCompletionSource;
+        mbg mbgVar = (mbg) ((lcg) q75Var).k();
+        n73 n73Var = new n73(this);
+        Parcel obtain = Parcel.obtain();
+        obtain.writeInterfaceToken("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
+        int i = pmg.a;
+        obtain.writeStrongBinder(n73Var);
+        obtain.writeTypedArray(this.e, 0);
+        Parcel obtain2 = Parcel.obtain();
+        try {
+            mbgVar.a.transact(7, obtain, obtain2, 0);
+            obtain2.readException();
+        } finally {
+            obtain.recycle();
+            obtain2.recycle();
+        }
     }
 }

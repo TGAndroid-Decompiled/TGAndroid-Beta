@@ -1,67 +1,68 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.Resources;
-import android.graphics.Typeface;
-import java.io.File;
-import java.util.List;
+import java.util.Arrays;
+import java.util.Set;
+import java.util.SortedSet;
 public abstract class b1i {
-    public static zs4 e(zs4[] zs4VarArr, int i) {
-        int i2;
-        boolean z;
-        int i3;
-        if ((i & 1) == 0) {
-            i2 = 400;
-        } else {
-            i2 = 700;
+    public static boolean a(Set set, Object obj) {
+        if (set != obj) {
+            if (obj instanceof Set) {
+                Set set2 = (Set) obj;
+                try {
+                    if (set.size() == set2.size()) {
+                        if (set.containsAll(set2)) {
+                            return true;
+                        }
+                        return false;
+                    }
+                    return false;
+                } catch (ClassCastException | NullPointerException unused) {
+                    return false;
+                }
+            }
+            return false;
         }
-        if ((i & 2) != 0) {
-            z = true;
+        return true;
+    }
+
+    public static ela b(Set set, ut8 ut8Var) {
+        if (set instanceof SortedSet) {
+            SortedSet sortedSet = (SortedSet) set;
+            if (sortedSet instanceof ela) {
+                ela elaVar = (ela) sortedSet;
+                ut8 ut8Var2 = elaVar.b;
+                ut8Var2.getClass();
+                return new ela((SortedSet) elaVar.a, new vt8(Arrays.asList(ut8Var2, ut8Var)));
+            }
+            return new ela(sortedSet, ut8Var);
+        } else if (set instanceof ela) {
+            ela elaVar2 = (ela) set;
+            ut8 ut8Var3 = elaVar2.b;
+            ut8Var3.getClass();
+            return new ela(elaVar2.a, new vt8(Arrays.asList(ut8Var3, ut8Var)));
         } else {
-            z = false;
+            set.getClass();
+            return new ela(set, ut8Var);
         }
-        zs4 zs4Var = null;
-        int i4 = Integer.MAX_VALUE;
-        for (zs4 zs4Var2 : zs4VarArr) {
-            int abs = Math.abs(zs4Var2.c - i2) << 1;
-            if (zs4Var2.d == z) {
-                i3 = 0;
+    }
+
+    public static int c(Set set) {
+        int i;
+        int i2 = 0;
+        for (Object obj : set) {
+            if (obj != null) {
+                i = obj.hashCode();
             } else {
-                i3 = 1;
+                i = 0;
             }
-            int i5 = abs + i3;
-            if (zs4Var == null || i4 > i5) {
-                zs4Var = zs4Var2;
-                i4 = i5;
-            }
+            i2 = ~(~(i2 + i));
         }
-        return zs4Var;
+        return i2;
     }
 
-    public abstract Typeface a(Context context, vs4 vs4Var, Resources resources, int i);
-
-    public abstract Typeface b(Context context, zs4[] zs4VarArr, int i);
-
-    public Typeface c(Context context, List list, int i) {
-        throw new IllegalStateException("createFromFontInfoWithFallback must only be called on API 29+");
-    }
-
-    public Typeface d(Context context, Resources resources, int i, String str, int i2) {
-        File c = d1i.c(context);
-        Typeface typeface = null;
-        if (c == null) {
-            return null;
-        }
-        try {
-            if (d1i.a(c, resources, i)) {
-                typeface = Typeface.createFromFile(c.getPath());
-            }
-        } catch (RuntimeException unused) {
-        } catch (Throwable th) {
-            c.delete();
-            throw th;
-        }
-        c.delete();
-        return typeface;
+    public static dla d(rv5 rv5Var, rv5 rv5Var2) {
+        wyh.l(rv5Var, "set1");
+        wyh.l(rv5Var2, "set2");
+        return new dla(rv5Var, rv5Var2, (byte) 0);
     }
 }

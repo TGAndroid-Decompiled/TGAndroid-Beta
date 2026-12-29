@@ -6,7 +6,7 @@ import java.io.File;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLRPC;
-public final class c30 implements d8f {
+public final class c30 implements ubf {
     public final byte a;
     public final j40 b;
 
@@ -22,19 +22,19 @@ public final class c30 implements d8f {
         j40 j40Var = this.b;
         switch (b) {
             case 0:
-                xa7 xa7Var = (xa7) obj;
-                if (xa7Var != null && j40Var.o2 != null && (I0 = xa7Var.I0()) != null) {
+                dc7 dc7Var = (dc7) obj;
+                if (dc7Var != null && j40Var.o2 != null && (I0 = dc7Var.I0()) != null) {
                     if (I0.id != 0) {
                         ?? tLMethod = new TLMethod();
-                        i3c i3cVar = new i3c((byte) 0);
-                        tLMethod.id = i3cVar;
-                        i3cVar.id = I0.id;
-                        i3cVar.access_hash = I0.access_hash;
-                        i3cVar.file_reference = I0.file_reference;
-                        bj7 bj7Var = j40Var.o2;
-                        if (bj7Var != null) {
-                            bj7Var.c.add(0, bj7Var.d(I0));
-                            bj7Var.e();
+                        z5c z5cVar = new z5c((byte) 0);
+                        tLMethod.id = z5cVar;
+                        z5cVar.id = I0.id;
+                        z5cVar.access_hash = I0.access_hash;
+                        z5cVar.file_reference = I0.file_reference;
+                        hk7 hk7Var = j40Var.o2;
+                        if (hk7Var != null) {
+                            hk7Var.c.add(0, hk7Var.d(I0));
+                            hk7Var.e();
                         }
                         j40Var.p2.clear();
                         j40Var.p2.addAll(j40Var.o2.c);
@@ -44,9 +44,9 @@ public final class c30 implements d8f {
                     }
                     ze zeVar = new ze(3, null, j40Var.getContext());
                     zeVar.r(180L);
-                    File file = new File(xa7Var.k.attachPath);
+                    File file = new File(dc7Var.k.attachPath);
                     if (file.exists()) {
-                        og4.I(j40Var.a).i0(new sh7(j40Var, zeVar, I0, (byte) 6), file.getAbsolutePath());
+                        pg4.I(j40Var.a).i0(new xi7(j40Var, zeVar, I0, (byte) 6), file.getAbsolutePath());
                         return;
                     }
                     return;
@@ -54,8 +54,8 @@ public final class c30 implements d8f {
                 return;
             default:
                 Uri uri = (Uri) obj;
-                wie wieVar = j40Var.K0;
-                new u41((FrameLayout) j40Var.b, wieVar).o(t41.J, wieVar).j();
+                ule uleVar = j40Var.K0;
+                new v41((FrameLayout) j40Var.b, uleVar).o(u41.J, uleVar).j();
                 return;
         }
     }

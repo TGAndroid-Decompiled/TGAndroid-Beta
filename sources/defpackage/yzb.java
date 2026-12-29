@@ -3,86 +3,53 @@ package defpackage;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public class yzb extends xzb {
-    public static final int constructor = -1574126186;
+public final class yzb extends TLObject {
+    public static final int a = 0;
+    public long bot_id;
+    public int commission_permille;
+    public int date;
+    public int duration_months;
+    private int flags;
+    public long participants;
+    public long revenue;
+    public boolean revoked;
+    public String url;
 
     @Override
-    public String getName() {
-        return "chatInviteExported";
+    public final String getName() {
+        return "connectedBotStarRef";
     }
 
     @Override
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
         int readInt32 = inputSerializedData.readInt32(z);
         this.flags = readInt32;
-        this.revoked = TLObject.hasFlag(readInt32, 1);
-        this.permanent = TLObject.hasFlag(this.flags, 32);
-        this.request_needed = TLObject.hasFlag(this.flags, 64);
-        this.link = inputSerializedData.readString(z);
-        this.admin_id = inputSerializedData.readInt64(z);
+        this.revoked = TLObject.hasFlag(readInt32, 2);
+        this.url = inputSerializedData.readString(z);
         this.date = inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.start_date = inputSerializedData.readInt32(z);
+        this.bot_id = inputSerializedData.readInt64(z);
+        this.commission_permille = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.duration_months = inputSerializedData.readInt32(z);
         }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.expire_date = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.usage_limit = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.usage = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 128)) {
-            this.requested = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 1024)) {
-            this.subscription_expired = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 256)) {
-            this.title = inputSerializedData.readString(z);
-        }
-        if (TLObject.hasFlag(this.flags, 512)) {
-            this.subscription_pricing = rqc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
+        this.participants = inputSerializedData.readInt64(z);
+        this.revenue = inputSerializedData.readInt64(z);
     }
 
     @Override
-    public void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1574126186);
-        int flag = TLObject.setFlag(this.flags, 1, this.revoked);
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(429997937);
+        int flag = TLObject.setFlag(this.flags, 2, this.revoked);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 32, this.permanent);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 64, this.request_needed);
-        this.flags = flag3;
-        outputSerializedData.writeInt32(flag3);
-        outputSerializedData.writeString(this.link);
-        outputSerializedData.writeInt64(this.admin_id);
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeString(this.url);
         outputSerializedData.writeInt32(this.date);
-        if (TLObject.hasFlag(this.flags, 16)) {
-            outputSerializedData.writeInt32(this.start_date);
+        outputSerializedData.writeInt64(this.bot_id);
+        outputSerializedData.writeInt32(this.commission_permille);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.duration_months);
         }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeInt32(this.expire_date);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeInt32(this.usage_limit);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            outputSerializedData.writeInt32(this.usage);
-        }
-        if (TLObject.hasFlag(this.flags, 128)) {
-            outputSerializedData.writeInt32(this.requested);
-        }
-        if (TLObject.hasFlag(this.flags, 1024)) {
-            outputSerializedData.writeInt32(this.subscription_expired);
-        }
-        if (TLObject.hasFlag(this.flags, 256)) {
-            outputSerializedData.writeString(this.title);
-        }
-        if (TLObject.hasFlag(this.flags, 512)) {
-            this.subscription_pricing.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt64(this.participants);
+        outputSerializedData.writeInt64(this.revenue);
     }
 }

@@ -1,41 +1,28 @@
 package defpackage;
+public final class lm1 implements Runnable {
+    public final byte a;
+    public final pm1 b;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public interface lm1 {
-    e B();
+    public lm1(pm1 pm1Var, byte b) {
+        this.a = b;
+        this.b = pm1Var;
+    }
 
-    void B0(ob2 ob2Var, TLRPC.Document document, TLRPC.VideoSize videoSize);
-
-    void D(om1 om1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2);
-
-    void J0(om1 om1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str);
-
-    boolean K0(om1 om1Var, float f, float f2);
-
-    void M(om1 om1Var, int i);
-
-    void V(long j);
-
-    void W(xzb xzbVar);
-
-    long a();
-
-    long b();
-
-    void g0(om1 om1Var);
-
-    boolean j();
-
-    void k(om1 om1Var);
-
-    void m(om1 om1Var, String str);
-
-    void o(om1 om1Var, int i, int i2);
-
-    void q(om1 om1Var);
-
-    void u0(om1 om1Var);
-
-    void z0(om1 om1Var);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        pm1 pm1Var = this.b;
+        switch (b) {
+            case 0:
+                mm1 mm1Var = pm1Var.o0;
+                if (mm1Var != null) {
+                    mm1Var.A0(pm1Var);
+                    return;
+                }
+                return;
+            default:
+                pm1Var.requestLayout();
+                return;
+        }
+    }
 }

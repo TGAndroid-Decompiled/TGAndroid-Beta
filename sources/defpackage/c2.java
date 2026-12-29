@@ -1,33 +1,33 @@
 package defpackage;
-public abstract class c2 implements fz2 {
-    public final gz2 a;
+public abstract class c2 implements hz2 {
+    public final iz2 a;
 
-    public c2(gz2 gz2Var) {
-        this.a = gz2Var;
+    public c2(iz2 iz2Var) {
+        this.a = iz2Var;
     }
 
     @Override
-    public final Object fold(Object obj, kx4 kx4Var) {
-        return kx4Var.invoke(obj, this);
+    public final Object fold(Object obj, lx4 lx4Var) {
+        return lx4Var.invoke(obj, this);
     }
 
     @Override
-    public fz2 get(gz2 gz2Var) {
-        return wdh.a(this, gz2Var);
+    public hz2 get(iz2 iz2Var) {
+        return ghh.a(this, iz2Var);
     }
 
     @Override
-    public final gz2 getKey() {
+    public final iz2 getKey() {
         return this.a;
     }
 
     @Override
-    public hz2 minusKey(gz2 gz2Var) {
-        return wdh.b(this, gz2Var);
+    public jz2 minusKey(iz2 iz2Var) {
+        return ghh.b(this, iz2Var);
     }
 
     @Override
-    public final hz2 plus(hz2 hz2Var) {
-        return wdh.c(this, hz2Var);
+    public final jz2 plus(jz2 jz2Var) {
+        return ghh.c(this, jz2Var);
     }
 }

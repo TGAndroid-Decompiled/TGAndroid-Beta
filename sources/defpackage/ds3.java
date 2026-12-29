@@ -2,30 +2,31 @@ package defpackage;
 
 import java.util.concurrent.Executor;
 public final class ds3 implements Executor {
-    public static final ds3 a;
-    public static final ds3[] b;
+    public static final ds3 b = new ds3((byte) 0);
+    public static final ds3 c = new ds3((byte) 1);
+    public static final ds3 d = new ds3((byte) 2);
+    public static final ds3 e = new ds3((byte) 3);
+    public final byte a;
 
-    static {
-        ?? r0 = new Enum("INSTANCE", 0);
-        a = r0;
-        b = new ds3[]{r0};
-    }
-
-    public static ds3 valueOf(String str) {
-        return (ds3) Enum.valueOf(ds3.class, str);
-    }
-
-    public static ds3[] values() {
-        return (ds3[]) b.clone();
+    public ds3(byte b2) {
+        this.a = b2;
     }
 
     @Override
     public final void execute(Runnable runnable) {
-        runnable.run();
-    }
-
-    @Override
-    public final String toString() {
-        return "DirectExecutor";
+        switch (this.a) {
+            case 0:
+                runnable.run();
+                return;
+            case 1:
+                runnable.run();
+                return;
+            case 2:
+                runnable.run();
+                return;
+            default:
+                runnable.run();
+                return;
+        }
     }
 }

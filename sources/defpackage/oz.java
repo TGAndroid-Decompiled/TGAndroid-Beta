@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.os.Build;
-public final class oz extends o0g {
+public final class oz extends j4g {
     public final byte M;
     public final Object N;
 
@@ -12,29 +12,29 @@ public final class oz extends o0g {
     }
 
     @Override
-    public final g0g b(g0g g0gVar) {
-        wzf szfVar;
+    public final b4g b(b4g b4gVar) {
+        r3g n3gVar;
         byte b = this.M;
         Object obj = this.N;
         switch (b) {
             case 0:
-                if (g0gVar != null && !((xz) obj).i(g0gVar)) {
+                if (b4gVar != null && !((xz) obj).i(b4gVar)) {
                     int i = Build.VERSION.SDK_INT;
                     if (i >= 34) {
-                        szfVar = new vzf(g0gVar);
+                        n3gVar = new q3g(b4gVar);
                     } else if (i >= 30) {
-                        szfVar = new uzf(g0gVar);
+                        n3gVar = new p3g(b4gVar);
                     } else if (i >= 29) {
-                        szfVar = new tzf(g0gVar);
+                        n3gVar = new o3g(b4gVar);
                     } else {
-                        szfVar = new szf(g0gVar);
+                        n3gVar = new n3g(b4gVar);
                     }
-                    szfVar.c(8, dx5.e);
-                    return szfVar.b();
+                    n3gVar.c(8, ex5.e);
+                    return n3gVar.b();
                 }
-                return g0gVar;
+                return b4gVar;
             default:
-                return ((yv1) obj).a7(g0gVar);
+                return ((yv1) obj).a7(b4gVar);
         }
     }
 }

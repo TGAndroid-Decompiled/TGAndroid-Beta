@@ -12,8 +12,8 @@ public class NotificationRepeat extends IntentService {
     @Override
     public final void onHandleIntent(Intent intent) {
         if (intent != null) {
-            int intExtra = intent.getIntExtra("currentAccount", b6f.w0);
-            if (!b6f.q(intExtra)) {
+            int intExtra = intent.getIntExtra("currentAccount", t9f.w0);
+            if (!t9f.q(intExtra)) {
                 return;
             }
             nm.h3(new wx0(intExtra, (byte) 7));

@@ -1,14 +1,13 @@
 package defpackage;
-public class kwf extends Exception {
-    public final int a;
 
-    public kwf(int i, String str) {
-        super(str);
-        this.a = i;
-    }
+import android.graphics.Bitmap;
+import java.util.List;
+public final class kwf {
+    public final Bitmap a;
+    public final List b;
 
-    public kwf(int i, String str, Throwable th) {
-        super(str, th);
-        this.a = i;
+    public kwf(Bitmap bitmap, int i, List list) {
+        this.b = list;
+        this.a = bitmap;
     }
 }

@@ -1,26 +1,24 @@
 package defpackage;
-public final class m57 implements u57 {
+public final class m57 implements Runnable {
     public final byte a;
-    public final u57 b;
+    public final d67 b;
 
-    public m57(u57 u57Var, byte b) {
+    public m57(d67 d67Var, byte b) {
         this.a = b;
-        this.b = u57Var;
+        this.b = d67Var;
     }
 
     @Override
-    public final Object h(d47 d47Var, c37 c37Var, int i) {
+    public final void run() {
         byte b = this.a;
-        u57 u57Var = this.b;
+        d67 d67Var = this.b;
         switch (b) {
             case 0:
-                if (d47Var == null) {
-                    x57.e(null, c37Var, i, u57Var, new oi(c37Var, i, (byte) 14));
-                    throw null;
-                }
-                throw new ClassCastException();
+                d67Var.m0(new m57(d67Var, (byte) 1));
+                return;
             default:
-                return x57.e(d47Var, c37Var, i, u57Var, new tg(d47Var, c37Var, i, (byte) 9));
+                d67Var.p0();
+                return;
         }
     }
 }

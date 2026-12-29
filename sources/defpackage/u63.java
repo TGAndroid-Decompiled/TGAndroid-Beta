@@ -1,36 +1,27 @@
 package defpackage;
 
-import android.os.Bundle;
-import org.json.JSONObject;
-public class u63 extends z33 {
-    public u63(String str, Bundle bundle, byte b) {
-        super(str, bundle);
-        switch (b) {
-            case 2:
-                super("android.credentials.TYPE_PASSWORD_CREDENTIAL", bundle);
-                if (str.length() > 0) {
-                    return;
-                }
-                ji6.l("password should not be empty");
-                throw null;
-            case 3:
-                super("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", bundle);
-                if (str.length() != 0) {
-                    try {
-                        new JSONObject(str);
-                        return;
-                    } catch (Exception unused) {
-                    }
-                }
-                ji6.l("authenticationResponseJson must not be empty, and must be a valid JSON");
-                throw null;
-            default:
-                bundle.getClass();
-                if (str.length() > 0) {
-                    return;
-                }
-                ji6.l("type should not be empty");
-                throw null;
+import android.database.Cursor;
+import android.widget.Filter;
+public final class u63 extends Filter {
+    public t63 a;
+
+    @Override
+    public final CharSequence convertResultToString(Object obj) {
+        return this.a.c((Cursor) obj);
+    }
+
+    @Override
+    public final android.widget.Filter.FilterResults performFiltering(java.lang.CharSequence r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.u63.performFiltering(java.lang.CharSequence):android.widget.Filter$FilterResults");
+    }
+
+    @Override
+    public final void publishResults(CharSequence charSequence, Filter.FilterResults filterResults) {
+        t63 t63Var = this.a;
+        Cursor cursor = t63Var.c;
+        Object obj = filterResults.values;
+        if (obj != null && obj != cursor) {
+            t63Var.b((Cursor) obj);
         }
     }
 }

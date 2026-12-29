@@ -1,20 +1,17 @@
 package defpackage;
-public final class ymh {
-    public final Long a;
-    public final pmh b;
-    public final olh c;
-    public final Integer d;
-    public final Integer e;
-    public final Integer f;
-    public final Integer g;
+public final class ymh implements s08 {
+    public static final ymh a = new Object();
 
-    public ymh(ai4 ai4Var) {
-        this.a = (Long) ai4Var.a;
-        this.b = (pmh) ai4Var.b;
-        this.c = (olh) ai4Var.c;
-        this.d = (Integer) ai4Var.d;
-        this.e = (Integer) ai4Var.e;
-        this.f = (Integer) ai4Var.f;
-        this.g = (Integer) ai4Var.h;
+    static {
+        zkg.l(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, new cpg(3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,73 +1,34 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class k49 {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final String e;
+import android.content.Context;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class k49 extends dz0 {
+    public long k1;
 
-    public k49(String str, String str2, String str3, String str4, String str5) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = str4;
-        this.e = str5;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof k49)) {
-            return false;
-        }
-        k49 k49Var = (k49) obj;
-        if (Objects.equals(this.a, k49Var.a) && Objects.equals(this.b, k49Var.b) && Objects.equals(this.c, k49Var.c) && Objects.equals(this.d, k49Var.d) && Objects.equals(this.e, k49Var.e)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5 = 0;
-        String str = this.a;
-        if (str != null) {
-            i = str.hashCode();
-        } else {
-            i = 0;
-        }
-        int i6 = (527 + i) * 31;
-        String str2 = this.b;
-        if (str2 != null) {
-            i2 = str2.hashCode();
-        } else {
-            i2 = 0;
-        }
-        int i7 = (i6 + i2) * 31;
-        String str3 = this.c;
-        if (str3 != null) {
-            i3 = str3.hashCode();
-        } else {
-            i3 = 0;
-        }
-        int i8 = (i7 + i3) * 31;
-        String str4 = this.d;
-        if (str4 != null) {
-            i4 = str4.hashCode();
-        } else {
-            i4 = 0;
-        }
-        int i9 = (i8 + i4) * 31;
-        String str5 = this.e;
-        if (str5 != null) {
-            i5 = str5.hashCode();
-        }
-        return i9 + i5;
+    public k49(Context context, long j, voc vocVar, ule uleVar, mbf mbfVar) {
+        super(1, uleVar, context, false);
+        this.k1 = 0L;
+        D();
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        TextView b = s3i.b(context, 20.0f, yle.A6, true, uleVar);
+        b.setText(fj6.M0(2131749747, null));
+        linearLayout.addView(b, euh.k(22.0f, 12.0f, 22.0f, 0.0f, -1, -2));
+        TextView b2 = s3i.b(context, 14.0f, yle.s6, false, uleVar);
+        b2.setText(fj6.M0(2131749748, null));
+        linearLayout.addView(b2, euh.k(22.0f, 4.33f, 22.0f, 10.0f, -1, -2));
+        w61 w61Var = new w61(uleVar, context, true);
+        y6b D = h7b.v(this.a, false).D(j, true);
+        j64 j64Var = new j64(context, this.a, 0, false, new fh7(this, D, (byte) 11), new ve8(this, w61Var, (byte) 21), null, uleVar, (byte) 1);
+        j64Var.setSpanCount(3);
+        j64Var.setOverScrollMode(2);
+        j64Var.setScrollEnabled(false);
+        linearLayout.addView(j64Var, euh.k(11.0f, 0.0f, 11.0f, 0.0f, -1, -2));
+        w61Var.i(fj6.M0(2131749749, null), false, true);
+        linearLayout.addView(w61Var, euh.k(22.0f, 9.0f, 22.0f, 9.0f, -1, 48));
+        w61Var.setEnabled(false);
+        w61Var.setOnClickListener(new th(this, D, vocVar, mbfVar, (byte) 16));
+        this.Q = linearLayout;
     }
 }

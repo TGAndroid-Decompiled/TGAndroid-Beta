@@ -1,120 +1,224 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 import android.util.SparseArray;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewParent;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import java.util.HashMap;
-public final class kqa {
-    public boolean g;
-    public boolean h;
-    public int k;
-    public int m;
-    public int n;
-    public boolean o;
-    public int p;
-    public boolean r;
-    public boolean s;
-    public final ArrayList a = new ArrayList();
-    public final SparseArray[] b = {new SparseArray(), new SparseArray()};
-    public final ArrayList c = new ArrayList();
-    public final HashMap d = new HashMap();
-    public final ArrayList e = new ArrayList();
-    public final int[] f = {0, 0};
-    public final boolean[] i = {false, true};
-    public final int[] j = {0, 0};
-    public boolean l = true;
-    public byte q = 0;
-    public final cg9 t = new cg9();
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PhotoViewer;
+public final class kqa extends esa {
+    public float u3;
+    public float v3;
+    public final hqa w3;
+    public final iqa x3;
+    public final nsa y3;
 
-    public final boolean a(xa7 xa7Var, int i, boolean z, boolean z2) {
-        SparseArray[] sparseArrayArr = this.b;
-        SparseArray sparseArray = sparseArrayArr[i];
-        int j1 = xa7Var.j1();
-        String str = xa7Var.Y;
-        if (sparseArray.indexOfKey(j1) >= 0) {
-            return false;
-        }
-        HashMap hashMap = this.d;
-        ArrayList arrayList = (ArrayList) hashMap.get(str);
-        if (arrayList == null) {
-            arrayList = new ArrayList();
-            hashMap.put(str, arrayList);
-            ArrayList arrayList2 = this.c;
-            if (z) {
-                arrayList2.add(0, str);
+    public kqa(nsa nsaVar, Context context, ule uleVar, hqa hqaVar, iqa iqaVar) {
+        super(context, uleVar);
+        this.y3 = nsaVar;
+        this.w3 = hqaVar;
+        this.x3 = iqaVar;
+    }
+
+    @Override
+    public final void I1(qsa qsaVar) {
+        float f;
+        int messageId = qsaVar.getMessageId();
+        hqa hqaVar = this.w3;
+        if (messageId == hqaVar.K && qsaVar.c.A()) {
+            if (!hqaVar.L) {
+                hqaVar.M = 0.0f;
+                hqaVar.L = true;
+            }
+            float f2 = hqaVar.M;
+            if (f2 < 0.3f) {
+                f = f2 / 0.3f;
+            } else if (f2 > 0.7f) {
+                f = (1.0f - f2) / 0.3f;
             } else {
-                arrayList2.add(str);
+                f = 1.0f;
             }
+            qsaVar.setHighlightProgress(f);
+            return;
         }
-        ArrayList arrayList3 = this.a;
-        if (z) {
-            arrayList.add(0, xa7Var);
-            arrayList3.add(0, xa7Var);
-        } else {
-            arrayList.add(xa7Var);
-            arrayList3.add(xa7Var);
-        }
-        sparseArrayArr[i].put(xa7Var.j1(), xa7Var);
-        int[] iArr = this.j;
-        if (!z2) {
-            if (xa7Var.j1() > 0) {
-                iArr[i] = Math.min(xa7Var.j1(), iArr[i]);
-                this.k = Math.max(xa7Var.j1(), this.k);
-            }
-        } else {
-            iArr[i] = Math.max(xa7Var.j1(), iArr[i]);
-            this.k = Math.min(xa7Var.j1(), this.k);
-        }
-        if (!this.r && xa7.Y4(xa7Var.k)) {
-            this.r = true;
-        }
-        if (!this.s && xa7.e4(xa7Var.k)) {
-            this.s = true;
-        }
-        return true;
+        qsaVar.setHighlightProgress(0.0f);
     }
 
-    public final xa7 b(int i, int i2) {
-        SparseArray[] sparseArrayArr = this.b;
-        xa7 xa7Var = (xa7) sparseArrayArr[i2].get(i);
-        if (xa7Var != null) {
-            String str = xa7Var.Y;
-            HashMap hashMap = this.d;
-            ArrayList arrayList = (ArrayList) hashMap.get(str);
-            if (arrayList == null) {
-                return null;
+    public final View L1() {
+        try {
+            for (ViewParent parent = getParent(); parent instanceof View; parent = ((View) parent).getParent()) {
+                if (parent != this && (parent instanceof RecyclerView)) {
+                    return (View) parent;
+                }
             }
-            arrayList.remove(xa7Var);
-            this.a.remove(xa7Var);
-            sparseArrayArr[i2].remove(xa7Var.j1());
-            if (arrayList.isEmpty()) {
-                hashMap.remove(str);
-                this.c.remove(str);
-            }
-            int[] iArr = this.f;
-            int i3 = iArr[i2] - 1;
-            iArr[i2] = i3;
-            if (i3 < 0) {
-                iArr[i2] = 0;
-            }
-            return xa7Var;
+            return null;
+        } catch (Exception e) {
+            ug4.g(e, true);
+            return null;
         }
-        return null;
     }
 
-    public final int c() {
-        int[] iArr = this.f;
-        return iArr[0] + iArr[1];
+    @Override
+    public final Integer d1(int i) {
+        gh9 adapter = getAdapter();
+        bra braVar = this.y3.J;
+        if (adapter == braVar && braVar.e > 0 && i == braVar.d.size() - 1) {
+            return 0;
+        }
+        return super.d1(i);
     }
 
-    public final void d(int i, int i2, int i3) {
-        SparseArray[] sparseArrayArr = this.b;
-        xa7 xa7Var = (xa7) sparseArrayArr[i].get(i2);
-        if (xa7Var != null) {
-            sparseArrayArr[i].remove(i2);
-            sparseArrayArr[i].put(i3, xa7Var);
-            xa7Var.k.id = i3;
-            int[] iArr = this.j;
-            iArr[i] = Math.min(i3, iArr[i]);
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        int i;
+        gh9 adapter = getAdapter();
+        nsa nsaVar = this.y3;
+        e eVar = nsaVar.k1;
+        ara araVar = nsaVar.T;
+        hqa hqaVar = this.w3;
+        if (adapter == araVar && getChildCount() > 0) {
+            int i2 = lra.T;
+            float d = hqaVar.d();
+            if (!Float.isNaN(d) && getMeasuredWidth() > nm.M(60.0f)) {
+                boolean z = true;
+                if (this.n3 == null) {
+                    TextPaint textPaint = new TextPaint(1);
+                    this.n3 = textPaint;
+                    textPaint.setTextSize(nm.M(14.0f));
+                }
+                this.n3.setColor(yle.u0(yle.t6, this.r2));
+                int measuredWidth = getMeasuredWidth() - nm.M(60.0f);
+                StaticLayout staticLayout = this.o3;
+                if (staticLayout == null || staticLayout.getWidth() != measuredWidth) {
+                    z = (eVar == null || !qe2.V(eVar.getMessagesController().O0(Long.valueOf(-nsaVar.c1)))) ? false : false;
+                    if (nsaVar.o0()) {
+                        if (z) {
+                            i = 2131746164;
+                        } else {
+                            i = 2131746160;
+                        }
+                    } else {
+                        i = 2131746159;
+                    }
+                    this.o3 = new StaticLayout(fj6.M0(i, null), this.n3, measuredWidth, Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
+                    this.p3 = 0.0f;
+                    this.q3 = measuredWidth;
+                    for (int i3 = 0; i3 < this.o3.getLineCount(); i3++) {
+                        this.p3 = Math.max(this.p3, this.o3.getLineWidth(i3));
+                        this.q3 = Math.min(this.q3, this.o3.getLineLeft(i3));
+                    }
+                }
+                canvas.save();
+                y69.m(this.o3.getHeight() + nm.M(64.0f), 2.0f, d, ((getWidth() - this.p3) / 2.0f) - this.q3, canvas);
+                this.o3.draw(canvas);
+                canvas.restore();
+            }
+        }
+        super.dispatchDraw(canvas);
+        if (hqaVar.L) {
+            float f = hqaVar.M + 0.010666667f;
+            hqaVar.M = f;
+            if (f >= 1.0f) {
+                hqaVar.M = 0.0f;
+                hqaVar.L = false;
+                hqaVar.K = 0;
+            }
+            invalidate();
+        }
+        fs6 fs6Var = this.r3;
+        if (fs6Var == null) {
+            int currentAccount = eVar.getCurrentAccount();
+            fs6[] fs6VarArr = fs6.n;
+            if (fs6VarArr[currentAccount] == null) {
+                fs6VarArr[currentAccount] = new fs6(currentAccount, (byte) 2);
+            }
+            fs6Var = fs6VarArr[currentAccount];
+            this.r3 = fs6Var;
+        }
+        fs6Var.d(this);
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        e eVar = this.y3.k1;
+        if (eVar != null && eVar.isInPreviewMode()) {
+            this.u3 = motionEvent.getY();
+            if (motionEvent.getAction() == 1) {
+                eVar.finishPreviewFragment();
+                return true;
+            }
+            if (motionEvent.getAction() == 2) {
+                float f = this.v3 - this.u3;
+                eVar.movePreviewFragment(f);
+                if (f < 0.0f) {
+                    this.v3 = this.u3;
+                }
+            }
+            return true;
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final SparseArray getMessageAlphaEnter() {
+        return this.y3.F1;
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        hqa hqaVar = this.w3;
+        this.y3.A(hqaVar, hqaVar.h, this.x3);
+        if (hqaVar.y == 0) {
+            PhotoViewer.s0().s();
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        vd5 vd5Var;
+        int measuredWidth = getMeasuredWidth();
+        hqa hqaVar = this.w3;
+        if (measuredWidth > 0 && View.MeasureSpec.getSize(i) != getMeasuredWidth() && (vd5Var = hqaVar.O) != null) {
+            vd5Var.c();
+        }
+        nsa.L1(hqaVar, View.MeasureSpec.getSize(i));
+        super.onMeasure(i, i2);
+    }
+
+    @Override
+    public final boolean performAccessibilityAction(int r4, android.os.Bundle r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kqa.performAccessibilityAction(int, android.os.Bundle):boolean");
+    }
+
+    @Override
+    public final void q0(int i) {
+        e eVar;
+        boolean z = this.M1;
+        nsa nsaVar = this.y3;
+        if (z && nsaVar.getSelectedTab() == 11 && (eVar = nsaVar.k1) != null) {
+            nm.x1(eVar.getParentActivity().getCurrentFocus());
+        }
+        nsaVar.C();
+        gh9 adapter = getAdapter();
+        xra xraVar = nsaVar.y;
+        if (adapter == xraVar) {
+            ArrayList arrayList = xraVar.h;
+            arrayList.clear();
+            for (int i2 = 0; i2 < getChildCount(); i2++) {
+                View childAt = getChildAt(i2);
+                if (childAt instanceof pd2) {
+                    arrayList.add(((pd2) childAt).getMessageObject());
+                }
+            }
+            mk7.w1(xraVar.d).i(arrayList, xraVar.s.c1);
         }
     }
 }

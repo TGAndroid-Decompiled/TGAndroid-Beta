@@ -1,44 +1,58 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Message;
-import java.util.TreeMap;
-public final class so8 implements Handler.Callback {
-    public final bl2 a;
-    public final i75 b;
-    public z73 f;
-    public boolean h;
-    public boolean n;
-    public boolean r;
-    public final TreeMap e = new TreeMap();
-    public final Handler d = t7f.r(this);
-    public final ct c = new ct((byte) 1);
+import android.os.Bundle;
+import android.os.Looper;
+import j$.util.DesugarCollections;
+import java.util.Map;
+public final class so8 {
+    public byte a;
+    public Object b;
+    public Object c;
 
-    public so8(z73 z73Var, i75 i75Var, bl2 bl2Var) {
-        this.f = z73Var;
-        this.b = i75Var;
-        this.a = bl2Var;
+    public so8() {
+        this.b = DesugarCollections.synchronizedMap(new qva(0));
+        this.a = (byte) 0;
     }
 
-    @Override
-    public final boolean handleMessage(Message message) {
-        if (!this.r) {
-            if (message.what != 1) {
-                return false;
+    public final void a(String str, ba6 ba6Var) {
+        Map map = (Map) this.b;
+        if (!map.containsKey(str)) {
+            map.put(str, ba6Var);
+            if (this.a > 0) {
+                new yi9(Looper.getMainLooper(), (byte) 4).post(new wz1(this, ba6Var, str, (byte) 4));
+                return;
             }
-            qo8 qo8Var = (qo8) message.obj;
-            long j = qo8Var.a;
-            long j2 = qo8Var.b;
-            Long valueOf = Long.valueOf(j2);
-            TreeMap treeMap = this.e;
-            Long l = (Long) treeMap.get(valueOf);
-            if (l == null) {
-                treeMap.put(Long.valueOf(j2), Long.valueOf(j));
-                return true;
-            } else if (l.longValue() > j) {
-                treeMap.put(Long.valueOf(j2), Long.valueOf(j));
+            return;
+        }
+        ej6.j(zt6.q("LifecycleCallback with tag ", str, " already added to this fragment.", new StringBuilder(str.length() + 59)));
+    }
+
+    public final void b(Bundle bundle) {
+        Bundle bundle2;
+        this.a = (byte) 1;
+        this.c = bundle;
+        for (Map.Entry entry : ((Map) this.b).entrySet()) {
+            ba6 ba6Var = (ba6) entry.getValue();
+            if (bundle != null) {
+                bundle2 = bundle.getBundle((String) entry.getKey());
+            } else {
+                bundle2 = null;
+            }
+            ba6Var.onCreate(bundle2);
+        }
+    }
+
+    public final void c(Bundle bundle) {
+        if (bundle != null) {
+            for (Map.Entry entry : ((Map) this.b).entrySet()) {
+                Bundle bundle2 = new Bundle();
+                ((ba6) entry.getValue()).onSaveInstanceState(bundle2);
+                bundle.putBundle((String) entry.getKey(), bundle2);
             }
         }
-        return true;
+    }
+
+    public so8(int i) {
+        this.a = i;
     }
 }

@@ -1,14 +1,9 @@
 package defpackage;
 
-import org.telegram.tgnet.OutputSerializedData;
-public final class aad extends y9d {
-    @Override
-    public final String getName() {
-        return "messages.allStickersNotModified";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-395967805);
-    }
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+public abstract class aad extends TLObject {
+    public int saved_count;
+    public ArrayList<zzb> contacts = new ArrayList<>();
+    public ArrayList<k2d> users = new ArrayList<>();
 }

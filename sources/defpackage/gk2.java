@@ -1,31 +1,54 @@
 package defpackage;
 
+import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 public final class gk2 {
-    public final byte a;
-    public final Method b;
+    public final HashMap a = new HashMap();
+    public final HashMap b;
 
-    public gk2(int i, Method method) {
-        this.a = i;
-        this.b = method;
-        method.setAccessible(true);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof gk2) {
-                gk2 gk2Var = (gk2) obj;
-                if (this.a == gk2Var.a && this.b.getName().equals(gk2Var.b.getName())) {
-                    return true;
-                }
-                return false;
+    public gk2(HashMap hashMap) {
+        this.b = hashMap;
+        for (Map.Entry entry : hashMap.entrySet()) {
+            x96 x96Var = (x96) entry.getValue();
+            List list = (List) this.a.get(x96Var);
+            if (list == null) {
+                list = new ArrayList();
+                this.a.put(x96Var, list);
             }
-            return false;
+            list.add((hk2) entry.getKey());
         }
-        return true;
     }
 
-    public final int hashCode() {
-        return this.b.getName().hashCode() + (this.a * 31);
+    public static void a(List list, ha6 ha6Var, x96 x96Var, Object obj) {
+        if (list != null) {
+            for (int size = list.size() - 1; size >= 0; size--) {
+                hk2 hk2Var = (hk2) list.get(size);
+                Method method = hk2Var.b;
+                try {
+                    byte b = hk2Var.a;
+                    if (b != 0) {
+                        if (b != 1) {
+                            if (b == 2) {
+                                method.invoke(obj, ha6Var, x96Var);
+                            }
+                        } else {
+                            method.invoke(obj, ha6Var);
+                        }
+                    } else {
+                        method.invoke(obj, null);
+                    }
+                } catch (IllegalAccessException e) {
+                    cze.i(e);
+                    return;
+                } catch (InvocationTargetException e2) {
+                    cze.g("Failed to call observer method", e2.getCause());
+                    return;
+                }
+            }
+        }
     }
 }

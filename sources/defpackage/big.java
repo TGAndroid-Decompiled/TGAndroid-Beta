@@ -1,17 +1,42 @@
 package defpackage;
-public final class big implements mz7 {
-    public static final big a = new Object();
+public final class big implements ci1 {
+    public final w2g a;
 
-    static {
-        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)), 3)), 4)), 5)));
+    public big(w2g w2gVar) {
+        this.a = w2gVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
+    public final void a(nkg nkgVar) {
+        ryh.i(nkgVar, "channel must not be null");
+    }
+
+    @Override
+    public final void b(nkg nkgVar) {
+        ryh.i(nkgVar, "channel must not be null");
+    }
+
+    @Override
+    public final void c(nkg nkgVar) {
+        ryh.i(nkgVar, "channel must not be null");
+    }
+
+    @Override
+    public final void d(nkg nkgVar) {
+        ryh.i(nkgVar, "channel must not be null");
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        throw new ClassCastException();
+        if (obj != null && big.class == obj.getClass() && this.a == ((big) obj).a) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

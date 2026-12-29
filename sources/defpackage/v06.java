@@ -1,66 +1,31 @@
 package defpackage;
 
-import android.view.View;
-public final class v06 implements View.OnClickListener {
+import android.view.KeyEvent;
+public final class v06 implements k8 {
     public final byte a;
-    public final g16 b;
-    public final Runnable c;
+    public final h16 b;
 
-    public v06(g16 g16Var, Runnable runnable, byte b) {
+    public v06(h16 h16Var, byte b) {
         this.a = b;
-        this.b = g16Var;
-        this.c = runnable;
+        this.b = h16Var;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void n(KeyEvent keyEvent) {
+        a16 a16Var;
+        a16 a16Var2;
         byte b = this.a;
-        Runnable runnable = this.c;
-        g16 g16Var = this.b;
+        h16 h16Var = this.b;
         switch (b) {
             case 0:
-                runnable.run();
-                if (g16Var.Q) {
-                    g16Var.v();
-                    return;
-                }
-                return;
-            case 1:
-                g16Var.v();
-                runnable.run();
-                return;
-            case 2:
-                if (runnable != null) {
-                    int i = -g16Var.R;
-                    g16Var.R = i;
-                    nm.F3(i, view, null);
-                    oy0.APP_ERROR.a();
-                    runnable.run();
-                    return;
-                }
-                return;
-            case 3:
-                if (runnable != null) {
-                    runnable.run();
-                }
-                if (g16Var.Q) {
-                    g16Var.v();
-                    return;
-                }
-                return;
-            case 4:
-                runnable.run();
-                if (g16Var.Q) {
-                    g16Var.v();
+                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (a16Var = h16Var.m) != null && a16Var.isShowing()) {
+                    h16Var.v();
                     return;
                 }
                 return;
             default:
-                if (runnable != null) {
-                    runnable.run();
-                }
-                if (g16Var.Q) {
-                    g16Var.v();
+                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (a16Var2 = h16Var.m) != null && a16Var2.isShowing()) {
+                    h16Var.v();
                     return;
                 }
                 return;

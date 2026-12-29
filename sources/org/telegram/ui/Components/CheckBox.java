@@ -85,7 +85,7 @@ public class CheckBox extends View {
             }
             ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this, "progress", f);
             this.s = ofFloat;
-            ofFloat.addListener(new ch2(this, (byte) 1));
+            ofFloat.addListener(new dh2(this, (byte) 1));
             this.s.setDuration(300L);
             this.s.start();
             return;

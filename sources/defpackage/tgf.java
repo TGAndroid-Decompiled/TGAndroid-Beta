@@ -1,3 +1,12 @@
 package defpackage;
-public interface tgf {
+public final class tgf {
+    public final double a;
+    public final int b;
+    public final int c;
+
+    public tgf(int i, int i2, double d) {
+        this.a = d;
+        this.b = i;
+        this.c = i2;
+    }
 }

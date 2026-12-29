@@ -1,41 +1,14 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-public abstract class vqc extends TLObject {
-    public cic peer;
+import org.telegram.tgnet.OutputSerializedData;
+public final class vqc extends lqc {
+    @Override
+    public final String getName() {
+        return "sendMessageRecordRoundAction";
+    }
 
-    public static vqc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        switch (i) {
-            case -1779253276:
-                tLObject = new TLObject();
-                break;
-            case -1269320843:
-                tLObject = new TLObject();
-                break;
-            case -670195363:
-                tLObject = new TLObject();
-                break;
-            case -382740222:
-                tLObject = new TLObject();
-                break;
-            case -110658899:
-                tLObject = new TLObject();
-                break;
-            case 621656824:
-                tLObject = new TLObject();
-                break;
-            case 1617438738:
-                tLObject = new TLObject();
-                break;
-            case 2069236235:
-                tLObject = new TLObject();
-                break;
-            default:
-                tLObject = null;
-                break;
-        }
-        return (vqc) TLObject.TLdeserialize("StarsTransactionPeer", tLObject, inputSerializedData, i, z);
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1997373508);
     }
 }

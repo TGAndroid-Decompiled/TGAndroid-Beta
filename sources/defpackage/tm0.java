@@ -12,7 +12,7 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.messenger.a;
-public final class tm0 extends FrameLayout implements uv7, tie {
+public final class tm0 extends FrameLayout implements ax7, rle {
     public boolean H;
     public int I;
     public int J;
@@ -20,10 +20,10 @@ public final class tm0 extends FrameLayout implements uv7, tie {
     public TextView b;
     public ie c;
     public ie d;
-    public ua9 e;
+    public nc9 e;
     public ScrollView f;
     public AnimatorSet h;
-    public o8d n;
+    public ibd n;
     public String r;
     public int s;
     public int w;
@@ -58,20 +58,20 @@ public final class tm0 extends FrameLayout implements uv7, tie {
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == yv7.a2) {
+        if (i == ex7.a2) {
             String str = (String) objArr[0];
             String str2 = this.r;
             if (str2 != null && str2.equals(str)) {
                 a(false);
                 a.a.u((Activity) getContext(), this.n.document);
             }
-        } else if (i == yv7.b2) {
+        } else if (i == ex7.b2) {
             String str3 = (String) objArr[0];
             String str4 = this.r;
             if (str4 != null && str4.equals(str3)) {
                 a(false);
             }
-        } else if (i == yv7.Z1) {
+        } else if (i == ex7.Z1) {
             String str5 = (String) objArr[0];
             String str6 = this.r;
             if (str6 != null && str6.equals(str5)) {
@@ -96,9 +96,9 @@ public final class tm0 extends FrameLayout implements uv7, tie {
     public void setVisibility(int i) {
         super.setVisibility(i);
         if (i == 8) {
-            yv7.f(this.s).n(this, yv7.a2);
-            yv7.f(this.s).n(this, yv7.b2);
-            yv7.f(this.s).n(this, yv7.Z1);
+            ex7.f(this.s).n(this, ex7.a2);
+            ex7.f(this.s).n(this, ex7.b2);
+            ex7.f(this.s).n(this, ex7.Z1);
         }
     }
 
@@ -109,7 +109,7 @@ public final class tm0 extends FrameLayout implements uv7, tie {
         GradientDrawable gradientDrawable = this.y;
         GradientDrawable gradientDrawable2 = this.x;
         try {
-            int v0 = aje.v0(null, aje.X5, false);
+            int v0 = yle.v0(null, yle.X5, false);
             if (!this.H || v0 != this.I) {
                 this.I = v0;
                 if (gradientDrawable2 != null) {
@@ -129,7 +129,7 @@ public final class tm0 extends FrameLayout implements uv7, tie {
                     gradientDrawable.setColors(new int[]{v0, 0});
                 }
             }
-            int v02 = aje.v0(null, aje.m8, false);
+            int v02 = yle.v0(null, yle.m8, false);
             ScrollView scrollView = this.f;
             if (scrollView != null && (!this.H || v02 != this.J)) {
                 this.J = v02;
@@ -138,7 +138,7 @@ public final class tm0 extends FrameLayout implements uv7, tie {
             this.H = true;
             invalidate();
         } catch (Exception e) {
-            tg4.g(e, true);
+            ug4.g(e, true);
         }
     }
 

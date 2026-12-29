@@ -1,11 +1,17 @@
 package defpackage;
+public final class f6h implements s08 {
+    public static final f6h a = new Object();
 
-import java.io.Serializable;
-public final class f6h extends k6h implements Serializable {
-    public final byte[] b;
+    static {
+        zkg.l(mob.p(jdg.class, mob.r(mob.p(jdg.class, new icg(1)), 2)));
+    }
 
-    public f6h(byte[] bArr) {
-        bArr.getClass();
-        this.b = bArr;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,36 +1,33 @@
 package defpackage;
-public final class qy5 extends ks5 {
-    public final String b;
-    public final String c;
-    public final String d;
 
-    public qy5(String str, String str2, String str3) {
-        super("----");
-        this.b = str;
-        this.c = str2;
-        this.d = str3;
-    }
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+public abstract class qy5 {
+    public static final Charset a;
+    public static final byte[] b;
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && qy5.class == obj.getClass()) {
-                qy5 qy5Var = (qy5) obj;
-                if (this.c.equals(qy5Var.c) && this.b.equals(qy5Var.b) && this.d.equals(qy5Var.d)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    static {
+        Charset.forName("US-ASCII");
+        a = Charset.forName("UTF-8");
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
+        try {
+            new om2(bArr, 0, 0, false).e(0);
+        } catch (ez5 e) {
+            throw new IllegalArgumentException(e);
         }
-        return true;
     }
 
-    public final int hashCode() {
-        return this.d.hashCode() + du2.k(du2.k(527, 31, this.b), 31, this.c);
+    public static void a(Object obj, String str) {
+        if (obj != null) {
+            return;
+        }
+        i3g.j(str);
     }
 
-    @Override
-    public final String toString() {
-        return this.a + ": domain=" + this.b + ", description=" + this.c;
+    public static int b(long j) {
+        return (int) (j ^ (j >>> 32));
     }
 }

@@ -1,17 +1,16 @@
 package defpackage;
-public final class g1h implements mz7 {
+public final class g1h implements s08 {
     public static final g1h a = new Object();
-
-    static {
-        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)), 3)), 4)));
-    }
+    public static final lf4 b = new lf4("logEventKey", h50.o(zkg.i(kqg.class, new cpg(1))));
+    public static final lf4 c = new lf4("eventCount", h50.o(zkg.i(kqg.class, new cpg(2))));
+    public static final lf4 d = new lf4("inferenceDurationStats", h50.o(zkg.i(kqg.class, new cpg(3))));
 
     @Override
     public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        mvg mvgVar = (mvg) obj;
+        t08 t08Var = (t08) obj2;
+        t08Var.a(b, mvgVar.a);
+        t08Var.a(c, mvgVar.b);
+        t08Var.a(d, mvgVar.c);
     }
 }

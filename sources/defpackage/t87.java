@@ -1,93 +1,35 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Rect;
-import android.view.MenuItem;
-import android.view.View;
-import android.widget.AdapterView;
-import android.widget.FrameLayout;
-import android.widget.HeaderViewListAdapter;
-import android.widget.ListAdapter;
-import android.widget.PopupWindow;
-public abstract class t87 implements csa, d97, AdapterView.OnItemClickListener {
-    public Rect a;
+import java.util.ArrayList;
+public final class t87 implements wz6, ry2 {
+    public final d97 a;
 
-    public static int m(ListAdapter listAdapter, Context context, int i) {
-        int count = listAdapter.getCount();
-        FrameLayout frameLayout = null;
-        View view = null;
-        int i2 = 0;
-        int i3 = 0;
-        for (int i4 = 0; i4 < count; i4++) {
-            int itemViewType = listAdapter.getItemViewType(i4);
-            if (itemViewType != i3) {
-                view = null;
-                i3 = itemViewType;
-            }
-            if (frameLayout == null) {
-                frameLayout = new FrameLayout(context);
-            }
-            view = listAdapter.getView(i4, view, frameLayout);
-            view.measure(0, 0);
-            int measuredWidth = view.getMeasuredWidth();
-            if (measuredWidth >= i) {
-                return i;
-            }
-            if (measuredWidth > i2) {
-                i2 = measuredWidth;
-            }
-        }
-        return i2;
+    public t87(d97 d97Var) {
+        this.a = d97Var;
     }
 
     @Override
-    public final boolean d(n87 n87Var) {
-        return false;
-    }
-
-    @Override
-    public final boolean i(n87 n87Var) {
-        return false;
-    }
-
-    public abstract void n(View view);
-
-    public abstract void o(boolean z);
-
-    @Override
-    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
-        g87 g87Var;
-        int i2;
-        ListAdapter listAdapter = (ListAdapter) adapterView.getAdapter();
-        if (listAdapter instanceof HeaderViewListAdapter) {
-            g87Var = (g87) ((HeaderViewListAdapter) listAdapter).getWrappedAdapter();
+    public final void c(String str, ArrayList arrayList) {
+        boolean z;
+        d97 d97Var = this.a;
+        d97Var.R = arrayList;
+        d97Var.M = null;
+        d97Var.E0 = null;
+        d97Var.y = null;
+        d97Var.H = null;
+        d97Var.N = null;
+        d97Var.U = null;
+        d97Var.Q = null;
+        d97Var.O = null;
+        d97Var.T = null;
+        d97Var.f();
+        kf4 kf4Var = d97Var.Z;
+        ArrayList arrayList2 = d97Var.R;
+        if (arrayList2 != null && !arrayList2.isEmpty()) {
+            z = true;
         } else {
-            g87Var = (g87) listAdapter;
+            z = false;
         }
-        j87 j87Var = g87Var.a;
-        MenuItem menuItem = (MenuItem) listAdapter.getItem(i);
-        if (!(this instanceof ve1)) {
-            i2 = 0;
-        } else {
-            i2 = 4;
-        }
-        j87Var.q(menuItem, this, i2);
-    }
-
-    public abstract void p(int i);
-
-    public abstract void q(int i);
-
-    public abstract void r(PopupWindow.OnDismissListener onDismissListener);
-
-    public abstract void s(boolean z);
-
-    public abstract void t(int i);
-
-    public void l(j87 j87Var) {
-    }
-
-    @Override
-    public final void k(Context context, j87 j87Var) {
+        kf4Var.O(z);
     }
 }

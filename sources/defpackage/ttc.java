@@ -1,26 +1,14 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class ttc extends zsc {
-    public long channel_id;
-    public boolean enabled;
-
+public final class ttc extends ntc {
     @Override
     public final String getName() {
-        return "updateChannelViewForumAsMessages";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.channel_id = inputSerializedData.readInt64(z);
-        this.enabled = inputSerializedData.readBool(z);
+        return "starsTransactionPeerPlayMarket";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(129403168);
-        outputSerializedData.writeInt64(this.channel_id);
-        outputSerializedData.writeBool(this.enabled);
+        outputSerializedData.writeInt32(2069236235);
     }
 }

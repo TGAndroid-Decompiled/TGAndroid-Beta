@@ -1,40 +1,112 @@
 package defpackage;
-public final class fo7 implements hm7 {
-    public final int a;
 
-    public fo7(int i) {
-        this.a = i;
+import java.util.Collection;
+import java.util.Deque;
+import java.util.List;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadFactory;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+public final class fo7 implements ExecutorService, AutoCloseable {
+    public static final ThreadLocal b = new ThreadLocal();
+    public final ThreadPoolExecutor a;
+
+    public fo7() {
+        ThreadFactory defaultThreadFactory = Executors.defaultThreadFactory();
+        int availableProcessors = Runtime.getRuntime().availableProcessors();
+        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(availableProcessors, availableProcessors, 60L, TimeUnit.SECONDS, new LinkedBlockingQueue(), new rf3(defaultThreadFactory, (byte) 2));
+        this.a = threadPoolExecutor;
+        threadPoolExecutor.allowCoreThreadTimeOut(true);
     }
 
     @Override
-    public final dt4 a() {
-        return null;
+    public final boolean awaitTermination(long j, TimeUnit timeUnit) {
+        return this.a.awaitTermination(j, timeUnit);
     }
 
     @Override
-    public final byte[] c() {
-        return null;
+    public final void close() {
+        a3.e(this);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void execute(Runnable runnable) {
+        Deque deque = (Deque) b.get();
+        if (deque != null && deque.size() <= 1) {
+            deque.add(runnable);
+            if (deque.size() <= 1) {
+                do {
+                    runnable.run();
+                    deque.removeFirst();
+                    runnable = (Runnable) deque.peekFirst();
+                } while (runnable != null);
+                return;
+            }
+            return;
         }
-        if ((obj instanceof fo7) && this.a == ((fo7) obj).a) {
-            return true;
-        }
-        return false;
+        this.a.execute(new l2a(runnable, (byte) 3));
     }
 
-    public final int hashCode() {
-        return this.a;
+    @Override
+    public final List invokeAll(Collection collection) {
+        return this.a.invokeAll(collection);
+    }
+
+    @Override
+    public final Object invokeAny(Collection collection) {
+        return this.a.invokeAny(collection);
+    }
+
+    @Override
+    public final boolean isShutdown() {
+        return this.a.isShutdown();
+    }
+
+    @Override
+    public final boolean isTerminated() {
+        return this.a.isTerminated();
+    }
+
+    @Override
+    public final void shutdown() {
+        this.a.shutdown();
+    }
+
+    @Override
+    public final List shutdownNow() {
+        return this.a.shutdownNow();
+    }
+
+    @Override
+    public final Future submit(Runnable runnable) {
+        return this.a.submit(runnable);
     }
 
     public final String toString() {
-        return "Mp4AlternateGroup: " + this.a;
+        return this.a.toString();
     }
 
     @Override
-    public final void b(tz6 tz6Var) {
+    public final List invokeAll(Collection collection, long j, TimeUnit timeUnit) {
+        return this.a.invokeAll(collection, j, timeUnit);
+    }
+
+    @Override
+    public final Object invokeAny(Collection collection, long j, TimeUnit timeUnit) {
+        return this.a.invokeAny(collection, j, timeUnit);
+    }
+
+    @Override
+    public final Future submit(Runnable runnable, Object obj) {
+        return this.a.submit(runnable, obj);
+    }
+
+    @Override
+    public final Future submit(Callable callable) {
+        return this.a.submit(callable);
     }
 }

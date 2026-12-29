@@ -1,13 +1,16 @@
 package defpackage;
-public final class v73 extends ze {
+
+import java.io.Closeable;
+public final class v73 implements Closeable {
+    public e79 a;
+    public t9 b;
+    public e79 c;
+    public x33 d;
+    public e79 e;
+    public e79 f;
+
     @Override
-    public final int f(int i) {
-        if (i == aje.b5) {
-            return -14277082;
-        }
-        if (i != aje.d5 && i != aje.B5 && i != aje.u5) {
-            return aje.u0(i, this.S0);
-        }
-        return -1;
+    public final void close() {
+        ((a2a) this.e.mo6get()).close();
     }
 }

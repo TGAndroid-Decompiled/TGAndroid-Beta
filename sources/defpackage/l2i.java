@@ -1,17 +1,12 @@
 package defpackage;
 public final class l2i {
-    public final boolean equals(Object obj) {
-        if (obj == this || (obj instanceof l2i)) {
-            return true;
-        }
-        return false;
-    }
+    public final gxh a;
+    public final f3i b;
+    public final owh c;
 
-    public final int hashCode() {
-        return 1269983555;
-    }
-
-    public final String toString() {
-        return "MLKitLoggingOptions{libraryName=vision-common, enableFirelog=true, firelogEventType=1}";
+    public l2i(sbg sbgVar) {
+        this.a = (gxh) sbgVar.b;
+        this.b = (f3i) sbgVar.c;
+        this.c = (owh) sbgVar.d;
     }
 }

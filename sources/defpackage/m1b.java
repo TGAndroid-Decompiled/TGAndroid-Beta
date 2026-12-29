@@ -1,227 +1,25 @@
 package defpackage;
+public final class m1b implements mbf {
+    public final byte a;
+    public final v4b b;
 
-import android.content.Context;
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import android.graphics.CornerPathEffect;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class m1b extends View {
-    public final TextPaint a;
-    public final ad6 b;
-    public final Paint c;
-    public final Paint d;
-    public StaticLayout e;
-    public boolean f;
-    public int h;
-    public int n;
-    public BitmapShader r;
-    public Matrix s;
-    public Matrix w;
-    public CharSequence x;
-
-    public m1b(Context context) {
-        super(context);
-        this.h = nm.M(6.0f);
-        this.n = nm.M(2.0f);
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        textPaint.setColor(-1);
-        textPaint.setTextSize(nm.M(13.0f));
-        Paint paint = new Paint(1);
-        this.c = paint;
-        paint.setPathEffect(new CornerPathEffect(nm.M(9.66f)));
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        paint2.setPathEffect(new CornerPathEffect(nm.M(9.66f)));
-        this.b = new ad6(true);
-    }
-
-    public final void a(int i, dmc dmcVar) {
-        int i2;
-        if (dmcVar != null && dmcVar.from_id != null && (dmcVar.gift instanceof TL_stars.TL_starGiftUnique)) {
-            setVisibility(0);
-            long e = b6f.h(i).e();
-            long n = fj3.n(dmcVar.from_id);
-            long n2 = fj3.n(dmcVar.gift.owner_id);
-            if (e == n) {
-                if (dmcVar.gift.crafted) {
-                    i2 = 2131749297;
-                } else {
-                    i2 = 2131749298;
-                }
-                set(nm.X2(ki6.a0(null, null, i2, ki6.r(dmcVar.date, false))));
-                return;
-            } else if (e == n2) {
-                set(nm.X2(ki6.a0(null, null, 2131749264, fj3.r(i, n), ki6.r(dmcVar.date, false))));
-                return;
-            } else {
-                set(nm.X2(ki6.a0(null, null, 2131749263, fj3.r(i, n), fj3.r(i, n2), ki6.r(dmcVar.date, false))));
-                return;
-            }
-        }
-        setVisibility(8);
-    }
-
-    public final void b(int i, CharSequence charSequence) {
-        if (i <= 0) {
-            this.x = charSequence;
-            return;
-        }
-        this.e = new StaticLayout(charSequence, this.a, i - nm.M(18.0f), Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
-        ad6 ad6Var = this.b;
-        ad6Var.rewind();
-        int i2 = this.h;
-        int i3 = this.n;
-        ad6Var.e = i2;
-        ad6Var.f = i3;
-        if (this.f) {
-            ad6Var.e(null, 0, 0.0f, 0.0f);
-            float width = this.e.getWidth();
-            float f = Float.MIN_VALUE;
-            float f2 = 0.0f;
-            for (int i4 = 0; i4 < this.e.getLineCount(); i4++) {
-                width = Math.min(width, this.e.getLineLeft(i4));
-                f = Math.min(f, this.e.getLineTop(i4));
-                f2 = Math.max(f2, this.e.getLineRight(i4));
-                this.e.getLineBottom(i4);
-            }
-            this.b.addRect(width, f, f2, this.e.getHeight(), Path.Direction.CW);
-        } else {
-            ad6Var.e(this.e, 0, 0.0f, 0.0f);
-            StaticLayout staticLayout = this.e;
-            staticLayout.getSelectionPath(0, staticLayout.getText().length(), ad6Var);
-            ad6Var.a();
-        }
-        invalidate();
+    public m1b(v4b v4bVar, byte b) {
+        this.a = b;
+        this.b = v4bVar;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        Matrix matrix;
-        super.onDraw(canvas);
-        if (this.e != null) {
-            canvas.save();
-            canvas.translate((getWidth() - this.e.getWidth()) / 2.0f, nm.M(16.0f));
-            Matrix matrix2 = this.s;
-            if (matrix2 != null) {
-                matrix2.reset();
-                this.w.reset();
-                m1b m1bVar = this;
-                while (true) {
-                    matrix = this.w;
-                    if (m1bVar == 0) {
-                        break;
-                    }
-                    matrix.postConcat(m1bVar.getMatrix());
-                    if (m1bVar.getParent() instanceof View) {
-                        m1bVar = (View) m1bVar.getParent();
-                    } else {
-                        m1bVar = 0;
-                    }
+    public final Object run() {
+        byte b = this.a;
+        v4b v4bVar = this.b;
+        switch (b) {
+            case 0:
+                return v4bVar.i();
+            default:
+                if (!v4bVar.L) {
+                    return v4bVar.U0();
                 }
-                matrix.invert(this.s);
-                this.s.preTranslate((-this.h) / 2, -nm.M(16.0f));
-                this.s.preScale(12.0f, 12.0f);
-                this.r.setLocalMatrix(this.s);
-            }
-            Paint paint = this.c;
-            ad6 ad6Var = this.b;
-            canvas.drawPath(ad6Var, paint);
-            int q1 = aje.q1(0.35f, -16777216);
-            Paint paint2 = this.d;
-            paint2.setColor(q1);
-            canvas.drawPath(ad6Var, paint2);
-            this.e.draw(canvas);
-            canvas.restore();
+                return null;
         }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int height;
-        int size = View.MeasureSpec.getSize(i);
-        CharSequence charSequence = this.x;
-        if (charSequence != null) {
-            b(size, charSequence);
-        }
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, 1073741824);
-        StaticLayout staticLayout = this.e;
-        if (staticLayout == null) {
-            height = 0;
-        } else {
-            height = staticLayout.getHeight() + nm.M(32.0f);
-        }
-        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(height, 1073741824));
-        setPivotX(getMeasuredWidth() / 2.0f);
-        setPivotY(getMeasuredHeight());
-    }
-
-    public void set(xa7 xa7Var) {
-        TLRPC.Message message;
-        int i;
-        if (xa7Var != null && (message = xa7Var.k) != null && message.action != null) {
-            int i2 = xa7Var.K1;
-            long e = b6f.h(i2).e();
-            ibc ibcVar = xa7Var.k.action;
-            if (ibcVar instanceof cec) {
-                cec cecVar = (cec) ibcVar;
-                setVisibility(8);
-                return;
-            } else if (ibcVar instanceof gec) {
-                gec gecVar = (gec) ibcVar;
-                cic cicVar = gecVar.from_id;
-                if (cicVar == null) {
-                    setVisibility(8);
-                    return;
-                }
-                long n = fj3.n(cicVar);
-                long n2 = fj3.n(gecVar.peer);
-                if (e == n) {
-                    if (!gecVar.craft && !gecVar.gift.crafted) {
-                        i = 2131749298;
-                    } else {
-                        i = 2131749297;
-                    }
-                    set(nm.X2(ki6.a0(null, null, i, ki6.r(xa7Var.k.date, false))));
-                } else if (e == n2) {
-                    set(nm.X2(ki6.a0(null, null, 2131749264, fj3.r(i2, n), ki6.r(xa7Var.k.date, false))));
-                } else {
-                    set(nm.X2(ki6.a0(null, null, 2131749263, fj3.r(i2, n), fj3.r(i2, n2), ki6.r(xa7Var.k.date, false))));
-                }
-                setVisibility(0);
-                return;
-            } else {
-                setVisibility(8);
-                return;
-            }
-        }
-        setVisibility(8);
-    }
-
-    public void setFullRect(boolean z) {
-        this.f = z;
-    }
-
-    public void setRoundRadius(float f) {
-        this.c.setPathEffect(new CornerPathEffect(f));
-        this.d.setPathEffect(new CornerPathEffect(f));
-    }
-
-    @Override
-    public void setTranslationY(float f) {
-        super.setTranslationY(f);
-        invalidate();
-    }
-
-    public void set(CharSequence charSequence) {
-        b(getMeasuredWidth(), charSequence);
     }
 }

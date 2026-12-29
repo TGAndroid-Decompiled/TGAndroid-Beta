@@ -15,59 +15,59 @@ public class w4 extends AccessibilityNodeProvider {
     public final byte a = 1;
     public final Object b;
 
-    public w4(pp6 pp6Var) {
-        this.b = pp6Var;
+    public w4(kq6 kq6Var) {
+        this.b = kq6Var;
     }
 
     @Override
     public final AccessibilityNodeInfo createAccessibilityNodeInfo(int i) {
-        jx8 jx8Var;
+        az8 az8Var;
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
             case 0:
-                v4 g = ((pp6) obj).g(i);
+                v4 g = ((kq6) obj).g(i);
                 if (g == null) {
                     return null;
                 }
                 return g.a;
             default:
                 int[] iArr = {0, 0};
-                mx8 mx8Var = (mx8) obj;
-                ArrayList arrayList = mx8Var.a;
-                mx8Var.getLocationOnScreen(iArr);
+                dz8 dz8Var = (dz8) obj;
+                ArrayList arrayList = dz8Var.a;
+                dz8Var.getLocationOnScreen(iArr);
                 if (i == -1) {
-                    AccessibilityNodeInfo obtain = AccessibilityNodeInfo.obtain(mx8Var);
-                    mx8Var.onInitializeAccessibilityNodeInfo(obtain);
+                    AccessibilityNodeInfo obtain = AccessibilityNodeInfo.obtain(dz8Var);
+                    dz8Var.onInitializeAccessibilityNodeInfo(obtain);
                     obtain.setEnabled(true);
                     for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                        obtain.addChild(mx8Var, ((jx8) arrayList.get(i2)).a);
+                        obtain.addChild(dz8Var, ((az8) arrayList.get(i2)).a);
                     }
                     return obtain;
                 }
                 int i3 = 0;
                 while (true) {
                     if (i3 < arrayList.size()) {
-                        if (((jx8) arrayList.get(i3)).a == i) {
-                            jx8Var = (jx8) arrayList.get(i3);
+                        if (((az8) arrayList.get(i3)).a == i) {
+                            az8Var = (az8) arrayList.get(i3);
                         } else {
                             i3++;
                         }
                     } else {
-                        jx8Var = null;
+                        az8Var = null;
                     }
                 }
-                if (jx8Var == null) {
+                if (az8Var == null) {
                     return null;
                 }
-                RectF rectF = jx8Var.d;
+                RectF rectF = az8Var.d;
                 if (rectF.isEmpty()) {
                     return null;
                 }
                 AccessibilityNodeInfo obtain2 = AccessibilityNodeInfo.obtain();
-                obtain2.setSource(mx8Var, i);
-                obtain2.setParent(mx8Var);
-                obtain2.setPackageName(mx8Var.getContext().getPackageName());
+                obtain2.setSource(dz8Var, i);
+                obtain2.setParent(dz8Var);
+                obtain2.setPackageName(dz8Var.getContext().getPackageName());
                 obtain2.addAction(16);
                 obtain2.addAction(64);
                 obtain2.setClickable(true);
@@ -75,7 +75,7 @@ public class w4 extends AccessibilityNodeProvider {
                 obtain2.setEnabled(true);
                 obtain2.setVisibleToUser(true);
                 obtain2.setClassName(Button.class.getName());
-                obtain2.setText(jx8Var.l.i());
+                obtain2.setText(az8Var.l.i());
                 Rect rect = new Rect((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
                 obtain2.setBoundsInParent(rect);
                 rect.offset(iArr[0], iArr[1]);
@@ -88,7 +88,7 @@ public class w4 extends AccessibilityNodeProvider {
     public final List findAccessibilityNodeInfosByText(String str, int i) {
         switch (this.a) {
             case 0:
-                ((pp6) this.b).getClass();
+                ((kq6) this.b).getClass();
                 return null;
             default:
                 return super.findAccessibilityNodeInfosByText(str, i);
@@ -99,7 +99,7 @@ public class w4 extends AccessibilityNodeProvider {
     public final AccessibilityNodeInfo findFocus(int i) {
         switch (this.a) {
             case 0:
-                v4 h = ((pp6) this.b).h(i);
+                v4 h = ((kq6) this.b).h(i);
                 if (h == null) {
                     return null;
                 }
@@ -111,44 +111,44 @@ public class w4 extends AccessibilityNodeProvider {
 
     @Override
     public final boolean performAction(int i, int i2, Bundle bundle) {
-        jx8 jx8Var;
+        az8 az8Var;
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
             case 0:
-                return ((pp6) obj).D(i, i2, bundle);
+                return ((kq6) obj).D(i, i2, bundle);
             default:
-                mx8 mx8Var = (mx8) obj;
-                ArrayList arrayList = mx8Var.a;
+                dz8 dz8Var = (dz8) obj;
+                ArrayList arrayList = dz8Var.a;
                 if (i == -1) {
-                    return mx8Var.performAccessibilityAction(i2, bundle);
+                    return dz8Var.performAccessibilityAction(i2, bundle);
                 }
                 int i3 = 0;
                 while (true) {
                     if (i3 < arrayList.size()) {
-                        if (((jx8) arrayList.get(i3)).a == i) {
-                            jx8Var = (jx8) arrayList.get(i3);
+                        if (((az8) arrayList.get(i3)).a == i) {
+                            az8Var = (az8) arrayList.get(i3);
                         } else {
                             i3++;
                         }
                     } else {
-                        jx8Var = null;
+                        az8Var = null;
                     }
                 }
-                if (jx8Var != null) {
+                if (az8Var != null) {
                     if (i2 == 64) {
-                        if (((AccessibilityManager) mx8Var.getContext().getSystemService("accessibility")).isTouchExplorationEnabled()) {
+                        if (((AccessibilityManager) dz8Var.getContext().getSystemService("accessibility")).isTouchExplorationEnabled()) {
                             AccessibilityEvent obtain = AccessibilityEvent.obtain(32768);
-                            obtain.setPackageName(mx8Var.getContext().getPackageName());
-                            obtain.setSource(mx8Var, i);
-                            if (mx8Var.getParent() != null) {
-                                mx8Var.getParent().requestSendAccessibilityEvent(mx8Var, obtain);
+                            obtain.setPackageName(dz8Var.getContext().getPackageName());
+                            obtain.setSource(dz8Var, i);
+                            if (dz8Var.getParent() != null) {
+                                dz8Var.getParent().requestSendAccessibilityEvent(dz8Var, obtain);
                             }
                         }
                     } else if (i2 == 16) {
-                        lx8 lx8Var = mx8Var.y;
-                        if (lx8Var != null) {
-                            ProfileActivity profileActivity = ((nx8) lx8Var).b;
+                        cz8 cz8Var = dz8Var.y;
+                        if (cz8Var != null) {
+                            ProfileActivity profileActivity = ((ez8) cz8Var).b;
                             RectF rectF = ProfileActivity.o7;
                             profileActivity.Q2(0.0f, 0.0f, i);
                         }
@@ -159,7 +159,7 @@ public class w4 extends AccessibilityNodeProvider {
         }
     }
 
-    public w4(mx8 mx8Var) {
-        this.b = mx8Var;
+    public w4(dz8 dz8Var) {
+        this.b = dz8Var;
     }
 }

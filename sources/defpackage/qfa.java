@@ -1,84 +1,53 @@
 package defpackage;
 
-import android.os.SystemClock;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class qfa {
-    public String e;
-    public String f;
-    public String g;
-    public long h;
-    public long i;
-    public int j;
-    public double k;
-    public long l;
-    public long m;
-    public final vfa o;
-    public final HashMap a = new HashMap();
-    public final HashMap b = new HashMap();
-    public final HashMap c = new HashMap();
-    public final ArrayList d = new ArrayList();
-    public int n = Integer.MAX_VALUE;
+public final class qfa implements Runnable {
+    public final ne7 H;
+    public final os8 I;
+    public final ArrayList J;
+    public final ArrayList K;
+    public final ArrayList a;
+    public final ArrayList b;
+    public final j5 c;
+    public final ArrayList d;
+    public final long e;
+    public final dc7 f;
+    public final dc7 h;
+    public final pv1 n;
+    public final boolean r;
+    public final int s;
+    public final zea w;
+    public final long x;
+    public final long y;
 
-    public qfa(vfa vfaVar) {
-        this.o = vfaVar;
+    public qfa(ArrayList arrayList, ArrayList arrayList2, j5 j5Var, ArrayList arrayList3, long j, dc7 dc7Var, dc7 dc7Var2, pv1 pv1Var, boolean z, int i, zea zeaVar, long j2, long j3, ne7 ne7Var, os8 os8Var, ArrayList arrayList4, ArrayList arrayList5) {
+        this.a = arrayList;
+        this.b = arrayList2;
+        this.c = j5Var;
+        this.d = arrayList3;
+        this.e = j;
+        this.f = dc7Var;
+        this.h = dc7Var2;
+        this.n = pv1Var;
+        this.r = z;
+        this.s = i;
+        this.w = zeaVar;
+        this.x = j2;
+        this.y = j3;
+        this.H = ne7Var;
+        this.I = os8Var;
+        this.J = arrayList4;
+        this.K = arrayList5;
     }
 
-    public final void a(String str, long j, float f) {
-        this.b.put(str, Float.valueOf(f));
-        Long valueOf = Long.valueOf(j);
-        HashMap hashMap = this.c;
-        hashMap.put(str, valueOf);
-        this.i = 0L;
-        for (Map.Entry entry : hashMap.entrySet()) {
-            this.i = ((Long) entry.getValue()).longValue() + this.i;
+    @Override
+    public final void run() {
+        ArrayList arrayList = this.a;
+        boolean isEmpty = arrayList.isEmpty();
+        ArrayList arrayList2 = this.b;
+        if (isEmpty && arrayList2.isEmpty()) {
+            return;
         }
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j2 = this.i;
-        long j3 = this.m;
-        if (j2 != j3) {
-            long j4 = this.l;
-            if (elapsedRealtime != j4) {
-                double d = (j2 - j3) / ((elapsedRealtime - j4) / 1000.0d);
-                double d2 = this.k;
-                if (d2 == 0.0d) {
-                    this.k = d;
-                } else {
-                    d = (d * 0.01d) + (0.99d * d2);
-                    this.k = d;
-                }
-                this.n = (int) (((this.h - j2) * 1000) / d);
-                this.m = j2;
-                this.l = elapsedRealtime;
-            }
-        }
-        int i = (int) ((((float) j2) / ((float) this.h)) * 100.0f);
-        if (this.j != i) {
-            this.j = i;
-            this.o.getNotificationCenter().k(yv7.y1, this.e);
-        }
-    }
-
-    public final void b() {
-        t9e t9eVar = new t9e();
-        t9eVar.user_id = new TLObject();
-        t9eVar.title = this.f;
-        t9eVar.short_name = this.e;
-        String str = this.g;
-        if (str != null) {
-            t9eVar.software = str;
-        }
-        ArrayList arrayList = this.d;
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            TLRPC.TL_inputStickerSetItem tL_inputStickerSetItem = ((ofa) arrayList.get(i)).f;
-            if (tL_inputStickerSetItem != null) {
-                t9eVar.stickers.add(tL_inputStickerSetItem);
-            }
-        }
-        this.o.getConnectionsManager().sendRequest(t9eVar, new pfa(this, t9eVar));
+        oha.U(this.s, this.e, 0L, this.x, this.y, this.c, this.n, null, this.f, this.h, null, this.H, this.I, this.w, null, null, arrayList, this.d, arrayList2, null, this.J, this.K, null, this.r, false);
     }
 }

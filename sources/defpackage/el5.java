@@ -1,38 +1,26 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class el5 implements mpa {
-    @Override
-    public final tub e() {
-        return null;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class el5 extends c4 {
+    public static final Parcelable.Creator<el5> CREATOR = new img((byte) 3);
+    public final String a;
+    public final byte[] b;
+    public final int c;
+
+    public el5(int i, String str, byte[] bArr) {
+        this.a = str;
+        this.b = bArr;
+        this.c = i;
     }
 
     @Override
-    public final kf9 f() {
-        return null;
-    }
-
-    @Override
-    public final boolean f0() {
-        return false;
-    }
-
-    @Override
-    public final boolean h(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view) {
-        return false;
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
-    }
-
-    @Override
-    public final void O() {
-    }
-
-    @Override
-    public final void d0() {
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = n0i.r(parcel, 20293);
+        n0i.l(parcel, 2, this.a);
+        n0i.c(parcel, 3, this.b);
+        n0i.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        n0i.s(parcel, r);
     }
 }

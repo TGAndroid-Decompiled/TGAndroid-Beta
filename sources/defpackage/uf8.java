@@ -1,15 +1,10 @@
 package defpackage;
-public final class uf8 implements tr7, ok {
-    public final zf8 a;
 
-    public uf8(zf8 zf8Var) {
-        this.a = zf8Var;
-    }
-
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class uf8 implements RequestDelegate {
     @Override
-    public final void C(int i, int i2, boolean z) {
-        zf8 zf8Var = this.a;
-        zf8Var.D1.R0(zf8Var.G1, z, i, 0L);
-        zf8Var.dismiss();
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
     }
 }

@@ -1,10 +1,10 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class tg9 implements Serializable {
-    public long a;
+import android.view.View;
+public interface tg9 {
+    boolean mo5e(float f, float f2, int i, View view);
 
-    public final String toString() {
-        return String.valueOf(this.a);
-    }
+    void j();
+
+    void p(float f);
 }

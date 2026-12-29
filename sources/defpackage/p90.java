@@ -15,10 +15,10 @@ public abstract class p90 {
 
     public static void a(Task task, Activity activity) {
         ?? obj = new Object();
-        int incrementAndGet = kjg.f.incrementAndGet();
+        int incrementAndGet = eng.f.incrementAndGet();
         obj.a = incrementAndGet;
-        kjg.e.put(incrementAndGet, obj);
-        kjg.d.postDelayed(obj, 600000L);
+        eng.e.put(incrementAndGet, obj);
+        eng.d.postDelayed(obj, 600000L);
         task.addOnCompleteListener(obj);
         FragmentTransaction beginTransaction = activity.getFragmentManager().beginTransaction();
         int i = obj.a;

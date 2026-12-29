@@ -1,29 +1,13 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class im9 implements Serializable {
-    public final Throwable a;
-
-    public im9(Throwable th) {
-        th.getClass();
-        this.a = th;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof im9) {
-            if (uy5.a(this.a, ((im9) obj).a)) {
-                return true;
-            }
-            return false;
+import android.view.View;
+public final class im9 extends a8 {
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
+            size = nm.M(250.0f);
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return "Failure(" + this.a + ')';
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), i2);
     }
 }

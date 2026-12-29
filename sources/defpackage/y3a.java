@@ -1,47 +1,106 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public final class y3a implements Runnable {
-    public final byte a;
-    public final e4a b;
+import android.content.Context;
+import android.graphics.Matrix;
+public final class y3a implements st6 {
+    public final float a;
+    public final Matrix b;
+    public Matrix c;
 
-    public y3a(e4a e4aVar, byte b) {
-        this.a = b;
-        this.b = e4aVar;
+    public y3a(float f) {
+        this.a = f;
+        Matrix matrix = new Matrix();
+        this.b = matrix;
+        matrix.postScale(1.0f, 1.0f);
+        matrix.postRotate(f);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        e4a e4aVar = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = new ArrayList();
-                ArrayList arrayList2 = new ArrayList();
-                ArrayList arrayList3 = new ArrayList();
-                ArrayList arrayList4 = new ArrayList();
-                int i = e4aVar.d;
-                og4.I(i).A(arrayList);
-                og4.I(i).S(arrayList2);
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    og4.I(i);
-                    if (og4.P(((xa7) arrayList.get(i2)).k, false, true).exists()) {
-                        arrayList3.add((xa7) arrayList.get(i2));
-                    }
-                }
-                for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-                    og4.I(i);
-                    if (!og4.P(((xa7) arrayList2.get(i3)).k, false, true).exists()) {
-                        arrayList4.add((xa7) arrayList2.get(i3));
-                    }
-                }
-                nm.h3(new d89((Object) e4aVar, arrayList3, (Object) arrayList4, (byte) 20));
-                return;
-            default:
-                e eVar = e4aVar.K;
-                eVar.showDialog(new lt8(eVar, 2, false));
-                return;
+    public final Matrix a() {
+        Matrix matrix = this.c;
+        wyh.l(matrix, "configure must be called first");
+        return matrix;
+    }
+
+    @Override
+    public final float[] b(long j) {
+        return sh4.a(this, j);
+    }
+
+    @Override
+    public final int c() {
+        return 9729;
+    }
+
+    @Override
+    public final boolean d(int i, int i2) {
+        pwa e = e(i, i2);
+        Matrix matrix = this.c;
+        matrix.getClass();
+        if (matrix.isIdentity() && i == e.a && i2 == e.b) {
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final pwa e(int i, int i2) {
+        boolean z;
+        boolean z2;
+        if (i > 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        wyh.e("inputWidth must be positive", z);
+        if (i2 > 0) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        wyh.e("inputHeight must be positive", z2);
+        Matrix matrix = this.b;
+        this.c = new Matrix(matrix);
+        if (matrix.isIdentity()) {
+            return new pwa(i, i2);
+        }
+        float f = i;
+        float f2 = i2;
+        float f3 = f / f2;
+        this.c.preScale(f3, 1.0f);
+        this.c.postScale(1.0f / f3, 1.0f);
+        float[][] fArr = {new float[]{-1.0f, -1.0f, 0.0f, 1.0f}, new float[]{-1.0f, 1.0f, 0.0f, 1.0f}, new float[]{1.0f, -1.0f, 0.0f, 1.0f}, new float[]{1.0f, 1.0f, 0.0f, 1.0f}};
+        float f4 = Float.MIN_VALUE;
+        int i3 = 0;
+        float f5 = Float.MAX_VALUE;
+        float f6 = Float.MAX_VALUE;
+        float f7 = Float.MIN_VALUE;
+        while (true) {
+            Matrix matrix2 = this.c;
+            if (i3 < 4) {
+                float[] fArr2 = fArr[i3];
+                matrix2.mapPoints(fArr2);
+                f5 = Math.min(f5, fArr2[0]);
+                f4 = Math.max(f4, fArr2[0]);
+                f6 = Math.min(f6, fArr2[1]);
+                f7 = Math.max(f7, fArr2[1]);
+                i3++;
+            } else {
+                float f8 = (f4 - f5) / 2.0f;
+                float f9 = (f7 - f6) / 2.0f;
+                matrix2.postScale(1.0f / f8, 1.0f / f9);
+                return new pwa(Math.round(f * f8), Math.round(f2 * f9));
+            }
+        }
+    }
+
+    @Override
+    public final m55 f(Context context, boolean z) {
+        return sh4.c(this, context, z);
+    }
+
+    @Override
+    public final long g(long j) {
+        return j;
     }
 }

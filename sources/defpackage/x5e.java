@@ -5,36 +5,29 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 public final class x5e extends TLMethod {
-    public long hash;
+    public g8c peer;
+    public int shortcut_id;
+    public ArrayList<Integer> id = new ArrayList<>();
+    public ArrayList<Long> random_id = new ArrayList<>();
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -1359565892) {
-            if (i != -617358640) {
-                tLObject = null;
-            } else {
-                tLObject = new TLObject();
-            }
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.auctions = new ArrayList<>();
-            tLObject2.users = new ArrayList<>();
-            tLObject2.chats = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (jfd) TLObject.TLdeserialize("payments.StarGiftActiveAuctions", tLObject, inputSerializedData, i, z);
+        return y1d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "payments.getStarGiftActiveAuctions";
+        return "messages.sendQuickReplyMessages";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1513074355);
-        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt32(1819610593);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.shortcut_id);
+        Vector.serializeInt(outputSerializedData, this.id);
+        Vector.serializeLong(outputSerializedData, this.random_id);
     }
 }

@@ -1,1538 +1,535 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.SurfaceTexture;
-import android.opengl.EGL14;
-import android.opengl.EGLConfig;
-import android.opengl.EGLContext;
-import android.opengl.EGLDisplay;
-import android.opengl.EGLExt;
-import android.opengl.EGLSurface;
-import android.opengl.GLES20;
-import android.opengl.GLES30;
+import android.graphics.Path;
+import android.graphics.Rect;
 import android.os.Build;
-import android.os.Handler;
-import android.os.HandlerThread;
 import android.os.SystemClock;
-import android.util.Size;
-import android.view.Choreographer;
-import android.view.Surface;
-import java.nio.Buffer;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.nio.FloatBuffer;
+import android.view.MotionEvent;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import j$.util.concurrent.ConcurrentHashMap;
 import java.util.ArrayList;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.tgnet.TLObject;
-public final class ew9 {
-    public long A0;
-    public long A1;
-    public final dw9 B;
-    public long B0;
-    public long B1;
-    public final fv9 C;
-    public long C0;
-    public long C1;
-    public HandlerThread D;
-    public long D0;
-    public volatile boolean D1;
-    public Handler E;
-    public int E0;
-    public int E1;
-    public SurfaceTexture F;
-    public float F0;
-    public final float[] F1;
-    public Surface G;
-    public ix9 G0;
-    public final bw9 G1;
-    public SurfaceTexture H;
-    public ix9 H0;
-    public long H1;
-    public Surface I;
-    public int I0;
-    public volatile long I1;
-    public long J0;
-    public volatile boolean J1;
-    public long K0;
-    public final aw9 K1;
-    public EGLSurface L;
-    public long L0;
-    public long L1;
-    public EGLSurface M;
-    public long M0;
-    public volatile long M1;
-    public int N;
-    public boolean N0;
-    public volatile float N1;
-    public int O;
-    public volatile boolean O0;
-    public volatile float O1;
-    public volatile boolean P;
-    public long P0;
-    public int P1;
-    public int Q;
-    public long Q0;
-    public volatile int Q1;
-    public int R;
-    public long R0;
-    public volatile int R1;
-    public int S;
-    public int S0;
-    public long S1;
-    public int T;
-    public int T0;
-    public long T1;
-    public final int[] U;
-    public long U0;
-    public long U1;
-    public final float[] V;
-    public long V0;
-    public float V1;
-    public final float[] W;
-    public volatile boolean W0;
-    public float W1;
-    public nw9 X;
-    public volatile int X0;
-    public float X1;
-    public pw9 Y;
-    public volatile boolean Y0;
-    public volatile long Y1;
-    public fb6 Z;
-    public volatile cv9 Z0;
-    public volatile long Z1;
-    public volatile j12 a;
-    public ay9 a0;
-    public ev9 a1;
-    public volatile boolean a2;
-    public int b;
-    public volatile long b0;
-    public boolean b1;
-    public volatile int b2;
-    public int c;
-    public volatile long c0;
-    public volatile RuntimeException c1;
-    public final float[] c2;
-    public int d;
-    public long d0;
-    public final aw9 d1;
-    public final float[] d2;
-    public int e;
-    public long e0;
-    public tv9 e1;
-    public boolean e2;
-    public ByteBuffer f;
-    public long f0;
-    public n40 f1;
-    public long f2;
-    public boolean g;
-    public int g0;
-    public gv9 g1;
-    public long g2;
-    public long h0;
-    public boolean h1;
-    public long h2;
-    public boolean i0;
-    public final ArrayList i1;
-    public long i2;
-    public int j;
-    public volatile float[] j0;
-    public final int[] j1;
-    public boolean j2;
-    public Size k;
-    public float[] k0;
-    public final FloatBuffer[] k1;
-    public final bw9 k2;
-    public Size l;
-    public volatile boolean l0;
-    public final int[] l1;
-    public Size m;
-    public volatile float m0;
-    public long m1;
-    public final Surface n;
-    public volatile float n0;
-    public long n1;
-    public final Surface o;
-    public volatile float o0;
-    public boolean o1;
-    public final boolean p;
-    public volatile float p0;
-    public boolean p1;
-    public final short q;
-    public volatile float q0;
-    public boolean q1;
-    public final boolean r;
-    public int r0;
-    public int r1;
-    public final rv9 s;
-    public long s0;
-    public int s1;
-    public int t;
-    public long t0;
-    public boolean t1;
-    public int u;
+import java.util.concurrent.atomic.AtomicInteger;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.utils.twidget.z;
+public final class ew9 extends tt9 implements j2g {
+    public static final AtomicInteger y0 = new AtomicInteger();
+    public final TL_iv.pageBlockEmbed c0;
+    public f2g d0;
+    public final boolean e0;
+    public int f0;
+    private final Path g0;
+    public final float[] h0;
+    public final int i0;
+    public k2g j0;
+    public boolean k0;
+    public long l0;
+    public boolean m0;
+    public final um9 n0;
+    public int o0;
+    public int p0;
+    public String q0;
+    public v2g r0;
+    public ike[] s0;
+    public boolean t0;
     public long u0;
-    public boolean u1;
-    public int v;
-    public long v0;
-    public boolean v1;
-    public boolean w;
+    public boolean v0;
     public boolean w0;
-    public int w1;
-    public boolean x;
-    public boolean x0;
-    public byte x1;
-    public boolean y;
-    public boolean y0;
-    public float y1;
-    public volatile long z;
-    public byte z0;
-    public float z1;
-    public long h = Long.MIN_VALUE;
-    public long i = -1;
-    public volatile long A = Long.MAX_VALUE;
-    public EGLDisplay J = EGL14.EGL_NO_DISPLAY;
-    public EGLContext K = EGL14.EGL_NO_CONTEXT;
+    public float x0;
 
-    public ew9(Size size, Surface surface, Surface surface2, boolean z, int i, int i2, boolean z2, boolean z3, rv9 rv9Var, dw9 dw9Var, fv9 fv9Var) {
-        EGLSurface eGLSurface = EGL14.EGL_NO_SURFACE;
-        this.L = eGLSurface;
-        this.M = eGLSurface;
-        this.U = new int[1];
-        this.V = new float[16];
-        this.W = new float[16];
-        this.p0 = 1.0f;
-        this.t0 = -1L;
-        this.v0 = -1L;
-        this.d1 = new aw9(this, (byte) 1);
-        this.i1 = new ArrayList();
-        this.j1 = new int[3];
-        this.k1 = new FloatBuffer[2];
-        this.l1 = new int[2];
-        this.F1 = new float[16];
-        this.G1 = new Choreographer.FrameCallback(this) {
-            public final ew9 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void doFrame(long j) {
-                switch (r2) {
-                    case 0:
-                        ew9 ew9Var = this.b;
-                        ew9Var.L1 = j;
-                        aw9 aw9Var = new aw9(ew9Var, (byte) 4);
-                        Handler handler = ew9Var.E;
-                        if (handler != null) {
-                            handler.postAtTime(new ti6(ew9Var, j, aw9Var, (byte) 27), (j / 1000000) + 8);
-                            return;
-                        }
-                        return;
-                    default:
-                        ew9 ew9Var2 = this.b;
-                        aw9 aw9Var2 = new aw9(ew9Var2, (byte) 3);
-                        Handler handler2 = ew9Var2.E;
-                        if (handler2 != null) {
-                            handler2.postAtTime(new ti6(ew9Var2, j, aw9Var2, (byte) 27), (j / 1000000) + 8);
-                            return;
-                        }
-                        return;
-                }
-            }
-        };
-        this.K1 = new aw9(this, (byte) 2);
-        this.c2 = new float[3];
-        this.d2 = new float[3];
-        this.k2 = new Choreographer.FrameCallback(this) {
-            public final ew9 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void doFrame(long j) {
-                switch (r2) {
-                    case 0:
-                        ew9 ew9Var = this.b;
-                        ew9Var.L1 = j;
-                        aw9 aw9Var = new aw9(ew9Var, (byte) 4);
-                        Handler handler = ew9Var.E;
-                        if (handler != null) {
-                            handler.postAtTime(new ti6(ew9Var, j, aw9Var, (byte) 27), (j / 1000000) + 8);
-                            return;
-                        }
-                        return;
-                    default:
-                        ew9 ew9Var2 = this.b;
-                        aw9 aw9Var2 = new aw9(ew9Var2, (byte) 3);
-                        Handler handler2 = ew9Var2.E;
-                        if (handler2 != null) {
-                            handler2.postAtTime(new ti6(ew9Var2, j, aw9Var2, (byte) 27), (j / 1000000) + 8);
-                            return;
-                        }
-                        return;
-                }
-            }
-        };
-        this.k = size;
-        this.l = size;
-        this.m = size;
-        this.n = surface;
-        this.o = surface2;
-        this.p = z;
-        this.q = i;
-        this.t = i2;
-        this.u = i2;
-        this.v = i2;
-        this.w = z2;
-        this.x = z2;
-        this.y = z2;
-        this.r = z3;
-        this.s = rv9Var;
-        this.Q = i;
-        this.R = i;
-        this.z = 0L;
-        this.Y0 = false;
-        this.B = dw9Var;
-        this.C = fv9Var;
+    public ew9(defpackage.xu9 r4, android.graphics.Rect r5, int r6, org.telegram.tgnet.tl.TL_iv.pageBlockEmbed r7, boolean r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ew9.<init>(xu9, android.graphics.Rect, int, org.telegram.tgnet.tl.TL_iv$pageBlockEmbed, boolean):void");
     }
 
-    public static float D(float f) {
-        float max = Math.max(0.0f, Math.min(1.0f, f));
-        return emb.B(max, 2.0f, 3.0f, max * max);
-    }
-
-    public static void a(String str, boolean z) {
-        if (z) {
-            return;
-        }
-        wte.j(h50.l(str, ": 0x"), Integer.toHexString(EGL14.eglGetError()));
-    }
-
-    public final void A(long j) {
+    public static int k0() {
         int i;
-        int glGetError;
-        if (this.a != null && !this.g && this.b > 0 && this.i < 0) {
-            long j2 = this.h;
-            if (j2 == Long.MIN_VALUE || j - j2 >= 250000000) {
-                if (this.d == 0) {
-                    rv9 rv9Var = this.s;
-                    String glGetString = GLES20.glGetString(7938);
-                    if (glGetString != null && glGetString.startsWith("OpenGL ES 3")) {
-                        int i2 = this.b;
-                        int[] iArr = new int[1];
-                        GLES20.glGenTextures(1, iArr, 0);
-                        int i3 = iArr[0];
-                        this.c = i3;
-                        GLES20.glBindTexture(3553, i3);
-                        GLES20.glTexParameteri(3553, 10241, 9729);
-                        GLES20.glTexParameteri(3553, 10240, 9729);
-                        GLES20.glTexImage2D(3553, 0, 6408, i2, i2, 0, 6408, 5121, null);
-                        GLES20.glBindTexture(3553, 0);
-                        GLES20.glGenFramebuffers(1, iArr, 0);
-                        int i4 = iArr[0];
-                        this.d = i4;
-                        GLES20.glBindFramebuffer(36160, i4);
-                        GLES20.glFramebufferTexture2D(36160, 36064, 3553, this.c, 0);
-                        int glCheckFramebufferStatus = GLES20.glCheckFramebufferStatus(36160);
-                        GLES20.glBindFramebuffer(36160, 0);
-                        if (Build.VERSION.SDK_INT >= 24) {
-                            GLES20.glGenBuffers(1, iArr, 0);
-                            int i5 = iArr[0];
-                            this.e = i5;
-                            GLES20.glBindBuffer(35051, i5);
-                            GLES20.glBufferData(35051, (i2 * i2) << 2, null, 35041);
-                            GLES20.glBindBuffer(35051, 0);
-                        } else {
-                            this.f = ByteBuffer.allocateDirect((i2 * i2) << 2).order(ByteOrder.nativeOrder());
-                        }
-                        if (glCheckFramebufferStatus != 36053) {
-                            rv9Var.b("keyframes unavailable: framebuffer status=0x" + Integer.toHexString(glCheckFramebufferStatus));
-                            w();
-                        }
-                    } else {
-                        rv9Var.b("keyframes unavailable: " + glGetString);
-                    }
-                    this.g = true;
-                    return;
-                }
-                this.h = j;
-                int i6 = this.b;
-                boolean glIsEnabled = GLES20.glIsEnabled(3089);
-                if (glIsEnabled) {
-                    GLES20.glDisable(3089);
-                }
-                GLES20.glBindFramebuffer(36008, 0);
-                GLES20.glBindFramebuffer(36009, this.d);
-                if (this.h1) {
-                    nwh.a(0, this.q, this.R, this.j1);
-                    int i7 = this.R;
-                    int[] iArr2 = this.j1;
-                    int i8 = iArr2[2];
-                    int i9 = (i7 - iArr2[1]) - i8;
-                    int i10 = iArr2[0];
-                    int i11 = i10 + i8;
-                    int i12 = i8 + i9;
-                    i = 36008;
-                    GLES30.glBlitFramebuffer(i10, i9, i11, i12, 0, i6, i6, 0, 16384, 9729);
-                } else {
-                    i = 36008;
-                    GLES30.glBlitFramebuffer(0, 0, this.Q, this.R, 0, i6, i6, 0, 16384, 9729);
-                }
-                GLES20.glBindFramebuffer(i, this.d);
-                int i13 = this.e;
-                if (i13 != 0) {
-                    GLES20.glBindBuffer(35051, i13);
-                    GLES30.glReadPixels(0, 0, i6, i6, 6408, 5121, 0);
-                    GLES20.glBindBuffer(35051, 0);
-                } else {
-                    this.f.position(0);
-                    GLES20.glReadPixels(0, 0, i6, i6, 6408, 5121, this.f);
-                }
-                GLES20.glBindFramebuffer(36160, 0);
-                if (glIsEnabled) {
-                    GLES20.glEnable(3089);
-                }
-                if (this.j == 0 && (glGetError = GLES20.glGetError()) != 0) {
-                    this.s.b("keyframes unavailable: readback error=0x" + Integer.toHexString(glGetError));
-                    this.g = true;
-                    return;
-                }
-                this.i = j / 1000;
-            }
-        }
-    }
-
-    public final void B(int i, int i2) {
-        int i3;
-        GLES20.glBindTexture(36197, i);
-        if (i2 == this.q) {
-            i3 = 9728;
+        int i2 = apa.U0;
+        if (i2 >= 15) {
+            i = nm.M(2.0f);
+        } else if (i2 >= 11) {
+            i = nm.M(1.0f);
         } else {
-            i3 = 9729;
-        }
-        GLES20.glTexParameteri(36197, 10241, i3);
-        GLES20.glTexParameteri(36197, 10240, i3);
-    }
-
-    public final int C() {
-        float[] fArr = this.j0;
-        if (fArr == null) {
-            return 0;
-        }
-        fb6 fb6Var = this.Z;
-        if (fb6Var == null) {
-            fb6Var = new fb6();
-            this.Z = fb6Var;
-        }
-        if (fArr != this.k0) {
-            fb6Var.a(fArr);
-            this.k0 = fArr;
-        }
-        return ((int[]) this.Z.d)[0];
-    }
-
-    public final void E() {
-        long j = this.H1;
-        if (j == 0) {
-            j = System.nanoTime();
-        }
-        EGLExt.eglPresentationTimeANDROID(this.J, this.M, j);
-        if (!this.l0) {
-            this.I1 = 0L;
-            this.J1 = false;
-        } else if (this.I1 == 0) {
-            this.I1 = j;
-        }
-    }
-
-    public final void F() {
-        Handler handler = this.E;
-        HandlerThread handlerThread = this.D;
-        if (handler != null) {
-            handler.removeCallbacks(this.d1);
-        }
-        this.E = null;
-        this.D = null;
-        this.W0 = false;
-        if (handler != null && handlerThread != null) {
-            CountDownLatch countDownLatch = new CountDownLatch(1);
-            handler.post(new d89(this, handlerThread, countDownLatch, (byte) 12));
-            try {
-                countDownLatch.await();
-            } catch (InterruptedException unused) {
-                Thread.currentThread().interrupt();
-            }
-        }
-    }
-
-    public final void G(long j) {
-        long j2;
-        ArrayList arrayList;
-        boolean z;
-        long j3;
-        this.v0 = j;
-        boolean z2 = true;
-        try {
-            c();
-            A(j);
-        } catch (RuntimeException e) {
-            this.s.b("keyframe capture failed: " + e);
-            this.g = true;
-            this.i = -1L;
-        }
-        EGLExt.eglPresentationTimeANDROID(this.J, this.L, j);
-        long nanoTime = System.nanoTime();
-        if (EGL14.eglSwapBuffers(this.J, this.L)) {
-            long nanoTime2 = System.nanoTime();
-            this.R0++;
-            n40 n40Var = this.f1;
-            long j4 = 1000;
-            if (n40Var != null && !this.i1.isEmpty()) {
-                int i = 0;
-                while (true) {
-                    int size = this.i1.size();
-                    arrayList = this.i1;
-                    if (i >= size) {
-                        break;
-                    }
-                    k1d k1dVar = (k1d) arrayList.get(i);
-                    long j5 = j / j4;
-                    boolean z3 = k1dVar.instant;
-                    l1d l1dVar = k1dVar.data;
-                    synchronized (n40Var) {
-                        z = z2;
-                        j3 = j4;
-                        ((ArrayList) n40Var.b).add(new sv9(j5, z3, l1dVar));
-                    }
-                    i++;
-                    z2 = z;
-                    j4 = j3;
-                }
-                j2 = j4;
-                arrayList.clear();
-            } else {
-                j2 = 1000;
-            }
-            long j6 = nanoTime2 - nanoTime;
-            this.I0++;
-            this.J0 += j6;
-            this.K0 = Math.max(this.K0, j6);
-            if (this.I0 % 30 == 0) {
-                this.s.b("encoder swap: average=" + ((((float) this.J0) / this.I0) / 1000000.0f) + " ms, max=" + (((float) this.K0) / 1000000.0f) + " ms");
-            }
-            dw9 dw9Var = this.B;
-            if (dw9Var != null) {
-                ((qv9) dw9Var).j(j / j2, nanoTime2);
-                return;
-            }
-            return;
-        }
-        ua5.o(Integer.toHexString(EGL14.eglGetError()), "Unable to swap EGL buffers: 0x");
-    }
-
-    public final float H() {
-        long uptimeMillis;
-        long j = this.M1;
-        if (j == 0) {
-            return this.q0;
-        }
-        long j2 = this.L1;
-        if (j2 != 0 && this.e2) {
-            uptimeMillis = (j2 / 1000) - (j * 1000);
-        } else {
-            uptimeMillis = (SystemClock.uptimeMillis() - j) * 1000;
-        }
-        float max = Math.max(0.0f, Math.min(1.0f, (((float) uptimeMillis) / 1000.0f) / 460.0f));
-        if (max >= 1.0f) {
-            return this.O1;
-        }
-        return (xx9.d(max, 0.3f, 0.0f, 0.2f) * (this.O1 - this.N1)) + this.N1;
-    }
-
-    public final void I() {
-        if (this.W0 && t() && this.E1 != 0) {
-            try {
-                long nanoTime = System.nanoTime();
-                x(this.E1, this.F1);
-                long nanoTime2 = System.nanoTime() - nanoTime;
-                this.P1++;
-                this.T1 += nanoTime2;
-                this.U1 = Math.max(this.U1, nanoTime2);
-                try {
-                    Choreographer.getInstance().postFrameCallback(this.G1);
-                    return;
-                } catch (RuntimeException unused) {
-                    Handler handler = this.E;
-                    if (handler != null) {
-                        handler.postDelayed(this.K1, 8L);
-                        return;
-                    } else {
-                        this.D1 = false;
-                        return;
-                    }
-                }
-            } catch (RuntimeException e) {
-                this.D1 = false;
-                z(e);
-                return;
-            }
-        }
-        if (this.P1 > 0) {
-            this.s.b("swap ticks=" + this.P1 + ", shown=" + this.Q1 + ", distinct=" + this.R1 + ", renderAvgMs=" + (((float) (this.T1 / this.P1)) / 1000000.0f) + ", renderMaxMs=" + (((float) this.U1) / 1000000.0f));
-        }
-        this.Q1 = 0;
-        this.R1 = 0;
-        this.P1 = 0;
-        this.U1 = 0L;
-        this.T1 = 0L;
-        if (this.M1 != 0 && SystemClock.uptimeMillis() - this.M1 > 460) {
-            this.M1 = 0L;
-        }
-        this.D1 = false;
-    }
-
-    public final q1d J() {
-        int i;
-        int i2;
-        ?? tLObject = new TLObject();
-        boolean z = this.q1;
-        short s = this.q;
-        int[] iArr = this.j1;
-        if (!z) {
-            if (!this.h1) {
-                tLObject.primary = nwh.b(0, 0, this.Q);
-                return tLObject;
-            }
-            nwh.a(0, s, this.R, iArr);
-            tLObject.primary = nwh.b(iArr[0], iArr[1], iArr[2]);
-            return tLObject;
-        }
-        if (this.s1 == this.r1) {
             i = 0;
-        } else {
-            i = 1;
         }
-        nwh.a(i, s, this.R, iArr);
-        tLObject.primary = nwh.b(iArr[0], iArr[1], iArr[2]);
-        if (this.s1 == this.r1) {
-            i2 = 1;
+        return (nm.M(9.0f) + i) - nm.M(2.0f);
+    }
+
+    public static float m0(int i) {
+        return (float) Math.ceil((i / nm.p) - 0.01f);
+    }
+
+    public static int u0(int i, boolean z) {
+        int i2;
+        float f = 6.0f;
+        int M = nm.M(6.0f) + i;
+        if (apa.U0 < 10) {
+            f = 4.0f;
+        }
+        int M2 = M + (nm.M(f) << 1);
+        if (z) {
+            i2 = nm.M(20.0f);
         } else {
             i2 = 0;
         }
-        nwh.a(i2, s, this.R, iArr);
-        tLObject.secondary = nwh.b(iArr[0], iArr[1], iArr[2]);
-        return tLObject;
+        return nm.M(4.0f) + M2 + i2;
     }
 
-    public final void K() {
-        if (this.q1 && this.f1 != null) {
-            this.q1 = false;
-            this.B1 = 0L;
-            l(true, J());
-            if (this.t1 || this.u1) {
-                this.t1 = false;
-                this.u1 = false;
-                l(true, new TLObject());
-            }
-            gv9 gv9Var = this.g1;
-            if (gv9Var != null) {
-                gv9Var.run();
-            }
-        }
+    @Override
+    public final int J() {
+        Rect rect = this.b;
+        return rect.top + this.o0 + rect.bottom;
     }
 
-    public final void L(long r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ew9.L(long):void");
+    @Override
+    public final ike[] M() {
+        return this.s0;
     }
 
-    public final void M(Size size, int i, boolean z) {
-        Handler handler = this.E;
-        if (this.W0 && handler != null) {
-            CountDownLatch countDownLatch = new CountDownLatch(1);
-            RuntimeException[] runtimeExceptionArr = new RuntimeException[1];
-            handler.post(new cw9(this, size, i, z, runtimeExceptionArr, countDownLatch, (byte) 1));
-            try {
-                countDownLatch.await();
-                RuntimeException runtimeException = runtimeExceptionArr[0];
-                if (runtimeException != null) {
-                    throw runtimeException;
-                }
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-                as3.e("Input size update was interrupted", e);
-            }
-        }
-    }
-
-    public final void N() {
-        EGLDisplay eGLDisplay = this.J;
-        EGLSurface eGLSurface = this.L;
-        int[] iArr = this.U;
-        if (EGL14.eglQuerySurface(eGLDisplay, eGLSurface, 12375, iArr, 0)) {
-            int i = iArr[0];
-            if (EGL14.eglQuerySurface(this.J, this.L, 12374, iArr, 0)) {
-                int i2 = iArr[0];
-                if (i > 0 && i2 > 0 && (i != this.Q || i2 != this.R)) {
-                    this.Q = i;
-                    this.R = i2;
-                    this.s.b("EGL output size changed: " + i + "x" + i2);
-                }
-                EGLSurface eGLSurface2 = this.M;
-                if (eGLSurface2 != EGL14.EGL_NO_SURFACE) {
-                    this.S = u(eGLSurface2, 12375);
-                    this.T = u(this.M, 12374);
-                }
-            }
-        }
-    }
-
-    public final void b() {
-        if (!this.h1) {
-            return;
-        }
-        GLES20.glBindFramebuffer(36160, 0);
-        GLES20.glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
-        GLES20.glClear(16384);
-    }
-
-    public final void c() {
-        boolean z;
-        ByteBuffer byteBuffer;
-        long j = this.i;
-        if (j >= 0) {
-            this.i = -1L;
-            int i = this.b;
-            int i2 = this.e;
-            if (i2 != 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            try {
-                try {
-                    if (z) {
-                        GLES20.glBindBuffer(35051, i2);
-                        byteBuffer = (ByteBuffer) GLES30.glMapBufferRange(35051, 0, (i * i) << 2, 1);
-                    } else {
-                        byteBuffer = this.f;
-                        byteBuffer.position(0);
-                    }
-                    j12 j12Var = this.a;
-                    if (byteBuffer != null && j12Var != null) {
-                        Bitmap createBitmap = Bitmap.createBitmap(i, i, Bitmap.Config.ARGB_8888);
-                        createBitmap.copyPixelsFromBuffer(byteBuffer);
-                        createBitmap.setHasAlpha(false);
-                        this.j++;
-                        j12Var.l(j, createBitmap);
-                    }
-                    if (z && byteBuffer != null) {
-                        GLES30.glUnmapBuffer(35051);
-                    }
-                    if (z) {
-                        GLES20.glBindBuffer(35051, 0);
-                    }
-                } catch (RuntimeException e) {
-                    this.s.b("keyframe readback failed: " + e);
-                    this.g = true;
-                    if (z) {
-                        GLES20.glBindBuffer(35051, 0);
-                    }
-                }
-            } catch (Throwable th) {
-                if (z) {
-                    GLES20.glBindBuffer(35051, 0);
-                }
-                throw th;
-            }
-        }
-    }
-
-    public final void d(int i, float[] fArr, int i2, int i3, boolean z) {
-        long j;
-        int i4;
-        float[] fArr2;
-        Size size;
-        int i5;
-        float f;
-        float f2;
-        boolean z2;
-        if (this.l0 && this.p && this.O != 0) {
-            boolean z3 = this.P;
-            if (z3) {
-                j = this.M0;
-            } else {
-                j = this.P0;
-            }
-            if (j != 0) {
-                if (this.Y == null) {
-                    this.Y = new pw9();
-                }
-                if (z3) {
-                    i4 = this.N;
-                    fArr2 = this.V;
-                    size = this.l;
-                    i5 = this.u;
-                } else {
-                    i4 = this.O;
-                    fArr2 = this.W;
-                    size = this.m;
-                    i5 = this.v;
-                }
-                int i6 = i4;
-                float[] fArr3 = fArr2;
-                Size size2 = size;
-                int i7 = i5;
-                Size size3 = this.k;
-                int i8 = this.t;
-                if (size2 != null && size3 != null) {
-                    float max = Math.max(0.0f, Math.min(1.0f, H()));
-                    float f3 = this.p0;
-                    if (max > 0.001f && max < 0.999f) {
-                        if (!z) {
-                            GLES20.glBindFramebuffer(36160, 0);
-                            GLES20.glViewport(0, 0, i2, i3);
-                            GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
-                            GLES20.glClear(16384);
-                            int C = C();
-                            lwh.e(max, this.m0, this.n0, this.o0, this.c2, this.d2);
-                            float f4 = lwh.f(max);
-                            if (f4 > 0.0f) {
-                                pw9 pw9Var = this.Y;
-                                int i9 = this.X0;
-                                float[] fArr4 = this.c2;
-                                f2 = 0.0f;
-                                pw9Var.c(i6, fArr3, size2, i7, i9, fArr4[0], fArr4[1], fArr4[2], f3, true, i2, i3, C, max);
-                                f = f3;
-                            } else {
-                                f = f3;
-                                f2 = 0.0f;
-                            }
-                            pw9 pw9Var2 = this.Y;
-                            int i10 = this.X0;
-                            float[] fArr5 = this.d2;
-                            pw9Var2.c(i, fArr, size3, i8, i10, fArr5[0], fArr5[1], fArr5[2], 1.0f, true, i2, i3, C, 1.0f - max);
-                            if (f4 < 1.0f) {
-                                pw9 pw9Var3 = this.Y;
-                                int i11 = this.X0;
-                                float[] fArr6 = this.c2;
-                                float f5 = fArr6[0];
-                                float f6 = fArr6[1];
-                                float f7 = fArr6[2];
-                                float f8 = (1.0f - f4) * f;
-                                if (f4 <= f2) {
-                                    z2 = true;
-                                } else {
-                                    z2 = false;
-                                }
-                                pw9Var3.c(i6, fArr3, size2, i7, i11, f5, f6, f7, f8, z2, i2, i3, C, max);
-                            }
-                        }
-                    } else if (max >= 0.999f) {
-                        pw9 pw9Var4 = this.Y;
-                        int i12 = this.X0;
-                        if (!z) {
-                            pw9Var4.c(i6, fArr3, size2, i7, i12, 0.5f, 0.5f, 1.5f, 1.0f, false, i2, i3, 0, 0.0f);
-                        } else {
-                            pw9Var4.c(i, fArr, size3, i8, i12, this.m0, this.n0, this.o0, f3, true, i2, i3, 0, 0.0f);
-                        }
-                    } else if (z) {
-                        this.Y.c(i6, fArr3, size2, i7, this.X0, this.m0, this.n0, this.o0, f3, true, i2, i3, 0, 0.0f);
-                    }
-                }
-            }
-        }
-    }
-
-    public final void e(boolean r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ew9.e(boolean):void");
-    }
-
-    public final void f(int i, long j, float[] fArr) {
-        Size size;
-        int i2;
-        boolean z;
-        int i3;
-        float[] fArr2;
-        int i4;
-        int i5;
-        K();
-        long elapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos();
-        float min = Math.min(1.0f, ((float) (elapsedRealtimeNanos - this.d0)) / 4.6E8f);
-        if (this.a0 == null) {
-            this.a0 = new ay9();
-        }
-        boolean z2 = this.i0;
-        if (z2) {
-            size = this.m;
-            i2 = this.v;
-        } else {
-            size = this.l;
-            i2 = this.u;
-        }
-        if (size != null && size.equals(this.k) && i2 == this.t) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (!z && size != null) {
-            this.X.D(size, i2);
-        }
-        nw9 nw9Var = this.X;
-        if (z2) {
-            i3 = this.O;
-            fArr2 = this.W;
-        } else {
-            i3 = this.N;
-            fArr2 = this.V;
-        }
-        nw9Var.f(fArr2, i3, false);
-        if (!z && size != null) {
-            this.X.D(this.k, this.t);
-        }
-        this.X.f(fArr, i, true);
-        b();
-        nw9 nw9Var2 = this.X;
-        ay9 ay9Var = this.a0;
-        boolean z3 = this.h1;
-        if (z3) {
-            i4 = this.q;
-        } else {
-            i4 = this.Q;
-        }
-        int i6 = i4;
-        if (z3) {
-            i5 = this.q;
-        } else {
-            i5 = this.R;
-        }
-        nw9Var2.w(ay9Var, min, 0.0f, 1.0f, 0, i6, i5, true);
-        long m = m(j);
-        if (m < this.A) {
-            G(m);
-        }
-        if (!this.j2) {
-            g();
-            s();
-        }
-        ev9 ev9Var = this.a1;
-        if (ev9Var != null) {
-            this.a1 = null;
-            ev9Var.run();
-        }
-        if (min >= 1.0f) {
-            this.d0 = 0L;
-            this.b2 = 0;
-            this.b0 = 150000000 + elapsedRealtimeNanos;
-            this.c0 = elapsedRealtimeNanos + 400000000;
-        }
-    }
-
-    public final void g() {
-        if (this.a0 != null && this.M != EGL14.EGL_NO_SURFACE) {
-            float min = Math.min(1.0f, ((float) (SystemClock.elapsedRealtimeNanos() - this.d0)) / 4.6E8f);
-            EGLDisplay eGLDisplay = this.J;
-            EGLSurface eGLSurface = this.M;
-            if (EGL14.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, this.K)) {
-                this.X.w(this.a0, min, 0.0f, 1.0f, C(), this.S, this.T, false);
-                E();
-                EGL14.eglSwapBuffers(this.J, this.M);
-                this.b2++;
-                r();
-            }
-        }
-    }
-
-    public final void h(int r25, float[] r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ew9.h(int, float[]):void");
-    }
-
-    public final void i(int i, int i2) {
-        Size size;
-        int i3;
-        float[] fArr;
-        long j;
-        int i4;
-        if (i == 1) {
-            size = this.m;
-            i3 = this.v;
-            fArr = this.W;
-        } else {
-            size = this.l;
-            i3 = this.u;
-            fArr = this.V;
-        }
-        if (size != null) {
-            if (i == 1) {
-                j = this.P0;
-            } else {
-                j = this.M0;
-            }
-            if (j != 0) {
-                boolean B = nw9.B(fArr);
-                int height = ((((size.getHeight() + (size.getWidth() * 31)) * 31) + i3) * 31) + (this.X0 << 1) + (B ? 1 : 0);
-                FloatBuffer[] floatBufferArr = this.k1;
-                if (floatBufferArr[i] == null || this.l1[i] != height) {
-                    floatBufferArr[i] = nw9.j(size, i3, B, this.X0);
-                    this.l1[i] = height;
-                }
-                nwh.a(i2, this.q, this.R, this.j1);
-                nw9 nw9Var = this.X;
-                if (i == 1) {
-                    i4 = this.O;
-                } else {
-                    i4 = this.N;
-                }
-                FloatBuffer floatBuffer = this.k1[i];
-                int[] iArr = this.j1;
-                int i5 = iArr[0];
-                int i6 = iArr[2];
-                nw9Var.getClass();
-                GLES20.glBindFramebuffer(36160, 0);
-                GLES20.glViewport(i5, (this.R - iArr[1]) - i6, i6, i6);
-                GLES20.glDisable(3042);
-                jw9 jw9Var = nw9Var.j;
-                GLES20.glUseProgram(jw9Var.a);
-                nw9Var.r.position(0);
-                GLES20.glVertexAttribPointer(0, 3, 5126, false, 12, (Buffer) nw9Var.r);
-                floatBuffer.position(0);
-                GLES20.glVertexAttribPointer(1, 2, 5126, false, 8, (Buffer) floatBuffer);
-                GLES20.glUniformMatrix4fv(jw9Var.d, 1, false, fArr, 0);
-                nw9.c(i4);
-                GLES20.glDrawArrays(5, 0, 4);
-            }
-        }
-    }
-
-    public final void j() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ew9.j():void");
-    }
-
-    public final void k(String str) {
-        StringBuilder p = vs8.p("preview surface lost: step=", str, ", error=0x");
-        p.append(Integer.toHexString(EGL14.eglGetError()));
-        this.s.b(p.toString());
-        r();
-        EGL14.eglDestroySurface(this.J, this.M);
-        this.M = EGL14.EGL_NO_SURFACE;
-    }
-
-    public final void l(boolean z, l1d l1dVar) {
-        ?? tLObject = new TLObject();
-        tLObject.instant = z;
-        tLObject.data = l1dVar;
-        this.i1.add(tLObject);
-    }
-
-    public final long m(long j) {
-        if (this.z != 0) {
-            if (this.w) {
-                j = Math.max(0L, j - this.z);
-            } else {
-                if (this.t0 < 0) {
-                    this.t0 = j;
-                    this.u0 = n();
-                }
-                j = Math.max(0L, j - this.t0) + this.u0;
-            }
-        }
-        return Math.max(j, this.v0 + 1000);
-    }
-
-    public final long n() {
-        long max;
-        if (this.z == 0) {
-            max = this.v0 + 33333333;
-        } else {
-            max = Math.max(0L, SystemClock.elapsedRealtimeNanos() - this.z);
-        }
-        return Math.max(max, this.v0 + 1000);
-    }
-
-    public final float o(long j) {
-        long max = Math.max(0L, j - this.B0);
-        long max2 = Math.max(33L, this.E0) * 1000000;
-        float f = ((this.X.a * 4.0f) / 48.0f) * 1.15f;
-        if (max <= max2) {
-            float max3 = 1.0f - Math.max(0.0f, Math.min(1.0f, ((float) max) / ((float) max2)));
-            return (1.0f - (((max3 * max3) * max3) * max3)) * f;
-        }
-        return f * ((float) Math.sqrt((Math.log1p(((float) (max - max2)) / ((float) max2)) * 0.3499999940395355d) + 1.0d));
-    }
-
-    public final void p() {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        EGLDisplay eglGetDisplay = EGL14.eglGetDisplay(0);
-        this.J = eglGetDisplay;
-        if (eglGetDisplay != EGL14.EGL_NO_DISPLAY) {
-            int i = 2;
-            int[] iArr = new int[2];
-            if (EGL14.eglInitialize(eglGetDisplay, iArr, 0, iArr, 1)) {
-                EGLConfig[] eGLConfigArr = new EGLConfig[1];
-                int[] iArr2 = new int[1];
-                if (EGL14.eglChooseConfig(this.J, new int[]{12324, 8, 12323, 8, 12322, 8, 12321, 8, 12352, 4, 12610, 1, 12344}, 0, eGLConfigArr, 0, 1, iArr2, 0) && iArr2[0] != 0) {
-                    EGLContext eglCreateContext = EGL14.eglCreateContext(this.J, eGLConfigArr[0], EGL14.EGL_NO_CONTEXT, new int[]{12440, 2, 12344}, 0);
-                    this.K = eglCreateContext;
-                    if (eglCreateContext != EGL14.EGL_NO_CONTEXT) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    a("Unable to create EGL context", z);
-                    int[] iArr3 = {12344};
-                    EGLSurface eglCreateWindowSurface = EGL14.eglCreateWindowSurface(this.J, eGLConfigArr[0], this.n, iArr3, 0);
-                    this.L = eglCreateWindowSurface;
-                    if (eglCreateWindowSurface != EGL14.EGL_NO_SURFACE) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    a("Unable to create EGL surface", z2);
-                    Surface surface = this.o;
-                    if (surface != null) {
-                        EGLSurface eglCreateWindowSurface2 = EGL14.eglCreateWindowSurface(this.J, eGLConfigArr[0], surface, iArr3, 0);
-                        this.M = eglCreateWindowSurface2;
-                        if (eglCreateWindowSurface2 != EGL14.EGL_NO_SURFACE) {
-                            z3 = true;
-                        } else {
-                            z3 = false;
-                        }
-                        a("Unable to create preview EGL surface", z3);
-                        this.S = u(this.M, 12375);
-                        this.T = u(this.M, 12374);
-                    }
-                    r();
-                    this.s.b("GL initialized: egl=" + iArr[0] + "." + iArr[1] + ", vendor=" + GLES20.glGetString(7936) + ", renderer=" + GLES20.glGetString(7937) + ", version=" + GLES20.glGetString(7938) + ", elapsedMs=" + ((System.nanoTime() - this.V0) / 1000000));
-                    boolean z4 = this.p;
-                    if (!z4) {
-                        i = 1;
-                    }
-                    int[] iArr4 = new int[i];
-                    GLES20.glGenTextures(i, iArr4, 0);
-                    int i2 = iArr4[0];
-                    this.N = i2;
-                    GLES20.glBindTexture(36197, i2);
-                    B(i2, this.t);
-                    GLES20.glTexParameteri(36197, 10242, 33071);
-                    GLES20.glTexParameteri(36197, 10243, 33071);
-                    SurfaceTexture surfaceTexture = new SurfaceTexture(this.N);
-                    this.F = surfaceTexture;
-                    surfaceTexture.setDefaultBufferSize(this.k.getWidth(), this.k.getHeight());
-                    this.F.setOnFrameAvailableListener(new SurfaceTexture.OnFrameAvailableListener(this) {
-                        public final ew9 b;
-
-                        {
-                            this.b = this;
-                        }
-
-                        @Override
-                        public final void onFrameAvailable(SurfaceTexture surfaceTexture2) {
-                            byte b = r2;
-                            ew9 ew9Var = this.b;
-                            switch (b) {
-                                case 0:
-                                    ew9Var.e(false);
-                                    return;
-                                default:
-                                    ew9Var.e(true);
-                                    return;
-                            }
-                        }
-                    }, this.E);
-                    this.G = new Surface(this.F);
-                    if (z4) {
-                        int i3 = iArr4[1];
-                        this.O = i3;
-                        GLES20.glBindTexture(36197, i3);
-                        B(i3, this.t);
-                        GLES20.glTexParameteri(36197, 10242, 33071);
-                        GLES20.glTexParameteri(36197, 10243, 33071);
-                        SurfaceTexture surfaceTexture2 = new SurfaceTexture(this.O);
-                        this.H = surfaceTexture2;
-                        surfaceTexture2.setDefaultBufferSize(this.k.getWidth(), this.k.getHeight());
-                        this.H.setOnFrameAvailableListener(new SurfaceTexture.OnFrameAvailableListener(this) {
-                            public final ew9 b;
-
-                            {
-                                this.b = this;
-                            }
-
-                            @Override
-                            public final void onFrameAvailable(SurfaceTexture surfaceTexture22) {
-                                byte b = r2;
-                                ew9 ew9Var = this.b;
-                                switch (b) {
-                                    case 0:
-                                        ew9Var.e(false);
-                                        return;
-                                    default:
-                                        ew9Var.e(true);
-                                        return;
-                                }
-                            }
-                        }, this.E);
-                        this.I = new Surface(this.H);
-                    }
-                    nw9 nw9Var = new nw9(this.q, Math.min(this.S, this.T), this.k, this.t, this.r);
-                    this.X = nw9Var;
-                    int i4 = ((this.X0 % 360) + 360) % 360;
-                    if (nw9Var.v != i4) {
-                        nw9Var.v = i4;
-                        nw9Var.C();
-                    }
-                    short s = this.q;
-                    GLES20.glViewport(0, 0, s, s);
-                    return;
-                }
-                vce.b("Unable to choose EGL config");
-                return;
-            }
-            vce.b("Unable to initialize EGL");
-            return;
-        }
-        vce.b("Unable to get EGL display");
-    }
-
-    public final boolean q(int i, float[] fArr) {
-        long elapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos();
-        long j = this.f0;
-        if (j == 0) {
-            this.f0 = elapsedRealtimeNanos;
-            j = elapsedRealtimeNanos;
-        }
-        boolean z = false;
-        if (elapsedRealtimeNanos - j > 600000000) {
-            return false;
-        }
-        if (this.X.o(i, fArr) <= 8) {
-            z = true;
-        }
-        int i2 = this.g0;
-        if (z) {
-            this.g0 = i2 + 1;
-            return z;
-        }
-        if (i2 > 0) {
-            this.s.b("startup black frames skipped: count=" + this.g0 + ", elapsedMs=" + (((float) (elapsedRealtimeNanos - this.f0)) / 1000000.0f));
-        }
-        return z;
-    }
-
-    public final void r() {
-        EGLDisplay eGLDisplay = this.J;
-        EGLSurface eGLSurface = this.L;
-        if (EGL14.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, this.K)) {
-            return;
-        }
-        ua5.o(Integer.toHexString(EGL14.eglGetError()), "Unable to make EGL context current: 0x");
-    }
-
-    public final void s() {
-        if (!this.j2) {
-            this.j2 = true;
-            try {
-                Choreographer.getInstance().postFrameCallback(this.k2);
-            } catch (RuntimeException unused) {
-                this.j2 = false;
-                Handler handler = this.E;
-                if (handler != null) {
-                    handler.postDelayed(this.d1, 16L);
-                }
-            }
-        }
-    }
-
-    public final boolean t() {
-        if (this.l0 && this.p && this.O != 0) {
-            long j = this.M1;
-            if (j == 0 || SystemClock.uptimeMillis() - j >= 460) {
-                float H = H();
-                if (H > 0.001f && H < 0.999f) {
-                    return true;
-                }
-            } else {
+    @Override
+    public final boolean Q() {
+        k2g k2gVar = this.j0;
+        if (k2gVar != null && this.k0 && k2gVar.w && (k2gVar.L & 3) != 2) {
+            if (k2gVar.z || k2gVar.o()) {
                 return true;
             }
-        }
-        if (this.l0 && this.p && this.O != 0 && SystemClock.uptimeMillis() < this.Y1) {
-            return true;
+            return false;
         }
         return false;
     }
 
-    public final int u(EGLSurface eGLSurface, int i) {
-        EGLDisplay eGLDisplay = this.J;
-        int[] iArr = this.U;
-        if (!EGL14.eglQuerySurface(eGLDisplay, eGLSurface, i, iArr, 0)) {
-            return this.q;
+    @Override
+    public final void U() {
+        f2g f2gVar = this.d0;
+        TL_iv.pageBlockEmbed pageblockembed = this.c0;
+        if (f2gVar == null) {
+            f2gVar = z1g.h(pageblockembed.url);
+            this.d0 = f2gVar;
         }
-        return Math.max(1, iArr[0]);
-    }
-
-    public final void v() {
-        long nanoTime;
-        String valueOf;
-        String valueOf2;
-        EGLSurface eGLSurface;
-        EGLContext eGLContext;
-        int i = this.d;
-        rv9 rv9Var = this.s;
-        if (i != 0) {
-            try {
-                c();
-                w();
-            } catch (RuntimeException unused) {
+        if (f2gVar == null) {
+            return;
+        }
+        if (this.j0 == null) {
+            this.j0 = new k2g(this, nm.p);
+        }
+        w1g w1gVar = (w1g) z1g.a.get(pageblockembed.url);
+        if (w1gVar != null) {
+            ArrayList arrayList = w1gVar.x;
+            if (!arrayList.contains(this)) {
+                arrayList.add(this);
             }
-            rv9Var.b("keyframes captured: " + this.j);
-        }
-        ay9 ay9Var = this.a0;
-        if (ay9Var != null) {
-            try {
-                GLES20.glDeleteProgram(ay9Var.a);
-            } catch (RuntimeException unused2) {
-            }
-            this.a0 = null;
-        }
-        pw9 pw9Var = this.Y;
-        if (pw9Var != null) {
-            try {
-                GLES20.glDeleteProgram(pw9Var.a);
-                GLES20.glDeleteProgram(pw9Var.b);
-            } catch (RuntimeException unused3) {
-            }
-            this.Y = null;
-        }
-        fb6 fb6Var = this.Z;
-        if (fb6Var != null) {
-            try {
-                GLES20.glDeleteProgram(fb6Var.a);
-                GLES20.glDeleteTextures(1, (int[]) fb6Var.d, 0);
-            } catch (RuntimeException unused4) {
-            }
-            this.Z = null;
-            this.k0 = null;
-        }
-        if (this.V0 == 0) {
-            nanoTime = 0;
-        } else {
-            nanoTime = System.nanoTime() - this.V0;
-        }
-        StringBuilder sb = new StringBuilder("GL summary: inputFrames=");
-        sb.append(this.L0);
-        sb.append(", inputFps=");
-        long j = this.L0;
-        int i2 = (nanoTime > 0L ? 1 : (nanoTime == 0L ? 0 : -1));
-        Object obj = "n/a";
-        if (i2 <= 0) {
-            valueOf = "n/a";
-        } else {
-            valueOf = String.valueOf((j * 1.0E9d) / nanoTime);
-        }
-        sb.append(valueOf);
-        sb.append(", primaryInputFrames=");
-        sb.append(this.M0);
-        sb.append(", secondaryInputFrames=");
-        sb.append(this.P0);
-        sb.append(", preOriginFrames=");
-        sb.append(this.Q0);
-        sb.append(", submittedFrames=");
-        sb.append(this.R0);
-        sb.append(", submittedFps=");
-        long j2 = this.R0;
-        if (i2 <= 0) {
-            valueOf2 = "n/a";
-        } else {
-            valueOf2 = String.valueOf((j2 * 1.0E9d) / nanoTime);
-        }
-        sb.append(valueOf2);
-        sb.append(", syntheticFrames=");
-        sb.append(this.S0);
-        sb.append(", largeFrameGaps=");
-        sb.append(this.T0);
-        sb.append(", maxFrameGapMs=");
-        sb.append(((float) this.U0) / 1000000.0f);
-        sb.append(", gpuSamples=0, gpuAverageMs=n/a, gpuMaxMs=0.0, swapAverageMs=");
-        int i3 = this.I0;
-        if (i3 != 0) {
-            obj = Float.valueOf((((float) this.J0) / i3) / 1000000.0f);
-        }
-        sb.append(obj);
-        sb.append(", swapMaxMs=");
-        sb.append(((float) this.K0) / 1000000.0f);
-        rv9Var.b(sb.toString());
-        Handler handler = this.E;
-        if (handler != null) {
-            handler.removeCallbacks(this.d1);
-        }
-        EGLDisplay eGLDisplay = this.J;
-        if (eGLDisplay != EGL14.EGL_NO_DISPLAY && (eGLSurface = this.L) != EGL14.EGL_NO_SURFACE && (eGLContext = this.K) != EGL14.EGL_NO_CONTEXT) {
-            EGL14.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, eGLContext);
-        }
-        SurfaceTexture surfaceTexture = this.F;
-        if (surfaceTexture != null) {
-            surfaceTexture.setOnFrameAvailableListener(null);
-        }
-        SurfaceTexture surfaceTexture2 = this.H;
-        if (surfaceTexture2 != null) {
-            surfaceTexture2.setOnFrameAvailableListener(null);
-        }
-        Surface surface = this.G;
-        if (surface != null) {
-            surface.release();
-            this.G = null;
-        }
-        SurfaceTexture surfaceTexture3 = this.F;
-        if (surfaceTexture3 != null) {
-            surfaceTexture3.release();
-            this.F = null;
-        }
-        Surface surface2 = this.I;
-        if (surface2 != null) {
-            surface2.release();
-            this.I = null;
-        }
-        SurfaceTexture surfaceTexture4 = this.H;
-        if (surfaceTexture4 != null) {
-            surfaceTexture4.release();
-            this.H = null;
-        }
-        nw9 nw9Var = this.X;
-        if (nw9Var != null) {
-            nw9Var.j.b();
-            nw9Var.k.b();
-            lw9 lw9Var = nw9Var.l;
-            if (lw9Var != null) {
-                lw9Var.b();
-            }
-            kw9 kw9Var = nw9Var.m;
-            if (kw9Var != null) {
-                kw9Var.b();
-            }
-            nw9Var.n.b();
-            nw9Var.o.b();
-            nw9Var.p.b();
-            qe0 qe0Var = nw9Var.H;
-            if (qe0Var != null) {
-                qe0Var.b();
-            }
-            qe0 qe0Var2 = nw9Var.q;
-            if (qe0Var2 != null) {
-                qe0Var2.b();
-            }
-            int[] iArr = nw9Var.x;
-            GLES20.glDeleteTextures(iArr.length, iArr, 0);
-            int[] iArr2 = nw9Var.w;
-            GLES20.glDeleteFramebuffers(iArr2.length, iArr2, 0);
-            this.X = null;
-        }
-        int i4 = this.N;
-        if (i4 != 0) {
-            GLES20.glDeleteTextures(1, new int[]{i4}, 0);
-            this.N = 0;
-        }
-        int i5 = this.O;
-        if (i5 != 0) {
-            GLES20.glDeleteTextures(1, new int[]{i5}, 0);
-            this.O = 0;
-        }
-        EGLDisplay eGLDisplay2 = this.J;
-        if (eGLDisplay2 != EGL14.EGL_NO_DISPLAY) {
-            EGLSurface eGLSurface2 = EGL14.EGL_NO_SURFACE;
-            EGL14.eglMakeCurrent(eGLDisplay2, eGLSurface2, eGLSurface2, EGL14.EGL_NO_CONTEXT);
-            EGLSurface eGLSurface3 = this.L;
-            if (eGLSurface3 != EGL14.EGL_NO_SURFACE) {
-                EGL14.eglDestroySurface(this.J, eGLSurface3);
-            }
-            EGLSurface eGLSurface4 = this.M;
-            if (eGLSurface4 != EGL14.EGL_NO_SURFACE) {
-                EGL14.eglDestroySurface(this.J, eGLSurface4);
-            }
-            EGLContext eGLContext2 = this.K;
-            if (eGLContext2 != EGL14.EGL_NO_CONTEXT) {
-                EGL14.eglDestroyContext(this.J, eGLContext2);
-            }
-            EGL14.eglReleaseThread();
-            EGL14.eglTerminate(this.J);
-        }
-        this.J = EGL14.EGL_NO_DISPLAY;
-        this.K = EGL14.EGL_NO_CONTEXT;
-        EGLSurface eGLSurface5 = EGL14.EGL_NO_SURFACE;
-        this.L = eGLSurface5;
-        this.M = eGLSurface5;
-    }
-
-    public final void w() {
-        int[] iArr = new int[1];
-        int i = this.e;
-        if (i != 0) {
-            iArr[0] = i;
-            GLES20.glDeleteBuffers(1, iArr, 0);
-            this.e = 0;
-        }
-        int i2 = this.d;
-        if (i2 != 0) {
-            iArr[0] = i2;
-            GLES20.glDeleteFramebuffers(1, iArr, 0);
-            this.d = 0;
-        }
-        int i3 = this.c;
-        if (i3 != 0) {
-            iArr[0] = i3;
-            GLES20.glDeleteTextures(1, iArr, 0);
-            this.c = 0;
-        }
-    }
-
-    public final void x(int i, float[] fArr) {
-        if (this.M != EGL14.EGL_NO_SURFACE && this.X != null) {
-            if (fArr != this.F1 && this.D1 && t()) {
-                this.E1 = i;
-                System.arraycopy(fArr, 0, this.F1, 0, 16);
-                return;
-            }
-            float[] fArr2 = this.F1;
-            if (fArr != fArr2) {
-                this.E1 = i;
-                System.arraycopy(fArr, 0, fArr2, 0, 16);
-            }
-            EGLDisplay eGLDisplay = this.J;
-            EGLSurface eGLSurface = this.M;
-            if (!EGL14.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, this.K)) {
-                k("make current");
-                return;
-            }
-            try {
-                h(i, fArr);
-                if (!EGL14.eglSwapBuffers(this.J, this.M)) {
-                    k("swap");
+            boolean z = false;
+            if (z1g.p(arrayList) != this) {
+                k2g k2gVar = this.j0;
+                f2g f2gVar2 = this.d0;
+                k2gVar.r();
+                k2gVar.p = f2gVar2;
+                if (f2gVar2 != null) {
+                    z = true;
                 }
-            } finally {
-                r();
+                k2gVar.r = z;
+                return;
+            }
+            ew9 ew9Var = w1gVar.y;
+            w1gVar.y = this;
+            if (ew9Var != null && ew9Var != this && ew9Var.k0 && ew9Var.j0 != null) {
+                ew9Var.t0();
+                k2g k2gVar2 = ew9Var.j0;
+                f2g f2gVar3 = ew9Var.d0;
+                k2gVar2.r();
+                k2gVar2.p = f2gVar3;
+                if (f2gVar3 != null) {
+                    z = true;
+                }
+                k2gVar2.r = z;
+                View view = ew9Var.b0;
+                if (view != null) {
+                    view.invalidate();
+                }
+            }
+        }
+        s0();
+    }
+
+    @Override
+    public final void W() {
+        k2g k2gVar;
+        if (this.j0 != null) {
+            t0();
+            this.j0.r();
+            w1g w1gVar = (w1g) z1g.a.get(this.c0.url);
+            if (w1gVar != null) {
+                ArrayList arrayList = w1gVar.x;
+                arrayList.remove(this);
+                if (w1gVar.y == this) {
+                    ew9 p = z1g.p(arrayList);
+                    w1gVar.y = p;
+                    if (p != null && !p.k0 && p.b0 != null && (k2gVar = p.j0) != null && p.d0 != null) {
+                        k2gVar.r();
+                        p.s0();
+                        p.b0.invalidate();
+                    }
+                }
             }
         }
     }
 
-    public final void y(int i, float[] fArr) {
-        if (this.z0 == 0) {
-            x(i, fArr);
+    @Override
+    public final void X(android.graphics.Canvas r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ew9.X(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final boolean Z(MotionEvent motionEvent) {
+        w1g w1gVar;
+        if (this.j0 != null && this.k0) {
+            String str = this.c0.url;
+            if (z1g.m(str)) {
+                w1gVar = (w1g) z1g.a.get(str);
+            } else {
+                w1gVar = null;
+            }
+            if (w1gVar == null || !w1gVar.k) {
+                motionEvent.offsetLocation(this.p0, 0.0f);
+                try {
+                    return this.j0.n(motionEvent);
+                } finally {
+                    motionEvent.offsetLocation(-this.p0, 0.0f);
+                }
+            }
+            return false;
         }
-        ev9 ev9Var = this.a1;
-        if (ev9Var != null) {
-            this.a1 = null;
-            ev9Var.run();
+        return false;
+    }
+
+    @Override
+    public final void c() {
+        pd2 pd2Var = this.a.E;
+        if (pd2Var != null && pd2Var.Eb != null) {
+            try {
+                pd2Var.performHapticFeedback(0);
+            } catch (Exception unused) {
+            }
+            pd2Var.Eb.z(pd2Var, pd2Var.k1, pd2Var.l1);
         }
     }
 
-    public final void z(RuntimeException runtimeException) {
-        this.s.a("GL error", runtimeException);
-        fv9 fv9Var = this.C;
-        if (fv9Var != null) {
-            p77 p77Var = fv9Var.b;
-            ((ox9) p77Var.b).i.post(new ex9(p77Var, runtimeException, (byte) 0));
+    @Override
+    public final void d() {
+        o2g d;
+        v2g v2gVar;
+        f2g f2gVar = this.d0;
+        if (f2gVar == null) {
+            d = null;
+        } else {
+            d = f2gVar.d();
         }
+        if (d == null) {
+            v2gVar = null;
+        } else {
+            v2gVar = d.g;
+        }
+        if (v2gVar != this.r0) {
+            this.r0 = v2gVar;
+            if (v2gVar == null) {
+                this.s0 = null;
+            } else {
+                ArrayList arrayList = v2gVar.a;
+                this.s0 = new ike[arrayList.size()];
+                int i = 0;
+                while (true) {
+                    ike[] ikeVarArr = this.s0;
+                    if (i >= ikeVarArr.length) {
+                        break;
+                    }
+                    ikeVarArr[i] = new uo9(this, (t2g) arrayList.get(i));
+                    i++;
+                }
+            }
+            this.a.P();
+        }
+        View view = this.b0;
+        if (view != null) {
+            view.invalidate();
+        }
+    }
+
+    @Override
+    public final void h() {
+        um9 um9Var = this.n0;
+        nm.r(um9Var);
+        if (!this.m0) {
+            if (!this.d0.e()) {
+                nm.i3(um9Var, 1500L);
+                return;
+            }
+            this.m0 = true;
+            this.l0 = SystemClock.uptimeMillis();
+            if (l0() != this.o0) {
+                r0("on screen, loaded", true);
+            }
+        } else if (SystemClock.uptimeMillis() - this.l0 < 1500) {
+            nm.i3(um9Var, 200L);
+        } else if (l0() != this.o0) {
+            r0("on screen", true);
+        }
+    }
+
+    public final boolean j0() {
+        w1g w1gVar;
+        boolean z;
+        String str = this.c0.url;
+        f2g f2gVar = this.d0;
+        ConcurrentHashMap concurrentHashMap = z1g.a;
+        if (f2gVar != null && f2gVar.h > 0) {
+            return f2gVar.k;
+        }
+        x1g x1gVar = null;
+        if (z1g.m(str)) {
+            w1gVar = (w1g) z1g.a.get(str);
+        } else {
+            w1gVar = null;
+        }
+        if (w1gVar != null) {
+            x1gVar = (x1g) z1g.b.get(w1gVar.a());
+        }
+        if (x1gVar != null) {
+            synchronized (x1gVar) {
+                if (!x1gVar.a.isEmpty() && ((int[]) x1gVar.a.get(0)).length > 2) {
+                    if (((int[]) x1gVar.a.get(0))[2] != 0) {
+                        z = true;
+                    }
+                }
+                z = false;
+            }
+            if (z) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int l0() {
+        return z1g.c(this.c0.url, this.d0, v0());
+    }
+
+    public final float n0() {
+        return this.b.top + this.x0;
+    }
+
+    public final float o0() {
+        return v0() + (this.b.left - this.p0);
+    }
+
+    public final void p0(int i, String str, String str2, boolean z) {
+        long j;
+        String str3;
+        String str4;
+        String str5;
+        String str6;
+        String str7;
+        String str8;
+        if (!z21.a) {
+            return;
+        }
+        long j2 = -1;
+        if (this.k0) {
+            j = SystemClock.uptimeMillis() - this.l0;
+        } else {
+            j = -1;
+        }
+        k2g k2gVar = this.j0;
+        if (k2gVar != null && k2gVar.s != 0) {
+            j2 = SystemClock.uptimeMillis() - k2gVar.s;
+        }
+        StringBuilder sb = new StringBuilder("widget height ");
+        sb.append(this.c0.url.substring(10));
+        sb.append(": ");
+        sb.append(str);
+        sb.append(", ");
+        sb.append(Math.round(i / nm.p));
+        sb.append(" (");
+        sb.append(str2);
+        sb.append(") -> ");
+        sb.append(Math.round(this.o0 / nm.p));
+        sb.append(" (");
+        sb.append(this.q0);
+        sb.append("), width ");
+        sb.append(Math.round(v0() / nm.p));
+        String str9 = "";
+        if (!z) {
+            str3 = "";
+        } else {
+            str3 = ", animated";
+        }
+        sb.append(str3);
+        if (this.b0 != null) {
+            str4 = ", on screen";
+        } else {
+            str4 = ", off screen";
+        }
+        sb.append(str4);
+        if (j >= 0) {
+            str5 = nu8.n(j, ", running ", " ms");
+        } else {
+            str5 = ", not running";
+        }
+        sb.append(str5);
+        if (this.d0 != null) {
+            StringBuilder sb2 = new StringBuilder(", session ");
+            sb2.append(this.d0.p);
+            if (this.d0.f == null) {
+                str7 = "";
+            } else {
+                str7 = " (snapshot)";
+            }
+            sb2.append(str7);
+            z zVar = this.d0.e;
+            if (zVar != null && zVar.I) {
+                str8 = "";
+            } else {
+                str8 = ", scripts held";
+            }
+            sb2.append(str8);
+            str6 = sb2.toString();
+        } else {
+            str6 = ", no widget yet";
+        }
+        sb.append(str6);
+        if (j2 >= 0 && j2 < 5000) {
+            str9 = nu8.n(j2, ", touched ", " ms ago");
+        }
+        y69.r(str9, sb);
+    }
+
+    public final void q0(String str) {
+        if (this.b0 != null) {
+            f2g f2gVar = this.d0;
+            if ((f2gVar == null || f2gVar.h <= 0) && l0() != this.o0) {
+                r0("on screen: ".concat(str), false);
+                return;
+            }
+            return;
+        }
+        int l0 = l0();
+        int i = this.o0;
+        if (l0 == i) {
+            return;
+        }
+        String str2 = this.q0;
+        this.o0 = l0;
+        this.q0 = z1g.j(this.c0.url, this.d0, v0());
+        p0(i, "away: ".concat(str), str2, false);
+        xu9 xu9Var = this.a;
+        xu9Var.P();
+        dc7 dc7Var = xu9Var.b;
+        if (dc7Var != null) {
+            dc7Var.M1 = true;
+        }
+        this.t0 = true;
+    }
+
+    public final void r0(String str, boolean z) {
+        boolean z2;
+        int l0 = l0();
+        int i = this.o0;
+        boolean z3 = false;
+        if (l0 != i) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        String str2 = this.q0;
+        this.o0 = l0;
+        this.q0 = z1g.j(this.c0.url, this.d0, v0());
+        xu9 xu9Var = this.a;
+        if (z2) {
+            p0(i, str, str2, z);
+            xu9Var.P();
+            if (z) {
+                this.u0 = SystemClock.uptimeMillis();
+                this.v0 = false;
+            }
+        }
+        dc7 dc7Var = xu9Var.b;
+        if (dc7Var != null) {
+            dc7Var.M1 = true;
+        }
+        pd2 pd2Var = xu9Var.E;
+        id2 id2Var = xu9Var.F;
+        View view = this.b0;
+        if (view != null && pd2Var != null && id2Var != null) {
+            if (z2 && !j0() && (pd2Var.getParent() instanceof RecyclerView)) {
+                View view2 = (View) pd2Var.getParent();
+                if (pd2Var.getBottom() > view2.getPaddingTop() && pd2Var.getTop() < view2.getHeight() - view2.getPaddingBottom()) {
+                    z3 = true;
+                }
+            }
+            if (z) {
+                id2Var.y1(pd2Var, z3, z3);
+            } else {
+                id2Var.f2(pd2Var, z3, z3);
+            }
+        } else if (view != null) {
+            view.requestLayout();
+        }
+    }
+
+    public final void s0() {
+        ule uleVar;
+        dc7 dc7Var;
+        boolean z = true;
+        this.k0 = true;
+        this.l0 = SystemClock.uptimeMillis();
+        this.m0 = this.d0.e();
+        this.d0.m(v0());
+        xu9 xu9Var = this.a;
+        pd2 pd2Var = xu9Var.E;
+        if (pd2Var != null) {
+            uleVar = pd2Var.getResourcesProvider();
+        } else {
+            uleVar = null;
+        }
+        this.f0 = q2g.e(uleVar, xu9Var.D());
+        this.d0.k(q2g.a(uleVar, xu9Var.D()));
+        this.j0.b(this.d0);
+        this.j0.q(true);
+        w1g w1gVar = (w1g) z1g.a.get(this.c0.url);
+        if (w1gVar != null) {
+            w1gVar.w = this;
+        }
+        z1g.u(this.d0);
+        if (!this.t0 || (dc7Var = xu9Var.b) == null || !dc7Var.M1) {
+            z = false;
+        }
+        this.t0 = false;
+        if (!z && l0() == this.o0) {
+            return;
+        }
+        nm.h3(new f18(this, z, (byte) 8));
+    }
+
+    @Override
+    public final void setCursor(String str) {
+        View view = this.b0;
+        if (view != null && Build.VERSION.SDK_INT >= 24) {
+            kj0.m(view, str);
+        }
+    }
+
+    public final void t0() {
+        if (this.k0) {
+            this.k0 = false;
+            nm.r(this.n0);
+            this.j0.q(false);
+            this.j0.r();
+            f2g f2gVar = this.d0;
+            if (f2gVar != null) {
+                z1g.r(f2gVar);
+            }
+        }
+    }
+
+    public final int v0() {
+        return this.c + (k0() << 1);
     }
 }

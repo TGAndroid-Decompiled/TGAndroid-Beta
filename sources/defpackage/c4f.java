@@ -1,4 +1,3 @@
 package defpackage;
-public interface c4f {
-    void W();
+public @interface c4f {
 }

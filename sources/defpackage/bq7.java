@@ -1,30 +1,27 @@
 package defpackage;
+public final class bq7 implements Runnable {
+    public final byte a;
+    public final hq7 b;
 
-import android.content.Context;
-import android.view.View;
-public final class bq7 extends c3f {
-    public static final int b = 0;
-
-    static {
-        c3f.h(new c3f());
+    public bq7(hq7 hq7Var, byte b) {
+        this.a = b;
+        this.b = hq7Var;
     }
 
     @Override
-    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
-        cq7 cq7Var = (cq7) view;
-        cq7Var.a(d3fVar.d, d3fVar.A, (kgb) d3fVar.H);
-        cq7Var.b(d3fVar.e, false);
-        boolean z2 = d3fVar.f;
-        if (cq7Var.h != z2) {
-            cq7Var.h = z2;
-            cq7Var.J.a(z2);
-            cq7Var.invalidate();
+    public final void run() {
+        byte b = this.a;
+        hq7 hq7Var = this.b;
+        switch (b) {
+            case 0:
+                hq7Var.dismiss();
+                return;
+            case 1:
+                hq7Var.X0(true, false);
+                return;
+            default:
+                hq7Var.X0(true, false);
+                return;
         }
-        cq7Var.setOnCheckboxClick(d3fVar.E);
-    }
-
-    @Override
-    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
-        return new cq7(context, wieVar);
     }
 }

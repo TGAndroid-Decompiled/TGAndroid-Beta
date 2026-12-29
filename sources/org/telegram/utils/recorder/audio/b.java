@@ -109,7 +109,7 @@ public final class b implements Runnable {
                         r40Var.b("RNNoise summary: frames=" + dVar.z + ", averageMs=" + ((dVar.A / dVar.z) / 1000000.0d) + ", maxMs=" + (dVar.B / 1000000.0d));
                     }
                     long j2 = this.b;
-                    StringBuilder o = vs8.o(j2, "capture stopped: samples=", ", durationMs=");
+                    StringBuilder o = nu8.o(j2, "capture stopped: samples=", ", durationMs=");
                     o.append((1000 * j2) / 48000);
                     o.append(", bytes=");
                     o.append(j);
@@ -122,7 +122,7 @@ public final class b implements Runnable {
                         j50Var.a((g50) n40Var.b, j);
                         j50Var.i.post(new x40(n40Var, n40Var.a, j2, (byte) 1));
                     } else {
-                        j50Var.i.post(new ng2(n40Var, n40Var.a, exc3, (byte) 11));
+                        j50Var.i.post(new og2(n40Var, n40Var.a, exc3, (byte) 11));
                     }
                     dVar.j.quitSafely();
                     dVar.l.clear();
@@ -137,7 +137,7 @@ public final class b implements Runnable {
                 } catch (Throwable th5) {
                     j50Var2.h.a("final waveform extraction failed", th5);
                 }
-                j50Var2.i.post(new kg7(j50Var2, g50Var, this.b, bArr, (byte) 2));
+                j50Var2.i.post(new qh7(j50Var2, g50Var, this.b, bArr, (byte) 2));
                 return;
         }
     }

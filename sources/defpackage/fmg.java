@@ -1,14 +1,17 @@
 package defpackage;
-public abstract class fmg {
-    public static final sc4 a;
-    public static final sc4 b;
-    public static final sc4[] c;
+public final class fmg implements s08 {
+    public static final fmg a = new Object();
 
     static {
-        sc4 sc4Var = new sc4("EXECUTE", 1L);
-        a = sc4Var;
-        sc4 sc4Var2 = new sc4("INIT", 1L);
-        b = sc4Var2;
-        c = new sc4[]{sc4Var, sc4Var2};
+        zkg.l(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, new icg(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

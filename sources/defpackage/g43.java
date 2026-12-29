@@ -1,16 +1,21 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.CancellationSignal;
-import java.util.concurrent.Executor;
-public interface g43 {
-    boolean isAvailableOnDevice();
+import android.os.Bundle;
+import java.util.Set;
+public abstract class g43 {
+    public final String a;
+    public final Bundle b;
+    public final Bundle c;
+    public final Set d;
 
-    void onCreateCredential(Context context, x23 x23Var, CancellationSignal cancellationSignal, Executor executor, c43 c43Var);
-
-    void onGetCredential(Context context, s05 s05Var, CancellationSignal cancellationSignal, Executor executor, c43 c43Var);
-
-    void onGetCredential(Context context, su8 su8Var, CancellationSignal cancellationSignal, Executor executor, c43 c43Var);
-
-    void onPrepareCredential(s05 s05Var, CancellationSignal cancellationSignal, Executor executor, c43 c43Var);
+    public g43(String str, Bundle bundle, Bundle bundle2, boolean z, Set set) {
+        this.a = str;
+        this.b = bundle;
+        this.c = bundle2;
+        this.d = set;
+        bundle.putBoolean("androidx.credentials.BUNDLE_KEY_IS_AUTO_SELECT_ALLOWED", z);
+        bundle2.putBoolean("androidx.credentials.BUNDLE_KEY_IS_AUTO_SELECT_ALLOWED", z);
+        bundle.putInt("androidx.credentials.BUNDLE_KEY_TYPE_PRIORITY_VALUE", 100);
+        bundle2.putInt("androidx.credentials.BUNDLE_KEY_TYPE_PRIORITY_VALUE", 100);
+    }
 }

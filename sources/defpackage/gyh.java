@@ -1,74 +1,128 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.nio.charset.Charset;
-public final class gyh {
-    public static final gyh c = new gyh();
-    public final ConcurrentHashMap b = new ConcurrentHashMap();
-    public final pp6 a = new pp6((byte) 1);
+import android.app.Activity;
+import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.messenger.a;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.LaunchActivity;
+public abstract class gyh {
+    public static int a = 1500;
 
-    public final zyh a(Class cls) {
-        boolean z;
-        zyh l;
-        Class cls2;
-        Charset charset = hqh.a;
-        if (cls != null) {
-            ConcurrentHashMap concurrentHashMap = this.b;
-            zyh zyhVar = (zyh) concurrentHashMap.get(cls);
-            if (zyhVar == null) {
-                Class cls3 = hzh.a;
-                if (!oph.class.isAssignableFrom(cls) && (cls2 = hzh.a) != null && !cls2.isAssignableFrom(cls)) {
-                    ji6.l("Message classes must extend GeneratedMessage or GeneratedMessageLite");
-                    return null;
-                }
-                tyh zzb = ((wuh) this.a.b).zzb(cls);
-                if ((zzb.d & 2) == 2) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (z) {
-                    if (oph.class.isAssignableFrom(cls)) {
-                        l = new axh(hzh.d, gnh.a, zzb.a);
-                    } else {
-                        o1i o1iVar = hzh.b;
-                        xmh xmhVar = gnh.b;
-                        if (xmhVar != null) {
-                            l = new axh(o1iVar, xmhVar, zzb.a);
-                        } else {
-                            vce.b("Protobuf runtime is not correctly loaded.");
-                            return null;
-                        }
-                    }
-                } else if (oph.class.isAssignableFrom(cls)) {
-                    if ((zzb.d & 1) == 1) {
-                        l = swh.l(zzb, rxh.b, ath.b, hzh.d, gnh.a, vvh.b);
-                    } else {
-                        l = swh.l(zzb, rxh.b, ath.b, hzh.d, null, vvh.b);
-                    }
-                } else if ((zzb.d & 1) == 1) {
-                    vxh vxhVar = rxh.a;
-                    kth kthVar = ath.a;
-                    o1i o1iVar2 = hzh.b;
-                    xmh xmhVar2 = gnh.b;
-                    if (xmhVar2 != null) {
-                        l = swh.l(zzb, vxhVar, kthVar, o1iVar2, xmhVar2, vvh.a);
-                    } else {
-                        vce.b("Protobuf runtime is not correctly loaded.");
-                        return null;
-                    }
-                } else {
-                    l = swh.l(zzb, rxh.a, ath.a, hzh.c, null, vvh.a);
-                }
-                zyh zyhVar2 = (zyh) concurrentHashMap.putIfAbsent(cls, l);
-                if (zyhVar2 != null) {
-                    return zyhVar2;
-                }
-                return l;
-            }
-            return zyhVar;
+    public static boolean a() {
+        Activity activity = LaunchActivity.N1;
+        if (activity == null) {
+            activity = nm.X(a.b);
         }
-        i1g.h("messageType");
-        return null;
+        if (activity == null) {
+            return false;
+        }
+        return activity.shouldShowRequestPermissionRationale("android.permission.POST_NOTIFICATIONS");
+    }
+
+    public static void b(String[] strArr, String[] strArr2, ubf ubfVar) {
+        Activity activity = LaunchActivity.N1;
+        if (activity == null) {
+            activity = nm.X(a.b);
+        }
+        if (activity == null) {
+            return;
+        }
+        for (String str : strArr) {
+            if (activity.checkSelfPermission(str) != 0) {
+                for (String str2 : strArr) {
+                    if (activity.shouldShowRequestPermissionRationale(str2)) {
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, activity);
+                        int i = yle.F5;
+                        alertDialog$Builder.l(2131624137, 72, yle.v0(null, i, false), null);
+                        alertDialog$Builder.m(i, null);
+                        alertDialog$Builder.a.X = nm.X2(fj6.M0(2131746841, null));
+                        alertDialog$Builder.j(fj6.M0(2131746832, null), new hg(activity, (byte) 3));
+                        alertDialog$Builder.g(fj6.M0(2131751695, null), null);
+                        alertDialog$Builder.a.show();
+                        ubfVar.a(Boolean.FALSE);
+                        return;
+                    }
+                }
+                e(strArr2, new dh8(strArr2, activity, ubfVar, (byte) 1));
+                return;
+            }
+        }
+        ubfVar.a(Boolean.TRUE);
+    }
+
+    public static void c(int i, int i2, String[] strArr, String[] strArr2, ubf ubfVar) {
+        Activity activity = LaunchActivity.N1;
+        if (activity == null) {
+            activity = nm.X(a.b);
+        }
+        if (activity == null) {
+            return;
+        }
+        for (String str : strArr) {
+            if (activity.checkSelfPermission(str) == 0) {
+                ubfVar.a(Boolean.TRUE);
+                return;
+            }
+        }
+        for (String str2 : strArr) {
+            if (!activity.shouldShowRequestPermissionRationale(str2)) {
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, activity);
+                int i3 = yle.F5;
+                alertDialog$Builder.l(i, 72, yle.v0(null, i3, false), null);
+                alertDialog$Builder.m(i3, null);
+                alertDialog$Builder.a.X = nm.X2(fj6.M0(i2, null));
+                alertDialog$Builder.j(fj6.M0(2131746832, null), new hg(activity, (byte) 2));
+                alertDialog$Builder.g(fj6.M0(2131751695, null), null);
+                alertDialog$Builder.a.show();
+                ubfVar.a(Boolean.FALSE);
+                return;
+            }
+        }
+        e(strArr2, new dh8(strArr2, activity, ubfVar, (byte) 0));
+    }
+
+    public static boolean d(String str) {
+        Context context = LaunchActivity.N1;
+        if (context == null) {
+            context = nm.X(a.b);
+        }
+        if (context != null && context.checkSelfPermission(str) == 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public static void e(String[] strArr, ubf ubfVar) {
+        Activity activity = LaunchActivity.N1;
+        if (activity == null) {
+            activity = nm.X(a.b);
+        }
+        if (activity == null) {
+            return;
+        }
+        int i = a;
+        a = i + 1;
+        ax7[] ax7VarArr = {new eh8(i, ubfVar, ax7VarArr)};
+        ex7.e().a(ax7VarArr[0], ex7.y5);
+        activity.requestPermissions(strArr, i);
+    }
+
+    public static void f() {
+        Activity activity = LaunchActivity.N1;
+        if (activity == null) {
+            activity = nm.X(a.b);
+        }
+        if (activity == null) {
+            return;
+        }
+        Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+        intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+        try {
+            activity.startActivity(intent);
+        } catch (Exception e) {
+            ug4.g(e, true);
+        }
     }
 }

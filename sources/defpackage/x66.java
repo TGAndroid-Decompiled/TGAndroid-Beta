@@ -1,81 +1,129 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
+import android.os.Bundle;
+import android.view.KeyEvent;
+import android.widget.TextView;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.LaunchActivity;
-public final class x66 implements RequestDelegate {
-    public final byte a;
-    public final LaunchActivity b;
-    public final int c;
-    public final j66 d;
+public final class x66 implements um3, re {
+    public final int a;
+    public final KeyEvent.Callback b;
+    public final Object c;
+    public final Object d;
     public final Object e;
     public final Object f;
-    public final Object g;
-    public final Object h;
-    public final Object i;
 
-    public x66(LaunchActivity launchActivity, j66 j66Var, int i, x2d x2dVar, lkd lkdVar, String str, String str2, String str3) {
-        this.a = (byte) 0;
-        this.b = launchActivity;
-        this.d = j66Var;
-        this.c = i;
-        this.i = x2dVar;
-        this.e = lkdVar;
-        this.f = str;
-        this.g = str2;
-        this.h = str3;
+    public x66(c61 c61Var, bw0 bw0Var, int i, ib9 ib9Var, TextView textView, ubf ubfVar) {
+        this.b = c61Var;
+        this.c = bw0Var;
+        this.a = i;
+        this.d = ib9Var;
+        this.e = textView;
+        this.f = ubfVar;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.h;
-        Object obj2 = this.g;
-        Object obj3 = this.f;
-        Object obj4 = this.e;
-        Object obj5 = this.i;
-        switch (b) {
-            case 0:
-                String str = LaunchActivity.I1;
-                nm.h3(new ez1(this.b, this.d, tLObject, this.c, (x2d) obj5, (lkd) obj4, (String) obj3, (String) obj2, (String) obj, (byte) 2));
-                return;
-            case 1:
-                int[] iArr = (int[]) obj5;
-                lkd lkdVar = (lkd) obj4;
-                String str2 = (String) obj3;
-                String str3 = (String) obj2;
-                String str4 = (String) obj;
-                String str5 = LaunchActivity.I1;
-                x2d x2dVar = (x2d) tLObject;
-                LaunchActivity launchActivity = this.b;
-                j66 j66Var = this.d;
-                if (x2dVar != null) {
-                    TLMethod<?> tLMethod = new TLMethod<>();
-                    int i = this.c;
-                    iArr[0] = ConnectionsManager.getInstance(i).sendRequest(tLMethod, new x66(launchActivity, j66Var, i, x2dVar, lkdVar, str2, str3, str4));
-                    return;
-                }
-                nm.h3(new oz5(launchActivity, j66Var, tL_error, (byte) 9));
-                return;
-            default:
-                String str6 = LaunchActivity.I1;
-                nm.h3(new ez1(this.b, tLObject, (int[]) obj5, this.c, this.d, (Integer) obj4, (Integer) obj3, (Long) obj2, (Integer) obj, (byte) 3));
-                return;
-        }
+    public final boolean K() {
+        return false;
     }
 
-    public x66(LaunchActivity launchActivity, int[] iArr, int i, j66 j66Var, Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
+    @Override
+    public final boolean t(an3 an3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, xxe xxeVar) {
+        String str;
+        TLRPC.TL_chatAdminRights tL_chatAdminRights;
+        final LaunchActivity launchActivity = (LaunchActivity) this.b;
+        final k2d k2dVar = (k2d) this.c;
+        final String str2 = (String) this.d;
+        final String str3 = (String) this.e;
+        final an3 an3Var2 = (an3) this.f;
+        String str4 = LaunchActivity.I1;
+        final long j = ((bn7) arrayList.get(0)).a;
+        final bxb O0 = mk7.w1(launchActivity.S).O0(Long.valueOf(-j));
+        final int i3 = this.a;
+        if (O0 != null && (O0.creator || ((tL_chatAdminRights = O0.admin_rights) != null && tL_chatAdminRights.add_admins))) {
+            mk7.w1(i3).I(O0, k2dVar, new ak7() {
+                @Override
+                public final void a(boolean z3, TLRPC.TL_chatAdminRights tL_chatAdminRights2, String str5) {
+                    String str6 = LaunchActivity.I1;
+                    nm.h3(new v76(LaunchActivity.this, str2, tL_chatAdminRights2, z3, str3, i3, O0, an3Var2, k2dVar, j, str5));
+                }
+            });
+        } else {
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(launchActivity);
+            String M0 = fj6.M0(2131754456, null);
+            ze zeVar = alertDialog$Builder.a;
+            zeVar.V = M0;
+            if (O0 == null) {
+                str = "";
+            } else {
+                str = O0.title;
+            }
+            zeVar.X = nm.X2(fj6.a0("AddMembersAlertNamesText", null, 2131754392, faf.r(k2dVar), str));
+            alertDialog$Builder.g(fj6.M0(2131752532, null), null);
+            alertDialog$Builder.j(fj6.M0(2131754456, null), new re() {
+                @Override
+                public final void u(ze zeVar2, int i4) {
+                    String str5 = LaunchActivity.I1;
+                    Bundle m = eu2.m("scrollToTopOnResume", true);
+                    long j2 = -j;
+                    m.putLong("chat_id", j2);
+                    yv1 yv1Var = new yv1(m);
+                    int i5 = i3;
+                    ex7.f(i5).k(ex7.s, new Object[0]);
+                    mk7.w1(i5).k(j2, k2dVar, str3, yv1Var, false, null, null);
+                    ((ActionBarLayout) LaunchActivity.this.O()).U(yv1Var, true, false);
+                }
+            });
+            alertDialog$Builder.o();
+        }
+        return true;
+    }
+
+    @Override
+    public final void u(ze zeVar, int i) {
+        int i2;
+        c61 c61Var = (c61) this.b;
+        bw0 bw0Var = (bw0) this.c;
+        ib9 ib9Var = (ib9) this.d;
+        TextView textView = (TextView) this.e;
+        ubf ubfVar = (ubf) this.f;
+        String obj = c61Var.getText().toString();
+        if (obj.length() > 0 && obj.length() <= 32) {
+            jb9 f = jb9.f(this.a);
+            if (ib9Var == null) {
+                i2 = -1;
+            } else {
+                i2 = ib9Var.a;
+            }
+            ib9 d = f.d(obj);
+            if (d != null && d.a != i2) {
+                nm.E3(c61Var);
+                textView.setText(fj6.M0(2131752605, null));
+                bw0Var.a(Boolean.TRUE);
+                return;
+            }
+            ubfVar.a(obj);
+            zeVar.dismiss();
+            return;
+        }
+        nm.E3(c61Var);
+        bw0Var.a(Boolean.FALSE);
+    }
+
+    @Override
+    public final boolean w(an3 an3Var) {
+        return false;
+    }
+
+    public x66(LaunchActivity launchActivity, int i, k2d k2dVar, String str, String str2, an3 an3Var) {
         this.b = launchActivity;
-        this.i = iArr;
-        this.c = i;
-        this.d = j66Var;
-        this.e = obj;
-        this.f = obj2;
-        this.g = obj3;
-        this.h = obj4;
+        this.a = i;
+        this.c = k2dVar;
+        this.d = str;
+        this.e = str2;
+        this.f = an3Var;
     }
 }

@@ -1,58 +1,50 @@
 package defpackage;
+public final class pl1 extends rl1 {
+    public static final pl1 c = new pl1("CharMatcher.any()", (byte) 0);
+    public static final pl1 d = new pl1("CharMatcher.ascii()", (byte) 1);
+    public static final pl1 e = new pl1("CharMatcher.javaIsoControl()", (byte) 2);
+    public static final pl1 f = new pl1("CharMatcher.none()", (byte) 3);
+    public final String a;
+    public final byte b;
 
-import java.util.Arrays;
-public class pl1 extends ul1 {
-    public final byte a = 0;
-    public final Object b;
-
-    public pl1(String str) {
-        char[] charArray = str.toString().toCharArray();
-        this.b = charArray;
-        Arrays.sort(charArray);
+    public pl1(String str, byte b) {
+        this.b = b;
+        this.a = str;
     }
 
     @Override
-    public final boolean b(char c) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
+    public final boolean b(char c2) {
+        switch (this.b) {
             case 0:
-                if (Arrays.binarySearch((char[]) obj, c) >= 0) {
+                return true;
+            case 1:
+                if (c2 <= 127) {
                     return true;
                 }
                 return false;
+            case 2:
+                if (c2 > 31 && (c2 < 127 || c2 > 159)) {
+                    return false;
+                }
+                return true;
             default:
-                return !((ul1) obj).b(c);
+                return false;
         }
     }
 
     @Override
-    public final ul1 c() {
-        switch (this.a) {
-            case 1:
-                return (ul1) this.b;
+    public final vl1 c() {
+        switch (this.b) {
+            case 0:
+                return f;
+            case 3:
+                return c;
             default:
                 return super.c();
         }
     }
 
     public final String toString() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                StringBuilder sb = new StringBuilder("CharMatcher.anyOf(\"");
-                for (char c : (char[]) obj) {
-                    sb.append(ul1.d(c));
-                }
-                sb.append("\")");
-                return sb.toString();
-            default:
-                return ((ul1) obj) + ".negate()";
-        }
-    }
-
-    public pl1(ul1 ul1Var) {
-        this.b = ul1Var;
+        return this.a;
     }
 }

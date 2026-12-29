@@ -1,16 +1,105 @@
 package defpackage;
-public final class n65 {
-    public static final n65 c = new n65(false, Float.POSITIVE_INFINITY);
-    public final float a;
-    public final boolean b;
 
-    public n65(boolean z, float f) {
-        if (!Float.isNaN(f) && f >= 0.0f) {
-            this.a = f;
-            this.b = z;
+import android.graphics.RectF;
+import java.util.ArrayList;
+public final class n65 {
+    public final ArrayList a = new ArrayList();
+    public int b;
+
+    public final RectF a(float f, float f2, float f3, float f4) {
+        RectF rectF;
+        int i = this.b;
+        ArrayList arrayList = this.a;
+        if (i < arrayList.size()) {
+            rectF = (RectF) arrayList.get(this.b);
+            rectF.set(f, f2, f3, f4);
+        } else {
+            rectF = new RectF(f, f2, f3, f4);
+            arrayList.add(rectF);
+        }
+        this.b++;
+        return rectF;
+    }
+
+    public final void b(float f, float f2, float f3) {
+        int i = 0;
+        while (i < this.b) {
+            RectF rectF = (RectF) this.a.get(i);
+            float f4 = rectF.right;
+            if (f4 > 0.0f) {
+                float f5 = rectF.bottom;
+                if (f5 > f) {
+                    float f6 = rectF.left;
+                    if (f6 < f2) {
+                        float f7 = rectF.top;
+                        if (f7 < f3) {
+                            if (f6 < 0.0f) {
+                                rectF.left = 0.0f;
+                            }
+                            if (f7 < f) {
+                                rectF.top = f;
+                            }
+                            if (f4 > f2) {
+                                rectF.right = f2;
+                            }
+                            if (f5 > f3) {
+                                rectF.bottom = f3;
+                            }
+                            i++;
+                        }
+                    }
+                }
+            }
+            d(i);
+        }
+    }
+
+    public final RectF c(int i) {
+        if (i >= 0 && i < this.b) {
+            return (RectF) this.a.get(i);
+        }
+        ej6.h(this.b, mob.m(i, "index=", ", size="));
+        return null;
+    }
+
+    public final void d(int i) {
+        int i2;
+        if (i >= 0 && i < (i2 = this.b)) {
+            int i3 = i2 - 1;
+            ArrayList arrayList = this.a;
+            RectF rectF = (RectF) arrayList.get(i);
+            if (i != i3) {
+                arrayList.set(i, (RectF) arrayList.get(i3));
+                arrayList.set(i3, rectF);
+            }
+            this.b = i3;
             return;
         }
-        ji6.l("distance must be >= 0");
-        throw null;
+        ej6.h(this.b, mob.m(i, "index=", ", size="));
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof n65) {
+                n65 n65Var = (n65) obj;
+                if (this.b == n65Var.b) {
+                    for (int i = 0; i < this.b; i++) {
+                        if (((RectF) this.a.get(i)).equals(n65Var.a.get(i))) {
+                        }
+                    }
+                    return true;
+                }
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        int i = 1;
+        for (int i2 = 0; i2 < this.b; i2++) {
+            i = (i * 31) + ((RectF) this.a.get(i2)).hashCode();
+        }
+        return i;
     }
 }

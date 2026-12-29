@@ -1,111 +1,51 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-import android.text.TextUtils;
-public final class axa extends Drawable implements Drawable.Callback {
-    public final uo a;
-    public final Paint b;
-
-    public axa() {
-        uo uoVar = new uo(false, true, true);
-        this.a = uoVar;
-        uoVar.setCallback(this);
-        uoVar.n(0.3f, 165L, h63.h);
-        uoVar.b = 1;
-        uoVar.x(nm.o());
-        uoVar.w(nm.M(10.0f));
-        Paint.Style style = Paint.Style.FILL_AND_STROKE;
-        TextPaint textPaint = uoVar.a;
-        textPaint.setStyle(style);
-        textPaint.setStrokeWidth(nm.O(0.6f));
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setStyle(Paint.Style.STROKE);
+import android.os.Bundle;
+import android.widget.LinearLayout;
+public abstract class axa extends LinearLayout {
+    public boolean a() {
+        return this instanceof vm6;
     }
 
-    public static String a(float f) {
-        float round = Math.round(f * 10.0f) / 10.0f;
-        long j = round;
-        if (round == ((float) j)) {
-            return String.valueOf(j);
-        }
-        return String.valueOf(round);
+    public boolean b() {
+        return this instanceof vm6;
     }
 
-    public final void b(boolean z, float f) {
-        String concat = a(f).concat("X");
-        uo uoVar = this.a;
-        if (z && TextUtils.equals(uoVar.i, concat)) {
-            return;
-        }
-        uoVar.a();
-        uoVar.t(concat, z, true);
-        invalidateSelf();
+    public boolean c(boolean z) {
+        return true;
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        uo uoVar = this.a;
-        Paint paint = this.b;
-        if (paint != null) {
-            paint.setStrokeWidth(nm.O(1.6f));
-            RectF rectF = nm.P;
-            float M = ((nm.M(24.0f) - uoVar.c()) / 2.0f) - nm.O(3.0f);
-            float O = nm.O(0.2f) + ((nm.M(24.0f) - uoVar.e) / 2.0f);
-            float c = uoVar.c();
-            rectF.set(M, O, nm.O(3.0f) + ((c + nm.M(24.0f)) / 2.0f), (nm.M(24.0f) + uoVar.e) / 2.0f);
-            canvas.drawRoundRect(rectF, nm.O(3.0f), nm.O(3.0f), paint);
-        }
-        uoVar.a.setStrokeWidth(nm.O(0.3f));
-        uoVar.setBounds(0, (int) ((nm.M(24.0f) - uoVar.e) / 2.0f), nm.M(24.0f), (int) ((nm.M(24.0f) + uoVar.e) / 2.0f));
-        uoVar.draw(canvas);
+    public String getHeaderName() {
+        return "";
     }
 
-    @Override
-    public final int getIntrinsicHeight() {
-        return nm.M(24.0f);
+    public void e() {
     }
 
-    @Override
-    public final int getIntrinsicWidth() {
-        return nm.M(24.0f);
+    public void f() {
     }
 
-    @Override
-    public final int getOpacity() {
-        return -2;
+    public void g() {
     }
 
-    @Override
-    public final void invalidateDrawable(Drawable drawable) {
-        invalidateSelf();
+    public void i() {
     }
 
-    @Override
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
-        scheduleSelf(runnable, j);
+    public void j() {
     }
 
-    @Override
-    public final void setAlpha(int i) {
-        this.a.C = i;
-        Paint paint = this.b;
-        if (paint != null) {
-            paint.setAlpha(i);
-        }
+    public void updateColors() {
     }
 
-    @Override
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-        unscheduleSelf(runnable);
+    public void h(String str) {
     }
 
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public void k(Bundle bundle) {
+    }
+
+    public void l(Bundle bundle) {
+    }
+
+    public void m(Bundle bundle, boolean z) {
     }
 }

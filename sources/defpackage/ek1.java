@@ -1,89 +1,72 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
 import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
 public final class ek1 implements Runnable {
     public final byte a;
-    public final yk1 b;
-    public final int c;
+    public final zk1 b;
 
-    public ek1(yk1 yk1Var, int i, byte b) {
+    public ek1(zk1 zk1Var, byte b) {
         this.a = b;
-        this.b = yk1Var;
-        this.c = i;
+        this.b = zk1Var;
     }
 
     @Override
     public final void run() {
-        long f;
         boolean z;
-        String H;
         byte b = this.a;
-        int i = this.c;
-        yk1 yk1Var = this.b;
+        boolean z2 = false;
+        zk1 zk1Var = this.b;
         switch (b) {
             case 0:
-                e21.u(yk1Var.getContext(), ki6.M0(i, null));
+                f21.u(zk1Var.getContext(), fj6.M0(2131748005, null));
                 return;
             case 1:
-                ek1 ek1Var = yk1Var.i1;
-                wc wcVar = yk1Var.R0;
-                n41.e();
-                if (yk1Var.G0.amount < gj7.w1(i).r4.G2.f()) {
-                    yk1Var.P0 = true;
-                    f = yk1Var.G0.amount;
-                    yk1Var.Q0 = f;
-                } else {
-                    yk1Var.P0 = false;
-                    f = gj7.w1(i).r4.G2.f();
-                    yk1Var.Q0 = f;
-                }
-                yk1Var.O0 = true;
-                wcVar.setText(Long.toString(f));
-                wcVar.setSelection(wcVar.getText().length());
-                yk1Var.O0 = false;
-                nm.r(ek1Var);
-                ek1Var.run();
+                f21.u(zk1Var.getContext(), fj6.M0(2131747971, null));
                 return;
-            default:
-                ek1 ek1Var2 = yk1Var.i1;
-                int currentTime = ConnectionsManager.getInstance(i).getCurrentTime();
-                nk1 nk1Var = yk1Var.J0;
-                if (yk1Var.Q0 <= 0 && yk1Var.E0 <= currentTime) {
-                    z = false;
-                } else {
-                    z = true;
-                }
-                nk1Var.setEnabled(z);
-                if (currentTime < yk1Var.E0) {
-                    nk1Var.i(ki6.M0(2131748001, null), true, true);
-                    if (yk1Var.h1 == null) {
-                        yk1Var.h1 = new SpannableStringBuilder("l");
-                        so2 so2Var = new so2(2131231990, 0);
-                        so2Var.n = 1;
-                        yk1Var.h1.setSpan(so2Var, 0, 1, 33);
+            case 2:
+                l8f l8fVar = zk1Var.a1;
+                if (l8fVar != null) {
+                    boolean z3 = zk1Var.i0;
+                    if (zk1Var.U0 != -1) {
+                        z = true;
+                    } else {
+                        z = false;
                     }
-                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-                    spannableStringBuilder.append((CharSequence) yk1Var.h1).append((CharSequence) ru0.F0(yk1Var.E0 - currentTime));
-                    nk1Var.g(spannableStringBuilder, true);
-                    n41 n41Var = yk1Var.S0;
-                    if (n41Var != null) {
-                        s31 s31Var = n41Var.e;
-                        if ((s31Var instanceof u31) && s31Var.isAttachedToWindow()) {
-                            g59.q(null, null, 2131752895, new Object[]{ru0.F0(yk1Var.E0 - currentTime)}, ((u31) yk1Var.S0.e).b);
-                        }
+                    f8f f8fVar = l8fVar.j3;
+                    if (z == zk1Var.d1.a()) {
+                        z2 = true;
                     }
-                    nm.r(ek1Var2);
-                    nm.i3(ek1Var2, 1000L);
+                    f8fVar.O(z2);
+                    if (z3 && zk1Var.U0 != -1) {
+                        zk1Var.a();
+                        return;
+                    }
                     return;
                 }
-                nk1Var.g(null, true);
-                if (yk1Var.P0) {
-                    H = ki6.M0(2131748002, null);
-                } else {
-                    H = ki6.H(' ', "MonetizationStarsWithdraw", (int) yk1Var.Q0);
+                return;
+            case 3:
+                zk1Var.n1 = zk1Var.m1;
+                return;
+            case 4:
+                zk1Var.b1.setVisibility(8);
+                return;
+            case 5:
+                zk1Var.M0.setLoading(false);
+                return;
+            case 6:
+                zk1Var.b1.setVisibility(8);
+                return;
+            default:
+                int i = zk1Var.r0;
+                nm.r(zk1Var.v1);
+                if (zk1Var.m1 != zk1Var.n1) {
+                    ?? tLMethod = new TLMethod();
+                    tLMethod.channel = mk7.w1(i).j1(-zk1Var.s0);
+                    tLMethod.restricted = zk1Var.m1;
+                    ConnectionsManager.getInstance(i).sendRequest(tLMethod, new ik1(zk1Var, (byte) 0));
+                    return;
                 }
-                nk1Var.i(s7b.h1(false, H, yk1Var.K0), true, true);
                 return;
         }
     }

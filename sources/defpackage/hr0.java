@@ -28,13 +28,13 @@ public final class hr0 {
         this.n = ir0Var;
         this.b = str;
         this.c = str2;
-        qzc b2 = gj7.w1(ir0Var.b).b2(Long.valueOf(ir0Var.c));
+        k2d b2 = mk7.w1(ir0Var.b).b2(Long.valueOf(ir0Var.c));
         DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str));
-        request.setTitle(n6f.r(b2));
+        request.setTitle(faf.r(b2));
         if (TextUtils.isEmpty(str2)) {
             o = "Downloading file...";
         } else {
-            o = ss6.o("Downloading ", str2, "...");
+            o = zt6.o("Downloading ", str2, "...");
         }
         request.setDescription(o);
         request.setNotificationVisibility(0);

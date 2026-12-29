@@ -1,45 +1,44 @@
 package defpackage;
-public enum kqe extends vre {
-    public kqe() {
-        super("AttributeValue_doubleQuoted", 37);
-    }
+public interface kqe {
+    void F(float f);
 
-    @Override
-    public final void c(fpe fpeVar, xl1 xl1Var) {
-        String g = xl1Var.g(vre.J0);
-        int length = g.length();
-        ape apeVar = fpeVar.i;
-        if (length > 0) {
-            apeVar.w(g);
-        } else {
-            apeVar.j = true;
-        }
-        char d = xl1Var.d();
-        if (d != 0) {
-            if (d != '\"') {
-                if (d != '&') {
-                    if (d != 65535) {
-                        fpeVar.i.v(d);
-                        return;
-                    }
-                    fpeVar.l(this);
-                    fpeVar.c = vre.a;
-                    return;
-                }
-                int[] c = fpeVar.c('\"', true);
-                ape apeVar2 = fpeVar.i;
-                if (c != null) {
-                    apeVar2.x(c);
-                    return;
-                } else {
-                    apeVar2.v('&');
-                    return;
-                }
-            }
-            fpeVar.c = vre.h0;
-            return;
-        }
-        fpeVar.m(this);
-        fpeVar.i.v((char) 65533);
-    }
+    void H(boolean z);
+
+    void K(float f, int i);
+
+    void O(float f);
+
+    void S(long j);
+
+    void W(boolean z);
+
+    void X(float f, int i);
+
+    void Y(float f);
+
+    void Z(float f);
+
+    void d(int i);
+
+    void d0(float f, int i);
+
+    void e0(float f);
+
+    void g(float f);
+
+    void g0();
+
+    void j0(float f);
+
+    void l0(int i, long j);
+
+    void n(float f);
+
+    void r(long j, boolean z);
+
+    void r0(long j);
+
+    void u();
+
+    void z(boolean z, float f);
 }

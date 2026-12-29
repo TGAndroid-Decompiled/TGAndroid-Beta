@@ -1,198 +1,228 @@
 package defpackage;
 
+import android.content.Context;
 import android.text.SpannableStringBuilder;
+import android.view.ViewGroup;
+import android.widget.TextView;
 import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public abstract class cr2 {
-    public static SpannableStringBuilder a(xa7 xa7Var, String str, String str2, boolean z, boolean z2) {
-        boolean z3;
-        boolean z4;
+import org.telegram.tgnet.TLObject;
+public final class cr2 implements zp2 {
+    public final Context a;
+    public final ule b;
+    public final v41 c;
+    public final int d;
+    public final long e;
+    public final bxb f;
+    public br2 h;
+    public ar2 i;
+    public String k;
+    public int l;
+    public boolean m;
+    public boolean n;
+    public long o;
+    public int p;
+    public ze q;
+    public int r;
+    public final sp6 g = new sp6();
+    public final ArrayList j = new ArrayList();
+
+    public cr2(Context context, ule uleVar, v41 v41Var, int i, long j) {
+        this.a = context;
+        this.b = uleVar;
+        this.c = v41Var;
+        this.d = i;
+        this.e = j;
+        this.f = mk7.w1(i).O0(Long.valueOf(j));
+        this.o = mk7.w1(i).d4.getLong(zt6.n(j, "community_requests_last_view_time_"), 0L);
+    }
+
+    public final void a() {
+        vzb vzbVar;
+        this.p = 0;
+        ArrayList arrayList = this.j;
+        int size = arrayList.size();
+        for (int i = 0; i < size; i++) {
+            if (!this.g.d(gj3.n(((vzb) arrayList.get(i)).peer))) {
+                if (vzbVar.date <= this.o) {
+                    return;
+                }
+                this.p++;
+            }
+        }
+    }
+
+    public final void b(l8f l8fVar) {
+        if (!this.m && !this.n && l8fVar.i3.M0() + 10 > l8fVar.j3.H.size()) {
+            d();
+        }
+    }
+
+    public final void c(ArrayList arrayList) {
+        boolean z;
+        ArrayList arrayList2 = this.j;
+        if (!arrayList2.isEmpty()) {
+            if (!arrayList2.isEmpty()) {
+                int size = arrayList2.size();
+                for (int i = 0; i < size; i++) {
+                    vzb vzbVar = (vzb) arrayList2.get(i);
+                    long n = gj3.n(vzbVar.peer);
+                    if (!this.g.d(n)) {
+                        k2d b2 = mk7.w1(this.d).b2(Long.valueOf(vzbVar.requested_by));
+                        boolean z2 = !vzbVar.visible;
+                        if (i < size - 1) {
+                            z = true;
+                        } else {
+                            z = false;
+                        }
+                        int i2 = bq2.b;
+                        v6f M = v6f.M(bq2.class);
+                        M.H = new aq2(n, b2, z2);
+                        M.I = this;
+                        M.j = !z;
+                        arrayList.add(M);
+                    }
+                }
+            }
+            if (!this.n) {
+                arrayList.add(v6f.p(29));
+            }
+        }
+    }
+
+    public final void d() {
+        if (!this.m && !this.n && qe2.y(27, this.f)) {
+            this.m = true;
+            mk7 w1 = mk7.w1(this.d);
+            String str = this.k;
+            zq2 zq2Var = new zq2(this, (byte) 1);
+            ?? tLMethod = new TLMethod();
+            tLMethod.community = w1.j1(this.e);
+            tLMethod.offset = str;
+            tLMethod.limit = 100;
+            w1.getConnectionsManager().sendRequestTyped(tLMethod, new lc((byte) 0), new fh7(w1, zq2Var, (byte) 2));
+        }
+    }
+
+    public final void e() {
+        int i = this.d;
+        long currentTime = ConnectionsManager.getInstance(i).getCurrentTime();
+        this.o = currentTime;
+        mk7.w1(i).d4.edit().putLong("community_requests_last_view_time_" + this.e, currentTime).apply();
+        a();
+    }
+
+    public final void f(boolean z, boolean z2) {
+        int i;
+        String str;
+        int i2;
+        TextView textView;
+        if (this.q == null && this.r == 0) {
+            if (z2) {
+                if (z) {
+                    i = 2131751906;
+                } else {
+                    i = 2131751858;
+                }
+                String M0 = fj6.M0(i, null);
+                if (z) {
+                    str = "CommunityAddAllChatsMessage";
+                } else {
+                    str = "CommunityDeclineAllMessage";
+                }
+                SpannableStringBuilder X2 = nm.X2(fj6.G(this.l, str, new Object[0]));
+                if (z) {
+                    i2 = 2131754479;
+                } else {
+                    i2 = 2131751527;
+                }
+                ze M = qk.M(this.a, this.b, M0, X2, fj6.M0(i2, null), new s9f(this, z, (byte) 13));
+                M.show();
+                if (!z && (textView = (TextView) M.d(-1)) != null) {
+                    ane.X(textView, yle.k7, null);
+                    return;
+                }
+                return;
+            }
+            ar2 ar2Var = this.i;
+            if (ar2Var != null) {
+                ar2Var.run();
+            }
+            this.i = null;
+            ze zeVar = new ze(3, this.b, this.a);
+            this.q = zeVar;
+            zeVar.setOnCancelListener(new vt0(this, (byte) 8));
+            this.q.r(500L);
+            mk7 w1 = mk7.w1(this.d);
+            zq2 zq2Var = new zq2(this, (byte) 0);
+            ?? tLMethod = new TLMethod();
+            long j = this.e;
+            tLMethod.community = w1.j1(j);
+            tLMethod.reject = !z;
+            this.r = w1.getConnectionsManager().sendRequestTyped(tLMethod, new lc((byte) 0), new b15(w1, j, zq2Var, (byte) 2));
+        }
+    }
+
+    public final void g(long j, boolean z) {
         int i;
         int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        TLRPC.Message message = xa7Var.k;
-        mbc mbcVar = (mbc) message.action;
-        if (fj3.n(message.peer_id) == fj3.n(message.from_id)) {
-            z3 = true;
-        } else {
-            z3 = false;
+        this.g.k(j, null);
+        this.l--;
+        a();
+        br2 br2Var = this.h;
+        if (br2Var != null) {
+            br2Var.O();
         }
-        if (mbcVar.community_id == 0) {
-            z4 = true;
+        if (z) {
+            i = 2131751803;
         } else {
-            z4 = false;
+            i = 2131751802;
         }
-        if (z3) {
-            if (z4) {
-                if (z2) {
-                    i6 = 2131751791;
-                } else if (z) {
-                    i6 = 2131751785;
-                } else {
-                    i6 = 2131751779;
-                }
-                return nm.X2(ki6.M0(i6, null));
-            }
-            if (z2) {
-                i5 = 2131751793;
-            } else if (z) {
-                i5 = 2131751787;
+        int i3 = this.d;
+        SpannableStringBuilder X2 = nm.X2(fj6.a0(null, null, i, gj3.r(i3, j)));
+        ar2 ar2Var = this.i;
+        if (ar2Var != null) {
+            ar2Var.run();
+        }
+        this.i = new ar2(this, j, z, (byte) 0);
+        ule uleVar = this.b;
+        Context context = this.a;
+        n41 n41Var = new n41(uleVar, context, false);
+        TLObject f2 = mk7.w1(i3).f2(j);
+        ie0 ie0Var = n41Var.a;
+        if (f2 != null) {
+            ie0Var.setCount(1);
+            ie0Var.b(0, t9f.w0, f2);
+            i2 = 1;
+        } else {
+            i2 = 0;
+        }
+        ie0Var.setTranslationX(nm.M(7.0f));
+        ie0Var.setScaleX(1.333f);
+        ie0Var.setScaleY(1.333f);
+        ie0Var.a(false);
+        od6 od6Var = n41Var.b;
+        od6Var.setSingleLine(false);
+        od6Var.setMaxLines(2);
+        od6Var.setTextSize(1, 14.0f);
+        od6Var.setText(X2);
+        if (od6Var.getLayoutParams() instanceof ViewGroup.MarginLayoutParams) {
+            int M = nm.M(74 - ((3 - i2) * 12));
+            if (fj6.a0) {
+                ((ViewGroup.MarginLayoutParams) od6Var.getLayoutParams()).rightMargin = M;
             } else {
-                i5 = 2131751781;
-            }
-            return nm.X2(ki6.a0(null, null, i5, str));
-        } else if (xa7Var.a4()) {
-            if (z4) {
-                if (z2) {
-                    i4 = 2131751789;
-                } else if (z) {
-                    i4 = 2131751783;
-                } else {
-                    i4 = 2131751777;
-                }
-                return nm.X2(ki6.M0(i4, null));
-            }
-            if (z2) {
-                i3 = 2131751790;
-            } else if (z) {
-                i3 = 2131751784;
-            } else {
-                i3 = 2131751778;
-            }
-            return nm.X2(ki6.a0(null, null, i3, str));
-        } else if (z4) {
-            if (z2) {
-                i2 = 2131751792;
-            } else if (z) {
-                i2 = 2131751786;
-            } else {
-                i2 = 2131751780;
-            }
-            return nm.X2(ki6.a0(null, null, i2, str2));
-        } else {
-            if (z2) {
-                i = 2131751794;
-            } else if (z) {
-                i = 2131751788;
-            } else {
-                i = 2131751782;
-            }
-            return nm.X2(ki6.a0(null, null, i, str2, str));
-        }
-    }
-
-    public static int b(int i, long j) {
-        tub O0;
-        long j2;
-        qzc qzcVar;
-        vub P0;
-        ArrayList<mxb> arrayList;
-        yxb yxbVar = null;
-        if (j > 0) {
-            qzc b2 = gj7.w1(i).b2(Long.valueOf(j));
-            if (b2 == null) {
-                return 0;
-            }
-            j2 = b2.linked_community_id;
-            qzcVar = b2;
-            O0 = null;
-        } else {
-            O0 = gj7.w1(i).O0(Long.valueOf(-j));
-            if (O0 == null) {
-                return 0;
-            }
-            j2 = O0.linked_community_id;
-            qzcVar = null;
-        }
-        if (j2 != 0 && (P0 = gj7.w1(i).P0(j2)) != null && (arrayList = P0.linked_peers) != null) {
-            int size = arrayList.size();
-            int i2 = 0;
-            while (i2 < size) {
-                mxb mxbVar = arrayList.get(i2);
-                i2++;
-                mxb mxbVar2 = mxbVar;
-                if (fj3.n(mxbVar2.peer) == j) {
-                    if (qzcVar != null) {
-                        yxbVar = gj7.w1(i).U0(qzcVar.id);
-                    }
-                    return c(O0, mxbVar2, yxbVar, qzcVar);
-                }
+                ((ViewGroup.MarginLayoutParams) od6Var.getLayoutParams()).leftMargin = M;
             }
         }
-        return 0;
-    }
-
-    public static int c(tub tubVar, mxb mxbVar, yxb yxbVar, qzc qzcVar) {
-        if (qzcVar != null) {
-            if (yxbVar == null) {
-                return 2;
-            }
-        } else if (tubVar != null) {
-            if (!pe2.j0(tubVar)) {
-                if (!pe2.t0(tubVar) && !mxbVar.can_view_history) {
-                    if (esg.a(mxbVar.flags, 1) && !mxbVar.visible) {
-                        return 4;
-                    }
-                    return 3;
-                }
-                return 2;
-            }
-        } else {
-            return 0;
+        if (fj6.a0) {
+            ie0Var.setTranslationX(nm.M(32 - ((i2 - 1) * 12)));
         }
-        return 1;
-    }
-
-    public static void d(int r8, long r9, org.telegram.ui.ActionBar.e r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cr2.d(int, long, org.telegram.ui.ActionBar.e):void");
-    }
-
-    public static void e(ze[] zeVarArr, e eVar, int i, tub tubVar) {
-        if (zeVarArr[0] != null) {
-            return;
-        }
-        gj7 w1 = gj7.w1(i);
-        e eVar2 = new e(zeVarArr, eVar, i, tubVar, (byte) 5);
-        ?? tLMethod = new TLMethod();
-        tLMethod.for_community_peer = true;
-        int sendRequestTyped = w1.getConnectionsManager().sendRequestTyped(tLMethod, new lc((byte) 0), new jg2(w1, eVar2, (byte) 29));
-        ConnectionsManager.getInstance(i).bindRequestToGuid(sendRequestTyped, eVar.getClassGuid());
-        ze zeVar = new ze(3, null, eVar.getContext());
-        zeVarArr[0] = zeVar;
-        zeVar.r(500L);
-        zeVarArr[0].setOnCancelListener(new uq2(i, sendRequestTyped, zeVarArr, (byte) 0));
-    }
-
-    public static void f(u41 u41Var, int i, boolean z) {
-        int i2;
-        int i3;
-        String M0;
-        int i4;
-        if (i == 2) {
-            i2 = 2131624305;
-            i3 = 24;
-        } else {
-            i2 = 2131623990;
-            i3 = 36;
-        }
-        if (i == 0) {
-            M0 = ki6.M0(2131751866, null);
-        } else if (i == 1) {
-            if (z) {
-                i4 = 2131751865;
-            } else {
-                i4 = 2131751864;
-            }
-            M0 = ki6.M0(i4, null);
-        } else {
-            M0 = ki6.M0(2131751863, null);
-        }
-        u41Var.G(i2, i3, M0).j();
+        m41 m41Var = new m41(uleVar, context, true, true);
+        m41Var.e(fj6.M0(2131743300, null));
+        m41Var.b = new tu(this, j, (byte) 11);
+        m41Var.c = this.i;
+        n41Var.setButton(m41Var);
+        this.c.b(n41Var, 5000).j();
     }
 }

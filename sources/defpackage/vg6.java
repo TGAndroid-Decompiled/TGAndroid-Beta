@@ -1,30 +1,19 @@
 package defpackage;
 
-import org.webrtc.VideoFrame;
-import org.webrtc.VideoSink;
-public final class vg6 implements VideoSink {
-    public volatile VideoSink a;
-    public volatile int b;
-    public volatile int c;
-    public final xy5 d = new xy5(this, (byte) 14);
-    public final wg6 e;
+import org.telegram.tgnet.RequestDelegate;
+public final class vg6 implements RequestDelegate {
+    public final byte a;
+    public final wg6 b;
+    public final int c;
 
-    public vg6(wg6 wg6Var) {
-        this.e = wg6Var;
+    public vg6(wg6 wg6Var, int i, byte b) {
+        this.a = b;
+        this.b = wg6Var;
+        this.c = i;
     }
 
     @Override
-    public final void onFrame(VideoFrame videoFrame) {
-        int rotatedWidth = videoFrame.getRotatedWidth();
-        int rotatedHeight = videoFrame.getRotatedHeight();
-        if (rotatedWidth != this.b || rotatedHeight != this.c) {
-            this.b = rotatedWidth;
-            this.c = rotatedHeight;
-            nm.h3(this.d);
-        }
-        VideoSink videoSink = this.a;
-        if (videoSink != null) {
-            videoSink.onFrame(videoFrame);
-        }
+    public final void run(org.telegram.tgnet.TLObject r13, org.telegram.tgnet.TLRPC.TL_error r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vg6.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
     }
 }

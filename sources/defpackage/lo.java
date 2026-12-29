@@ -26,52 +26,52 @@ public final class lo extends View {
         this.c = (byte) 60;
     }
 
-    public final void a(id9 id9Var) {
-        dqb dqbVar;
-        dqb dqbVar2;
+    public final void a(af9 af9Var) {
+        lsb lsbVar;
+        lsb lsbVar2;
         TLRPC.Document document;
         cn l;
         String W;
-        if (id9Var.f != null) {
-            dqbVar = (dqb) sy6.e0(b6f.w0).r.get(id9Var.f);
+        if (af9Var.f != null) {
+            lsbVar = (lsb) zz6.e0(t9f.w0).r.get(af9Var.f);
         } else {
-            dqbVar = null;
+            lsbVar = null;
         }
-        if (dqbVar == null) {
-            document = cn.e(b6f.w0, id9Var.g);
-            if (document != null && (W = xa7.W(document, null, null)) != null) {
-                dqbVar = (dqb) sy6.e0(b6f.w0).r.get(W);
+        if (lsbVar == null) {
+            document = cn.e(t9f.w0, af9Var.g);
+            if (document != null && (W = dc7.W(document, null, null)) != null) {
+                lsbVar = (lsb) zz6.e0(t9f.w0).r.get(W);
             }
-            dqbVar2 = dqbVar;
+            lsbVar2 = lsbVar;
         } else {
-            dqbVar2 = dqbVar;
+            lsbVar2 = lsbVar;
             document = null;
         }
         ArrayList arrayList = this.e;
         if (document == null) {
-            if (dqbVar2 != null) {
+            if (lsbVar2 != null) {
                 ImageReceiver imageReceiver = new ImageReceiver(null);
                 imageReceiver.n0(this);
                 int i = this.d;
                 this.d = i + 1;
                 imageReceiver.y1 = Integer.toString(i);
-                yt5 b = yt5.b(dqbVar2.around_animation);
+                au5 b = au5.b(lsbVar2.around_animation);
                 StringBuilder sb = new StringBuilder();
                 byte b2 = this.b;
                 sb.append((int) b2);
                 sb.append("_");
                 sb.append((int) b2);
                 sb.append("_nolimit");
-                imageReceiver.b0(b, sb.toString(), null, "tgs", dqbVar2, 1);
+                imageReceiver.b0(b, sb.toString(), null, "tgs", lsbVar2, 1);
                 imageReceiver.L(0);
                 imageReceiver.H();
                 arrayList.add(imageReceiver);
                 invalidate();
                 return;
             }
-            l = cn.m(2, id9Var.g, null, b6f.w0);
+            l = cn.m(2, af9Var.g, null, t9f.w0);
         } else {
-            l = cn.l(2, b6f.w0, document);
+            l = cn.l(2, t9f.w0, document);
         }
         if (this.n != null) {
             l.setColorFilter(new PorterDuffColorFilter(this.n.intValue(), PorterDuff.Mode.MULTIPLY));

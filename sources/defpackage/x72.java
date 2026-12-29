@@ -1,33 +1,32 @@
 package defpackage;
-public final class x72 extends hl8 {
-    public boolean a;
-    public final int b;
-    public final o82 c;
 
-    public x72(o82 o82Var, int i) {
-        this.c = o82Var;
-        this.b = i;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class x72 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final p82 b;
+
+    public x72(p82 p82Var, byte b) {
+        this.a = b;
+        this.b = p82Var;
     }
 
     @Override
-    public final void C() {
-        if (this.a) {
-            this.c.s0(this.b);
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        p82 p82Var = this.b;
+        switch (b) {
+            case 0:
+                p82Var.T.setTranslationY(0.0f);
+                return;
+            case 1:
+                p82Var.T.setTranslationY(0.0f);
+                return;
+            default:
+                p82Var.u1 = false;
+                p82Var.T.setTranslationY(0.0f);
+                p82Var.p0();
+                return;
         }
-    }
-
-    @Override
-    public final void I() {
-        this.c.w0(this.b, null);
-    }
-
-    @Override
-    public final void W() {
-        this.a = true;
-    }
-
-    @Override
-    public final boolean y() {
-        return false;
     }
 }

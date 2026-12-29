@@ -1,17 +1,15 @@
 package defpackage;
-public final class nph implements mz7 {
-    public static final nph a = new Object();
+public abstract class nph {
+    public final byte a = 1;
 
-    static {
-        fhg.l(fhg.h(mkg.class, new hig(1)));
-    }
+    public abstract Object d();
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                return d().toString();
+            default:
+                return super.toString();
         }
-        throw new ClassCastException();
     }
 }

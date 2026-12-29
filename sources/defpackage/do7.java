@@ -1,47 +1,81 @@
 package defpackage;
+
+import android.content.Context;
+import com.google.android.gms.tasks.TaskExecutors;
+import com.google.mlkit.common.internal.MlKitComponentDiscoveryService;
+import java.util.ArrayList;
+import java.util.concurrent.Executor;
 public final class do7 {
-    public final byte a;
-    public final byte b;
-    public final float c;
+    public static final Object b = new Object();
+    public static do7 c;
+    public us2 a;
 
-    public do7(float f, int i, int i2) {
-        this.a = i;
-        this.b = i2;
-        this.c = f;
-    }
-
-    public static do7 a(int i) {
-        int i2;
-        int i3 = (i >> 13) & 7;
-        if (i3 == 0) {
-            return null;
-        }
-        int i4 = (i >> 10) & 7;
-        int i5 = i & 511;
-        if ((i & 512) != 0) {
-            i2 = -1;
-        } else {
-            i2 = 1;
-        }
-        return new do7((i5 * i2) / 10.0f, i3, i4);
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof do7) {
-            do7 do7Var = (do7) obj;
-            if (this.a == do7Var.a && this.b == do7Var.b && Float.compare(this.c, do7Var.c) == 0) {
-                return true;
+    public static do7 c() {
+        boolean z;
+        do7 do7Var;
+        synchronized (b) {
+            if (c != null) {
+                z = true;
+            } else {
+                z = false;
             }
-            return false;
+            ryh.j("MlKitContext has not been initialized", z);
+            do7Var = c;
+            ryh.h(do7Var);
         }
-        return false;
+        return do7Var;
     }
 
-    public final int hashCode() {
-        return Float.floatToIntBits(this.c) + (((this.a * 31) + this.b) * 31);
+    public static void d(Context context) {
+        synchronized (b) {
+            e(context, TaskExecutors.MAIN_THREAD);
+        }
     }
 
-    public final String toString() {
-        return "GainField{name=" + ((int) this.a) + ", originator=" + ((int) this.b) + ", gain=" + this.c + '}';
+    public static do7 e(Context context, Executor executor) {
+        boolean z;
+        do7 do7Var;
+        synchronized (b) {
+            if (c == null) {
+                z = true;
+            } else {
+                z = false;
+            }
+            ryh.j("MlKitContext is already initialized", z);
+            ?? obj = new Object();
+            c = obj;
+            Context applicationContext = context.getApplicationContext();
+            if (applicationContext != null) {
+                context = applicationContext;
+            }
+            ArrayList H = new gj2(context, new kq6(MlKitComponentDiscoveryService.class, (byte) 24), (byte) 20).H();
+            ArrayList arrayList = new ArrayList();
+            ArrayList arrayList2 = new ArrayList();
+            kp2 kp2Var = rs2.q;
+            arrayList.addAll(H);
+            arrayList2.add(cs2.c(context, Context.class, new Class[0]));
+            arrayList2.add(cs2.c(obj, do7.class, new Class[0]));
+            us2 us2Var = new us2(executor, arrayList, arrayList2, kp2Var);
+            obj.a = us2Var;
+            us2Var.l(true);
+            do7Var = c;
+        }
+        return do7Var;
+    }
+
+    public final Object a(Class cls) {
+        boolean z;
+        if (c == this) {
+            z = true;
+        } else {
+            z = false;
+        }
+        ryh.j("MlKitContext has been deleted", z);
+        ryh.h(this.a);
+        return this.a.b(cls);
+    }
+
+    public final Context b() {
+        return (Context) a(Context.class);
     }
 }

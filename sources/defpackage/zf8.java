@@ -1,85 +1,46 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.graphics.Paint;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class zf8 extends dz0 {
-    public static final int H1 = 0;
-    public final int A1;
-    public final int B1;
-    public final boolean C1;
-    public z32 D1;
-    public final ArrayList E1;
-    public final ArrayList F1;
-    public final TLRPC.TL_userContact_old2 G1;
-    public final mk4 k1;
-    public final wf8 l1;
-    public final LinearLayout m1;
-    public final y30 n1;
-    public final View o1;
-    public final View p1;
-    public final TextView q1;
-    public final e r1;
-    public boolean s1;
-    public final Paint t1;
-    public int u1;
-    public AnimatorSet v1;
-    public AnimatorSet w1;
-    public final int x1;
-    public final int y1;
-    public final int z1;
+public final class zf8 implements me9 {
+    public final tg8 a;
 
-    public zf8(org.telegram.ui.ActionBar.e r19, defpackage.ex2 r20, defpackage.qzc r21, android.net.Uri r22, java.io.File r23, java.lang.String r24, java.lang.String r25, java.lang.String r26, final defpackage.wie r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zf8.<init>(org.telegram.ui.ActionBar.e, ex2, qzc, android.net.Uri, java.io.File, java.lang.String, java.lang.String, java.lang.String, wie):void");
-    }
-
-    public final void A0(boolean r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zf8.A0(boolean):void");
+    public zf8(tg8 tg8Var) {
+        this.a = tg8Var;
     }
 
     @Override
-    public final void m0() {
-        super.m0();
-        try {
-            z0();
-        } catch (Exception e) {
-            tg4.g(e, true);
+    public final void B(View view, af9 af9Var, boolean z, boolean z2) {
+        s28 s28Var = new s28(this, af9Var, view, (byte) 12);
+        if (!z) {
+            this.a.X(s28Var);
+        } else {
+            s28Var.run();
         }
     }
 
     @Override
-    public final void onStart() {
-        super.onStart();
-        n41.a((FrameLayout) this.b, new o00((byte) 10));
+    public final boolean J() {
+        return true;
     }
 
     @Override
-    public final void onStop() {
-        super.onStop();
-        n41.h((FrameLayout) this.b);
-    }
-
-    @Override
-    public final boolean z() {
+    public final boolean L() {
+        ((cmb) this.a.u1).b(false);
         return false;
     }
 
-    public final void z0() {
-        TextView textView = this.q1;
-        if (textView != null) {
-            int u0 = aje.u0(aje.Bi, this.K0);
-            if (!textView.isEnabled()) {
-                u0 &= Integer.MAX_VALUE;
-            }
-            if (textView.getCurrentTextColor() != u0) {
-                textView.setTextColor(u0);
-            }
-        }
+    @Override
+    public final boolean n0() {
+        return false;
+    }
+
+    @Override
+    public final void b0() {
+    }
+
+    @Override
+    public final void a0(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
     }
 }

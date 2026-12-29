@@ -97,13 +97,13 @@ public abstract class ye {
                 view = null;
             }
             if (view != null && view.isAttachedToWindow()) {
-                og2 og2Var = new og2(view, new xe(this, this.e, (byte) 0), (byte) 24);
+                pg2 pg2Var = new pg2(view, new xe(this, this.e, (byte) 0), (byte) 24);
                 view.invalidate();
                 if (Build.VERSION.SDK_INT >= 29) {
-                    pe.v(view, og2Var);
+                    pe.v(view, pg2Var);
                     return;
                 } else {
-                    view.postOnAnimation(og2Var);
+                    view.postOnAnimation(pg2Var);
                     return;
                 }
             }

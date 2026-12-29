@@ -17,11 +17,11 @@ public final class de implements Runnable {
         View view = this.b;
         switch (b) {
             case 0:
-                if (view instanceof yhe) {
-                    yhe yheVar = (yhe) view;
-                    if (!yheVar.a) {
-                        yheVar.a = true;
-                        yheVar.invalidate();
+                if (view instanceof wke) {
+                    wke wkeVar = (wke) view;
+                    if (!wkeVar.a) {
+                        wkeVar.a = true;
+                        wkeVar.invalidate();
                         return;
                     }
                     return;
@@ -44,16 +44,16 @@ public final class de implements Runnable {
                 ((InputMethodManager) view.getContext().getSystemService("input_method")).showSoftInput(view, 0);
                 return;
             case 7:
-                fna.J(0);
-                ((rhe) view).c.c(ki6.M0(2131743850, null), true, true);
+                apa.J(0);
+                ((nke) view).c.c(fj6.M0(2131743816, null), true, true);
                 return;
             case 8:
-                fna.J(1);
-                ((rhe) view).c.c(ki6.M0(2131743849, null), true, true);
+                apa.J(1);
+                ((nke) view).c.c(fj6.M0(2131743815, null), true, true);
                 return;
             default:
-                fna.J(2);
-                ((rhe) view).c.c(ki6.M0(2131743848, null), true, true);
+                apa.J(2);
+                ((nke) view).c.c(fj6.M0(2131743814, null), true, true);
                 return;
         }
     }

@@ -5,7 +5,7 @@ import android.view.View;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
-public final class jd0 extends v9a {
+public final class jd0 extends qba {
     public boolean i2;
     public final qd0 j2;
 
@@ -18,7 +18,7 @@ public final class jd0 extends v9a {
     @Override
     public final void n(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
         int i;
-        jzb jzbVar;
+        a2c a2cVar;
         boolean z;
         long j;
         int i2;
@@ -26,13 +26,13 @@ public final class jd0 extends v9a {
         qd0 qd0Var = this.j2;
         if (z2) {
             i2 = ((e) qd0Var).currentAccount;
-            jzbVar = sy6.e0(i2).P1;
+            a2cVar = zz6.e0(i2).P1;
         } else {
             i = ((e) qd0Var).currentAccount;
-            jzbVar = sy6.e0(i).Q1;
+            a2cVar = zz6.e0(i).Q1;
         }
         long j2 = 0;
-        if (jzbVar != null) {
+        if (a2cVar != null) {
             if (document != null) {
                 j = document.id;
             } else if (l != null) {
@@ -40,7 +40,7 @@ public final class jd0 extends v9a {
             } else {
                 j = 0;
             }
-            z = jzbVar.document_id.contains(Long.valueOf(j));
+            z = a2cVar.document_id.contains(Long.valueOf(j));
         } else {
             z = false;
         }

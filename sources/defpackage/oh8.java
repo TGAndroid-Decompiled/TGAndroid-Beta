@@ -1,7 +1,35 @@
 package defpackage;
-public final class oh8 extends nd5 {
+
+import android.app.Activity;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.core.widget.NestedScrollView;
+import org.telegram.ui.ActionBar.a;
+public final class oh8 extends NestedScrollView {
+    public View c0;
+    public final rh8 d0;
+
+    public oh8(rh8 rh8Var, Activity activity) {
+        super(activity);
+        this.d0 = rh8Var;
+    }
+
     @Override
-    public final boolean x0() {
-        return false;
+    public final int c(Rect rect) {
+        if (this.c0 != null && this.d0.m1.getTop() == getPaddingTop()) {
+            int c = super.c(rect);
+            int currentActionBarHeight = a.getCurrentActionBarHeight() - (((this.c0.getTop() - getScrollY()) + rect.top) + c);
+            if (currentActionBarHeight > 0) {
+                return nu8.C(10.0f, currentActionBarHeight, c);
+            }
+            return c;
+        }
+        return 0;
+    }
+
+    @Override
+    public final void requestChildFocus(View view, View view2) {
+        this.c0 = view2;
+        super.requestChildFocus(view, view2);
     }
 }

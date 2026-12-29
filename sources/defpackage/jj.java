@@ -4,12 +4,12 @@ import android.view.View;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.StickersActivity;
-public final class jj extends h3f {
+public final class jj extends z6f {
     public final byte e;
     public Object f;
 
     public jj(Object obj, byte b) {
-        super("@stickers", (she) null);
+        super("@stickers", (oke) null);
         this.e = b;
         this.f = obj;
     }
@@ -27,43 +27,43 @@ public final class jj extends h3f {
                 super.onClick(view);
                 return;
             case 2:
-                ck5 ck5Var = ((ak5) this.f).d;
-                i = ((e) ck5Var).currentAccount;
-                gj7.w1(i).O3("stickers", ck5Var, 1, null);
+                ek5 ek5Var = ((ck5) this.f).d;
+                i = ((e) ek5Var).currentAccount;
+                mk7.w1(i).M3("stickers", ek5Var, 1, null);
                 return;
             case 3:
-                ((g98) this.f).a.dismissCurrentDialog();
+                ((ya8) this.f).a.dismissCurrentDialog();
                 super.onClick(view);
                 return;
             case 4:
                 StickersActivity stickersActivity = (StickersActivity) this.f;
-                gj7.w1(StickersActivity.j0(stickersActivity)).O3("stickers", stickersActivity, 3, null);
+                mk7.w1(StickersActivity.j0(stickersActivity)).M3("stickers", stickersActivity, 3, null);
                 return;
             case 5:
-                tcb tcbVar = (tcb) this.f;
-                gj7.w1(tcbVar.a).O3(getURL(), tcbVar.E1, 1, null);
-                tcbVar.dismiss();
+                meb mebVar = (meb) this.f;
+                mk7.w1(mebVar.a).M3(getURL(), mebVar.E1, 1, null);
+                mebVar.dismiss();
                 return;
             default:
                 nm.g(getURL());
-                u41.b0((e61) this.f).k(false).j();
+                v41.b0((f61) this.f).k(false).j();
                 return;
         }
     }
 
     public jj(Object obj, String str, byte b) {
-        super(str, (she) null);
+        super(str, (oke) null);
         this.e = b;
         this.f = obj;
     }
 
-    public jj(String str, she sheVar) {
-        super(str, sheVar);
+    public jj(String str, oke okeVar) {
+        super(str, okeVar);
         this.e = (byte) 6;
     }
 
     public jj(String str, Object obj, byte b) {
-        super(str, (she) null);
+        super(str, (oke) null);
         this.e = b;
         this.f = obj;
     }

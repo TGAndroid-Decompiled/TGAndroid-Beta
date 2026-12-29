@@ -1,33 +1,39 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.ui.ActionBar.e;
-public final class wya extends d01 {
-    public rn3 R1;
+import android.graphics.RectF;
+import org.telegram.messenger.Utilities;
+public final class wya {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public long e;
+    public float f;
+    public final xya g;
 
-    public wya(Context context) {
-        super(context, (e) null, true, false, (wie) null);
-        D();
-        this.x1 = true;
-        this.w1 = true;
-        P0();
-        kf9 kf9Var = this.m1;
-        int i = this.v0;
-        kf9Var.setPadding(i, 0, i, 0);
-        this.m1.l(new hsa(this, (byte) 1));
-        this.m1.setOnItemClickListener(new i79(this, (byte) 12));
+    public wya(xya xyaVar) {
+        this.g = xyaVar;
     }
 
-    @Override
-    public final jf9 C0(kf9 kf9Var) {
-        rn3 rn3Var = new rn3(kf9Var, getContext(), this.a, 0, true, this.K0);
-        this.R1 = rn3Var;
-        rn3Var.r = false;
-        return rn3Var;
-    }
-
-    @Override
-    public final CharSequence F0() {
-        return ki6.M0(2131745383, null);
+    public final void a(long j, boolean z) {
+        RectF rectF;
+        xya xyaVar = this.g;
+        RectF rectF2 = xyaVar.a;
+        c5g c5gVar = Utilities.c;
+        this.e = j + 2000 + c5gVar.nextInt(1000);
+        if (z) {
+            rectF = xyaVar.b;
+        } else {
+            rectF = rectF2;
+        }
+        float abs = Math.abs(((int) c5gVar.nextLong()) % rectF.width()) + rectF.left;
+        float f = rectF.top;
+        this.a = abs;
+        this.b = Math.abs(((int) c5gVar.nextLong()) % rectF.height()) + f;
+        double atan2 = Math.atan2(abs - rectF2.centerX(), this.b - rectF2.centerY());
+        this.c = (float) Math.sin(atan2);
+        this.d = (float) Math.cos(atan2);
+        c5gVar.nextInt(50);
+        this.f = 0.0f;
     }
 }

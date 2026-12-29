@@ -1,7 +1,8 @@
 package defpackage;
 public final class fob {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
+    public final int a;
+
+    public fob(int i) {
+        this.a = i;
+    }
 }

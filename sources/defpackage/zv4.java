@@ -1,35 +1,48 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class zv4 extends AnimatorListenerAdapter {
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+public final class zv4 extends CharacterStyle {
     public final byte a;
-    public final aw4 b;
 
-    public zv4(aw4 aw4Var, byte b) {
-        this.a = b;
-        this.b = aw4Var;
+    public zv4(za7 za7Var) {
+        this.a = (byte) 1;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        aw4 aw4Var = this.b;
-        switch (b) {
+    public final void updateDrawState(TextPaint textPaint) {
+        switch (this.a) {
             case 0:
-                int[] iArr = aw4Var.Q;
-                aw4Var.P = iArr;
-                aw4Var.R = 0.0f;
-                aw4Var.c(iArr, 0);
-                if (aw4Var.isAttachedToWindow()) {
-                    nm.i3(aw4Var.U, 2000L);
-                    return;
-                }
+                textPaint.baselineShift = Math.round(textPaint.getTextSize() * 0.0375f) + textPaint.baselineShift;
+                return;
+            case 1:
+                textPaint.setTypeface(nm.o());
+                int alpha = textPaint.getAlpha();
+                textPaint.setColor(yle.v0(null, yle.h6, false));
+                textPaint.setAlpha(alpha);
+                return;
+            case 2:
+                textPaint.setTextSize(textPaint.getTextSize() * 0.8f);
+                textPaint.setColor(yle.N2.getColor());
+                return;
+            case 3:
+                textPaint.setColor(yle.i2.linkColor);
+                return;
+            case 4:
+                textPaint.setColor(yle.i2.linkColor);
+                return;
+            case 5:
                 return;
             default:
-                aw4Var.c0 = 1.0f;
-                aw4Var.invalidate();
+                textPaint.setAlpha(128);
                 return;
         }
+    }
+
+    public zv4(byte b) {
+        this.a = b;
+    }
+
+    private final void a(TextPaint textPaint) {
     }
 }

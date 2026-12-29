@@ -1,21 +1,23 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
 public abstract class odd extends TLObject {
-    public long hash;
+    public ArrayList<bxb> chats = new ArrayList<>();
+    public int count;
 
     public static odd a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -2003084817) {
-            if (i != 844731658) {
-                tLObject = null;
+        odd oddVar;
+        if (i != -1663561404) {
+            if (i != 1694474197) {
+                oddVar = null;
             } else {
-                tLObject = new pdd();
+                oddVar = new odd();
             }
         } else {
-            tLObject = new TLObject();
+            oddVar = new odd();
         }
-        return (odd) TLObject.TLdeserialize("messages.SavedReactionTags", tLObject, inputSerializedData, i, z);
+        return (odd) TLObject.TLdeserialize("messages.Chats", oddVar, inputSerializedData, i, z);
     }
 }

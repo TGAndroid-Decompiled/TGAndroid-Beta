@@ -1,24 +1,24 @@
 package defpackage;
+public final class gba implements Runnable {
+    public final byte a;
+    public final hba b;
 
-import android.content.Context;
-import android.view.View;
-public final class gba extends c3f {
-    public static final int b = 0;
-
-    static {
-        c3f.h(new c3f());
+    public gba(hba hbaVar, byte b) {
+        this.a = b;
+        this.b = hbaVar;
     }
 
     @Override
-    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
-        hba hbaVar = (hba) view;
-        hbaVar.setUser((qzc) d3fVar.H);
-        hbaVar.c(d3fVar.e, false);
-        hbaVar.setDivider(z);
-    }
-
-    @Override
-    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
-        return new hba(context, true, false, wieVar, false);
+    public final void run() {
+        byte b = this.a;
+        hba hbaVar = this.b;
+        switch (b) {
+            case 0:
+                hbaVar.dismiss();
+                return;
+            default:
+                hbaVar.b();
+                return;
+        }
     }
 }

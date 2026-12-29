@@ -1,213 +1,150 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
+import android.graphics.drawable.GradientDrawable;
 import android.text.SpannableStringBuilder;
-import android.text.style.ForegroundColorSpan;
-import android.text.style.StyleSpan;
-import android.text.style.TypefaceSpan;
-import android.text.style.UnderlineSpan;
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-import java.util.List;
-public final class r2f implements xmb {
-    public final z68 a = new z68();
-    public final boolean b;
-    public final int c;
-    public final int d;
-    public final String e;
-    public final float f;
-    public final int h;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+public final class r2f extends d01 {
+    public ImageView R1;
+    public FrameLayout S1;
+    public w61 T1;
+    public CharSequence U1;
+    public boolean V1;
+    public CharSequence W1;
+    public ix3 X1;
+    public String Y1;
+    public String Z1;
+    public int a2;
+    public String[] b2;
+    public String[] c2;
+    public f8f d2;
+    public boolean e2;
+    public int f2;
+    public int g2;
+    public int h2;
 
-    public r2f(List list) {
-        if (list.size() == 1 && (((byte[]) list.get(0)).length == 48 || ((byte[]) list.get(0)).length == 53)) {
-            byte[] bArr = (byte[]) list.get(0);
-            this.c = bArr[24];
-            this.d = ((bArr[26] & 255) << 24) | ((bArr[27] & 255) << 16) | ((bArr[28] & 255) << 8) | (bArr[29] & 255);
-            this.e = "Serif".equals(new String(bArr, 43, bArr.length - 43, StandardCharsets.UTF_8)) ? "serif" : "sans-serif";
-            int i = bArr[25] * 20;
-            this.h = i;
-            boolean z = (bArr[0] & 32) != 0;
-            this.b = z;
-            if (z) {
-                this.f = t7f.i((((bArr[10] & 255) << 8) | (bArr[11] & 255)) / i, 0.0f, 0.95f);
-                return;
-            } else {
-                this.f = 0.85f;
-                return;
-            }
-        }
-        this.c = 0;
-        this.d = -1;
-        this.e = "sans-serif";
-        this.b = false;
-        this.f = 0.85f;
-        this.h = -1;
-    }
-
-    public static void a(SpannableStringBuilder spannableStringBuilder, int i, int i2, int i3, int i4, int i5) {
-        if (i != i2) {
-            spannableStringBuilder.setSpan(new ForegroundColorSpan(((i & 255) << 24) | (i >>> 8)), i3, i4, i5 | 33);
-        }
-    }
-
-    public static void b(SpannableStringBuilder spannableStringBuilder, int i, int i2, int i3, int i4, int i5) {
-        boolean z;
-        boolean z2;
-        if (i != i2) {
-            int i6 = i5 | 33;
-            if ((i & 1) != 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if ((i & 2) != 0) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            if (z) {
-                if (z2) {
-                    spannableStringBuilder.setSpan(new StyleSpan(3), i3, i4, i6);
-                } else {
-                    spannableStringBuilder.setSpan(new StyleSpan(1), i3, i4, i6);
-                }
-            } else if (z2) {
-                spannableStringBuilder.setSpan(new StyleSpan(2), i3, i4, i6);
-            }
-            if ((i & 4) != 0) {
-                spannableStringBuilder.setSpan(new UnderlineSpan(), i3, i4, i6);
-            } else if (!z && !z2) {
-                spannableStringBuilder.setSpan(new StyleSpan(0), i3, i4, i6);
-            }
-        }
+    @Override
+    public final bh9 C0(ch9 ch9Var) {
+        f8f f8fVar = new f8f(ch9Var, getContext(), this.a, 0, true, new k2f(this, (byte) 0), this.K0);
+        this.d2 = f8fVar;
+        f8fVar.r = false;
+        return f8fVar;
     }
 
     @Override
-    public final void l0(byte[] bArr, int i, int i2, wmb wmbVar, nv2 nv2Var) {
-        boolean z;
-        String y;
-        int i3;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        int i4;
-        z68 z68Var = this.a;
-        z68Var.L(i + i2, bArr);
-        z68Var.N(i);
-        int i5 = 1;
-        int i6 = 0;
-        int i7 = 2;
-        if (z68Var.a() >= 2) {
-            z = true;
+    public final CharSequence F0() {
+        return "Translate";
+    }
+
+    @Override
+    public final void H0(float f) {
+        ImageView imageView = this.R1;
+        float f2 = 1.0f - f;
+        imageView.setAlpha(f2);
+        imageView.setScaleX(nm.V1(0.6f, 1.0f, f2));
+        imageView.setScaleY(nm.V1(0.6f, 1.0f, f2));
+    }
+
+    public final void U0(h16 h16Var, LinearLayout linearLayout, boolean z, String str, Runnable runnable) {
+        int i = yle.y8;
+        int i2 = yle.z8;
+        a8 a8Var = new a8(1, this.K0, getContext(), false, false);
+        a8Var.setPadding(nm.M(18.0f), 0, nm.M(18.0f), 0);
+        a8Var.setText(str);
+        a8Var.setChecked(z);
+        a8Var.d(yle.u0(i, this.K0), yle.u0(i2, this.K0));
+        a8Var.setSelectorColor(yle.q1(0.12f, yle.u0(i, this.K0)));
+        a8Var.setOnClickListener(new o(h16Var, z, runnable, (byte) 1));
+        linearLayout.addView(a8Var, euh.o(-1, -2));
+    }
+
+    public final void V0() {
+        if (this.f2 >= 0) {
+            ConnectionsManager.getInstance(this.a).cancelRequest(this.f2, true);
+            this.f2 = -1;
+        }
+    }
+
+    public final void W0() {
+        String charSequence;
+        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+        CharSequence[] charSequenceArr = {this.U1};
+        tL_textWithEntities.entities = zz6.e0(this.a).Z(charSequenceArr, true, true);
+        CharSequence charSequence2 = charSequenceArr[0];
+        if (charSequence2 == null) {
+            charSequence = "";
         } else {
-            z = false;
+            charSequence = charSequence2.toString();
         }
-        evh.f(z);
-        int H = z68Var.H();
-        if (H == 0) {
-            y = "";
+        tL_textWithEntities.text = charSequence;
+        if (this.X1 != null) {
+            this.T1.setLoading(true);
+        }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append((CharSequence) fj6.M0(2131748415, null));
+        spannableStringBuilder.setSpan(new xh6(null, nm.M(120.0f), 0, null), 0, spannableStringBuilder.length(), 33);
+        this.W1 = spannableStringBuilder;
+        this.V1 = true;
+        z6e z6eVar = new z6e();
+        z6eVar.to_lang = this.Z1;
+        z6eVar.flags |= 2;
+        z6eVar.text.add(tL_textWithEntities);
+        int i = this.a2;
+        if (i != 1) {
+            z6eVar.tone = this.b2[i];
+        }
+        this.f2 = ConnectionsManager.getInstance(this.a).sendRequestTyped(z6eVar, new lc((byte) 0), new k2f(this, (byte) 1));
+        this.d2.O(true);
+    }
+
+    @Override
+    public final void c0() {
+        super.c0();
+        ValueAnimator valueAnimator = this.Q0;
+        FrameLayout frameLayout = this.S1;
+        if (valueAnimator != null) {
+            frameLayout.setTranslationY(-((Float) valueAnimator.getAnimatedValue()).floatValue());
         } else {
-            int i8 = z68Var.b;
-            Charset J = z68Var.J();
-            int i9 = H - (z68Var.b - i8);
-            if (J == null) {
-                J = StandardCharsets.UTF_8;
+            frameLayout.setTranslationY(0.0f);
+        }
+    }
+
+    @Override
+    public final void m0() {
+        FrameLayout frameLayout = this.S1;
+        try {
+            super.m0();
+            int u0 = yle.u0(yle.U6, this.K0);
+            if (u0 != this.h2) {
+                this.h2 = u0;
+                p0(u0);
             }
-            y = z68Var.y(i9, J);
-        }
-        if (y.isEmpty()) {
-            xr4 xr4Var = dv5.b;
-            nv2Var.accept(new m63(-9223372036854775807L, -9223372036854775807L, oh9.e));
-            return;
-        }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(y);
-        b(spannableStringBuilder, this.c, 0, 0, spannableStringBuilder.length(), 16711680);
-        a(spannableStringBuilder, this.d, -1, 0, spannableStringBuilder.length(), 16711680);
-        int length = spannableStringBuilder.length();
-        String str = this.e;
-        if (str != "sans-serif") {
-            spannableStringBuilder.setSpan(new TypefaceSpan(str), 0, length, 16711713);
-        }
-        float f = this.f;
-        while (z68Var.a() >= 8) {
-            int i10 = z68Var.b;
-            int m = z68Var.m();
-            int m2 = z68Var.m();
-            if (m2 == 1937013100) {
-                if (z68Var.a() >= i7) {
-                    z3 = i5;
-                } else {
-                    z3 = i6;
-                }
-                evh.f(z3);
-                int H2 = z68Var.H();
-                int i11 = i6;
-                while (i11 < H2) {
-                    if (z68Var.a() >= 12) {
-                        z4 = i5;
-                    } else {
-                        z4 = i6;
-                    }
-                    evh.f(z4);
-                    int H3 = z68Var.H();
-                    int H4 = z68Var.H();
-                    z68Var.O(i7);
-                    int i12 = i11;
-                    int A = z68Var.A();
-                    z68Var.O(i5);
-                    int m3 = z68Var.m();
-                    if (H4 > spannableStringBuilder.length()) {
-                        StringBuilder m4 = emb.m(H4, "Truncating styl end (", ") to cueText.length() (");
-                        m4.append(spannableStringBuilder.length());
-                        m4.append(").");
-                        cdg.g("Tx3gParser", m4.toString());
-                        H4 = spannableStringBuilder.length();
-                    }
-                    if (H3 >= H4) {
-                        cdg.g("Tx3gParser", "Ignoring styl with start (" + H3 + ") >= end (" + H4 + ").");
-                        i4 = i12;
-                    } else {
-                        i4 = i12;
-                        int i13 = H4;
-                        b(spannableStringBuilder, A, this.c, H3, i13, 0);
-                        a(spannableStringBuilder, m3, this.d, H3, i13, 0);
-                    }
-                    i11 = i4 + 1;
-                    i5 = 1;
-                    i6 = 0;
-                    i7 = 2;
-                }
-                i3 = i7;
-            } else if (m2 == 1952608120 && this.b) {
-                i3 = 2;
-                if (z68Var.a() >= 2) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                evh.f(z2);
-                f = t7f.i(z68Var.H() / this.h, 0.0f, 0.95f);
-            } else {
-                i3 = 2;
+            if (frameLayout != null && (frameLayout.getBackground() instanceof GradientDrawable) && u0 != this.g2) {
+                this.g2 = u0;
+                ((GradientDrawable) frameLayout.getBackground()).setColors(new int[]{yle.q1(0.0f, u0), u0, u0});
             }
-            z68Var.N(i10 + m);
-            i7 = i3;
-            i5 = 1;
-            i6 = 0;
+        } catch (Exception e) {
+            ug4.g(e, true);
         }
-        nv2Var.accept(new m63(-9223372036854775807L, -9223372036854775807L, dv5.u(new j63(spannableStringBuilder, null, null, null, f, 0, 0, -3.4028235E38f, Integer.MIN_VALUE, Integer.MIN_VALUE, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, false, -16777216, Integer.MIN_VALUE, 0.0f, 0))));
     }
 
     @Override
-    public final nmb q(int i, int i2, byte[] bArr) {
-        return emb.e(this, bArr, i2);
-    }
-
-    @Override
-    public final int r0() {
-        return 2;
-    }
-
-    @Override
-    public final void reset() {
+    public final void show() {
+        w61 w61Var = this.T1;
+        super.show();
+        a01 a01Var = this.n1;
+        if (a01Var != null) {
+            a01Var.setTitle("Translate");
+        }
+        this.d2.O(false);
+        W0();
+        if (this.X1 != null) {
+            w61Var.setText("Use This Translation");
+            w61Var.setOnClickListener(new j2f(this, (byte) 3));
+        }
     }
 }

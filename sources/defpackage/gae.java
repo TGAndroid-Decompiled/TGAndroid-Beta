@@ -2,30 +2,36 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class gae extends TLMethod {
-    public int album_id;
-    public int limit;
-    public int offset;
-    public p5c peer;
+    public long amount;
+    private int flags;
+    public g8c peer;
+    public byte[] tmp_password;
+    public boolean ton;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return uhd.a(inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override
     public final String getName() {
-        return "stories.getAlbumStories";
+        return "payments.withdrawStarsRevenueToWallet";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1400869535);
+        outputSerializedData.writeInt32(1461184265);
+        int flag = TLObject.setFlag(this.flags, 1, this.ton);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
         this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.album_id);
-        outputSerializedData.writeInt32(this.offset);
-        outputSerializedData.writeInt32(this.limit);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt64(this.amount);
+        }
+        outputSerializedData.writeByteArray(this.tmp_password);
     }
 }

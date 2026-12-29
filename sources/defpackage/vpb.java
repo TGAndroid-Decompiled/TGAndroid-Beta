@@ -1,29 +1,13 @@
 package defpackage;
+public final class vpb {
+    public final float a;
+    public final float b;
+    public final float c;
+    public float d;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-public final class vpb extends TLObject {
-    public ppb bot;
-    public ArrayList<qzc> users;
-
-    @Override
-    public final String getName() {
-        return "attachMenuBotsBot";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.bot = ppb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.users = Vector.deserialize(inputSerializedData, new wbe((byte) 6), z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1816172929);
-        this.bot.serializeToStream(outputSerializedData);
-        Vector.serialize(outputSerializedData, this.users);
+    public vpb(float f, float f2, float f3) {
+        this.a = f;
+        this.b = f2;
+        this.c = f3;
     }
 }

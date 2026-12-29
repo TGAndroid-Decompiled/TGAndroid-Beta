@@ -1,25 +1,16 @@
 package defpackage;
+
+import android.os.Build;
 public abstract class ahi {
-    public static z0i a;
+    public static final int a;
 
-    public static synchronized sgi a(ggi ggiVar) {
-        sgi sgiVar;
-        synchronized (ahi.class) {
-            z0i z0iVar = a;
-            if (z0iVar == null) {
-                z0iVar = new z0i((byte) 4);
-                a = z0iVar;
-            }
-            sgiVar = (sgi) z0iVar.c(ggiVar);
+    static {
+        int i;
+        if (Build.VERSION.SDK_INT >= 31) {
+            i = 33554432;
+        } else {
+            i = 0;
         }
-        return sgiVar;
-    }
-
-    public static synchronized sgi b() {
-        sgi a2;
-        synchronized (ahi.class) {
-            a2 = a(new Object());
-        }
-        return a2;
+        a = i;
     }
 }

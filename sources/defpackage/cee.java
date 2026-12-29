@@ -1,35 +1,61 @@
 package defpackage;
 
-import android.view.ViewGroup;
-public final class cee extends ViewGroup.MarginLayoutParams {
-    public eee a;
-    public eee b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class cee extends TLMethod {
+    public int date;
+    public int flags;
+    public int pts;
+    public int pts_limit;
+    public int pts_total_limit;
+    public int qts;
+    public int qts_limit;
 
-    public cee() {
-        super(-2, -2);
-        eee eeeVar = eee.e;
-        this.a = eeeVar;
-        this.b = eeeVar;
-        setMargins(Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE);
-        this.a = eeeVar;
-        this.b = eeeVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        zkd zkdVar;
+        switch (i) {
+            case -1215313344:
+                zkdVar = new zkd();
+                break;
+            case 130363219:
+                zkdVar = new zkd();
+                break;
+            case 1258196845:
+                zkdVar = new zkd();
+                break;
+            case 1567990072:
+                zkdVar = new zkd();
+                break;
+            default:
+                zkdVar = null;
+                break;
+        }
+        return (zkd) TLObject.TLdeserialize("updates.Difference", zkdVar, inputSerializedData, i, z);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || cee.class != obj.getClass()) {
-            return false;
-        }
-        cee ceeVar = (cee) obj;
-        if (this.b.equals(ceeVar.b) && this.a.equals(ceeVar.a)) {
-            return true;
-        }
-        return false;
+    @Override
+    public final String getName() {
+        return "updates.getDifference";
     }
 
-    public final int hashCode() {
-        return this.b.hashCode() + (this.a.hashCode() * 31);
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(432207715);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeInt32(this.pts);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt32(this.pts_limit);
+        }
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.pts_total_limit);
+        }
+        outputSerializedData.writeInt32(this.date);
+        outputSerializedData.writeInt32(this.qts);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeInt32(this.qts_limit);
+        }
     }
 }

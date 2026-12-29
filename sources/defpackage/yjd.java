@@ -2,51 +2,26 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class yjd extends TLMethod {
-    private int flags;
-    public String phone_code;
-    public String phone_code_hash;
-    public q7c sim;
-    public s7c status;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
-    }
+public final class yjd extends TLObject {
+    public ytc reactions_by_emotion_graph;
+    public ytc views_graph;
 
     @Override
     public final String getName() {
-        return "account.confirmSimBind";
+        return "stats.messageStats";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.views_graph = ytc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.reactions_by_emotion_graph = ytc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(1515530308);
-        int i = this.flags;
-        boolean z2 = false;
-        if (this.sim != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 1, z);
-        this.flags = flag;
-        if (this.status != null) {
-            z2 = true;
-        }
-        int flag2 = TLObject.setFlag(flag, 2, z2);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        outputSerializedData.writeString(this.phone_code_hash);
-        outputSerializedData.writeString(this.phone_code);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.sim.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.status.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(2145983508);
+        this.views_graph.serializeToStream(outputSerializedData);
+        this.reactions_by_emotion_graph.serializeToStream(outputSerializedData);
     }
 }

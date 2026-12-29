@@ -1,17 +1,17 @@
 package defpackage;
-public enum zl7 implements c59 {
-    UNKNOWN_EVENT(0),
-    MESSAGE_DELIVERED(1),
-    MESSAGE_OPEN(2);
-    
+public final class zl7 implements Runnable {
     public final byte a;
+    public final cn7 b;
+    public final boolean c;
 
-    zl7(int i) {
-        this.a = i;
+    public zl7(cn7 cn7Var, boolean z, byte b) {
+        this.a = b;
+        this.b = cn7Var;
+        this.c = z;
     }
 
     @Override
-    public final int a() {
-        return this.a;
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zl7.run():void");
     }
 }

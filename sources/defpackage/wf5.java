@@ -1,47 +1,101 @@
 package defpackage;
 
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Shader;
-import org.telegram.ui.LaunchActivity;
-public final class wf5 extends hua {
-    public LinearGradient R0;
-    public int S0;
-    public final Matrix T0;
-    public float U0;
-    public float V0;
-    public float W0;
-    public float X0;
-    public float Y0;
-    public long Z0;
-    public final mg5 a1;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.os.Build;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class wf5 implements me9 {
+    private final Path a = new Path();
+    public final Paint b;
+    public final og5 c;
 
-    public wf5(mg5 mg5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.a1 = mg5Var;
-        this.T0 = new Matrix();
-        this.U0 = -1.0f;
+    public wf5(og5 og5Var) {
+        this.c = og5Var;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setColor(-14603467);
     }
 
     @Override
-    public final void d(int i) {
-        super.d(i);
-        int textWidth = getTextWidth();
-        if (textWidth != this.S0) {
-            float f = textWidth;
-            this.Y0 = 1.3f * f;
-            float f2 = f * 2.0f;
-            int v0 = aje.v0(null, aje.Rh, false);
-            int v02 = aje.v0(null, aje.Th, false);
-            int i2 = aje.Sh;
-            this.R0 = new LinearGradient(0.0f, getTextHeight(), f2, 0.0f, new int[]{v0, v02, aje.v0(null, i2, false), aje.v0(null, i2, false)}, new float[]{0.0f, 0.38f, 0.76f, 1.0f}, Shader.TileMode.CLAMP);
-            getPaint().setShader(this.R0);
-            this.S0 = textWidth;
+    public final void B(View view, af9 af9Var, boolean z, boolean z2) {
+        TLRPC.TL_messageEntityCustomEmoji tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntityCustomEmoji();
+        String str = af9Var.f;
+        if (str == null) {
+            str = "👍";
+        }
+        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+        tL_textWithEntities.text = str;
+        long j = af9Var.g;
+        if (j != 0) {
+            tL_messageEntityCustomEmoji.document_id = j;
+            tL_messageEntityCustomEmoji.offset = 0;
+            tL_messageEntityCustomEmoji.length = str.length();
+            tL_textWithEntities.entities.add(tL_messageEntityCustomEmoji);
+        }
+        og5 og5Var = this.c;
+        og5Var.p1(tL_textWithEntities);
+        ef5 ef5Var = og5Var.z1;
+        if (ef5Var.o()) {
+            ef5Var.k();
+        } else {
+            ef5Var.l();
+        }
+        c73 reactionsWindow = og5Var.C1.getReactionsWindow();
+        if (reactionsWindow != null && !reactionsWindow.r) {
+            og5Var.C1.getReactionsWindow().e();
+            og5Var.C1.k();
         }
     }
 
     @Override
-    public final void onDraw(android.graphics.Canvas r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wf5.onDraw(android.graphics.Canvas):void");
+    public final boolean J() {
+        return false;
+    }
+
+    @Override
+    public final boolean L() {
+        return false;
+    }
+
+    @Override
+    public final void a0(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
+        int i2 = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
+        Paint paint = this.b;
+        if (i2 > 0) {
+            canvas.drawRoundRect(rectF, f, f, paint);
+        } else {
+            canvas.drawRect(rectF, paint);
+        }
+        if (Build.VERSION.SDK_INT >= 29 && canvas.isHardwareAccelerated()) {
+            og5 og5Var = this.c;
+            if (og5Var.F4 != null) {
+                canvas.save();
+                if (i2 > 0) {
+                    this.a.rewind();
+                    this.a.addRoundRect(rectF, f, f, Path.Direction.CW);
+                    this.a.close();
+                    canvas.clipPath(this.a);
+                } else {
+                    canvas.clipRect(rectF);
+                }
+                canvas.translate(-og5Var.C1.getX(), -og5Var.C1.getY());
+                float f4 = og5Var.G4;
+                canvas.scale(f4, f4);
+                canvas.drawRenderNode(og5Var.F4);
+                canvas.restore();
+            }
+        }
+    }
+
+    @Override
+    public final boolean n0() {
+        return true;
+    }
+
+    @Override
+    public final void b0() {
     }
 }

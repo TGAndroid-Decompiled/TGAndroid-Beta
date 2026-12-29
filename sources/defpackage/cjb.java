@@ -1,43 +1,63 @@
 package defpackage;
 
 import android.content.Context;
-import org.telegram.messenger.Utilities;
-public final class cjb extends pv3 {
-    public final xjb f0;
+import android.view.View;
+public final class cjb extends ijf {
+    public final byte a;
+    public final Context b;
+    public final xjb c;
 
-    public cjb(xjb xjbVar, Context context, boolean z) {
-        super(context, z);
-        this.f0 = xjbVar;
+    public cjb(xjb xjbVar, Context context, byte b) {
+        this.a = b;
+        this.c = xjbVar;
+        this.b = context;
     }
 
     @Override
-    public final void k0(boolean z) {
-        xjb xjbVar = this.f0;
-        xjbVar.s1.b(xjbVar.g1.getText());
-        xjbVar.s1.a(false, z, xjbVar.o0);
-    }
-
-    @Override
-    public final void receivedAmplitude(double d) {
-        de9 de9Var = this.f0.S0;
-        if (de9Var != null) {
-            de9Var.k0 = Utilities.i((float) (d / 1800.0d), 1.0f, 0.0f);
+    public final void b(View view, int i, int i2) {
+        switch (this.a) {
+            case 0:
+                ((sjb) view).b(i2);
+                return;
+            default:
+                ((sjb) view).b(i2);
+                return;
         }
     }
 
     @Override
-    public final void toggleDual() {
-        int i;
-        super.toggleDual();
-        xjb xjbVar = this.f0;
-        xjbVar.J0.setValue(isDual());
-        soe soeVar = xjbVar.J0;
-        if (isDual()) {
-            i = 2131754882;
-        } else {
-            i = 2131754883;
+    public final View d(int i) {
+        byte b = this.a;
+        Context context = this.b;
+        xjb xjbVar = this.c;
+        switch (b) {
+            case 0:
+                return new sjb(xjbVar, context);
+            default:
+                return new sjb(xjbVar, context);
         }
-        soeVar.setContentDescription(ki6.M0(i, null));
-        xjbVar.e0(xjbVar.B());
+    }
+
+    @Override
+    public final int e() {
+        switch (this.a) {
+            case 0:
+                return 2;
+            default:
+                return 1;
+        }
+    }
+
+    @Override
+    public final int h(int i) {
+        switch (this.a) {
+            case 0:
+                if (i == 0) {
+                    return 0;
+                }
+                return this.c.F1;
+            default:
+                return 5;
+        }
     }
 }

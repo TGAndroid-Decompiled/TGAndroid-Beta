@@ -1,68 +1,58 @@
 package defpackage;
+
+import java.util.Arrays;
 public final class ro4 {
-    public boolean c;
-    public int e;
-    public long h;
-    public final po4 i;
-    public qo4 a = new qo4();
-    public qo4 b = new qo4();
-    public long d = -9223372036854775807L;
-    public float f = -1.0f;
-    public float g = -1.0f;
+    public long a;
+    public long b;
+    public long c;
+    public long d;
+    public long e;
+    public long f;
+    public final boolean[] g = new boolean[15];
+    public int h;
 
-    public ro4(po4 po4Var) {
-        this.i = po4Var;
-    }
-
-    public final long a() {
-        if (this.a.a()) {
-            qo4 qo4Var = this.a;
-            long j = qo4Var.e;
-            if (j == 0) {
-                return 0L;
-            }
-            return qo4Var.f / j;
+    public final boolean a() {
+        if (this.d > 15 && this.h == 0) {
+            return true;
         }
-        return -9223372036854775807L;
+        return false;
     }
 
-    public final void b(long r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ro4.b(long):void");
+    public final void b(long j) {
+        long j2 = this.d;
+        if (j2 == 0) {
+            this.a = j;
+        } else if (j2 == 1) {
+            long j3 = j - this.a;
+            this.b = j3;
+            this.f = j3;
+            this.e = 1L;
+        } else {
+            long j4 = j - this.c;
+            int i = (int) (j2 % 15);
+            int i2 = (Math.abs(j4 - this.b) > 1000000L ? 1 : (Math.abs(j4 - this.b) == 1000000L ? 0 : -1));
+            boolean[] zArr = this.g;
+            if (i2 <= 0) {
+                this.e++;
+                this.f += j4;
+                if (zArr[i]) {
+                    zArr[i] = false;
+                    this.h--;
+                }
+            } else if (!zArr[i]) {
+                zArr[i] = true;
+                this.h++;
+            }
+        }
+        this.d++;
+        this.c = j;
     }
 
     public final void c() {
-        float f;
-        float f2;
-        boolean a = this.a.a();
-        if (a) {
-            qo4 qo4Var = this.a;
-            long j = qo4Var.e;
-            long j2 = 0;
-            if (j != 0) {
-                j2 = qo4Var.f / j;
-            }
-            f = (float) (1.0E9d / j2);
-        } else {
-            f = this.f;
-        }
-        float f3 = this.g;
-        if (f != f3) {
-            if (f != -1.0f) {
-                if (f3 != -1.0f) {
-                    if (a && this.a.f >= 5000000000L) {
-                        f2 = 0.1f;
-                    } else {
-                        f2 = 1.0f;
-                    }
-                    if (Math.abs(f - f3) < f2) {
-                        return;
-                    }
-                }
-            } else if (this.e < 30) {
-                return;
-            }
-            this.g = f;
-            this.i.i(f);
-        }
+        this.d = 0L;
+        this.e = 0L;
+        this.f = 0L;
+        this.h = 0;
+        Arrays.fill(this.g, false);
     }
 }

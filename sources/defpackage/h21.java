@@ -1,36 +1,17 @@
 package defpackage;
-public final class h21 extends n21 {
+public final class h21 extends o21 {
     @Override
-    public final float a() {
-        return 1.0f;
+    public final int b() {
+        return -30208;
     }
 
     @Override
     public final float c() {
-        return 1.0f;
+        return 0.25f;
     }
 
     @Override
-    public final int d() {
-        return 2131624147;
-    }
-
-    @Override
-    public final float f() {
-        return 0.35f;
-    }
-
-    @Override
-    public final String h(int i) {
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 2) {
-                    return null;
-                }
-                return "brush";
-            }
-            return "compositeWithMaskBlurer";
-        }
-        return "blitWithMaskBlurer";
+    public final float i() {
+        return 0.25f;
     }
 }

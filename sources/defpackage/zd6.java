@@ -1,42 +1,33 @@
 package defpackage;
-public final class zd6 extends x1 {
-    public final xd6 a;
-    public boolean b;
-    public int c;
+public final class zd6 {
+    public final wd6 a;
+    public final fcf b = new fcf(0.0f);
+    public final fcf c = new fcf(0.0f);
+    public final fcf d = new fcf(0.0f);
+    public final fcf e = new fcf(0.0f);
+    public final fcf f = new fcf(0.0f);
+    public final fcf g = new fcf(0.0f);
 
-    public zd6(xd6 xd6Var) {
-        this.a = xd6Var;
+    public zd6(ae6 ae6Var, wd6 wd6Var) {
+        this.a = wd6Var;
     }
 
-    @Override
-    public final boolean b(im0 im0Var) {
-        if (!(im0Var instanceof ee6)) {
-            return false;
+    public final void a(int i, boolean z) {
+        float f = 0.0f;
+        fcf fcfVar = this.c;
+        fcf fcfVar2 = this.b;
+        if (z) {
+            fcfVar2.c = i;
+            if (i > 0) {
+                f = 1.0f;
+            }
+            fcfVar.c = f;
+            return;
         }
-        if (this.b && this.c == 1) {
-            this.b = false;
+        fcfVar2.d(i);
+        if (i > 0) {
+            f = 1.0f;
         }
-        return true;
-    }
-
-    @Override
-    public final im0 e() {
-        return this.a;
-    }
-
-    @Override
-    public final boolean f() {
-        return true;
-    }
-
-    @Override
-    public final km2 h(bt3 bt3Var) {
-        if (bt3Var.h) {
-            this.b = true;
-            this.c = 0;
-        } else if (this.b) {
-            this.c++;
-        }
-        return km2.a(bt3Var.b);
+        fcfVar.d(f);
     }
 }

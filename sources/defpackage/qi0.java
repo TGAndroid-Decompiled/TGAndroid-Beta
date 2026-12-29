@@ -1,5 +1,5 @@
 package defpackage;
-public abstract class qi0 implements bt6 {
+public abstract class qi0 implements iu6 {
     public final long a;
     public final long b;
     public long c;
@@ -15,7 +15,7 @@ public abstract class qi0 implements bt6 {
         if (j >= this.a && j <= this.b) {
             return;
         }
-        ua5.n();
+        wa5.o();
     }
 
     @Override

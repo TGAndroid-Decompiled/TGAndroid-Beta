@@ -1,58 +1,17 @@
 package defpackage;
+public final class y7h implements s08 {
+    public static final y7h a = new Object();
 
-import java.util.Iterator;
-import java.util.Map;
-public final class y7h extends u6h {
-    public final transient o9g s;
-    public final transient Object[] w;
-    public final transient int x;
-
-    public y7h(o9g o9gVar, Object[] objArr, int i) {
-        super((byte) 5);
-        this.s = o9gVar;
-        this.w = objArr;
-        this.x = i;
-    }
-
-    public final y5h A() {
-        return new s7h(this);
+    static {
+        zkg.l(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, new cpg(1)), 2)), 3)));
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.s.get(key))) {
-                return true;
-            }
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        y5h y5hVar = this.n;
-        if (y5hVar == null) {
-            y5hVar = A();
-            this.n = y5hVar;
-        }
-        return y5hVar.listIterator(0);
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        y5h y5hVar = this.n;
-        if (y5hVar == null) {
-            y5hVar = A();
-            this.n = y5hVar;
-        }
-        return y5hVar.p(objArr);
-    }
-
-    @Override
-    public final int size() {
-        return this.x;
+        throw new ClassCastException();
     }
 }

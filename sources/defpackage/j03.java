@@ -1,48 +1,41 @@
 package defpackage;
 
-import android.content.Context;
 import android.view.View;
-import java.util.HashMap;
-public final class j03 implements ye9 {
-    public final wie a;
-    public final Context b;
-    public final m03 c;
+import android.view.WindowInsets;
+public final class j03 implements kv4, t18 {
+    public final o03 a;
 
-    public j03(m03 m03Var, wie wieVar, Context context) {
-        this.c = m03Var;
-        this.a = wieVar;
-        this.b = context;
+    public j03(o03 o03Var) {
+        this.a = o03Var;
     }
 
     @Override
-    public final void f(int i, View view) {
-        t8d t8dVar;
-        m03 m03Var = this.c;
-        mv4 mv4Var = m03Var.b2;
-        HashMap hashMap = m03Var.d2;
-        if (i == 0 || (t8dVar = (t8d) m03Var.X1.G(i - 1).H) == null) {
-            return;
+    public final void a(int i) {
+        int min = Math.min(i, nm.M(144.0f));
+        if (i > 0) {
+            min -= nm.M(8.0f);
         }
-        boolean z = false;
-        if (hashMap.containsKey(t8dVar.iso2)) {
-            mv4Var.c((pj5) hashMap.remove(t8dVar.iso2));
-        } else {
-            int size = hashMap.size();
-            int i2 = m03Var.g2;
-            if (size >= i2) {
-                h50.w(ki6.a0(null, null, 2131746676, Integer.valueOf(i2)), new u41(m03Var.h2, this.a), 2131624084, 36);
-                return;
-            }
-            pj5 pj5Var = new pj5(this.b, t8dVar);
-            pj5Var.setOnClickListener(new g03(m03Var, (byte) 4));
-            mv4Var.a(pj5Var);
-            hashMap.put(t8dVar.iso2, pj5Var);
+        o03 o03Var = this.a;
+        if (o03Var.f2 != min) {
+            o03Var.f2 = min;
+            o03Var.R1.a(min);
+            o03Var.b2.postOnAnimation(new wa2(o03Var, (byte) 22));
+        }
+    }
+
+    @Override
+    public final b4g w1(View view, b4g b4gVar) {
+        boolean z;
+        WindowInsets g = b4gVar.g();
+        o03 o03Var = this.a;
+        o03Var.n0(g);
+        fo0 fo0Var = o03Var.S1;
+        if (b4gVar.a.f(8).d > 0) {
             z = true;
+        } else {
+            z = false;
         }
-        if (view instanceof yaa) {
-            ((yaa) view).c(z, true);
-        }
-        m03Var.X1.O(true);
-        m03Var.Y1.c(hashMap.size(), true);
+        fo0Var.a(z, true);
+        return b4g.b;
     }
 }

@@ -12,15 +12,15 @@ public abstract class fq {
         }
     }
 
-    public static mi6 b(Configuration configuration) {
-        return mi6.b(configuration.getLocales().toLanguageTags());
+    public static hj6 b(Configuration configuration) {
+        return hj6.b(configuration.getLocales().toLanguageTags());
     }
 
-    public static void c(mi6 mi6Var) {
-        LocaleList.setDefault(LocaleList.forLanguageTags(mi6Var.a.a()));
+    public static void c(hj6 hj6Var) {
+        LocaleList.setDefault(LocaleList.forLanguageTags(hj6Var.a.a()));
     }
 
-    public static void d(Configuration configuration, mi6 mi6Var) {
-        configuration.setLocales(LocaleList.forLanguageTags(mi6Var.a.a()));
+    public static void d(Configuration configuration, hj6 hj6Var) {
+        configuration.setLocales(LocaleList.forLanguageTags(hj6Var.a.a()));
     }
 }

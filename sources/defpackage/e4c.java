@@ -2,22 +2,36 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class e4c extends c4c {
+import org.telegram.tgnet.TLObject;
+public final class e4c extends TLObject {
+    public String start_param;
+    public String text;
+
+    public static e4c a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (1008755359 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (e4c) TLObject.TLdeserialize("inlineBotSwitchPM", tLObject, inputSerializedData, i, z);
+    }
+
     @Override
     public final String getName() {
-        return "inputGameShortName";
+        return "inlineBotSwitchPM";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.bot_id = b9c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.short_name = inputSerializedData.readString(z);
+        this.text = inputSerializedData.readString(z);
+        this.start_param = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1020139510);
-        this.bot_id.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.short_name);
+        outputSerializedData.writeInt32(1008755359);
+        outputSerializedData.writeString(this.text);
+        outputSerializedData.writeString(this.start_param);
     }
 }

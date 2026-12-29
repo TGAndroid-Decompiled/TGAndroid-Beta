@@ -1,5 +1,14 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-public abstract class ycd extends TLObject {
+import org.telegram.tgnet.OutputSerializedData;
+public final class ycd extends wcd {
+    @Override
+    public final String getName() {
+        return "messages.availableEffectsNotModified";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-772957605);
+    }
 }

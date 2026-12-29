@@ -25,8 +25,8 @@ public final class kg0 extends nh0 {
             this.r0 = i;
             int i2 = this.r0;
             if (i2 < this.q0) {
-                l(canvas, (gm1) arrayList.get(i2));
-                p(canvas, (gm1) arrayList.get(this.r0));
+                l(canvas, (hm1) arrayList.get(i2));
+                p(canvas, (hm1) arrayList.get(this.r0));
                 i = this.r0 + 1;
             } else {
                 j(canvas);

@@ -1,33 +1,40 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class u3e extends TLMethod {
-    public boolean enabled;
-    public int flags;
-    public p5c peer;
-    public int request_msg_id;
+    public boolean archived;
+    public oac stickerset;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
+        TLObject tLObject;
+        if (i != 904138920) {
+            if (i != 946083368) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.sets = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (ugd) TLObject.TLdeserialize("messages.StickerSetInstallResult", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.toggleNoForwards";
+        return "messages.installStickerSet";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1308091851);
-        outputSerializedData.writeInt32(this.flags);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeBool(this.enabled);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.request_msg_id);
-        }
+        outputSerializedData.writeInt32(-946871200);
+        this.stickerset.serializeToStream(outputSerializedData);
+        outputSerializedData.writeBool(this.archived);
     }
 }

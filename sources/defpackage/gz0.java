@@ -5,7 +5,7 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.view.View;
 import java.util.HashSet;
-public final class gz0 extends View implements tie {
+public final class gz0 extends View implements rle {
     public final iz0 a;
 
     public gz0(iz0 iz0Var, Context context) {
@@ -32,7 +32,7 @@ public final class gz0 extends View implements tie {
             uz0 uz0Var = iz0Var.a;
             if (uz0Var != null) {
                 boolean z = false;
-                int e = uz0Var.e(aje.v0(null, aje.U6, false));
+                int e = uz0Var.e(yle.v0(null, yle.U6, false));
                 if (paint.getColor() != e) {
                     paint.setColor(e);
                     invalidate();
@@ -44,7 +44,7 @@ public final class gz0 extends View implements tie {
                 }
             }
         } catch (Exception e2) {
-            tg4.g(e2, true);
+            ug4.g(e2, true);
         }
     }
 

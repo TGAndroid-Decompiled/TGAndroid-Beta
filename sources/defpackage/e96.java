@@ -1,70 +1,57 @@
 package defpackage;
 
-import java.util.logging.Logger;
-public final class e96 {
-    public final Object a;
-    public final Object b;
-    public volatile Object c;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class e96 extends c4 {
+    public static final Parcelable.Creator<e96> CREATOR = new mfg((byte) 26);
+    public final boolean a;
+    public final String b;
+    public final boolean c;
+    public final d53 d;
 
-    public e96(Class cls, byte b) {
-        switch (b) {
-            case 3:
-                this.b = new Object();
-                this.a = cls.getName();
-                return;
-            default:
-                this.b = new Object();
-                this.a = cls.getName();
-                return;
-        }
+    public e96() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.e96.<init>():void");
     }
 
-    public final Logger a() {
-        Logger logger = (Logger) this.c;
-        if (logger != null) {
-            return logger;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        synchronized (this.b) {
-            Logger logger2 = (Logger) this.c;
-            if (logger2 != null) {
-                return logger2;
-            }
-            Logger logger3 = Logger.getLogger((String) this.a);
-            this.c = logger3;
-            return logger3;
+        if (!(obj instanceof e96)) {
+            return false;
         }
+        e96 e96Var = (e96) obj;
+        if (this.a == e96Var.a && hf1.d(this.b, e96Var.b) && this.c == e96Var.c && hf1.d(this.d, e96Var.d)) {
+            return true;
+        }
+        return false;
     }
 
-    public final synchronized int[] b() {
-        if (((int[]) this.c) == null) {
-            this.c = ((lv8) this.a).b(this);
-        }
-        return (int[]) this.c;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b, Boolean.valueOf(this.c), this.d});
     }
 
-    public final Logger c() {
-        Logger logger = (Logger) this.c;
-        if (logger != null) {
-            return logger;
-        }
-        synchronized (((hb1) this.b)) {
-            Logger logger2 = (Logger) this.c;
-            if (logger2 != null) {
-                return logger2;
-            }
-            Logger logger3 = Logger.getLogger((String) this.a);
-            this.c = logger3;
-            return logger3;
-        }
+    public final String toString() {
+        return "LaunchOptions(relaunchIfRunning=" + this.a + ", language=" + this.b + ", androidReceiverCompatible: " + this.c + ")";
     }
 
-    public e96(String str, f98 f98Var, ww4 ww4Var, pz2 pz2Var) {
-        this.a = str;
-        this.b = new Object();
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = n0i.r(parcel, 20293);
+        n0i.q(parcel, 2, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        n0i.l(parcel, 3, this.b);
+        n0i.q(parcel, 4, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        n0i.k(parcel, 5, this.d, i);
+        n0i.s(parcel, r);
     }
 
-    public e96(int[] iArr, lv8 lv8Var) {
-        this.b = iArr;
-        this.a = lv8Var;
+    public e96(boolean z, String str, boolean z2, d53 d53Var) {
+        this.a = z;
+        this.b = str;
+        this.c = z2;
+        this.d = d53Var;
     }
 }

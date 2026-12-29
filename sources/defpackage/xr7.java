@@ -1,6 +1,14 @@
 package defpackage;
+public final class xr7 {
+    public final et4 a;
+    public final int b;
+    public long c;
+    public long d;
+    public int e;
+    public long f;
 
-import android.view.View;
-public interface xr7 extends wr7 {
-    void l(View view, int i, int i2, int i3, int i4, int i5, int[] iArr);
+    public xr7(int i, et4 et4Var) {
+        this.a = et4Var;
+        this.b = i;
+    }
 }

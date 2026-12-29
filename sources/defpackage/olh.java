@@ -1,24 +1,41 @@
 package defpackage;
-public enum olh implements f9g {
-    UNKNOWN_FORMAT(0),
-    NV16(1),
-    NV21(2),
-    YV12(3),
-    YUV_420_888(7),
-    JPEG(8),
-    BITMAP(4),
-    CM_SAMPLE_BUFFER_REF(5),
-    UI_IMAGE(6),
-    CV_PIXEL_BUFFER_REF(9);
-    
-    public final byte a;
-
-    olh(int i) {
-        this.a = i;
-    }
-
-    @Override
-    public final int zza() {
-        return this.a;
+public abstract class olh {
+    public static final void a(mc1 mc1Var, wy2 wy2Var, boolean z) {
+        Object g;
+        r7f r7fVar;
+        Object r = mc1Var.r();
+        Throwable f = mc1Var.f(r);
+        if (f != null) {
+            g = new bo9(f);
+        } else {
+            g = mc1Var.g(r);
+        }
+        if (z) {
+            wy2Var.getClass();
+            os3 os3Var = (os3) wy2Var;
+            xy2 xy2Var = os3Var.e;
+            Object obj = os3Var.h;
+            jz2 context = xy2Var.getContext();
+            Object c = ojg.c(context, obj);
+            if (c != ojg.a) {
+                r7fVar = qhh.c(xy2Var, context, c);
+            } else {
+                r7fVar = null;
+            }
+            try {
+                xy2Var.resumeWith(g);
+                if (r7fVar != null && !r7fVar.S()) {
+                    return;
+                }
+                ojg.a(context, c);
+                return;
+            } catch (Throwable th) {
+                if (r7fVar == null || r7fVar.S()) {
+                    ojg.a(context, c);
+                }
+                throw th;
+            }
+        }
+        wy2Var.resumeWith(g);
     }
 }

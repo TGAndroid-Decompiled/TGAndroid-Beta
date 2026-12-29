@@ -21,7 +21,7 @@ public class SmsReceiver extends BroadcastReceiver {
         b = "error";
         String str = "OTHER";
         if (th instanceof np) {
-            String a2 = bch.a(((np) th).getStatusCode());
+            String a2 = nfh.a(((np) th).getStatusCode());
             if (a2.matches("[A-Z_]{1,32}")) {
                 str = a2;
             }
@@ -57,7 +57,7 @@ public class SmsReceiver extends BroadcastReceiver {
                                 c = "TIMEOUT";
                             } else {
                                 b = "error";
-                                String a2 = bch.a(i);
+                                String a2 = nfh.a(i);
                                 if (!a2.matches("[A-Z_]{1,32}")) {
                                     a2 = "OTHER";
                                 }
@@ -81,12 +81,12 @@ public class SmsReceiver extends BroadcastReceiver {
                                 SharedPreferences.Editor edit = sharedPreferences.edit();
                                 edit.putString("sms_hash_code", string + "|" + replace).commit();
                             }
-                            nm.h3(new nw2(replace, (byte) 7));
+                            nm.h3(new ow2(replace, (byte) 8));
                         }
                     }
                 }
             } catch (Throwable th) {
-                tg4.g(th, true);
+                ug4.g(th, true);
             }
         }
     }

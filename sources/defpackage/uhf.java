@@ -1,30 +1,73 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Intent;
-public final class uhf implements re {
-    public final byte a;
-    public final Activity b;
-    public final Intent c;
-
-    public uhf(Activity activity, Intent intent, byte b) {
-        this.a = b;
-        this.b = activity;
-        this.c = intent;
+import android.content.res.ColorStateList;
+import android.graphics.PorterDuff;
+import android.graphics.Rect;
+import android.os.Build;
+import android.view.View;
+import android.view.WindowInsets;
+public abstract class uhf {
+    public static void a(WindowInsets windowInsets, View view) {
+        View.OnApplyWindowInsetsListener onApplyWindowInsetsListener = (View.OnApplyWindowInsetsListener) view.getTag(2131296700);
+        if (onApplyWindowInsetsListener != null) {
+            onApplyWindowInsetsListener.onApplyWindowInsets(view, windowInsets);
+        }
     }
 
-    @Override
-    public final void u(ze zeVar, int i) {
-        byte b = this.a;
-        Intent intent = this.c;
-        Activity activity = this.b;
-        switch (b) {
-            case 0:
-                activity.startActivity(intent);
-                return;
-            default:
-                activity.startActivity(intent);
-                return;
+    public static b4g b(View view, b4g b4gVar, Rect rect) {
+        WindowInsets g = b4gVar.g();
+        if (g != null) {
+            return b4g.h(view, view.computeSystemWindowInsets(g, rect));
         }
+        rect.setEmpty();
+        return b4gVar;
+    }
+
+    public static ColorStateList c(View view) {
+        return view.getBackgroundTintList();
+    }
+
+    public static PorterDuff.Mode d(View view) {
+        return view.getBackgroundTintMode();
+    }
+
+    public static float e(View view) {
+        return view.getElevation();
+    }
+
+    public static void f(View view, ColorStateList colorStateList) {
+        view.setBackgroundTintList(colorStateList);
+    }
+
+    public static void g(View view, PorterDuff.Mode mode) {
+        view.setBackgroundTintMode(mode);
+    }
+
+    public static void h(View view, float f) {
+        view.setElevation(f);
+    }
+
+    public static void i(View view, t18 t18Var) {
+        View.OnApplyWindowInsetsListener onApplyWindowInsetsListener;
+        if (t18Var != null) {
+            onApplyWindowInsetsListener = new thf(view, t18Var);
+        } else {
+            onApplyWindowInsetsListener = null;
+        }
+        if (Build.VERSION.SDK_INT < 30) {
+            view.setTag(2131296689, onApplyWindowInsetsListener);
+        }
+        if (view.getTag(2131296688) != null) {
+            return;
+        }
+        if (onApplyWindowInsetsListener != null) {
+            view.setOnApplyWindowInsetsListener(onApplyWindowInsetsListener);
+        } else {
+            view.setOnApplyWindowInsetsListener((View.OnApplyWindowInsetsListener) view.getTag(2131296700));
+        }
+    }
+
+    public static void j(View view) {
+        view.stopNestedScroll();
     }
 }

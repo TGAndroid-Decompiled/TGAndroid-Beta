@@ -1,41 +1,48 @@
 package defpackage;
+public final class edg implements leg {
+    public final byte a;
 
-import java.util.Set;
-public abstract class edg extends gbg implements Set {
-    public transient jcg f;
+    public edg(int i) {
+        this.a = i;
+    }
+
+    @Override
+    public final Class annotationType() {
+        return leg.class;
+    }
 
     @Override
     public final boolean equals(Object obj) {
-        if (obj == this || obj == this) {
-            return true;
-        }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (size() == set.size()) {
-                    if (containsAll(set)) {
-                        return true;
-                    }
-                    return false;
+        if (this != obj) {
+            if (obj instanceof leg) {
+                leg legVar = (leg) obj;
+                if (this.a == legVar.zza() && feg.a.equals(legVar.zzb())) {
+                    return true;
                 }
-            } catch (ClassCastException | NullPointerException unused) {
+                return false;
             }
+            return false;
         }
-        return false;
+        return true;
     }
 
     @Override
     public final int hashCode() {
-        int i;
-        int i2 = 0;
-        for (Object obj : this) {
-            if (obj != null) {
-                i = obj.hashCode();
-            } else {
-                i = 0;
-            }
-            i2 += i;
-        }
-        return i2;
+        return (this.a ^ 14552422) + (feg.a.hashCode() ^ 2041407134);
+    }
+
+    @Override
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + feg.a + ')';
+    }
+
+    @Override
+    public final int zza() {
+        return this.a;
+    }
+
+    @Override
+    public final feg zzb() {
+        return feg.a;
     }
 }

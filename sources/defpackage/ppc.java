@@ -1,14 +1,14 @@
 package defpackage;
 
 import org.telegram.tgnet.OutputSerializedData;
-public final class ppc extends lpc {
+public final class ppc extends mpc {
     @Override
     public final String getName() {
-        return "starGiftAttributeRarityRare";
+        return "securePasswordKdfAlgoUnknown";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-259174037);
+        outputSerializedData.writeInt32(4883767);
     }
 }

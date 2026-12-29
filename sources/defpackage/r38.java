@@ -1,46 +1,38 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.widget.TextView;
-public final class r38 extends TextView {
-    public final s38 a;
+import org.telegram.messenger.voip.OpusDred;
+public final class r38 implements Runnable {
+    public final byte a = 1;
+    public final ex7 b;
+    public final ax7[] c;
 
-    public r38(s38 s38Var, Context context, int i) {
-        super(context);
-        this.a = s38Var;
+    public r38(ex7 ex7Var, ax7[] ax7VarArr) {
+        this.b = ex7Var;
+        this.c = ax7VarArr;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        s38 s38Var = this.a;
-        if (s38Var.e.getAdapter() instanceof o44) {
-            ((o44) s38Var.e.getAdapter()).getClass();
+    public final void run() {
+        byte b = this.a;
+        ax7[] ax7VarArr = this.c;
+        ex7 ex7Var = this.b;
+        switch (b) {
+            case 0:
+                ax7 ax7Var = ax7VarArr[0];
+                if (ax7Var != null) {
+                    ex7Var.n(ax7Var, 1);
+                    ax7VarArr[0] = null;
+                    return;
+                }
+                return;
+            default:
+                OpusDred.lambda$loadDocument$12(ex7Var, ax7VarArr);
+                return;
         }
     }
 
-    @Override
-    public final void setSelected(boolean z) {
-        float f;
-        float f2;
-        super.setSelected(z);
-        Drawable background = getBackground();
-        s38 s38Var = this.a;
-        if (background != null) {
-            if (z) {
-                f2 = 0.1f;
-            } else {
-                f2 = 0.05f;
-            }
-            aje.G1(background, s38Var.b(f2), true);
-        }
-        if (z) {
-            f = 0.8f;
-        } else {
-            f = 0.6f;
-        }
-        setTextColor(s38Var.b(f));
+    public r38(ax7[] ax7VarArr, ex7 ex7Var) {
+        this.c = ax7VarArr;
+        this.b = ex7Var;
     }
 }

@@ -2,28 +2,29 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class pxc extends zsc {
-    public long channel_id;
-    public int read_max_id;
-    public cic saved_peer_id;
+import org.telegram.tgnet.TLRPC;
+public final class pxc extends rvc {
+    public TLRPC.Message message;
+    public int pts;
+    public int pts_count;
 
     @Override
     public final String getName() {
-        return "updateReadMonoForumOutbox";
+        return "updateEditMessage";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.channel_id = inputSerializedData.readInt64(z);
-        this.saved_peer_id = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.read_max_id = inputSerializedData.readInt32(z);
+        this.message = TLRPC.Message.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.pts = inputSerializedData.readInt32(z);
+        this.pts_count = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1532521610);
-        outputSerializedData.writeInt64(this.channel_id);
-        this.saved_peer_id.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.read_max_id);
+        outputSerializedData.writeInt32(-469536605);
+        this.message.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.pts);
+        outputSerializedData.writeInt32(this.pts_count);
     }
 }

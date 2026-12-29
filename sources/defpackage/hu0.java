@@ -16,7 +16,7 @@ import org.telegram.ui.TwoStepVerificationActivity;
 import org.webrtc.AudioTrack;
 import org.webrtc.MediaStream;
 import org.webrtc.NativeLifecycleLock;
-public final class hu0 implements g2f, bh3, re, NativeLifecycleLock.NativePointerCallable, ze9, vi7, f0a, xob {
+public final class hu0 implements y5f, ch3, re, NativeLifecycleLock.NativePointerCallable, rg9, ak7, y1a, frb {
     public final byte a;
     public final long b;
     public final Object c;
@@ -31,7 +31,7 @@ public final class hu0 implements g2f, bh3, re, NativeLifecycleLock.NativePointe
 
     @Override
     public final void a(boolean z, TLRPC.TL_chatAdminRights tL_chatAdminRights, String str) {
-        nm.h3(new mu0((qz8) this.c, this.b, tL_chatAdminRights, str, z, (zm3) this.d));
+        nm.h3(new mu0((h19) this.c, this.b, tL_chatAdminRights, str, z, (an3) this.d));
     }
 
     @Override
@@ -39,7 +39,7 @@ public final class hu0 implements g2f, bh3, re, NativeLifecycleLock.NativePointe
         boolean z;
         String str = (String) this.c;
         SQLiteDatabase sQLiteDatabase = (SQLiteDatabase) obj;
-        byte b = ((yk6) this.d).a;
+        byte b = ((tl6) this.d).a;
         Cursor rawQuery = sQLiteDatabase.rawQuery("SELECT 1 FROM log_event_dropped WHERE log_source = ? AND reason = ?", new String[]{str, Integer.toString(b)});
         try {
             if (rawQuery.getCount() > 0) {
@@ -57,7 +57,7 @@ public final class hu0 implements g2f, bh3, re, NativeLifecycleLock.NativePointe
                 sQLiteDatabase.insert("log_event_dropped", null, contentValues);
                 return null;
             }
-            sQLiteDatabase.execSQL(vs8.n(j, "UPDATE log_event_dropped SET events_dropped_count = events_dropped_count + ", " WHERE log_source = ? AND reason = ?"), new String[]{str, Integer.toString(b)});
+            sQLiteDatabase.execSQL(nu8.n(j, "UPDATE log_event_dropped SET events_dropped_count = events_dropped_count + ", " WHERE log_source = ? AND reason = ?"), new String[]{str, Integer.toString(b)});
             return null;
         } catch (Throwable th) {
             rawQuery.close();
@@ -81,22 +81,22 @@ public final class hu0 implements g2f, bh3, re, NativeLifecycleLock.NativePointe
     }
 
     @Override
-    public final void f(y2c y2cVar) {
-        ((ru0) this.c).x0(true, this.b, y2cVar, (TwoStepVerificationActivity) this.d);
+    public final void f(p5c p5cVar) {
+        ((ru0) this.c).x0(true, this.b, p5cVar, (TwoStepVerificationActivity) this.d);
     }
 
     @Override
-    public final void g(n59 n59Var) {
-        ((v03) n59Var.get()).d((String) this.c, this.b, (qc0) this.d);
+    public final void g(f79 f79Var) {
+        ((w03) f79Var.get()).d((String) this.c, this.b, (qc0) this.d);
     }
 
     @Override
     public final Object h() {
         dc0 dc0Var = (dc0) this.c;
-        h0a h0aVar = (h0a) dc0Var.c;
-        long f = ((il2) dc0Var.g).f() + this.b;
-        h0aVar.getClass();
-        h0aVar.d(new j12(f, (vc0) this.d));
+        a2a a2aVar = (a2a) dc0Var.c;
+        long f = ((jl2) dc0Var.g).f() + this.b;
+        a2aVar.getClass();
+        a2aVar.d(new k12(f, (vc0) this.d));
         return null;
     }
 
@@ -109,53 +109,53 @@ public final class hu0 implements g2f, bh3, re, NativeLifecycleLock.NativePointe
         Object obj2 = this.c;
         switch (b) {
             case 2:
-                t33 t33Var = (t33) obj2;
-                v61 v61Var = (v61) obj;
-                if (!v61Var.U) {
-                    v61Var.setLoading(true);
+                u33 u33Var = (u33) obj2;
+                w61 w61Var = (w61) obj;
+                if (!w61Var.U) {
+                    w61Var.setLoading(true);
                     ?? tLMethod = new TLMethod();
-                    tLMethod.peer = gj7.w1(t33Var.a).n1(j);
+                    tLMethod.peer = mk7.w1(u33Var.a).n1(j);
                     tLMethod.revoke = true;
-                    ConnectionsManager.getInstance(t33Var.a).sendRequest(tLMethod, new r33(t33Var, v61Var, (byte) 0));
+                    ConnectionsManager.getInstance(u33Var.a).sendRequest(tLMethod, new s33(u33Var, w61Var, (byte) 0));
                     return;
                 }
                 return;
             case 3:
                 e eVar = (e) obj2;
                 TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
-                ip1 ip1Var = new ip1(eVar, this.b, twoStepVerificationActivity, (iu0) obj, (byte) 3);
+                fp1 fp1Var = new fp1(eVar, this.b, twoStepVerificationActivity, (iu0) obj, (byte) 3);
                 twoStepVerificationActivity.c0 = (byte) 1;
-                twoStepVerificationActivity.e0 = ip1Var;
-                twoStepVerificationActivity.F0(new c95(eVar, twoStepVerificationActivity, (byte) 0));
+                twoStepVerificationActivity.e0 = fp1Var;
+                twoStepVerificationActivity.F0(new d95(eVar, twoStepVerificationActivity, (byte) 0));
                 return;
             case 4:
-                mg5 mg5Var = (mg5) obj2;
-                e eVar2 = (e) mg5Var.a2.O().getFragmentStack().get(mg5Var.a2.O().getFragmentStack().size() - 1);
-                gj7.w1(mg5Var.m1.a).k(mg5Var.V0(), (qzc) obj, null, eVar2, false, new tu(mg5Var, j, (byte) 16), null);
+                og5 og5Var = (og5) obj2;
+                e eVar2 = (e) og5Var.a2.O().getFragmentStack().get(og5Var.a2.O().getFragmentStack().size() - 1);
+                mk7.w1(og5Var.m1.a).k(og5Var.V0(), (k2d) obj, null, eVar2, false, new tu(og5Var, j, (byte) 16), null);
                 return;
             case 9:
-                c3b c3bVar = (c3b) obj2;
-                d21 h = zeVar.h(-1, true, true);
+                v4b v4bVar = (v4b) obj2;
+                e21 h = zeVar.h(-1, true, true);
                 h.d();
                 ?? tLMethod2 = new TLMethod();
-                tLMethod2.stargift = (f7c) obj;
-                ConnectionsManager.getInstance(c3bVar.a).sendRequest(tLMethod2, new xe7(c3bVar, h, this.b, (byte) 16));
+                tLMethod2.stargift = (w9c) obj;
+                ConnectionsManager.getInstance(v4bVar.a).sendRequest(tLMethod2, new eg7(v4bVar, h, this.b, (byte) 16));
                 return;
             default:
-                xhb xhbVar = (xhb) obj2;
+                sjb sjbVar = (sjb) obj2;
                 ArrayList arrayList = (ArrayList) obj;
-                xhbVar.d.put(Long.valueOf(j), arrayList);
+                sjbVar.d.put(Long.valueOf(j), arrayList);
                 int size = arrayList.size();
                 while (i2 < size) {
                     Object obj3 = arrayList.get(i2);
                     i2++;
-                    xhbVar.b.k(((Long) obj3).longValue(), Boolean.TRUE);
+                    sjbVar.b.k(((Long) obj3).longValue(), Boolean.TRUE);
                 }
-                xhbVar.j(true);
-                xhbVar.f(true);
-                xhbVar.g(true);
+                sjbVar.j(true);
+                sjbVar.f(true);
+                sjbVar.g(true);
                 zeVar.dismiss();
-                xhbVar.y.P = true;
+                sjbVar.y.P = true;
                 return;
         }
     }

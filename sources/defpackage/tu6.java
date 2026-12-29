@@ -1,37 +1,32 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class tu6 implements Runnable {
+import android.content.Context;
+public final class tu6 implements xu6 {
     public final byte a;
-    public final uu6 b;
+    public final Context b;
+    public final et4 c;
 
-    public tu6(uu6 uu6Var, byte b) {
+    public tu6(Context context, et4 et4Var, byte b) {
         this.a = b;
-        this.b = uu6Var;
+        this.b = context;
+        this.c = et4Var;
     }
 
     @Override
-    public final void run() {
+    public final int a(Object obj) {
         byte b = this.a;
-        uu6 uu6Var = this.b;
+        et4 et4Var = this.c;
+        Context context = this.b;
+        pu6 pu6Var = (pu6) obj;
         switch (b) {
             case 0:
-                uu6Var.d();
-                nm.h3(new tu6(uu6Var, (byte) 1));
-                return;
-            default:
-                uu6Var.X = false;
-                uu6Var.Y = false;
-                uu6Var.Z = null;
-                ArrayList arrayList = uu6Var.a0;
-                uu6Var.a0 = null;
-                if (arrayList != null) {
-                    for (int i = 0; i < arrayList.size(); i++) {
-                        ((Runnable) arrayList.get(i)).run();
-                    }
-                    return;
+                String str = pu6Var.b;
+                if ((!str.equals(et4Var.t) && !str.equals(yu6.c(et4Var))) || !pu6Var.c(context, et4Var, false) || !pu6Var.d(et4Var)) {
+                    return 0;
                 }
-                return;
+                return 1;
+            default:
+                return pu6Var.e(context, et4Var) ? 1 : 0;
         }
     }
 }

@@ -11,62 +11,62 @@ import android.os.Build;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import java.util.HashSet;
-public final class bw1 extends FrameLayout implements kc4, tie {
+public final class bw1 extends FrameLayout implements lc4, rle {
     public final fo0 a;
     public final fo0 b;
     public ImageView c;
     public ImageView d;
-    public xj2 e;
-    public wie f;
+    public yj2 e;
+    public ule f;
     public float h;
     public int n;
     public in0 r;
 
     public bw1(Context context) {
         super(context);
-        h63 h63Var = h63.h;
-        this.a = new fo0(0, this, h63Var, 320L, false);
-        this.b = new fo0(1, this, h63Var, 320L, true);
+        i63 i63Var = i63.h;
+        this.a = new fo0(0, this, i63Var, 320L, false);
+        this.b = new fo0(1, this, i63Var, 320L, true);
         this.h = 1.0f;
     }
 
-    public static bw1 c(kn0 kn0Var, sr1 sr1Var, wie wieVar, Context context) {
-        int i = aje.Fl;
-        int u0 = aje.u0(i, wieVar);
+    public static bw1 c(kn0 kn0Var, ur1 ur1Var, ule uleVar, Context context) {
+        int i = yle.Fl;
+        int u0 = yle.u0(i, uleVar);
         bw1 bw1Var = new bw1(context);
-        bw1Var.f = wieVar;
-        bw1Var.setBlurredBackgroundDrawable(kn0Var.c(bw1Var, sr1Var, false));
+        bw1Var.f = uleVar;
+        bw1Var.setBlurredBackgroundDrawable(kn0Var.c(bw1Var, ur1Var, false));
         bw1Var.setIconColor(u0);
         int M = nm.M(22.0f);
-        int q1 = aje.q1(0.15f, u0);
+        int q1 = yle.q1(0.15f, u0);
         int M2 = nm.M(6.0f);
-        wu9 U = aje.U(M, q1, M2, M2, M2, M2);
-        yje K = cke.K(0.15f, i);
+        qw9 U = yle.U(M, q1, M2, M2, M2, M2);
+        wme K = ane.K(0.15f, i);
         bw1Var.setBackground(U);
-        cke.j(bw1Var, U, null, K, wieVar);
+        ane.j(bw1Var, U, null, K, uleVar);
         return bw1Var;
     }
 
-    public static bw1 d(Context context, kn0 kn0Var, an0 an0Var, wie wieVar, int i, int i2) {
-        int i3 = aje.Fl;
-        int u0 = aje.u0(i3, wieVar);
+    public static bw1 d(Context context, kn0 kn0Var, an0 an0Var, ule uleVar, int i, int i2) {
+        int i3 = yle.Fl;
+        int u0 = yle.u0(i3, uleVar);
         bw1 bw1Var = new bw1(context);
-        bw1Var.f = wieVar;
+        bw1Var.f = uleVar;
         bw1Var.setBlurredBackgroundDrawable(kn0Var.c(bw1Var, an0Var, false));
         bw1Var.f(i, i2);
         bw1Var.setIconColor(u0);
         int M = nm.M(22.0f);
-        int q1 = aje.q1(0.15f, u0);
+        int q1 = yle.q1(0.15f, u0);
         int M2 = nm.M(6.0f);
-        wu9 U = aje.U(M, q1, M2, M2, M2, M2);
-        yje K = cke.K(0.15f, i3);
+        qw9 U = yle.U(M, q1, M2, M2, M2, M2);
+        wme K = ane.K(0.15f, i3);
         bw1Var.setBackground(U);
-        cke.j(bw1Var, U, null, K, wieVar);
+        ane.j(bw1Var, U, null, K, uleVar);
         return bw1Var;
     }
 
     @Override
-    public final void G(int i, float f, float f2, lc4 lc4Var) {
+    public final void G(int i, float f, float f2, mc4 mc4Var) {
         if (i == 0) {
             a();
             b();
@@ -141,7 +141,7 @@ public final class bw1 extends FrameLayout implements kc4, tie {
             ImageView imageView = new ImageView(getContext());
             this.c = imageView;
             imageView.setScaleType(ImageView.ScaleType.CENTER);
-            addView(this.c, nqh.e(i2, i2, 17));
+            addView(this.c, euh.e(i2, i2, 17));
             a();
         }
         this.c.setImageResource(i);
@@ -198,18 +198,18 @@ public final class bw1 extends FrameLayout implements kc4, tie {
             in0Var.updateColors();
             invalidate();
         }
-        int u0 = aje.u0(aje.Fl, this.f);
+        int u0 = yle.u0(yle.Fl, this.f);
         if (this.c != null && u0 != this.n) {
             setIconColor(u0);
         }
         int M = nm.M(22.0f);
-        int q1 = aje.q1(0.15f, u0);
+        int q1 = yle.q1(0.15f, u0);
         if (getBackground() instanceof RippleDrawable) {
-            aje.G1(getBackground(), q1, true);
+            yle.G1(getBackground(), q1, true);
             return;
         }
         int M2 = nm.M(6.0f);
-        setBackground(aje.U(M, q1, M2, M2, M2, M2));
+        setBackground(yle.U(M, q1, M2, M2, M2, M2));
     }
 
     @Override
@@ -217,6 +217,6 @@ public final class bw1 extends FrameLayout implements kc4, tie {
     }
 
     @Override
-    public final void a0(float f, int i) {
+    public final void V(float f, int i) {
     }
 }

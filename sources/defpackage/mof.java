@@ -1,56 +1,103 @@
 package defpackage;
+public final class mof implements Runnable {
+    public final byte a;
+    public final sof b;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.widget.FrameLayout;
-public final class mof extends so2 {
-    public final oof P;
-
-    public mof(oof oofVar) {
-        super(2131232858, 0);
-        this.P = oofVar;
+    public mof(sof sofVar, byte b) {
+        this.a = b;
+        this.b = sofVar;
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        oof oofVar = this.P;
-        FrameLayout.LayoutParams layoutParams = oofVar.U;
-        if (!oofVar.n0) {
-            this.x = 1.0f;
-            if (oofVar.a) {
-                float max = Math.max(0.0f, Math.min(1.0f, oofVar.b0));
-                int i6 = (max > 0.0f ? 1 : (max == 0.0f ? 0 : -1));
-                if (i6 == 0) {
-                    float intrinsicWidth = this.c.getIntrinsicWidth() * oofVar.b;
-                    float f2 = oofVar.b;
-                    float intrinsicHeight = this.c.getIntrinsicHeight() * f2;
-                    float f3 = (f2 * f) + layoutParams.leftMargin;
-                    float height = ((oofVar.R.getHeight() / 2.0f) - (intrinsicHeight / 2.0f)) + layoutParams.topMargin;
-                    oofVar.f.set(f3, height, intrinsicWidth + f3, intrinsicHeight + height);
-                }
-                if (max < 1.0f) {
-                    if (oofVar.m0 == null) {
-                        oofVar.m0 = new xof(this.c.getIntrinsicWidth(), this.c.getIntrinsicHeight());
-                        oofVar.n();
+    public final void run() {
+        boolean z;
+        String str;
+        byte b = this.a;
+        boolean z2 = true;
+        sof sofVar = this.b;
+        switch (b) {
+            case 0:
+                if (sofVar.c == 3) {
+                    if (!sofVar.b.c()) {
+                        sofVar.f("draft gone", true);
+                        return;
+                    } else {
+                        nm.i3(this, 300L);
+                        return;
                     }
-                    Drawable drawable = this.c;
-                    oofVar.m0.setBounds(drawable.getBounds());
-                    xof xofVar = oofVar.m0;
-                    xofVar.i = oofVar.k0.c;
-                    this.c = xofVar;
-                    this.d = false;
-                    this.x = 1.0f - max;
-                    super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
-                    this.c = drawable;
-                    this.d = true;
                 }
-                this.x = max;
-                if (i6 == 0) {
+                return;
+            case 1:
+                float[] fArr = sofVar.c0;
+                if (sofVar.c == 4) {
+                    if (sofVar.b.b(fArr)) {
+                        float f = fArr[0];
+                        float f2 = fArr[1];
+                        if (fArr[2] > 0.5f) {
+                            z = true;
+                        } else {
+                            z = false;
+                        }
+                        if (Math.abs(f - sofVar.W) > 5.0E-4f || Math.abs(f2 - sofVar.X) > 5.0E-4f || z != sofVar.a0) {
+                            if (z && !sofVar.a0) {
+                                sofVar.Y = sofVar.W;
+                                sofVar.Z = sofVar.X;
+                            }
+                            if (z != sofVar.a0) {
+                                StringBuilder sb = new StringBuilder("VoiceLive: field: trim ");
+                                if (z) {
+                                    str = "drag";
+                                } else {
+                                    str = "release";
+                                }
+                                sb.append(str);
+                                sb.append(" l=");
+                                sb.append(f);
+                                sb.append(" r=");
+                                sb.append(f2);
+                                sb.append(" total=");
+                                sb.append(sofVar.V);
+                                sb.append(" frozen=");
+                                if (sofVar.m0 == null) {
+                                    z2 = false;
+                                }
+                                sb.append(z2);
+                                ug4.b(sb.toString());
+                            }
+                            sofVar.W = f;
+                            sofVar.X = f2;
+                            sofVar.a0 = z;
+                            sofVar.p();
+                            if (!z) {
+                                int i = 0;
+                                for (boolean z3 : sofVar.d(sofVar.a(), sofVar.W, sofVar.X)) {
+                                    if (z3) {
+                                        i++;
+                                    }
+                                }
+                                StringBuilder m = mob.m(i, "VoiceLive: field: trim applied, ", " of ");
+                                m.append(sofVar.a().size());
+                                m.append(" words cut, text ");
+                                m.append(sofVar.n.length());
+                                m.append(" chars");
+                                ug4.b(m.toString());
+                            }
+                        }
+                    }
+                    nm.i3(this, 50L);
                     return;
                 }
-            }
-            super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
+                return;
+            default:
+                if (sofVar.c != 0) {
+                    sofVar.t();
+                    if (sofVar.c != 0) {
+                        nm.i3(this, 250L);
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
     }
 }

@@ -1,23 +1,19 @@
 package defpackage;
-public final class q93 extends vy2 {
-    public Object a;
+public final class q93 extends xy2 {
+    public zzf a;
     public Object b;
-    public Object c;
-    public ug9 d;
-    public oa3 e;
-    public Object f;
-    public final r93 h;
-    public int n;
+    public final zzf c;
+    public int d;
 
-    public q93(r93 r93Var, vy2 vy2Var) {
-        super(vy2Var);
-        this.h = r93Var;
+    public q93(zzf zzfVar, xy2 xy2Var) {
+        super(xy2Var);
+        this.c = zzfVar;
     }
 
     @Override
     public final Object invokeSuspend(Object obj) {
-        this.f = obj;
-        this.n |= Integer.MIN_VALUE;
-        return this.h.a(null, this);
+        this.b = obj;
+        this.d |= Integer.MIN_VALUE;
+        return this.c.f(this);
     }
 }

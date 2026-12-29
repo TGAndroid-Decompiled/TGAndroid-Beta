@@ -1,17 +1,61 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import org.telegram.tgnet.TLRPC;
-public final class w19 {
-    public static final int[][] c = {new int[]{0, 64}, new int[]{66, 32}, new int[]{100, 16}};
-    public final cn a;
-    public Bitmap b;
+import android.content.Context;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ProfileActivity;
+public final class w19 extends View {
+    public int a;
+    public int b;
+    public final z19 c;
 
-    public w19(int i, TLRPC.Document document) {
-        this.a = cn.l(i, 13, document);
+    public w19(z19 z19Var, Context context) {
+        super(context);
+        this.c = z19Var;
+        this.a = 0;
+        this.b = 0;
     }
 
-    public final android.graphics.Bitmap a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.w19.a():android.graphics.Bitmap");
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int measuredHeight;
+        int i3 = this.b;
+        ProfileActivity profileActivity = this.c.e;
+        int i4 = 0;
+        if (i3 != profileActivity.a.getMeasuredHeight()) {
+            this.a = 0;
+        }
+        this.b = profileActivity.a.getMeasuredHeight();
+        int childCount = profileActivity.a.getChildCount();
+        if (childCount == profileActivity.d.e.R2) {
+            int i5 = 0;
+            for (int i6 = 0; i6 < childCount; i6++) {
+                View childAt = profileActivity.a.getChildAt(i6);
+                profileActivity.a.getClass();
+                int U = RecyclerView.U(childAt);
+                if (U >= 0 && U != profileActivity.G3) {
+                    i5 += profileActivity.a.getChildAt(i6).getMeasuredHeight();
+                }
+            }
+            View view = profileActivity.fragmentView;
+            if (view == null) {
+                measuredHeight = 0;
+            } else {
+                measuredHeight = view.getMeasuredHeight();
+            }
+            int currentActionBarHeight = ((measuredHeight - a.getCurrentActionBarHeight()) - nm.m) - i5;
+            if (currentActionBarHeight > profileActivity.r2()) {
+                currentActionBarHeight = 0;
+            }
+            if (currentActionBarHeight > 0) {
+                i4 = currentActionBarHeight;
+            }
+            int measuredWidth = profileActivity.a.getMeasuredWidth();
+            this.a = i4;
+            setMeasuredDimension(measuredWidth, i4);
+            return;
+        }
+        setMeasuredDimension(profileActivity.a.getMeasuredWidth(), this.a);
     }
 }

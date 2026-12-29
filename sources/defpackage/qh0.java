@@ -3,21 +3,21 @@ package defpackage;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Map;
-public abstract class qh0 implements h93 {
-    private n93 dataSpec;
+public abstract class qh0 implements i93 {
+    private o93 dataSpec;
     private final boolean isNetwork;
     private int listenerCount;
-    private final ArrayList<yxe> listeners = new ArrayList<>(1);
+    private final ArrayList<b1f> listeners = new ArrayList<>(1);
 
     public qh0(boolean z) {
         this.isNetwork = z;
     }
 
     @Override
-    public final void addTransferListener(yxe yxeVar) {
-        yxeVar.getClass();
-        if (!this.listeners.contains(yxeVar)) {
-            this.listeners.add(yxeVar);
+    public final void addTransferListener(b1f b1fVar) {
+        b1fVar.getClass();
+        if (!this.listeners.contains(b1fVar)) {
+            this.listeners.add(b1fVar);
             this.listenerCount++;
         }
     }
@@ -32,24 +32,24 @@ public abstract class qh0 implements h93 {
     }
 
     public final void transferEnded() {
-        n93 n93Var = this.dataSpec;
-        String str = t7f.a;
+        o93 o93Var = this.dataSpec;
+        String str = lbf.a;
         for (int i = 0; i < this.listenerCount; i++) {
-            ((tc3) this.listeners.get(i)).g(n93Var, this.isNetwork);
+            ((uc3) this.listeners.get(i)).g(o93Var, this.isNetwork);
         }
         this.dataSpec = null;
     }
 
-    public final void transferInitializing(n93 n93Var) {
+    public final void transferInitializing(o93 o93Var) {
         for (int i = 0; i < this.listenerCount; i++) {
             this.listeners.get(i).getClass();
         }
     }
 
-    public final void transferStarted(n93 n93Var) {
-        this.dataSpec = n93Var;
+    public final void transferStarted(o93 o93Var) {
+        this.dataSpec = o93Var;
         for (int i = 0; i < this.listenerCount; i++) {
-            ((tc3) this.listeners.get(i)).h(n93Var, this.isNetwork);
+            ((uc3) this.listeners.get(i)).h(o93Var, this.isNetwork);
         }
     }
 }

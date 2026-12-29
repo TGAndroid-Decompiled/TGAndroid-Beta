@@ -2,25 +2,20 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class idc extends ibc {
-    public int count;
-    public long stars;
-
+public final class idc extends gdc {
     @Override
     public final String getName() {
-        return "messageActionPaidMessagesRefunded";
+        return "langPackStringDeleted";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.count = inputSerializedData.readInt32(z);
-        this.stars = inputSerializedData.readInt64(z);
+        this.key = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1407246387);
-        outputSerializedData.writeInt32(this.count);
-        outputSerializedData.writeInt64(this.stars);
+        outputSerializedData.writeInt32(695856818);
+        outputSerializedData.writeString(this.key);
     }
 }

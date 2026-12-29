@@ -1,48 +1,42 @@
 package defpackage;
 
-import android.text.TextPaint;
-public final class e3f extends h3f {
-    public static boolean h = true;
-    public final int e;
-    public final she f;
+import java.util.ArrayList;
+public final class e3f implements Runnable {
+    public final byte a;
+    public final x3f b;
+    public final long c;
 
-    public e3f(String str, int i, she sheVar) {
-        super(str, (she) null);
-        this.e = i;
-        this.f = sheVar;
+    public e3f(x3f x3fVar, long j, byte b) {
+        this.a = b;
+        this.b = x3fVar;
+        this.c = j;
     }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        int i;
-        int i2;
-        super.updateDrawState(textPaint);
-        int i3 = this.e;
-        if (i3 == 2) {
-            textPaint.setColor(-1);
-        } else {
-            boolean z = h;
-            if (i3 == 1) {
-                if (z) {
-                    i2 = aje.Sc;
-                } else {
-                    i2 = aje.Qc;
+    public final void run() {
+        byte b = this.a;
+        long j = this.c;
+        x3f x3fVar = this.b;
+        switch (b) {
+            case 0:
+                ex7.f(x3fVar.currentAccount).k(133, Long.valueOf(j));
+                return;
+            default:
+                ArrayList arrayList = (ArrayList) x3fVar.n.X.f(j);
+                if (arrayList != null) {
+                    ArrayList arrayList2 = new ArrayList();
+                    for (int i = 0; i < arrayList.size(); i++) {
+                        dc7 dc7Var = (dc7) arrayList.get(i);
+                        if (dc7Var != null && dc7Var.k != null) {
+                            arrayList2.add(x3fVar.getMessagesStorage().g0(dc7Var.j1(), dc7.E0(dc7Var.k)));
+                        } else {
+                            arrayList2.add(null);
+                        }
+                    }
+                    nm.h3(new qz6(x3fVar, arrayList2, arrayList, (byte) 6));
+                    return;
                 }
-                textPaint.setColor(aje.v0(null, i2, false));
-            } else {
-                if (z) {
-                    i = aje.Rc;
-                } else {
-                    i = aje.Pc;
-                }
-                textPaint.setColor(aje.v0(null, i, false));
-            }
-        }
-        she sheVar = this.f;
-        if (sheVar != null) {
-            sheVar.a(textPaint);
-        } else {
-            textPaint.setUnderlineText(false);
+                return;
         }
     }
 }

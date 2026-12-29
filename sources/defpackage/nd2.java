@@ -1,33 +1,68 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.PointF;
-import android.graphics.RectF;
 import android.text.StaticLayout;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 public final class nd2 {
-    public int g;
-    public StaticLayout h;
-    public final RectF a = new RectF();
-    public final RectF b = new RectF();
-    public final RectF c = new RectF();
-    public final RectF d = new RectF();
-    public final RectF e = new RectF();
-    public final RectF f = new RectF();
-    public final PointF i = new PointF(Float.NaN, Float.NaN);
-    public final Matrix j = new Matrix();
-    public final float[] k = new float[2];
+    public StaticLayout A;
+    public jn B;
+    public int C;
+    public int D;
+    public final pd2 E;
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public float e;
+    public int f;
+    public float g;
+    public float h;
+    public boolean i;
+    public int j;
+    public boolean k;
+    public boolean l;
+    public float m;
+    public float n;
+    public boolean o;
+    public StaticLayout p;
+    public mie q;
+    public jn r;
+    public TLRPC.PollAnswer s;
+    public gvc t;
+    public boolean u;
+    public int v;
+    public qw9 w;
+    public or8 x;
+    public sd0 y;
+    public ImageReceiver z;
 
-    public final void a(Canvas canvas) {
-        PointF pointF = this.i;
-        if (Float.isNaN(pointF.x)) {
-            Matrix matrix = this.j;
-            canvas.getMatrix(matrix);
-            float[] fArr = this.k;
-            fArr[1] = 0.0f;
-            fArr[0] = 0.0f;
-            matrix.mapPoints(fArr);
-            pointF.set(fArr[0], fArr[1]);
+    public nd2(pd2 pd2Var) {
+        this.E = pd2Var;
+    }
+
+    public final void a() {
+        ImageReceiver imageReceiver = this.z;
+        if (imageReceiver != null) {
+            imageReceiver.H();
+        }
+        or8 or8Var = this.x;
+        if (or8Var != null) {
+            or8Var.b.a();
+            or8Var.c.H();
+            or8Var.I.d();
+        }
+    }
+
+    public final void b() {
+        ImageReceiver imageReceiver = this.z;
+        if (imageReceiver != null) {
+            imageReceiver.J();
+        }
+        or8 or8Var = this.x;
+        if (or8Var != null) {
+            or8Var.b.b();
+            or8Var.c.J();
+            or8Var.I.e();
         }
     }
 }

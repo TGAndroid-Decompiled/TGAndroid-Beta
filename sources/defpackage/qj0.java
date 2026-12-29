@@ -25,11 +25,11 @@ public final class qj0 extends View {
         Paint paint = this.c;
         for (int i2 = 0; i2 < this.d; i2++) {
             if (i2 < this.e) {
-                i = aje.g5;
+                i = yle.g5;
             } else {
-                i = aje.n5;
+                i = yle.n5;
             }
-            paint.setColor(aje.v0(null, i, false));
+            paint.setColor(yle.v0(null, i, false));
             if (i2 < this.e) {
                 bitmap = this.a;
             } else {
@@ -42,7 +42,7 @@ public final class qj0 extends View {
     @Override
     public final void onMeasure(int i, int i2) {
         byte b = this.d;
-        setMeasuredDimension(g59.x(16.0f, b - 1, nm.M(32.0f) * b), nm.M(32.0f));
+        setMeasuredDimension(y69.x(16.0f, b - 1, nm.M(32.0f) * b), nm.M(32.0f));
     }
 
     @Override
@@ -63,11 +63,11 @@ public final class qj0 extends View {
                     view.setEnabled(z);
                     TextView textView = (TextView) view;
                     if (i < 4) {
-                        i2 = 2131747819;
+                        i2 = 2131747786;
                     } else {
-                        i2 = 2131745196;
+                        i2 = 2131745163;
                     }
-                    textView.setText(ki6.M0(i2, null).toUpperCase());
+                    textView.setText(fj6.M0(i2, null).toUpperCase());
                 }
                 invalidate();
                 return true;

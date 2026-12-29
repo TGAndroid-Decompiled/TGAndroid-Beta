@@ -1,117 +1,57 @@
 package defpackage;
 
-import java.math.RoundingMode;
-import java.util.ArrayList;
-public abstract class q7a extends v7a {
-    public final long d;
-    public final long e;
-    public final ArrayList f;
-    public final long g;
-    public final long h;
-    public final long i;
+import android.app.Activity;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class q7a implements Runnable {
+    public final byte a;
+    public final t7a b;
+    public final Activity c;
+    public final ze d;
 
-    public q7a(cb9 cb9Var, long j, long j2, long j3, long j4, ArrayList arrayList, long j5, long j6, long j7) {
-        super(cb9Var, j, j2);
-        this.d = j3;
-        this.e = j4;
-        this.f = arrayList;
-        this.i = j5;
-        this.g = j6;
-        this.h = j7;
+    public q7a(t7a t7aVar, Activity activity, ze zeVar, byte b) {
+        this.a = b;
+        this.b = t7aVar;
+        this.c = activity;
+        this.d = zeVar;
     }
 
-    public final long c(long j, long j2) {
-        long e = e(j);
-        if (e != -1) {
-            return e;
-        }
-        return (int) (g((j2 - this.h) + this.i, j) - d(j, j2));
-    }
-
-    public final long d(long j, long j2) {
-        int i = (e(j) > (-1L) ? 1 : (e(j) == (-1L) ? 0 : -1));
-        long j3 = this.d;
-        if (i == 0) {
-            long j4 = this.g;
-            if (j4 != -9223372036854775807L) {
-                return Math.max(j3, g((j2 - this.h) - j4, j));
-            }
-        }
-        return j3;
-    }
-
-    public abstract long e(long j);
-
-    public final long f(long j, long j2) {
-        long j3 = this.b;
-        long j4 = this.d;
-        ArrayList arrayList = this.f;
-        if (arrayList != null) {
-            return (((t7a) arrayList.get((int) (j - j4))).b * 1000000) / j3;
-        }
-        long e = e(j2);
-        if (e != -1 && j == (j4 + e) - 1) {
-            return j2 - h(j);
-        }
-        return (this.e * 1000000) / j3;
-    }
-
-    public final long g(long j, long j2) {
-        long e = e(j2);
-        int i = (e > 0L ? 1 : (e == 0L ? 0 : -1));
-        long j3 = this.d;
-        if (i != 0) {
-            if (this.f == null) {
-                long j4 = (j / ((this.e * 1000000) / this.b)) + j3;
-                if (j4 >= j3) {
-                    if (e == -1) {
-                        return j4;
-                    }
-                    return Math.min(j4, (j3 + e) - 1);
-                }
-            } else {
-                long j5 = (e + j3) - 1;
-                long j6 = j3;
-                while (j6 <= j5) {
-                    long j7 = ((j5 - j6) / 2) + j6;
-                    int i2 = (h(j7) > j ? 1 : (h(j7) == j ? 0 : -1));
-                    if (i2 < 0) {
-                        j6 = j7 + 1;
-                    } else if (i2 > 0) {
-                        j5 = j7 - 1;
-                    } else {
-                        return j7;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        ze zeVar = this.d;
+        Activity activity = this.c;
+        t7a t7aVar = this.b;
+        switch (b) {
+            case 0:
+                t7aVar.n = false;
+                if (!activity.isFinishing()) {
+                    try {
+                        zeVar.dismiss();
+                        return;
+                    } catch (Exception e) {
+                        ug4.g(e, true);
+                        return;
                     }
                 }
-                if (j6 == j3) {
-                    return j6;
+                return;
+            default:
+                if (!activity.isFinishing()) {
+                    t7aVar.n = false;
+                    try {
+                        zeVar.dismiss();
+                    } catch (Exception e2) {
+                        ug4.g(e2, true);
+                    }
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
+                    String M0 = fj6.M0(2131689472, null);
+                    ze zeVar2 = alertDialog$Builder.a;
+                    zeVar2.V = M0;
+                    zeVar2.X = fj6.M0(2131751673, null);
+                    alertDialog$Builder.j(fj6.M0(2131747363, null), null);
+                    alertDialog$Builder.o().setCanceledOnTouchOutside(true);
+                    return;
                 }
-                return j5;
-            }
+                return;
         }
-        return j3;
-    }
-
-    public final long h(long j) {
-        long j2;
-        ArrayList arrayList = this.f;
-        long j3 = j - this.d;
-        if (arrayList != null) {
-            j2 = ((t7a) arrayList.get((int) j3)).a - this.c;
-        } else {
-            j2 = j3 * this.e;
-        }
-        long j4 = j2;
-        String str = t7f.a;
-        return t7f.g0(j4, 1000000L, this.b, RoundingMode.DOWN);
-    }
-
-    public abstract cb9 i(zj9 zj9Var, long j);
-
-    public boolean j() {
-        if (this.f != null) {
-            return true;
-        }
-        return false;
     }
 }

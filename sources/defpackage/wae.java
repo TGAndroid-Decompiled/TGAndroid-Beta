@@ -4,32 +4,28 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 public final class wae extends TLMethod {
-    public boolean add_to_recent;
-    private int flags;
-    public p5c peer;
-    public TLRPC.Reaction reaction;
-    public int story_id;
+    public y6c call;
+    public int limit;
+    public int offset;
+    public int sub_chain_id;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
+        return y1d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "stories.sendReaction";
+        return "phone.getGroupCallChainBlocks";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2144810674);
-        int flag = TLObject.setFlag(this.flags, 1, this.add_to_recent);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.story_id);
-        this.reaction.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-291534682);
+        this.call.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.sub_chain_id);
+        outputSerializedData.writeInt32(this.offset);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

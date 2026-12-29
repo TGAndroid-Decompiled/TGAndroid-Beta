@@ -2,27 +2,27 @@ package defpackage;
 
 import android.graphics.Color;
 public final class qn0 extends nn0 {
-    public final wie s;
+    public final ule s;
 
-    public qn0(wie wieVar, wie wieVar2) {
-        super(wieVar);
-        this.s = wieVar2;
+    public qn0(ule uleVar, ule uleVar2) {
+        super(uleVar);
+        this.s = uleVar2;
     }
 
     @Override
     public final int D0() {
-        wie wieVar = this.s;
-        if (aje.h1(wieVar)) {
-            return aje.u0(aje.qa, wieVar);
+        ule uleVar = this.s;
+        if (yle.h1(uleVar)) {
+            return yle.u0(yle.qa, uleVar);
         }
         return 0;
     }
 
     @Override
-    public final int M1() {
-        wie wieVar = this.s;
-        if (aje.h1(wieVar)) {
-            return aje.u0(aje.ra, wieVar);
+    public final int N1() {
+        ule uleVar = this.s;
+        if (yle.h1(uleVar)) {
+            return yle.u0(yle.ra, uleVar);
         }
         return a(this.b);
     }
@@ -30,8 +30,8 @@ public final class qn0 extends nn0 {
     @Override
     public final int O0() {
         int a = a(this.d);
-        wie wieVar = this.s;
-        if (aje.h1(wieVar) && Color.alpha(aje.u0(aje.qa, wieVar)) != 0) {
+        ule uleVar = this.s;
+        if (yle.h1(uleVar) && Color.alpha(yle.u0(yle.qa, uleVar)) != 0) {
             return 0;
         }
         return a;
@@ -39,7 +39,7 @@ public final class qn0 extends nn0 {
 
     @Override
     public final float b() {
-        if (aje.h1(this.s)) {
+        if (yle.h1(this.s)) {
             return nm.O(1.0f);
         }
         return this.r;
@@ -47,17 +47,17 @@ public final class qn0 extends nn0 {
 
     @Override
     public final float c() {
-        if (aje.h1(this.s)) {
+        if (yle.h1(this.s)) {
             return nm.O(2.25f);
         }
         return this.n;
     }
 
     @Override
-    public final int l0() {
+    public final int k0() {
         int a = a(this.c);
-        wie wieVar = this.s;
-        if (aje.h1(wieVar) && Color.alpha(aje.u0(aje.qa, wieVar)) != 0) {
+        ule uleVar = this.s;
+        if (yle.h1(uleVar) && Color.alpha(yle.u0(yle.qa, uleVar)) != 0) {
             return 0;
         }
         return a;
@@ -70,9 +70,9 @@ public final class qn0 extends nn0 {
 
     @Override
     public final int v1() {
-        wie wieVar = this.s;
-        if (aje.h1(wieVar)) {
-            return aje.u0(aje.sa, wieVar);
+        ule uleVar = this.s;
+        if (yle.h1(uleVar)) {
+            return yle.u0(yle.sa, uleVar);
         }
         return 0;
     }

@@ -1,18 +1,19 @@
 package defpackage;
-public abstract class qf9 {
-    public abstract void a();
 
-    public void c(int i, int i2, Object obj) {
-        b(i, i2);
+import android.content.Context;
+import android.view.View;
+public final class qf9 extends u6f {
+    public static final int b = 0;
+
+    static {
+        u6f.h(new u6f());
     }
 
-    public abstract void d(int i, int i2);
-
-    public abstract void f(int i, int i2);
-
-    public void b(int i, int i2) {
-    }
-
-    public void e(int i, int i2) {
+    @Override
+    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
+        lp4 lp4Var = new lp4(context, null);
+        lp4Var.setViewType(16);
+        lp4Var.setMinimumHeight(nm.M(48.0f));
+        return lp4Var;
     }
 }

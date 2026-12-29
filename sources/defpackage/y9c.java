@@ -1,36 +1,23 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-public abstract class y9c extends TLObject {
-    public static y9c a(InputSerializedData inputSerializedData, int i, boolean z) {
-        dac dacVar;
-        switch (i) {
-            case -1715350371:
-                dacVar = new dac();
-                break;
-            case -1222740358:
-                dacVar = new TLObject();
-                break;
-            case -952869270:
-                dacVar = new TLObject();
-                break;
-            case -146520221:
-                ?? tLObject = new TLObject();
-                tLObject.value = new ArrayList<>();
-                dacVar = tLObject;
-                break;
-            case 736157604:
-                dacVar = new TLObject();
-                break;
-            case 1064139624:
-                dacVar = new TLObject();
-                break;
-            default:
-                dacVar = null;
-                break;
-        }
-        return (y9c) TLObject.TLdeserialize("JSONValue", dacVar, inputSerializedData, i, z);
+import org.telegram.tgnet.OutputSerializedData;
+public final class y9c extends w9c {
+    public String slug;
+
+    @Override
+    public final String getName() {
+        return "inputSavedStarGiftSlug";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.slug = inputSerializedData.readString(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(545636920);
+        outputSerializedData.writeString(this.slug);
     }
 }

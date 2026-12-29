@@ -1,17 +1,5 @@
 package defpackage;
-public final class lhg implements mz7 {
-    public static final lhg a = new Object();
-
-    static {
-        fhg.l(emb.q(rag.class, emb.s(emb.q(rag.class, emb.s(emb.q(rag.class, new k9g(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+public final class lhg {
+    public final Object a = new Object();
+    public long b = Long.MIN_VALUE;
 }

@@ -1,33 +1,27 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.nio.channels.WritableByteChannel;
-public final class z0a extends a2 {
-    public z0a() {
-        super("stsd");
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
+public final class z0a extends in0 {
+    public final RectF m0;
+
+    public z0a(a1a a1aVar) {
+        super(a1aVar, a1aVar, a1aVar);
+        this.m0 = new RectF();
     }
 
     @Override
-    public final void getBox(WritableByteChannel writableByteChannel) {
-        writableByteChannel.write(e());
-        ByteBuffer allocate = ByteBuffer.allocate(8);
-        mph.f(0, allocate);
-        mph.e(0, allocate);
-        allocate.putInt(this.b.size());
-        writableByteChannel.write((ByteBuffer) allocate.rewind());
-        d(writableByteChannel);
-    }
-
-    @Override
-    public final long getSize() {
-        int i;
-        long b = b();
-        long j = 8 + b;
-        if (b + 16 >= 4294967296L) {
-            i = 16;
-        } else {
-            i = 8;
+    public final void draw(Canvas canvas) {
+        super.draw(canvas);
+        Rect rect = this.V.m;
+        if (!rect.isEmpty() && this.c != 0) {
+            RectF rectF = this.m0;
+            rectF.set(rect);
+            canvas.save();
+            canvas.clipPath(m());
+            p99.c(canvas, rectF, 0.0f, this.c / 255.0f);
+            canvas.restore();
         }
-        return j + i;
     }
 }

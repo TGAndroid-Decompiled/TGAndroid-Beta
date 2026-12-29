@@ -1,47 +1,47 @@
 package defpackage;
 
-import android.content.Context;
+import android.app.Activity;
 import android.graphics.Canvas;
-import android.view.accessibility.AccessibilityNodeInfo;
-import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
-public final class e3a extends mn {
-    public final sn d;
-    public final int e;
-    public final ScrollSlidingTextTabStrip f;
+import org.telegram.ui.SaveToGallerySettingsActivity;
+public final class e3a extends vo {
+    public boolean s;
+    public final sn w;
+    public final SaveToGallerySettingsActivity x;
 
-    public e3a(ScrollSlidingTextTabStrip scrollSlidingTextTabStrip, Context context, int i) {
-        super(context);
-        this.f = scrollSlidingTextTabStrip;
-        this.e = i;
-        this.d = new sn(360L, this, h63.h);
+    public e3a(SaveToGallerySettingsActivity saveToGallerySettingsActivity, Activity activity) {
+        super(activity, true, true, false);
+        this.x = saveToGallerySettingsActivity;
+        this.w = new sn(this);
+        getDrawable().K = true;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float e = this.d.e(this.f.s0);
-        int i = (e > 0.0f ? 1 : (e == 0.0f ? 0 : -1));
-        if (i > 0) {
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (nm.V1(1.0f, 0.5f, e) * 255.0f));
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        if (this.s) {
+            f = 1.0f;
         } else {
-            canvas2 = canvas;
+            f = 0.0f;
         }
-        super.onDraw(canvas2);
-        if (i > 0) {
-            canvas2.restore();
-        }
+        sn snVar = this.w;
+        snVar.f(false, f);
+        int i = yle.s6;
+        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.x;
+        setTextColor(so2.f(snVar.c, saveToGallerySettingsActivity.getThemedColor(i), saveToGallerySettingsActivity.getThemedColor(yle.h6)));
+        super.dispatchDraw(canvas);
     }
 
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        boolean z;
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        if (this.f.r == this.e) {
-            z = true;
-        } else {
-            z = false;
+    public final void e(boolean z, boolean z2) {
+        float f;
+        if (this.s != z) {
+            this.s = z;
+            if (z) {
+                f = 1.0f;
+            } else {
+                f = 0.0f;
+            }
+            this.w.f(z2, f);
+            invalidate();
         }
-        accessibilityNodeInfo.setSelected(z);
     }
 }

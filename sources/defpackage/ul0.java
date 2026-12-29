@@ -1,6 +1,6 @@
 package defpackage;
 public interface ul0 {
-    se6 W(vz6 vz6Var);
+    we6 D0(byte[] bArr);
 
-    se6 p0(byte[] bArr);
+    we6 Z(c17 c17Var);
 }

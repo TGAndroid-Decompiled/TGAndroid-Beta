@@ -1,136 +1,78 @@
 package defpackage;
+public final class qtf implements Runnable {
+    public final byte a;
+    public final auf b;
 
-import android.graphics.Bitmap;
-import org.telegram.messenger.Utilities;
-public final class qtf {
-    public String a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public int f;
-    public w1d g;
-    public float h;
-    public final boolean i;
-    public final boolean j;
-    public s1d k;
-    public Bitmap l;
-
-    public qtf(String str, int i, int i2, int i3, int i4, int i5, float f, boolean z) {
-        int i6;
-        int i7;
-        this.a = str;
-        this.b = i | (-16777216);
-        if (i2 == 0) {
-            i6 = 0;
-        } else {
-            i6 = i2 | (-16777216);
-        }
-        this.c = i6;
-        if (i3 == 0) {
-            i7 = 0;
-        } else {
-            i7 = i3 | (-16777216);
-        }
-        this.d = i7;
-        this.e = i4 != 0 ? i4 | (-16777216) : 0;
-        this.f = i6 == 0 ? 45 : i5;
-        this.h = f;
-        this.i = z;
+    public qtf(auf aufVar, byte b) {
+        this.a = b;
+        this.b = aufVar;
     }
 
-    public final String a() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(String.valueOf(this.b));
-        sb.append(this.c);
-        sb.append(this.d);
-        sb.append(this.e);
-        sb.append(this.f);
-        sb.append(this.h);
-        String str = this.a;
-        if (str == null) {
-            str = "";
-        }
-        sb.append(str);
-        return Utilities.a(sb.toString());
-    }
-
-    public final String b() {
-        String str;
-        String str2;
-        String str3 = null;
-        int i = this.c;
-        if (i != 0) {
-            str = String.format("%02x%02x%02x", Integer.valueOf(((byte) (i >> 16)) & 255), Integer.valueOf(((byte) (i >> 8)) & 255), Byte.valueOf((byte) (i & 255))).toLowerCase();
-        } else {
-            str = null;
-        }
-        int i2 = this.b;
-        String lowerCase = String.format("%02x%02x%02x", Integer.valueOf(((byte) (i2 >> 16)) & 255), Integer.valueOf(((byte) (i2 >> 8)) & 255), Byte.valueOf((byte) (i2 & 255))).toLowerCase();
-        int i3 = this.d;
-        if (i3 != 0) {
-            str2 = String.format("%02x%02x%02x", Integer.valueOf(((byte) (i3 >> 16)) & 255), Integer.valueOf(((byte) (i3 >> 8)) & 255), Byte.valueOf((byte) (i3 & 255))).toLowerCase();
-        } else {
-            str2 = null;
-        }
-        int i4 = this.e;
-        if (i4 != 0) {
-            str3 = String.format("%02x%02x%02x", Integer.valueOf(((byte) (i4 >> 16)) & 255), Integer.valueOf(((byte) (i4 >> 8)) & 255), Byte.valueOf((byte) (i4 & 255))).toLowerCase();
-        }
-        if (str != null) {
-            if (str2 != null) {
-                if (str3 != null) {
-                    StringBuilder sb = new StringBuilder();
-                    sb.append(lowerCase);
-                    sb.append("~");
-                    sb.append(str);
-                    sb.append("~");
-                    sb.append(str2);
-                    lowerCase = h50.k(sb, "~", str3);
-                } else {
-                    lowerCase = lowerCase + "~" + str + "~" + str2;
+    @Override
+    public final void run() {
+        otf j;
+        byte b = this.a;
+        auf aufVar = this.b;
+        switch (b) {
+            case 0:
+                aufVar.w0 = false;
+                aufVar.k0 = null;
+                aufVar.h0();
+                return;
+            case 1:
+                aufVar.R();
+                return;
+            case 2:
+                ztf ztfVar = aufVar.k0;
+                if (ztfVar != null && !aufVar.q0) {
+                    if (aufVar.y0) {
+                        aufVar.r0 = true;
+                        aufVar.l0 = ztfVar;
+                        aufVar.F0 = Float.NaN;
+                        aufVar.I0 = Float.NaN;
+                        aufVar.G0 = 0.0f;
+                        aufVar.P0 = false;
+                        aufVar.H0 = ztfVar.i.b;
+                        ztfVar.q.a(0.0f);
+                        ztf ztfVar2 = aufVar.k0;
+                        ytf ytfVar = ztfVar2.l;
+                        ytfVar.d = 260.0f;
+                        ytfVar.e = 0.58f;
+                        ytfVar.b = 1.0f;
+                        long j2 = aufVar.R0 + 1;
+                        aufVar.R0 = j2;
+                        ztfVar2.I = j2;
+                        tm tmVar = ztfVar2.c;
+                        tmVar.y0 = true;
+                        tmVar.u0(false);
+                        aufVar.performHapticFeedback(0);
+                        aufVar.h0();
+                        return;
+                    } else if (aufVar.t0 && (j = aufVar.j(ztfVar)) != null) {
+                        aufVar.T(j);
+                        return;
+                    } else {
+                        return;
+                    }
                 }
-            } else {
-                String r = rh4.r(lowerCase, "-", str);
-                if (this.g != null) {
-                    StringBuilder l = h50.l(r, "&rotation=");
-                    l.append(nm.u1(this.f, true));
-                    lowerCase = l.toString();
-                } else {
-                    StringBuilder l2 = h50.l(r, "?rotation=");
-                    l2.append(nm.u1(this.f, true));
-                    lowerCase = l2.toString();
+                return;
+            default:
+                if (aufVar.u0 && aufVar.k0 != null) {
+                    aufVar.u0 = false;
+                    aufVar.t0 = true;
+                    aufVar.removeCallbacks(aufVar.F1);
+                    ((srf) aufVar.d.b).Q();
+                    aufVar.getParent().requestDisallowInterceptTouchEvent(true);
+                    aufVar.performHapticFeedback(4);
+                    otf j3 = aufVar.j(aufVar.k0);
+                    if (j3 != null) {
+                        j3.o();
+                        j3.animate().scaleX(0.94f).scaleY(0.94f).setDuration(100L).start();
+                    }
+                    aufVar.h0();
+                    return;
                 }
-            }
+                return;
         }
-        w1d w1dVar = this.g;
-        int i5 = b6f.w0;
-        if (w1dVar != null) {
-            String str4 = "https://" + gj7.w1(i5).S2 + "/bg/" + this.g.slug + "?intensity=" + ((int) (this.h * 100.0f)) + "&bg_color=" + lowerCase;
-            if (this.i) {
-                return str4.concat("&mode=motion");
-            }
-            return str4;
-        }
-        return ss6.q(gj7.w1(i5).S2, "/bg/", lowerCase, new StringBuilder("https://"));
-    }
-
-    public qtf(int i, int i2, int i3, int i4, String str) {
-        this.a = str;
-        this.b = i | (-16777216);
-        this.c = i2 == 0 ? 0 : i2 | (-16777216);
-        this.d = i3 == 0 ? 0 : i3 | (-16777216);
-        this.e = i4 != 0 ? i4 | (-16777216) : 0;
-        this.h = 1.0f;
-        this.j = true;
-    }
-
-    public qtf(int i, int i2, int i3, String str) {
-        this.a = str;
-        this.b = i | (-16777216);
-        int i4 = i2 == 0 ? 0 : i2 | (-16777216);
-        this.c = i4;
-        this.f = i4 == 0 ? 0 : i3;
-        this.h = 1.0f;
     }
 }

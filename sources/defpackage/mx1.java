@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class mx1 implements a8f {
+public final class mx1 implements rbf {
     public final byte a;
     public final ChatActivityEnterView b;
     public final long c;
@@ -23,9 +23,9 @@ public final class mx1 implements a8f {
                 Boolean bool = (Boolean) obj4;
                 float f = ChatActivityEnterView.s9;
                 ChatActivityEnterView chatActivityEnterView = this.b;
-                chatActivityEnterView.I1((ylc) obj);
+                chatActivityEnterView.I1((qoc) obj);
                 if (chatActivityEnterView.e() && num.intValue() == 0) {
-                    qk.I(chatActivityEnterView.G3, j, new jy1(chatActivityEnterView), chatActivityEnterView.N4);
+                    qk.I(chatActivityEnterView.G3, j, new ky1(chatActivityEnterView), chatActivityEnterView.N4);
                     return;
                 } else {
                     chatActivityEnterView.L1(bool.booleanValue(), num.intValue(), num2.intValue(), 0L, true);
@@ -42,7 +42,7 @@ public final class mx1 implements a8f {
                     chatActivityEnterView2.x0();
                     return;
                 } else if (chatActivityEnterView2.e() && num3.intValue() == 0) {
-                    qk.I(chatActivityEnterView2.G3, j, new gy1(chatActivityEnterView2, (byte) 2), chatActivityEnterView2.N4);
+                    qk.I(chatActivityEnterView2.G3, j, new hy1(chatActivityEnterView2, (byte) 2), chatActivityEnterView2.N4);
                     return;
                 } else {
                     chatActivityEnterView2.L1(bool2.booleanValue(), num3.intValue(), num4.intValue(), 0L, true);

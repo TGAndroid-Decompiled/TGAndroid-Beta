@@ -1,18 +1,18 @@
 package defpackage;
 
 import org.telegram.ui.Wallet.c;
-public final class ew0 implements w7f {
+public final class ew0 implements nbf {
     public final byte a;
     public final Object b;
     public final Object c;
     public final Object d;
     public final Object e;
 
-    public ew0(wrf wrfVar, c cVar, qzc qzcVar, String str) {
+    public ew0(pvf pvfVar, c cVar, k2d k2dVar, String str) {
         this.a = (byte) 18;
-        this.b = wrfVar;
+        this.b = pvfVar;
         this.c = cVar;
-        this.e = qzcVar;
+        this.e = k2dVar;
         this.d = str;
     }
 

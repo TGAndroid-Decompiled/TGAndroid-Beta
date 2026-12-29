@@ -1,12 +1,10 @@
 package defpackage;
-public final class ki9 {
-    public final rk6 a;
 
-    public ki9(rk6 rk6Var) {
-        this.a = rk6Var;
-    }
+import java.io.Serializable;
+public final class ki9 implements Serializable {
+    public int a;
 
     public final String toString() {
-        return "Removed[" + this.a + ']';
+        return String.valueOf(this.a);
     }
 }

@@ -18,7 +18,7 @@ public final class os0 extends Drawable implements zz {
     public final Drawable f;
     public int h;
 
-    public os0(Context context, qzc qzcVar, qzc qzcVar2) {
+    public os0(Context context, k2d k2dVar, k2d k2dVar2) {
         Paint paint = new Paint(1);
         this.a = paint;
         this.b = new Paint(1);
@@ -36,23 +36,23 @@ public final class os0 extends Drawable implements zz {
         paint2.setColor(-1);
         Drawable mutate = context.getResources().getDrawable(2131231135).mutate();
         this.f = mutate;
-        int v0 = aje.v0(null, aje.F5, false);
+        int v0 = yle.v0(null, yle.F5, false);
         this.h = v0;
         mutate.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
-        sd0 sd0Var = new sd0((wie) null);
-        sd0Var.p(qzcVar);
-        imageReceiver.S(qzcVar, sd0Var, null);
+        sd0 sd0Var = new sd0((ule) null);
+        sd0Var.p(k2dVar);
+        imageReceiver.S(k2dVar, sd0Var, null);
         imageReceiver.o0(nm.M(25.0f));
-        sd0 sd0Var2 = new sd0((wie) null);
-        sd0Var2.p(qzcVar2);
-        imageReceiver2.S(qzcVar2, sd0Var2, null);
+        sd0 sd0Var2 = new sd0((ule) null);
+        sd0Var2.p(k2dVar2);
+        imageReceiver2.S(k2dVar2, sd0Var2, null);
         imageReceiver2.o0(nm.M(25.0f));
     }
 
     @Override
-    public final void a(sa9 sa9Var) {
-        this.e.n0(sa9Var);
-        this.d.n0(sa9Var);
+    public final void a(lc9 lc9Var) {
+        this.e.n0(lc9Var);
+        this.d.n0(lc9Var);
     }
 
     @Override
@@ -70,8 +70,8 @@ public final class os0 extends Drawable implements zz {
     @Override
     public final void draw(Canvas canvas) {
         Rect bounds = getBounds();
-        int i = aje.F5;
-        int v0 = aje.v0(null, i, false);
+        int i = yle.F5;
+        int v0 = yle.v0(null, i, false);
         Paint paint = this.b;
         paint.setColor(v0);
         float M = nm.M(136.0f) / 2.0f;
@@ -82,7 +82,7 @@ public final class os0 extends Drawable implements zz {
         float M2 = nm.M(16.0f) + bounds.centerY();
         canvas.drawCircle(centerX, M2, nm.M(14.0f), paint);
         canvas.drawCircle(centerX, M2, nm.M(12.0f), this.c);
-        int v02 = aje.v0(null, i, false);
+        int v02 = yle.v0(null, i, false);
         int i2 = this.h;
         Drawable drawable = this.f;
         if (v02 != i2) {

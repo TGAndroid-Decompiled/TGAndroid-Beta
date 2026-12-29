@@ -1,46 +1,36 @@
 package defpackage;
-public final class qeg extends teg {
-    public final transient int h;
-    public final transient int n;
-    public final teg r;
 
-    public qeg(teg tegVar, int i, int i2) {
-        super((byte) 1);
-        this.r = tegVar;
-        this.h = i;
-        this.n = i2;
+import java.util.Iterator;
+public final class qeg extends udg {
+    public final transient xeg r;
+    public final transient ueg s;
+
+    public qeg(xeg xegVar, ueg uegVar) {
+        super((byte) 2);
+        this.r = xegVar;
+        this.s = uegVar;
     }
 
     @Override
-    public final int g() {
-        return this.r.h() + this.h + this.n;
+    public final boolean contains(Object obj) {
+        if (this.r.get(obj) != null) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final Object get(int i) {
-        u9i.a(i, this.n);
-        return this.r.get(i + this.h);
+    public final Iterator iterator() {
+        return this.s.listIterator(0);
     }
 
     @Override
-    public final int h() {
-        return this.r.h() + this.h;
-    }
-
-    @Override
-    public final Object[] k() {
-        return this.r.k();
-    }
-
-    @Override
-    public final teg subList(int i, int i2) {
-        u9i.b(i, i2, this.n);
-        int i3 = this.h;
-        return this.r.subList(i + i3, i2 + i3);
+    public final int p(Object[] objArr) {
+        return this.s.p(objArr);
     }
 
     @Override
     public final int size() {
-        return this.n;
+        return this.r.h;
     }
 }

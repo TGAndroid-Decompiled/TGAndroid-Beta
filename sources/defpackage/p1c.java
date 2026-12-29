@@ -1,29 +1,28 @@
 package defpackage;
 
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnum;
-import org.telegram.tgnet.TLObject;
-public enum p1c implements TLEnum {
-    inlineQueryPeerTypeBotPM(238759180),
-    inlineQueryPeerTypeBroadcast(1664413338),
-    inlineQueryPeerTypeChat(-681130742),
-    inlineQueryPeerTypeMegagroup(1589952067),
-    inlineQueryPeerTypePM(-2093215828),
-    inlineQueryPeerTypeSameBotPM(813821341);
-    
-    private final int constructor;
-
-    p1c(int i) {
-        this.constructor = i;
-    }
+public final class p1c extends o1c {
+    public final byte a;
 
     @Override
-    public final boolean is(TLObject tLObject) {
-        return emb.d(this, tLObject);
+    public final String getName() {
+        switch (this.a) {
+            case 0:
+                return "emailVerifyPurposeLoginChange";
+            default:
+                return "emailVerifyPurposePassport";
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(this.constructor);
+        switch (this.a) {
+            case 0:
+                outputSerializedData.writeInt32(1383932651);
+                return;
+            default:
+                outputSerializedData.writeInt32(-1141565819);
+                return;
+        }
     }
 }

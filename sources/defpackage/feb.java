@@ -1,33 +1,54 @@
 package defpackage;
 
-import android.view.ViewTreeObserver;
-import android.widget.TextView;
-public final class feb implements ViewTreeObserver.OnGlobalLayoutListener {
-    public final TextView a;
-    public final ekb b;
-    public final TextView c;
-    public final tm9 d;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.TLMethod;
+public final class feb extends m16 {
+    public int f;
+    public final meb g;
 
-    public feb(tm9 tm9Var, TextView textView, ekb ekbVar, TextView textView2) {
-        this.d = tm9Var;
-        this.a = textView;
-        this.b = ekbVar;
-        this.c = textView2;
+    public feb(meb mebVar) {
+        this.g = mebVar;
+        this.e = (byte) 15;
+        this.f = -1;
     }
 
     @Override
-    public final void onGlobalLayout() {
-        int[] iArr = new int[2];
-        TextView textView = this.a;
-        textView.getLocationOnScreen(iArr);
-        int M = nm.M(24.0f) + iArr[1];
-        int measuredHeight = this.b.getMeasuredHeight();
-        tm9 tm9Var = this.d;
-        if (M > measuredHeight) {
-            textView.setLayoutParams(nqh.k(0.0f, 13.0f, 0.0f, 0.0f, -2, -2));
-            this.c.setLayoutParams(nqh.k(68.0f, 8.0f, 68.0f, 13.0f, -2, -2));
-            tm9Var.requestLayout();
+    public final boolean o(RecyclerView recyclerView, ci9 ci9Var, ci9 ci9Var2) {
+        int i = ci9Var.f;
+        if (i != 3 && i == ci9Var2.f) {
+            meb mebVar = this.g;
+            if (mebVar.L1 == null) {
+                return false;
+            }
+            int b = ci9Var.b();
+            int b2 = ci9Var2.b();
+            mebVar.L1.documents.add(b2, mebVar.L1.documents.remove(b));
+            mebVar.m1.j(b, b2);
+            this.f = b2;
+            return true;
         }
-        tm9Var.getViewTreeObserver().removeOnGlobalLayoutListener(this);
+        return false;
+    }
+
+    @Override
+    public final void q(ci9 ci9Var, int i) {
+        meb mebVar = this.g;
+        if (i == 0 && mebVar.o1 != null && this.f > 0) {
+            ?? tLMethod = new TLMethod();
+            tLMethod.position = this.f;
+            tLMethod.sticker = zz6.d0(mebVar.o1, "").document;
+            this.f = -1;
+            mebVar.o1 = null;
+        } else if (i == 2) {
+            mebVar.o1 = ((qcb) ci9Var.a).getSticker();
+        }
+    }
+
+    @Override
+    public final void r(ci9 ci9Var) {
+    }
+
+    @Override
+    public final void p(RecyclerView recyclerView, ci9 ci9Var, ci9 ci9Var2, int i, int i2, int i3) {
     }
 }

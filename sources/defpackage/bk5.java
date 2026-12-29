@@ -1,207 +1,70 @@
 package defpackage;
 
 import android.content.Context;
-import android.text.SpannableString;
-import android.text.TextUtils;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.tgnet.TLRPC;
-public final class bk5 extends jf9 {
-    public final Context c;
-    public ArrayList d = new ArrayList();
-    public ArrayList e = new ArrayList();
-    public va5 f;
-    public String h;
-    public int n;
-    public final ck5 r;
+import android.graphics.Canvas;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class bk5 extends LinearLayout implements rle {
+    public final ox3 a;
+    public boolean b;
+    public int c;
+    public va5 d;
+    public String e;
+    public final ak5 f;
+    public final ek5 h;
 
-    public bk5(ck5 ck5Var, Context context) {
-        this.r = ck5Var;
-        this.c = context;
-        C(true);
+    public bk5(ek5 ek5Var, Context context) {
+        super(context);
+        this.h = ek5Var;
+        this.f = new ak5(this);
+        TextView k = y69.k(context, 1, 16.0f);
+        ane.X(k, yle.d5, null);
+        k.setText("t.me/addemoji/");
+        ox3 ox3Var = new ox3(context, null);
+        this.a = ox3Var;
+        ox3Var.setLines(1);
+        ox3Var.setSingleLine(true);
+        ox3Var.setInputType(16384);
+        ox3Var.setTextSize(1, 16.0f);
+        ane.X(ox3Var, yle.Fe, null);
+        ane.G(ox3Var, yle.Sc, null);
+        ane.C(ox3Var, yle.fg, null);
+        int i = yle.Ge;
+        ane.l(ox3Var, 34, i, null);
+        ane.D(ox3Var, i, null);
+        ane.l(ox3Var, 30, yle.He, null);
+        ane.l(ox3Var, 36, yle.gg, null);
+        ox3Var.setBackground(null);
+        ox3Var.setHint(fj6.M0(2131754426, null));
+        addView(k, euh.t(-2, -2, 16, 20, 0, 0, 0));
+        addView(ox3Var, euh.t(-1, -2, 16, -4, 0, 0, 0));
+        ane.h(yle.X5, null, this);
+        setPadding(0, nm.M(5.0f), 0, nm.M(5.0f));
+        setWillNotDraw(false);
     }
 
     @Override
-    public final boolean D(kg9 kg9Var) {
-        if (d(kg9Var.b()) == 0) {
-            return true;
+    public final void onDraw(Canvas canvas) {
+        if (this.b) {
+            canvas.drawLine(nm.M(20.0f), getHeight() - 1, getWidth() - getPaddingRight(), getHeight() - 1, yle.h0);
         }
-        return false;
-    }
-
-    public final void E(String str) {
-        ck5 ck5Var = this.r;
-        if (ck5Var.R) {
-            boolean isEmpty = TextUtils.isEmpty(str);
-            kf9 kf9Var = ck5Var.d;
-            if (!isEmpty) {
-                cke.h(aje.X5, ck5Var.getResourceProvider(), kf9Var);
-            } else {
-                kf9Var.setBackground(null);
-            }
-        }
-        if (this.n != 0) {
-            ck5Var.getConnectionsManager().cancelRequest(this.n, true);
-            this.n = 0;
-        }
-        va5 va5Var = this.f;
-        if (va5Var != null) {
-            nm.r(va5Var);
-            this.f = null;
-        }
-        this.h = null;
-        int b = b();
-        if (b > 0) {
-            this.d.clear();
-            this.e.clear();
-            q(0, b);
-        }
-        boolean isEmpty2 = TextUtils.isEmpty(str);
-        zab zabVar = ck5Var.b;
-        if (isEmpty2) {
-            zabVar.setVisibility(8);
-            ck5Var.b.e(false, true);
-            return;
-        }
-        int visibility = zabVar.getVisibility();
-        zab zabVar2 = ck5Var.b;
-        if (visibility != 0) {
-            zabVar2.setVisibility(0);
-            ck5Var.b.e(true, false);
-        } else {
-            zabVar2.e(true, true);
-        }
-        va5 va5Var2 = new va5(this, str, (byte) 11);
-        this.f = va5Var2;
-        nm.i3(va5Var2, 300L);
     }
 
     @Override
-    public final int b() {
-        return this.e.size() + this.d.size() + (!this.e.isEmpty());
+    public final void updateColors() {
+        ox3 ox3Var = this.a;
+        try {
+            ox3Var.setHintColor(yle.v0(null, yle.Ge, false));
+            ox3Var.setCursorColor(yle.v0(null, yle.He, false));
+            ox3Var.setHandlesColor(yle.v0(null, yle.gg, false));
+            invalidate();
+        } catch (Exception e) {
+            ug4.g(e, true);
+        }
     }
 
     @Override
-    public final long c(int i) {
-        ArrayList arrayList;
-        if (d(i) == 0) {
-            if (i > this.d.size()) {
-                arrayList = this.e;
-            } else {
-                arrayList = this.d;
-            }
-            if (i > this.d.size()) {
-                i = (i - this.d.size()) - 1;
-            }
-            return ((TLRPC.TL_messages_stickerSet) arrayList.get(i)).set.id;
-        }
-        return -1L;
-    }
-
-    @Override
-    public final int d(int i) {
-        if (this.d.size() == i) {
-            return 1;
-        }
-        return 0;
-    }
-
-    @Override
-    public final void t(kg9 kg9Var, int i) {
-        boolean z;
-        ArrayList arrayList;
-        boolean z2;
-        String str;
-        long j;
-        String str2;
-        if (d(i) != 0) {
-            return;
-        }
-        boolean z3 = true;
-        if (i > this.d.size()) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (z) {
-            arrayList = this.e;
-            i = (i - this.d.size()) - 1;
-        } else {
-            arrayList = this.d;
-        }
-        rbb rbbVar = (rbb) kg9Var.a;
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) arrayList.get(i);
-        if (i != arrayList.size() - 1) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        rbbVar.d(tL_messages_stickerSet, z2, !z);
-        String str3 = this.h;
-        if (str3 != null) {
-            str = str3.toLowerCase(Locale.ROOT);
-        } else {
-            str = "";
-        }
-        ck5 ck5Var = this.r;
-        wie resourceProvider = ck5Var.getResourceProvider();
-        TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
-        String str4 = stickerSet.title;
-        Locale locale = Locale.ROOT;
-        int indexOf = str4.toLowerCase(locale).indexOf(str);
-        if (indexOf != -1) {
-            SpannableString spannableString = new SpannableString(stickerSet.title);
-            spannableString.setSpan(new at4(aje.k6, resourceProvider), indexOf, str.length() + indexOf, 0);
-            rbbVar.b.setText(spannableString);
-        }
-        int indexOf2 = stickerSet.short_name.toLowerCase(locale).indexOf(str);
-        if (indexOf2 != -1) {
-            if (stickerSet.emojis) {
-                str2 = "t.me/addemoji/";
-            } else {
-                str2 = "t.me/addstickers/";
-            }
-            int length = str2.length() + indexOf2;
-            SpannableString spannableString2 = new SpannableString(str2 + stickerSet.short_name);
-            spannableString2.setSpan(new at4(aje.k6, resourceProvider), length, str.length() + length, 0);
-            rbbVar.c.setText(spannableString2);
-        }
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = ck5Var.r;
-        if (tL_messages_stickerSet2 != null) {
-            j = tL_messages_stickerSet2.set.id;
-        } else if (ck5Var.l0(ck5Var.w) != null) {
-            j = ck5Var.l0(ck5Var.w).id;
-        } else {
-            j = 0;
-        }
-        if (tL_messages_stickerSet.set.id != j) {
-            z3 = false;
-        }
-        rbbVar.b(z3, false);
-    }
-
-    @Override
-    public final kg9 x(ViewGroup viewGroup, int i) {
-        rbb rbbVar;
-        int i2;
-        if (i != 0) {
-            int i3 = aje.v6;
-            ck5 ck5Var = this.r;
-            zl5 zl5Var = new zl5(this.c, i3, 21, 0, 0, false, false, ck5Var.getResourceProvider());
-            if (ck5Var.R) {
-                i2 = 2131752042;
-            } else {
-                i2 = 2131752041;
-            }
-            zl5Var.setText(ki6.M0(i2, null));
-            rbbVar = zl5Var;
-        } else {
-            rbb rbbVar2 = new rbb(this.c, 3);
-            cke.h(aje.X5, null, rbbVar2);
-            rbbVar = rbbVar2;
-        }
-        rbbVar.setLayoutParams(new wf9(-1, -2));
-        return new kg9(rbbVar);
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

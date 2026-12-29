@@ -1,139 +1,146 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.ColorMatrixColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import org.telegram.messenger.Utilities;
-public final class x29 implements z29 {
-    public Bitmap a;
-    public Canvas b;
-    public final Paint c;
-    public final Paint d;
+import j$.util.Comparator$CC;
+import java.util.ArrayList;
+import java.util.Collections;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class x29 {
+    public final int a;
+    public boolean b;
+    public boolean c;
     public int e;
-    public int f;
+    public long f;
     public int g;
-    public int h;
-    public final a39 i;
+    public final ArrayList d = new ArrayList();
+    public final ArrayList h = new ArrayList();
 
-    public x29(a39 a39Var) {
-        this.i = a39Var;
-        Paint paint = new Paint();
-        this.c = paint;
-        Paint paint2 = new Paint();
-        this.d = paint2;
-        paint.setFlags(7);
-        paint.setFilterBitmap(true);
-        paint2.setFlags(7);
-        paint2.setFilterBitmap(true);
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_ATOP));
-        paint.setColorFilter(new ColorMatrixColorFilter(new float[]{0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 60.0f, -7500.0f}));
+    public x29(int i) {
+        this.a = i;
     }
 
-    @Override
-    public final void b(e58 e58Var, Canvas canvas) {
-        Canvas canvas2;
-        int i;
-        int i2;
-        a39 a39Var = (a39) e58Var.b;
-        a39 a39Var2 = this.i;
-        Paint paint = a39Var2.a;
-        Bitmap bitmap = this.a;
-        if (bitmap != null && !bitmap.isRecycled()) {
-            int a = (int) ((1.0f - ((trh.a(a39Var2.f, 0.2f, 0.3f) - 0.2f) / 0.10000001f)) * 255.0f);
-            float width = (a39Var2.getWidth() - this.f) / 2.0f;
-            canvas.save();
-            canvas.translate(0.0f, -nm.M(32.0f));
-            if (a != 255) {
-                this.a.eraseColor(0);
-                this.b.save();
-                this.b.scale(this.a.getWidth() / this.g, this.a.getHeight() / this.h);
-                float f = -width;
-                this.b.translate(f, 0.0f);
-                a39Var.b(this.b);
-                this.b.restore();
-                this.b.save();
-                this.b.scale(this.a.getWidth() / this.g, this.a.getHeight() / this.h);
-                iv7 iv7Var = a39Var2.n;
-                Canvas canvas3 = this.b;
-                if (iv7Var != null) {
-                    canvas3.save();
-                    this.b.translate(f, nm.M(32.0f));
-                    iv7 iv7Var2 = a39Var2.n;
-                    if (iv7Var2.c) {
-                        Canvas canvas4 = this.b;
-                        float centerX = a39Var2.n.e.centerX();
-                        RectF rectF = a39Var2.n.e;
-                        canvas4.drawCircle(centerX, rectF.bottom - (rectF.width() / 2.0f), Math.min(iv7Var2.e.width(), a39Var2.n.e.height()) / 2.0f, paint);
-                    } else if (iv7Var2.b) {
-                        this.b.drawPath(iv7Var2.d, paint);
-                    } else {
-                        float max = Math.max(iv7Var2.e.width(), a39Var2.n.e.height()) / 2.0f;
-                        this.b.drawRoundRect(a39Var2.n.e, max, max, paint);
+    public final void a() {
+        int i = 0;
+        this.b = false;
+        this.c = true;
+        ArrayList arrayList = this.h;
+        int size = arrayList.size();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((Runnable) obj).run();
+        }
+        arrayList.clear();
+    }
+
+    public final void b(l2d l2dVar) {
+        ArrayList arrayList = this.d;
+        if (l2dVar != null && (l2dVar.flags2 & 64) != 0) {
+            long j = l2dVar.personal_channel_id;
+            int i = l2dVar.personal_channel_message;
+            if (this.c || this.b) {
+                if (this.f == j && this.g == i) {
+                    return;
+                }
+                this.c = false;
+                arrayList.clear();
+            }
+            int i2 = this.e + 1;
+            this.e = i2;
+            this.b = true;
+            this.f = j;
+            this.g = i;
+            int i3 = this.a;
+            long e = t9f.h(i3).e();
+            cn7 c0 = cn7.c0(i3);
+            c0.a.b(new hh7(this, i, c0, j, e, i2));
+            return;
+        }
+        this.e++;
+        this.c = true;
+        arrayList.clear();
+        a();
+    }
+
+    public final void c(TLObject tLObject, cn7 cn7Var, long j, int i, ArrayList arrayList) {
+        if (tLObject instanceof ifd) {
+            ifd ifdVar = (ifd) tLObject;
+            int i2 = this.a;
+            mk7.w1(i2).o4(ifdVar.users, false);
+            mk7.w1(i2).h4(ifdVar.chats, false);
+            cn7Var.s1(ifdVar.users, ifdVar.chats, true, true);
+            cn7Var.n1(3, 0, 0, -j, 0L, ifdVar, false);
+            if (i == this.e && !ifdVar.messages.isEmpty()) {
+                ArrayList arrayList2 = this.d;
+                arrayList2.clear();
+                Collections.sort(arrayList, Comparator$CC.comparingInt(new tn((byte) 10)));
+                TLRPC.Message message = (TLRPC.Message) h50.g(1, ifdVar.messages);
+                long j2 = message.grouped_id;
+                if (j2 != 0) {
+                    ArrayList<TLRPC.Message> arrayList3 = ifdVar.messages;
+                    int size = arrayList3.size();
+                    int i3 = 0;
+                    while (i3 < size) {
+                        TLRPC.Message message2 = arrayList3.get(i3);
+                        i3++;
+                        TLRPC.Message message3 = message2;
+                        if (message3.grouped_id == j2) {
+                            arrayList2.add(new dc7(i2, message3, false, true));
+                        }
                     }
-                    this.b.restore();
                 } else {
-                    canvas3.drawRect(0.0f, 0.0f, this.f, nm.M(32.0f), paint);
+                    arrayList2.add(new dc7(i2, message, false, true));
                 }
-                this.b.restore();
-                Utilities.stackBlurBitmap(this.a, (int) ((a39Var2.d * 2.0f) / 6.0f));
-                canvas.save();
-                canvas.translate(width, 0.0f);
-                i = 255;
-                canvas2 = canvas;
-                canvas2.saveLayer(0.0f, 0.0f, this.g, this.h, null);
-                canvas2.scale(this.g / this.a.getWidth(), this.h / this.a.getHeight());
-                canvas2.drawBitmap(this.a, 0.0f, 0.0f, this.c);
-                canvas2.drawBitmap(this.a, 0.0f, 0.0f, this.d);
-                canvas2.restore();
-                canvas2.restore();
+                if (!arrayList2.isEmpty()) {
+                    a();
+                }
+            }
+        } else if (i != this.e) {
+        } else {
+            a();
+        }
+    }
+
+    public final void d(int i, int i2, long j, cn7 cn7Var, ArrayList arrayList) {
+        if (i != this.e) {
+            return;
+        }
+        boolean isEmpty = arrayList.isEmpty();
+        int i3 = this.a;
+        if (!isEmpty) {
+            ArrayList arrayList2 = this.d;
+            arrayList2.clear();
+            Collections.sort(arrayList, Comparator$CC.comparingInt(new tn((byte) 9)));
+            TLRPC.Message message = (TLRPC.Message) arrayList.get(arrayList.size() - 1);
+            long j2 = message.grouped_id;
+            if (j2 != 0) {
+                int size = arrayList.size();
+                int i4 = 0;
+                while (i4 < size) {
+                    Object obj = arrayList.get(i4);
+                    i4++;
+                    TLRPC.Message message2 = (TLRPC.Message) obj;
+                    if (message2.grouped_id == j2) {
+                        arrayList2.add(new dc7(i3, message2, false, true));
+                    }
+                }
             } else {
-                canvas2 = canvas;
-                i = 255;
+                arrayList2.add(new dc7(i3, message, false, true));
             }
-            if (a != 0) {
-                if (a != i) {
-                    Canvas canvas5 = canvas2;
-                    i2 = a;
-                    canvas5.saveLayerAlpha(width, 0.0f, width + this.f, this.e, i2);
-                    canvas2 = canvas5;
-                } else {
-                    i2 = a;
-                }
-                a39Var.b(canvas2);
-                if (i2 != i) {
-                    canvas2.restore();
-                }
+            if (!arrayList2.isEmpty()) {
+                a();
+                return;
             }
-            canvas2.restore();
         }
-    }
-
-    @Override
-    public final void d(int i, int i2) {
-        Bitmap bitmap = this.a;
-        if (bitmap != null) {
-            bitmap.recycle();
-            this.a = null;
+        std stdVar = new std();
+        stdVar.channel = mk7.w1(i3).j1(j);
+        for (int i5 = 10; i5 >= 0; i5--) {
+            int i6 = i2 - i5;
+            if (i6 >= 0) {
+                stdVar.id.add(mk7.l1(i6));
+            }
         }
-        this.f = Math.min(nm.M(120.0f), i);
-        int min = Math.min(nm.M(220.0f), i2);
-        this.e = min;
-        this.g = this.f;
-        int M = nm.M(32.0f) + min;
-        this.h = M;
-        this.a = Bitmap.createBitmap((int) (this.g / 6.0f), (int) (M / 6.0f), Bitmap.Config.ARGB_8888);
-        this.b = new Canvas(this.a);
-    }
-
-    @Override
-    public final void a(float f) {
-    }
-
-    @Override
-    public final void c(float f) {
+        ConnectionsManager.getInstance(i3).sendRequest(stdVar, new zg7(this, cn7Var, j, i, arrayList));
     }
 }

@@ -1,49 +1,53 @@
 package defpackage;
 
-import sun.misc.Unsafe;
-public class j26 extends v26 {
-    public final boolean d;
+import java.util.concurrent.CancellationException;
+public final class j26 extends CancellationException {
+    public final transient i26 a;
 
-    public j26() {
-        super(true);
-        si2 si2Var;
-        si2 si2Var2;
-        boolean z = true;
-        y(null);
-        Unsafe unsafe = ny.a;
-        long j = v26.a;
-        ri2 ri2Var = (ri2) unsafe.getObjectVolatile(this, j);
-        if (ri2Var instanceof si2) {
-            si2Var = (si2) ri2Var;
-        } else {
-            si2Var = null;
+    public j26(String str, Throwable th, i26 i26Var) {
+        super(str);
+        this.a = i26Var;
+        if (th != null) {
+            initCause(th);
         }
-        if (si2Var != null) {
-            v26 j2 = si2Var.j();
-            while (!j2.s()) {
-                ri2 ri2Var2 = (ri2) ny.a.getObjectVolatile(j2, j);
-                if (ri2Var2 instanceof si2) {
-                    si2Var2 = (si2) ri2Var2;
-                } else {
-                    si2Var2 = null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof j26) {
+                j26 j26Var = (j26) obj;
+                if (!vy5.a(j26Var.getMessage(), getMessage()) || !vy5.a(j26Var.a, this.a) || !vy5.a(j26Var.getCause(), getCause())) {
+                    return false;
                 }
-                if (si2Var2 != null) {
-                    j2 = si2Var2.j();
-                }
+                return true;
             }
-            this.d = z;
+            return false;
         }
-        z = false;
-        this.d = z;
-    }
-
-    @Override
-    public final boolean s() {
-        return this.d;
-    }
-
-    @Override
-    public final boolean t() {
         return true;
+    }
+
+    @Override
+    public final Throwable fillInStackTrace() {
+        setStackTrace(new StackTraceElement[0]);
+        return this;
+    }
+
+    public final int hashCode() {
+        int i;
+        String message = getMessage();
+        message.getClass();
+        int hashCode = (this.a.hashCode() + (message.hashCode() * 31)) * 31;
+        Throwable cause = getCause();
+        if (cause != null) {
+            i = cause.hashCode();
+        } else {
+            i = 0;
+        }
+        return hashCode + i;
+    }
+
+    @Override
+    public final String toString() {
+        return super.toString() + "; job=" + this.a;
     }
 }

@@ -1,44 +1,32 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-public final class u8d extends TLObject {
-    public static final int a = 0;
-    public String country_code;
+public final class u8d extends m8d {
+    public boolean apple_signin_allowed;
     private int flags;
-    public ArrayList<String> patterns;
-    public ArrayList<String> prefixes;
 
     @Override
     public final String getName() {
-        return "help.countryCode";
+        return "auth.sentCodeTypeSetUpEmailRequired";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.country_code = inputSerializedData.readString(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.prefixes = Vector.deserializeString(inputSerializedData, z);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.patterns = Vector.deserializeString(inputSerializedData, z);
-        }
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.apple_signin_allowed = TLObject.hasFlag(readInt32, 1);
+        this.google_signin_allowed = TLObject.hasFlag(this.flags, 2);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1107543535);
-        outputSerializedData.writeInt32(this.flags);
-        outputSerializedData.writeString(this.country_code);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            Vector.serializeString(outputSerializedData, this.prefixes);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            Vector.serializeString(outputSerializedData, this.patterns);
-        }
+        outputSerializedData.writeInt32(-1521934870);
+        int flag = TLObject.setFlag(this.flags, 1, this.apple_signin_allowed);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.google_signin_allowed);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
     }
 }

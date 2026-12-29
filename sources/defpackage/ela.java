@@ -1,139 +1,195 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.SharedPreferences;
+import java.util.AbstractCollection;
 import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class ela {
-    public static final js3 m = new js3("ShapeDetector", true);
-    public static final double n = 176.7766952966369d;
-    public int a;
-    public ArrayList b;
-    public ArrayList c;
-    public boolean d;
-    public en3 e;
-    public Context f;
-    public SharedPreferences g;
-    public boolean h;
-    public ArrayList i;
-    public AtomicBoolean j;
-    public AtomicBoolean k;
-    public bla l;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
+import java.util.RandomAccess;
+import java.util.Set;
+public class ela extends AbstractCollection implements Set {
+    public final Set a;
+    public final ut8 b;
 
-    public static n66 a(ArrayList arrayList) {
-        if (arrayList.size() <= 0) {
-            return null;
-        }
-        double d = ((cla) arrayList.get(0)).a;
-        double d2 = ((cla) arrayList.get(0)).b;
-        n66 n66Var = new n66((byte) 2);
-        n66Var.b = d;
-        n66Var.c = d2;
-        n66Var.d = d;
-        n66Var.e = d2;
-        for (int i = 1; i < arrayList.size(); i++) {
-            cla claVar = (cla) arrayList.get(i);
-            double d3 = claVar.a;
-            double d4 = claVar.b;
-            if (n66Var.b >= d3) {
-                n66Var.b = d3;
-            }
-            if (n66Var.c >= d4) {
-                n66Var.c = d4;
-            }
-            if (n66Var.d <= d3) {
-                n66Var.d = d3;
-            }
-            if (n66Var.e <= d4) {
-                n66Var.e = d4;
-            }
-        }
-        return n66Var;
+    public ela(Set set, ut8 ut8Var) {
+        this.a = set;
+        this.b = ut8Var;
     }
 
-    public static cla b(ArrayList arrayList) {
-        cla claVar = new cla(0.0d, 0.0d);
-        for (int i = 0; i < arrayList.size(); i++) {
-            cla claVar2 = (cla) arrayList.get(i);
-            claVar.a += claVar2.a;
-            claVar.b += claVar2.b;
-        }
-        claVar.a /= arrayList.size();
-        claVar.b /= arrayList.size();
-        return claVar;
+    @Override
+    public final boolean add(Object obj) {
+        wyh.f(this.b.apply(obj));
+        return this.a.add(obj);
     }
 
-    public static double d(ArrayList arrayList, cla claVar, ArrayList arrayList2, double d) {
-        cla claVar2 = claVar;
-        double cos = Math.cos(d);
-        double sin = Math.sin(d);
-        int min = Math.min(arrayList.size(), arrayList2.size());
-        double d2 = 0.0d;
-        int i = 0;
-        while (i < min) {
-            cla claVar3 = (cla) arrayList.get(i);
-            double d3 = claVar3.a;
-            double d4 = cos;
-            double d5 = claVar2.a;
-            double d6 = d3 - d5;
-            double d7 = claVar3.b;
-            double d8 = claVar2.b;
-            double d9 = d7 - d8;
-            d2 += ((cla) arrayList2.get(i)).a(((d6 * d4) - (d9 * sin)) + d5, (d9 * d4) + (d6 * sin) + d8);
-            i++;
-            claVar2 = claVar;
-            cos = d4;
+    @Override
+    public final boolean addAll(Collection collection) {
+        for (Object obj : collection) {
+            wyh.f(this.b.apply(obj));
         }
-        return d2 / arrayList.size();
+        return this.a.addAll(collection);
     }
 
-    public static int e(int i, ArrayList arrayList) {
-        int max = Math.max(1, arrayList.size() / 4);
-        while (max < arrayList.size() - 1) {
-            cla claVar = (cla) arrayList.get(max - 1);
-            cla claVar2 = (cla) arrayList.get(max);
-            int i2 = max + 1;
-            cla claVar3 = (cla) arrayList.get(i2);
-            claVar.getClass();
-            double a = claVar.a(claVar2.a, claVar2.b);
-            double a2 = claVar.a(claVar3.a, claVar3.b);
-            double a3 = claVar2.a(claVar3.a, claVar3.b);
-            if ((Math.acos((((a2 * a2) + (a * a)) - (a3 * a3)) / ((a * 2.0d) * a2)) / 3.141592653589793d) * 180.0d > 18.0d) {
-                if (i > 0) {
-                    i--;
-                } else {
-                    return max;
+    @Override
+    public final void clear() {
+        Set set = this.a;
+        boolean z = set instanceof RandomAccess;
+        ut8 ut8Var = this.b;
+        if (z && (set instanceof List)) {
+            List list = (List) set;
+            ut8Var.getClass();
+            int i = 0;
+            for (int i2 = 0; i2 < list.size(); i2++) {
+                Object obj = list.get(i2);
+                if (!ut8Var.apply(obj)) {
+                    if (i2 > i) {
+                        try {
+                            list.set(i, obj);
+                        } catch (IllegalArgumentException unused) {
+                            gth.d(list, ut8Var, i, i2);
+                            return;
+                        } catch (UnsupportedOperationException unused2) {
+                            gth.d(list, ut8Var, i, i2);
+                            return;
+                        }
+                    }
+                    i++;
                 }
             }
-            max = i2;
+            list.subList(i, list.size()).clear();
+            return;
         }
-        return -1;
+        Iterator it = set.iterator();
+        ut8Var.getClass();
+        while (it.hasNext()) {
+            if (ut8Var.apply(it.next())) {
+                it.remove();
+            }
+        }
     }
 
-    public static ArrayList f(ArrayList arrayList) {
-        ArrayList arrayList2 = new ArrayList();
-        for (int i = 0; i < arrayList.size(); i++) {
-            cla claVar = (cla) arrayList.get(i);
-            arrayList2.add(new cla(claVar.a, claVar.b));
+    @Override
+    public final boolean contains(Object obj) {
+        boolean z;
+        Set set = this.a;
+        set.getClass();
+        try {
+            z = set.contains(obj);
+        } catch (ClassCastException | NullPointerException unused) {
+            z = false;
         }
-        return arrayList2;
+        if (!z) {
+            return false;
+        }
+        return this.b.apply(obj);
     }
 
-    public final void c() {
-        ArrayList arrayList;
-        synchronized (this) {
-            this.b.clear();
+    @Override
+    public final boolean containsAll(Collection collection) {
+        for (Object obj : collection) {
+            if (!contains(obj)) {
+                return false;
+            }
         }
-        m.cancelRunnable(this.l);
-        this.k.set(false);
-        this.d = false;
-        if (this.h && (arrayList = this.i) != null) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this.f);
-            alertDialog$Builder.a.V = "Shape?";
-            alertDialog$Builder.e(new String[]{"Log all", "Circle", "Rectangle", "Star", "Bubble", "Arrow", "None"}, new zi((Object) this, arrayList, (byte) 12));
-            alertDialog$Builder.o();
-            this.i = null;
+        return true;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        return b1i.a(this, obj);
+    }
+
+    @Override
+    public final int hashCode() {
+        return b1i.c(this);
+    }
+
+    @Override
+    public final boolean isEmpty() {
+        return !gth.a(this.a, this.b);
+    }
+
+    @Override
+    public final Iterator iterator() {
+        Iterator it = this.a.iterator();
+        it.getClass();
+        ut8 ut8Var = this.b;
+        ut8Var.getClass();
+        return new p16(it, ut8Var);
+    }
+
+    @Override
+    public final boolean remove(Object obj) {
+        if (contains(obj) && this.a.remove(obj)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean removeAll(Collection collection) {
+        Iterator it = this.a.iterator();
+        boolean z = false;
+        while (it.hasNext()) {
+            Object next = it.next();
+            if (this.b.apply(next) && collection.contains(next)) {
+                it.remove();
+                z = true;
+            }
+        }
+        return z;
+    }
+
+    @Override
+    public final boolean retainAll(Collection collection) {
+        Iterator it = this.a.iterator();
+        boolean z = false;
+        while (it.hasNext()) {
+            Object next = it.next();
+            if (this.b.apply(next) && !collection.contains(next)) {
+                it.remove();
+                z = true;
+            }
+        }
+        return z;
+    }
+
+    @Override
+    public final int size() {
+        int i = 0;
+        for (Object obj : this.a) {
+            if (this.b.apply(obj)) {
+                i++;
+            }
+        }
+        return i;
+    }
+
+    @Override
+    public final Object[] toArray() {
+        Iterator it = iterator();
+        ArrayList arrayList = new ArrayList();
+        while (true) {
+            p16 p16Var = (p16) it;
+            if (p16Var.hasNext()) {
+                arrayList.add(p16Var.next());
+            } else {
+                return arrayList.toArray();
+            }
+        }
+    }
+
+    @Override
+    public final Object[] toArray(Object[] objArr) {
+        Iterator it = iterator();
+        ArrayList arrayList = new ArrayList();
+        while (true) {
+            p16 p16Var = (p16) it;
+            if (p16Var.hasNext()) {
+                arrayList.add(p16Var.next());
+            } else {
+                return arrayList.toArray(objArr);
+            }
         }
     }
 }

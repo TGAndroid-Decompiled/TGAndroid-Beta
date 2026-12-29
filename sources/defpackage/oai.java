@@ -1,41 +1,53 @@
 package defpackage;
-public final class oai extends vgi {
-    private static final oai zzb;
-    private int zzd;
-    private long zze;
-    private bhi zzf;
-    private bhi zzg;
 
-    static {
-        oai oaiVar = new oai();
-        zzb = oaiVar;
-        vgi.e(oai.class, oaiVar);
-    }
-
-    public oai() {
-        zhi zhiVar = zhi.d;
-        this.zzf = zhiVar;
-        this.zzg = zhiVar;
-    }
-
-    @Override
-    public final Object h(int i, vgi vgiVar) {
-        int i2 = i - 1;
+import java.math.RoundingMode;
+public abstract class oai {
+    public static int a(int i, int i2) {
+        RoundingMode roundingMode = RoundingMode.CEILING;
+        roundingMode.getClass();
         if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
+            int i3 = i / i2;
+            int i4 = i - (i2 * i3);
+            if (i4 != 0) {
+                int i5 = ((i ^ i2) >> 31) | 1;
+                switch (pdh.a[roundingMode.ordinal()]) {
+                    case 1:
+                        throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
+                    case 2:
+                        return i3;
+                    case 3:
+                        if (i5 >= 0) {
+                            return i3;
                         }
-                        return zzb;
-                    }
-                    return new ugi(zzb);
+                        break;
+                    case 4:
+                        break;
+                    case 5:
+                        if (i5 <= 0) {
+                            return i3;
+                        }
+                        break;
+                    case 6:
+                    case 7:
+                    case 8:
+                        int abs = Math.abs(i4);
+                        int abs2 = abs - (Math.abs(i2) - abs);
+                        if (abs2 == 0) {
+                            RoundingMode roundingMode2 = RoundingMode.HALF_UP;
+                            RoundingMode roundingMode3 = RoundingMode.HALF_EVEN;
+                            return i3;
+                        } else if (abs2 <= 0) {
+                            return i3;
+                        }
+                        break;
+                    default:
+                        wa5.i();
+                        return 0;
                 }
-                return new oai();
+                return i3 + i5;
             }
-            return new sii(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0002\u0000\u0001စ\u0000\u0002\u0017\u0003\u0017", new Object[]{"zzd", "zze", "zzf", "zzg"});
+            return i3;
         }
-        return (byte) 1;
+        throw new ArithmeticException("/ by zero");
     }
 }

@@ -16,18 +16,18 @@ public final class ek0 {
     public Object e;
     public Object f;
 
-    public ek0(Context context, ck0 ck0Var, cj9 cj9Var) {
+    public ek0(Context context, ck0 ck0Var, uk9 uk9Var) {
         this.a = context;
         this.c = ck0Var;
-        this.d = cj9Var;
-        this.e = new hdi(this, true);
-        this.f = new hdi(this, false);
+        this.d = uk9Var;
+        this.e = new bhi(this, true);
+        this.f = new bhi(this, false);
     }
 
     public final void a() {
         this.a = null;
-        if (((rda) this.f) != null) {
-            Utilities.e.a((rda) this.f);
+        if (((kfa) this.f) != null) {
+            Utilities.e.a((kfa) this.f);
         }
         Bitmap bitmap = (Bitmap) this.c;
         if (bitmap != null && !bitmap.isRecycled()) {
@@ -36,11 +36,11 @@ public final class ek0 {
         this.c = null;
     }
 
-    public final Bitmap b(au5 au5Var) {
-        if (au5Var == null) {
+    public final Bitmap b(cu5 cu5Var) {
+        if (cu5Var == null) {
             return null;
         }
-        return c(au5Var.c, au5Var.a, au5Var.e, 0, false);
+        return c(cu5Var.c, cu5Var.a, cu5Var.e, 0, false);
     }
 
     public final Bitmap c(Bitmap bitmap, String str, int i, int i2, boolean z) {
@@ -50,18 +50,18 @@ public final class ek0 {
                 if (bitmap2 != null) {
                     return bitmap2;
                 }
-                if (((rda) this.f) != null) {
+                if (((kfa) this.f) != null) {
                     return null;
                 }
             }
-            if (((rda) this.f) != null) {
-                Utilities.e.a((rda) this.f);
+            if (((kfa) this.f) != null) {
+                Utilities.e.a((kfa) this.f);
             }
             this.a = str;
-            is3 is3Var = Utilities.e;
-            rda rdaVar = new rda(this, bitmap, i, i2, str, z);
-            this.f = rdaVar;
-            is3Var.b(rdaVar);
+            js3 js3Var = Utilities.e;
+            kfa kfaVar = new kfa(this, bitmap, i, i2, str, z);
+            this.f = kfaVar;
+            js3Var.b(kfaVar);
             return (Bitmap) this.c;
         }
         return null;

@@ -1,16 +1,71 @@
 package defpackage;
-public final class spg extends n1g {
-    public hi0 b;
-    public final int c;
-
-    public spg(hi0 hi0Var, int i) {
-        super("com.google.android.gms.common.internal.IGmsCallbacks", (byte) 6);
-        this.b = hi0Var;
-        this.c = i;
+public final class spg extends a8i {
+    @Override
+    public final mpg a(rug rugVar) {
+        mpg mpgVar;
+        mpg mpgVar2 = mpg.d;
+        synchronized (rugVar) {
+            mpgVar = rugVar.b;
+            if (mpgVar != mpgVar2) {
+                rugVar.b = mpgVar2;
+            }
+        }
+        return mpgVar;
     }
 
     @Override
-    public final boolean d(int r8, android.os.Parcel r9, android.os.Parcel r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.spg.d(int, android.os.Parcel, android.os.Parcel):boolean");
+    public final upg b(rug rugVar) {
+        upg upgVar;
+        upg upgVar2 = upg.c;
+        synchronized (rugVar) {
+            upgVar = rugVar.c;
+            if (upgVar != upgVar2) {
+                rugVar.c = upgVar2;
+            }
+        }
+        return upgVar;
+    }
+
+    @Override
+    public final void c(upg upgVar, upg upgVar2) {
+        upgVar.b = upgVar2;
+    }
+
+    @Override
+    public final void d(upg upgVar, Thread thread) {
+        upgVar.a = thread;
+    }
+
+    @Override
+    public final boolean e(rug rugVar, mpg mpgVar, mpg mpgVar2) {
+        synchronized (rugVar) {
+            if (rugVar.b == mpgVar) {
+                rugVar.b = mpgVar2;
+                return true;
+            }
+            return false;
+        }
+    }
+
+    @Override
+    public final boolean f(aqg aqgVar, Object obj, Object obj2) {
+        synchronized (aqgVar) {
+            if (aqgVar.a == obj) {
+                aqgVar.a = obj2;
+                return true;
+            }
+            return false;
+        }
+    }
+
+    @Override
+    public final boolean g(aqg aqgVar, upg upgVar, upg upgVar2) {
+        synchronized (aqgVar) {
+            if (aqgVar.c == upgVar) {
+                aqgVar.c = upgVar2;
+                return true;
+            }
+            return false;
+        }
     }
 }

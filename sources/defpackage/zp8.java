@@ -1,26 +1,20 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class zp8 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final iq8 b;
-
-    public zp8(iq8 iq8Var, byte b) {
-        this.a = b;
-        this.b = iq8Var;
-    }
+import android.content.Context;
+public final class zp8 implements oef {
+    public static final ypb a = t2i.a(new o60((byte) 6));
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        iq8 iq8Var = this.b;
-        switch (b) {
-            case 0:
-                iq8Var.V.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            default:
-                iq8Var.V.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
+    public final qef a(Context context, xn2 xn2Var, boolean z, ui2 ui2Var) {
+        try {
+            Class cls = (Class) a.get();
+            Object newInstance = cls.getConstructor(null).newInstance(null);
+            cls.getMethod("setEnableReplayableCache", Boolean.TYPE).invoke(newInstance, Boolean.FALSE);
+            Object invoke = cls.getMethod("build", null).invoke(newInstance, null);
+            invoke.getClass();
+            return ((oef) invoke).a(context, xn2Var, z, ui2Var);
+        } catch (Exception e) {
+            throw new hef(e);
         }
     }
 }

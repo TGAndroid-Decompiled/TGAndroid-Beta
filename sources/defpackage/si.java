@@ -5,38 +5,38 @@ import android.view.View;
 import org.telegram.ui.ProfileActivity;
 public final class si implements View.OnClickListener {
     public final byte a;
-    public final ni2[] b;
+    public final oi2[] b;
 
-    public si(ni2[] ni2VarArr, byte b) {
+    public si(oi2[] oi2VarArr, byte b) {
         this.a = b;
-        this.b = ni2VarArr;
+        this.b = oi2VarArr;
     }
 
     @Override
     public final void onClick(View view) {
         byte b = this.a;
-        ni2[] ni2VarArr = this.b;
+        oi2[] oi2VarArr = this.b;
         switch (b) {
             case 0:
                 Integer num = (Integer) view.getTag();
-                ni2VarArr[num.intValue()].c(!ni2VarArr[num.intValue()].b(), true);
+                oi2VarArr[num.intValue()].c(!oi2VarArr[num.intValue()].b(), true);
                 return;
             case 1:
                 Integer num2 = (Integer) view.getTag();
-                ni2VarArr[num2.intValue()].c(!ni2VarArr[num2.intValue()].b(), true);
+                oi2VarArr[num2.intValue()].c(!oi2VarArr[num2.intValue()].b(), true);
                 return;
             case 2:
                 Integer num3 = (Integer) view.getTag();
-                ni2VarArr[num3.intValue()].c(!ni2VarArr[num3.intValue()].b(), true);
+                oi2VarArr[num3.intValue()].c(!oi2VarArr[num3.intValue()].b(), true);
                 return;
             case 3:
-                ni2 ni2Var = ni2VarArr[0];
-                ni2Var.c(!ni2Var.b(), true);
+                oi2 oi2Var = oi2VarArr[0];
+                oi2Var.c(!oi2Var.b(), true);
                 return;
             default:
                 RectF rectF = ProfileActivity.o7;
-                ni2 ni2Var2 = ni2VarArr[0];
-                ni2Var2.c(!ni2Var2.b(), true);
+                oi2 oi2Var2 = oi2VarArr[0];
+                oi2Var2.c(!oi2Var2.b(), true);
                 return;
         }
     }

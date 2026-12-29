@@ -1,29 +1,25 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class mnc extends gnc {
-    public byte[] file_hash;
-    public String text;
-    public rnc type;
+import org.telegram.tgnet.Vector;
+public final class mnc extends cnc {
+    public ArrayList<Long> chats;
 
     @Override
     public final String getName() {
-        return "secureValueErrorReverseSide";
+        return "privacyValueDisallowChatParticipants";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.type = rnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.file_hash = inputSerializedData.readByteArray(z);
-        this.text = inputSerializedData.readString(z);
+        this.chats = Vector.deserializeLong(inputSerializedData, z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2037765467);
-        this.type.serializeToStream(outputSerializedData);
-        outputSerializedData.writeByteArray(this.file_hash);
-        outputSerializedData.writeString(this.text);
+        outputSerializedData.writeInt32(1103656293);
+        Vector.serializeLong(outputSerializedData, this.chats);
     }
 }

@@ -1,21 +1,31 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-public abstract class med extends TLObject {
-    public int period;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.Vector;
+public final class med extends ked {
+    public o2c invite;
+    public o2c new_invite;
+    public ArrayList<k2d> users;
 
-    public static med a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -1189515689) {
-            if (i != 71908351) {
-                tLObject = null;
-            } else {
-                tLObject = new TLObject();
-            }
-        } else {
-            tLObject = new TLObject();
-        }
-        return (med) TLObject.TLdeserialize("messages.WidgetPublicData", tLObject, inputSerializedData, i, z);
+    @Override
+    public final String getName() {
+        return "messages.exportedChatInviteReplaced";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.invite = o2c.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.new_invite = o2c.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(572915951);
+        this.invite.serializeToStream(outputSerializedData);
+        this.new_invite.serializeToStream(outputSerializedData);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

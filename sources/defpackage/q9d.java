@@ -1,26 +1,32 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class q9d extends p9d {
-    public int expires;
-    public o9d terms_of_service;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class q9d extends TLObject {
+    public ArrayList<bxb> chats;
+    public ArrayList<ukc> missing_peers;
+    public ArrayList<k2d> users;
 
     @Override
     public final String getName() {
-        return "help.termsOfServiceUpdate";
+        return "chatlists.chatlistUpdates";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.expires = inputSerializedData.readInt32(z);
-        this.terms_of_service = o9d.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.missing_peers = Vector.deserialize(inputSerializedData, new r67((byte) 26), z);
+        this.chats = Vector.deserialize(inputSerializedData, new nfe((byte) 12), z);
+        this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(686618977);
-        outputSerializedData.writeInt32(this.expires);
-        this.terms_of_service.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-1816295539);
+        Vector.serialize(outputSerializedData, this.missing_peers);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

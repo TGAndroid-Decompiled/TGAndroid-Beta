@@ -1,35 +1,22 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class s9b implements if2 {
-    public final TLRPC.TL_chatChannelParticipant a;
-    public final boolean b;
-    public final boolean[] c;
+import android.os.Bundle;
+import org.telegram.ui.ProfileActivity;
+public final class s9b extends ProfileActivity {
+    public final boolean q7;
+    public final cab r7;
 
-    public s9b(TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant, boolean z, boolean[] zArr) {
-        this.a = tL_chatChannelParticipant;
-        this.b = z;
-        this.c = zArr;
+    public s9b(cab cabVar, Bundle bundle, boolean z) {
+        super(bundle, null);
+        this.r7 = cabVar;
+        this.q7 = z;
     }
 
     @Override
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = this.a;
-        if (i == 0) {
-            TLRPC.ChannelParticipant channelParticipant = tL_chatChannelParticipant.channelParticipant;
-            channelParticipant.admin_rights = null;
-            channelParticipant.rank = "";
-            return;
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        if (!this.q7) {
+            this.r7.show();
         }
-        TLRPC.ChannelParticipant channelParticipant2 = tL_chatChannelParticipant.channelParticipant;
-        channelParticipant2.admin_rights = tL_chatAdminRights;
-        channelParticipant2.rank = str;
-        if (this.b) {
-            this.c[0] = true;
-        }
-    }
-
-    @Override
-    public final void a(qzc qzcVar) {
     }
 }

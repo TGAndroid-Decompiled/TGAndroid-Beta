@@ -1,34 +1,24 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
-public final class guc extends zsc {
-    public long channel_id;
-    public ArrayList<Integer> messages;
-    public int pts;
-    public int pts_count;
+import org.telegram.tgnet.TLObject;
+public final class guc extends TLObject {
+    public String url;
 
     @Override
     public final String getName() {
-        return "updateDeleteChannelMessages";
+        return "statsURL";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.channel_id = inputSerializedData.readInt64(z);
-        this.messages = Vector.deserializeInt(inputSerializedData, z);
-        this.pts = inputSerializedData.readInt32(z);
-        this.pts_count = inputSerializedData.readInt32(z);
+        this.url = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1020437742);
-        outputSerializedData.writeInt64(this.channel_id);
-        Vector.serializeInt(outputSerializedData, this.messages);
-        outputSerializedData.writeInt32(this.pts);
-        outputSerializedData.writeInt32(this.pts_count);
+        outputSerializedData.writeInt32(1202287072);
+        outputSerializedData.writeString(this.url);
     }
 }

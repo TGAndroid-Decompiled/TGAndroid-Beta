@@ -1,43 +1,145 @@
 package defpackage;
-
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
-public final class soh extends q4i {
-    public final AtomicReferenceFieldUpdater a;
-    public final AtomicReferenceFieldUpdater b;
-    public final AtomicReferenceFieldUpdater c;
-    public final AtomicReferenceFieldUpdater d;
-    public final AtomicReferenceFieldUpdater e;
-
-    public soh(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater2, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater3, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater4, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater5) {
-        this.a = atomicReferenceFieldUpdater;
-        this.b = atomicReferenceFieldUpdater2;
-        this.c = atomicReferenceFieldUpdater3;
-        this.d = atomicReferenceFieldUpdater4;
-        this.e = atomicReferenceFieldUpdater5;
+public abstract class soh {
+    public static boolean a(r88 r88Var, zo4 zo4Var, int i, p31 p31Var) {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        long C = r88Var.C();
+        long j = C >>> 16;
+        if (j != i) {
+            return false;
+        }
+        if ((j & 1) == 1) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int i2 = (int) ((C >> 12) & 15);
+        int i3 = (int) ((C >> 8) & 15);
+        int i4 = (int) ((C >> 4) & 15);
+        int i5 = (int) ((C >> 1) & 7);
+        if ((C & 1) == 1) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (i4 <= 7) {
+            if (i4 != zo4Var.g - 1) {
+                return false;
+            }
+        } else if (i4 > 10 || zo4Var.g != 2) {
+            return false;
+        }
+        if ((i5 != 0 && i5 != zo4Var.i) || z2) {
+            return false;
+        }
+        try {
+            long I = r88Var.I();
+            if (!z) {
+                I *= zo4Var.b;
+            }
+            long j2 = zo4Var.j;
+            if (j2 != 0 && I > j2) {
+                return false;
+            }
+            p31Var.a = I;
+            int b = b(i2, r88Var);
+            long j3 = zo4Var.j;
+            if (j3 != 0 && I + b < j3) {
+                z3 = false;
+            } else {
+                z3 = true;
+            }
+            if (b == -1) {
+                return false;
+            }
+            if ((!z3 && b < zo4Var.a) || b > zo4Var.b) {
+                return false;
+            }
+            int i6 = zo4Var.e;
+            if (i3 != 0) {
+                if (i3 <= 11) {
+                    if (i3 != zo4Var.f) {
+                        return false;
+                    }
+                } else if (i3 == 12) {
+                    if (r88Var.A() * 1000 != i6) {
+                        return false;
+                    }
+                } else if (i3 > 14) {
+                    return false;
+                } else {
+                    int H = r88Var.H();
+                    if (i3 == 14) {
+                        H *= 10;
+                    }
+                    if (H != i6) {
+                        return false;
+                    }
+                }
+            }
+            int A = r88Var.A();
+            int i7 = r88Var.b;
+            byte[] bArr = r88Var.a;
+            int i8 = i7 - 1;
+            int i9 = 0;
+            for (int i10 = r88Var.b; i10 < i8; i10++) {
+                i9 = lbf.l[i9 ^ (bArr[i10] & 255)];
+            }
+            String str = lbf.a;
+            if (A != i9) {
+                return false;
+            }
+            if (r88Var.a() != 0) {
+                int j4 = r88Var.j();
+                if ((j4 & 128) != 0) {
+                    return false;
+                }
+                int i11 = (j4 & 126) >> 1;
+                if ((i11 >= 2 && i11 <= 7) || (i11 >= 13 && i11 <= 31)) {
+                    tgg.f("FlacFrameReader", "Ignoring frame where first subframe has a reserved type: " + i11);
+                    return false;
+                }
+            }
+            return true;
+        } catch (NumberFormatException unused) {
+            return false;
+        }
     }
 
-    @Override
-    public final void a(z1i z1iVar, z1i z1iVar2) {
-        this.b.lazySet(z1iVar, z1iVar2);
-    }
-
-    @Override
-    public final void b(z1i z1iVar, Thread thread) {
-        this.a.lazySet(z1iVar, thread);
-    }
-
-    @Override
-    public final boolean c(a7i a7iVar, heh hehVar, heh hehVar2) {
-        return m8i.a(this.d, a7iVar, hehVar, hehVar2);
-    }
-
-    @Override
-    public final boolean d(a7i a7iVar, Object obj, Object obj2) {
-        return m8i.a(this.e, a7iVar, obj, obj2);
-    }
-
-    @Override
-    public final boolean e(a7i a7iVar, z1i z1iVar, z1i z1iVar2) {
-        return m8i.a(this.c, a7iVar, z1iVar, z1iVar2);
+    public static int b(int i, r88 r88Var) {
+        int i2;
+        int i3;
+        int A;
+        switch (i) {
+            case 1:
+                return 192;
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+                i2 = i - 2;
+                i3 = 576;
+                return i3 << i2;
+            case 6:
+                A = r88Var.A();
+                return A + 1;
+            case 7:
+                A = r88Var.H();
+                return A + 1;
+            case 8:
+            case 9:
+            case 10:
+            case 11:
+            case 12:
+            case 13:
+            case 14:
+            case 15:
+                i2 = i - 8;
+                i3 = 256;
+                return i3 << i2;
+            default:
+                return -1;
+        }
     }
 }

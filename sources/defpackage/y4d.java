@@ -1,45 +1,49 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class y4d extends TLObject {
-    private int flags;
-    public ArrayList<x4d> models;
-    public String next_offset;
+    public static final int a = 0;
+    public long bot_id;
+    public String browser;
+    public int date_active;
+    public int date_created;
+    public String domain;
+    public long hash;
+    public String ip;
+    public String platform;
+    public String region;
 
     @Override
     public final String getName() {
-        return "agent.models";
+        return "webAuthorization";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.models = Vector.deserialize(inputSerializedData, new vsc((byte) 21), z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.next_offset = inputSerializedData.readString(z);
-        }
+        this.hash = inputSerializedData.readInt64(z);
+        this.bot_id = inputSerializedData.readInt64(z);
+        this.domain = inputSerializedData.readString(z);
+        this.browser = inputSerializedData.readString(z);
+        this.platform = inputSerializedData.readString(z);
+        this.date_created = inputSerializedData.readInt32(z);
+        this.date_active = inputSerializedData.readInt32(z);
+        this.ip = inputSerializedData.readString(z);
+        this.region = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(852822840);
-        int i = this.flags;
-        if (this.next_offset != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 1, z);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        Vector.serialize(outputSerializedData, this.models);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.next_offset);
-        }
+        outputSerializedData.writeInt32(-1493633966);
+        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt64(this.bot_id);
+        outputSerializedData.writeString(this.domain);
+        outputSerializedData.writeString(this.browser);
+        outputSerializedData.writeString(this.platform);
+        outputSerializedData.writeInt32(this.date_created);
+        outputSerializedData.writeInt32(this.date_active);
+        outputSerializedData.writeString(this.ip);
+        outputSerializedData.writeString(this.region);
     }
 }

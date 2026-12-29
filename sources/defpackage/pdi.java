@@ -1,19 +1,35 @@
 package defpackage;
+public final class pdi extends pki {
+    private static final pdi zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private yci zzg;
 
-import java.util.concurrent.Executor;
-public final class pdi {
-    public static final pdi d = new pdi();
-    public final Runnable a;
-    public final Executor b;
-    public pdi c;
-
-    public pdi() {
-        this.a = null;
-        this.b = null;
+    static {
+        ?? pkiVar = new pki();
+        zzb = pkiVar;
+        pki.e(pdi.class, pkiVar);
     }
 
-    public pdi(Runnable runnable, Executor executor) {
-        this.a = runnable;
-        this.b = executor;
+    @Override
+    public final Object h(int i, pki pkiVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new oki(zzb);
+                }
+                return new pki();
+            }
+            return new mmi(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001\u0003ဉ\u0002", new Object[]{"zzd", "zze", "zzf", "zzg"});
+        }
+        return (byte) 1;
     }
 }

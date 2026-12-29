@@ -1,18 +1,55 @@
 package defpackage;
 
-import android.os.Bundle;
 import android.os.Parcel;
 import android.os.Parcelable;
+import java.util.Arrays;
 public final class bcg extends c4 {
-    public static final Parcelable.Creator<bcg> CREATOR = new sbg((byte) 4);
-    public String a;
-    public Bundle b;
+    public static final Parcelable.Creator<bcg> CREATOR = new zag((byte) 12);
+    public final int a;
+    public final int b;
+    public final long c;
+    public final long d;
+
+    public bcg(int i, int i2, long j, long j2) {
+        this.a = i;
+        this.b = i2;
+        this.c = j;
+        this.d = j2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof bcg) {
+            bcg bcgVar = (bcg) obj;
+            if (this.a == bcgVar.a && this.b == bcgVar.b && this.c == bcgVar.c && this.d == bcgVar.d) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), Integer.valueOf(this.a), Long.valueOf(this.d), Long.valueOf(this.c)});
+    }
+
+    public final String toString() {
+        StringBuilder p = eu2.p("NetworkLocationStatus: Wifi status: ", this.a, " Cell status: ", this.b, " elapsed time NS: ");
+        p.append(this.d);
+        p.append(" system time ms: ");
+        p.append(this.c);
+        return p.toString();
+    }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = wwh.r(parcel, 20293);
-        wwh.l(parcel, 2, this.a);
-        wwh.b(parcel, 3, this.b);
-        wwh.s(parcel, r);
+        int r = n0i.r(parcel, 20293);
+        n0i.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        n0i.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        n0i.q(parcel, 3, 8);
+        parcel.writeLong(this.c);
+        n0i.q(parcel, 4, 8);
+        parcel.writeLong(this.d);
+        n0i.s(parcel, r);
     }
 }

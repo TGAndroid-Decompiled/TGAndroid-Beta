@@ -1,16 +1,20 @@
 package defpackage;
-
-import java.util.ArrayList;
 public final class ja4 {
-    public final ArrayList a;
-    public final esa b;
-    public final int c;
-    public final long d;
+    public final pa4 a;
 
-    public ja4(ArrayList arrayList, esa esaVar, int i, long j) {
-        this.a = arrayList;
-        this.b = esaVar;
-        this.c = i;
-        this.d = j;
+    public ja4(pa4 pa4Var) {
+        this.a = pa4Var;
+    }
+
+    public final void a() {
+        pa4 pa4Var = this.a;
+        if (!pa4Var.P) {
+            if (pa4Var.X) {
+                pa4Var.W.getClass();
+            } else if (!pa4Var.n0) {
+                return;
+            }
+        }
+        pa4Var.h.j(2);
     }
 }

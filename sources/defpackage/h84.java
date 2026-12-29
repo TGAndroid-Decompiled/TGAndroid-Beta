@@ -1,15 +1,17 @@
 package defpackage;
-public final class h84 extends i84 {
-    public final tne c;
+public final class h84 extends j84 {
+    public final mc1 c;
+    public final l84 d;
 
-    public h84(long j, tne tneVar) {
+    public h84(l84 l84Var, long j, mc1 mc1Var) {
         super(j);
-        this.c = tneVar;
+        this.d = l84Var;
+        this.c = mc1Var;
     }
 
     @Override
     public final void run() {
-        this.c.run();
+        this.c.C(this.d);
     }
 
     @Override

@@ -1,22 +1,92 @@
 package defpackage;
-public final class mo8 {
-    public final cp4 a;
 
-    public mo8(cp4 cp4Var) {
-        this.a = cp4Var;
-    }
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.SurfaceTexture;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.ui.LaunchActivity;
+public interface mo8 {
+    void B(Rect rect);
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof mo8)) {
-            return false;
-        }
-        return this.a.equals(((mo8) obj).a);
-    }
+    View C(LaunchActivity launchActivity);
 
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
+    void D(View view);
+
+    boolean E();
+
+    void F(View view);
+
+    View G();
+
+    boolean H();
+
+    void I(qo8 qo8Var);
+
+    int J();
+
+    void K();
+
+    int L();
+
+    void N(float f);
+
+    boolean P();
+
+    boolean Q();
+
+    hq8 S();
+
+    boolean T();
+
+    void U();
+
+    void X(View view);
+
+    void Y();
+
+    int a0();
+
+    void b();
+
+    sy9 b0();
+
+    void d(long j);
+
+    float d0();
+
+    boolean g();
+
+    void g0(int i, ArrayList arrayList);
+
+    long getDuration();
+
+    void i();
+
+    void i0(Canvas canvas, int i, int i2);
+
+    boolean j0();
+
+    long k();
+
+    boolean k0();
+
+    void l(View view);
+
+    boolean l0();
+
+    void m0(int i);
+
+    int q();
+
+    void r(SurfaceTexture surfaceTexture, Bitmap bitmap);
+
+    boolean s();
+
+    boolean u();
+
+    boolean x(boolean z, float f, e9a e9aVar);
+
+    boolean z();
 }

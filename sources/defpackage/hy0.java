@@ -19,13 +19,13 @@ public final class hy0 implements RequestDelegate {
         switch (b) {
             case 0:
                 ny0 ny0Var = iy0Var.d;
-                if (tLObject instanceof jzc) {
-                    gj7.w1(ny0Var.L).f4((jzc) tLObject, false);
+                if (tLObject instanceof d2d) {
+                    mk7.w1(ny0Var.L).d4((d2d) tLObject, false);
                 }
                 nm.h3(new mx0(ny0Var, (byte) 16));
                 return;
             default:
-                nm.h3(new fx0(iy0Var, tLObject, tL_error, (byte) 1));
+                nm.h3(new kw0(iy0Var, tLObject, tL_error, (byte) 2));
                 return;
         }
     }

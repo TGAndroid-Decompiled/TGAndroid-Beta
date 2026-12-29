@@ -1,3 +1,5 @@
 package defpackage;
-public abstract class vbi {
+
+import android.os.IInterface;
+public interface vbi extends IInterface {
 }

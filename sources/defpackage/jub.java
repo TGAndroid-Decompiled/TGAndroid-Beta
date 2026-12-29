@@ -2,25 +2,27 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class jub extends iub {
-    public String address;
-    public t0c geo_point;
+import org.telegram.tgnet.TLObject;
+public final class jub extends TLObject {
+    public static final int a = 0;
+    public int end_minute;
+    public int start_minute;
 
     @Override
     public final String getName() {
-        return "channelLocation";
+        return "businessWeeklyOpen";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.geo_point = t0c.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.address = inputSerializedData.readString(z);
+        this.start_minute = inputSerializedData.readInt32(z);
+        this.end_minute = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(547062491);
-        this.geo_point.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.address);
+        outputSerializedData.writeInt32(302717625);
+        outputSerializedData.writeInt32(this.start_minute);
+        outputSerializedData.writeInt32(this.end_minute);
     }
 }

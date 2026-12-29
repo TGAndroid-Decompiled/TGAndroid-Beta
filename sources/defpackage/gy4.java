@@ -2,33 +2,71 @@ package defpackage;
 
 import android.animation.AnimatorSet;
 import android.animation.ValueAnimator;
-public final class gy4 implements Runnable {
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import java.security.SecureRandom;
+import org.telegram.messenger.Utilities;
+public final class gy4 implements GestureDetector.OnGestureListener {
     public final byte a;
-    public final ky4 b;
+    public final ly4 b;
 
-    public gy4(ky4 ky4Var, byte b) {
-        this.a = b;
-        this.b = ky4Var;
+    public gy4(ly4 ly4Var, int i) {
+        this.b = ly4Var;
+        this.a = i;
     }
 
     @Override
-    public final void run() {
-        ValueAnimator valueAnimator;
-        byte b = this.a;
-        ky4 ky4Var = this.b;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = ky4Var.h0;
-                if ((animatorSet != null && animatorSet.isRunning()) || ((valueAnimator = ky4Var.g0) != null && valueAnimator.isRunning())) {
-                    ky4Var.j(ky4Var.P);
-                    return;
-                } else {
-                    ky4Var.n();
-                    return;
-                }
-            default:
-                ky4Var.l();
-                return;
+    public final boolean onDown(MotionEvent motionEvent) {
+        ly4 ly4Var = this.b;
+        ValueAnimator valueAnimator = ly4Var.g0;
+        if (valueAnimator != null) {
+            valueAnimator.removeAllListeners();
+            ly4Var.g0.cancel();
+            ly4Var.g0 = null;
         }
+        AnimatorSet animatorSet = ly4Var.h0;
+        if (animatorSet != null) {
+            animatorSet.removeAllListeners();
+            ly4Var.h0.cancel();
+            ly4Var.h0 = null;
+        }
+        nm.r(ly4Var.i0);
+        ly4Var.a = true;
+        return true;
+    }
+
+    @Override
+    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        return false;
+    }
+
+    @Override
+    public final void onLongPress(MotionEvent motionEvent) {
+        this.b.g();
+    }
+
+    @Override
+    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        by4 by4Var = this.b.b;
+        if (this.a == 4) {
+            by4Var.d -= f * 0.5f;
+            by4Var.i -= f2 * 0.05f;
+            return true;
+        }
+        by4Var.d = (f * 0.5f) + by4Var.d;
+        by4Var.i = (f2 * 0.05f) + by4Var.i;
+        return true;
+    }
+
+    @Override
+    public final boolean onSingleTapUp(MotionEvent motionEvent) {
+        float measuredWidth = this.b.getMeasuredWidth() / 2.0f;
+        SecureRandom secureRandom = Utilities.b;
+        nm.i3(new fy4(this, ((measuredWidth - motionEvent.getX()) * (secureRandom.nextInt(30) + 40)) / measuredWidth, ((measuredWidth - motionEvent.getY()) * (secureRandom.nextInt(30) + 40)) / measuredWidth, (byte) 0), 16L);
+        return true;
+    }
+
+    @Override
+    public final void onShowPress(MotionEvent motionEvent) {
     }
 }

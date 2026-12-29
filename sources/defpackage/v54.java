@@ -1,31 +1,22 @@
 package defpackage;
-public final class v54 implements xv5 {
-    public final boolean a;
-
-    public v54(boolean z) {
-        this.a = z;
-    }
+public final class v54 extends rq6 {
+    public final byte g;
 
     @Override
-    public final ev7 b() {
-        return null;
-    }
-
-    @Override
-    public final boolean isActive() {
-        return this.a;
-    }
-
-    public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder("Empty{");
-        if (this.a) {
-            str = "Active";
-        } else {
-            str = "New";
+    public final void a(xrg xrgVar) {
+        switch (this.g) {
+            case 0:
+                xrgVar.e(this);
+                return;
+            case 1:
+                xrgVar.r(this);
+                return;
+            case 2:
+                xrgVar.t(this);
+                return;
+            default:
+                xrgVar.u(this);
+                return;
         }
-        sb.append(str);
-        sb.append('}');
-        return sb.toString();
     }
 }

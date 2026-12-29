@@ -1,156 +1,35 @@
 package defpackage;
-public abstract class evh {
-    public static String a(int i, int i2, String str) {
-        if (i < 0) {
-            return yxh.a("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return yxh.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        ji6.l(emb.j(i2, "negative size: "));
-        return null;
+public final class evh extends a8h {
+    private static final evh zzb;
+    private int zzd;
+    private int zzf;
+    private y8h zze = kgh.e;
+    private String zzg = "";
+
+    static {
+        evh evhVar = new evh();
+        zzb = evhVar;
+        a8h.k(evh.class, evhVar);
     }
 
-    public static void b(int i, int i2, String str, boolean z) {
-        if (z) {
-            return;
-        }
-        ji6.l(yxh.a(str, Integer.valueOf(i), Integer.valueOf(i2)));
-    }
-
-    public static void c(int i, String str, boolean z) {
-        if (z) {
-            return;
-        }
-        ji6.l(yxh.a(str, Integer.valueOf(i)));
-    }
-
-    public static void d(long j, String str, boolean z) {
-        if (z) {
-            return;
-        }
-        ji6.l(yxh.a(str, Long.valueOf(j)));
-    }
-
-    public static void e(Object obj, boolean z) {
-        if (z) {
-            return;
-        }
-        throw new IllegalArgumentException(String.valueOf(obj));
-    }
-
-    public static void f(boolean z) {
-        if (z) {
-            return;
-        }
-        q78.d();
-    }
-
-    public static void g(boolean z, String str, long j, long j2) {
-        if (z) {
-            return;
-        }
-        ji6.l(yxh.a(str, Long.valueOf(j), Long.valueOf(j2)));
-    }
-
-    public static void h(boolean z, String str, Object obj) {
-        if (z) {
-            return;
-        }
-        ji6.l(yxh.a(str, obj));
-    }
-
-    public static void i(boolean z, String str, Object obj, Object obj2) {
-        if (z) {
-            return;
-        }
-        ji6.l(yxh.a(str, obj, obj2));
-    }
-
-    public static void j(int i, int i2) {
-        String a;
-        if (i >= 0 && i < i2) {
-            return;
-        }
-        if (i >= 0) {
-            if (i2 < 0) {
-                ji6.l(emb.j(i2, "negative size: "));
-                return;
+    @Override
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new c6h(zzb);
+                }
+                return new evh();
             }
-            a = yxh.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-        } else {
-            a = yxh.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            return new qgh(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001\u001a\u0002င\u0000\u0003ဈ\u0001", new Object[]{"zzd", "zze", "zzf", "zzg"});
         }
-        throw new IndexOutOfBoundsException(a);
-    }
-
-    public static void k(Object obj) {
-        obj.getClass();
-    }
-
-    public static void l(Object obj, String str) {
-        if (obj != null) {
-            return;
-        }
-        i1g.h(str);
-    }
-
-    public static void m(int i, int i2) {
-        if (i >= 0 && i <= i2) {
-            return;
-        }
-        as3.f(a(i, i2, "index"));
-    }
-
-    public static void n(int i, int i2, int i3) {
-        String a;
-        if (i >= 0 && i2 >= i && i2 <= i3) {
-            return;
-        }
-        if (i >= 0 && i <= i3) {
-            if (i2 >= 0 && i2 <= i3) {
-                a = yxh.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
-            } else {
-                a = a(i2, i3, "end index");
-            }
-        } else {
-            a = a(i, i3, "start index");
-        }
-        throw new IndexOutOfBoundsException(a);
-    }
-
-    public static void o(int i, String str, boolean z) {
-        if (z) {
-            return;
-        }
-        vce.b(yxh.a(str, Integer.valueOf(i)));
-    }
-
-    public static void p(Object obj, boolean z) {
-        if (z) {
-            return;
-        }
-        throw new IllegalStateException(String.valueOf(obj));
-    }
-
-    public static void q(boolean z) {
-        if (z) {
-            return;
-        }
-        vce.a();
-    }
-
-    public static void r(boolean z, String str, long j, long j2) {
-        if (z) {
-            return;
-        }
-        vce.b(yxh.a(str, Long.valueOf(j), Long.valueOf(j2)));
-    }
-
-    public static void s(boolean z, String str, Object obj) {
-        if (z) {
-            return;
-        }
-        vce.b(yxh.a(str, obj));
+        return (byte) 1;
     }
 }

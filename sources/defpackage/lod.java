@@ -1,29 +1,27 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 public final class lod extends TLMethod {
-    public long form_id;
-    public String phone_code_hash;
-    public String phone_number;
+    public ArrayList<eac> events;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return r5d.a(inputSerializedData, i, z);
+        return y1d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "auth.checkPaidAuth";
+        return "account.reportSimBindDiagnostics";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1457889180);
-        outputSerializedData.writeString(this.phone_number);
-        outputSerializedData.writeString(this.phone_code_hash);
-        outputSerializedData.writeInt64(this.form_id);
+        outputSerializedData.writeInt32(19231714);
+        Vector.serialize(outputSerializedData, this.events);
     }
 }

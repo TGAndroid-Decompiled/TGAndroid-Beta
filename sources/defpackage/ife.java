@@ -1,25 +1,31 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class ife implements jp {
-    public static final ife b = new ife(null);
-    public final String a;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class ife extends TLMethod {
+    public long session_id;
 
-    public ife(String str) {
-        this.a = str;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (1478780131 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (jvc) TLObject.TLdeserialize("tonConnectNextEventId", tLObject, inputSerializedData, i, z);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof ife)) {
-            return false;
-        }
-        return tth.a(this.a, ((ife) obj).a);
+    @Override
+    public final String getName() {
+        return "wallet.tonConnectNextEventId";
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2002612804);
+        outputSerializedData.writeInt64(this.session_id);
     }
 }

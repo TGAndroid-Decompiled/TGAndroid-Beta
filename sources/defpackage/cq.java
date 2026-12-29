@@ -29,15 +29,15 @@ public final class cq implements Runnable {
                 return;
             default:
                 nqVar.I.showAtLocation(nqVar.H, 55, 0, 0);
-                xff xffVar = nqVar.K;
-                if (xffVar != null) {
-                    xffVar.b();
+                ujf ujfVar = nqVar.K;
+                if (ujfVar != null) {
+                    ujfVar.b();
                 }
                 if (nqVar.M && (viewGroup = nqVar.N) != null) {
-                    WeakHashMap weakHashMap = fef.a;
+                    WeakHashMap weakHashMap = cif.a;
                     if (viewGroup.isLaidOut()) {
                         nqVar.H.setAlpha(0.0f);
-                        xff a = fef.a(nqVar.H);
+                        ujf a = cif.a(nqVar.H);
                         a.a(1.0f);
                         nqVar.K = a;
                         a.d(new dq(this, (byte) 0));

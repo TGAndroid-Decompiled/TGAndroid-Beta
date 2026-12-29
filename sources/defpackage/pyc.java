@@ -3,48 +3,35 @@ package defpackage;
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
-public final class pyc extends zsc {
-    private int flags;
-    public boolean pending;
-    public String text;
-    public ArrayList<ysc> timestamps;
-    public long transcription_id;
+public final class pyc extends rvc {
+    public ArrayList<byte[]> options;
+    public ukc peer;
+    public long poll_id;
+    public ArrayList<Integer> positions;
+    public int qts;
 
     @Override
     public final String getName() {
-        return "updateTranscribedAudioFile";
+        return "updateMessagePollVote";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.pending = TLObject.hasFlag(readInt32, 1);
-        this.transcription_id = inputSerializedData.readInt64(z);
-        this.text = inputSerializedData.readString(z);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.timestamps = Vector.deserialize(inputSerializedData, new wbe((byte) 17), z);
-        }
+        this.poll_id = inputSerializedData.readInt64(z);
+        this.peer = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.options = Vector.deserializeByteArray(inputSerializedData, z);
+        this.positions = Vector.deserializeInt(inputSerializedData, z);
+        this.qts = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-913720527);
-        boolean z = true;
-        int flag = TLObject.setFlag(this.flags, 1, this.pending);
-        this.flags = flag;
-        if (this.timestamps == null) {
-            z = false;
-        }
-        int flag2 = TLObject.setFlag(flag, 2, z);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        outputSerializedData.writeInt64(this.transcription_id);
-        outputSerializedData.writeString(this.text);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            Vector.serialize(outputSerializedData, this.timestamps);
-        }
+        outputSerializedData.writeInt32(1989799956);
+        outputSerializedData.writeInt64(this.poll_id);
+        this.peer.serializeToStream(outputSerializedData);
+        Vector.serializeByteArray(outputSerializedData, this.options);
+        Vector.serializeInt(outputSerializedData, this.positions);
+        outputSerializedData.writeInt32(this.qts);
     }
 }

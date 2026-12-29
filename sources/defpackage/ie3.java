@@ -1,26 +1,31 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class ie3 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final qe3 b;
+import java.util.concurrent.Executor;
+public final class ie3 extends v84 implements Executor {
+    public static final ie3 c = new mz2();
+    public static final mz2 d;
 
-    public ie3(qe3 qe3Var, kg9 kg9Var, byte b) {
-        this.a = b;
-        this.b = qe3Var;
+    static {
+        p8f p8fVar = p8f.c;
+        int i = prb.a;
+        if (64 >= i) {
+            i = 64;
+        }
+        d = p8fVar.f(y2i.b(i, 12, "kotlinx.coroutines.io.parallelism"));
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        qe3 qe3Var = this.b;
-        switch (b) {
-            case 0:
-                qe3Var.Q();
-                return;
-            default:
-                qe3Var.M();
-                return;
-        }
+    public final void close() {
+        throw new IllegalStateException("Cannot be invoked on Dispatchers.IO");
+    }
+
+    @Override
+    public final void execute(Runnable runnable) {
+        d(a64.a, runnable);
+    }
+
+    @Override
+    public final String toString() {
+        return "Dispatchers.IO";
     }
 }

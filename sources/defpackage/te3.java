@@ -1,50 +1,72 @@
 package defpackage;
-public final class te3 {
-    public final long a;
-    public final long b;
-    public long c = -9223372036854775807L;
-    public long d = -9223372036854775807L;
-    public long f = -9223372036854775807L;
-    public long g = -9223372036854775807L;
-    public float j = 0.97f;
-    public float i = 1.03f;
-    public float k = 1.0f;
-    public long l = -9223372036854775807L;
-    public long e = -9223372036854775807L;
-    public long h = -9223372036854775807L;
-    public long m = -9223372036854775807L;
-    public long n = -9223372036854775807L;
 
-    public te3(long j, long j2) {
-        this.a = j;
-        this.b = j2;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.HashMap;
+import java.util.List;
+public final class te3 implements ea6 {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+
+    public te3(Object obj) {
+        this.a = (byte) 2;
+        this.b = obj;
+        ik2 ik2Var = ik2.c;
+        Class<?> cls = obj.getClass();
+        gk2 gk2Var = (gk2) ik2Var.a.get(cls);
+        this.c = gk2Var == null ? ik2Var.a(cls, null) : gk2Var;
     }
 
-    public final void a() {
-        long j;
-        long j2 = this.c;
-        if (j2 != -9223372036854775807L) {
-            j = this.d;
-            if (j == -9223372036854775807L) {
-                long j3 = this.f;
-                if (j3 != -9223372036854775807L && j2 < j3) {
-                    j2 = j3;
+    @Override
+    public final void b(ha6 ha6Var, x96 x96Var) {
+        Handler handler;
+        byte b = this.a;
+        Object obj = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                e14 e14Var = (e14) obj;
+                int i = se3.a[x96Var.ordinal()];
+                if (i != 3) {
+                    if (i == 7) {
+                        ej6.j("ON_ANY must not been send by anybody");
+                        return;
+                    }
+                } else {
+                    if (Build.VERSION.SDK_INT >= 28) {
+                        handler = pt2.a(Looper.getMainLooper());
+                    } else {
+                        handler = new Handler(Looper.getMainLooper());
+                    }
+                    handler.postDelayed(new bx((byte) 7), 500L);
+                    e14Var.a.b(e14Var);
                 }
-                j = this.g;
-                if (j == -9223372036854775807L || j2 <= j) {
-                    j = j2;
+                ea6 ea6Var = (ea6) obj2;
+                if (ea6Var != null) {
+                    ea6Var.b(ha6Var, x96Var);
+                    return;
                 }
-            }
-        } else {
-            j = -9223372036854775807L;
+                return;
+            case 1:
+                if (x96Var == x96.ON_START) {
+                    ((z96) obj).b(this);
+                    ((aq) obj2).g();
+                    return;
+                }
+                return;
+            default:
+                HashMap hashMap = ((gk2) obj2).a;
+                gk2.a((List) hashMap.get(x96Var), ha6Var, x96Var, obj);
+                gk2.a((List) hashMap.get(x96.ON_ANY), ha6Var, x96Var, obj);
+                return;
         }
-        if (this.e == j) {
-            return;
-        }
-        this.e = j;
-        this.h = j;
-        this.m = -9223372036854775807L;
-        this.n = -9223372036854775807L;
-        this.l = -9223372036854775807L;
+    }
+
+    public te3(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 }

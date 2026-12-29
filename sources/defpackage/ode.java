@@ -1,25 +1,30 @@
 package defpackage;
-public final class ode {
-    public static final ode a;
-    public static final ode b;
-    public static final ode c;
-    public static final ode[] d;
 
-    static {
-        ?? r0 = new Enum("LEFT", 0);
-        a = r0;
-        ?? r1 = new Enum("CENTER", 1);
-        b = r1;
-        ?? r3 = new Enum("RIGHT", 2);
-        c = r3;
-        d = new ode[]{r0, r1, r3};
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class ode extends TLMethod {
+    public ArrayList<Integer> id;
+    public g8c peer;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
-    public static ode valueOf(String str) {
-        return (ode) Enum.valueOf(ode.class, str);
+    @Override
+    public final String getName() {
+        return "stories.incrementStoryViews";
     }
 
-    public static ode[] values() {
-        return (ode[]) d.clone();
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1308456197);
+        this.peer.serializeToStream(outputSerializedData);
+        Vector.serializeInt(outputSerializedData, this.id);
     }
 }

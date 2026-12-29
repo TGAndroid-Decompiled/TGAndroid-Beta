@@ -1,51 +1,7 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.View;
-public final class ama implements View.OnTouchListener {
-    public final byte a;
-    public final Rect b;
-    public final rma c;
-
-    public ama(rma rmaVar, byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.c = rmaVar;
-                this.b = new Rect();
-                return;
-            default:
-                this.c = rmaVar;
-                this.b = new Rect();
-                return;
-        }
-    }
-
-    @Override
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        m8 m8Var;
-        m8 m8Var2;
-        byte b = this.a;
-        rma rmaVar = this.c;
-        Rect rect = this.b;
-        switch (b) {
-            case 0:
-                if (motionEvent.getActionMasked() == 0 && (m8Var = rmaVar.D2) != null && m8Var.isShowing()) {
-                    view.getHitRect(rect);
-                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                        rmaVar.D2.d(true);
-                    }
-                }
-                return false;
-            default:
-                if (motionEvent.getActionMasked() == 0 && (m8Var2 = rmaVar.D2) != null && m8Var2.isShowing()) {
-                    view.getHitRect(rect);
-                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                        rmaVar.D2.d(true);
-                    }
-                }
-                return false;
-        }
-    }
+import android.content.SharedPreferences;
+import org.telegram.messenger.a;
+public abstract class ama {
+    public static final SharedPreferences a = a.b.getSharedPreferences("mainconfig", 0);
 }

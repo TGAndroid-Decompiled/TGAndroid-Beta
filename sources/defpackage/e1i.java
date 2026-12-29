@@ -1,46 +1,17 @@
 package defpackage;
+public final class e1i implements s08 {
+    public static final e1i a = new Object();
 
-import android.app.AppOpsManager;
-import android.content.Context;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
-import android.util.Log;
-public abstract class e1i {
-    public static boolean a(Context context, int i) {
-        if (b(i, context, "com.google.android.gms")) {
-            try {
-                PackageInfo packageInfo = context.getPackageManager().getPackageInfo("com.google.android.gms", 64);
-                s85 a = s85.a(context);
-                if (packageInfo != null) {
-                    if (!s85.b(packageInfo, false)) {
-                        if (s85.b(packageInfo, true)) {
-                            if (!o85.b(a.a)) {
-                                Log.w("GoogleSignatureVerifier", "Test-keys aren't accepted on this build.");
-                                return false;
-                            }
-                        }
-                    }
-                    return true;
-                }
-            } catch (PackageManager.NameNotFoundException unused) {
-                if (Log.isLoggable("UidVerifier", 3)) {
-                    Log.d("UidVerifier", "Package manager can't find google play services package, defaulting to false");
-                }
-            }
-        }
-        return false;
+    static {
+        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)), 3)));
     }
 
-    public static boolean b(int i, Context context, String str) {
-        try {
-            AppOpsManager appOpsManager = (AppOpsManager) a1g.a(context).a.getSystemService("appops");
-            if (appOpsManager != null) {
-                appOpsManager.checkPackage(i, str);
-                return true;
-            }
-            throw new NullPointerException("context.getSystemService(Context.APP_OPS_SERVICE) is null");
-        } catch (SecurityException unused) {
-            return false;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

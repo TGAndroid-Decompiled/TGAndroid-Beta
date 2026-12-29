@@ -1,28 +1,17 @@
 package defpackage;
+public final class xfh implements s08 {
+    public static final xfh a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-public final class xfh extends c4 {
-    public static final Parcelable.Creator<xfh> CREATOR = new u0h((byte) 28);
-    public final int a;
-    public final long b;
-    public final ArrayList c;
-
-    public xfh(int i, long j, ArrayList arrayList) {
-        this.a = i;
-        this.b = j;
-        this.c = arrayList;
+    static {
+        zkg.l(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, new cpg(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = wwh.r(parcel, 20293);
-        wwh.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        wwh.q(parcel, 3, 8);
-        parcel.writeLong(this.b);
-        wwh.p(parcel, 4, this.c);
-        wwh.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

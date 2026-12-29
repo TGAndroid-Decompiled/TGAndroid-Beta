@@ -1,14 +1,14 @@
 package defpackage;
-public final class m70 implements mz7 {
+public final class m70 implements s08 {
     public static final m70 a = new Object();
-    public static final kf4 b = kf4.c("clearBlob");
-    public static final kf4 c = kf4.c("encryptedBlob");
+    public static final lf4 b = lf4.c("clearBlob");
+    public static final lf4 c = lf4.c("encryptedBlob");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        sa4 sa4Var = (sa4) obj;
-        nz7 nz7Var = (nz7) obj2;
-        nz7Var.a(b, ((vb0) sa4Var).a);
-        nz7Var.a(c, ((vb0) sa4Var).b);
+        ta4 ta4Var = (ta4) obj;
+        t08 t08Var = (t08) obj2;
+        t08Var.a(b, ((vb0) ta4Var).a);
+        t08Var.a(c, ((vb0) ta4Var).b);
     }
 }

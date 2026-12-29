@@ -1,36 +1,53 @@
 package defpackage;
-public final class tf2 implements d8f {
-    public final byte a;
-    public final hg2 b;
 
-    public tf2(hg2 hg2Var, byte b) {
+import org.telegram.ui.ActionBar.e;
+public final class tf2 implements Runnable {
+    public final byte a;
+    public final ig2 b;
+
+    public tf2(ig2 ig2Var, byte b) {
         this.a = b;
-        this.b = hg2Var;
+        this.b = ig2Var;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
         byte b = this.a;
-        hg2 hg2Var = this.b;
+        ig2 ig2Var = this.b;
         switch (b) {
             case 0:
-                hg2Var.X1 = (ahd) obj;
-                hg2Var.W1 = true;
-                hg2Var.Q0(true);
-                hg2Var.V1 = false;
+                ig2Var.p1.f();
+                return;
+            case 1:
+                ig2Var.A0(true);
+                return;
+            case 2:
+                yv1 yv1Var = ig2Var.t1;
+                e m0 = sbb.m0(yv1Var.getMessagesController().O0(Long.valueOf(-yv1Var.a())), true);
+                ?? obj = new Object();
+                obj.a = true;
+                m0.setResourceProvider(yv1Var.getResourceProvider());
+                obj.c = new sd((byte) 23);
+                obj.d = new tf2(ig2Var, (byte) 3);
+                obj.b = new tf2(ig2Var, (byte) 4);
+                obj.e = true;
+                ig2Var.P1 = m0;
+                yv1Var.showAsSheet(m0, obj);
+                return;
+            case 3:
+                ig2Var.E0();
+                return;
+            case 4:
+                ig2Var.P1 = null;
+                return;
+            case 5:
+                ig2Var.E0();
+                return;
+            case 6:
+                ig2Var.P1 = null;
                 return;
             default:
-                ji1 ji1Var = (ji1) obj;
-                if (hg2Var.getContext() != null) {
-                    yv1 yv1Var = hg2Var.t1;
-                    gb6 gb6Var = new gb6(22, hg2Var.a, hg2Var.K0, hg2Var.getContext(), yv1Var);
-                    gb6Var.n1(ji1Var);
-                    gb6Var.m1(hg2Var.X1, true);
-                    gb6Var.o1(hg2Var.t1.a());
-                    gb6Var.K2 = new sf2(hg2Var, (byte) 2);
-                    gb6Var.show();
-                    return;
-                }
+                ig2Var.M1.c(ig2Var.y1);
                 return;
         }
     }

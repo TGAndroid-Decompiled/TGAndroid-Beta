@@ -1,25 +1,27 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
 public final class n6c extends h6c {
-    public ArrayList<b9c> users = new ArrayList<>();
-
     @Override
     public final String getName() {
-        return "inputPrivacyValueAllowUsers";
+        return "inputPhotoFileLocation";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.users = Vector.deserialize(inputSerializedData, new dpb((byte) 9), z);
+        this.id = inputSerializedData.readInt64(z);
+        this.access_hash = inputSerializedData.readInt64(z);
+        this.file_reference = inputSerializedData.readByteArray(z);
+        this.thumb_size = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(320652927);
-        Vector.serialize(outputSerializedData, this.users);
+        outputSerializedData.writeInt32(1075322878);
+        outputSerializedData.writeInt64(this.id);
+        outputSerializedData.writeInt64(this.access_hash);
+        outputSerializedData.writeByteArray(this.file_reference);
+        outputSerializedData.writeString(this.thumb_size);
     }
 }

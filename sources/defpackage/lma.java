@@ -1,26 +1,27 @@
 package defpackage;
-public final class lma implements Runnable {
-    public final byte a;
-    public final oma b;
-    public final int c;
-    public final String d;
 
-    public lma(oma omaVar, int i, String str) {
-        this.a = (byte) 1;
-        this.b = omaVar;
-        this.c = i;
-        this.d = str;
+import android.app.Activity;
+import android.content.Context;
+import org.telegram.messenger.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class lma extends e {
+    @Override
+    public final Context getContext() {
+        return nm.X(LaunchActivity.N1);
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lma.run():void");
+    public final int getCurrentAccount() {
+        return this.currentAccount;
     }
 
-    public lma(oma omaVar, String str, int i, byte b) {
-        this.a = b;
-        this.b = omaVar;
-        this.d = str;
-        this.c = i;
+    @Override
+    public final Activity getParentActivity() {
+        Activity X = nm.X(a.b);
+        if (X == null) {
+            return LaunchActivity.N1;
+        }
+        return X;
     }
 }

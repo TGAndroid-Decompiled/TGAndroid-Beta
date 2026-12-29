@@ -1,36 +1,174 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class tk9 extends LinearLayout {
-    public final TextView a;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class tk9 extends Drawable {
+    public final qm3 e;
+    public final qm3 f;
+    public float h;
+    public float i;
+    public final Rect a = new Rect();
+    public final i63 b = tw3.b;
+    public final int c = nm.M(24.0f);
+    public final int d = nm.M(24.0f);
+    public long g = -1;
 
-    public tk9(Context context, wie wieVar) {
-        super(context);
-        setOrientation(1);
-        cg0 cg0Var = new cg0(context);
-        cg0Var.setImageDrawable(new pa9(2131624332, nm.M(130.0f), nm.M(130.0f)));
-        addView(cg0Var, nqh.t(64, 64, 17, 0, 32, 0, 0));
-        TextView textView = new TextView(context);
-        this.a = textView;
-        cke.X(textView, aje.u6, wieVar);
-        textView.setTextSize(1, 14.0f);
-        textView.setGravity(17);
-        addView(textView, nqh.t(-1, -2, 7, 12, 12, 12, 24));
+    public tk9() {
+        qm3 qm3Var = new qm3((byte) 2);
+        this.e = qm3Var;
+        qm3Var.b.setColor(-2130706433);
+        qm3 qm3Var2 = new qm3((byte) 2);
+        this.f = qm3Var2;
+        qm3Var2.b.setColor(-2130706433);
+    }
+
+    public final void a(Canvas canvas, float f) {
+        Rect bounds = getBounds();
+        float interpolation = this.b.getInterpolation(f);
+        Rect rect = this.a;
+        rect.left = (int) (nm.M(2.0f) * this.h);
+        int M = bounds.bottom - ((int) (nm.M(6.0f) * this.i));
+        rect.bottom = M;
+        rect.right = bounds.right - rect.left;
+        rect.top = M - ((int) (nm.M(4.0f) * this.i));
+        qm3 qm3Var = this.f;
+        qm3Var.setBounds(rect);
+        qm3Var.draw(canvas);
+        int M2 = nm.M(12.0f);
+        rect.right = M2;
+        rect.left = M2;
+        int M3 = nm.M(8.0f);
+        rect.bottom = M3;
+        rect.top = M3;
+        rect.inset(-nm.M(nm.Y1(interpolation, 10, 11)), -nm.M(nm.Y1(interpolation, 2, 3)));
+        qm3 qm3Var2 = this.e;
+        qm3Var2.setBounds(rect);
+        qm3Var2.setAlpha(nm.Y1(interpolation, 128, 255));
+        qm3Var2.draw(canvas);
+    }
+
+    public final void b(Canvas canvas, float f) {
+        Rect bounds = getBounds();
+        float interpolation = this.b.getInterpolation(f);
+        Rect rect = this.a;
+        rect.left = (int) (nm.M(2.0f) * this.h);
+        int M = bounds.bottom - ((int) (nm.M(6.0f) * this.i));
+        rect.bottom = M;
+        rect.right = bounds.right - rect.left;
+        rect.top = M - ((int) (nm.M(4.0f) * this.i));
+        rect.offset(0, nm.M(nm.Y1(interpolation, 0, -8)));
+        qm3 qm3Var = this.f;
+        qm3Var.setBounds(rect);
+        qm3Var.draw(canvas);
+        rect.left = (int) (nm.O(nm.Y1(interpolation, 1, 2)) * this.h);
+        int O = (int) (nm.O(nm.Y1(interpolation, 5, 6)) * this.i);
+        rect.top = O;
+        rect.right = bounds.right - rect.left;
+        rect.bottom = O + ((int) (nm.O(nm.Y1(interpolation, 6, 4)) * this.i));
+        rect.offset(0, nm.M(nm.Y1(interpolation, 0, 8)));
+        qm3 qm3Var2 = this.e;
+        qm3Var2.setBounds(rect);
+        qm3Var2.setAlpha(255);
+        qm3Var2.draw(canvas);
+    }
+
+    public final void c(Canvas canvas, float f) {
+        Rect bounds = getBounds();
+        float interpolation = this.b.getInterpolation(f);
+        Rect rect = this.a;
+        rect.left = (int) (nm.M(2.0f) * this.h);
+        int M = bounds.bottom - ((int) (nm.M(6.0f) * this.i));
+        rect.bottom = M;
+        rect.right = bounds.right - rect.left;
+        rect.top = M - ((int) (nm.M(4.0f) * this.i));
+        rect.offset(0, nm.M(-8.0f));
+        qm3 qm3Var = this.f;
+        qm3Var.setBounds(rect);
+        qm3Var.draw(canvas);
+        rect.left = (int) (nm.O(2.0f) * this.h);
+        int O = (int) (nm.O(6.0f) * this.i);
+        rect.top = O;
+        rect.right = bounds.right - rect.left;
+        rect.bottom = O + ((int) (nm.O(4.0f) * this.i));
+        rect.offset(0, nm.M(8.0f));
+        qm3 qm3Var2 = this.e;
+        qm3Var2.setBounds(rect);
+        qm3Var2.setAlpha(nm.Y1(interpolation, 255, 128));
+        qm3Var2.draw(canvas);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-            size = nm.M(250.0f);
+    public final void draw(Canvas canvas) {
+        if (this.g > 0) {
+            int currentTimeMillis = (int) (System.currentTimeMillis() - this.g);
+            int i = currentTimeMillis - 300;
+            if (i >= 0) {
+                if (i < 150) {
+                    a(canvas, i / 150.0f);
+                } else {
+                    int i2 = currentTimeMillis - 750;
+                    if (i2 >= 0) {
+                        if (i2 < 200) {
+                            b(canvas, i2 / 200.0f);
+                        } else {
+                            int i3 = currentTimeMillis - 1250;
+                            if (i3 >= 0) {
+                                if (i3 < 150) {
+                                    c(canvas, i3 / 150.0f);
+                                } else {
+                                    c(canvas, 1.0f);
+                                    if (currentTimeMillis - 1400 >= 100) {
+                                        this.g = System.currentTimeMillis();
+                                    }
+                                }
+                            } else {
+                                b(canvas, 1.0f);
+                            }
+                        }
+                    } else {
+                        a(canvas, 1.0f);
+                    }
+                }
+            } else {
+                a(canvas, 0.0f);
+            }
+            invalidateSelf();
+            return;
         }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), i2);
+        a(canvas, 0.0f);
     }
 
-    public void set(CharSequence charSequence) {
-        this.a.setText(charSequence);
+    @Override
+    public final int getIntrinsicHeight() {
+        return this.d;
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return this.c;
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override
+    public final void onBoundsChange(Rect rect) {
+        this.h = rect.width() / this.c;
+        this.i = rect.height() / this.d;
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.e.setColorFilter(colorFilter);
+        this.f.setColorFilter(colorFilter);
+        invalidateSelf();
+    }
+
+    @Override
+    public final void setAlpha(int i) {
     }
 }

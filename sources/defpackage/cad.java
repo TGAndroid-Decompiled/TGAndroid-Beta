@@ -1,24 +1,14 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public abstract class cad extends TLObject {
-    public ArrayList<cqb> effects = new ArrayList<>();
-    public ArrayList<TLRPC.Document> documents = new ArrayList<>();
+import org.telegram.tgnet.OutputSerializedData;
+public final class cad extends aad {
+    @Override
+    public final String getName() {
+        return "contacts.contactsNotModified";
+    }
 
-    public static cad a(InputSerializedData inputSerializedData, int i, boolean z) {
-        cad cadVar;
-        if (i != -1109696146) {
-            if (i != -772957605) {
-                cadVar = null;
-            } else {
-                cadVar = new cad();
-            }
-        } else {
-            cadVar = new cad();
-        }
-        return (cad) TLObject.TLdeserialize("messages.AvailableEffects", cadVar, inputSerializedData, i, z);
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1219778094);
     }
 }

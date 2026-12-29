@@ -1,39 +1,40 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class jkb extends AnimatorListenerAdapter {
+import android.animation.ValueAnimator;
+public final class jkb implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final zjb b;
+    public final rlb b;
 
-    public jkb(zjb zjbVar, byte b) {
+    public jkb(rlb rlbVar, byte b) {
         this.a = b;
-        this.b = zjbVar;
+        this.b = rlbVar;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        zjb zjbVar = this.b;
+        rlb rlbVar = this.b;
         switch (b) {
             case 0:
-                super.onAnimationEnd(animator);
-                qkb qkbVar = zjbVar.b;
-                tm9 tm9Var = qkbVar.x1;
-                if (tm9Var != null) {
-                    tm9Var.b();
-                    qkbVar.w.removeView(qkbVar.x1);
-                }
-                qkbVar.x1 = null;
-                qkbVar.U();
+                rlbVar.Q0.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 1:
+                rlbVar.v1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 2:
+                rlbVar.v1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 3:
+                rlbVar.w1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 4:
+                rlbVar.w1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 return;
             default:
-                super.onAnimationEnd(animator);
-                tm9 tm9Var2 = zjbVar.b.x1;
-                if (tm9Var2 != null) {
-                    tm9Var2.a(true);
-                    return;
-                }
+                rlbVar.M = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                rlbVar.m();
+                rlbVar.r.invalidate();
+                rlbVar.n.invalidate();
                 return;
         }
     }

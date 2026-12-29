@@ -93,11 +93,11 @@ public class NativeInstance {
 
     public static NativeInstance make(String str, Instance.Config config, String str2, Instance.Endpoint[] endpointArr, Instance.Proxy proxy, int i, Instance.EncryptionKey encryptionKey, VideoSink videoSink, long j, AudioLevelsCallback audioLevelsCallback, int i2, String str3) {
         String str4;
-        if (y21.a) {
+        if (z21.a) {
             StringBuilder sb = new StringBuilder("create new tgvoip instance, version ");
             str4 = str;
             sb.append(str4);
-            tg4.b(sb.toString());
+            ug4.b(sb.toString());
         } else {
             str4 = str;
         }
@@ -116,7 +116,7 @@ public class NativeInstance {
         nativeInstance.audioLevelsCallback = audioLevelsCallback;
         nativeInstance.unknownParticipantsCallback = videoSourcesCallback;
         nativeInstance.isGroup = true;
-        nativeInstance.nativePtr = makeGroupNativeInstance(nativeInstance, str, fna.T, j, z, z2, z3, i, z4, groupSettings.weightsPath, groupSettings.fixedPacketLossPercent, groupSettings.receiveEnabled);
+        nativeInstance.nativePtr = makeGroupNativeInstance(nativeInstance, str, apa.T, j, z, z2, z3, i, z4, groupSettings.weightsPath, groupSettings.fixedPacketLossPercent, groupSettings.receiveEnabled);
         return nativeInstance;
     }
 
@@ -155,7 +155,7 @@ public class NativeInstance {
         if (this.isGroup && iArr != null && iArr.length == 0) {
             return;
         }
-        nm.h3(new t47(this, iArr, fArr, zArr, (byte) 12));
+        nm.h3(new f57(this, iArr, fArr, zArr, (byte) 13));
     }
 
     private void onBroadcastStateChanged(boolean z, boolean z2) {
@@ -167,15 +167,15 @@ public class NativeInstance {
 
     private void onEmitJoinPayload(String str, int i) {
         try {
-            nm.h3(new lb5(this, i, str, (byte) 18));
+            nm.h3(new nb5(this, i, str, (byte) 18));
         } catch (Exception e) {
-            tg4.g(e, true);
+            ug4.g(e, true);
         }
     }
 
     private void onNetworkStateUpdated(boolean z, boolean z2) {
         if (this.onStateUpdatedListener != null) {
-            nm.h3(new f34(this, z, z2, (byte) 1));
+            nm.h3(new g34(this, z, z2, (byte) 1));
         }
     }
 
@@ -183,7 +183,7 @@ public class NativeInstance {
         if (this.unknownParticipantsCallback == null) {
             return;
         }
-        nm.h3(new ti6(this, j, iArr, (byte) 23));
+        nm.h3(new oj6(this, j, iArr, (byte) 23));
     }
 
     public static void onRecordedSamples(byte[] bArr, int i, int i2) {
@@ -264,14 +264,14 @@ public class NativeInstance {
     public static native void switchCameraCapturer(long j, boolean z);
 
     private static synchronized void updateRecordedSamplesCallback() {
-        yl7 yl7Var;
+        dn7 dn7Var;
         synchronized (NativeInstance.class) {
             if (!ownAudioCapture && !ownAudioLevelMeter) {
-                yl7Var = null;
+                dn7Var = null;
             } else {
-                yl7Var = new yl7((byte) 3);
+                dn7Var = new dn7((byte) 3);
             }
-            CallAudioDevice.setOnRecordedSamples(yl7Var);
+            CallAudioDevice.setOnRecordedSamples(dn7Var);
         }
     }
 
@@ -401,7 +401,7 @@ public class NativeInstance {
         try {
             this.stopBarrier.await();
         } catch (Exception e) {
-            tg4.g(e, true);
+            ug4.g(e, true);
         }
         return this.finalState;
     }

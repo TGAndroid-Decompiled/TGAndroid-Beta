@@ -1,59 +1,58 @@
 package defpackage;
 
-import org.telegram.messenger.ImageReceiver;
-public final class cd2 extends ImageReceiver {
-    public final byte Q1 = 0;
-    public final od2 R1;
+import android.graphics.RectF;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextUtils;
+public final class cd2 implements Runnable {
+    public final byte a;
+    public final pd2 b;
 
-    public cd2(od2 od2Var) {
-        super(null);
-        this.R1 = od2Var;
+    public cd2(pd2 pd2Var, byte b) {
+        this.a = b;
+        this.b = pd2Var;
     }
 
     @Override
-    public final void invalidate() {
-        switch (this.Q1) {
+    public final void run() {
+        boolean K2;
+        switch (this.a) {
             case 0:
-                super.invalidate();
-                od2 od2Var = this.R1;
-                if (od2Var.F9 || od2Var.f7 || od2Var.o2() || od2Var.n2()) {
-                    od2Var.invalidate();
+                id2 id2Var = this.b.Eb;
+                if (id2Var != null) {
+                    id2Var.t();
                     return;
                 }
                 return;
             default:
-                super.invalidate();
-                return;
-        }
-    }
-
-    @Override
-    public final void q0(int[] iArr) {
-        yp8 yp8Var;
-        switch (this.Q1) {
-            case 1:
-                super.q0(iArr);
-                od2 od2Var = this.R1;
-                int[] iArr2 = od2Var.W0;
-                iArr2[0] = iArr[0];
-                iArr2[1] = iArr[1];
-                int M = nm.M(6.0f);
-                iArr2[3] = M;
-                iArr2[2] = M;
-                ud2 ud2Var = od2Var.A2;
-                if (ud2Var != null && (yp8Var = ud2Var.m) != null) {
-                    yp8Var.b.q0(iArr2);
+                pd2 pd2Var = this.b;
+                cd2 cd2Var = pd2Var.jc;
+                dc7 dc7Var = pd2Var.W5;
+                if (dc7Var != null && (K2 = pd2Var.K2(dc7Var)) != pd2Var.n3) {
+                    pd2Var.n3 = K2;
+                    if (!K2) {
+                        nm.i3(cd2Var, 1000L);
+                        pd2Var.Sb = true;
+                        int M = pd2Var.j7 - nm.M(91.0f);
+                        pd2Var.k3 = new StaticLayout(TextUtils.ellipsize(fj6.M0(2131753919, null), yle.B2, M, TextUtils.TruncateAt.END), yle.B2, M, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+                    } else {
+                        dc7 dc7Var2 = pd2Var.W5;
+                        pd2Var.W5 = null;
+                        pd2Var.O3(dc7Var2, pd2Var.N, pd2Var.I, pd2Var.H, pd2Var.J);
+                    }
+                }
+                if (pd2Var.n3) {
+                    pd2Var.invalidate();
+                    pd2Var.Sb = false;
+                    return;
+                }
+                RectF rectF = pd2Var.i4;
+                pd2Var.invalidate(((int) rectF.left) - 5, ((int) rectF.top) - 5, ((int) rectF.right) + 5, ((int) rectF.bottom) + 5);
+                if (pd2Var.Sb) {
+                    nm.i3(cd2Var, 1000L);
                     return;
                 }
                 return;
-            default:
-                super.q0(iArr);
-                return;
         }
-    }
-
-    public cd2(od2 od2Var, od2 od2Var2) {
-        super(od2Var2);
-        this.R1 = od2Var;
     }
 }

@@ -1,58 +1,29 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 public final class dbe extends TLMethod {
-    public String endpoint;
-    private int flags;
-    public String payload;
-    public boolean post;
-    public String query;
+    public y6c call;
+    public ArrayList<sbc> users;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (-1399980519 != i) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
-        }
-        return (zhd) TLObject.TLdeserialize("toncenter.apiResponse", tLObject, inputSerializedData, i, z);
+        return y1d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "toncenter.performApiRequest";
+        return "phone.inviteToGroupCall";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(-1921262239);
-        boolean z2 = true;
-        int flag = TLObject.setFlag(this.flags, 1, this.post);
-        this.flags = flag;
-        if (this.query != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag2 = TLObject.setFlag(flag, 2, z);
-        this.flags = flag2;
-        if (this.payload == null) {
-            z2 = false;
-        }
-        int flag3 = TLObject.setFlag(flag2, 4, z2);
-        this.flags = flag3;
-        outputSerializedData.writeInt32(flag3);
-        outputSerializedData.writeString(this.endpoint);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeString(this.query);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeString(this.payload);
-        }
+        outputSerializedData.writeInt32(2067345760);
+        this.call.serializeToStream(outputSerializedData);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

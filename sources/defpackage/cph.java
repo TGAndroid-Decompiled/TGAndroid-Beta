@@ -1,20 +1,6 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class cph extends c4 {
-    public static final Parcelable.Creator<cph> CREATOR = new sjh((byte) 19);
-    public final boolean a;
-
-    public cph(boolean z) {
-        this.a = z;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = wwh.r(parcel, 20293);
-        wwh.q(parcel, 2, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        wwh.s(parcel, r);
+public abstract class cph {
+    public static final java.lang.Object a(defpackage.hpe r4, defpackage.y93 r5, java.lang.Throwable r6, defpackage.wy2 r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cph.a(hpe, y93, java.lang.Throwable, wy2):java.lang.Object");
     }
 }

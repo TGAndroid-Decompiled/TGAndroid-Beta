@@ -1,191 +1,252 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-public final class qke extends kf9 {
-    public boolean i3;
-    public float j3;
-    public final ple k3;
+import android.graphics.Color;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+import org.json.JSONException;
+import org.json.JSONObject;
+public final class qke extends c4 {
+    public static final Parcelable.Creator<qke> CREATOR = new pvg((byte) 6);
+    public float a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int h;
+    public int n;
+    public String r;
+    public int s;
+    public int w;
+    public String x;
+    public JSONObject y;
 
-    public qke(ple pleVar, Context context) {
-        super(context, null);
-        this.k3 = pleVar;
+    public qke(float f, int i, int i2, int i3, int i4, int i5, int i6, int i7, String str, int i8, int i9, String str2) {
+        this.a = f;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
+        this.f = i5;
+        this.h = i6;
+        this.n = i7;
+        this.r = str;
+        this.s = i8;
+        this.w = i9;
+        this.x = str2;
+        if (str2 != null) {
+            try {
+                this.y = new JSONObject(this.x);
+                return;
+            } catch (JSONException unused) {
+                this.y = null;
+                this.x = null;
+                return;
+            }
+        }
+        this.y = null;
     }
 
-    @Override
-    public final boolean M0(View view) {
-        kg9 W;
-        qke qkeVar = this.k3.z0;
-        View I = qkeVar.I(view);
-        if (I == null) {
-            W = null;
-        } else {
-            W = qkeVar.W(I);
-        }
-        if (W != null) {
-            int i = W.f;
-            ub2 ub2Var = ub2.a;
-            if (i == 10) {
-                return false;
+    public static final int d(String str) {
+        if (str != null && str.length() == 9 && str.charAt(0) == '#') {
+            try {
+                return Color.argb(Integer.parseInt(str.substring(7, 9), 16), Integer.parseInt(str.substring(1, 3), 16), Integer.parseInt(str.substring(3, 5), 16), Integer.parseInt(str.substring(5, 7), 16));
+            } catch (NumberFormatException unused) {
             }
+        }
+        return 0;
+    }
+
+    public static final String e(int i) {
+        return String.format("#%02X%02X%02X%02X", Integer.valueOf(Color.red(i)), Integer.valueOf(Color.green(i)), Integer.valueOf(Color.blue(i)), Integer.valueOf(Color.alpha(i)));
+    }
+
+    public final JSONObject b() {
+        JSONObject jSONObject = new JSONObject();
+        try {
+            jSONObject.put("fontScale", this.a);
+            int i = this.b;
+            if (i != 0) {
+                jSONObject.put("foregroundColor", e(i));
+            }
+            int i2 = this.c;
+            if (i2 != 0) {
+                jSONObject.put("backgroundColor", e(i2));
+            }
+            int i3 = this.d;
+            if (i3 != 0) {
+                if (i3 != 1) {
+                    if (i3 != 2) {
+                        if (i3 != 3) {
+                            if (i3 == 4) {
+                                jSONObject.put("edgeType", "DEPRESSED");
+                            }
+                        } else {
+                            jSONObject.put("edgeType", "RAISED");
+                        }
+                    } else {
+                        jSONObject.put("edgeType", "DROP_SHADOW");
+                    }
+                } else {
+                    jSONObject.put("edgeType", "OUTLINE");
+                }
+            } else {
+                jSONObject.put("edgeType", "NONE");
+            }
+            int i4 = this.e;
+            if (i4 != 0) {
+                jSONObject.put("edgeColor", e(i4));
+            }
+            int i5 = this.f;
+            if (i5 != 0) {
+                if (i5 != 1) {
+                    if (i5 == 2) {
+                        jSONObject.put("windowType", "ROUNDED_CORNERS");
+                    }
+                } else {
+                    jSONObject.put("windowType", "NORMAL");
+                }
+            } else {
+                jSONObject.put("windowType", "NONE");
+            }
+            int i6 = this.h;
+            if (i6 != 0) {
+                jSONObject.put("windowColor", e(i6));
+            }
+            if (this.f == 2) {
+                jSONObject.put("windowRoundedCornerRadius", this.n);
+            }
+            String str = this.r;
+            if (str != null) {
+                jSONObject.put("fontFamily", str);
+            }
+            switch (this.s) {
+                case 0:
+                    jSONObject.put("fontGenericFamily", "SANS_SERIF");
+                    break;
+                case 1:
+                    jSONObject.put("fontGenericFamily", "MONOSPACED_SANS_SERIF");
+                    break;
+                case 2:
+                    jSONObject.put("fontGenericFamily", "SERIF");
+                    break;
+                case 3:
+                    jSONObject.put("fontGenericFamily", "MONOSPACED_SERIF");
+                    break;
+                case 4:
+                    jSONObject.put("fontGenericFamily", "CASUAL");
+                    break;
+                case 5:
+                    jSONObject.put("fontGenericFamily", "CURSIVE");
+                    break;
+                case 6:
+                    jSONObject.put("fontGenericFamily", "SMALL_CAPITALS");
+                    break;
+            }
+            int i7 = this.w;
+            if (i7 != 0) {
+                if (i7 != 1) {
+                    if (i7 != 2) {
+                        if (i7 == 3) {
+                            jSONObject.put("fontStyle", "BOLD_ITALIC");
+                        }
+                    } else {
+                        jSONObject.put("fontStyle", "ITALIC");
+                    }
+                } else {
+                    jSONObject.put("fontStyle", "BOLD");
+                }
+            } else {
+                jSONObject.put("fontStyle", "NORMAL");
+            }
+            JSONObject jSONObject2 = this.y;
+            if (jSONObject2 != null) {
+                jSONObject.put("customData", jSONObject2);
+            }
+        } catch (JSONException unused) {
+        }
+        return jSONObject;
+    }
+
+    public final boolean equals(Object obj) {
+        boolean z;
+        boolean z2;
+        if (this == obj) {
             return true;
         }
-        return true;
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        kg9 W;
-        boolean drawChild = super.drawChild(canvas, view, j);
-        if (view instanceof od2) {
-            od2 od2Var = (od2) view;
-            od2Var.getMessageObject();
-            ImageReceiver avatarImage = od2Var.getAvatarImage();
-            if (avatarImage != null) {
-                int top = view.getTop();
-                boolean V2 = od2Var.V2();
-                ple pleVar = this.k3;
-                if (V2 && (W = pleVar.z0.W(view)) != null) {
-                    if (pleVar.z0.N(W.b() - 1) != null) {
-                        avatarImage.P0 = -nm.M(1000.0f);
-                        avatarImage.g(canvas);
-                        return drawChild;
-                    }
-                }
-                float translationX = od2Var.getTranslationX();
-                int layoutHeight = od2Var.getLayoutHeight() + view.getTop();
-                int measuredHeight = pleVar.z0.getMeasuredHeight() - pleVar.z0.getPaddingBottom();
-                if (layoutHeight > measuredHeight) {
-                    layoutHeight = measuredHeight;
-                }
-                if (od2Var.W2() && (r10 = pleVar.z0.W(view)) != null) {
-                    int i = 0;
-                    while (i < 20) {
-                        i++;
-                        kg9 W2 = pleVar.z0.N(W2.b() + 1);
-                        if (W2 == null) {
-                            break;
-                        }
-                        View view2 = W2.a;
-                        int top2 = view2.getTop();
-                        if (layoutHeight - nm.M(48.0f) < view2.getBottom()) {
-                            translationX = Math.min(view2.getTranslationX(), translationX);
-                        }
-                        if ((view2 instanceof od2) && ((od2) view2).W2()) {
-                            top = top2;
-                        } else {
-                            top = top2;
-                            break;
-                        }
-                    }
-                }
-                if (layoutHeight - nm.M(48.0f) < top) {
-                    layoutHeight = nm.M(48.0f) + top;
-                }
-                int i2 = (translationX > 0.0f ? 1 : (translationX == 0.0f ? 0 : -1));
-                if (i2 != 0) {
-                    canvas.save();
-                    canvas.translate(translationX, 0.0f);
-                }
-                avatarImage.P0 = layoutHeight - nm.M(44.0f);
-                avatarImage.g(canvas);
-                if (i2 != 0) {
-                    canvas.restore();
-                }
-            }
-        }
-        return drawChild;
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.k3.f1();
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int action = motionEvent.getAction();
-        ple pleVar = this.k3;
-        if (action == 1) {
-            if (!pleVar.w0 && (pleVar.G1 instanceof qtf) && pleVar.Q0[0].getVisibility() == 0) {
-                pleVar.s1(0, false, true);
-            }
-            pleVar.w0 = false;
-        }
-        if (pleVar.f2) {
-            if (motionEvent.getAction() == 0) {
-                this.j3 = motionEvent.getX();
-                motionEvent.getY();
-                if (getParent() != null) {
-                    getParent().requestDisallowInterceptTouchEvent(true);
-                }
-                this.i3 = true;
-            } else if (motionEvent.getAction() == 2) {
-                if (!this.i3 && Math.abs(this.j3 - motionEvent.getX()) > nm.e) {
-                    if (getParent() != null) {
-                        getParent().requestDisallowInterceptTouchEvent(true);
-                    }
-                    this.i3 = true;
-                }
-            } else if (motionEvent.getAction() == 3 || motionEvent.getAction() == 1) {
-                this.i3 = false;
-                if (getParent() != null) {
-                    getParent().requestDisallowInterceptTouchEvent(false);
-                }
-            }
-            pleVar.X1.a(motionEvent);
-        }
-        if (!this.i3 && !super.onTouchEvent(motionEvent)) {
+        if (!(obj instanceof qke)) {
             return false;
         }
-        return true;
+        qke qkeVar = (qke) obj;
+        JSONObject jSONObject = this.y;
+        if (jSONObject != null) {
+            z = false;
+        } else {
+            z = true;
+        }
+        JSONObject jSONObject2 = qkeVar.y;
+        if (jSONObject2 != null) {
+            z2 = false;
+        } else {
+            z2 = true;
+        }
+        if (z != z2) {
+            return false;
+        }
+        if ((jSONObject == null || jSONObject2 == null || x36.a(jSONObject, jSONObject2)) && this.a == qkeVar.a && this.b == qkeVar.b && this.c == qkeVar.c && this.d == qkeVar.d && this.e == qkeVar.e && this.f == qkeVar.f && this.h == qkeVar.h && this.n == qkeVar.n && hf1.d(this.r, qkeVar.r) && this.s == qkeVar.s && this.w == qkeVar.w) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Float.valueOf(this.a), Integer.valueOf(this.b), Integer.valueOf(this.c), Integer.valueOf(this.d), Integer.valueOf(this.e), Integer.valueOf(this.f), Integer.valueOf(this.h), Integer.valueOf(this.n), this.r, Integer.valueOf(this.s), Integer.valueOf(this.w), String.valueOf(this.y)});
     }
 
     @Override
-    public final void s1(View view, float f, float f2, boolean z) {
-        if (z && (view instanceof od2) && !((od2) view).O2(f)) {
-            return;
+    public final void writeToParcel(Parcel parcel, int i) {
+        String jSONObject;
+        JSONObject jSONObject2 = this.y;
+        if (jSONObject2 == null) {
+            jSONObject = null;
+        } else {
+            jSONObject = jSONObject2.toString();
         }
-        super.s1(view, f, f2, z);
-    }
-
-    @Override
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        ple pleVar = this.k3;
-        int i = 0;
-        if (pleVar.O0 != null) {
-            int i2 = 0;
-            while (true) {
-                vsf[] vsfVarArr = pleVar.O0;
-                if (i2 >= vsfVarArr.length) {
-                    break;
-                }
-                vsfVarArr[i2].invalidate();
-                i2++;
-            }
-        }
-        if (pleVar.P0 != null) {
-            while (true) {
-                vsf[] vsfVarArr2 = pleVar.P0;
-                if (i >= vsfVarArr2.length) {
-                    break;
-                }
-                vsfVarArr2[i].invalidate();
-                i++;
-            }
-        }
-        uke ukeVar = pleVar.I0;
-        if (ukeVar != null) {
-            ukeVar.invalidate();
-        }
-        uke ukeVar2 = pleVar.J0;
-        if (ukeVar2 != null) {
-            ukeVar2.invalidate();
-        }
+        this.x = jSONObject;
+        int r = n0i.r(parcel, 20293);
+        float f = this.a;
+        n0i.q(parcel, 2, 4);
+        parcel.writeFloat(f);
+        int i2 = this.b;
+        n0i.q(parcel, 3, 4);
+        parcel.writeInt(i2);
+        int i3 = this.c;
+        n0i.q(parcel, 4, 4);
+        parcel.writeInt(i3);
+        int i4 = this.d;
+        n0i.q(parcel, 5, 4);
+        parcel.writeInt(i4);
+        int i5 = this.e;
+        n0i.q(parcel, 6, 4);
+        parcel.writeInt(i5);
+        int i6 = this.f;
+        n0i.q(parcel, 7, 4);
+        parcel.writeInt(i6);
+        int i7 = this.h;
+        n0i.q(parcel, 8, 4);
+        parcel.writeInt(i7);
+        int i8 = this.n;
+        n0i.q(parcel, 9, 4);
+        parcel.writeInt(i8);
+        n0i.l(parcel, 10, this.r);
+        int i9 = this.s;
+        n0i.q(parcel, 11, 4);
+        parcel.writeInt(i9);
+        int i10 = this.w;
+        n0i.q(parcel, 12, 4);
+        parcel.writeInt(i10);
+        n0i.l(parcel, 13, this.x);
+        n0i.s(parcel, r);
     }
 }

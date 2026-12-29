@@ -1,43 +1,24 @@
 package defpackage;
-
-import android.webkit.JsResult;
-public final class vw0 implements re {
+public final class vw0 implements ubf {
     public final byte a;
-    public final boolean[] b;
-    public final JsResult c;
+    public final ox3 b;
 
-    public vw0(boolean[] zArr, JsResult jsResult, byte b) {
+    public vw0(ox3 ox3Var, byte b) {
         this.a = b;
-        this.b = zArr;
-        this.c = jsResult;
+        this.b = ox3Var;
     }
 
     @Override
-    public final void u(ze zeVar, int i) {
+    public final void a(Object obj) {
         byte b = this.a;
-        JsResult jsResult = this.c;
-        boolean[] zArr = this.b;
+        ox3 ox3Var = this.b;
         switch (b) {
             case 0:
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    jsResult.cancel();
-                    return;
-                }
-                return;
-            case 1:
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    jsResult.confirm();
-                    return;
-                }
+                nm.x1(ox3Var);
+                nm.i3((Runnable) obj, 80L);
                 return;
             default:
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    jsResult.confirm();
-                    return;
-                }
+                ox3Var.I(((Integer) obj).intValue());
                 return;
         }
     }

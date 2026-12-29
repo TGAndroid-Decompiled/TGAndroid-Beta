@@ -3,7 +3,7 @@ package defpackage;
 import android.content.Context;
 import android.widget.FrameLayout;
 import org.telegram.ui.ActionBar.a;
-public final class ey0 extends o32 {
+public final class ey0 extends p32 {
     public final byte g0;
     public final Object h0;
 

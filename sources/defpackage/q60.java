@@ -7,8 +7,8 @@ import java.lang.reflect.Method;
 public final class q60 {
     public boolean A;
     public long B;
-    public final pp6 a;
-    public final apb b;
+    public final kq6 a;
+    public final irb b;
     public final long[] c;
     public final AudioTrack d;
     public final int e;
@@ -34,10 +34,10 @@ public final class q60 {
     public long y;
     public long z;
 
-    public q60(pp6 pp6Var, apb apbVar, AudioTrack audioTrack, int i, int i2, int i3) {
+    public q60(kq6 kq6Var, irb irbVar, AudioTrack audioTrack, int i, int i2, int i3) {
         long j;
-        this.a = pp6Var;
-        this.b = apbVar;
+        this.a = kq6Var;
+        this.b = irbVar;
         this.d = audioTrack;
         try {
             this.m = AudioTrack.class.getMethod("getLatency", null);
@@ -46,13 +46,13 @@ public final class q60 {
         this.c = new long[10];
         this.z = -9223372036854775807L;
         this.y = -9223372036854775807L;
-        this.h = new e60(audioTrack, pp6Var);
+        this.h = new e60(audioTrack, kq6Var);
         int sampleRate = audioTrack.getSampleRate();
         this.e = sampleRate;
-        boolean P = t7f.P(i);
+        boolean P = lbf.P(i);
         this.g = P;
         if (P) {
-            j = t7f.e0(sampleRate, i3 / i2);
+            j = lbf.e0(sampleRate, i3 / i2);
         } else {
             j = -9223372036854775807L;
         }
@@ -111,16 +111,16 @@ public final class q60 {
         int i2 = this.e;
         if (i == 0) {
             if (this.u != -9223372036854775807L) {
-                F = t7f.e0(i2, c());
+                F = lbf.e0(i2, c());
             } else {
-                F = t7f.e0(i2, a());
+                F = lbf.e0(i2, a());
             }
         } else {
-            F = t7f.F(j + this.k, this.i);
+            F = lbf.F(j + this.k, this.i);
         }
         long max = Math.max(0L, F - this.n);
         if (this.u != -9223372036854775807L) {
-            return Math.min(t7f.e0(i2, this.x), max);
+            return Math.min(lbf.e0(i2, this.x), max);
         }
         return max;
     }
@@ -130,20 +130,20 @@ public final class q60 {
             return this.w;
         }
         this.b.getClass();
-        return this.w + t7f.s(this.e, t7f.F(t7f.X(SystemClock.elapsedRealtime()) - this.u, this.i));
+        return this.w + lbf.s(this.e, lbf.F(lbf.X(SystemClock.elapsedRealtime()) - this.u, this.i));
     }
 
     public final void d(long j) {
         long j2 = this.j;
         if (j2 != -9223372036854775807L && j >= j2) {
-            long J = t7f.J(j - j2, this.i);
+            long J = lbf.J(j - j2, this.i);
             this.b.getClass();
-            long currentTimeMillis = System.currentTimeMillis() - t7f.n0(J);
+            long currentTimeMillis = System.currentTimeMillis() - lbf.n0(J);
             this.j = -9223372036854775807L;
-            ze6 ze6Var = ((n60) this.a.b).i;
-            ze6Var.getClass();
-            if (Thread.currentThread() == ze6Var.b) {
-                ze6Var.e(-1, new j60((byte) 0, currentTimeMillis));
+            df6 df6Var = ((n60) this.a.b).i;
+            df6Var.getClass();
+            if (Thread.currentThread() == df6Var.b) {
+                df6Var.e(-1, new j60((byte) 0, currentTimeMillis));
             }
         }
     }

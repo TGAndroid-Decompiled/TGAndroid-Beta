@@ -1,36 +1,18 @@
 package defpackage;
+public final class s93 {
+    public final rr7 a;
+    public final ji9 b;
+    public final mi9 c;
+    public final pa3 d;
 
-import java.io.Serializable;
-import java.util.Iterator;
-public final class s93 extends dob implements ww4 {
-    public Object a;
-    public Serializable b;
-    public Object c;
-    public Object d;
-    public Iterator e;
-    public int f;
-    public byte h;
-    public final oa3 n;
-    public final ewf r;
-
-    public s93(oa3 oa3Var, ewf ewfVar, uy2 uy2Var) {
-        super(1, uy2Var);
-        this.n = oa3Var;
-        this.r = ewfVar;
+    public s93(rr7 rr7Var, ji9 ji9Var, mi9 mi9Var, pa3 pa3Var) {
+        this.a = rr7Var;
+        this.b = ji9Var;
+        this.c = mi9Var;
+        this.d = pa3Var;
     }
 
-    @Override
-    public final uy2 create(uy2 uy2Var) {
-        return new s93(this.n, this.r, uy2Var);
-    }
-
-    @Override
-    public final Object invoke(Object obj) {
-        return ((s93) create((uy2) obj)).invokeSuspend(j4f.a);
-    }
-
-    @Override
-    public final java.lang.Object invokeSuspend(java.lang.Object r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.s93.invokeSuspend(java.lang.Object):java.lang.Object");
+    public final java.lang.Object a(defpackage.z83 r9, defpackage.xy2 r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.s93.a(z83, xy2):java.lang.Object");
     }
 }

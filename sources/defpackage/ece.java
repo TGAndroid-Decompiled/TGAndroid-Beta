@@ -1,40 +1,34 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class ece extends TLMethod {
-    private int flags;
-    public w2c password;
-    public n9c wallet;
+    public g8c peer;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return a2d.a(inputSerializedData, i, z);
+        TLObject tLObject;
+        if (1230586490 != i) {
+            tLObject = null;
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.prepaid_giveaways = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (ujd) TLObject.TLdeserialize("premium.boostsStatus", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "wallet.replaceWallet";
+        return "premium.getBoostsStatus";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(-658034964);
-        int i = this.flags;
-        if (this.password != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 1, z);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.wallet.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.password.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(70197089);
+        this.peer.serializeToStream(outputSerializedData);
     }
 }

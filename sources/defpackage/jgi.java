@@ -1,30 +1,35 @@
 package defpackage;
+public final class jgi extends pki {
+    private static final jgi zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private w8i zzg;
 
-import android.content.Context;
-import java.lang.ref.WeakReference;
-import org.telegram.ui.LaunchActivity;
-public final class jgi {
-    public static WeakReference b;
-    public final hf4 a;
-
-    public jgi(Context context) {
-        this.a = new t75(context, hvg.a, jp.g, new kl2((byte) 21));
+    static {
+        ?? pkiVar = new pki();
+        zzb = pkiVar;
+        pki.e(jgi.class, pkiVar);
     }
 
-    public static synchronized jgi a(LaunchActivity launchActivity) {
-        jgi jgiVar;
-        synchronized (jgi.class) {
-            WeakReference weakReference = b;
-            if (weakReference == null) {
-                jgiVar = null;
-            } else {
-                jgiVar = (jgi) weakReference.get();
+    @Override
+    public final Object h(int i, pki pkiVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new oki(zzb);
+                }
+                return new pki();
             }
-            if (jgiVar == null) {
-                jgiVar = new jgi(launchActivity.getApplicationContext());
-                b = new WeakReference(jgiVar);
-            }
+            return new mmi(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002ဋ\u0001\u0003ဉ\u0002", new Object[]{"zzd", "zze", ll2.x, "zzf", "zzg"});
         }
-        return jgiVar;
+        return (byte) 1;
     }
 }

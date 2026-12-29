@@ -1,49 +1,25 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.Locale;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 public final class ova {
-    public final long a;
-    public final long b;
-    public final int c;
+    public final ActionBarPopupWindow$ActionBarPopupWindowLayout a;
+    public final Drawable b;
+    public final Drawable c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
 
-    public ova(long j, int i, long j2) {
-        boolean z;
-        if (j < j2) {
-            z = true;
-        } else {
-            z = false;
-        }
-        evh.f(z);
-        this.a = j;
-        this.b = j2;
-        this.c = i;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && ova.class == obj.getClass()) {
-            ova ovaVar = (ova) obj;
-            if (this.a == ovaVar.a && this.b == ovaVar.b && this.c == ovaVar.c) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b), Integer.valueOf(this.c));
-    }
-
-    public final String toString() {
-        String str = t7f.a;
-        Locale locale = Locale.US;
-        StringBuilder o = vs8.o(this.a, "Segment: startTimeMs=", ", endTimeMs=");
-        o.append(this.b);
-        o.append(", speedDivisor=");
-        o.append(this.c);
-        return o.toString();
+    public ova(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        this.a = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout.getBackground();
+        this.c = actionBarPopupWindow$ActionBarPopupWindowLayout.getBackgroundDrawable();
+        this.d = actionBarPopupWindow$ActionBarPopupWindowLayout.getBackgroundColor();
+        this.e = actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingLeft();
+        this.f = actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingTop();
+        this.g = actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingRight();
+        this.h = actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingBottom();
     }
 }

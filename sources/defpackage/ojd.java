@@ -1,14 +1,41 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public abstract class ojd {
-    public static TLRPC.Document a(TLRPC.MessageMedia messageMedia) {
-        if (!messageMedia.alt_documents.isEmpty()) {
-            gj7 w1 = gj7.w1(b6f.w0);
-            if (!w1.getUserConfig().p() || !w1.W3) {
-                return messageMedia.alt_documents.get(0);
-            }
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class ojd extends TLObject {
+    public olc phone_call;
+    public ArrayList<k2d> users;
+
+    public static ojd a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (-326966976 != i) {
+            tLObject = null;
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.users = new ArrayList<>();
+            tLObject = tLObject2;
         }
-        return messageMedia.document;
+        return (ojd) TLObject.TLdeserialize("phone.phoneCall", tLObject, inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "phone.phoneCall";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.phone_call = olc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-326966976);
+        this.phone_call.serializeToStream(outputSerializedData);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

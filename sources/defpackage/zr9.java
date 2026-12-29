@@ -1,12 +1,8 @@
 package defpackage;
-
-import org.telegram.tgnet.tl.TL_iv;
 public final class zr9 {
-    public final TL_iv.RichText a;
-    public final int b;
+    public final fs9 a;
 
-    public zr9(TL_iv.RichText richText, int i) {
-        this.a = richText;
-        this.b = i;
+    public zr9(fs9 fs9Var) {
+        this.a = fs9Var;
     }
 }

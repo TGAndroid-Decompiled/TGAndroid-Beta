@@ -33,7 +33,7 @@ public final class h40 implements Runnable {
                     nm.h3(new h40(i40Var, new ArrayList(), str3));
                     return;
                 }
-                String S0 = ki6.D0().S0(lowerCase, true, false);
+                String S0 = fj6.D0().S0(lowerCase, true, false);
                 if (!lowerCase.equals(S0) && S0.length() != 0) {
                     str2 = S0;
                 }
@@ -50,18 +50,18 @@ public final class h40 implements Runnable {
                 }
                 ArrayList arrayList2 = new ArrayList();
                 for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                    xa7 xa7Var = (xa7) arrayList.get(i3);
+                    dc7 dc7Var = (dc7) arrayList.get(i3);
                     int i4 = 0;
                     while (true) {
                         if (i4 < i2) {
                             String str4 = strArr[i4];
-                            String M0 = xa7Var.M0();
+                            String M0 = dc7Var.M0();
                             if (M0 != null && M0.length() != 0) {
                                 if (M0.toLowerCase().contains(str4)) {
-                                    arrayList2.add(xa7Var);
+                                    arrayList2.add(dc7Var);
                                 } else {
-                                    int i5 = xa7Var.D;
-                                    TLRPC.Message message = xa7Var.k;
+                                    int i5 = dc7Var.D;
+                                    TLRPC.Message message = dc7Var.k;
                                     if (i5 == 0) {
                                         document = message.media.webpage.document;
                                     } else {
@@ -70,15 +70,15 @@ public final class h40 implements Runnable {
                                     int i6 = 0;
                                     while (true) {
                                         if (i6 < document.attributes.size()) {
-                                            TLRPC.DocumentAttribute documentAttribute = document.attributes.get(i6);
-                                            if (documentAttribute instanceof TLRPC.TL_documentAttributeAudio) {
-                                                String str5 = documentAttribute.performer;
+                                            u0c u0cVar = document.attributes.get(i6);
+                                            if (u0cVar instanceof TLRPC.TL_documentAttributeAudio) {
+                                                String str5 = u0cVar.performer;
                                                 if (str5 != null) {
                                                     z = str5.toLowerCase().contains(str4);
                                                 } else {
                                                     z = false;
                                                 }
-                                                if (!z && (str = documentAttribute.title) != null) {
+                                                if (!z && (str = u0cVar.title) != null) {
                                                     z = str.toLowerCase().contains(str4);
                                                 }
                                             } else {
@@ -89,7 +89,7 @@ public final class h40 implements Runnable {
                                         }
                                     }
                                     if (z) {
-                                        arrayList2.add(xa7Var);
+                                        arrayList2.add(dc7Var);
                                     }
                                 }
                             }
@@ -107,7 +107,7 @@ public final class h40 implements Runnable {
                     i40Var.e = str3;
                     i40Var.f();
                     j40Var.r1.m0(0);
-                    g59.q(null, null, 2131747809, new Object[]{str3}, j40Var.v1);
+                    y69.q(null, null, 2131747776, new Object[]{str3}, j40Var.v1);
                     return;
                 }
                 return;

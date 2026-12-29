@@ -1,74 +1,42 @@
 package defpackage;
+public final class k8f extends re3 {
+    public final l8f F;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashSet;
-import org.json.JSONArray;
-import org.json.JSONException;
-public final class k8f extends c4 {
-    public static final Parcelable.Creator<k8f> CREATOR = new sbg((byte) 22);
-    public final ArrayList a;
-
-    public k8f(ArrayList arrayList) {
-        this.a = arrayList;
-    }
-
-    public final JSONArray b() {
-        try {
-            JSONArray jSONArray = new JSONArray();
-            ArrayList arrayList = this.a;
-            if (arrayList != null) {
-                for (int i = 0; i < arrayList.size(); i++) {
-                    l8f l8fVar = (l8f) arrayList.get(i);
-                    JSONArray jSONArray2 = new JSONArray();
-                    jSONArray2.put((int) l8fVar.c);
-                    jSONArray2.put((int) l8fVar.b);
-                    jSONArray2.put((int) l8fVar.c);
-                    jSONArray.put(i, jSONArray2);
-                }
-            }
-            return jSONArray;
-        } catch (JSONException e) {
-            wte.i("Error encoding UvmEntries to JSON object", e);
-            return null;
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof k8f) {
-            ArrayList arrayList = ((k8f) obj).a;
-            ArrayList arrayList2 = this.a;
-            if (arrayList2 == null) {
-                if (arrayList == null) {
-                    return true;
-                }
-                return false;
-            } else if (arrayList != null && arrayList2.containsAll(arrayList) && arrayList.containsAll(arrayList2)) {
-                return true;
-            } else {
-                return false;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        HashSet hashSet;
-        ArrayList arrayList = this.a;
-        if (arrayList == null) {
-            hashSet = null;
-        } else {
-            hashSet = new HashSet(arrayList);
-        }
-        return Arrays.hashCode(new Object[]{hashSet});
+    public k8f(l8f l8fVar) {
+        this.F = l8fVar;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = wwh.r(parcel, 20293);
-        wwh.p(parcel, 1, this.a);
-        wwh.s(parcel, r);
+    public final void M() {
+        l8f l8fVar = this.F;
+        if (l8fVar.h1()) {
+            l8fVar.invalidate();
+        }
+        l8fVar.O1();
+    }
+
+    @Override
+    public final void O() {
+        l8f l8fVar = this.F;
+        if (l8fVar.h1()) {
+            l8fVar.invalidate();
+        }
+        l8fVar.O1();
+    }
+
+    @Override
+    public final void P(ci9 ci9Var) {
+        l8f l8fVar = this.F;
+        l8fVar.invalidate();
+        l8fVar.O1();
+    }
+
+    @Override
+    public final void Q() {
+        l8f l8fVar = this.F;
+        if (l8fVar.h1()) {
+            l8fVar.invalidate();
+        }
+        l8fVar.O1();
     }
 }

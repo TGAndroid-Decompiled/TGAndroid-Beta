@@ -1,3 +1,3 @@
 package defpackage;
-public interface zw4 extends lx4 {
+public interface zw4 extends mx4 {
 }

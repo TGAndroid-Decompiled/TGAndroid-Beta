@@ -1,3 +1,9 @@
 package defpackage;
-public abstract class w49 implements ke1 {
+
+import android.os.Handler;
+import android.os.Looper;
+public abstract class w49 {
+    public static Handler a(Looper looper) {
+        return Handler.createAsync(looper);
+    }
 }

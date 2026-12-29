@@ -1,26 +1,28 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-public final class l8d extends k8d {
-    public y9c config;
-    public int hash;
+import org.telegram.tgnet.TLObject;
+public abstract class l8d extends TLObject {
+    public g8d next_type;
+    public String phone_code_hash;
+    public int timeout;
+    public m8d type;
 
-    @Override
-    public final String getName() {
-        return "help.appConfig";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.hash = inputSerializedData.readInt32(z);
-        this.config = y9c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-585598930);
-        outputSerializedData.writeInt32(this.hash);
-        this.config.serializeToStream(outputSerializedData);
+    public static l8d a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -125665601) {
+            if (i != 596704836) {
+                if (i != 1577067778) {
+                    tLObject = null;
+                } else {
+                    tLObject = new TLObject();
+                }
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            tLObject = new TLObject();
+        }
+        return (l8d) TLObject.TLdeserialize("auth.SentCode", tLObject, inputSerializedData, i, z);
     }
 }

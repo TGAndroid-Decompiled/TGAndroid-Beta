@@ -23,8 +23,8 @@ public final class bd extends fc {
     public final ArrayList V;
     public final nc y;
 
-    public bd(int i, View view, un2 un2Var, wie wieVar) {
-        super(i, view, un2Var, wieVar);
+    public bd(int i, View view, vn2 vn2Var, ule uleVar) {
+        super(i, view, vn2Var, uleVar);
         this.J = new ArrayList();
         this.K = "";
         this.O = -1;
@@ -35,13 +35,13 @@ public final class bd extends fc {
         this.y = nc.c(i);
         xc xcVar = new xc(this, view.getContext());
         this.H = xcVar;
-        this.f.a(xcVar, nqh.o(264, -2));
+        this.f.a(xcVar, euh.o(264, -2));
     }
 
-    public static x4d e(String str, ArrayList arrayList) {
+    public static r7d e(String str, ArrayList arrayList) {
         for (int i = 0; i < arrayList.size(); i++) {
-            if (TextUtils.equals(((x4d) arrayList.get(i)).id, str)) {
-                return (x4d) arrayList.get(i);
+            if (TextUtils.equals(((r7d) arrayList.get(i)).id, str)) {
+                return (r7d) arrayList.get(i);
             }
         }
         return null;
@@ -50,7 +50,7 @@ public final class bd extends fc {
     @Override
     public final int getMenuAnchorTint() {
         int i = uc.h;
-        return aje.q1(0.06f, aje.u0(aje.Fe, this.d));
+        return yle.q1(0.06f, yle.u0(yle.Fe, this.d));
     }
 
     @Override
@@ -88,7 +88,7 @@ public final class bd extends fc {
             this.N = true;
             String str3 = this.K;
             String str4 = this.L;
-            jg2 jg2Var = new jg2(this, str3, (byte) 2);
+            kg2 kg2Var = new kg2(this, str3, (byte) 2);
             nc ncVar = this.y;
             ncVar.getClass();
             ?? tLMethod = new TLMethod();
@@ -102,7 +102,7 @@ public final class bd extends fc {
             }
             tLMethod.offset = str2;
             tLMethod.limit = 20;
-            this.O = ConnectionsManager.getInstance(ncVar.a).sendRequestTyped(tLMethod, new lc((byte) 0), jg2Var);
+            this.O = ConnectionsManager.getInstance(ncVar.a).sendRequestTyped(tLMethod, new lc((byte) 0), kg2Var);
             xcVar.c();
         }
     }

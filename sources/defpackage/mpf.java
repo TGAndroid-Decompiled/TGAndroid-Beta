@@ -1,36 +1,36 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.WalletEngine2;
-public final class mpf implements Runnable {
-    public final byte a;
-    public final WalletEngine2 b;
-    public final w7f c;
-    public final TL_wallet.walletTransaction d;
-    public final String e;
+import android.util.Base64;
+import java.util.ArrayList;
+import java.util.List;
+public abstract class mpf {
+    public static final cv5 a = new cv5(new int[]{0, 2, 1}, 3);
+    public static final cv5 b = new cv5(new int[]{0, 2, 1, 3, 4}, 5);
+    public static final cv5 c = new cv5(new int[]{0, 2, 1, 5, 3, 4}, 6);
+    public static final cv5 d = cv5.c(2, 1, 6, 5, 3, 4);
+    public static final cv5 e = cv5.c(2, 1, 7, 5, 6, 3, 4);
 
-    public mpf(WalletEngine2 walletEngine2, w7f w7fVar, TL_wallet.walletTransaction wallettransaction, String str, byte b) {
-        this.a = b;
-        this.b = walletEngine2;
-        this.c = w7fVar;
-        this.d = wallettransaction;
-        this.e = str;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        String str = this.e;
-        TL_wallet.walletTransaction wallettransaction = this.d;
-        w7f w7fVar = this.c;
-        WalletEngine2 walletEngine2 = this.b;
-        switch (b) {
-            case 0:
-                walletEngine2.lambda$emulateRotateKey$32(w7fVar, wallettransaction, str);
-                return;
-            default:
-                walletEngine2.lambda$previewTonConnect$1(w7fVar, wallettransaction, str);
-                return;
+    public static on7 a(List list) {
+        ArrayList arrayList = new ArrayList();
+        for (int i = 0; i < list.size(); i++) {
+            String str = (String) list.get(i);
+            String str2 = lbf.a;
+            String[] split = str.split("=", 2);
+            if (split.length != 2) {
+                tgg.g("VorbisUtil", "Failed to parse Vorbis comment: ".concat(str));
+            } else if (split[0].equals("METADATA_BLOCK_PICTURE")) {
+                try {
+                    arrayList.add(tn8.d(new r88(Base64.decode(split[1], 0))));
+                } catch (RuntimeException e2) {
+                    tgg.h("VorbisUtil", "Failed to parse vorbis picture", e2);
+                }
+            } else {
+                arrayList.add(new ipf(split[0], split[1]));
+            }
         }
+        if (arrayList.isEmpty()) {
+            return null;
+        }
+        return new on7(arrayList);
     }
 }

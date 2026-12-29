@@ -5,7 +5,7 @@ import android.graphics.Canvas;
 import android.view.MotionEvent;
 import android.view.View;
 import org.telegram.ui.ActionBar.e;
-public final class zz0 extends zua {
+public final class zz0 extends uwa {
     public final byte a0;
     public boolean b0;
     public final Object c0;
@@ -66,13 +66,13 @@ public final class zz0 extends zua {
         int i3;
         float f;
         int i4;
-        ax3 ax3Var;
-        mta mtaVar;
-        mta mtaVar2;
+        bx3 bx3Var;
+        gva gvaVar;
+        gva gvaVar2;
         float f2;
         float f3;
-        mta mtaVar3;
-        mta mtaVar4;
+        gva gvaVar3;
+        gva gvaVar4;
         float f4;
         int i5;
         float f5;
@@ -93,16 +93,16 @@ public final class zz0 extends zua {
                     int size = View.MeasureSpec.getSize(i);
                     int size2 = View.MeasureSpec.getSize(i3);
                     setMeasuredDimension(size, size2);
-                    ax3 ax3Var2 = d01Var.J1;
-                    if (ax3Var2 != null && !ax3Var2.Q && nm.M(20.0f) >= 0) {
-                        ax3 ax3Var3 = d01Var.J1;
-                        if (!ax3Var3.e && !ax3Var3.R) {
-                            ax3Var3.k();
+                    bx3 bx3Var2 = d01Var.J1;
+                    if (bx3Var2 != null && !bx3Var2.Q && nm.M(20.0f) >= 0) {
+                        bx3 bx3Var3 = d01Var.J1;
+                        if (!bx3Var3.e && !bx3Var3.R) {
+                            bx3Var3.k();
                         }
                     }
                     if (nm.M(20.0f) >= 0) {
-                        if (!d01Var.d && (ax3Var = d01Var.J1) != null) {
-                            i4 = ax3Var.getEmojiPadding();
+                        if (!d01Var.d && (bx3Var = d01Var.J1) != null) {
+                            i4 = bx3Var.getEmojiPadding();
                         } else {
                             i4 = 0;
                         }
@@ -117,8 +117,8 @@ public final class zz0 extends zua {
                     while (i6 < childCount) {
                         View childAt = getChildAt(i6);
                         if (childAt != null && childAt.getVisibility() != 8) {
-                            ax3 ax3Var4 = d01Var.J1;
-                            if (ax3Var4 != null && ax3Var4.n(childAt)) {
+                            bx3 bx3Var4 = d01Var.J1;
+                            if (bx3Var4 != null && bx3Var4.n(childAt)) {
                                 if (!nm.E && !nm.S1()) {
                                     childAt.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(childAt.getLayoutParams().height, 1073741824));
                                 } else if (nm.S1()) {
@@ -147,22 +147,22 @@ public final class zz0 extends zua {
                 int size4 = View.MeasureSpec.getSize(i2);
                 setMeasuredDimension(size3, size4);
                 int paddingTop = size4 - getPaddingTop();
-                uj1 uj1Var = (uj1) obj;
-                mtaVar = ((e) uj1Var).simpleActionBar;
-                measureChildWithMargins(mtaVar, i, 0, i2, 0);
+                vj1 vj1Var = (vj1) obj;
+                gvaVar = ((e) vj1Var).simpleActionBar;
+                measureChildWithMargins(gvaVar, i, 0, i2, 0);
                 if (J() > nm.M(20.0f)) {
                     this.b0 = true;
-                    uj1Var.c.k();
+                    vj1Var.c.k();
                     this.b0 = false;
                 }
                 int childCount2 = getChildCount();
                 while (i6 < childCount2) {
                     View childAt2 = getChildAt(i6);
                     if (childAt2 != null && childAt2.getVisibility() != 8) {
-                        mtaVar2 = ((e) uj1Var).simpleActionBar;
-                        if (childAt2 != mtaVar2) {
-                            sj1 sj1Var = uj1Var.c;
-                            if (sj1Var != null && sj1Var.n(childAt2)) {
+                        gvaVar2 = ((e) vj1Var).simpleActionBar;
+                        if (childAt2 != gvaVar2) {
+                            tj1 tj1Var = vj1Var.c;
+                            if (tj1Var != null && tj1Var.n(childAt2)) {
                                 if (!nm.E && !nm.S1()) {
                                     childAt2.measure(View.MeasureSpec.makeMeasureSpec(size3, 1073741824), View.MeasureSpec.makeMeasureSpec(childAt2.getLayoutParams().height, 1073741824));
                                 } else if (nm.S1()) {
@@ -189,19 +189,19 @@ public final class zz0 extends zua {
                 int size6 = View.MeasureSpec.getSize(i2);
                 setMeasuredDimension(size5, size6);
                 int paddingTop2 = size6 - getPaddingTop();
-                ab2 ab2Var = (ab2) obj;
-                measureChildWithMargins(ab2.h0(ab2Var), i, 0, i2, 0);
+                bb2 bb2Var = (bb2) obj;
+                measureChildWithMargins(bb2.h0(bb2Var), i, 0, i2, 0);
                 if (J() > nm.M(20.0f)) {
                     this.b0 = true;
-                    ab2Var.w.k();
+                    bb2Var.w.k();
                     this.b0 = false;
                 }
                 int childCount3 = getChildCount();
                 while (i6 < childCount3) {
                     View childAt3 = getChildAt(i6);
-                    if (childAt3 != null && childAt3.getVisibility() != 8 && childAt3 != ab2.i0(ab2Var)) {
-                        zx3 zx3Var = ab2Var.w;
-                        if (zx3Var != null && zx3Var.n(childAt3)) {
+                    if (childAt3 != null && childAt3.getVisibility() != 8 && childAt3 != bb2.i0(bb2Var)) {
+                        ay3 ay3Var = bb2Var.w;
+                        if (ay3Var != null && ay3Var.n(childAt3)) {
                             if (!nm.E && !nm.S1()) {
                                 childAt3.measure(View.MeasureSpec.makeMeasureSpec(size5, 1073741824), View.MeasureSpec.makeMeasureSpec(childAt3.getLayoutParams().height, 1073741824));
                             } else if (nm.S1()) {
@@ -227,14 +227,14 @@ public final class zz0 extends zua {
                 int size8 = View.MeasureSpec.getSize(i2);
                 setMeasuredDimension(size7, size8);
                 int paddingTop3 = size8 - getPaddingTop();
-                nj5 nj5Var = (nj5) obj;
-                mtaVar3 = ((e) nj5Var).simpleActionBar;
-                measureChildWithMargins(mtaVar3, i, 0, i2, 0);
+                pj5 pj5Var = (pj5) obj;
+                gvaVar3 = ((e) pj5Var).simpleActionBar;
+                measureChildWithMargins(gvaVar3, i, 0, i2, 0);
                 if (J() > nm.M(20.0f)) {
-                    sj1 sj1Var2 = nj5Var.c;
-                    if (!sj1Var2.e) {
+                    tj1 tj1Var2 = pj5Var.c;
+                    if (!tj1Var2.e) {
                         this.b0 = true;
-                        sj1Var2.k();
+                        tj1Var2.k();
                         this.b0 = false;
                     }
                 }
@@ -242,10 +242,10 @@ public final class zz0 extends zua {
                 while (i6 < childCount4) {
                     View childAt4 = getChildAt(i6);
                     if (childAt4 != null && childAt4.getVisibility() != 8) {
-                        mtaVar4 = ((e) nj5Var).simpleActionBar;
-                        if (childAt4 != mtaVar4) {
-                            sj1 sj1Var3 = nj5Var.c;
-                            if (sj1Var3 != null && sj1Var3.n(childAt4)) {
+                        gvaVar4 = ((e) pj5Var).simpleActionBar;
+                        if (childAt4 != gvaVar4) {
+                            tj1 tj1Var3 = pj5Var.c;
+                            if (tj1Var3 != null && tj1Var3.n(childAt4)) {
                                 if (!nm.E && !nm.S1()) {
                                     childAt4.measure(View.MeasureSpec.makeMeasureSpec(size7, 1073741824), View.MeasureSpec.makeMeasureSpec(childAt4.getLayoutParams().height, 1073741824));
                                 } else if (nm.S1()) {
@@ -272,30 +272,30 @@ public final class zz0 extends zua {
                 int size10 = View.MeasureSpec.getSize(i2);
                 setMeasuredDimension(size9, size10);
                 int paddingTop4 = size10 - getPaddingTop();
-                iq8 iq8Var = (iq8) obj;
+                as8 as8Var = (as8) obj;
                 int i9 = i;
-                measureChildWithMargins(iq8.m0(iq8Var), i9, 0, i2, 0);
+                measureChildWithMargins(as8.m0(as8Var), i9, 0, i2, 0);
                 int J = J();
-                if (J > nm.M(20.0f) && !iq8Var.T && !iq8Var.F0) {
+                if (J > nm.M(20.0f) && !as8Var.T && !as8Var.F0) {
                     this.b0 = true;
-                    iq8Var.v0();
+                    as8Var.v0();
                     this.b0 = false;
                 }
                 if (J <= nm.M(20.0f) && !nm.E && !nm.S1()) {
-                    i5 = iq8Var.Z;
+                    i5 = as8Var.Z;
                 } else {
                     i5 = 0;
                 }
-                if (J > nm.M(20.0f) && iq8Var.F0) {
+                if (J > nm.M(20.0f) && as8Var.F0) {
                     i5 = nm.M(120.0f);
                 }
                 int i10 = i5;
                 int childCount5 = getChildCount();
                 while (i6 < childCount5) {
                     View childAt5 = getChildAt(i6);
-                    if (childAt5 != null && childAt5.getVisibility() != 8 && childAt5 != iq8.n0(iq8Var)) {
-                        t54 t54Var = iq8Var.V;
-                        if (t54Var != null && t54Var == childAt5) {
+                    if (childAt5 != null && childAt5.getVisibility() != 8 && childAt5 != as8.n0(as8Var)) {
+                        u54 u54Var = as8Var.V;
+                        if (u54Var != null && u54Var == childAt5) {
                             if (!nm.E && !nm.S1()) {
                                 childAt5.measure(View.MeasureSpec.makeMeasureSpec(size9, 1073741824), View.MeasureSpec.makeMeasureSpec(childAt5.getLayoutParams().height, 1073741824));
                             } else if (nm.S1()) {
@@ -309,7 +309,7 @@ public final class zz0 extends zua {
                             } else {
                                 childAt5.measure(View.MeasureSpec.makeMeasureSpec(size9, 1073741824), View.MeasureSpec.makeMeasureSpec(getPaddingTop() + (paddingTop4 - nm.m), 1073741824));
                             }
-                        } else if (iq8Var.c == childAt5) {
+                        } else if (as8Var.c == childAt5) {
                             childAt5.measure(i9, View.MeasureSpec.makeMeasureSpec(paddingTop4 - i10, 1073741824));
                         } else {
                             measureChildWithMargins(childAt5, i9, 0, i2, 0);

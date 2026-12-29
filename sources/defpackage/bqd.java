@@ -5,24 +5,23 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 public final class bqd extends TLMethod {
-    public h2c channel;
-    public String username;
+    public TLRPC.EmojiStatus emoji_status;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override
     public final String getName() {
-        return "channels.checkUsername";
+        return "account.updateEmojiStatus";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(283557164);
-        this.channel.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.username);
+        outputSerializedData.writeInt32(-70001045);
+        this.emoji_status.serializeToStream(outputSerializedData);
     }
 }

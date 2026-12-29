@@ -1,29 +1,67 @@
 package defpackage;
-public final class va7 {
-    public final int a;
-    public final int b;
-    public final boolean c;
-    public final boolean d;
-    public final boolean e;
-    public final String f;
 
-    public va7(int i, int i2, boolean z, boolean z2, boolean z3, String str) {
-        boolean z4;
-        this.a = i;
-        this.b = i2;
-        this.c = z;
-        this.d = z2;
-        if (z && z3) {
-            z4 = true;
-        } else {
-            z4 = false;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+public abstract class va7 extends FrameLayout implements rle {
+    public k2d a;
+    public od6 b;
+    public lp4 c;
+    public boolean d;
+    public int e;
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        od6 od6Var = this.b;
+        lp4 lp4Var = this.c;
+        View view = (View) getParent();
+        if (view != null && view.getWidth() > 0) {
+            i = View.MeasureSpec.makeMeasureSpec(view.getWidth(), 1073741824);
         }
-        this.e = z4;
-        this.f = str;
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(nm.M(36.0f), 1073741824);
+        boolean z = true;
+        this.d = true;
+        if (lp4Var.getVisibility() != 0) {
+            z = false;
+        }
+        od6Var.setVisibility(8);
+        if (z) {
+            lp4Var.setVisibility(8);
+        }
+        super.onMeasure(i, makeMeasureSpec);
+        if (z) {
+            lp4Var.getLayoutParams().width = getMeasuredWidth();
+            lp4Var.setVisibility(0);
+        }
+        od6Var.setVisibility(0);
+        od6Var.getLayoutParams().width = getMeasuredWidth() - nm.M(24.0f);
+        this.d = false;
+        super.onMeasure(i, makeMeasureSpec);
     }
 
-    public va7(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    @Override
+    public final void requestLayout() {
+        if (this.d) {
+            return;
+        }
+        super.requestLayout();
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            int v0 = yle.v0(null, yle.C5, false);
+            if (v0 != this.e) {
+                this.e = v0;
+                yle.G1(getBackground(), v0, true);
+            }
+            invalidate();
+        } catch (Exception e) {
+            ug4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

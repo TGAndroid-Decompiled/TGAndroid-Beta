@@ -1,31 +1,50 @@
 package defpackage;
 
-import android.content.Context;
 import android.view.View;
-public final class p44 extends t4f {
-    public p44(Context context, int i, w7f w7fVar, b8f b8fVar, wie wieVar) {
-        super(context, i, -1, false, w7fVar, b8fVar, null, wieVar, -1, 0);
-        this.C2 = true;
-        setOverScrollMode(2);
+import android.widget.FrameLayout;
+public final class p44 extends i58 {
+    public final u54 c;
+
+    public p44(u54 u54Var) {
+        this.c = u54Var;
     }
 
-    public final void U1(View view) {
-        int i;
-        if (view != null) {
-            float M = nm.M(92.0f);
-            float width = getWidth() - M;
-            float x = view.getX();
-            float width2 = view.getWidth() + x;
-            if (x < M) {
-                i = (int) (x - M);
-            } else if (width2 > width) {
-                i = (int) (width2 - width);
-            } else {
-                i = 0;
+    @Override
+    public final void a(ajf ajfVar, Object obj) {
+        ajfVar.removeView((View) obj);
+    }
+
+    @Override
+    public final int b() {
+        return this.c.e.size();
+    }
+
+    @Override
+    public final CharSequence d(int i) {
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    return null;
+                }
+                return fj6.M0(2131754751, null);
             }
-            if (i != 0) {
-                nm.K(this, new ll7(this, view, i, (byte) 29));
-            }
+            return fj6.M0(2131754875, null);
         }
+        return fj6.M0(2131751119, null);
+    }
+
+    @Override
+    public final Object e(ajf ajfVar, int i) {
+        FrameLayout frameLayout = ((q54) this.c.e.get(i)).b;
+        ajfVar.addView(frameLayout);
+        return frameLayout;
+    }
+
+    @Override
+    public final boolean f(View view, Object obj) {
+        if (view == obj) {
+            return true;
+        }
+        return false;
     }
 }

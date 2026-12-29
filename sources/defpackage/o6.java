@@ -67,7 +67,7 @@ public final class o6 implements Runnable {
                     } else {
                         int i2 = 500;
                         if (intent2.getExtras() != null) {
-                            pl2 pl2Var = new pl2(intent2);
+                            ql2 ql2Var = new ql2(intent2);
                             CountDownLatch countDownLatch = new CountDownLatch(1);
                             synchronized (FirebaseInstanceIdReceiver.class) {
                                 SoftReference softReference = FirebaseInstanceIdReceiver.b;
@@ -75,15 +75,15 @@ public final class o6 implements Runnable {
                                     executor = (Executor) softReference.get();
                                 }
                                 if (executor == null) {
-                                    ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(1, 1, 60L, TimeUnit.SECONDS, new LinkedBlockingQueue(), new zy7("pscm-ack-executor"));
+                                    ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(1, 1, 60L, TimeUnit.SECONDS, new LinkedBlockingQueue(), new f08("pscm-ack-executor"));
                                     threadPoolExecutor.allowCoreThreadTimeOut(true);
                                     executor = Executors.unconfigurableExecutorService(threadPoolExecutor);
                                     FirebaseInstanceIdReceiver.b = new SoftReference(executor);
                                 }
                             }
-                            executor.execute(new vz1(context, pl2Var, countDownLatch, false, (byte) 8));
+                            executor.execute(new wz1(context, ql2Var, countDownLatch, false, (byte) 8));
                             try {
-                                i2 = ((Integer) Tasks.await(new v37(context, (byte) 1).G(intent2))).intValue();
+                                i2 = ((Integer) Tasks.await(new c57(context, (byte) 1).G(intent2))).intValue();
                             } catch (InterruptedException | ExecutionException e) {
                                 Log.e("FirebaseMessaging", "Failed to send message to service.", e);
                             }

@@ -1,791 +1,709 @@
 package defpackage;
 
-import android.media.AudioRecord;
-import android.media.AudioTimestamp;
-import android.media.MediaCodec;
-import android.media.MediaCodecInfo;
-import android.media.MediaCrypto;
-import android.media.MediaFormat;
-import android.os.Build;
-import android.os.SystemClock;
-import android.view.Surface;
-import java.io.IOException;
-import java.nio.ByteBuffer;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.text.Editable;
+import android.text.Layout;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.ViewParent;
 import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicBoolean;
-public final class qv9 implements dw9 {
-    public static long f0 = -1;
-    public static boolean g0;
-    public int A;
-    public boolean B;
-    public volatile long D;
-    public boolean E;
-    public boolean F;
-    public long G;
-    public long H;
-    public long I;
-    public int J;
-    public int K;
-    public int L;
-    public long M;
-    public long N;
+import java.util.LinkedHashSet;
+public final class qv9 extends ViewGroup {
+    public final RectF H;
+    public final RectF I;
+    private final Path J;
+    public final sn K;
+    public short L;
+    public boolean M;
+    public boolean N;
     public int O;
-    public volatile long P;
-    public long Q;
-    public long R;
-    public long S;
-    public long T;
-    public long U;
-    public int V;
-    public int W;
-    public int X;
-    public int Y;
-    public int Z;
-    public final iw9 a;
-    public int a0;
-    public final long b;
-    public int b0;
-    public final short c;
-    public int c0;
-    public final int d;
-    public boolean d0;
-    public final int e;
-    public long e0;
-    public final byte f;
-    public final rv9 g;
-    public final fv9 h;
-    public final fv9 i;
-    public volatile MediaCodec o;
-    public MediaCodec p;
-    public AudioRecord q;
-    public Surface r;
-    public Thread s;
-    public Thread t;
-    public hv9 u;
-    public hv9 v;
-    public volatile boolean w;
-    public volatile boolean x;
-    public volatile boolean y;
-    public boolean z;
-    public final AtomicBoolean j = new AtomicBoolean();
-    public final ArrayList k = new ArrayList();
-    public final AudioTimestamp l = new AudioTimestamp();
-    public final long[] m = new long[256];
-    public final long[] n = new long[256];
-    public volatile long C = Long.MAX_VALUE;
+    public int P;
+    public int Q;
+    public int R;
+    public int S;
+    public int T;
+    public dhe a;
+    public final ule b;
+    public int[] c;
+    public int[] d;
+    public int[] e;
+    public int[] f;
+    public pv9 h;
+    public final Paint n;
+    public final Paint r;
+    public final Paint s;
+    public final Paint w;
+    public final Paint x;
+    public final Paint y;
 
-    public qv9(iw9 iw9Var, long j, int i, int i2, int i3, int i4, rv9 rv9Var, fv9 fv9Var, fv9 fv9Var2) {
-        this.a = iw9Var;
-        this.b = j;
-        this.c = i;
-        this.d = i2;
-        this.e = i3;
-        this.f = i4;
-        this.g = rv9Var;
-        this.h = fv9Var;
-        this.i = fv9Var2;
+    public qv9(Context context, ule uleVar) {
+        super(context);
+        this.c = new int[0];
+        this.d = new int[0];
+        this.e = new int[0];
+        this.f = new int[0];
+        Paint paint = new Paint(1);
+        this.n = paint;
+        this.r = new Paint(1);
+        this.s = new Paint(1);
+        Paint paint2 = new Paint(1);
+        this.w = paint2;
+        this.x = new Paint(1);
+        this.y = new Paint(1);
+        this.H = new RectF();
+        this.I = new RectF();
+        this.J = new Path();
+        this.b = uleVar;
+        setClipChildren(false);
+        setClipToPadding(false);
+        setWillNotDraw(false);
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        paint.setStrokeWidth(nm.O(0.66f));
+        paint2.setStyle(style);
+        paint2.setStrokeWidth(nm.M(2.0f));
+        paint2.setStrokeJoin(Paint.Join.ROUND);
+        paint2.setStrokeCap(Paint.Cap.ROUND);
+        this.K = new sn(this, 0L, 220L, i63.h);
+        b();
     }
 
-    public static MediaFormat c(int i, int i2, int i3, int i4) {
-        MediaFormat createVideoFormat = MediaFormat.createVideoFormat("video/avc", i, i2);
-        createVideoFormat.setInteger("color-format", 2130708361);
-        createVideoFormat.setInteger("bitrate", i3);
-        createVideoFormat.setInteger("frame-rate", i4);
-        createVideoFormat.setInteger("i-frame-interval", 1);
-        return createVideoFormat;
-    }
-
-    public static int f(MediaFormat mediaFormat) {
-        int remaining;
-        int i = 0;
-        if (!mediaFormat.containsKey("prepend-sps-pps-to-idr-frames") || mediaFormat.getInteger("prepend-sps-pps-to-idr-frames") != 1) {
-            return 0;
-        }
-        ByteBuffer byteBuffer = mediaFormat.getByteBuffer("csd-0");
-        ByteBuffer byteBuffer2 = mediaFormat.getByteBuffer("csd-1");
-        if (byteBuffer == null) {
-            remaining = 0;
-        } else {
-            remaining = byteBuffer.remaining();
-        }
-        if (byteBuffer2 != null) {
-            i = byteBuffer2.remaining();
-        }
-        return remaining + i;
-    }
-
-    public static String m(long j, long j2) {
-        if (j == Long.MIN_VALUE) {
-            return "n/a";
-        }
-        return j + ".." + j2;
-    }
-
-    public final void a() {
-        int minBufferSize = AudioRecord.getMinBufferSize(48000, 16, 2);
-        if (minBufferSize > 0) {
-            int max = Math.max(minBufferSize << 2, 16384);
-            MediaFormat createAudioFormat = MediaFormat.createAudioFormat("audio/mp4a-latm", 48000, 1);
-            createAudioFormat.setInteger("aac-profile", 2);
-            createAudioFormat.setInteger("bitrate", 64000);
-            createAudioFormat.setInteger("max-input-size", max);
-            this.p = MediaCodec.createEncoderByType("audio/mp4a-latm");
-            this.g.b("audio encoder configure: codec=" + this.p.getName() + ", format=" + createAudioFormat + ", minBufferSize=" + minBufferSize + ", audioBufferSize=" + max);
-            this.p.configure(createAudioFormat, (Surface) null, (MediaCrypto) null, 1);
-            AudioRecord audioRecord = new AudioRecord(5, 48000, 16, 2, max);
-            this.q = audioRecord;
-            if (audioRecord.getState() == 1) {
-                return;
+    public final ikc a() {
+        ViewParent parent;
+        ikc ikcVar;
+        dhe dheVar = this.a;
+        ikc ikcVar2 = null;
+        if (dheVar != null && dheVar.b != 0 && dheVar.c != 0) {
+            View findFocus = findFocus();
+            if (findFocus == null) {
+                parent = null;
+            } else {
+                parent = findFocus.getParent();
             }
-            vce.b("Unable to initialize AudioRecord");
-            return;
+            while (parent != null && parent != this) {
+                if (parent instanceof rv9) {
+                    ikcVar = ((rv9) parent).b;
+                    break;
+                }
+                parent = parent.getParent();
+            }
+            ikcVar = null;
+            if (ikcVar != null) {
+                return ikcVar;
+            }
+            if (this.h != null) {
+                ArrayList arrayList = this.a.g;
+                int size = arrayList.size();
+                int i = Integer.MAX_VALUE;
+                int i2 = 0;
+                int i3 = Integer.MAX_VALUE;
+                while (i2 < size) {
+                    Object obj = arrayList.get(i2);
+                    i2++;
+                    ikc ikcVar3 = (ikc) obj;
+                    if (((LinkedHashSet) ((o79) this.h).b).contains(ikcVar3)) {
+                        int b = this.a.b(ikcVar3);
+                        int a = this.a.a(ikcVar3);
+                        if (b < i || (b == i && a < i3)) {
+                            ikcVar2 = ikcVar3;
+                            i = b;
+                            i3 = a;
+                        }
+                    }
+                }
+            }
         }
-        vce.b("Unsupported audio recording configuration");
+        return ikcVar2;
     }
 
     public final void b() {
-        MediaFormat c = c(this.c, this.d, this.e, this.f);
-        this.o = MediaCodec.createEncoderByType("video/avc");
-        MediaCodecInfo.VideoCapabilities videoCapabilities = this.o.getCodecInfo().getCapabilitiesForType("video/avc").getVideoCapabilities();
-        if (videoCapabilities.isSizeSupported(this.c, this.d) && videoCapabilities.areSizeAndRateSupported(this.c, this.d, this.f)) {
-            rv9 rv9Var = this.g;
-            rv9Var.b("video encoder configure: codec=" + this.o.getName() + ", format=" + c);
-            this.o.configure(c, (Surface) null, (MediaCrypto) null, 1);
-            this.r = this.o.createInputSurface();
-            return;
-        }
-        StringBuilder sb = new StringBuilder("Video encoder does not support ");
-        sb.append((int) this.c);
-        sb.append("x");
-        sb.append(this.d);
-        sb.append(" at ");
-        as3.d(emb.k(sb, this.f, " fps"));
+        int i = yle.Zh;
+        ule uleVar = this.b;
+        this.n.setColor(yle.u0(i, uleVar));
+        int u0 = yle.u0(yle.G6, uleVar);
+        int red = Color.red(u0);
+        int green = Color.green(u0);
+        int blue = Color.blue(u0);
+        this.r.setColor(yle.u0(yle.Yh, uleVar));
+        this.s.setColor(Color.argb(20, red, green, blue));
+        this.L = (short) 255;
+        int i2 = yle.xi;
+        this.w.setColor(yle.u0(i2, uleVar));
+        Paint.Style style = Paint.Style.FILL;
+        Paint paint = this.x;
+        paint.setStyle(style);
+        this.S = yle.u0(yle.y6, uleVar);
+        this.T = yle.u0(yle.Bi, uleVar);
+        paint.setColor(this.S);
+        Paint paint2 = this.y;
+        paint2.setStyle(style);
+        paint2.setColor(yle.u0(i2, uleVar));
+        invalidate();
     }
 
-    public final boolean d(MediaCodec.BufferInfo bufferInfo, long j) {
-        ByteBuffer outputBuffer;
-        int dequeueOutputBuffer = this.p.dequeueOutputBuffer(bufferInfo, j);
-        boolean z = false;
-        while (true) {
-            boolean z2 = true;
-            if (dequeueOutputBuffer < 0) {
-                break;
-            }
-            if (bufferInfo.size > 0 && (bufferInfo.flags & 2) == 0 && (outputBuffer = this.p.getOutputBuffer(dequeueOutputBuffer)) != null && !this.y) {
-                if (bufferInfo.presentationTimeUs >= this.C) {
-                    this.a0++;
-                    this.b0++;
-                } else if (this.d0) {
-                    this.K++;
-                    this.I += bufferInfo.size;
-                    o(false, bufferInfo);
-                    x(false, outputBuffer, bufferInfo);
-                } else {
-                    ByteBuffer allocateDirect = ByteBuffer.allocateDirect(bufferInfo.size);
-                    int position = outputBuffer.position();
-                    int limit = outputBuffer.limit();
-                    try {
-                        outputBuffer.position(bufferInfo.offset);
-                        outputBuffer.limit(bufferInfo.offset + bufferInfo.size);
-                        allocateDirect.put(outputBuffer).flip();
-                        outputBuffer.limit(limit);
-                        outputBuffer.position(position);
-                        MediaCodec.BufferInfo bufferInfo2 = new MediaCodec.BufferInfo();
-                        bufferInfo2.set(0, bufferInfo.size, bufferInfo.presentationTimeUs, bufferInfo.flags);
-                        this.k.add(new pv9(allocateDirect, bufferInfo2));
-                        long j2 = this.P;
-                        if (j2 != Long.MIN_VALUE && bufferInfo.presentationTimeUs >= j2) {
-                            e(j2, false);
-                        }
-                    } catch (Throwable th) {
-                        outputBuffer.limit(limit);
-                        outputBuffer.position(position);
-                        throw th;
-                    }
-                }
-            }
-            if ((bufferInfo.flags & 4) == 0) {
-                z2 = false;
-            }
-            z |= z2;
-            this.p.releaseOutputBuffer(dequeueOutputBuffer, false);
-            dequeueOutputBuffer = this.p.dequeueOutputBuffer(bufferInfo, 0L);
+    public final boolean c(int i, int i2) {
+        if (i < 0 || i2 < i) {
+            return false;
         }
-        if (dequeueOutputBuffer == -2) {
-            u(this.p.getOutputFormat(), false);
+        while (i <= i2) {
+            if (!n(i)) {
+                return false;
+            }
+            i++;
         }
-        if (z && !this.d0 && this.P != Long.MIN_VALUE) {
-            e(this.P, true);
-        }
-        return z;
+        return true;
     }
 
-    public final void e(long j, boolean z) {
-        ArrayList arrayList = this.k;
-        if (!arrayList.isEmpty()) {
-            int i = 0;
-            while (true) {
-                if (i < arrayList.size()) {
-                    if (((pv9) arrayList.get(i)).b.presentationTimeUs >= j) {
-                        break;
-                    }
-                    i++;
-                } else {
-                    i = -1;
-                    break;
-                }
-            }
-            if (i < 0) {
-                if (!z) {
-                    return;
-                }
-                i = arrayList.size() - 1;
-            } else if (i > 0 && j - ((pv9) arrayList.get(i - 1)).b.presentationTimeUs <= ((pv9) arrayList.get(i)).b.presentationTimeUs - j) {
-                i--;
-            }
-            for (int i2 = 0; i2 < i; i2++) {
-                this.a0++;
-            }
-            pv9 pv9Var = (pv9) arrayList.get(i);
-            this.e0 = pv9Var.b.presentationTimeUs - j;
-            while (i < arrayList.size()) {
-                pv9 pv9Var2 = (pv9) arrayList.get(i);
-                ByteBuffer byteBuffer = pv9Var2.a;
-                MediaCodec.BufferInfo bufferInfo = pv9Var2.b;
-                this.K++;
-                this.I += bufferInfo.size;
-                o(false, bufferInfo);
-                x(false, byteBuffer, bufferInfo);
-                i++;
-            }
-            arrayList.clear();
-            this.d0 = true;
-            StringBuilder o = vs8.o(j, "A/V start aligned: videoPtsUs=", ", audioPtsUs=");
-            o.append(pv9Var.b.presentationTimeUs);
-            o.append(", deltaUs=");
-            o.append(this.e0);
-            this.g.b(o.toString());
+    public final boolean d(int i, int i2) {
+        if (i < 0 || i2 < i) {
+            return false;
         }
+        while (i <= i2) {
+            if (!o(i)) {
+                return false;
+            }
+            i++;
+        }
+        return true;
     }
 
-    public final boolean g() {
-        if (this.P != Long.MIN_VALUE && this.Q != Long.MIN_VALUE && this.R != Long.MIN_VALUE && this.S != Long.MIN_VALUE) {
-            return true;
+    @Override
+    public final void dispatchDraw(android.graphics.Canvas r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qv9.dispatchDraw(android.graphics.Canvas):void");
+    }
+
+    public final boolean e(int i) {
+        if (i >= 0 && i < this.a.c) {
+            for (int i2 = 0; i2 < this.a.b; i2++) {
+                if (p(i2, i)) {
+                    return true;
+                }
+            }
         }
         return false;
     }
 
-    public final void h(Thread thread, long j) {
-        if (thread != null) {
-            try {
-                thread.join(j);
-                if (thread.isAlive()) {
-                    rv9 rv9Var = this.g;
-                    rv9Var.b("encoder thread did not stop: " + thread.getName());
-                }
-            } catch (InterruptedException unused) {
-                Thread.currentThread().interrupt();
+    public final float f(int i, int i2) {
+        int i3;
+        dhe dheVar = this.a;
+        int i4 = dheVar.c;
+        int i5 = dheVar.b;
+        int[] iArr = this.e;
+        int i6 = 0;
+        if (i == iArr[0]) {
+            i3 = 0;
+        } else {
+            if (i == iArr[i4]) {
+                i3 = i4 - 1;
             }
+            return 0.0f;
         }
+        int[] iArr2 = this.f;
+        if (i2 != iArr2[0]) {
+            if (i2 == iArr2[i5]) {
+                i6 = i5 - 1;
+            }
+            return 0.0f;
+        }
+        if (i3 >= 0 && i6 >= 0 && p(i6, i3)) {
+            return Math.min(nm.O(10.0f), Math.min(this.c[i3], this.d[i6]) / 2.0f);
+        }
+        return 0.0f;
     }
 
-    public final void i() {
-        synchronized (this) {
-            if (this.u != null && !this.w) {
-                hv9 hv9Var = this.u;
-                this.u = null;
-                this.g.b("audio capture ready; waiting for common A/V start frame");
-                hv9Var.run();
-            }
+    public final void g(Canvas canvas, int i, int i2) {
+        float O = i - nm.O(1.0f);
+        float O2 = nm.O(1.0f) + i2;
+        float f = this.f[this.a.b];
+        float M = nm.M(16.0f) + f;
+        float min = Math.min(nm.O(10.0f), (O2 - O) / 2.0f);
+        float f2 = f(i, this.f[this.a.b]);
+        float f3 = f(i2, this.f[this.a.b]);
+        this.J.rewind();
+        this.J.moveTo(O, f - f2);
+        this.J.lineTo(O, M - min);
+        float f4 = min * 2.0f;
+        float f5 = M - f4;
+        RectF rectF = this.I;
+        rectF.set(O, f5, O + f4, M);
+        this.J.arcTo(rectF, 180.0f, -90.0f);
+        this.J.lineTo(O2 - min, M);
+        rectF.set(O2 - f4, f5, O2, M);
+        this.J.arcTo(rectF, 90.0f, -90.0f);
+        this.J.lineTo(O2, f - f3);
+        if (f3 > 0.0f) {
+            float f6 = f3 * 2.0f;
+            rectF.set(O2 - f6, f - f6, O2, f);
+            this.J.arcTo(rectF, 0.0f, 90.0f);
+        } else {
+            this.J.lineTo(O2, f);
         }
+        this.J.lineTo(O + f2, f);
+        if (f2 > 0.0f) {
+            float f7 = f2 * 2.0f;
+            rectF.set(O, f - f7, f7 + O, f);
+            this.J.arcTo(rectF, 90.0f, 90.0f);
+        } else {
+            this.J.lineTo(O, f);
+        }
+        this.J.close();
+        canvas.drawPath(this.J, this.y);
     }
 
-    public final void j(long j, long j2) {
-        long j3 = this.D;
-        int i = (int) (j3 % 256);
-        this.m[i] = j;
-        this.n[i] = j2;
-        this.D = j3 + 1;
-        synchronized (this) {
-            if (this.v != null && !this.w) {
-                hv9 hv9Var = this.v;
-                this.v = null;
-                this.g.b("first synchronized video frame submitted");
-                hv9Var.run();
-            }
-        }
+    public dhe getModel() {
+        return this.a;
     }
 
-    public final void k() {
-        boolean z;
-        synchronized (this) {
-            z = true;
-            int i = this.A - 1;
-            this.A = i;
-            if (!this.B || i != 0) {
-                z = false;
-            }
-            if (z) {
-                this.B = false;
-            }
+    public final void h(Canvas canvas, int i, int i2) {
+        float O = i - nm.O(1.0f);
+        float O2 = nm.O(1.0f) + i2;
+        float M = this.e[0] - nm.M(16.0f);
+        float min = Math.min(nm.O(10.0f), (O2 - O) / 2.0f);
+        float f = f(this.e[0], i);
+        float f2 = f(this.e[0], i2);
+        this.J.rewind();
+        this.J.moveTo(this.e[0] + f, O);
+        this.J.lineTo(M + min, O);
+        float f3 = min * 2.0f;
+        float f4 = M + f3;
+        RectF rectF = this.I;
+        rectF.set(M, O, f4, O + f3);
+        this.J.arcTo(rectF, 270.0f, -90.0f);
+        this.J.lineTo(M, O2 - min);
+        rectF.set(M, O2 - f3, f4, O2);
+        this.J.arcTo(rectF, 180.0f, -90.0f);
+        this.J.lineTo(this.e[0] + f2, O2);
+        if (f2 > 0.0f) {
+            int i3 = this.e[0];
+            float f5 = f2 * 2.0f;
+            rectF.set(i3, O2 - f5, i3 + f5, O2);
+            this.J.arcTo(rectF, 90.0f, 90.0f);
+        } else {
+            this.J.lineTo(this.e[0], O2);
         }
-        if (z) {
-            this.g.b("deferred codec release: encoder threads exited");
-            p();
+        this.J.lineTo(this.e[0], O + f);
+        if (f > 0.0f) {
+            int i4 = this.e[0];
+            float f6 = f * 2.0f;
+            rectF.set(i4, O, i4 + f6, f6 + O);
+            this.J.arcTo(rectF, 180.0f, 90.0f);
+        } else {
+            this.J.lineTo(this.e[0], O);
         }
+        this.J.close();
+        canvas.drawPath(this.J, this.y);
     }
 
-    public final synchronized Surface l() {
-        if (this.E) {
-            return this.r;
-        }
-        s();
-        long nanoTime = System.nanoTime();
-        try {
-            b();
-            a();
-            this.o.start();
-            this.E = true;
-            rv9 rv9Var = this.g;
-            rv9Var.b("codecs prepared: video=" + this.o.getName() + ", audio=" + this.p.getName() + ", elapsedMs=" + ((System.nanoTime() - nanoTime) / 1000000));
-            return this.r;
-        } catch (IOException | RuntimeException e) {
-            p();
-            throw e;
-        }
-    }
-
-    public final void n(long j) {
-        int i;
-        long j2 = this.D;
-        long max = Math.max(0L, j2 - 256);
-        do {
-            j2--;
-            if (j2 >= max) {
-                i = (int) (j2 % 256);
-            } else {
-                return;
-            }
-        } while (this.m[i] != j);
-        long nanoTime = System.nanoTime() - this.n[i];
-        this.L++;
-        this.M += nanoTime;
-        this.N = Math.max(this.N, nanoTime);
-        if (this.L % 30 == 0) {
-            this.g.b("codec latency: average=" + ((((float) this.M) / this.L) / 1000000.0f) + " ms, max=" + (((float) this.N) / 1000000.0f) + " ms");
-        }
-    }
-
-    public final void o(boolean z, MediaCodec.BufferInfo bufferInfo) {
-        long j = bufferInfo.presentationTimeUs;
-        if (z) {
-            if (this.P == Long.MIN_VALUE) {
-                this.P = j;
-            }
-            long j2 = this.Q;
-            if (j2 != Long.MIN_VALUE && j < j2) {
-                this.W++;
-            }
-            this.Q = Math.max(j2, j);
-            if ((bufferInfo.flags & 1) != 0) {
-                this.V++;
-                long j3 = this.T;
-                if (j3 != Long.MIN_VALUE) {
-                    this.U = Math.max(this.U, j - j3);
-                }
-                this.T = j;
-                return;
-            }
+    public final void i(float f, int i, int i2, Canvas canvas) {
+        float f2;
+        float f3;
+        float f4 = f(i, i2);
+        if (f4 <= 0.0f) {
             return;
         }
-        if (this.R == Long.MIN_VALUE) {
-            this.R = j;
-        }
-        long j4 = this.S;
-        if (j4 != Long.MIN_VALUE && j < j4) {
-            this.X++;
-        }
-        this.S = Math.max(j4, j);
-    }
-
-    public final void p() {
-        this.E = false;
-        this.F = false;
-        this.u = null;
-        this.v = null;
-        AudioRecord audioRecord = this.q;
-        if (audioRecord != null) {
-            audioRecord.release();
-            this.q = null;
-        }
-        Surface surface = this.r;
-        if (surface != null) {
-            surface.release();
-            this.r = null;
-        }
-        MediaCodec mediaCodec = this.o;
-        if (mediaCodec != null) {
-            try {
-                mediaCodec.stop();
-            } catch (IllegalStateException unused) {
-            }
-            mediaCodec.release();
-        }
-        MediaCodec mediaCodec2 = this.p;
-        if (mediaCodec2 != null) {
-            try {
-                mediaCodec2.stop();
-            } catch (IllegalStateException unused2) {
-            }
-            mediaCodec2.release();
-        }
-        this.p = null;
-        this.o = null;
-        this.t = null;
-        this.s = null;
-    }
-
-    public final void q(RuntimeException runtimeException) {
-        String str;
-        if (runtimeException instanceof MediaCodec.CodecException) {
-            MediaCodec.CodecException codecException = (MediaCodec.CodecException) runtimeException;
-            str = ": diagnostic=" + codecException.getDiagnosticInfo() + ", recoverable=" + codecException.isRecoverable() + ", transient=" + codecException.isTransient();
+        if (i == this.e[0]) {
+            f2 = i + f4;
         } else {
-            str = "";
+            f2 = i - f4;
         }
-        this.g.a("codec error".concat(str), runtimeException);
-        if (this.j.compareAndSet(false, true)) {
-            this.h.a(runtimeException);
+        if (i2 == this.f[0]) {
+            f3 = i2 + f4;
+        } else {
+            f3 = i2 - f4;
         }
+        RectF rectF = this.I;
+        rectF.set(f2 - f4, f3 - f4, f2 + f4, f3 + f4);
+        canvas.drawArc(rectF, f, 90.0f, false, this.w);
     }
 
-    public final long r() {
-        synchronized (this) {
-            if (this.E && this.F) {
-                if (this.w) {
-                    return this.C;
+    public final int j() {
+        for (int i = 0; i < this.a.c; i++) {
+            if (e(i)) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    public final int k() {
+        for (int i = 0; i < this.a.b; i++) {
+            if (t(i)) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    public final boolean l() {
+        dhe dheVar = this.a;
+        if (dheVar != null && this.h != null) {
+            ArrayList arrayList = dheVar.g;
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                if (((LinkedHashSet) ((o79) this.h).b).contains((ikc) obj)) {
+                    return true;
                 }
-                this.w = true;
-                long max = Math.max(0L, (SystemClock.elapsedRealtimeNanos() - this.G) / 1000);
-                this.C = max;
-                AudioRecord audioRecord = this.q;
-                if (audioRecord != null) {
-                    try {
-                        if (audioRecord.getRecordingState() == 3) {
-                            audioRecord.stop();
-                        }
-                    } catch (IllegalStateException e) {
-                        this.g.a("AudioRecord stop failed", e);
+            }
+        }
+        return false;
+    }
+
+    public final rv9 m(ikc ikcVar) {
+        for (int i = 0; i < getChildCount(); i++) {
+            View childAt = getChildAt(i);
+            if (childAt instanceof rv9) {
+                rv9 rv9Var = (rv9) childAt;
+                if (rv9Var.b == ikcVar) {
+                    return rv9Var;
+                }
+            }
+        }
+        return null;
+    }
+
+    public final boolean n(int i) {
+        if (i < 0 || i >= this.a.c) {
+            return false;
+        }
+        for (int i2 = 0; i2 < this.a.b; i2++) {
+            if (!p(i2, i)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public final boolean o(int i) {
+        if (i < 0 || i >= this.a.b) {
+            return false;
+        }
+        for (int i2 = 0; i2 < this.a.c; i2++) {
+            if (!p(i, i2)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        if (this.a != null) {
+            for (int i5 = 0; i5 < getChildCount(); i5++) {
+                View childAt = getChildAt(i5);
+                if (childAt instanceof rv9) {
+                    rv9 rv9Var = (rv9) childAt;
+                    int b = this.a.b(rv9Var.b);
+                    int a = this.a.a(rv9Var.b);
+                    if (b >= 0 && a >= 0) {
+                        int i6 = this.e[a];
+                        int i7 = this.f[b];
+                        rv9Var.layout(i6, i7, rv9Var.getMeasuredWidth() + i6, rv9Var.getMeasuredHeight() + i7);
                     }
                 }
-                rv9 rv9Var = this.g;
-                rv9Var.b("recording stop boundary: presentationTimeUs=" + max);
-                return max;
             }
-            return Long.MAX_VALUE;
         }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int round;
+        int i7;
+        int i8;
+        int i9;
+        int ceil;
+        float f = 20.0f;
+        int M = nm.M(20.0f);
+        int M2 = nm.M(4.0f);
+        int M3 = nm.M(4.0f);
+        int M4 = nm.M(10.0f);
+        dhe dheVar = this.a;
+        if (dheVar != null && dheVar.b != 0 && dheVar.c != 0) {
+            int size = (View.MeasureSpec.getSize(i) - M) - M3;
+            dhe dheVar2 = this.a;
+            int i10 = dheVar2.b;
+            int i11 = dheVar2.c;
+            this.c = new int[i11];
+            this.d = new int[i10];
+            if (!dheVar2.a.compact) {
+                f = 50.0f;
+            }
+            int M5 = nm.M(f);
+            if (this.a.a.compact) {
+                i3 = 5;
+            } else {
+                i3 = 12;
+            }
+            int M6 = nm.M(i3 << 1);
+            if (i11 > 1) {
+                i4 = Math.round(size * 0.8f);
+            } else {
+                i4 = size;
+            }
+            int max = Math.max(1, Math.max(M5, i4) - M6);
+            ArrayList arrayList = new ArrayList();
+            int i12 = 0;
+            while (i12 < getChildCount()) {
+                View childAt = getChildAt(i12);
+                if (childAt instanceof rv9) {
+                    rv9 rv9Var = (rv9) childAt;
+                    wp9 wp9Var = rv9Var.a;
+                    int a = this.a.a(rv9Var.b);
+                    if (a >= 0 && a < i11) {
+                        int i13 = i12;
+                        Editable text = wp9Var.getText();
+                        if (text == null) {
+                            i7 = M;
+                            i8 = M3;
+                            ceil = 0;
+                        } else {
+                            i7 = M;
+                            i8 = M3;
+                            ceil = (int) Math.ceil(Layout.getDesiredWidth(text, wp9Var.getPaint()));
+                        }
+                        i9 = i13;
+                        arrayList.add(i3i.b(text, wp9Var.getPaint(), a, dhe.n(rv9Var.b), M6, max, ceil));
+                        i12 = i9 + 1;
+                        M = i7;
+                        M3 = i8;
+                    }
+                }
+                i7 = M;
+                i8 = M3;
+                i9 = i12;
+                i12 = i9 + 1;
+                M = i7;
+                M3 = i8;
+            }
+            int i14 = M;
+            int i15 = M3;
+            System.arraycopy(i3i.a(i11, size, M5, arrayList), 0, this.c, 0, i11);
+            int i16 = 0;
+            for (int i17 : this.c) {
+                i16 += i17;
+            }
+            if (i16 < size && i11 > 0) {
+                int i18 = size - i16;
+                for (int i19 = 0; i19 < i11; i19++) {
+                    if (i19 == i11 - 1) {
+                        round = i18;
+                    } else {
+                        round = Math.round((this.c[i19] * i18) / i16);
+                    }
+                    int[] iArr = this.c;
+                    int i20 = iArr[i19] + round;
+                    iArr[i19] = i20;
+                    i18 -= round;
+                    i16 -= i20 - round;
+                }
+            }
+            for (int i21 = 0; i21 < getChildCount(); i21++) {
+                View childAt2 = getChildAt(i21);
+                if (childAt2 instanceof rv9) {
+                    rv9 rv9Var2 = (rv9) childAt2;
+                    int b = this.a.b(rv9Var2.b);
+                    int a2 = this.a.a(rv9Var2.b);
+                    int n = dhe.n(rv9Var2.b);
+                    int i22 = 0;
+                    for (int i23 = a2; i23 < a2 + n && i23 < i11; i23++) {
+                        i22 += this.c[i23];
+                    }
+                    rv9Var2.measure(View.MeasureSpec.makeMeasureSpec(i22, 1073741824), 0);
+                    if (dhe.o(rv9Var2.b) == 1) {
+                        int measuredHeight = rv9Var2.getMeasuredHeight();
+                        int[] iArr2 = this.d;
+                        if (measuredHeight > iArr2[b]) {
+                            iArr2[b] = rv9Var2.getMeasuredHeight();
+                        }
+                    }
+                }
+            }
+            for (int i24 = 0; i24 < getChildCount(); i24++) {
+                View childAt3 = getChildAt(i24);
+                if (childAt3 instanceof rv9) {
+                    rv9 rv9Var3 = (rv9) childAt3;
+                    int b2 = this.a.b(rv9Var3.b);
+                    int o = dhe.o(rv9Var3.b);
+                    if (o > 1) {
+                        int i25 = b2;
+                        int i26 = 0;
+                        while (true) {
+                            i5 = b2 + o;
+                            if (i25 >= i5 || i25 >= i10) {
+                                break;
+                            }
+                            i26 += this.d[i25];
+                            i25++;
+                        }
+                        int measuredHeight2 = rv9Var3.getMeasuredHeight();
+                        if (measuredHeight2 > i26) {
+                            int i27 = measuredHeight2 - i26;
+                            int max2 = i27 / Math.max(o, 1);
+                            int max3 = i27 % Math.max(o, 1);
+                            while (b2 < i5 && b2 < i10) {
+                                int[] iArr3 = this.d;
+                                int i28 = iArr3[b2];
+                                if (max3 > 0) {
+                                    i6 = 1;
+                                } else {
+                                    i6 = 0;
+                                }
+                                iArr3[b2] = i6 + max2 + i28;
+                                if (max3 > 0) {
+                                    max3--;
+                                }
+                                b2++;
+                            }
+                        }
+                    }
+                }
+            }
+            for (int i29 = 0; i29 < getChildCount(); i29++) {
+                View childAt4 = getChildAt(i29);
+                if (childAt4 instanceof rv9) {
+                    rv9 rv9Var4 = (rv9) childAt4;
+                    int b3 = this.a.b(rv9Var4.b);
+                    int a3 = this.a.a(rv9Var4.b);
+                    int n2 = dhe.n(rv9Var4.b);
+                    int o2 = dhe.o(rv9Var4.b);
+                    int i30 = 0;
+                    for (int i31 = a3; i31 < a3 + n2 && i31 < i11; i31++) {
+                        i30 += this.c[i31];
+                    }
+                    int i32 = 0;
+                    for (int i33 = b3; i33 < b3 + o2 && i33 < i10; i33++) {
+                        i32 += this.d[i33];
+                    }
+                    rv9Var4.measure(View.MeasureSpec.makeMeasureSpec(i30, 1073741824), View.MeasureSpec.makeMeasureSpec(i32, 1073741824));
+                }
+            }
+            int[] iArr4 = new int[i11 + 1];
+            this.e = iArr4;
+            iArr4[0] = i14;
+            int i34 = 0;
+            while (i34 < i11) {
+                int[] iArr5 = this.e;
+                int i35 = i34 + 1;
+                iArr5[i35] = iArr5[i34] + this.c[i34];
+                i34 = i35;
+            }
+            int[] iArr6 = new int[i10 + 1];
+            this.f = iArr6;
+            iArr6[0] = M2;
+            int i36 = 0;
+            while (i36 < i10) {
+                int[] iArr7 = this.f;
+                int i37 = i36 + 1;
+                iArr7[i37] = iArr7[i36] + this.d[i36];
+                i36 = i37;
+            }
+            setMeasuredDimension(Math.max(this.e[i11] + i15, size + i14 + i15), this.f[i10] + M4);
+            return;
+        }
+        setMeasuredDimension(View.MeasureSpec.getSize(i), M2 + M4);
+        this.c = new int[0];
+        this.d = new int[0];
+        this.e = new int[0];
+        this.f = new int[0];
+    }
+
+    public final boolean p(int i, int i2) {
+        pv9 pv9Var;
+        dhe dheVar = this.a;
+        if (dheVar != null && (pv9Var = this.h) != null && i >= 0 && i < dheVar.b && i2 >= 0 && i2 < dheVar.c) {
+            return ((LinkedHashSet) ((o79) pv9Var).b).contains(dheVar.d[i][i2]);
+        }
+        return false;
+    }
+
+    public final int q() {
+        for (int i = this.a.c - 1; i >= 0; i--) {
+            if (e(i)) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    public final int r() {
+        for (int i = this.a.b - 1; i >= 0; i--) {
+            if (t(i)) {
+                return i;
+            }
+        }
+        return -1;
     }
 
     public final void s() {
-        this.w = false;
-        this.x = false;
-        this.y = false;
-        this.z = false;
-        this.A = 0;
-        this.B = false;
-        this.C = Long.MAX_VALUE;
-        this.G = 0L;
-        this.I = 0L;
-        this.H = 0L;
-        this.K = 0;
-        this.J = 0;
-        this.D = 0L;
-        this.L = 0;
-        this.N = 0L;
-        this.M = 0L;
-        this.Q = Long.MIN_VALUE;
-        this.P = Long.MIN_VALUE;
-        this.S = Long.MIN_VALUE;
-        this.R = Long.MIN_VALUE;
-        this.T = Long.MIN_VALUE;
-        this.U = 0L;
-        this.V = 0;
-        this.X = 0;
-        this.W = 0;
-        this.Z = 0;
-        this.Y = 0;
-        this.a0 = 0;
-        this.b0 = 0;
-        this.c0 = 0;
-        this.d0 = false;
-        this.e0 = Long.MIN_VALUE;
-        this.u = null;
-        this.v = null;
-        this.k.clear();
-    }
-
-    public final long t(int i) {
-        long max = Math.max(0L, ((SystemClock.elapsedRealtimeNanos() - this.G) / 1000) - ((i * 1000000) / 48000));
-        int i2 = Build.VERSION.SDK_INT;
-        rv9 rv9Var = this.g;
-        if (i2 >= 24) {
-            AudioRecord audioRecord = this.q;
-            AudioTimestamp audioTimestamp = this.l;
-            if (audioRecord.getTimestamp(audioTimestamp, 1) == 0) {
-                long max2 = Math.max(0L, ((audioTimestamp.nanoTime - this.G) / 1000) - ((audioTimestamp.framePosition * 1000000) / 48000));
-                rv9Var.b("audio timestamp alignment: framePosition=" + audioTimestamp.framePosition + ", timestampDeltaUs=" + ((audioTimestamp.nanoTime - this.G) / 1000) + ", timestampBaseUs=" + max2 + ", readCompletionBaseUs=" + max);
-                return max2;
+        for (int childCount = getChildCount() - 1; childCount >= 0; childCount--) {
+            if (getChildAt(childCount) instanceof rv9) {
+                removeViewAt(childCount);
             }
         }
-        rv9Var.b("audio timestamp unavailable: readCompletionBaseUs=" + max);
-        return max;
-    }
-
-    public final void u(MediaFormat mediaFormat, boolean z) {
-        String str;
-        if (z) {
-            try {
-                this.O = f(mediaFormat);
-                iw9 iw9Var = this.a;
-                byte b = this.f;
-                synchronized (iw9Var) {
-                    try {
-                        iw9Var.u = b;
-                    } finally {
-                    }
-                }
-            } catch (fw9 e) {
-                if (!this.y) {
-                    this.y = true;
-                    this.g.a("recording segment rejected; earlier segments are kept", e);
-                    this.i.a(e);
-                    return;
-                }
-                return;
-            } catch (IOException e2) {
-                t6a.q(e2);
-                return;
-            }
-        }
-        rv9 rv9Var = this.g;
-        StringBuilder sb = new StringBuilder();
-        if (z) {
-            str = "video";
-        } else {
-            str = "audio";
-        }
-        sb.append(str);
-        sb.append(" output format: ");
-        sb.append(mediaFormat);
-        rv9Var.b(sb.toString());
-        this.a.o(mediaFormat, z);
-    }
-
-    public final synchronized void v(hv9 hv9Var, hv9 hv9Var2) {
-        if (this.F) {
-            return;
-        }
-        if (this.E) {
-            try {
-                this.p.start();
-                this.q.startRecording();
-                if (this.q.getRecordingState() == 3) {
-                    this.G = SystemClock.elapsedRealtimeNanos();
-                    this.u = hv9Var;
-                    this.v = hv9Var2;
-                    this.F = true;
-                    rv9 rv9Var = this.g;
-                    rv9Var.b("audio and video recording started: timeOriginNs=" + this.G + ", timelineOffsetUs=" + this.b + ", audioSessionId=" + this.q.getAudioSessionId());
-                    this.s = new Thread(new gv9(this, (byte) 1), "RoundVideoVideoEncoder");
-                    this.t = new Thread(new gv9(this, (byte) 2), "RoundVideoAudioEncoder");
-                    this.A = 2;
-                    this.s.start();
-                    this.t.start();
-                    return;
-                }
-                throw new IllegalStateException("Unable to start AudioRecord");
-            } catch (RuntimeException e) {
-                p();
-                throw e;
-            }
-        }
-        throw new IllegalStateException("Recorder is not prepared");
-    }
-
-    public final void w() {
-        long j;
-        long j2;
-        long j3;
-        long j4;
-        String valueOf;
-        String valueOf2;
-        String valueOf3;
-        String valueOf4;
-        Long valueOf5;
-        String valueOf6;
-        r();
-        synchronized (this) {
-            if (this.E && !this.z) {
-                if (!this.F) {
-                    p();
-                    return;
-                }
-                this.z = true;
-                try {
-                    this.o.signalEndOfInputStream();
-                } catch (IllegalStateException e) {
-                    this.g.a("video encoder EOS failed", e);
-                }
-                h(this.s, 5000L);
-                h(this.t, 5000L);
-                Object obj = "n/a";
-                if (g()) {
-                    j = this.R - this.P;
-                } else {
-                    j = Long.MIN_VALUE;
-                }
-                if (g()) {
-                    j2 = this.S - this.Q;
-                } else {
-                    j2 = Long.MIN_VALUE;
-                }
-                long j5 = this.P;
-                long j6 = this.Q;
-                if (j5 != Long.MIN_VALUE && j6 > j5) {
-                    j3 = j6 - j5;
-                } else {
-                    j3 = 0;
-                }
-                long j7 = this.R;
-                long j8 = this.S;
-                if (j7 != Long.MIN_VALUE && j8 > j7) {
-                    j4 = j8 - j7;
-                } else {
-                    j4 = 0;
-                }
-                rv9 rv9Var = this.g;
-                StringBuilder sb = new StringBuilder("codec summary: videoBuffers=");
-                sb.append(this.J);
-                sb.append(", videoBytes=");
-                sb.append(this.H);
-                sb.append(", videoPts=");
-                long j9 = j3;
-                sb.append(m(this.P, this.Q));
-                sb.append(", actualVideoBitrate=");
-                long j10 = this.H;
-                if (j9 <= 0) {
-                    valueOf = "n/a";
-                } else {
-                    valueOf = String.valueOf((j10 * 8000000) / j9);
-                }
-                sb.append(valueOf);
-                sb.append(", keyframes=");
-                sb.append(this.V);
-                sb.append(", maxKeyframeIntervalUs=");
-                sb.append(this.U);
-                sb.append(", nonMonotonicVideoPts=");
-                sb.append(this.W);
-                sb.append(", audioBuffers=");
-                sb.append(this.K);
-                sb.append(", audioBytes=");
-                sb.append(this.I);
-                sb.append(", audioPts=");
-                sb.append(m(this.R, this.S));
-                sb.append(", actualAudioBitrate=");
-                long j11 = this.I;
-                if (j4 <= 0) {
-                    valueOf2 = "n/a";
-                } else {
-                    valueOf2 = String.valueOf((j11 * 8000000) / j4);
-                }
-                sb.append(valueOf2);
-                sb.append(", nonMonotonicAudioPts=");
-                sb.append(this.X);
-                sb.append(", avStartDeltaUs=");
-                if (j == Long.MIN_VALUE) {
-                    valueOf3 = "n/a";
-                } else {
-                    valueOf3 = String.valueOf(j);
-                }
-                sb.append(valueOf3);
-                sb.append(", avEndDeltaUs=");
-                if (j2 == Long.MIN_VALUE) {
-                    valueOf4 = "n/a";
-                } else {
-                    valueOf4 = String.valueOf(j2);
-                }
-                sb.append(valueOf4);
-                sb.append(", audioReadErrors=");
-                sb.append(this.Y);
-                sb.append(", emptyAudioReads=");
-                sb.append(this.Z);
-                sb.append(", droppedAudioBuffers=");
-                sb.append(this.a0);
-                sb.append(", droppedAudioAfterStop=");
-                sb.append(this.b0);
-                sb.append(", droppedVideoAfterStop=");
-                sb.append(this.c0);
-                sb.append(", stopPresentationTimeUs=");
-                if (this.C == Long.MAX_VALUE) {
-                    valueOf5 = "n/a";
-                } else {
-                    valueOf5 = Long.valueOf(this.C);
-                }
-                sb.append(valueOf5);
-                sb.append(", alignedAudioStartDeltaUs=");
-                long j12 = this.e0;
-                if (j12 == Long.MIN_VALUE) {
-                    valueOf6 = "n/a";
-                } else {
-                    valueOf6 = String.valueOf(j12);
-                }
-                sb.append(valueOf6);
-                sb.append(", codecLatencyAvgMs=");
-                int i = this.L;
-                if (i != 0) {
-                    obj = Float.valueOf((((float) this.M) / i) / 1000000.0f);
-                }
-                sb.append(obj);
-                sb.append(", codecLatencyMaxMs=");
-                sb.append(((float) this.N) / 1000000.0f);
-                rv9Var.b(sb.toString());
-                synchronized (this) {
-                    if (this.A > 0) {
-                        this.x = true;
-                    }
-                }
-                if (this.x) {
-                    h(this.s, 1000L);
-                    h(this.t, 1000L);
-                }
-                synchronized (this) {
-                    if (this.A > 0) {
-                        this.B = true;
-                        this.g.b("codec release deferred until encoder threads exit: running=" + this.A);
-                        return;
-                    }
-                    p();
-                }
+        dhe dheVar = this.a;
+        if (dheVar != null) {
+            int size = dheVar.g.size();
+            for (int i = 0; i < size; i++) {
+                rv9 rv9Var = new rv9(getContext(), this.b);
+                rv9Var.setCompact(this.a.a.compact);
+                rv9Var.b((ikc) this.a.g.get(i));
+                addView(rv9Var);
             }
         }
     }
 
-    public final void x(boolean z, ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
-        int i;
-        if (byteBuffer != null && !this.y) {
-            if (z) {
-                try {
-                    int i2 = this.O;
-                    if (i2 > 0 && (bufferInfo.flags & 1) != 0 && (i = bufferInfo.size) > i2) {
-                        bufferInfo.offset += i2;
-                        bufferInfo.size = i - i2;
-                    }
-                } catch (IOException e) {
-                    t6a.q(e);
-                    return;
+    public void setModel(dhe dheVar) {
+        this.a = dheVar;
+        s();
+    }
+
+    public void setSelectionProvider(pv9 pv9Var) {
+        this.h = pv9Var;
+        invalidate();
+    }
+
+    public final boolean t(int i) {
+        if (i >= 0 && i < this.a.b) {
+            for (int i2 = 0; i2 < this.a.c; i2++) {
+                if (p(i, i2)) {
+                    return true;
                 }
             }
-            this.a.r(z, byteBuffer, bufferInfo, this.b);
         }
+        return false;
+    }
+
+    public final boolean u() {
+        if (!l()) {
+            return false;
+        }
+        boolean d = d(k(), r());
+        boolean c = c(j(), q());
+        if (d && !c) {
+            return false;
+        }
+        return true;
+    }
+
+    public final boolean v() {
+        if (!l()) {
+            return false;
+        }
+        boolean d = d(k(), r());
+        if (c(j(), q()) && !d) {
+            return false;
+        }
+        return true;
     }
 }

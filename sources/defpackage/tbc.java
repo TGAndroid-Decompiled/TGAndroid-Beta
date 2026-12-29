@@ -2,23 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
-public class tbc extends ibc {
+public class tbc extends sbc {
     @Override
     public final String getName() {
-        return "messageActionChatCreate";
+        return "inputUser";
     }
 
     @Override
     public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.title = inputSerializedData.readString(z);
-        this.users = Vector.deserializeLong(inputSerializedData, z);
+        this.user_id = inputSerializedData.readInt64(z);
+        this.access_hash = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1119368275);
-        outputSerializedData.writeString(this.title);
-        Vector.serializeLong(outputSerializedData, this.users);
+        outputSerializedData.writeInt32(-233744186);
+        outputSerializedData.writeInt64(this.user_id);
+        outputSerializedData.writeInt64(this.access_hash);
     }
 }

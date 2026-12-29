@@ -2,23 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public class moc extends tnc {
-    public static final int constructor = 608050278;
-    public int progress;
+public final class moc extends koc {
+    public long stars_amount;
 
     @Override
-    public String getName() {
-        return "sendMessageUploadRoundAction";
+    public final String getName() {
+        return "requirementToContactPaidMessages";
     }
 
     @Override
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.progress = inputSerializedData.readInt32(z);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.stars_amount = inputSerializedData.readInt64(z);
     }
 
     @Override
-    public void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(608050278);
-        outputSerializedData.writeInt32(this.progress);
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1258914157);
+        outputSerializedData.writeInt64(this.stars_amount);
     }
 }

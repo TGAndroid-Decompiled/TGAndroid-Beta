@@ -1,28 +1,52 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class zhc extends TLObject {
-    public static final int a = 0;
-    public String title;
-    public String url;
+import org.telegram.tgnet.TLRPC;
+public abstract class zhc extends TLObject {
+    public int channel_post;
+    public int date;
+    public int flags;
+    public ukc from_id;
+    public String from_name;
+    public boolean imported;
+    public String post_author;
+    public String psa_type;
+    public int saved_date;
+    public ukc saved_from_id;
+    public int saved_from_msg_id;
+    public String saved_from_name;
+    public ukc saved_from_peer;
+    public boolean saved_out;
 
-    @Override
-    public final String getName() {
-        return "paymentFormMethod";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.url = inputSerializedData.readString(z);
-        this.title = inputSerializedData.readString(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1996951013);
-        outputSerializedData.writeString(this.url);
-        outputSerializedData.writeString(this.title);
+    public static zhc TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tL_messageFwdHeader_layer68;
+        switch (i) {
+            case -947462709:
+                tL_messageFwdHeader_layer68 = new TLRPC.TL_messageFwdHeader_layer68();
+                break;
+            case -332168592:
+                tL_messageFwdHeader_layer68 = new TLRPC.TL_messageFwdHeader_layer112();
+                break;
+            case -85986132:
+                tL_messageFwdHeader_layer68 = new TLRPC.TL_messageFwdHeader_layer72();
+                break;
+            case 893020267:
+                tL_messageFwdHeader_layer68 = new TLRPC.TL_messageFwdHeader_layer118();
+                break;
+            case 1313731771:
+                tL_messageFwdHeader_layer68 = new TLObject();
+                break;
+            case 1436466797:
+                tL_messageFwdHeader_layer68 = new TLRPC.TL_messageFwdHeader_layer96();
+                break;
+            case 1601666510:
+                tL_messageFwdHeader_layer68 = new TLObject();
+                break;
+            default:
+                tL_messageFwdHeader_layer68 = null;
+                break;
+        }
+        return (zhc) TLObject.TLdeserialize("MessageFwdHeader", tL_messageFwdHeader_layer68, inputSerializedData, i, z);
     }
 }

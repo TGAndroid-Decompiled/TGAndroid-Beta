@@ -1,25 +1,43 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.URLSpan;
-import android.view.View;
-public final class zz8 extends URLSpan {
-    public final String a;
-    public final i09 b;
+import android.graphics.RectF;
+import java.util.List;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class zz8 implements tm7, bw2 {
+    public final ProfileActivity a;
+    public final k2d b;
 
-    public zz8(i09 i09Var, String str, String str2) {
-        super(str);
-        this.b = i09Var;
-        this.a = str2;
+    public zz8(ProfileActivity profileActivity, k2d k2dVar) {
+        this.a = profileActivity;
+        this.b = k2dVar;
     }
 
     @Override
-    public final void onClick(View view) {
-        e21.u(this.b.e.getParentActivity(), this.a);
+    public final void b() {
+        RectF rectF = ProfileActivity.o7;
+        this.a.d3(this.b);
     }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(true);
+    public final void n(boolean z) {
+        e eVar;
+        RectF rectF = ProfileActivity.o7;
+        ProfileActivity profileActivity = this.a;
+        if (profileActivity.getParentLayout() != null) {
+            List fragmentStack = profileActivity.getParentLayout().getFragmentStack();
+            if (fragmentStack != null && fragmentStack.size() >= 2) {
+                eVar = (e) oq1.n(2, fragmentStack);
+            } else {
+                eVar = null;
+            }
+            if (eVar instanceof yv1) {
+                ((ActionBarLayout) profileActivity.getParentLayout()).a0(fragmentStack.size() - 2);
+            }
+        }
+        profileActivity.Q1 = true;
+        profileActivity.finishFragment();
+        profileActivity.getNotificationCenter().k(ex7.L2, Long.valueOf(profileActivity.l1), this.b, profileActivity.I2, Boolean.valueOf(z));
     }
 }

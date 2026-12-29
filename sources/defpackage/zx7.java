@@ -1,123 +1,99 @@
 package defpackage;
 
-import android.content.SharedPreferences;
+import android.content.res.ColorStateList;
 import android.os.Bundle;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.text.style.TextAppearanceSpan;
 import java.util.ArrayList;
-import java.util.Iterator;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.NotificationsCustomSettingsActivity;
-public final class zx7 implements tm3, re, q39 {
-    public final NotificationsCustomSettingsActivity a;
+import java.util.Locale;
+public final class zx7 extends ay7 {
+    public final ArrayList e = new ArrayList();
+    public final ArrayList f = new ArrayList();
+    public final gh8 g;
+    public String h;
+    public Boolean i;
 
-    public zx7(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity) {
-        this.a = notificationsCustomSettingsActivity;
+    public zx7() {
+        ?? obj = new Object();
+        obj.a = "";
+        obj.b = null;
+        obj.c = null;
+        obj.d = null;
+        obj.e = false;
+        obj.f = false;
+        this.g = obj;
     }
 
     @Override
-    public final boolean K() {
-        return false;
-    }
-
-    @Override
-    public final void i(ky7 ky7Var) {
-        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.a;
-        notificationsCustomSettingsActivity.x.add(0, ky7Var);
-        notificationsCustomSettingsActivity.y0(true);
-    }
-
-    @Override
-    public final boolean t(zm3 zm3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, uue uueVar) {
-        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.a;
-        notificationsCustomSettingsActivity.getClass();
-        int i3 = 0;
-        long j = ((wl7) arrayList.get(0)).a;
-        if (notificationsCustomSettingsActivity.s == 3) {
-            ArrayList arrayList2 = notificationsCustomSettingsActivity.w;
-            if (arrayList2 != null) {
-                Iterator it = arrayList2.iterator();
-                while (it.hasNext()) {
-                    if (((ky7) it.next()).d == j) {
-                        it.remove();
-                    }
-                }
-            }
-            ArrayList arrayList3 = notificationsCustomSettingsActivity.x;
-            if (arrayList3 != null) {
-                Iterator it2 = arrayList3.iterator();
-                while (it2.hasNext()) {
-                    if (((ky7) it2.next()).d == j) {
-                        it2.remove();
-                    }
-                }
-            }
-            ?? obj = new Object();
-            obj.d = j;
-            obj.e = true;
-            Boolean bool = notificationsCustomSettingsActivity.n;
-            if (bool != null && bool.booleanValue()) {
-                i3 = Integer.MAX_VALUE;
-            }
-            obj.c = i3;
-            ArrayList arrayList4 = notificationsCustomSettingsActivity.x;
-            if (arrayList4 == null) {
-                arrayList4 = new ArrayList();
-                notificationsCustomSettingsActivity.x = arrayList4;
-            }
-            arrayList4.add(obj);
-            notificationsCustomSettingsActivity.y0(true);
-            return true;
+    public final void a(Bundle bundle) {
+        super.a(bundle);
+        gh8 gh8Var = this.g;
+        bundle.putCharSequence("android.selfDisplayName", gh8Var.a);
+        bundle.putBundle("android.messagingStyleUser", gh8Var.b());
+        bundle.putCharSequence("android.hiddenConversationTitle", this.h);
+        if (this.h != null && this.i.booleanValue()) {
+            bundle.putCharSequence("android.conversationTitle", this.h);
         }
-        Bundle bundle = new Bundle();
-        bundle.putLong("dialog_id", j);
-        bundle.putBoolean("exception", true);
-        r39 r39Var = new r39(bundle, notificationsCustomSettingsActivity.getResourceProvider());
-        r39Var.s = new zx7(notificationsCustomSettingsActivity);
-        notificationsCustomSettingsActivity.presentFragment(r39Var, true);
-        return true;
-    }
-
-    @Override
-    public final void u(ze zeVar, int i) {
-        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.a;
-        SharedPreferences.Editor edit = notificationsCustomSettingsActivity.getNotificationsSettings().edit();
-        int size = notificationsCustomSettingsActivity.x.size();
-        for (int i2 = 0; i2 < size; i2++) {
-            ky7 ky7Var = (ky7) notificationsCustomSettingsActivity.x.get(i2);
-            if (notificationsCustomSettingsActivity.s == 3) {
-                edit.remove("stories_" + ky7Var.d);
-            } else {
-                edit.remove("notify2_" + ky7Var.d).remove("custom_" + ky7Var.d);
-            }
-            notificationsCustomSettingsActivity.getMessagesStorage().K1(ky7Var.d, 0L);
-            yxb yxbVar = (yxb) notificationsCustomSettingsActivity.getMessagesController().W.f(ky7Var.d);
-            if (yxbVar != null) {
-                yxbVar.notify_settings = new TLObject();
-            }
+        ArrayList arrayList = this.e;
+        if (!arrayList.isEmpty()) {
+            bundle.putParcelableArray("android.messages", yx7.a(arrayList));
         }
-        edit.commit();
-        int size2 = notificationsCustomSettingsActivity.x.size();
-        int i3 = 0;
-        while (true) {
-            ArrayList arrayList = notificationsCustomSettingsActivity.x;
-            if (i3 < size2) {
-                notificationsCustomSettingsActivity.getNotificationsController().c0(((ky7) arrayList.get(i3)).d, 0L, false);
-                i3++;
-            } else {
-                arrayList.clear();
-                notificationsCustomSettingsActivity.y.clear();
-                notificationsCustomSettingsActivity.y0(true);
-                notificationsCustomSettingsActivity.getNotificationCenter().k(yv7.h0, new Object[0]);
-                return;
-            }
+        ArrayList arrayList2 = this.f;
+        if (!arrayList2.isEmpty()) {
+            bundle.putParcelableArray("android.messages.historic", yx7.a(arrayList2));
+        }
+        Boolean bool = this.i;
+        if (bool != null) {
+            bundle.putBoolean("android.isGroupConversation", bool.booleanValue());
         }
     }
 
     @Override
-    public final boolean w(zm3 zm3Var) {
-        return false;
+    public final void b(defpackage.i51 r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zx7.b(i51):void");
     }
 
     @Override
-    public final void k() {
+    public final String c() {
+        return "androidx.core.app.NotificationCompat$MessagingStyle";
+    }
+
+    public final SpannableStringBuilder d(yx7 yx7Var) {
+        sj0 sj0Var;
+        String str = sj0.b;
+        if (TextUtils.getLayoutDirectionFromLocale(Locale.getDefault()) == 1) {
+            sj0Var = sj0.e;
+        } else {
+            sj0Var = sj0.d;
+        }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        CharSequence charSequence = yx7Var.c.a;
+        int i = -16777216;
+        if (TextUtils.isEmpty(charSequence)) {
+            charSequence = this.g.a;
+            int i2 = this.a.w;
+            if (i2 != 0) {
+                i = i2;
+            }
+        }
+        SpannableStringBuilder c = sj0Var.c(charSequence);
+        spannableStringBuilder.append((CharSequence) c);
+        spannableStringBuilder.setSpan(new TextAppearanceSpan(null, 0, 0, ColorStateList.valueOf(i), null), spannableStringBuilder.length() - c.length(), spannableStringBuilder.length(), 33);
+        CharSequence charSequence2 = yx7Var.a;
+        if (charSequence2 == null) {
+            charSequence2 = "";
+        }
+        spannableStringBuilder.append((CharSequence) "  ").append((CharSequence) sj0Var.c(charSequence2));
+        return spannableStringBuilder;
+    }
+
+    public zx7(gh8 gh8Var) {
+        if (!TextUtils.isEmpty(gh8Var.a)) {
+            this.g = gh8Var;
+        } else {
+            ej6.j("User's name must not be empty.");
+            throw null;
+        }
     }
 }

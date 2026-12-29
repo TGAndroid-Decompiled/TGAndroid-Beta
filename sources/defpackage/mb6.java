@@ -1,132 +1,128 @@
 package defpackage;
 
+import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Path;
-import java.util.ArrayList;
-public final class mb6 extends nh0 {
-    @Override
-    public final jb6 h(cm1 cm1Var) {
-        return new jb6(cm1Var, false, null);
+import android.graphics.RectF;
+import android.view.View;
+import android.view.animation.DecelerateInterpolator;
+public final class mb6 extends View {
+    public static DecelerateInterpolator w;
+    public static Paint x;
+    public long a;
+    public float b;
+    public float c;
+    public long d;
+    public float e;
+    public float f;
+    public int h;
+    public int n;
+    public final RectF r;
+    public vf1 s;
+
+    public mb6(Context context) {
+        super(context);
+        this.f = 1.0f;
+        this.r = new RectF();
+        if (w == null) {
+            w = new DecelerateInterpolator();
+            Paint paint = new Paint(1);
+            x = paint;
+            paint.setStrokeCap(Paint.Cap.ROUND);
+            x.setStrokeWidth(nm.M(2.0f));
+        }
+    }
+
+    public final void a(boolean z, float f) {
+        if (!z) {
+            this.e = f;
+            this.c = f;
+        } else {
+            this.c = this.e;
+        }
+        if (f != 1.0f) {
+            this.f = 1.0f;
+        }
+        this.b = f;
+        this.d = 0L;
+        this.a = System.currentTimeMillis();
+        invalidate();
+    }
+
+    public float getCurrentProgress() {
+        return this.b;
     }
 
     @Override
-    public final void k(android.graphics.Canvas r25) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mb6.k(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void n(Canvas canvas) {
-        boolean z;
-        ArrayList arrayList;
-        int i;
-        float f;
-        ArrayList arrayList2;
-        int i2;
-        float f2;
-        float f3;
-        getMeasuredHeight();
-        getMeasuredHeight();
-        ArrayList arrayList3 = this.d;
-        int size = arrayList3.size();
-        if (this.l0 != null) {
-            int i3 = 0;
-            while (i3 < size) {
-                jb6 jb6Var = (jb6) arrayList3.get(i3);
-                boolean z2 = jb6Var.n;
-                float[] fArr = jb6Var.l;
-                Paint paint = jb6Var.b;
-                float f4 = 0.0f;
-                if (!z2 && jb6Var.o == 0.0f) {
-                    arrayList = arrayList3;
-                    i = size;
-                } else {
-                    jb6Var.e.reset();
-                    int length = this.l0.b.length;
-                    long[] jArr = jb6Var.a.a;
-                    jb6Var.f.reset();
-                    int i4 = 0;
-                    int i5 = 0;
-                    while (true) {
-                        z = nh0.E1;
-                        if (i4 >= length) {
-                            break;
-                        }
-                        float f5 = f4;
-                        long[] jArr2 = jArr;
-                        long j = jArr2[i4];
-                        if (j < 0) {
-                            arrayList2 = arrayList3;
-                            i2 = size;
-                            f = f5;
-                        } else {
-                            f = f5;
-                            dm1 dm1Var = this.l0;
-                            arrayList2 = arrayList3;
-                            float f6 = dm1Var.b[i4] * this.G0;
-                            if (nh0.F1) {
-                                f3 = this.n0;
-                                f2 = this.o0;
-                                i2 = size;
-                            } else {
-                                i2 = size;
-                                float f7 = (float) dm1Var.e;
-                                f2 = (float) dm1Var.f;
-                                f3 = f7;
-                            }
-                            float f8 = (1.0f - ((((float) j) - f2) / (f3 - f2))) * this.F0;
-                            if (z) {
-                                int i6 = i5 + 1;
-                                if (i5 == 0) {
-                                    fArr[i5] = f6;
-                                    i5 += 2;
-                                    fArr[i6] = f8;
-                                } else {
-                                    fArr[i5] = f6;
-                                    fArr[i6] = f8;
-                                    int i7 = i5 + 3;
-                                    fArr[i5 + 2] = f6;
-                                    i5 += 4;
-                                    fArr[i7] = f8;
-                                }
-                            } else {
-                                Path path = jb6Var.e;
-                                if (i4 == 0) {
-                                    path.moveTo(f6, f8);
-                                } else {
-                                    path.lineTo(f6, f8);
-                                }
-                            }
-                        }
-                        i4++;
-                        jArr = jArr2;
-                        f4 = f;
-                        arrayList3 = arrayList2;
-                        size = i2;
-                    }
-                    arrayList = arrayList3;
-                    i = size;
-                    float f9 = f4;
-                    jb6Var.j = i5;
-                    if (jb6Var.n || jb6Var.o != f9) {
-                        paint.setAlpha((int) (jb6Var.o * 255.0f));
-                        if (z) {
-                            canvas.drawLines(fArr, 0, jb6Var.j, paint);
-                        } else {
-                            canvas.drawPath(jb6Var.e, paint);
-                        }
+    public final void onDraw(Canvas canvas) {
+        int i = this.h;
+        RectF rectF = this.r;
+        if (i != 0 && this.e != 1.0f) {
+            x.setColor(i);
+            x.setAlpha((int) (this.f * 255.0f));
+            getWidth();
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            canvas.drawRoundRect(rectF, getHeight() / 2.0f, getHeight() / 2.0f, x);
+        }
+        x.setColor(this.n);
+        x.setAlpha((int) (this.f * 255.0f));
+        rectF.set(0.0f, 0.0f, getWidth() * this.e, getHeight());
+        canvas.drawRoundRect(rectF, getHeight() / 2.0f, getHeight() / 2.0f, x);
+        if (this.f > 0.0f) {
+            vf1 vf1Var = this.s;
+            if (vf1Var == null) {
+                vf1Var = new vf1(160, 0);
+                this.s = vf1Var;
+                vf1Var.k = false;
+                vf1Var.n = 0.8f;
+                vf1Var.m = 1.2f;
+            }
+            vf1Var.f = getMeasuredWidth();
+            this.s.a(getHeight() / 2.0f, canvas, rectF, null);
+            invalidate();
+        }
+        long currentTimeMillis = System.currentTimeMillis();
+        long j = currentTimeMillis - this.a;
+        this.a = currentTimeMillis;
+        float f = this.e;
+        if (f != 1.0f) {
+            float f2 = this.b;
+            if (f != f2) {
+                float f3 = this.c;
+                float f4 = f2 - f3;
+                if (f4 > 0.0f) {
+                    long j2 = this.d + j;
+                    this.d = j2;
+                    if (j2 >= 300) {
+                        this.e = f2;
+                        this.c = f2;
+                        this.d = 0L;
+                    } else {
+                        this.e = (w.getInterpolation(((float) j2) / 300.0f) * f4) + f3;
                     }
                 }
-                i3++;
-                arrayList3 = arrayList;
-                size = i;
+                invalidate();
+            }
+        }
+        int i2 = (this.e > 1.0f ? 1 : (this.e == 1.0f ? 0 : -1));
+        if (i2 >= 0 && i2 == 0) {
+            float f5 = this.f;
+            if (f5 != 0.0f) {
+                float f6 = f5 - (((float) j) / 200.0f);
+                this.f = f6;
+                if (f6 <= 0.0f) {
+                    this.f = 0.0f;
+                }
+                invalidate();
             }
         }
     }
 
-    @Override
-    public final void t() {
-        this.T0 = true;
-        super.t();
+    public void setBackColor(int i) {
+        this.h = i;
+    }
+
+    public void setProgressColor(int i) {
+        this.n = i;
     }
 }

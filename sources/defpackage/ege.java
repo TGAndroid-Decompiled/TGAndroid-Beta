@@ -1,198 +1,129 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-public class ege extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
-    public final ImageView c;
-    public boolean d;
-    public boolean e;
+import java.util.ArrayList;
+public final class ege extends x1 {
+    public final ArrayList c;
+    public final ArrayList d;
+    public final dge a = new rq6();
+    public final ArrayList b = new ArrayList();
+    public boolean e = true;
 
-    public ege(Context context) {
-        super(context);
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        TextView textView = new TextView(context);
-        this.a = textView;
-        cke.X(textView, aje.A6, null);
-        vs8.x(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        if (ki6.a0) {
-            i = 5;
-        } else {
-            i = 3;
-        }
-        textView.setGravity(i | 16);
-        if (ki6.a0) {
-            i2 = 5;
-        } else {
-            i2 = 3;
-        }
-        addView(textView, nqh.d(-2, -2.0f, i2 | 48, 21.0f, 10.0f, 21.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        cke.X(textView2, aje.t6, null);
-        textView2.setTextSize(1, 13.0f);
-        if (ki6.a0) {
-            i3 = 5;
-        } else {
-            i3 = 3;
-        }
-        textView2.setGravity(i3);
-        textView2.setLines(1);
-        textView2.setMaxLines(1);
-        textView2.setSingleLine(true);
-        textView2.setPadding(0, 0, 0, 0);
-        if (ki6.a0) {
-            i4 = 5;
-        } else {
-            i4 = 3;
-        }
-        addView(textView2, nqh.d(-2, -2.0f, i4 | 48, 21.0f, 35.0f, 21.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        cke.s(imageView, aje.g6, null, PorterDuff.Mode.MULTIPLY);
-        imageView.setVisibility(8);
-        addView(imageView, nqh.d(52, 52.0f, (ki6.a0 ? 5 : 3) | 48, 8.0f, 6.0f, 8.0f, 0.0f));
+    public ege(ArrayList arrayList, ArrayList arrayList2) {
+        this.c = arrayList;
+        this.d = arrayList2;
     }
 
-    public final void a(String str, String str2, boolean z) {
-        this.a.setText(str);
-        this.b.setText(str2);
-        this.d = z;
-        this.c.setVisibility(8);
-        setWillNotDraw(!z);
+    public static ArrayList i(CharSequence charSequence) {
+        String trim = charSequence.toString().trim();
+        if (trim.startsWith("|")) {
+            trim = trim.substring(1);
+        }
+        ArrayList arrayList = new ArrayList();
+        StringBuilder sb = new StringBuilder();
+        int i = 0;
+        while (i < trim.length()) {
+            char charAt = trim.charAt(i);
+            if (charAt != '\\') {
+                if (charAt != '|') {
+                    sb.append(charAt);
+                } else {
+                    arrayList.add(sb.toString());
+                    sb.setLength(0);
+                }
+            } else {
+                int i2 = i + 1;
+                if (i2 < trim.length() && trim.charAt(i2) == '|') {
+                    sb.append('|');
+                    i = i2;
+                } else {
+                    sb.append('\\');
+                }
+            }
+            i++;
+        }
+        if (sb.length() > 0) {
+            arrayList.add(sb.toString());
+        }
+        return arrayList;
     }
 
-    public final void b(int i, String str, String str2, boolean z) {
-        int M;
-        int i2;
-        int M2;
-        int i3;
-        int i4;
-        TextView textView = this.a;
-        textView.setText(str);
-        TextView textView2 = this.b;
-        textView2.setText(str2);
-        ImageView imageView = this.c;
-        imageView.setImageResource(i);
-        imageView.setVisibility(0);
-        if (ki6.a0) {
-            M = 0;
-        } else {
-            M = nm.M(50.0f);
-        }
-        if (ki6.a0) {
-            i2 = nm.M(50.0f);
-        } else {
-            i2 = 0;
-        }
-        textView.setPadding(M, 0, i2, 0);
-        if (ki6.a0) {
-            M2 = 0;
-        } else {
-            M2 = nm.M(50.0f);
-        }
-        if (ki6.a0) {
-            i3 = nm.M(50.0f);
-        } else {
-            i3 = 0;
-        }
+    @Override
+    public final void a(CharSequence charSequence) {
         if (this.e) {
-            i4 = nm.M(12.0f);
+            this.e = false;
         } else {
-            i4 = 0;
+            this.b.add(charSequence);
         }
-        textView2.setPadding(M2, 0, i3, i4);
-        this.d = z;
-        setWillNotDraw(!z);
     }
 
-    public TextView getTextView() {
+    @Override
+    public final im0 e() {
         return this.a;
     }
 
-    public TextView getValueTextView() {
-        return this.b;
-    }
-
     @Override
-    public final void invalidate() {
-        super.invalidate();
-        this.a.invalidate();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        float M;
-        int i;
-        if (this.d && aje.h0 != null) {
-            boolean z = ki6.a0;
-            float f2 = 20.0f;
-            ImageView imageView = this.c;
-            if (z) {
-                M = 0.0f;
-            } else {
-                if (imageView.getVisibility() == 0) {
-                    f = 71.0f;
+    public final void g(lw5 lw5Var) {
+        ArrayList arrayList;
+        String str;
+        ArrayList arrayList2 = this.d;
+        int size = arrayList2.size();
+        ?? rq6Var = new rq6();
+        ?? r3 = this.a;
+        r3.b(rq6Var);
+        ?? rq6Var2 = new rq6();
+        rq6Var.b(rq6Var2);
+        int i = 0;
+        while (true) {
+            arrayList = this.c;
+            if (i >= size) {
+                break;
+            }
+            String str2 = (String) arrayList2.get(i);
+            ?? rq6Var3 = new rq6();
+            if (i < arrayList.size()) {
+                rq6Var3.h = (kge) arrayList.get(i);
+            }
+            lw5Var.a(str2.trim(), rq6Var3);
+            rq6Var3.g = true;
+            rq6Var2.b(rq6Var3);
+            i++;
+        }
+        ArrayList arrayList3 = this.b;
+        int size2 = arrayList3.size();
+        ?? r4 = 0;
+        int i2 = 0;
+        while (i2 < size2) {
+            Object obj = arrayList3.get(i2);
+            i2++;
+            ArrayList i3 = i((CharSequence) obj);
+            ?? rq6Var4 = new rq6();
+            for (int i4 = 0; i4 < size; i4++) {
+                if (i4 < i3.size()) {
+                    str = (String) i3.get(i4);
                 } else {
-                    f = 20.0f;
+                    str = "";
                 }
-                M = nm.M(f);
-            }
-            float f3 = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (ki6.a0) {
-                if (imageView.getVisibility() == 0) {
-                    f2 = 71.0f;
+                ?? rq6Var5 = new rq6();
+                if (i4 < arrayList.size()) {
+                    rq6Var5.h = (kge) arrayList.get(i4);
                 }
-                i = nm.M(f2);
-            } else {
-                i = 0;
+                lw5Var.a(str.trim(), rq6Var5);
+                rq6Var4.b(rq6Var5);
             }
-            canvas.drawLine(f3, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, aje.h0);
+            if (r4 == 0) {
+                r4 = new rq6();
+                r3.b(r4);
+            }
+            r4.b(rq6Var4);
+            r4 = r4;
         }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        if (!this.e) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(64.0f) + (this.d ? 1 : 0), 1073741824));
-        } else {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), 0);
+    public final lm2 h(ct3 ct3Var) {
+        if (ct3Var.a.toString().contains("|")) {
+            return lm2.a(ct3Var.b);
         }
-    }
-
-    public void setMultilineDetail(boolean z) {
-        this.e = z;
-        TextView textView = this.b;
-        if (z) {
-            textView.setLines(0);
-            textView.setMaxLines(0);
-            textView.setSingleLine(false);
-            textView.setPadding(0, 0, 0, nm.M(12.0f));
-            return;
-        }
-        textView.setLines(1);
-        textView.setMaxLines(1);
-        textView.setSingleLine(true);
-        textView.setPadding(0, 0, 0, 0);
-    }
-
-    public void setValue(CharSequence charSequence) {
-        this.b.setText(charSequence);
+        return null;
     }
 }

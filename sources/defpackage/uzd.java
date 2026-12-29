@@ -5,23 +5,52 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class uzd extends TLMethod {
-    public int id;
-    public p5c peer;
+    public int expire_date;
+    public int flags;
+    public String link;
+    public g8c peer;
+    public boolean request_needed;
+    public boolean revoked;
+    public String title;
+    public int usage_limit;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return pcd.TLdeserialize(inputSerializedData, i, z);
+        return ked.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.getRichMessage";
+        return "messages.editExportedChatInvite";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1343580623);
+        boolean z;
+        outputSerializedData.writeInt32(-1110823051);
+        int flag = TLObject.setFlag(this.flags, 4, this.revoked);
+        this.flags = flag;
+        if (this.title != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag2 = TLObject.setFlag(flag, 16, z);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
         this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.id);
+        outputSerializedData.writeString(this.link);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.expire_date);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt32(this.usage_limit);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeBool(this.request_needed);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            outputSerializedData.writeString(this.title);
+        }
     }
 }

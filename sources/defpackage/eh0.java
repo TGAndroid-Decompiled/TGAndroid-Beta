@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.content.Context;
-public final class eh0 extends hua {
+public final class eh0 extends bwa {
     public final byte R0;
 
     public eh0(Context context, byte b) {
@@ -13,18 +13,18 @@ public final class eh0 extends hua {
     public final boolean k(CharSequence charSequence) {
         switch (this.R0) {
             case 0:
-                return l(nz3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
+                return l(oz3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
             case 1:
             case 2:
             case 3:
             default:
                 return super.k(charSequence);
             case 4:
-                return l(nz3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
+                return l(oz3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
             case 5:
-                return l(nz3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
+                return l(oz3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
             case 6:
-                return l(nz3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
+                return l(oz3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
         }
     }
 
@@ -32,9 +32,9 @@ public final class eh0 extends hua {
     public final boolean l(CharSequence charSequence, boolean z) {
         switch (this.R0) {
             case 1:
-                return super.l(nz3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
+                return super.l(oz3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
             case 2:
-                return super.l(nz3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), z);
+                return super.l(oz3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), z);
             default:
                 return super.l(charSequence, z);
         }

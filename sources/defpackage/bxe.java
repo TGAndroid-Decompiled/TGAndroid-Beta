@@ -1,115 +1,54 @@
 package defpackage;
-public final class bxe {
-    public final swe a;
-    public final int b;
-    public final long[] c;
-    public final int[] d;
-    public final int e;
-    public final long[] f;
-    public final int[] g;
-    public final int[] h;
-    public final long i;
-    public final boolean j;
 
-    public bxe(swe sweVar, long[] jArr, int[] iArr, int i, long[] jArr2, int[] iArr2, int[] iArr3, boolean z, long j, int i2) {
-        boolean z2;
-        boolean z3;
-        if (iArr.length == jArr2.length) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        evh.f(z2);
-        if (jArr.length == jArr2.length) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        evh.f(z3);
-        evh.f(iArr2.length == jArr2.length);
-        this.a = sweVar;
-        this.c = jArr;
-        this.d = iArr;
-        this.e = i;
-        this.f = jArr2;
-        this.g = iArr2;
-        this.h = iArr3;
-        this.j = z;
-        this.i = j;
-        this.b = i2;
-        if (iArr2.length > 0) {
-            int length = iArr2.length - 1;
-            iArr2[length] = iArr2[length] | 536870912;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+public final class bxe extends xb6 {
+    public boolean I;
+    public final xxe J;
+
+    public bxe(xxe xxeVar) {
+        this.J = xxeVar;
+    }
+
+    @Override
+    public final void a0(jj2 jj2Var, zh9 zh9Var) {
+        boolean z = z21.a;
+        try {
+            super.a0(jj2Var, zh9Var);
+        } catch (IndexOutOfBoundsException e) {
+            ug4.g(e, true);
+            nm.h3(new axe(this, (byte) 0));
         }
     }
 
-    public final int a(long j) {
-        long[] jArr = this.f;
-        if (jArr.length <= 0) {
-            return -1;
-        }
-        int i = 0;
-        if (this.j) {
-            return t7f.f(jArr, j, false);
-        }
-        int[] iArr = this.h;
-        int length = iArr.length - 1;
-        int i2 = -1;
-        while (i <= length) {
-            int h = vs8.h(length, i, 2, i);
-            if (jArr[iArr[h]] <= j) {
-                i = h + 1;
-                i2 = h;
-            } else {
-                length = h - 1;
-            }
-        }
-        if (i2 == -1) {
-            return -1;
-        }
-        long j2 = jArr[iArr[i2]];
-        if (j2 == j) {
-            while (i2 > 0 && jArr[iArr[i2 - 1]] == j2) {
-                i2--;
-            }
-        }
-        return iArr[i2];
+    @Override
+    public final void a1(View view, View view2, int i, int i2) {
+        this.I = true;
+        super.a1(view, view2, i, i2);
+        this.I = false;
     }
 
-    public final int b(long j) {
-        long[] jArr = this.f;
-        if (jArr.length <= 0) {
-            return -1;
+    @Override
+    public final void g1(int i, int i2) {
+        if (this.I) {
+            i2 -= this.J.R.getPaddingTop();
         }
-        if (this.j) {
-            return t7f.b(jArr, j, true);
+        super.g1(i, i2);
+    }
+
+    @Override
+    public final int n0(int r17, defpackage.jj2 r18, defpackage.zh9 r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bxe.n0(int, jj2, zh9):int");
+    }
+
+    @Override
+    public final void u0(RecyclerView recyclerView, zh9 zh9Var, int i) {
+        if (this.J.y > 0 && i == 1) {
+            super.u0(recyclerView, zh9Var, i);
+            return;
         }
-        int[] iArr = this.h;
-        int length = iArr.length - 1;
-        int i = 0;
-        int i2 = -1;
-        while (i <= length) {
-            int h = vs8.h(length, i, 2, i);
-            if (jArr[iArr[h]] >= j) {
-                length = h - 1;
-                i2 = h;
-            } else {
-                i = h + 1;
-            }
-        }
-        if (i2 == -1) {
-            return -1;
-        }
-        long j2 = jArr[iArr[i2]];
-        if (j2 == j) {
-            while (i2 < iArr.length - 1) {
-                int i3 = i2 + 1;
-                if (jArr[iArr[i3]] != j2) {
-                    break;
-                }
-                i2 = i3;
-            }
-        }
-        return iArr[i2];
+        zb6 zb6Var = new zb6(recyclerView.getContext(), 0);
+        zb6Var.a = i;
+        v0(zb6Var);
     }
 }

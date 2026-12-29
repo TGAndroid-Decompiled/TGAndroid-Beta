@@ -1,20 +1,32 @@
 package defpackage;
+public final class pyh implements yzh {
+    public yzh[] a;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class pyh extends c4 {
-    public static final Parcelable.Creator<pyh> CREATOR = new d2i((byte) 3);
-    public final int a;
-
-    public pyh(int i) {
-        this.a = i;
+    @Override
+    public final boolean zza(Class cls) {
+        for (yzh yzhVar : this.a) {
+            if (yzhVar.zza(cls)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = wwh.r(parcel, 20293);
-        wwh.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        wwh.s(parcel, r);
+    public final n2i zzb(Class cls) {
+        yzh[] yzhVarArr;
+        String str;
+        for (yzh yzhVar : this.a) {
+            if (yzhVar.zza(cls)) {
+                return yzhVar.zzb(cls);
+            }
+        }
+        String name = cls.getName();
+        if (name.length() != 0) {
+            str = "No factory is available for message type: ".concat(name);
+        } else {
+            str = new String("No factory is available for message type: ");
+        }
+        throw new UnsupportedOperationException(str);
     }
 }

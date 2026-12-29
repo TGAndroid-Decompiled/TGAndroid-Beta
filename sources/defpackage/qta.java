@@ -1,45 +1,21 @@
 package defpackage;
-public final class qta implements sd6, m7 {
-    public final sta a;
 
-    public qta(sta staVar) {
-        this.a = staVar;
+import java.util.ArrayList;
+import java.util.List;
+public abstract class qta {
+    public Object a(List list) {
+        return null;
     }
 
-    @Override
-    public final void J0() {
-        sta staVar = this.a;
-        staVar.d();
-        staVar.a.invalidate();
+    public List b() {
+        return new ArrayList();
     }
 
-    @Override
-    public final void h(int i) {
-        c6 c6Var = this.a.a.n0;
-        if (c6Var != null) {
-            c6Var.b(i);
-        }
+    public Object c() {
+        return null;
     }
 
-    @Override
-    public final boolean s() {
-        return false;
-    }
-
-    @Override
-    public final boolean y(float f) {
-        return false;
-    }
-
-    @Override
-    public final void B() {
-    }
-
-    @Override
-    public final void b() {
-    }
-
-    @Override
-    public final void o(boolean z) {
+    public Object d(List list) {
+        return null;
     }
 }

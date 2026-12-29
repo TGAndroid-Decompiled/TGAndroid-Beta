@@ -1,7 +1,7 @@
 package defpackage;
-public final class jcb extends hl8 {
-    @Override
-    public final boolean y() {
-        return false;
-    }
+public final class jcb {
+    public String a;
+    public boolean b;
+    public long c;
+    public String d;
 }

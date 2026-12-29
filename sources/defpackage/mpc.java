@@ -1,23 +1,23 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-public final class mpc extends lpc {
-    public int permille;
-
-    @Override
-    public final String getName() {
-        return "starGiftAttributeRarity";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.permille = inputSerializedData.readInt32(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(910391095);
-        outputSerializedData.writeInt32(this.permille);
+import org.telegram.tgnet.TLObject;
+public abstract class mpc extends TLObject {
+    public static mpc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -2042159726) {
+            if (i != -1141711456) {
+                if (i != 4883767) {
+                    tLObject = null;
+                } else {
+                    tLObject = new TLObject();
+                }
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            tLObject = new TLObject();
+        }
+        return (mpc) TLObject.TLdeserialize("SecurePasswordKdfAlgo", tLObject, inputSerializedData, i, z);
     }
 }

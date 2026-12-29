@@ -1,3 +1,4 @@
 package defpackage;
-public abstract class m28 {
+public interface m28 {
+    zx2 a(zx2 zx2Var);
 }

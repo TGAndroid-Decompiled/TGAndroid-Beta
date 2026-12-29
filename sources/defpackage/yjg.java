@@ -1,17 +1,33 @@
 package defpackage;
-public final class yjg implements mz7 {
-    public static final yjg a = new Object();
+public final class yjg extends pjg {
+    public final f89 a;
 
-    static {
-        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)), 3)));
+    public yjg(f89 f89Var) {
+        this.a = f89Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
+    public final Object a() {
+        return this.a;
+    }
+
+    @Override
+    public final boolean b() {
+        return true;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof yjg) {
+            return this.a.equals(((yjg) obj).a);
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode() + 1502476572;
+    }
+
+    public final String toString() {
+        return zt6.o("Optional.of(", this.a.toString(), ")");
     }
 }

@@ -7,7 +7,7 @@ public final class sj0 {
     public final boolean a;
 
     static {
-        e51 e51Var = fge.c;
+        f51 f51Var = bje.c;
         b = "\u200e";
         c = "\u200f";
         d = new sj0(false);
@@ -15,7 +15,7 @@ public final class sj0 {
     }
 
     public sj0(boolean z) {
-        e51 e51Var = fge.a;
+        f51 f51Var = bje.a;
         this.a = z;
     }
 

@@ -1,30 +1,18 @@
 package defpackage;
 
-import java.util.function.ToDoubleFunction;
-public final class by7 implements ToDoubleFunction {
-    public final byte a;
-
-    public by7(byte b) {
-        this.a = b;
+import android.app.Notification;
+import android.app.RemoteInput;
+import android.os.Bundle;
+public abstract class by7 {
+    public static Notification.Action.Builder a(Notification.Action.Builder builder, Bundle bundle) {
+        return builder.addExtras(bundle);
     }
 
-    @Override
-    public final double applyAsDouble(Object obj) {
-        switch (this.a) {
-            case 0:
-                return ((tsc) obj).rating;
-            case 1:
-                return ((tsc) obj).rating;
-            case 2:
-                return ((tsc) obj).rating;
-            case 3:
-                return gza.V0((rpc) obj);
-            case 4:
-                return gza.V0((xpc) obj);
-            case 5:
-                return gza.V0((tpc) obj);
-            default:
-                return ((xcf) obj).a;
-        }
+    public static Notification.Action.Builder b(Notification.Action.Builder builder, RemoteInput remoteInput) {
+        return builder.addRemoteInput(remoteInput);
+    }
+
+    public static Notification.Action c(Notification.Action.Builder builder) {
+        return builder.build();
     }
 }

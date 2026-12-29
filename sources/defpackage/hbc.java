@@ -1,31 +1,71 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class hbc extends uac {
-    public int color;
-    public String emoji;
-    public double temperature_c;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class hbc extends dbc {
+    public long amount;
+    public g8c boost_peer;
+    public String currency;
+    public int flags;
+    public boolean only_new_subscribers;
+    public String prize_description;
+    public long random_id;
+    public int until_date;
+    public boolean winners_are_visible;
+    public ArrayList<g8c> additional_peers = new ArrayList<>();
+    public ArrayList<String> countries_iso2 = new ArrayList<>();
 
     @Override
     public final String getName() {
-        return "mediaAreaWeather";
+        return "inputStorePaymentPremiumGiveaway";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.coordinates = vac.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.emoji = inputSerializedData.readString(z);
-        this.temperature_c = inputSerializedData.readDouble(z);
-        this.color = inputSerializedData.readInt32(z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.only_new_subscribers = TLObject.hasFlag(readInt32, 1);
+        this.winners_are_visible = TLObject.hasFlag(this.flags, 8);
+        this.boost_peer = g8c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.additional_peers = Vector.deserialize(inputSerializedData, new nfe((byte) 8), z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.countries_iso2 = Vector.deserializeString(inputSerializedData, z);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.prize_description = inputSerializedData.readString(z);
+        }
+        this.random_id = inputSerializedData.readInt64(z);
+        this.until_date = inputSerializedData.readInt32(z);
+        this.currency = inputSerializedData.readString(z);
+        this.amount = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1235637404);
-        this.coordinates.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.emoji);
-        outputSerializedData.writeDouble(this.temperature_c);
-        outputSerializedData.writeInt32(this.color);
+        outputSerializedData.writeInt32(369444042);
+        int flag = TLObject.setFlag(this.flags, 1, this.only_new_subscribers);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 8, this.winners_are_visible);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        this.boost_peer.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            Vector.serialize(outputSerializedData, this.additional_peers);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            Vector.serializeString(outputSerializedData, this.countries_iso2);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            outputSerializedData.writeString(this.prize_description);
+        }
+        outputSerializedData.writeInt64(this.random_id);
+        outputSerializedData.writeInt32(this.until_date);
+        outputSerializedData.writeString(this.currency);
+        outputSerializedData.writeInt64(this.amount);
     }
 }

@@ -1,9 +1,10 @@
 package defpackage;
+public interface fpb {
+    void k0(byte[] bArr, int i, int i2, epb epbVar, ov2 ov2Var);
 
-import android.content.Context;
-import android.media.MediaRouter2;
-public abstract class fpb {
-    public static MediaRouter2 a(Context context) {
-        return MediaRouter2.getInstance(context);
-    }
+    int m0();
+
+    vob q(int i, int i2, byte[] bArr);
+
+    void reset();
 }

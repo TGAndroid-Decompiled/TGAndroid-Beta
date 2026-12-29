@@ -1,41 +1,63 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.os.SystemClock;
+import android.view.View;
+import org.telegram.messenger.Utilities;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class gy1 implements ndf, ok {
-    public final byte a;
-    public final ChatActivityEnterView b;
+public final class gy1 extends khf {
+    public long n0;
+    public final ChatActivityEnterView o0;
 
-    public gy1(ChatActivityEnterView chatActivityEnterView, byte b) {
-        this.a = b;
-        this.b = chatActivityEnterView;
+    public gy1(ChatActivityEnterView chatActivityEnterView, Context context) {
+        super(context);
+        this.o0 = chatActivityEnterView;
     }
 
     @Override
-    public final void C(int i, int i2, boolean z) {
-        switch (this.a) {
-            case 1:
-                this.b.L1(z, i, 0, 0L, true);
-                return;
-            case 2:
-                ChatActivityEnterView chatActivityEnterView = this.b;
-                boolean L1 = chatActivityEnterView.L1(z, i, i2, 0L, true);
-                vc7 vc7Var = chatActivityEnterView.P0;
-                if (vc7Var != null) {
-                    vc7Var.f(!L1);
-                    chatActivityEnterView.P0 = null;
-                    return;
-                }
-                return;
-            default:
-                ChatActivityEnterView chatActivityEnterView2 = this.b;
-                boolean L12 = chatActivityEnterView2.L1(z, i, i2, 0L, true);
-                vc7 vc7Var2 = chatActivityEnterView2.P0;
-                if (vc7Var2 != null) {
-                    vc7Var2.f(!L12);
-                    chatActivityEnterView2.P0 = null;
-                    return;
-                }
-                return;
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        int i;
+        ChatActivityEnterView chatActivityEnterView = this.o0;
+        boolean o3 = chatActivityEnterView.o3();
+        this.a0 = o3;
+        if (o3) {
+            this.b0 = chatActivityEnterView.G2;
+            if (getVideoLength() > 1000) {
+                setMinProgressDiff(1000.0f / ((float) getVideoLength()));
+            }
+        }
+        if (!this.a0) {
+            this.n0 = 0L;
+            super.onDraw(canvas);
+            return;
+        }
+        long uptimeMillis = SystemClock.uptimeMillis();
+        if (this.n0 == 0 || getAlpha() <= 0.0f) {
+            this.n0 = uptimeMillis;
+        }
+        float interpolation = i63.g.getInterpolation(Utilities.i(((float) (uptimeMillis - this.n0)) / 180.0f, 1.0f, 0.0f));
+        if (interpolation < 1.0f) {
+            canvas2 = canvas;
+            i = canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (interpolation * 255.0f));
+        } else {
+            canvas2 = canvas;
+            i = -1;
+        }
+        super.onDraw(canvas2);
+        chatActivityEnterView.B0(canvas2, this);
+        if (i >= 0) {
+            canvas2.restoreToCount(i);
+            invalidate();
+        }
+    }
+
+    @Override
+    public final void onVisibilityChanged(View view, int i) {
+        super.onVisibilityChanged(view, i);
+        if (i != 0) {
+            this.n0 = 0L;
         }
     }
 }

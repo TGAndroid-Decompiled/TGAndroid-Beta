@@ -256,7 +256,7 @@ public final class xn0 {
             paint = null;
         }
         if (c != null && z) {
-            c.setAlpha((int) rh4.h(1.0f, this.f, 255.0f, 1.0f));
+            c.setAlpha((int) sh4.h(1.0f, this.f, 255.0f, 1.0f));
         }
         if (paint != null) {
             paint.setAlpha(255);

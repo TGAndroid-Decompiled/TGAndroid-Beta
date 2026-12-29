@@ -1,8 +1,45 @@
 package defpackage;
-public final class ij5 extends rxb {
-    public final String b;
 
-    public ij5(String str) {
-        this.b = str;
+import android.content.Context;
+import android.view.View;
+public final class ij5 extends scb {
+    public final byte O;
+
+    public ij5(Context context, View view, int i, ule uleVar, byte b) {
+        super(context, view, i, uleVar);
+        this.O = b;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        switch (this.O) {
+            case 0:
+                super.onAttachedToWindow();
+                this.b.getImageReceiver().u0(false);
+                return;
+            case 1:
+                super.onAttachedToWindow();
+                this.b.getImageReceiver().u0(false);
+                return;
+            default:
+                super.onAttachedToWindow();
+                return;
+        }
+    }
+
+    @Override
+    public final void setVisibility(int i) {
+        switch (this.O) {
+            case 2:
+                super.setVisibility(i);
+                if (i != 0) {
+                    e(false, false);
+                    return;
+                }
+                return;
+            default:
+                super.setVisibility(i);
+                return;
+        }
     }
 }

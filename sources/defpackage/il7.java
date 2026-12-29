@@ -1,126 +1,232 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.tgnet.NativeByteBuffer;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import java.util.Comparator;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class il7 implements Runnable {
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.Stories.ProfileStoriesView;
+public final class il7 implements Comparator {
     public final byte a;
-    public final xl7 b;
-    public final byte c;
 
-    public il7(xl7 xl7Var, int i, byte b) {
+    public il7(byte b) {
         this.a = b;
-        this.b = xl7Var;
-        this.c = i;
     }
 
     @Override
-    public final void run() {
-        boolean z;
-        boolean z2;
+    public final int compare(Object obj, Object obj2) {
         int i;
-        boolean z3;
-        byte b = this.a;
-        byte b2 = this.c;
-        xl7 xl7Var = this.b;
-        switch (b) {
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        switch (this.a) {
             case 0:
-                try {
-                    SQLiteDatabase sQLiteDatabase = xl7Var.b;
-                    if (b2 == 0) {
-                        sQLiteDatabase.executeFast("DELETE FROM download_queue WHERE 1").stepThis().dispose();
-                    } else {
-                        Locale locale = Locale.US;
-                        sQLiteDatabase.executeFast("DELETE FROM download_queue WHERE type = " + ((int) b2)).stepThis().dispose();
-                    }
-                    return;
-                } catch (Exception e) {
-                    xl7Var.p(e, true);
-                    return;
+                int i7 = ((sj7) obj).f;
+                int i8 = ((sj7) obj2).f;
+                if (i7 > i8) {
+                    return 1;
                 }
-            default:
-                SQLiteCursor sQLiteCursor = null;
-                try {
-                    try {
-                        ArrayList arrayList = new ArrayList();
-                        SQLiteDatabase sQLiteDatabase2 = xl7Var.b;
-                        Locale locale2 = Locale.US;
-                        try {
-                            SQLiteCursor queryFinalized = sQLiteDatabase2.queryFinalized("SELECT uid, type, data, parent FROM download_queue WHERE type = " + ((int) b2) + " ORDER BY date DESC LIMIT 3", new Object[0]);
-                            while (queryFinalized.next()) {
-                                try {
-                                    ?? obj = new Object();
-                                    obj.b = queryFinalized.intValue(1);
-                                    obj.c = queryFinalized.longValue(0);
-                                    obj.f = queryFinalized.stringValue(3);
-                                    NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(2);
-                                    if (byteBufferValue != null) {
-                                        TLRPC.MessageMedia TLdeserialize = TLRPC.MessageMedia.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
-                                        byteBufferValue.reuse();
-                                        TLRPC.Document document = TLdeserialize.document;
-                                        if (document != null) {
-                                            obj.a = document;
-                                            if ((xa7.X4(document) || xa7.d5(TLdeserialize.document) || xa7.u4(TLdeserialize.document)) && (((i = TLdeserialize.ttl_seconds) > 0 && i <= 60) || i == Integer.MAX_VALUE)) {
-                                                z3 = true;
-                                            } else {
-                                                z3 = false;
-                                            }
-                                            obj.d = z3;
-                                        } else {
-                                            TLRPC.Photo photo = TLdeserialize.photo;
-                                            if (photo != null) {
-                                                obj.a = photo;
-                                                int i2 = TLdeserialize.ttl_seconds;
-                                                if ((i2 > 0 && i2 <= 60) || i2 == Integer.MAX_VALUE) {
-                                                    z = true;
-                                                } else {
-                                                    z = false;
-                                                }
-                                                obj.d = z;
-                                            }
-                                        }
-                                        if ((TLdeserialize.flags & Integer.MIN_VALUE) != 0) {
-                                            z2 = true;
-                                        } else {
-                                            z2 = false;
-                                        }
-                                        obj.e = z2;
-                                    }
-                                    arrayList.add(obj);
-                                } catch (Exception e2) {
-                                    e = e2;
-                                    sQLiteCursor = queryFinalized;
-                                    xl7Var.p(e, true);
-                                    if (sQLiteCursor != null) {
-                                        sQLiteCursor.dispose();
-                                        return;
-                                    }
-                                    return;
-                                } catch (Throwable th) {
-                                    th = th;
-                                    sQLiteCursor = queryFinalized;
-                                    if (sQLiteCursor != null) {
-                                        sQLiteCursor.dispose();
-                                    }
-                                    throw th;
+                if (i7 >= i8) {
+                    return 0;
+                }
+                return -1;
+            case 1:
+                int i9 = ((sj7) obj).f;
+                int i10 = ((sj7) obj2).f;
+                if (i9 > i10) {
+                    return 1;
+                }
+                if (i9 >= i10) {
+                    return 0;
+                }
+                return -1;
+            case 2:
+                int i11 = ((uo3) obj).b;
+                int i12 = ((uo3) obj2).b;
+                if (i11 < i12) {
+                    return 1;
+                }
+                if (i11 <= i12) {
+                    return 0;
+                }
+                return -1;
+            case 3:
+                TLRPC.Message message = (TLRPC.Message) obj;
+                TLRPC.Message message2 = (TLRPC.Message) obj2;
+                if (!dc7.t3(message.id) && !dc7.t3(message2.id)) {
+                    int i13 = message.id;
+                    if (i13 > 0 && (i4 = message2.id) > 0) {
+                        if (i13 <= i4) {
+                            if (i13 >= i4) {
+                                return 0;
+                            }
+                            return 1;
+                        }
+                        return -1;
+                    } else if (i13 < 0 && (i3 = message2.id) < 0) {
+                        if (i13 >= i3) {
+                            if (i13 <= i3) {
+                                return 0;
+                            }
+                            return 1;
+                        }
+                        return -1;
+                    } else {
+                        int i14 = message.date;
+                        int i15 = message2.date;
+                        if (i14 <= i15) {
+                            if (i14 >= i15) {
+                                return 0;
+                            }
+                            return 1;
+                        }
+                        return -1;
+                    }
+                }
+                int i16 = message.date;
+                int i17 = message2.date;
+                if (i16 <= i17) {
+                    if (i16 >= i17) {
+                        if (!dc7.t3(message.id) || dc7.t3(message2.id)) {
+                            if ((dc7.t3(message.id) || !dc7.t3(message2.id)) && (i = message.id) <= (i2 = message2.id)) {
+                                if (i >= i2) {
+                                    return 0;
                                 }
                             }
-                            queryFinalized.dispose();
-                            nm.h3(new kg4(xl7Var, b2, arrayList, (byte) 11));
-                            return;
-                        } catch (Exception e3) {
-                            e = e3;
                         }
-                    } catch (Throwable th2) {
-                        th = th2;
                     }
-                } catch (Exception e4) {
-                    e = e4;
+                    return 1;
                 }
-                break;
+                return -1;
+            case 4:
+                ((vze) obj).getClass();
+                ((vze) obj2).getClass();
+                return 0;
+            case 5:
+                return Integer.compare(((dc7) obj).j1(), ((dc7) obj2).j1());
+            case 6:
+                return Integer.compare(((View) obj).getTop(), ((View) obj2).getTop());
+            case 7:
+                int i18 = (t9f.h(((Integer) obj).intValue()).c0 > t9f.h(((Integer) obj2).intValue()).c0 ? 1 : (t9f.h(((Integer) obj).intValue()).c0 == t9f.h(((Integer) obj2).intValue()).c0 ? 0 : -1));
+                if (i18 > 0) {
+                    return 1;
+                }
+                if (i18 >= 0) {
+                    return 0;
+                }
+                return -1;
+            case 8:
+                return ((jub) obj).start_minute - ((jub) obj2).start_minute;
+            case 9:
+                return ((Integer) obj2).intValue() - ((Integer) obj).intValue();
+            case 10:
+                int p1 = mb8.p1((String) obj);
+                int p12 = mb8.p1((String) obj2);
+                if (p1 < p12) {
+                    return -1;
+                }
+                if (p1 <= p12) {
+                    return 0;
+                }
+                return 1;
+            case 11:
+                int p13 = mb8.p1((String) obj);
+                int p14 = mb8.p1((String) obj2);
+                if (p13 < p14) {
+                    return -1;
+                }
+                if (p13 <= p14) {
+                    return 0;
+                }
+                return 1;
+            case 12:
+                Drawable[] drawableArr = PhotoViewer.m9;
+                return ((dc7) obj).j1() - ((dc7) obj2).j1();
+            case 13:
+                float f = ((ws8) obj).a;
+                float f2 = ((ws8) obj2).a;
+                if (f > f2) {
+                    return -1;
+                }
+                if (f >= f2) {
+                    return 0;
+                }
+                return 1;
+            case 14:
+                return (int) ((((iw8) obj).a * 100.0f) - (((iw8) obj2).a * 100.0f));
+            case 15:
+                return (int) (((View) obj).getY() - ((View) obj2).getY());
+            case 16:
+                if (obj instanceof i29) {
+                    i5 = ((i29) obj).g;
+                } else if (obj instanceof zj7) {
+                    i5 = ((zj7) obj).d;
+                } else {
+                    i5 = 0;
+                }
+                if (obj2 instanceof i29) {
+                    i6 = ((i29) obj2).g;
+                } else if (obj2 instanceof zj7) {
+                    i6 = ((zj7) obj2).d;
+                } else {
+                    i6 = 0;
+                }
+                if (i5 < i6) {
+                    return -1;
+                }
+                if (i5 <= i6) {
+                    return 0;
+                }
+                return 1;
+            case 17:
+                k39 k39Var = (k39) obj;
+                k39 k39Var2 = (k39) obj2;
+                boolean z = k39Var.N;
+                if (z != k39Var2.N) {
+                    if (z) {
+                        return 1;
+                    }
+                    return -1;
+                }
+                return Integer.compare(k39Var.b, k39Var2.b);
+            case 18:
+                return Double.compare(l39.j(((k39) obj).e), l39.j(((k39) obj2).e));
+            case 19:
+                return Float.compare(((m49) obj).t, ((m49) obj2).t);
+            case 20:
+                int i19 = ProfileStoriesView.w0;
+                return (int) (((r59) obj2).i - ((r59) obj).i);
+            case 21:
+                return Long.compare(((zoa) obj).b, ((zoa) obj2).b);
+            case 22:
+                return ((ib9) obj).c - ((ib9) obj2).c;
+            case 23:
+                return (int) (bf9.j((TLObject) obj) - bf9.j((TLObject) obj2));
+            case 24:
+                return Float.compare(((yg9) obj).a, ((yg9) obj2).a);
+            case 25:
+                TL_stars.StarGift starGift = (TL_stars.StarGift) obj;
+                TL_stars.StarGift starGift2 = (TL_stars.StarGift) obj2;
+                boolean z2 = starGift.is_new;
+                if (z2 != starGift2.is_new) {
+                    if (!z2) {
+                        return 1;
+                    }
+                    return -1;
+                }
+                return Long.compare(starGift2.id, starGift.id);
+            case 26:
+                return ((qt9) obj).d - ((qt9) obj2).d;
+            case 27:
+                return Long.compare(((mx9) obj).b, ((mx9) obj2).b);
+            case 28:
+                return Long.compare(((e4d) obj).pts, ((e4d) obj2).pts);
+            default:
+                return ((m3a) obj2).c() - ((m3a) obj).c();
         }
     }
 }

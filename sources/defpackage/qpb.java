@@ -1,52 +1,37 @@
 package defpackage;
 
+import android.text.StaticLayout;
 import java.util.ArrayList;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class qpb extends TLObject {
-    public ArrayList<rpb> colors;
-    private int flags;
-    public TLRPC.Document icon;
-    public String name;
+public final class qpb {
+    public final ule a;
+    public StaticLayout b;
+    public final ArrayList c = new ArrayList(2);
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public final xia i;
 
-    public static qpb a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (-1297663893 != i) {
-            tLObject = null;
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.colors = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (qpb) TLObject.TLdeserialize("attachMenuBotIcon", tLObject, inputSerializedData, i, z);
+    public qpb(ule uleVar, xia xiaVar) {
+        this.a = uleVar;
+        this.i = xiaVar;
     }
 
-    @Override
-    public final String getName() {
-        return "attachMenuBotIcon";
+    public static void b(StringBuilder sb, int i, boolean z) {
+        if (sb.length() > 0) {
+            if (z) {
+                sb.append(' ');
+                sb.append(fj6.M0(2131743760, null));
+                sb.append(' ');
+            } else {
+                sb.append(", ");
+            }
+        }
+        sb.append(fj6.M0(i, null));
     }
 
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.name = inputSerializedData.readString(z);
-        this.icon = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.colors = Vector.deserialize(inputSerializedData, new dpb((byte) 1), z);
-        }
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1297663893);
-        outputSerializedData.writeInt32(this.flags);
-        outputSerializedData.writeString(this.name);
-        this.icon.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            Vector.serialize(outputSerializedData, this.colors);
-        }
+    public final void a(defpackage.dc7 r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qpb.a(dc7):void");
     }
 }

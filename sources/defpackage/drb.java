@@ -1,45 +1,78 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class drb extends tqb {
-    private int flags;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.net.Uri;
+import android.os.Build;
+import android.util.Log;
+import com.google.firebase.messaging.FirebaseMessaging;
+public final class drb extends BroadcastReceiver {
+    public final byte a = 0;
+    public Context b;
+    public Object c;
 
-    @Override
-    public final String getName() {
-        return "botInlineMessageText";
+    public drb(t6i t6iVar) {
+        this.c = t6iVar;
+    }
+
+    public final void a() {
+        if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
+            Log.d("FirebaseMessaging", "Connectivity change received registered");
+        }
+        IntentFilter intentFilter = new IntentFilter("android.net.conn.CONNECTIVITY_CHANGE");
+        it0 it0Var = (it0) this.c;
+        if (it0Var != null) {
+            Context context = ((FirebaseMessaging) it0Var.d).b;
+            this.b = context;
+            context.registerReceiver(this, intentFilter);
+        }
+    }
+
+    public final synchronized void b() {
+        Context context = this.b;
+        if (context != null) {
+            context.unregisterReceiver(this);
+        }
+        this.b = null;
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.no_webpage = TLObject.hasFlag(readInt32, 1);
-        this.invert_media = TLObject.hasFlag(this.flags, 8);
-        this.message = inputSerializedData.readString(z);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.entities = Vector.deserialize(inputSerializedData, new j57((byte) 28), z);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.reply_markup = TLRPC.ReplyMarkup.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    public final void onReceive(Context context, Intent intent) {
+        String str = null;
+        switch (this.a) {
+            case 0:
+                it0 it0Var = (it0) this.c;
+                if (it0Var != null && it0Var.a()) {
+                    if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
+                        Log.d("FirebaseMessaging", "Connectivity changed. Starting background sync.");
+                    }
+                    it0 it0Var2 = (it0) this.c;
+                    Object obj = it0Var2.d;
+                    FirebaseMessaging.b(it0Var2, 0L);
+                    Context context2 = this.b;
+                    if (context2 != null) {
+                        context2.unregisterReceiver(this);
+                    }
+                    this.c = null;
+                    return;
+                }
+                return;
+            default:
+                Uri data = intent.getData();
+                if (data != null) {
+                    str = data.getSchemeSpecificPart();
+                }
+                if ("com.google.android.gms".equals(str)) {
+                    ((t6i) this.c).a();
+                    b();
+                    return;
+                }
+                return;
         }
     }
 
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1937807902);
-        int flag = TLObject.setFlag(this.flags, 1, this.no_webpage);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeString(this.message);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            Vector.serialize(outputSerializedData, this.entities);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.reply_markup.serializeToStream(outputSerializedData);
-        }
+    public drb() {
     }
 }

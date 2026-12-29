@@ -1,23 +1,14 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class cub extends esb {
-    public boolean new_value;
-
+public final class cub extends ztb {
     @Override
     public final String getName() {
-        return "channelAdminLogEventActionTogglePreHistoryHidden";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.new_value = inputSerializedData.readBool(z);
+        return "businessAwayMessageScheduleOutsideWorkHours";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1599903217);
-        outputSerializedData.writeBool(this.new_value);
+        outputSerializedData.writeInt32(-1007487743);
     }
 }

@@ -14,8 +14,8 @@ public final class ru implements Runnable {
     public final Object h;
     public final Object n;
 
-    public ru(d21 d21Var, ze[] zeVarArr, TLObject tLObject, int i, Uri uri, Context context, boolean z) {
-        this.e = d21Var;
+    public ru(e21 e21Var, ze[] zeVarArr, TLObject tLObject, int i, Uri uri, Context context, boolean z) {
+        this.e = e21Var;
         this.f = zeVarArr;
         this.b = tLObject;
         this.c = i;
@@ -29,12 +29,12 @@ public final class ru implements Runnable {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.ru.run():void");
     }
 
-    public ru(l lVar, TLObject tLObject, int i, j2d j2dVar, xa7 xa7Var, boolean z, String str) {
+    public ru(l lVar, TLObject tLObject, int i, d5d d5dVar, dc7 dc7Var, boolean z, String str) {
         this.e = lVar;
         this.b = tLObject;
         this.c = i;
-        this.f = j2dVar;
-        this.h = xa7Var;
+        this.f = d5dVar;
+        this.h = dc7Var;
         this.d = z;
         this.n = str;
     }

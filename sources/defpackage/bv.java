@@ -22,14 +22,14 @@ public final class bv implements Runnable {
     public final Object h;
     public final Object n;
 
-    public bv(ze zeVar, d21 d21Var, TLObject tLObject, int i, Activity activity, k4c k4cVar, TLRPC.TL_error tL_error) {
+    public bv(ze zeVar, e21 e21Var, TLObject tLObject, int i, Activity activity, b7c b7cVar, TLRPC.TL_error tL_error) {
         this.a = (byte) 8;
         this.e = zeVar;
-        this.f = d21Var;
+        this.f = e21Var;
         this.c = tLObject;
         this.d = i;
         this.b = activity;
-        this.h = k4cVar;
+        this.h = b7cVar;
         this.n = tL_error;
     }
 
@@ -38,7 +38,7 @@ public final class bv implements Runnable {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.bv.run():void");
     }
 
-    public bv(ze zeVar, TLObject tLObject, int i, TLRPC.Document document, TLRPC.TL_error tL_error, Object obj, q9e q9eVar) {
+    public bv(ze zeVar, TLObject tLObject, int i, TLRPC.Document document, TLRPC.TL_error tL_error, Object obj, nce nceVar) {
         this.a = (byte) 18;
         this.e = zeVar;
         this.c = tLObject;
@@ -46,23 +46,23 @@ public final class bv implements Runnable {
         this.f = document;
         this.b = tL_error;
         this.h = obj;
-        this.n = q9eVar;
+        this.n = nceVar;
     }
 
-    public bv(hx0 hx0Var, String str, TLObject tLObject, TLRPC.TL_error tL_error, int i, cx0 cx0Var, ex0 ex0Var) {
+    public bv(hx0 hx0Var, String str, TLObject tLObject, TLRPC.TL_error tL_error, int i, dx0 dx0Var, fx0 fx0Var) {
         this.a = (byte) 1;
         this.e = hx0Var;
         this.b = str;
         this.c = tLObject;
         this.f = tL_error;
         this.d = i;
-        this.h = cx0Var;
-        this.n = ex0Var;
+        this.h = dx0Var;
+        this.n = fx0Var;
     }
 
-    public bv(zn6 zn6Var, String str, fk0 fk0Var, List list, String str2, String str3, int i) {
+    public bv(uo6 uo6Var, String str, fk0 fk0Var, List list, String str2, String str3, int i) {
         this.a = (byte) 13;
-        this.e = zn6Var;
+        this.e = uo6Var;
         this.b = str;
         this.f = fk0Var;
         this.c = list;
@@ -71,20 +71,20 @@ public final class bv implements Runnable {
         this.d = i;
     }
 
-    public bv(t77 t77Var, int i, ArrayList arrayList, xo6 xo6Var, TLRPC.TL_error tL_error, TLObject tLObject, gj7 gj7Var) {
+    public bv(z87 z87Var, int i, ArrayList arrayList, sp6 sp6Var, TLRPC.TL_error tL_error, TLObject tLObject, mk7 mk7Var) {
         this.a = (byte) 14;
-        this.e = t77Var;
+        this.e = z87Var;
         this.d = i;
         this.f = arrayList;
-        this.b = xo6Var;
+        this.b = sp6Var;
         this.h = tL_error;
         this.c = tLObject;
-        this.n = gj7Var;
+        this.n = mk7Var;
     }
 
-    public bv(uv7 uv7Var, TLObject tLObject, Object obj, TLObject tLObject2, Object obj2, int i, String str, byte b) {
+    public bv(ax7 ax7Var, TLObject tLObject, Object obj, TLObject tLObject2, Object obj2, int i, String str, byte b) {
         this.a = b;
-        this.e = uv7Var;
+        this.e = ax7Var;
         this.c = tLObject;
         this.f = obj;
         this.h = tLObject2;
@@ -93,14 +93,14 @@ public final class bv implements Runnable {
         this.b = str;
     }
 
-    public bv(loa loaVar, int i, String str, iqc iqcVar, Context context, wie wieVar, e eVar) {
+    public bv(eqa eqaVar, int i, String str, atc atcVar, Context context, ule uleVar, e eVar) {
         this.a = (byte) 16;
-        this.e = loaVar;
+        this.e = eqaVar;
         this.d = i;
         this.b = str;
-        this.f = iqcVar;
+        this.f = atcVar;
         this.c = context;
-        this.h = wieVar;
+        this.h = uleVar;
         this.n = eVar;
     }
 
@@ -126,18 +126,18 @@ public final class bv implements Runnable {
         this.n = obj6;
     }
 
-    public bv(TLObject tLObject, ze zeVar, Context context, int i, x7e x7eVar, wie wieVar, zi5 zi5Var) {
+    public bv(TLObject tLObject, ze zeVar, Context context, int i, uae uaeVar, ule uleVar, bj5 bj5Var) {
         this.a = (byte) 2;
         this.c = tLObject;
         this.e = zeVar;
         this.f = context;
         this.d = i;
-        this.b = x7eVar;
-        this.h = wieVar;
-        this.n = zi5Var;
+        this.b = uaeVar;
+        this.h = uleVar;
+        this.n = bj5Var;
     }
 
-    public bv(TLRPC.TL_error tL_error, TLObject tLObject, ArrayList arrayList, int i, AtomicInteger atomicInteger, ArrayList arrayList2, up1 up1Var) {
+    public bv(TLRPC.TL_error tL_error, TLObject tLObject, ArrayList arrayList, int i, AtomicInteger atomicInteger, ArrayList arrayList2, ip1 ip1Var) {
         this.a = (byte) 5;
         this.e = tL_error;
         this.c = tLObject;
@@ -145,49 +145,49 @@ public final class bv implements Runnable {
         this.d = i;
         this.b = atomicInteger;
         this.h = arrayList2;
-        this.n = up1Var;
+        this.n = ip1Var;
     }
 
-    public bv(c cVar, zkf zkfVar, yu9 yu9Var, ArrayList arrayList, ArrayList arrayList2, int i, rkf rkfVar) {
+    public bv(c cVar, tof tofVar, sw9 sw9Var, ArrayList arrayList, ArrayList arrayList2, int i, lof lofVar) {
         this.a = (byte) 4;
         this.e = cVar;
-        this.f = zkfVar;
-        this.c = yu9Var;
+        this.f = tofVar;
+        this.c = sw9Var;
         this.b = arrayList;
         this.h = arrayList2;
         this.d = i;
-        this.n = rkfVar;
+        this.n = lofVar;
     }
 
-    public bv(LaunchActivity launchActivity, TLObject tLObject, int i, zm3 zm3Var, e eVar, qzc qzcVar, String str) {
+    public bv(LaunchActivity launchActivity, TLObject tLObject, int i, an3 an3Var, e eVar, k2d k2dVar, String str) {
         this.a = (byte) 11;
         this.e = launchActivity;
         this.c = tLObject;
         this.d = i;
-        this.f = zm3Var;
+        this.f = an3Var;
         this.h = eVar;
-        this.n = qzcVar;
+        this.n = k2dVar;
         this.b = str;
     }
 
-    public bv(LaunchActivity launchActivity, TLRPC.TL_error tL_error, TLObject tLObject, int i, ze zeVar, j66 j66Var, String str) {
+    public bv(LaunchActivity launchActivity, TLRPC.TL_error tL_error, TLObject tLObject, int i, ze zeVar, m66 m66Var, String str) {
         this.a = (byte) 12;
         this.e = launchActivity;
         this.f = tL_error;
         this.c = tLObject;
         this.d = i;
         this.h = zeVar;
-        this.n = j66Var;
+        this.n = m66Var;
         this.b = str;
     }
 
-    public bv(LaunchActivity launchActivity, TLRPC.TL_error tL_error, TLObject tLObject, r4c r4cVar, j66 j66Var, int i, String str) {
+    public bv(LaunchActivity launchActivity, TLRPC.TL_error tL_error, TLObject tLObject, i7c i7cVar, m66 m66Var, int i, String str) {
         this.a = (byte) 9;
         this.e = launchActivity;
         this.f = tL_error;
         this.c = tLObject;
-        this.h = r4cVar;
-        this.n = j66Var;
+        this.h = i7cVar;
+        this.n = m66Var;
         this.d = i;
         this.b = str;
     }

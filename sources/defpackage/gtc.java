@@ -2,25 +2,49 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class gtc extends zsc {
-    public long bot_id;
-    public String chat_data;
+import org.telegram.tgnet.TLObject;
+public final class gtc extends TLObject {
+    public long current_level_stars;
+    private int flags;
+    public int level;
+    public long next_level_stars;
+    public long stars;
+
+    public static gtc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (453922567 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (gtc) TLObject.TLdeserialize("starsRating", tLObject, inputSerializedData, i, z);
+    }
 
     @Override
     public final String getName() {
-        return "updateBotProfileWidgetData";
+        return "starsRating";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.bot_id = inputSerializedData.readInt64(z);
-        this.chat_data = inputSerializedData.readString(z);
+        this.flags = inputSerializedData.readInt32(z);
+        this.level = inputSerializedData.readInt32(z);
+        this.current_level_stars = inputSerializedData.readInt64(z);
+        this.stars = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.next_level_stars = inputSerializedData.readInt64(z);
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-389670232);
-        outputSerializedData.writeInt64(this.bot_id);
-        outputSerializedData.writeString(this.chat_data);
+        outputSerializedData.writeInt32(453922567);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeInt32(this.level);
+        outputSerializedData.writeInt64(this.current_level_stars);
+        outputSerializedData.writeInt64(this.stars);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt64(this.next_level_stars);
+        }
     }
 }

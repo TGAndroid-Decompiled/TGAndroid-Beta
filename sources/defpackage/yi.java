@@ -13,13 +13,13 @@ public final class yi implements View.OnClickListener {
     public final Object e;
     public final Object f;
 
-    public yi(m8 m8Var, ArrayList arrayList, TLRPC.TL_messages_stickerSet tL_messages_stickerSet, e eVar, wie wieVar) {
+    public yi(m8 m8Var, ArrayList arrayList, TLRPC.TL_messages_stickerSet tL_messages_stickerSet, e eVar, ule uleVar) {
         this.a = (byte) 14;
         this.c = m8Var;
         this.d = arrayList;
         this.e = tL_messages_stickerSet;
         this.b = eVar;
-        this.f = wieVar;
+        this.f = uleVar;
     }
 
     @Override
@@ -36,11 +36,11 @@ public final class yi implements View.OnClickListener {
         this.f = obj5;
     }
 
-    public yi(AtomicReference atomicReference, df0 df0Var, jr5 jr5Var, TLRPC.TL_forumTopic tL_forumTopic, e eVar) {
+    public yi(AtomicReference atomicReference, df0 df0Var, lr5 lr5Var, TLRPC.TL_forumTopic tL_forumTopic, e eVar) {
         this.a = (byte) 1;
         this.c = atomicReference;
         this.d = df0Var;
-        this.e = jr5Var;
+        this.e = lr5Var;
         this.f = tL_forumTopic;
         this.b = eVar;
     }

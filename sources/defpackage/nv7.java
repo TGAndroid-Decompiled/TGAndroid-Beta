@@ -1,13 +1,6 @@
 package defpackage;
 
-import android.content.AsyncQueryHandler;
-import android.os.Message;
-public final class nv7 extends AsyncQueryHandler {
-    @Override
-    public final void handleMessage(Message message) {
-        try {
-            super.handleMessage(message);
-        } catch (Throwable unused) {
-        }
-    }
+import android.text.style.ClickableSpan;
+public interface nv7 {
+    boolean l(dc7 dc7Var, ClickableSpan clickableSpan);
 }

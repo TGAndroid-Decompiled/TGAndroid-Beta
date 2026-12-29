@@ -33,20 +33,20 @@ public final class xr0 extends ph0 {
         return xr0Var2;
     }
 
-    public final void a(long j, long j2, fac facVar) {
+    public final void a(long j, long j2, wcc wccVar) {
         this.a.get(j2, 0L);
-        getNotificationCenter().k(yv7.Z5, new wr0(j, facVar));
+        getNotificationCenter().k(ex7.Z5, new wr0(j, wccVar));
         HashSet hashSet = ny0.e1;
         if (hashSet != null) {
             Iterator it = hashSet.iterator();
             while (it.hasNext()) {
                 ny0 ny0Var = (ny0) it.next();
-                zwf zwfVar = ny0Var.A0;
-                if (zwfVar != null && zwfVar.g == 5) {
-                    long j3 = zwfVar.b;
+                t0g t0gVar = ny0Var.A0;
+                if (t0gVar != null && t0gVar.g == 5) {
+                    long j3 = t0gVar.b;
                     if (j3 == j || j3 == 0) {
-                        TLObject tLObject = zwfVar.q;
-                        if ((tLObject instanceof s2d) && ((s2d) tLObject).query_id == j2) {
+                        TLObject tLObject = t0gVar.q;
+                        if ((tLObject instanceof m5d) && ((m5d) tLObject).query_id == j2) {
                             ny0Var.m(false);
                             return;
                         }
@@ -61,9 +61,9 @@ public final class xr0 extends ph0 {
         if (LaunchActivity.N1 == null || (R = LaunchActivity.R()) == null) {
             return;
         }
-        qzc b2 = getMessagesController().b2(Long.valueOf(j2));
+        k2d b2 = getMessagesController().b2(Long.valueOf(j2));
         if (!z) {
-            if (!nxh.b(this.currentAccount, j2) && !getMessagesController().Y3.contains(Long.valueOf(j2))) {
+            if (!f1i.b(this.currentAccount, j2) && !getMessagesController().Y3.contains(Long.valueOf(j2))) {
                 qk.m(R, b2, new vr0(this, j, j2, j3), new sd((byte) 10));
                 return;
             } else {
@@ -73,7 +73,7 @@ public final class xr0 extends ph0 {
         }
         this.a.put(j3, j2);
         e R2 = LaunchActivity.R();
-        zwf b3 = zwf.b(this.currentAccount, j, j2, null, null, 5, 0, 0L, null, false, null, null, 0, false, false);
+        t0g b3 = t0g.b(this.currentAccount, j, j2, null, null, 5, 0, 0L, null, false, null, null, 0, false, false);
         b3.d = j3;
         ny0 ny0Var = new ny0(LaunchActivity.N1, null);
         ny0Var.B(false);

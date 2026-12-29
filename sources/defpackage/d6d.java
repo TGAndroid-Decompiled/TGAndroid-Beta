@@ -1,31 +1,24 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class d6d extends s5d {
-    private int flags;
+import org.telegram.tgnet.TLRPC;
+public abstract class d6d extends TLObject {
+    public long hash;
+    public ArrayList<TLRPC.EmojiStatus> statuses = new ArrayList<>();
 
-    @Override
-    public final String getName() {
-        return "auth.sentCodeTypeSmsWord";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        if (TLObject.hasFlag(readInt32, 1)) {
-            this.beginning = inputSerializedData.readString(z);
+    public static d6d a(InputSerializedData inputSerializedData, int i, boolean z) {
+        d6d d6dVar;
+        if (i != -1866176559) {
+            if (i != -796072379) {
+                d6dVar = null;
+            } else {
+                d6dVar = new d6d();
+            }
+        } else {
+            d6dVar = new d6d();
         }
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1542017919);
-        outputSerializedData.writeInt32(this.flags);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.beginning);
-        }
+        return (d6d) TLObject.TLdeserialize("account.EmojiStatuses", d6dVar, inputSerializedData, i, z);
     }
 }

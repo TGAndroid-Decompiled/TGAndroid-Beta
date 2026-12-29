@@ -1,15 +1,22 @@
 package defpackage;
 
-import java.io.File;
+import android.os.SystemClock;
+import java.util.concurrent.atomic.AtomicLong;
 public final class lx9 {
-    public final long a;
-    public final File b;
-    public volatile long c;
-    public volatile boolean d;
-    public volatile boolean e;
+    public static final AtomicLong c = new AtomicLong(1);
+    public final long a = c.getAndIncrement();
+    public final long b = SystemClock.elapsedRealtime();
 
-    public lx9(long j, File file) {
-        this.a = j;
-        this.b = file;
+    public final void a(String str, Throwable th) {
+        ug4.d(c() + str + ": " + th);
+        ug4.g(th, true);
+    }
+
+    public final void b(String str) {
+        ug4.b(c().concat(str));
+    }
+
+    public final String c() {
+        return "RoundVideo[" + this.a + "] t+" + (SystemClock.elapsedRealtime() - this.b) + "ms [" + Thread.currentThread().getName() + "] ";
     }
 }

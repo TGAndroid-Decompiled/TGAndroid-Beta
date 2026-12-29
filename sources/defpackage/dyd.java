@@ -6,26 +6,28 @@ import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class dyd extends TLMethod {
     public String lang_code;
+    public String lang_pack;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        hzb hzbVar;
-        if (1556570557 != i) {
-            hzbVar = null;
+        TLObject tLObject;
+        if (-288727837 != i) {
+            tLObject = null;
         } else {
-            hzbVar = new hzb();
+            tLObject = new TLObject();
         }
-        return (hzb) TLObject.TLdeserialize("emojiKeywordsDifference", hzbVar, inputSerializedData, i, z);
+        return (fdc) TLObject.TLdeserialize("langPackLanguage", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.getEmojiKeywords";
+        return "langpack.getLanguage";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(899735650);
+        outputSerializedData.writeInt32(1784243458);
+        outputSerializedData.writeString(this.lang_pack);
         outputSerializedData.writeString(this.lang_code);
     }
 }

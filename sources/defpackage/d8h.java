@@ -1,13 +1,17 @@
 package defpackage;
-public final class d8h {
-    public final Throwable a;
+public final class d8h implements s08 {
+    public static final d8h a = new Object();
 
     static {
-        new d8h(new i2("Failure occurred while trying to finish a future.", (byte) 3));
+        zkg.l(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, new cpg(1)), 2)), 3)));
     }
 
-    public d8h(Throwable th) {
-        boolean z = a7i.d;
-        this.a = th;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,156 +1,139 @@
 package defpackage;
-public abstract class ilb extends qlb {
-    public static final int e(int i, CharSequence charSequence, String str, boolean z) {
-        String str2;
-        boolean z2;
-        boolean regionMatches;
-        charSequence.getClass();
-        str.getClass();
-        if (!z && (charSequence instanceof String)) {
-            return ((String) charSequence).indexOf(str, i);
-        }
-        int length = charSequence.length();
-        if (i < 0) {
-            i = 0;
-        }
-        int length2 = charSequence.length();
-        if (length > length2) {
-            length = length2;
-        }
-        iy5 iy5Var = new iy5(i, length, 1);
-        boolean z3 = charSequence instanceof String;
-        int i2 = iy5Var.c;
-        int i3 = iy5Var.b;
-        if (z3) {
-            if ((i2 > 0 && i <= i3) || (i2 < 0 && i3 <= i)) {
-                int i4 = i;
-                while (true) {
-                    String str3 = (String) charSequence;
-                    int length3 = str.length();
-                    if (!z) {
-                        regionMatches = str.regionMatches(0, str3, i4, length3);
-                        str2 = str;
-                        z2 = z;
-                    } else {
-                        str2 = str;
-                        z2 = z;
-                        regionMatches = str2.regionMatches(z2, 0, str3, i4, length3);
-                    }
-                    if (regionMatches) {
-                        return i4;
-                    }
-                    if (i4 != i3) {
-                        i4 += i2;
-                        str = str2;
-                        z = z2;
-                    } else {
-                        return -1;
-                    }
-                }
-            } else {
-                return -1;
-            }
-        } else if ((i2 <= 0 || i > i3) && (i2 >= 0 || i3 > i)) {
-            return -1;
-        } else {
-            while (true) {
-                int length4 = str.length();
-                if (i >= 0 && str.length() - length4 >= 0 && i <= charSequence.length() - length4) {
-                    for (int i5 = 0; i5 < length4; i5++) {
-                        if (bwg.a(str.charAt(i5), charSequence.charAt(i + i5), z)) {
-                        }
-                    }
-                    return i;
-                }
-                if (i != i3) {
-                    i += i2;
-                } else {
-                    return -1;
-                }
-            }
-        }
+
+import android.app.Activity;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.Utilities;
+public final class ilb extends pd1 {
+    private final Path U1;
+    public final rlb V1;
+
+    public ilb(rlb rlbVar, Activity activity, FrameLayout frameLayout, uwa uwaVar, FrameLayout frameLayout2, y73 y73Var, tn0 tn0Var) {
+        super(activity, frameLayout, uwaVar, frameLayout2, y73Var, tn0Var);
+        this.V1 = rlbVar;
+        this.U1 = new Path();
     }
 
-    public static int f(int i, int i2, CharSequence charSequence, String str) {
-        if ((i2 & 2) != 0) {
-            i = 0;
+    @Override
+    public final boolean e() {
+        o41 o41Var;
+        if (mk7.w1(this.b0).R3() || ((o41Var = o41.x) != null && o41Var.a == 2)) {
+            return false;
         }
-        return e(i, charSequence, str, false);
-    }
-
-    public static int g(CharSequence charSequence, char c, int i, int i2) {
-        if ((i2 & 2) != 0) {
-            i = 0;
-        }
-        charSequence.getClass();
-        if (!(charSequence instanceof String)) {
-            char[] cArr = {c};
-            if (charSequence instanceof String) {
-                return ((String) charSequence).indexOf(cArr[0], i);
-            }
-            if (i < 0) {
-                i = 0;
-            }
-            int length = charSequence.length() - 1;
-            if (i <= length) {
-                while (!bwg.a(cArr[0], charSequence.charAt(i), false)) {
-                    if (i != length) {
-                        i++;
-                    } else {
-                        return -1;
-                    }
-                }
-                return i;
-            }
-            return -1;
-        }
-        return ((String) charSequence).indexOf(c, i);
-    }
-
-    public static boolean h(CharSequence charSequence) {
-        charSequence.getClass();
-        for (int i = 0; i < charSequence.length(); i++) {
-            char charAt = charSequence.charAt(i);
-            if (!Character.isWhitespace(charAt) && !Character.isSpaceChar(charAt)) {
-                return false;
+        int f = mk7.w1(this.b0).r4.B1.f();
+        SpannableStringBuilder X2 = nm.X2(fj6.G(Math.round(f / mk7.w1(this.b0).r4.A1.f()), "CaptionPremiumSubtitle", String.valueOf(f)));
+        int indexOf = X2.toString().indexOf("__");
+        if (indexOf >= 0) {
+            X2.replace(indexOf, indexOf + 2, (CharSequence) "");
+            int indexOf2 = X2.toString().indexOf("__");
+            if (indexOf2 >= 0) {
+                X2.replace(indexOf2, indexOf2 + 2, (CharSequence) "");
+                X2.setSpan(new bt4(yle.Rc, this.a), indexOf, indexOf2, 33);
+                X2.setSpan(new s41(this, (byte) 13), indexOf, indexOf2, 33);
             }
         }
+        o41 I = new v41(this.V1.p0, this.a).I(2131623970, fj6.M0(2131752499, null), X2);
+        I.a = 2;
+        I.j = 5000;
+        I.k(false);
         return true;
     }
 
-    public static String i(int i, String str) {
-        CharSequence charSequence;
-        str.getClass();
-        if (i >= 0) {
-            if (i <= str.length()) {
-                charSequence = str.subSequence(0, str.length());
-            } else {
-                StringBuilder sb = new StringBuilder(i);
-                sb.append((CharSequence) str);
-                int length = i - str.length();
-                int i2 = 1;
-                if (1 <= length) {
-                    while (true) {
-                        sb.append(' ');
-                        if (i2 == length) {
-                            break;
-                        }
-                        i2++;
-                    }
-                }
-                charSequence = sb;
-            }
-            return charSequence.toString();
-        }
-        ji6.l(rh4.p(i, "Desired length ", " is less than zero."));
-        return null;
+    @Override
+    public final boolean g() {
+        return this.V1.v0.c();
     }
 
-    public static String j(String str, String str2, String str3) {
-        int f = f(0, 6, str, str2);
-        if (f == -1) {
-            return str3;
+    @Override
+    public final int getTimelineHeight() {
+        rqe rqeVar;
+        rlb rlbVar = this.V1;
+        if (rlbVar.c1 != null && (rqeVar = rlbVar.d1) != null && rqeVar.getVisibility() == 0) {
+            return rlbVar.d1.getTimelineHeight();
         }
-        return str.substring(str2.length() + f, str.length());
+        return 0;
+    }
+
+    @Override
+    public final void h(xn0 xn0Var, Canvas canvas, RectF rectF, float f, boolean z, float f2, float f3, boolean z2) {
+        if (!canvas.isHardwareAccelerated()) {
+            return;
+        }
+        canvas.save();
+        this.U1.rewind();
+        this.U1.addRoundRect(rectF, f, f, Path.Direction.CW);
+        canvas.clipPath(this.U1);
+        canvas.translate(f2, f3);
+        xn0Var.b(canvas, true);
+        canvas.restore();
+    }
+
+    @Override
+    public final void i(Bitmap bitmap) {
+        this.V1.n.Q(12.0f, bitmap);
+        Utilities.stackBlurBitmap(bitmap, 12);
+    }
+
+    @Override
+    public final boolean l(float f, float f2) {
+        rlb rlbVar = this.V1;
+        wkb wkbVar = rlbVar.z1;
+        if (wkbVar != null && wkbVar.v0 != null) {
+            ilb ilbVar = rlbVar.g1;
+            if (!ilbVar.s0) {
+                float x = ilbVar.getX() + f;
+                float y = rlbVar.g1.getY() + f2;
+                float x2 = rlbVar.p0.getX() + x;
+                float y2 = rlbVar.p0.getY() + y;
+                float x3 = x2 - rlbVar.l0.getX();
+                float y3 = y2 - rlbVar.l0.getY();
+                for (int i = 0; i < rlbVar.z1.v0.getChildCount(); i++) {
+                    View childAt = rlbVar.z1.v0.getChildAt(i);
+                    if (childAt instanceof o74) {
+                        ag9 selectionBounds = ((o74) childAt).getSelectionBounds();
+                        RectF rectF = nm.P;
+                        float f3 = selectionBounds.a;
+                        float f4 = selectionBounds.b;
+                        rectF.set(f3, f4, selectionBounds.c + f3, selectionBounds.d + f4);
+                        if (rectF.contains(x3, y3)) {
+                            return true;
+                        }
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final void n() {
+        vv8 vv8Var = this.V1.x0;
+        if (vv8Var != null) {
+            vv8Var.invalidate();
+        }
+    }
+
+    @Override
+    public final void q(boolean z) {
+        boolean z2;
+        fib fibVar;
+        rlb rlbVar = this.V1;
+        pw8 pw8Var = rlbVar.f1;
+        if (!rlbVar.R1 && !z) {
+            xfb S1 = mk7.w1(this.b0).S1();
+            int A = rlbVar.A();
+            iz n = S1.n();
+            if (n == null || !n.a(S1.a, A) || ((fibVar = rlbVar.O1) != null && fibVar.g)) {
+                z2 = true;
+                pw8Var.setShareEnabled(z2);
+            }
+        }
+        z2 = false;
+        pw8Var.setShareEnabled(z2);
     }
 }

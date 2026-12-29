@@ -1,32 +1,63 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VoIPService;
-public final class uif implements Runnable {
-    public final byte a;
-    public final VoIPService b;
-    public final ezc c;
-    public final long d;
+import android.graphics.Canvas;
+import android.graphics.Outline;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.os.Build;
+import android.os.Looper;
+import android.view.ViewOutlineProvider;
+public abstract class uif {
+    public static final hk a = new hk((byte) 23);
+    public static final hk b = new hk((byte) 24);
+    private static Path c;
+    public static Outline d;
+    public static Rect e;
 
-    public uif(VoIPService voIPService, ezc ezcVar, long j, byte b) {
-        this.a = b;
-        this.b = voIPService;
-        this.c = ezcVar;
-        this.d = j;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        long j = this.d;
-        ezc ezcVar = this.c;
-        VoIPService voIPService = this.b;
-        switch (b) {
-            case 0:
-                voIPService.lambda$startConferenceGroupCall$49(ezcVar, j);
+    public static void a(Canvas canvas, ae8 ae8Var, mc7 mc7Var) {
+        Path path;
+        Outline outline;
+        Rect rect;
+        ViewOutlineProvider outlineProvider = ae8Var.getOutlineProvider();
+        if (!canvas.isHardwareAccelerated() && Build.VERSION.SDK_INT >= 24 && ae8Var.getClipToOutline() && outlineProvider != null) {
+            if (Looper.myLooper() == Looper.getMainLooper()) {
+                if (c == null) {
+                    c = new Path();
+                    d = new Outline();
+                    e = new Rect();
+                }
+                path = c;
+                outline = d;
+                rect = e;
+                outline.setEmpty();
+                rect.setEmpty();
+            } else {
+                path = new Path();
+                outline = new Outline();
+                rect = new Rect();
+            }
+            Path path2 = path;
+            outlineProvider.getOutline(ae8Var, outline);
+            path2.rewind();
+            if (!outline.isEmpty() && outline.getRect(rect)) {
+                float radius = outline.getRadius();
+                int i = (radius > 0.0f ? 1 : (radius == 0.0f ? 0 : -1));
+                float f = rect.left;
+                float f2 = rect.top;
+                if (i > 0) {
+                    path2.addRoundRect(f, f2, rect.right, rect.bottom, radius, radius, Path.Direction.CW);
+                } else {
+                    path2.addRect(f, f2, rect.right, rect.bottom, Path.Direction.CW);
+                }
+                int save = canvas.save();
+                canvas.clipPath(path2);
+                mc7Var.a(canvas);
+                canvas.restoreToCount(save);
                 return;
-            default:
-                voIPService.lambda$startConferenceGroupCall$41(ezcVar, j);
-                return;
+            }
+            mc7Var.a(canvas);
+            return;
         }
+        mc7Var.a(canvas);
     }
 }

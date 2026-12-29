@@ -30,9 +30,9 @@ public final class r extends AnimatorListenerAdapter {
         photoViewer.i1.setVisibility(8);
         photoViewer.j1.setVisibility(8);
         photoViewer.k1.setVisibility(8);
-        sg8 sg8Var = photoViewer.G1;
-        if (sg8Var != null) {
-            sg8Var.setVisibility(4);
+        li8 li8Var = photoViewer.G1;
+        if (li8Var != null) {
+            li8Var.setVisibility(4);
         }
         photoViewer.s1.setVisibility(8);
         photoViewer.s1.setAlpha(0.0f);
@@ -72,8 +72,8 @@ public final class r extends AnimatorListenerAdapter {
                     i = 0;
                 }
                 photoViewer.f6 = i4 + i;
-                nu6 nu6Var = (nu6) photoViewer.Z4.d;
-                if (nu6Var != null && ((i2 = nu6Var.k) == 90 || i2 == 270)) {
+                tv6 tv6Var = (tv6) photoViewer.Z4.d;
+                if (tv6Var != null && ((i2 = tv6Var.k) == 90 || i2 == 270)) {
                     min = Math.min(photoViewer.j0(photoViewer.w4) / n, photoViewer.h0() / p);
                 } else {
                     min = Math.min(photoViewer.j0(photoViewer.w4) / p, photoViewer.h0() / n);
@@ -89,7 +89,7 @@ public final class r extends AnimatorListenerAdapter {
         photoViewer.r6 = animatorSet;
         animatorSet.playTogether(ObjectAnimator.ofFloat(photoViewer, fp.g, 0.0f, 1.0f), ObjectAnimator.ofFloat(photoViewer.M1.getToolsView(), View.TRANSLATION_Y, nm.M(186.0f), 0.0f));
         photoViewer.r6.setDuration(200L);
-        photoViewer.r6.addListener(new gx7(this, (byte) 17));
+        photoViewer.r6.addListener(new my7(this, (byte) 17));
         photoViewer.r6.start();
     }
 }

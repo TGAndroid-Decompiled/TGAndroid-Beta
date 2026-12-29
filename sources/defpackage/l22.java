@@ -2,57 +2,63 @@ package defpackage;
 
 import android.content.Context;
 import android.widget.TextView;
-public final class l22 extends m22 {
-    public byte b;
-    public final v22 c;
+public final class l22 extends n22 {
+    public k2d b;
+    public wrb c;
+    public final w22 d;
 
-    public l22(v22 v22Var, Context context) {
+    public l22(w22 w22Var, Context context) {
         super(context);
-        this.c = v22Var;
+        this.d = w22Var;
         setWillNotDraw(false);
         setFocusable(true);
-        wie wieVar = v22Var.a;
-        g75 g75Var = new g75(context);
-        g75Var.d = wieVar;
-        g75Var.U = true;
-        g75Var.a0 = true;
-        TextView textView = g75Var.a;
+        setFocusableInTouchMode(true);
+        ule uleVar = w22Var.a;
+        h75 h75Var = new h75(context);
+        h75Var.d = uleVar;
+        h75Var.a0 = true;
+        TextView textView = h75Var.a;
         textView.setTextSize(1, 11.0f);
         textView.setPadding(nm.M(8.0f), 0, nm.M(8.0f), 0);
-        g75Var.b(false);
-        g75Var.b.setLayoutParams(nqh.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
-        g75Var.x = aje.u0(aje.Ll, wieVar);
-        g75Var.s = aje.u0(aje.Jl, wieVar);
-        g75Var.w = aje.u0(aje.Kl, wieVar);
-        g75Var.a();
-        this.a = g75Var;
-        addView(g75Var, nqh.c(-1.0f, -1));
+        h75Var.b.setVisibility(8);
+        h75Var.b(false);
+        cg0 cg0Var = new cg0(context);
+        h75Var.c = cg0Var;
+        h75Var.addView(cg0Var, euh.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
+        h75Var.x = yle.u0(yle.Ll, uleVar);
+        h75Var.s = yle.u0(yle.Jl, uleVar);
+        h75Var.w = yle.u0(yle.Kl, uleVar);
+        h75Var.a();
+        this.a = h75Var;
+        h75Var.getBackupImageView().a.k1 = new ay1((byte) 2);
+        addView(this.a, euh.c(-1.0f, -1));
     }
 
-    public final void a(int i, String str, f75 f75Var) {
-        this.a.setText(str);
-        this.a.setTabAnimation(f75Var);
-        this.b = i;
-    }
-
-    public final void b(boolean z) {
+    public final void a(boolean z) {
         boolean z2;
-        if (this.b == this.c.i2) {
+        if (this.c != null && (-this.b.id) == this.d.i2) {
             z2 = true;
         } else {
             z2 = false;
         }
         this.a.f(z2, z);
-    }
-
-    @Override
-    public final boolean hasOverlappingRendering() {
-        return false;
+        ic9 x = this.a.getBackupImageView().getImageReceiver().x();
+        if (z) {
+            if (z2 && x != null) {
+                x.G(0);
+                x.L(-1);
+                x.P(false, 0.0f);
+                x.start();
+            }
+        } else if (x != null) {
+            x.stop();
+            x.P(false, 0.0f);
+        }
     }
 
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        b(false);
+        a(false);
     }
 }

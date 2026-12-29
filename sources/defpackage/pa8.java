@@ -1,65 +1,85 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.m;
-public final class pa8 implements RequestDelegate {
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class pa8 implements TextWatcher {
     public final byte a;
-    public final m b;
+    public final EditTextBoldCursor b;
+    public final String c;
+    public final mb8 d;
 
-    public pa8(m mVar, byte b) {
+    public pa8(mb8 mb8Var, EditTextBoldCursor editTextBoldCursor, String str, byte b) {
         this.a = b;
-        this.b = mVar;
+        this.d = mb8Var;
+        this.b = editTextBoldCursor;
+        this.c = str;
     }
 
     @Override
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void afterTextChanged(Editable editable) {
+        boolean z;
         byte b = this.a;
-        final m mVar = this.b;
+        String str = this.c;
+        EditTextBoldCursor editTextBoldCursor = this.b;
+        mb8 mb8Var = this.d;
         switch (b) {
             case 0:
-                nm.h3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        TLObject tLObject2 = tLObject;
-                        m mVar2 = mVar;
-                        switch (b2) {
-                            case 0:
-                                mVar2.y0(tLObject2);
-                                return;
-                            default:
-                                mVar2.A0(tLObject2);
-                                return;
-                        }
-                    }
-                });
+                mb8Var.X0(editTextBoldCursor, str, editable, false);
                 return;
             case 1:
-                nm.h3(new va8(mVar, tL_error, tLObject, (byte) 0));
-                return;
-            case 2:
-                nm.h3(new wu7(mVar, tL_error, (byte) 25));
+                int intValue = ((Integer) editTextBoldCursor.getTag()).intValue();
+                int i = 0;
+                while (true) {
+                    if (i < editable.length()) {
+                        char charAt = editable.charAt(i);
+                        if ((charAt < '0' || charAt > '9') && ((charAt < 'a' || charAt > 'z') && ((charAt < 'A' || charAt > 'Z') && charAt != ' ' && charAt != '\'' && charAt != ',' && charAt != '.' && charAt != '&' && charAt != '-' && charAt != '/'))) {
+                            z = true;
+                        } else {
+                            i++;
+                        }
+                    } else {
+                        z = false;
+                    }
+                }
+                if (z && !mb8Var.y0) {
+                    editTextBoldCursor.setErrorText(fj6.M0(2131746981, null));
+                    return;
+                }
+                mb8Var.x0[intValue] = z;
+                mb8Var.X0(editTextBoldCursor, str, editable, false);
                 return;
             default:
-                nm.h3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        TLObject tLObject2 = tLObject;
-                        m mVar2 = mVar;
-                        switch (b2) {
-                            case 0:
-                                mVar2.y0(tLObject2);
-                                return;
-                            default:
-                                mVar2.A0(tLObject2);
-                                return;
-                        }
-                    }
-                });
+                mb8Var.X0(editTextBoldCursor, str, editable, false);
                 return;
         }
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void e(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void f(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

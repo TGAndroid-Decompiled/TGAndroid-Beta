@@ -17,7 +17,7 @@ public abstract class as0 extends View {
     public boolean K;
     public final int L;
     public boolean M;
-    public final wu9 N;
+    public final qw9 N;
     public int O;
     public Paint P;
     public Paint Q;
@@ -29,27 +29,27 @@ public abstract class as0 extends View {
     public int f;
     public int h;
     public int n;
-    public ld6 r;
-    public final hd6 s;
+    public pd6 r;
+    public final ld6 s;
     public yr0 w;
     public final int x;
-    public final wie y;
+    public final ule y;
 
-    public as0(int i, wie wieVar, Context context) {
+    public as0(int i, ule uleVar, Context context) {
         super(context);
-        this.s = new hd6(this);
+        this.s = new ld6(this);
         this.L = nm.M(4.0f);
         this.x = i;
-        this.y = wieVar;
+        this.y = uleVar;
         ImageReceiver imageReceiver = new ImageReceiver(this);
         this.I = imageReceiver;
         imageReceiver.N0 = true;
         imageReceiver.E0 = true;
         imageReceiver.v1 = (short) 300;
-        int u0 = aje.u0(aje.c6, wieVar);
-        int i2 = fna.U0;
+        int u0 = yle.u0(yle.c6, uleVar);
+        int i2 = apa.U0;
         this.O = i2;
-        wu9 W = aje.W(u0, i2, i2);
+        qw9 W = yle.W(u0, i2, i2);
         this.N = W;
         W.setCallback(this);
     }
@@ -62,8 +62,8 @@ public abstract class as0 extends View {
         invalidate();
     }
 
-    public final void b(boolean r30, long r31, java.lang.String r33, org.telegram.tgnet.TLObject r34, defpackage.oqb r35, java.lang.String r36) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.as0.b(boolean, long, java.lang.String, org.telegram.tgnet.TLObject, oqb, java.lang.String):void");
+    public final void b(boolean r30, long r31, java.lang.String r33, org.telegram.tgnet.TLObject r34, defpackage.wsb r35, java.lang.String r36) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.as0.b(boolean, long, java.lang.String, org.telegram.tgnet.TLObject, wsb, java.lang.String):void");
     }
 
     public int getSideMenuWidth() {
@@ -98,7 +98,7 @@ public abstract class as0 extends View {
         canvas.translate(getSideMenuWidth() / 2.0f, 0.0f);
         int width = (getWidth() - this.e) / 2;
         int M = nm.M(2.0f) + this.H;
-        Drawable k = aje.k3.k();
+        Drawable k = yle.k3.k();
         if (k != null) {
             k.setBounds(width, M, this.e + width, this.f + M);
             k.draw(canvas);
@@ -111,19 +111,19 @@ public abstract class as0 extends View {
             i = view.getMeasuredWidth();
             i2 = view.getMeasuredHeight();
         }
-        wie wieVar = this.y;
-        if (wieVar != null) {
-            drawable = wieVar.getDrawable("drawableMsgInMedia");
+        ule uleVar = this.y;
+        if (uleVar != null) {
+            drawable = uleVar.getDrawable("drawableMsgInMedia");
         } else {
             drawable = null;
         }
         if (drawable == null) {
-            drawable = aje.R0("drawableMsgInMedia");
+            drawable = yle.R0("drawableMsgInMedia");
         }
-        x97 x97Var = (x97) drawable;
-        x97Var.o((int) getY(), i, i2);
-        x97Var.setBounds(width, 0, this.e + width, this.f);
-        if (aje.h1(wieVar)) {
+        db7 db7Var = (db7) drawable;
+        db7Var.o((int) getY(), i, i2);
+        db7Var.setBounds(width, 0, this.e + width, this.f);
+        if (yle.h1(uleVar)) {
             int i3 = this.f;
             if (this.P == null) {
                 this.P = new Paint(1);
@@ -131,35 +131,35 @@ public abstract class as0 extends View {
                 this.Q = paint;
                 paint.setStyle(Paint.Style.STROKE);
             }
-            this.P.setColor(ro2.l(aje.u0(aje.ya, wieVar), aje.u0(aje.oa, wieVar)));
-            this.Q.setColor(aje.u0(aje.qa, wieVar));
+            this.P.setColor(so2.l(yle.u0(yle.ya, uleVar), yle.u0(yle.oa, uleVar)));
+            this.Q.setColor(yle.u0(yle.qa, uleVar));
             this.Q.setStrokeWidth(nm.O(0.6f));
-            float M2 = nm.M(fna.U0);
+            float M2 = nm.M(apa.U0);
             float strokeWidth = this.Q.getStrokeWidth() / 2.0f;
             RectF rectF = nm.P;
             rectF.set(width + strokeWidth, strokeWidth, (this.e + width) - strokeWidth, i3 - strokeWidth);
             canvas.drawRoundRect(rectF, M2, M2, this.P);
         } else {
-            x97Var.draw(canvas);
+            db7Var.draw(canvas);
         }
-        wu9 wu9Var = this.N;
-        if (wu9Var != null) {
+        qw9 qw9Var = this.N;
+        if (qw9Var != null) {
             int i4 = this.O;
-            int i5 = fna.U0;
+            int i5 = apa.U0;
             if (i4 != i5) {
                 this.O = i5;
-                aje.F1(wu9Var, i5, i5);
+                yle.F1(qw9Var, i5, i5);
             }
-            wu9Var.setBounds(nm.M(2.0f) + width, nm.M(2.0f), (this.e + width) - nm.M(2.0f), this.f - nm.M(2.0f));
-            wu9Var.draw(canvas);
+            qw9Var.setBounds(nm.M(2.0f) + width, nm.M(2.0f), (this.e + width) - nm.M(2.0f), this.f - nm.M(2.0f));
+            qw9Var.draw(canvas);
         }
         int i6 = this.L;
         float f2 = this.H - i6;
         ImageReceiver imageReceiver = this.I;
         imageReceiver.g0(width + i6, i6, this.e - (i6 << 1), f2);
         imageReceiver.g(canvas);
-        aje.i2.setColor(aje.u0(aje.Pc, wieVar));
-        aje.i2.linkColor = aje.u0(aje.Rc, wieVar);
+        yle.i2.setColor(yle.u0(yle.Pc, uleVar));
+        yle.i2.linkColor = yle.u0(yle.Rc, uleVar);
         canvas.save();
         if (this.J) {
             f = 14.0f;

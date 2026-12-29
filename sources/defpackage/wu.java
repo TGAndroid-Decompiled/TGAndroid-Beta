@@ -9,10 +9,10 @@ public final class wu implements RequestDelegate {
     public final byte a = 1;
     public final long b;
     public final int c;
-    public final uv7 d;
+    public final ax7 d;
 
-    public wu(gj7 gj7Var, long j, int i) {
-        this.d = gj7Var;
+    public wu(mk7 mk7Var, long j, int i) {
+        this.d = mk7Var;
         this.b = j;
         this.c = i;
     }
@@ -20,17 +20,17 @@ public final class wu implements RequestDelegate {
     @Override
     public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        uv7 uv7Var = this.d;
+        ax7 ax7Var = this.d;
         switch (b) {
             case 0:
-                nm.h3(new xd7((l) uv7Var, tLObject, this.c, this.b, (byte) 2));
+                nm.h3(new ef7((l) ax7Var, tLObject, this.c, this.b, (byte) 2));
                 return;
             default:
-                gj7 gj7Var = (gj7) uv7Var;
-                HashMap hashMap = gj7Var.q5;
+                mk7 mk7Var = (mk7) ax7Var;
+                HashMap hashMap = mk7Var.q5;
                 hashMap.remove(this.b + "_" + this.c);
                 if (tL_error == null && tLObject != null) {
-                    gj7Var.f4((ezc) tLObject, false);
+                    mk7Var.d4((y1d) tLObject, false);
                     return;
                 }
                 return;

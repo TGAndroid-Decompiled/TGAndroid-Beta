@@ -1,13 +1,35 @@
 package defpackage;
 
-import android.view.View;
-import android.view.WindowInsets;
-public abstract class cef {
-    public static WindowInsets a(View view, WindowInsets windowInsets) {
-        return view.dispatchApplyWindowInsets(windowInsets);
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.VideoEncodingService;
+public final class cef implements Runnable {
+    public final byte a;
+    public final VideoEncodingService b;
+
+    public cef(VideoEncodingService videoEncodingService, byte b) {
+        this.a = b;
+        this.b = videoEncodingService;
     }
 
-    public static CharSequence b(View view) {
-        return view.getStateDescription();
+    @Override
+    public final void run() {
+        byte b = this.a;
+        VideoEncodingService videoEncodingService = this.b;
+        switch (b) {
+            case 0:
+                VideoEncodingService videoEncodingService2 = VideoEncodingService.e;
+                videoEncodingService.b();
+                return;
+            default:
+                VideoEncodingService videoEncodingService3 = VideoEncodingService.e;
+                gw6 gw6Var = MediaController.x().e0;
+                if (gw6Var != null) {
+                    videoEncodingService.a(gw6Var);
+                    return;
+                } else {
+                    videoEncodingService.stopSelf();
+                    return;
+                }
+        }
     }
 }

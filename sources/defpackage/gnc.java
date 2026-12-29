@@ -1,6 +1,14 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-public abstract class gnc extends TLObject {
-    public static final int a = 0;
+import org.telegram.tgnet.OutputSerializedData;
+public final class gnc extends cnc {
+    @Override
+    public final String getName() {
+        return "privacyValueAllowCloseFriends";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-135735141);
+    }
 }

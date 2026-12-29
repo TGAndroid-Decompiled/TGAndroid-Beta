@@ -1,20 +1,23 @@
 package defpackage;
 
-import android.media.metrics.LogSessionId;
+import android.graphics.Bitmap;
 public final class to8 {
-    public LogSessionId a;
-
-    public to8() {
-        LogSessionId logSessionId;
-        logSessionId = LogSessionId.LOG_SESSION_ID_NONE;
-        this.a = logSessionId;
-    }
-
-    public final void a(LogSessionId logSessionId) {
-        LogSessionId logSessionId2;
-        LogSessionId logSessionId3 = this.a;
-        logSessionId2 = LogSessionId.LOG_SESSION_ID_NONE;
-        evh.q(logSessionId3.equals(logSessionId2));
-        this.a = logSessionId;
-    }
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public String e;
+    public so8[] f;
+    public so8[] g;
+    public so8[] h;
+    public so8[] i;
+    public Bitmap j;
+    public Bitmap k;
+    public Bitmap l;
+    public Bitmap m;
+    public Bitmap n;
+    public Bitmap o;
+    public int p;
+    public Bitmap q;
+    public String r;
 }

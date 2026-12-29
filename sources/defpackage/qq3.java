@@ -1,421 +1,484 @@
 package defpackage;
 
-import android.graphics.Color;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
 import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RadialGradient;
 import android.graphics.RectF;
-import android.graphics.RuntimeShader;
-import android.os.Build;
-import android.os.SystemClock;
-import java.util.Random;
-public final class qq3 {
-    public static float V;
-    public final int[] A;
-    public final int[] B;
-    public float C;
-    public float D;
-    public float E;
-    public float F;
-    public float G;
-    public float H;
-    public float I;
-    public final float[] J;
-    public final float[] K;
-    public final float[] L;
-    public final float[] M;
-    public final float[] N;
-    public final float[] O;
-    public final float[] P;
-    public final float[] Q;
-    public final int[] R;
-    public final boolean[] S;
-    public final boolean[] T;
-    public float U;
-    public final Paint a;
-    public final Object b;
-    public final Paint c;
+import android.graphics.SweepGradient;
+import android.graphics.drawable.Drawable;
+import android.text.Editable;
+import android.util.SparseArray;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewParent;
+import org.telegram.ui.Components.a;
+import org.telegram.ui.Components.e;
+public final class qq3 extends View {
+    public final Matrix A0;
+    public boolean B0;
+    public final float[] C0;
+    public boolean D0;
+    public float E0;
+    public float F0;
+    public float G0;
+    public boolean H;
+    public int H0;
+    public final sn I;
+    public long I0;
+    public final sn J;
+    public long J0;
+    public final sn K;
+    public long K0;
+    public final sn L;
+    public long L0;
+    public final sn M;
+    public Drawable M0;
+    public final sn N;
+    public final int[] N0;
+    public int O;
+    public boolean O0;
+    public float P;
+    public final sn P0;
+    public float Q;
+    public final sn Q0;
+    public float R;
+    public final sn R0;
+    public final float[] S;
+    public final Paint S0;
+    public int T;
+    public final RectF T0;
+    public boolean U;
+    public long U0;
+    public float V;
+    public final Matrix V0;
+    public float W;
+    public final SparseArray W0;
+    public final Paint X0;
+    public oq3 Y0;
+    public in0 Z0;
+    public final nq3 a;
+    public final Paint a0;
+    private final Path a1;
+    public vx1 b;
+    private final Path b0;
+    public Paint b1;
+    public a c;
+    public ic9 c0;
+    public float c1;
     public final Paint d;
-    public final Matrix e;
+    public int d0;
+    public float d1;
+    public final Paint e;
+    public final Paint e0;
+    public long e1;
     public final Paint f;
-    public final RectF g;
-    public boolean h;
-    public final long i;
-    public final float[] j;
-    public final float[] k;
-    public final float[] l;
-    public final float[] m;
-    public final float[] n;
-    public final float[] o;
-    public final float[] p;
-    public final float[] q;
-    public final int[] r;
-    public final boolean[] s;
-    public final Random t;
-    public long u;
-    public float v;
-    public float w;
-    private final Path x;
-    public final RectF y;
-    public final float[] z;
+    public final Paint f0;
+    public long f1;
+    public final Paint g0;
+    public pq3 g1;
+    public final Paint h;
+    public final Paint h0;
+    public int h1;
+    public final Paint i0;
+    public int i1;
+    public final sn j0;
+    public int j1;
+    public final sn k0;
+    public int k1;
+    public float l0;
+    public int l1;
+    public float m0;
+    public boolean m1;
+    public final Drawable n;
+    public float n0;
+    public final o1 n1;
+    public boolean o0;
+    public boolean o1;
+    public final RectF p0;
+    public float p1;
+    public final RectF q0;
+    public float q1;
+    public final RectF r;
+    public final int[] r0;
+    public final RectF s;
+    public boolean s0;
+    public int t0;
+    public int u0;
+    public LinearGradient v0;
+    public final RectF w;
+    public RadialGradient w0;
+    public final float[] x;
+    public LinearGradient x0;
+    public boolean y;
+    public final Paint y0;
+    public final Paint z0;
 
-    public qq3() {
+    public qq3(Context context, nq3 nq3Var) {
+        super(context);
         Paint paint = new Paint(1);
-        this.a = paint;
-        this.c = new Paint(1);
-        this.d = new Paint(1);
-        this.e = new Matrix();
+        this.d = paint;
+        this.e = new Paint(1);
         this.f = new Paint(1);
-        this.g = new RectF();
-        this.h = true;
-        this.i = SystemClock.uptimeMillis();
-        this.j = new float[140];
-        this.k = new float[140];
-        this.l = new float[140];
-        this.m = new float[140];
-        this.n = new float[140];
-        this.o = new float[140];
-        this.p = new float[140];
-        this.q = new float[140];
-        this.r = new int[140];
-        this.s = new boolean[140];
-        this.t = new Random();
-        this.x = new Path();
-        this.y = new RectF();
-        this.z = new float[]{0.08f, 0.73f, 0.76f, 0.1f, 0.74f, 0.52f, 0.19f, 0.6f, 0.93f, 0.72f, 0.98f, 0.9f};
-        this.A = new int[]{-15420490, -14699385, -13787165};
-        this.B = new int[7];
-        this.C = -1.0f;
-        this.E = 1.0f;
-        this.F = 1.0f;
-        this.G = 1.0f;
-        this.H = 1.0f;
-        this.J = new float[140];
-        this.K = new float[140];
-        this.L = new float[140];
-        this.M = new float[140];
-        this.N = new float[140];
-        this.O = new float[140];
-        this.P = new float[140];
-        this.Q = new float[140];
-        this.R = new int[140];
-        this.S = new boolean[140];
-        this.T = new boolean[140];
-        if (Build.VERSION.SDK_INT >= 33) {
-            try {
-                ed.c();
-                RuntimeShader a = ed.a();
-                this.b = a;
-                paint.setShader(a);
-            } catch (Throwable unused) {
-                this.b = null;
-            }
-        }
-        Paint paint2 = this.c;
-        Paint.Style style = Paint.Style.STROKE;
-        paint2.setStyle(style);
-        this.d.setStyle(style);
+        Paint paint2 = new Paint(1);
+        this.h = paint2;
+        this.r = new RectF();
+        this.s = new RectF();
+        this.w = new RectF();
+        this.x = new float[2];
+        i63 i63Var = i63.g;
+        this.I = new sn(this, 0L, 220L, i63Var);
+        i63 i63Var2 = i63.h;
+        this.J = new sn(this, 0L, 320L, i63Var2);
+        i63 i63Var3 = i63.j;
+        this.K = new sn(this, 0L, 200L, i63Var3);
+        this.L = new sn(this, 0L, 300L, i63Var2);
+        this.M = new sn(this, 0L, 200L, i63Var3);
+        this.N = new sn(this, 0L, 160L, i63Var2);
+        this.O = 0;
+        this.S = new float[3];
+        this.T = -1;
+        this.a0 = new Paint(1);
+        this.b0 = new Path();
+        this.e0 = new Paint(1);
+        this.f0 = new Paint(1);
+        this.g0 = new Paint(1);
+        this.h0 = new Paint(1);
+        this.i0 = new Paint(1);
+        this.j0 = new sn(this, 0L, 320L, new i63(0.25d, 0.1d, 0.25d, 1.0d));
+        this.k0 = new sn(this, 0L, 150L, i63Var);
+        this.p0 = new RectF();
+        this.q0 = new RectF();
+        this.r0 = new int[2];
+        this.y0 = new Paint(1);
+        this.z0 = new Paint(1);
+        this.A0 = new Matrix();
+        this.C0 = new float[5];
+        this.N0 = new int[2];
+        this.P0 = new sn(this, 0L, 220L, i63Var);
+        this.Q0 = new sn(this, 0L, 420L, i63Var3);
+        this.R0 = new sn(this, 0L, 260L, i63Var);
+        this.S0 = new Paint(1);
+        this.T0 = new RectF();
+        this.V0 = new Matrix();
+        this.W0 = new SparseArray();
+        this.X0 = new Paint(1);
+        this.a1 = new Path();
+        this.h1 = -15820126;
+        this.i1 = -14910766;
+        this.j1 = -14910766;
+        this.k1 = -7696492;
+        this.l1 = -1726275033;
+        this.n1 = new o1(this, (byte) 26);
+        this.a = nq3Var;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeWidth(nm.O(2.0f));
+        paint2.setColor(-1);
+        Drawable e = h50.e(context, 2131232725);
+        this.n = e;
+        e.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
     }
 
-    public static boolean c(int i) {
-        if (nm.B(i) < 0.5f) {
+    public final boolean a(View view, float[] fArr) {
+        if (view != null && view.getWidth() != 0) {
+            float width = view.getWidth() / 2.0f;
+            float height = view.getHeight() / 2.0f;
+            ViewParent parent = getParent();
+            while (view != null) {
+                if (view != parent) {
+                    width += view.getTranslationX() + view.getLeft();
+                    height += view.getTranslationY() + view.getTop();
+                    ViewParent parent2 = view.getParent();
+                    if (parent2 instanceof View) {
+                        view = (View) parent2;
+                    } else {
+                        view = null;
+                    }
+                } else {
+                    fArr[0] = width - getLeft();
+                    fArr[1] = height - getTop();
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public final int b(int i) {
+        if (this.s0) {
+            return g(i);
+        }
+        float max = Math.max(0.0f, Math.min(1.0f, this.d1)) * sq3.c(11);
+        int i2 = (max > 0.004f ? 1 : (max == 0.004f ? 0 : -1));
+        int i3 = this.l1;
+        if (i2 <= 0) {
+            return i3;
+        }
+        return so2.f(max, i3, so2.f(0.5f, i, this.j1) | (-16777216));
+    }
+
+    public final void c(Canvas canvas, float f, float f2, float f3, float f4, int i, float f5) {
+        if (f5 <= 0.01f) {
+            return;
+        }
+        int i2 = (i & 16316664) | (-16777216);
+        SparseArray sparseArray = this.W0;
+        SweepGradient sweepGradient = (SweepGradient) sparseArray.get(i2);
+        if (sweepGradient == null) {
+            int i3 = 16777215 & i2;
+            SweepGradient sweepGradient2 = new SweepGradient(0.0f, 0.0f, new int[]{i3, i2, i3, i3}, new float[]{0.0f, 0.19444445f, 0.3888889f, 1.0f});
+            if (sparseArray.size() > 256) {
+                sparseArray.clear();
+            }
+            sparseArray.put(i2, sweepGradient2);
+            sweepGradient = sweepGradient2;
+        }
+        float f6 = f4 - 70.0f;
+        Matrix matrix = this.V0;
+        matrix.setRotate(f6);
+        matrix.postTranslate(f, f2);
+        sweepGradient.setLocalMatrix(matrix);
+        Paint paint = this.X0;
+        paint.setShader(sweepGradient);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.BUTT);
+        paint.setStrokeWidth(Math.max(1.0f, nm.O(1.1f)));
+        paint.setColor(-1);
+        paint.setAlpha((int) (Math.min(1.0f, f5) * 255.0f));
+        RectF rectF = this.w;
+        rectF.set(f - f3, f2 - f3, f + f3, f2 + f3);
+        canvas.drawArc(rectF, f6, 140.0f, false, paint);
+        paint.setShader(null);
+    }
+
+    public final void d(android.graphics.Canvas r28) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qq3.d(android.graphics.Canvas):void");
+    }
+
+    public final void e() {
+        this.y = false;
+        this.H = false;
+        this.I.f(true, 0.0f);
+        this.J.f(true, 0.0f);
+        setVisibility(8);
+    }
+
+    public final int f(float f, float f2) {
+        if (this.o0) {
+            RectF rectF = this.p0;
+            if (!rectF.isEmpty() && this.j0.c > 0.7f && rectF.contains(f, f2)) {
+                return 1;
+            }
+        }
+        if (this.I.c >= 0.6f && this.y) {
+            RectF rectF2 = this.r;
+            if (!rectF2.isEmpty() && this.H && rectF2.contains(f, f2)) {
+                return 0;
+            }
+            if (this.s.contains(f, f2)) {
+                return 2;
+            }
+        }
+        return -1;
+    }
+
+    public final int g(int i) {
+        if (this.s0) {
+            return so2.f(0.4f, i, -1);
+        }
+        return so2.f(sq3.c(11), this.k1, so2.f(0.5f, i, this.j1));
+    }
+
+    public int getRightMode() {
+        return this.O;
+    }
+
+    public final void h() {
+        if (!this.m1 && isAttachedToWindow()) {
+            this.m1 = true;
+            postOnAnimation(this.n1);
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        if (getVisibility() == 0) {
+            h();
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        removeCallbacks(this.n1);
+        this.m1 = false;
+    }
+
+    @Override
+    public final void onDraw(android.graphics.Canvas r71) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qq3.onDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (this.y) {
+            int actionMasked = motionEvent.getActionMasked();
+            if (actionMasked == 0) {
+                this.T = f(motionEvent.getX(), motionEvent.getY());
+                invalidate();
+                if (this.T < 0) {
+                    return false;
+                }
+            } else if (actionMasked == 1) {
+                int f = f(motionEvent.getX(), motionEvent.getY());
+                int i = this.T;
+                this.T = -1;
+                invalidate();
+                if (i >= 0 && i == f) {
+                    try {
+                        performHapticFeedback(3, 2);
+                    } catch (Exception unused) {
+                    }
+                    nq3 nq3Var = this.a;
+                    if (i == 0) {
+                        nq3Var.u();
+                    } else if (i == 1) {
+                        nq3Var.v();
+                    } else {
+                        e eVar = nq3Var.f;
+                        byte b = nq3Var.r;
+                        if (b == 1) {
+                            Editable text = eVar.a.I0.getText();
+                            if (nq3Var.s.getRightMode() == 2 || (text != null && ((nq3Var.y() > 0 || nq3Var.R > 0) && text.toString().trim().length() > 0))) {
+                                nq3Var.E();
+                            }
+                        } else if (b == 3) {
+                            eVar.a.K1();
+                        }
+                    }
+                }
+            } else {
+                if (actionMasked == 3) {
+                    this.T = -1;
+                    invalidate();
+                }
+                if (this.T < 0) {
+                    return false;
+                }
+            }
             return true;
         }
         return false;
     }
 
-    public static int d(int i) {
-        if (V == 0.0f) {
-            return i;
-        }
-        Color.colorToHSV(i, r0);
-        float[] fArr = {(((V + 205.0f) % 360.0f) + 360.0f) % 360.0f};
-        return Color.HSVToColor(Color.alpha(i), fArr);
-    }
-
-    public static int e(int i) {
-        if (V == 0.0f) {
-            return i;
-        }
-        Color.colorToHSV(i, r0);
-        float[] fArr = {(((fArr[0] + V) % 360.0f) + 360.0f) % 360.0f};
-        return Color.HSVToColor(Color.alpha(i), fArr);
-    }
-
-    public static void h(int i) {
-        float f = 0.0f;
-        if (i != 0) {
-            float[] fArr = new float[3];
-            Color.colorToHSV(i | (-16777216), fArr);
-            if (fArr[1] >= 0.25f && fArr[2] >= 0.25f) {
-                float f2 = fArr[0] - 205.0f;
-                while (f2 > 180.0f) {
-                    f2 -= 360.0f;
-                }
-                while (f2 < -180.0f) {
-                    f2 += 360.0f;
-                }
-                if (Math.abs(f2) >= 12.0f) {
-                    f = f2;
-                }
-            }
-        }
-        V = f;
-    }
-
-    public static int[] k(boolean z) {
-        int[] iArr;
-        if (V == 0.0f) {
-            return null;
-        }
-        if (z) {
-            iArr = (int[]) r3b.V.clone();
-        } else {
-            iArr = (int[]) r3b.W.clone();
-        }
-        for (int i = 0; i < iArr.length; i++) {
-            iArr[i] = e(iArr[i]);
-        }
-        return iArr;
-    }
-
-    public final int a(float f, float f2, RectF rectF) {
-        float c;
-        float f3;
-        float f4;
-        float f5;
-        float f6;
-        float f7;
-        float f8;
-        float f9;
-        float f10;
-        float f11;
-        if (rectF == null || rectF.width() <= 0.0f || rectF.height() <= 0.0f) {
-            return 0;
-        }
-        float uptimeMillis = ((float) ((SystemClock.uptimeMillis() - this.i) % 3600000)) / 1000.0f;
-        if (this.h) {
-            c = 1.0f;
-        } else {
-            c = rq3.c(8);
-        }
-        float f12 = uptimeMillis * c;
-        float atan2 = (float) Math.atan2((f2 - rectF.centerY()) / Math.max(rectF.height() / 2.0f, 1.0f), (f - rectF.centerX()) / Math.max(rectF.width() / 2.0f, 1.0f));
-        float max = (f - rectF.left) / Math.max(rectF.height(), 1.0f);
-        if (this.h) {
-            f9 = 0.12f;
-            f10 = 0.22f;
-            f11 = 0.33f;
-            f6 = 1.0f;
-            f5 = 0.86f;
-            f7 = 0.43f;
-            f3 = 0.4f;
-            f8 = 1.0f;
-            f4 = 1.0f;
-        } else {
-            float[] fArr = this.z;
-            float f13 = fArr[0];
-            f3 = fArr[1];
-            f4 = fArr[2];
-            float f14 = fArr[3];
-            f5 = fArr[4];
-            f6 = fArr[5];
-            f7 = fArr[6];
-            float f15 = fArr[7];
-            f8 = fArr[8];
-            f9 = f13;
-            f10 = f14;
-            f11 = f15;
-        }
-        float sin = (((float) Math.sin((0.9f * f12) + atan2)) * 0.5f) + 0.5f;
-        float sin2 = (((float) Math.sin((1.3f * max) + ((atan2 * 2.0f) - (f12 * 0.6f)))) * 0.5f) + 0.5f;
-        float z = rh4.z(f10, f9, sin, f9);
-        float z2 = rh4.z(f5, f3, sin, f3);
-        float z3 = rh4.z(f6, f4, sin, f4);
-        int rgb = Color.rgb(Math.round(Math.min(1.0f, rh4.z(f7, z, sin2, z)) * 255.0f), Math.round(Math.min(1.0f, rh4.z(f11, z2, sin2, z2)) * 255.0f), Math.round(Math.min(1.0f, rh4.z(f8, z3, sin2, z3)) * 255.0f));
-        if (this.h) {
-            return e(rgb);
-        }
-        return rgb;
-    }
-
-    public final void b(float r53, float r54, float r55, float r56, android.graphics.Canvas r57, android.graphics.RectF r58) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qq3.b(float, float, float, float, android.graphics.Canvas, android.graphics.RectF):void");
-    }
-
-    public final void f() {
-        for (int i = 0; i < 140; i++) {
-            this.S[i] = false;
-        }
-        for (int i2 = 0; i2 < 140; i2++) {
-            this.s[i2] = false;
+    @Override
+    public final void onVisibilityChanged(View view, int i) {
+        super.onVisibilityChanged(view, i);
+        if (i == 0 && getVisibility() == 0) {
+            h();
         }
     }
 
-    public final void g(int i, int i2) {
-        float[] i3;
-        boolean z;
-        char c;
-        char c2;
+    public void setBorderColorSource(oq3 oq3Var) {
+        this.Y0 = oq3Var;
+    }
+
+    public void setBubbleProvider(pq3 pq3Var) {
+        this.g1 = pq3Var;
+    }
+
+    public void setCancelShown(boolean z) {
+        this.H = z;
+        if (!z) {
+            this.U = false;
+        }
+        invalidate();
+    }
+
+    public void setDayIconBase(int i) {
+        this.k1 = (-16777216) | i;
+        this.l1 = i;
+    }
+
+    public void setHandOff(boolean z) {
+        this.o1 = z;
+        invalidate();
+    }
+
+    public void setLevel(float f) {
+        this.Q = f;
+    }
+
+    public void setRightMode(int i) {
+        if (this.O == i) {
+            return;
+        }
+        this.O = i;
+        invalidate();
+    }
+
+    public void setSendIconColor(int i) {
+        this.n.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
+    }
+
+    public void setShown(boolean z) {
         float f;
-        float f2;
-        float f3;
-        float f4;
-        int i4;
-        float f5;
-        float f6;
-        float f7;
-        rq3.f();
-        float[] fArr = rq3.f;
-        float f8 = fArr[2];
-        float f9 = fArr[1];
-        float f10 = rq3.i(i)[0];
-        float h = rq3.h(i);
-        float h2 = rq3.h(i2);
-        if (((float) Math.hypot(i3[1], i3[2])) < 0.035f) {
-            z = true;
-        } else {
-            z = false;
+        if (this.y == z && this.H == z) {
+            return;
         }
-        int i5 = rq3.e;
-        if (i5 != 1) {
-            if (i5 != 2) {
-                if (i5 != 3) {
-                    if (i5 != 4) {
-                        float f11 = fArr[9];
-                        if (z) {
-                            f7 = h2;
-                        } else {
-                            f7 = h;
-                        }
-                        float f12 = f7 - (0.7f * f11);
-                        float f13 = (f11 * 0.6f) + f7;
-                        f5 = rq3.d(f7);
-                        f6 = rq3.d(f12);
-                        f3 = rq3.d(f13);
-                        c = 1;
-                        f8 = emb.y(f10, 0.16f, 0.95f, f8);
-                    } else {
-                        c = 1;
-                        f6 = h2 - 28.0f;
-                        f3 = h2 + 28.0f;
-                        c2 = 4;
-                        f = h2;
-                        f2 = f6;
-                    }
-                } else {
-                    c = 1;
-                    f5 = 30.0f;
-                    f6 = 350.0f;
-                    f3 = 60.0f;
-                }
-                c2 = 4;
+        this.y = z;
+        this.H = z;
+        if (z) {
+            setVisibility(0);
+            h();
+            this.J.f(true, 0.0f);
+            this.O0 = false;
+            this.o1 = false;
+            this.P0.f(true, 0.0f);
+            this.J0 = 0L;
+            if (this.D0) {
+                f = 1.0f;
             } else {
-                c = 1;
-                f5 = 160.0f;
-                f6 = 285.0f;
-                c2 = 4;
-                f3 = 205.0f;
+                f = 0.0f;
             }
-            f = f5;
-            f2 = f6;
-        } else {
-            c = 1;
-            c2 = 4;
-            f = 230.0f;
-            f2 = 200.0f;
-            f3 = 255.0f;
+            this.I.f(true, f);
+            this.O = 0;
+            this.K.f(true, 1.0f);
+            this.L.f(true, 0.0f);
+            this.M.f(true, 0.0f);
         }
-        int a = rq3.a(f8, f9, f);
-        int[] iArr = this.B;
-        iArr[0] = a;
-        iArr[c] = rq3.a(f8, f9, f2);
-        iArr[2] = rq3.a(f8, f9, f3);
-        int i6 = 3;
-        iArr[3] = rq3.g(Math.min(0.98f, f8 + 0.12f), 0.5f * f9, f);
-        if (rq3.e != 0) {
-            f4 = Math.min(0.62f, f8 - 0.1f);
-        } else {
-            f9 = 0.2f;
-            f4 = 0.55f;
-            if (!z) {
-                int i7 = rq3.c;
-                if (i7 == 0) {
-                    f = fArr[0] + h;
-                } else if (i7 != 2) {
-                    f4 = emb.z(f10, 0.12f, 0.58f, 0.42f);
-                    f9 = 0.24f;
-                    f = h;
-                }
-            }
-            f = h2;
-        }
-        iArr[c2] = rq3.g(f4, f9, f);
-        float max = Math.max(205.0f, Math.min(235.0f, ((((((h - h2) % 360.0f) + 540.0f) % 360.0f) - 180.0f) * fArr[10]) + h2));
-        iArr[5] = rq3.g(0.62f, 0.16f, max - 12.0f);
-        iArr[6] = rq3.g(0.58f, 0.18f, max + 4.0f);
-        int i8 = 0;
-        while (true) {
-            float[] fArr2 = this.z;
-            if (i8 < i6) {
-                int i9 = i8 * 3;
-                fArr2[i9] = Color.red(iArr[i8]) / 255.0f;
-                fArr2[i9 + 1] = Color.green(iArr[i8]) / 255.0f;
-                fArr2[i9 + 2] = Color.blue(iArr[i8]) / 255.0f;
-                this.A[i8] = iArr[i8];
-                i8++;
-                i6 = 3;
-            } else {
-                fArr2[9] = Color.red(iArr[i4]) / 255.0f;
-                fArr2[10] = Color.green(iArr[i4]) / 255.0f;
-                fArr2[11] = Color.blue(iArr[i4]) / 255.0f;
-                return;
-            }
+        invalidate();
+    }
+
+    public void setStopGlass(in0 in0Var) {
+        this.Z0 = in0Var;
+        if (in0Var != null) {
+            in0Var.s(0.0f);
+            in0Var.a0 = 0.0f;
         }
     }
 
-    public final void i() {
-        this.E = 0.7f;
-        this.F = 0.6f;
-        this.G = 0.85f;
-    }
-
-    public final void j(float f, float f2, float f3, float f4, float f5, float f6) {
-        float[] fArr;
-        float[] fArr2;
-        boolean[] zArr;
-        int i = 0;
-        float f7 = -1.0f;
-        int i2 = 0;
-        while (true) {
-            fArr = this.n;
-            fArr2 = this.o;
-            zArr = this.s;
-            if (i < 140) {
-                if (!zArr[i]) {
-                    break;
-                }
-                float f8 = fArr2[i] / fArr[i];
-                if (f8 > f7) {
-                    i2 = i;
-                    f7 = f8;
-                }
-                i++;
-            } else {
-                i = i2;
-                break;
-            }
+    public void setStopIsland(boolean z) {
+        if (this.o0 == z) {
+            return;
         }
-        this.j[i] = f;
-        this.k[i] = f2;
-        this.l[i] = f3;
-        this.m[i] = f4;
-        fArr[i] = f5;
-        fArr2[i] = 0.0f;
-        this.p[i] = nm.M(f6);
-        Random random = this.t;
-        this.q[i] = random.nextFloat() * 6.28f;
-        this.r[i] = random.nextInt(3);
-        zArr[i] = true;
+        this.o0 = z;
+        sn snVar = this.j0;
+        if (z) {
+            snVar.f(true, 0.0f);
+            this.k0.f(true, 0.0f);
+        } else {
+            float f = snVar.c;
+            this.l0 = f;
+            snVar.f(true, f);
+        }
+        invalidate();
     }
 }

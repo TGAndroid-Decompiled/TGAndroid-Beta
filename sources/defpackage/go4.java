@@ -1,24 +1,26 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
+import java.util.Iterator;
 import java.util.LinkedHashMap;
-import java.util.Map;
-public final class go4 {
-    public static final go4 a = new Object();
-    public static final Map b = DesugarCollections.synchronizedMap(new LinkedHashMap());
+public final class go4 extends xy2 {
+    public LinkedHashMap a;
+    public Iterator b;
+    public ika c;
+    public LinkedHashMap d;
+    public Object e;
+    public Object f;
+    public final ho4 h;
+    public int n;
 
-    public static eo4 a(oia oiaVar) {
-        Map map = b;
-        map.getClass();
-        Object obj = map.get(oiaVar);
-        if (obj != null) {
-            return (eo4) obj;
-        }
-        fn4.e(oiaVar, ". Dependencies should be added at class load time.", "Cannot get dependency ");
-        return null;
+    public go4(ho4 ho4Var, wy2 wy2Var) {
+        super(wy2Var);
+        this.h = ho4Var;
     }
 
-    public final java.lang.Object b(defpackage.uy2 r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.go4.b(uy2):java.lang.Object");
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        this.f = obj;
+        this.n |= Integer.MIN_VALUE;
+        return this.h.b(this);
     }
 }

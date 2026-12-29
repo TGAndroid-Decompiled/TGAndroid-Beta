@@ -36,13 +36,13 @@ public final class zx0 implements View.OnLayoutChangeListener {
                 cp cpVar = new cp((int[]) null);
                 cpVar.d();
                 if (!ny0Var.K0 && !ny0Var.p()) {
-                    xxa xxaVar = new xxa((Object) ey0Var, (mp4) o32.f0, 0.0f);
-                    yxa yxaVar = new yxa(0.0f);
-                    yxaVar.a(0.75f);
-                    yxaVar.b(500.0f);
-                    xxaVar.m = yxaVar;
-                    xxaVar.a(new yx0(cpVar, (byte) 0));
-                    xxaVar.h();
+                    sza szaVar = new sza((Object) ey0Var, (np4) p32.f0, 0.0f);
+                    tza tzaVar = new tza(0.0f);
+                    tzaVar.a(0.75f);
+                    tzaVar.b(500.0f);
+                    szaVar.m = tzaVar;
+                    szaVar.a(new yx0(cpVar, (byte) 0));
+                    szaVar.h();
                 } else {
                     ey0Var.e(ey0Var.getTopActionBarOffsetY() + (-ey0Var.getOffsetY()), false, new nt0(cpVar, (byte) 7));
                 }
@@ -54,7 +54,7 @@ public final class zx0 implements View.OnLayoutChangeListener {
                 }
                 return;
             case 1:
-                ((x51) obj).u0();
+                ((y51) obj).u0();
                 return;
             case 2:
                 SearchView searchView = (SearchView) obj;
@@ -64,7 +64,7 @@ public final class zx0 implements View.OnLayoutChangeListener {
                     Resources resources = searchView.getContext().getResources();
                     int paddingLeft = searchView.L.getPaddingLeft();
                     Rect rect = new Rect();
-                    boolean a = dgf.a(searchView);
+                    boolean a = akf.a(searchView);
                     if (searchView.j0) {
                         i10 = resources.getDimensionPixelSize(2131165225) + resources.getDimensionPixelSize(2131165226);
                     }
@@ -81,10 +81,10 @@ public final class zx0 implements View.OnLayoutChangeListener {
                 }
                 return;
             case 3:
-                ((daa) obj).W0();
+                ((yba) obj).W0();
                 return;
             default:
-                r7 r7Var = ((uqa) obj).e0;
+                r7 r7Var = ((nsa) obj).e0;
                 if (r7Var != null) {
                     r7Var.setTranslationX(((View) r7Var.getParent()).getMeasuredWidth() - r7Var.getRight());
                     return;

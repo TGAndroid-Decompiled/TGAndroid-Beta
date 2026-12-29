@@ -5,23 +5,23 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class l5e extends TLMethod {
-    public b9c bot;
-    public p5c peer;
+    public String emoticon;
+    public long hash;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ted.a(inputSerializedData, i, z);
+        return z1c.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "payments.getConnectedStarRefBot";
+        return "messages.searchCustomEmoji";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1210476304);
-        this.peer.serializeToStream(outputSerializedData);
-        this.bot.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(739360983);
+        outputSerializedData.writeString(this.emoticon);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

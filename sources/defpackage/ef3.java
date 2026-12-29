@@ -1,58 +1,36 @@
 package defpackage;
-public final class ef3 implements a08 {
-    public final zz7 a;
-    public final long b;
-    public final long c;
-    public final zkb d;
-    public byte e;
-    public long f;
-    public long h;
-    public long n;
-    public long r;
-    public long s;
-    public long w;
-    public long x;
 
-    public ef3(zkb zkbVar, long j, long j2, long j3, long j4, boolean z) {
-        boolean z2;
-        if (j >= 0 && j2 > j) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        evh.f(z2);
-        this.d = zkbVar;
-        this.b = j;
-        this.c = j2;
-        if (j3 != j2 - j && !z) {
-            this.e = (byte) 0;
-        } else {
-            this.f = j4;
-            this.e = (byte) 4;
-        }
-        this.a = new zz7();
+import java.math.BigInteger;
+public final class ef3 implements b9a {
+    public final ff3 a;
+
+    public ef3(ff3 ff3Var) {
+        this.a = ff3Var;
     }
 
     @Override
-    public final void L0(long j) {
-        this.n = t7f.k(j, 0L, this.f - 1);
-        this.e = (byte) 2;
-        this.r = this.b;
-        this.s = this.c;
-        this.w = 0L;
-        this.x = this.f;
+    public final boolean d() {
+        return true;
     }
 
     @Override
-    public final f7a U() {
-        if (this.f != 0) {
-            return new df3(this);
-        }
-        return null;
+    public final boolean e() {
+        return false;
     }
 
     @Override
-    public final long i(defpackage.sd3 r31) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ef3.i(sd3):long");
+    public final a9a f(long j) {
+        ff3 ff3Var = this.a;
+        long j2 = ff3Var.b;
+        BigInteger valueOf = BigInteger.valueOf((ff3Var.d.i * j) / 1000000);
+        long j3 = ff3Var.c;
+        d9a d9aVar = new d9a(j, lbf.k((valueOf.multiply(BigInteger.valueOf(j3 - j2)).divide(BigInteger.valueOf(ff3Var.f)).longValue() + j2) - 30000, ff3Var.b, j3 - 1));
+        return new a9a(d9aVar, d9aVar);
+    }
+
+    @Override
+    public final long h() {
+        ff3 ff3Var = this.a;
+        return (ff3Var.f * 1000000) / ff3Var.d.i;
     }
 }

@@ -1,34 +1,43 @@
 package defpackage;
-public final class zee extends wee {
-    public final Runnable c;
 
-    public zee(long j, boolean z, Runnable runnable) {
-        super(j, z);
-        this.c = runnable;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class zee extends TLMethod {
+    private int flags;
+    public boolean force;
+    public ArrayList<sbc> id = new ArrayList<>();
+    public ArrayList<String> addresses = new ArrayList<>();
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (-1836156075 != i) {
+            tLObject = null;
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.addresses = new ArrayList<>();
+            tLObject2.users = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (gmd) TLObject.TLdeserialize("wallet.userAddresses", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void run() {
-        this.c.run();
+    public final String getName() {
+        return "wallet.getUserAddresses";
     }
 
-    public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder("Task[");
-        Runnable runnable = this.c;
-        sb.append(runnable.getClass().getSimpleName());
-        sb.append('@');
-        sb.append(lb3.a(runnable));
-        sb.append(", ");
-        sb.append(this.a);
-        sb.append(", ");
-        if (this.b) {
-            str = "Blocking";
-        } else {
-            str = "Non-blocking";
-        }
-        sb.append(str);
-        sb.append(']');
-        return sb.toString();
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1383456733);
+        int flag = TLObject.setFlag(this.flags, 1, this.force);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        Vector.serialize(outputSerializedData, this.id);
+        Vector.serializeString(outputSerializedData, this.addresses);
     }
 }

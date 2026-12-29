@@ -1,15 +1,25 @@
 package defpackage;
+public class eb6 {
+    public final int a;
+    public final int b;
+    public final String c;
+    public final String d;
+    public final int e;
+    public boolean f;
 
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class eb6 extends LinearLayout {
-    public TextView a;
-    public TextView b;
-    public final mo0 c;
-    public LinearLayout d;
-    public final gb6 e;
+    public eb6(int i, int i2, int i3, String str, String str2) {
+        this.a = i;
+        this.b = i2;
+        this.c = str;
+        this.d = str2;
+        this.e = i3;
+    }
 
-    public eb6(defpackage.gb6 r43, android.content.Context r44) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.eb6.<init>(gb6, android.content.Context):void");
+    public static eb6 a(int i, int i2) {
+        return new eb6(i, i2, -1, null, null);
+    }
+
+    public static eb6 b(int i, int i2, String str) {
+        return new eb6(i, -1, i2, null, str);
     }
 }

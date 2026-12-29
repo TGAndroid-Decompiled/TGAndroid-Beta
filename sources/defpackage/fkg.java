@@ -1,17 +1,37 @@
 package defpackage;
-public final class fkg implements mz7 {
-    public static final fkg a = new Object();
 
-    static {
-        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)), 3)));
+import java.util.Iterator;
+public final class fkg extends ygg {
+    public final transient lkg h;
+    public final transient ikg n;
+
+    public fkg(lkg lkgVar, ikg ikgVar) {
+        super((byte) 0);
+        this.h = lkgVar;
+        this.n = ikgVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
+    public final int c(Object[] objArr) {
+        return this.n.c(objArr);
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        if (this.h.get(obj) != null) {
+            return true;
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return this.n.listIterator(0);
+    }
+
+    @Override
+    public final int size() {
+        this.h.getClass();
+        return 1;
     }
 }

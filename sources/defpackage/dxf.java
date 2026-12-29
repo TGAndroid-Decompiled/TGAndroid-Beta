@@ -1,74 +1,56 @@
 package defpackage;
 
-import java.util.regex.Pattern;
-public final class dxf {
-    public static final Pattern c = Pattern.compile("\\[voice=\"([^\"]*)\"\\]");
-    public static final Pattern d = Pattern.compile("^((?:[0-9]*\\.)?[0-9]+)(px|em|%)$");
-    public final z68 a = new z68();
-    public final StringBuilder b = new StringBuilder();
+import android.content.Context;
+import android.hardware.Sensor;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
+import android.view.WindowManager;
+public final class dxf implements SensorEventListener {
+    public final float[] a = new float[3];
+    public final float[] b = new float[3];
+    public int c;
+    public final WindowManager d;
+    public final SensorManager e;
+    public final Sensor f;
+    public boolean h;
+    public cxf n;
 
-    public static String a(z68 z68Var, StringBuilder sb) {
-        boolean z = false;
-        sb.setLength(0);
-        int i = z68Var.b;
-        int i2 = z68Var.c;
-        while (i < i2 && !z) {
-            char c2 = (char) z68Var.a[i];
-            if ((c2 < 'A' || c2 > 'Z') && ((c2 < 'a' || c2 > 'z') && ((c2 < '0' || c2 > '9') && c2 != '#' && c2 != '-' && c2 != '.' && c2 != '_'))) {
-                z = true;
-            } else {
-                i++;
-                sb.append(c2);
-            }
-        }
-        z68Var.O(i - z68Var.b);
-        return sb.toString();
+    public dxf(Context context) {
+        this.d = (WindowManager) context.getSystemService("window");
+        SensorManager sensorManager = (SensorManager) context.getSystemService("sensor");
+        this.e = sensorManager;
+        this.f = sensorManager.getDefaultSensor(1);
     }
 
-    public static String b(z68 z68Var, StringBuilder sb) {
-        c(z68Var);
-        if (z68Var.a() == 0) {
-            return null;
-        }
-        String a = a(z68Var, sb);
-        if (!a.isEmpty()) {
-            return a;
-        }
-        return String.valueOf((char) z68Var.A());
+    public static float a(int i, int i2) {
+        float f = i;
+        float M = nm.M(16.0f) << 1;
+        float f2 = (f + M) / f;
+        float f3 = i2;
+        return Math.max(f2, (M + f3) / f3);
     }
 
-    public static void c(z68 z68Var) {
-        while (true) {
-            for (boolean z = true; z68Var.a() > 0 && z; z = false) {
-                int i = z68Var.b;
-                byte[] bArr = z68Var.a;
-                byte b = bArr[i];
-                char c2 = (char) b;
-                if (c2 != '\t' && c2 != '\n' && c2 != '\f' && c2 != '\r' && c2 != ' ') {
-                    int i2 = z68Var.c;
-                    int i3 = i + 2;
-                    if (i3 <= i2) {
-                        int i4 = i + 1;
-                        if (b == 47 && bArr[i4] == 42) {
-                            while (true) {
-                                int i5 = i3 + 1;
-                                if (i5 >= i2) {
-                                    break;
-                                } else if (((char) bArr[i3]) == '*' && ((char) bArr[i5]) == '/') {
-                                    i3 += 2;
-                                    i2 = i3;
-                                } else {
-                                    i3 = i5;
-                                }
-                            }
-                            z68Var.O(i2 - z68Var.b);
-                        }
-                    }
+    public final void b(boolean z) {
+        if (this.h != z) {
+            this.h = z;
+            Sensor sensor = this.f;
+            if (sensor != null) {
+                SensorManager sensorManager = this.e;
+                if (z) {
+                    sensorManager.registerListener(this, sensor, 1);
                 } else {
-                    z68Var.O(1);
+                    sensorManager.unregisterListener(this);
                 }
             }
-            return;
         }
+    }
+
+    @Override
+    public final void onSensorChanged(android.hardware.SensorEvent r17) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dxf.onSensorChanged(android.hardware.SensorEvent):void");
+    }
+
+    @Override
+    public final void onAccuracyChanged(Sensor sensor, int i) {
     }
 }

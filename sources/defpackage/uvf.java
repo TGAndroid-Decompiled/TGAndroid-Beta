@@ -1,15 +1,17 @@
 package defpackage;
-public final class uvf implements Runnable {
-    public final byte a;
-    public final Object b;
+public final class uvf implements ubf {
+    public final xvf a;
+    public final boolean b;
+    public final long c;
 
-    public uvf(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public uvf(xvf xvfVar, boolean z, long j) {
+        this.a = xvfVar;
+        this.b = z;
+        this.c = j;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.uvf.run():void");
+    public final void a(Object obj) {
+        this.a.s0(this.c, (String) obj, this.b);
     }
 }

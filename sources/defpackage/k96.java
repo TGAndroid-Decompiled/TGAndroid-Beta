@@ -1,3 +1,6 @@
 package defpackage;
-public @interface k96 {
+
+import java.util.List;
+public interface k96 extends List {
+    Object a();
 }

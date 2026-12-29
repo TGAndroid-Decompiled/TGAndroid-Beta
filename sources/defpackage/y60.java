@@ -1,3 +1,3 @@
 package defpackage;
-public class y60 extends vlb {
+public class y60 extends vnb {
 }

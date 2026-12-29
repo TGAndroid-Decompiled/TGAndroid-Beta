@@ -1,40 +1,37 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import j$.util.Objects;
-import java.io.File;
-import java.io.FilenameFilter;
-import java.util.ArrayList;
-public final class n03 implements FilenameFilter {
-    public final byte a;
+import android.content.Context;
+import android.view.View;
+public final class n03 extends u6f {
+    public static final int b = 0;
 
-    public n03(byte b) {
-        this.a = b;
+    static {
+        u6f.h(new u6f());
     }
 
     @Override
-    public final boolean accept(File file, String str) {
-        switch (this.a) {
-            case 0:
-                return str.startsWith("aqs.");
-            case 1:
-                return str.startsWith(".ae");
-            case 2:
-                Object[] objArr = {"trigger-type-anomaly", "trigger-type-oom"};
-                ArrayList arrayList = new ArrayList(2);
-                for (int i = 0; i < 2; i++) {
-                    Object obj = objArr[i];
-                    Objects.requireNonNull(obj);
-                    arrayList.add(obj);
-                }
-                return DesugarCollections.unmodifiableList(arrayList).contains(str);
-            case 3:
-                return str.startsWith("event");
-            default:
-                if (!str.startsWith("event") || str.endsWith("_")) {
-                    return false;
-                }
-                return true;
-        }
+    public final void b(View view, v6f v6fVar, boolean z, f8f f8fVar, l8f l8fVar) {
+        sca scaVar = (sca) view;
+        scaVar.w = (nbd) v6fVar.H;
+        scaVar.f();
+        scaVar.setDivider(z);
+        scaVar.c(v6fVar.e, false);
+    }
+
+    @Override
+    public final boolean c(v6f v6fVar, v6f v6fVar2) {
+        return v6fVar.K(v6fVar2);
+    }
+
+    @Override
+    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
+        sca scaVar = new sca(context, uleVar);
+        scaVar.setBackground(null);
+        return scaVar;
+    }
+
+    @Override
+    public final boolean e(v6f v6fVar, v6f v6fVar2) {
+        return v6fVar.L(v6fVar2);
     }
 }

@@ -1,26 +1,35 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class mxd extends TLMethod {
-    public j8c media;
+    public q5c collectible;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserialize(inputSerializedData, i, z, new y6d((byte) 18));
+        TLObject tLObject;
+        if (1651093407 != i) {
+            tLObject = null;
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.chats = new ArrayList<>();
+            tLObject2.users = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (dbd) TLObject.TLdeserialize("fragment.collectibleInfo", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.getAttachedStickers";
+        return "fragment.getCollectibleInfo";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-866424884);
-        this.media.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-1105295942);
+        this.collectible.serializeToStream(outputSerializedData);
     }
 }

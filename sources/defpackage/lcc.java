@@ -1,29 +1,42 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-public final class lcc extends ibc {
-    public int distance;
-    public cic from_id;
-    public cic to_id;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public abstract class lcc extends TLObject {
+    public String currency;
+    public boolean email_requested;
+    public boolean email_to_provider;
+    public int flags;
+    public boolean flexible;
+    public long max_tip_amount;
+    public boolean name_requested;
+    public boolean phone_requested;
+    public boolean phone_to_provider;
+    public boolean recurring;
+    public boolean shipping_address_requested;
+    public int subscription_period;
+    public String terms_url;
+    public boolean test;
+    public ArrayList<ddc> prices = new ArrayList<>();
+    public ArrayList<Long> suggested_tip_amounts = new ArrayList<>();
 
-    @Override
-    public final String getName() {
-        return "messageActionGeoProximityReached";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.from_id = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.to_id = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.distance = inputSerializedData.readInt32(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1730095465);
-        this.from_id.serializeToStream(outputSerializedData);
-        this.to_id.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.distance);
+    public static lcc TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject lccVar;
+        if (i != 77522308) {
+            if (i != 1048946971) {
+                if (i != 1572428309) {
+                    lccVar = null;
+                } else {
+                    lccVar = new lcc();
+                }
+            } else {
+                lccVar = new TLRPC.TL_invoice_layer163();
+            }
+        } else {
+            lccVar = new lcc();
+        }
+        return (lcc) TLObject.TLdeserialize("Invoice", lccVar, inputSerializedData, i, z);
     }
 }

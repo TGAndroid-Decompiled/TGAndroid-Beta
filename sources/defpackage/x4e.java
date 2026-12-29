@@ -6,27 +6,21 @@ import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class x4e extends TLMethod {
-    public boolean credentials;
-    private int flags;
-    public boolean info;
+    public g8c peer;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override
     public final String getName() {
-        return "payments.clearSavedInfo";
+        return "messages.reportSpam";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-667062079);
-        int flag = TLObject.setFlag(this.flags, 1, this.credentials);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.info);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeInt32(-820669733);
+        this.peer.serializeToStream(outputSerializedData);
     }
 }

@@ -1,39 +1,39 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class f9e extends TLMethod {
-    public int flags;
-    public p5c peer;
-    public ArrayList<Integer> slots;
+    public boolean dark;
+    private int flags;
+    public g8c peer;
+    public boolean ton;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        bhd bhdVar;
-        if (-1696454430 != i) {
-            bhdVar = null;
+        TLObject tLObject;
+        if (1814066038 != i) {
+            tLObject = null;
         } else {
-            bhdVar = new bhd();
+            tLObject = new TLObject();
         }
-        return (bhd) TLObject.TLdeserialize("premium.myBoosts", bhdVar, inputSerializedData, i, z);
+        return (yid) TLObject.TLdeserialize("payments.starsRevenueStats", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "premium.applyBoost";
+        return "payments.getStarsRevenueStats";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1803396934);
-        outputSerializedData.writeInt32(this.flags);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            Vector.serializeInt(outputSerializedData, this.slots);
-        }
+        outputSerializedData.writeInt32(-652215594);
+        int flag = TLObject.setFlag(this.flags, 1, this.dark);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.ton);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
         this.peer.serializeToStream(outputSerializedData);
     }
 }

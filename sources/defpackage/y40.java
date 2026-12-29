@@ -19,9 +19,9 @@ public final class y40 implements Runnable {
             case 0:
                 j50 j50Var = this.b;
                 g50 g50Var = this.c;
-                v37 v37Var = j50Var.g;
+                c57 c57Var = j50Var.g;
                 long j = g50Var.a;
-                v37Var.getClass();
+                c57Var.getClass();
                 return;
             case 1:
                 j50 j50Var2 = this.b;
@@ -36,20 +36,20 @@ public final class y40 implements Runnable {
             case 3:
                 j50 j50Var4 = this.b;
                 g50 g50Var4 = this.c;
-                v37 v37Var2 = j50Var4.g;
+                c57 c57Var2 = j50Var4.g;
                 long j2 = g50Var4.a;
-                v37Var2.getClass();
+                c57Var2.getClass();
                 return;
             default:
                 j50 j50Var5 = this.b;
                 g50 g50Var5 = this.c;
-                v37 v37Var3 = j50Var5.g;
+                c57 c57Var3 = j50Var5.g;
                 long j3 = g50Var5.a;
-                synchronized (((v40) v37Var3.c).c) {
-                    file = (File) ((v40) v37Var3.c).d.remove(Long.valueOf(j3));
+                synchronized (((v40) c57Var3.c).c) {
+                    file = (File) ((v40) c57Var3.c).d.remove(Long.valueOf(j3));
                 }
                 if (file != null) {
-                    ((v40) v37Var3.c).a.post(new u40(v37Var3, j3, (gu6) v37Var3.b, file, (byte) 0));
+                    ((v40) c57Var3.c).a.post(new u40(c57Var3, j3, (mv6) c57Var3.b, file, (byte) 0));
                     return;
                 }
                 return;

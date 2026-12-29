@@ -1,31 +1,28 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.TLRPC;
 public final class e3e extends TLMethod {
-    public int msg_id;
-    public ArrayList<byte[]> options;
-    public p5c peer;
+    public int hash;
+    public oac stickerset;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
+        return TLRPC.messages_StickerSet.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.sendVote";
+        return "messages.getStickerSet";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(283795844);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.msg_id);
-        Vector.serializeByteArray(outputSerializedData, this.options);
+        outputSerializedData.writeInt32(-928977804);
+        this.stickerset.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.hash);
     }
 }

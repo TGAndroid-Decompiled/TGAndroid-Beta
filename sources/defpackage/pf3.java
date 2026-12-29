@@ -1,10 +1,20 @@
 package defpackage;
 
-import android.media.RouteDiscoveryPreference;
-public final class pf3 {
-    static {
-        of3.c();
-        xr4 xr4Var = dv5.b;
-        new RouteDiscoveryPreference.Builder(oh9.e, false).build();
+import android.graphics.Insets;
+import android.view.WindowInsetsAnimation;
+import android.view.animation.Interpolator;
+public abstract class pf3 {
+    public static WindowInsetsAnimation.Bounds a(Insets insets, Insets insets2) {
+        return new WindowInsetsAnimation.Bounds(insets, insets2);
+    }
+
+    public static WindowInsetsAnimation b(int i, Interpolator interpolator, long j) {
+        return new WindowInsetsAnimation(i, interpolator, j);
+    }
+
+    public static void c() {
+    }
+
+    public static void d() {
     }
 }

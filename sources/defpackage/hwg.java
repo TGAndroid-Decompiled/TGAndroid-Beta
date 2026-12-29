@@ -1,49 +1,17 @@
 package defpackage;
+public final class hwg implements s08 {
+    public static final hwg a = new Object();
 
-import android.view.View;
-public abstract class hwg {
-    public static xa7 a(View view) {
-        if (view instanceof od2) {
-            return ((od2) view).getMessageObject();
-        }
-        if (view instanceof om1) {
-            return ((om1) view).getMessageObject();
-        }
-        return null;
+    static {
+        zkg.l(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, new edg(1)), 2)), 3)), 4)), 5)));
     }
 
-    public static xa7 b(View view) {
-        if (view instanceof od2) {
-            return ((od2) view).getPrimaryMessageObject();
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
         }
-        if (view instanceof om1) {
-            return ((om1) view).getMessageObject();
-        }
-        return null;
-    }
-
-    public static boolean c(View view) {
-        if (!(view instanceof od2) && !(view instanceof om1)) {
-            return false;
-        }
-        return true;
-    }
-
-    public static boolean d(View view) {
-        if (view instanceof od2) {
-            if (((od2) view).getCurrentMessagesGroup() == null) {
-                return true;
-            }
-            return false;
-        }
-        return view instanceof om1;
-    }
-
-    public static void e(View view, boolean z) {
-        if (view instanceof od2) {
-            ((od2) view).setShowTopic(z);
-        } else if (view instanceof om1) {
-            ((om1) view).setShowTopic(z);
-        }
+        throw new ClassCastException();
     }
 }

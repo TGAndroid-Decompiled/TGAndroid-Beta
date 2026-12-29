@@ -1,14 +1,23 @@
 package defpackage;
 
-import org.telegram.tgnet.OutputSerializedData;
-public final class gdd extends edd {
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class gdd extends fdd {
     @Override
-    public final String getName() {
-        return "messages.recentStickersNotModified";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(186120336);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z) & (-9);
+        this.flags = readInt32;
+        this.gallery = TLObject.hasFlag(readInt32, 1);
+        this.query_id = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.next_offset = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.switch_pm = e4c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        this.results = Vector.deserialize(inputSerializedData, new nfe((byte) 21), z);
+        this.cache_time = inputSerializedData.readInt32(z);
+        this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
     }
 }

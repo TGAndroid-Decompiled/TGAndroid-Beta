@@ -1,40 +1,39 @@
 package defpackage;
 
-import android.os.Bundle;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.ui.ActionBar.e;
-public final class ta1 extends jj5 {
-    public final e A0;
-    public final int z0;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+public final class ta1 extends noa {
+    public final dz0 T2;
 
-    public ta1(Bundle bundle, int i, e eVar) {
-        super(bundle);
-        this.z0 = i;
-        this.A0 = eVar;
+    public ta1(Context context, String str, String str2, ule uleVar, dz0 dz0Var) {
+        super(context, null, str, false, str2, false, uleVar);
+        this.T2 = dz0Var;
     }
 
     @Override
-    public final void z0(HashSet hashSet) {
-        int size = hashSet.size();
-        int i = this.z0;
-        if (size == 1) {
-            qzc b2 = gj7.w1(i).b2((Long) hashSet.iterator().next());
-            rzc c2 = gj7.w1(i).c2(b2.id);
-            if (c2 == null) {
-                ?? tLMethod = new TLMethod();
-                tLMethod.id = gj7.w1(i).s1(b2.id);
-                ConnectionsManager.getInstance(i).sendRequest(tLMethod, new uh7(this, i, b2, (byte) 2));
-                return;
-            }
-            yhf.m(b2, false, c2.video_calls_available, getParentActivity(), c2, j5.a(i));
-        } else {
-            ?? tLMethod2 = new TLMethod();
-            tLMethod2.random_id = Utilities.b.nextInt();
-            ConnectionsManager.getInstance(i).sendRequest(tLMethod2, new uh7(i, hashSet, this.A0, (byte) 3));
+    public final void H0(sp6 sp6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        int m;
+        String a0;
+        if (!z) {
+            return;
         }
-        finishFragment();
+        if (sp6Var != null && sp6Var.m() == 1) {
+            long j = ((g0c) sp6Var.n(0)).id;
+            if (j != 0 && j != t9f.h(this.a).e()) {
+                a0 = fj6.a0(null, null, 2131748826, mk7.w1(this.a).E1(j, true));
+            } else {
+                a0 = fj6.M0(2131748827, null);
+            }
+        } else {
+            if (sp6Var == null) {
+                m = 1;
+            } else {
+                m = sp6Var.m();
+            }
+            a0 = fj6.a0(null, null, 2131748829, fj6.G(m, "Chats", new Object[0]));
+        }
+        o41 Q = new v41(this.T2.H, this.K0).Q(2131624029, 36, nm.X2(a0));
+        Q.s = false;
+        Q.j();
     }
 }

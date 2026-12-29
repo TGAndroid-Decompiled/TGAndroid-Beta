@@ -1,128 +1,120 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.RadioButton;
-public final class xa9 extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
-    public final RadioButton c;
-    public byte d;
+import java.io.Closeable;
+import java.io.File;
+import java.io.IOException;
+import java.io.RandomAccessFile;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+public final class xa9 implements Closeable {
+    public static final Logger h = Logger.getLogger(xa9.class.getName());
+    public final RandomAccessFile a;
+    public final int b;
+    public final int c;
+    public final ua9 d;
+    public final ua9 e;
+    public final byte[] f = new byte[16];
 
-    public xa9(Context context, wie wieVar) {
-        super(context);
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        this.d = (byte) 50;
-        RadioButton radioButton = new RadioButton(context);
-        this.c = radioButton;
-        radioButton.setSize(nm.M(20.0f));
-        cke.O(radioButton, aje.x5, aje.y5, wieVar);
-        boolean z = ki6.a0;
-        if (z) {
-            i = 5;
-        } else {
-            i = 3;
+    public xa9(File file) {
+        if (!file.exists()) {
+            File file2 = new File(file.getPath() + ".tmp");
+            RandomAccessFile randomAccessFile = new RandomAccessFile(file2, "rwd");
+            try {
+                randomAccessFile.setLength(4096L);
+                randomAccessFile.seek(0L);
+                byte[] bArr = new byte[16];
+                int[] iArr = {4096, 0, 0, 0};
+                int i = 0;
+                for (int i2 = 0; i2 < 4; i2++) {
+                    int i3 = iArr[i2];
+                    bArr[i] = (byte) (i3 >> 24);
+                    bArr[i + 1] = (byte) (i3 >> 16);
+                    bArr[i + 2] = (byte) (i3 >> 8);
+                    bArr[i + 3] = (byte) i3;
+                    i += 4;
+                }
+                randomAccessFile.write(bArr);
+                randomAccessFile.close();
+                if (!file2.renameTo(file)) {
+                    ej6.n("Rename failed!");
+                    throw null;
+                }
+            } catch (Throwable th) {
+                randomAccessFile.close();
+                throw th;
+            }
         }
-        int i9 = i | 48;
-        if (z) {
-            i2 = 0;
-        } else {
-            i2 = 18;
+        RandomAccessFile randomAccessFile2 = new RandomAccessFile(file, "rwd");
+        this.a = randomAccessFile2;
+        randomAccessFile2.seek(0L);
+        byte[] bArr2 = this.f;
+        randomAccessFile2.readFully(bArr2);
+        int d = d(0, bArr2);
+        this.b = d;
+        if (d <= randomAccessFile2.length()) {
+            this.c = d(4, bArr2);
+            int d2 = d(8, bArr2);
+            int d3 = d(12, bArr2);
+            this.d = b(d2);
+            this.e = b(d3);
+            return;
         }
-        addView(radioButton, nqh.d(22, 22.0f, i9, i2, 14.0f, z ? 18 : 0, 0.0f));
-        TextView textView = new TextView(context);
-        this.a = textView;
-        cke.X(textView, aje.d5, wieVar);
-        vs8.x(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        if (ki6.a0) {
-            i3 = 5;
-        } else {
-            i3 = 3;
-        }
-        textView.setGravity(i3 | 16);
-        boolean z2 = ki6.a0;
-        if (z2) {
-            i4 = 5;
-        } else {
-            i4 = 3;
-        }
-        int i10 = i4 | 48;
-        if (z2) {
-            i5 = 21;
-        } else {
-            i5 = 51;
-        }
-        float f = i5;
-        if (z2) {
-            i6 = 51;
-        } else {
-            i6 = 21;
-        }
-        addView(textView, nqh.d(-2, -2.0f, i10, f, 13.0f, i6, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        cke.X(textView2, aje.s6, wieVar);
-        textView2.setTextSize(1, 14.0f);
-        if (ki6.a0) {
-            i7 = 5;
-        } else {
-            i7 = 3;
-        }
-        textView2.setGravity(i7 | 16);
-        textView2.setVisibility(8);
-        boolean z3 = ki6.a0;
-        int i11 = (z3 ? 5 : 3) | 48;
-        if (z3) {
-            i8 = 21;
-        } else {
-            i8 = 51;
-        }
-        addView(textView2, nqh.d(-2, -2.0f, i11, i8, 37.0f, z3 ? 51 : 21, 0.0f));
+        throw new IOException("File is truncated. Expected length: " + this.b + ", Actual length: " + randomAccessFile2.length());
     }
 
-    public final void a(int i, int i2) {
-        this.c.b(i, i2);
+    public static int d(int i, byte[] bArr) {
+        return ((bArr[i] & 255) << 24) + ((bArr[i + 1] & 255) << 16) + ((bArr[i + 2] & 255) << 8) + (bArr[i + 3] & 255);
     }
 
-    public final void b(CharSequence charSequence, boolean z) {
-        this.a.setText(charSequence);
-        this.b.setVisibility(8);
-        this.c.a(z, false);
+    public final synchronized void a(wa9 wa9Var) {
+        int i = this.d.b;
+        for (int i2 = 0; i2 < this.c; i2++) {
+            ua9 b = b(i);
+            wa9Var.b(new va9(this, b), b.c);
+            i = e(b.b + 4 + b.c);
+        }
+    }
+
+    public final ua9 b(int i) {
+        if (i == 0) {
+            return ua9.d;
+        }
+        RandomAccessFile randomAccessFile = this.a;
+        randomAccessFile.seek(i);
+        return new ua9(i, randomAccessFile.readInt(), (byte) 0);
     }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(this.c.f);
+    public final synchronized void close() {
+        this.a.close();
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        TextView textView = this.b;
-        if (textView.getVisibility() == 0) {
-            textView.measure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i) - nm.M(72.0f), 1073741824), i2);
+    public final int e(int i) {
+        int i2 = this.b;
+        if (i < i2) {
+            return i;
         }
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
-        int M = nm.M(this.d);
-        if (textView.getVisibility() == 0) {
-            i3 = textView.getMeasuredHeight() + nm.M(4.0f);
-        } else {
-            i3 = 0;
+        return (i + 16) - i2;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append(xa9.class.getSimpleName());
+        sb.append("[fileLength=");
+        sb.append(this.b);
+        sb.append(", size=");
+        sb.append(this.c);
+        sb.append(", first=");
+        sb.append(this.d);
+        sb.append(", last=");
+        sb.append(this.e);
+        sb.append(", element lengths=[");
+        try {
+            a(new f51(sb, (byte) 13));
+        } catch (IOException e) {
+            h.log(Level.WARNING, "read error", (Throwable) e);
         }
-        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(M + i3, 1073741824));
+        sb.append("]]");
+        return sb.toString();
     }
 }

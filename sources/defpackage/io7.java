@@ -1,32 +1,44 @@
 package defpackage;
-public final class io7 implements f7a {
-    public final long a;
-    public final jo7[] b;
-    public final int c;
 
-    public io7(long j, jo7[] jo7VarArr, int i) {
-        this.a = j;
-        this.b = jo7VarArr;
-        this.c = i;
+import com.google.android.gms.tasks.CancellationTokenSource;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import java.io.Closeable;
+import java.util.concurrent.Executor;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
+public abstract class io7 implements Closeable, ga6 {
+    public static final r75 e = new r75("MobileVisionBase", "", (byte) 0);
+    public final AtomicBoolean a = new AtomicBoolean(false);
+    public final jq6 b;
+    public final CancellationTokenSource c;
+    public final Executor d;
+
+    public io7(jq6 jq6Var, Executor executor) {
+        this.b = jq6Var;
+        CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
+        this.c = cancellationTokenSource;
+        this.d = executor;
+        ((AtomicInteger) jq6Var.b).incrementAndGet();
+        jq6Var.a(executor, ohg.a, cancellationTokenSource.getToken()).addOnFailureListener(yji.f);
     }
 
     @Override
-    public final boolean d() {
-        return true;
+    @k28(x96.ON_DESTROY)
+    public synchronized void close() {
+        if (!this.a.getAndSet(true)) {
+            this.c.cancel();
+            this.b.t(this.d);
+        }
     }
 
-    @Override
-    public final boolean e() {
-        return false;
-    }
-
-    @Override
-    public final defpackage.e7a f(long r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.io7.f(long):e7a");
-    }
-
-    @Override
-    public final long h() {
-        return this.a;
+    public final synchronized Task d(bx5 bx5Var) {
+        if (this.a.get()) {
+            return Tasks.forException(new eo7("This detector is already closed!", 14));
+        } else if (bx5Var.b >= 32 && bx5Var.c >= 32) {
+            return this.b.a(this.d, new sta(this, bx5Var), this.c.getToken());
+        } else {
+            return Tasks.forException(new eo7("InputImage width and height should be at least 32!", 3));
+        }
     }
 }

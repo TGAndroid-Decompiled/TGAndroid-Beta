@@ -1,16 +1,10 @@
 package defpackage;
+public interface iu6 {
+    public static final yji z = new yji((byte) 22);
 
-import android.telephony.PhoneStateListener;
-import org.telegram.messenger.MediaController;
-public final class iu6 extends PhoneStateListener {
-    public final MediaController a;
+    long i();
 
-    public iu6(MediaController mediaController) {
-        this.a = mediaController;
-    }
+    long k();
 
-    @Override
-    public final void onCallStateChanged(int i, String str) {
-        nm.h3(new k23(this, i, (byte) 23));
-    }
+    boolean next();
 }

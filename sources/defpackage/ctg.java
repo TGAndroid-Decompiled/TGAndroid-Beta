@@ -2,22 +2,19 @@ package defpackage;
 
 import android.os.Parcel;
 import android.os.Parcelable;
-public final class ctg extends c4 {
-    public static final Parcelable.Creator<ctg> CREATOR = new urg((byte) 3);
-    public final int a;
-    public final yag b;
+public abstract class ctg {
+    public static final int a = 0;
 
-    public ctg(int i, yag yagVar) {
-        this.a = i;
-        this.b = yagVar;
+    static {
+        ctg.class.getClassLoader();
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = wwh.r(parcel, 20293);
-        wwh.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        wwh.k(parcel, 3, this.b, i);
-        wwh.s(parcel, r);
+    public static void a(Parcel parcel, Parcelable parcelable) {
+        if (parcelable == null) {
+            parcel.writeInt(0);
+            return;
+        }
+        parcel.writeInt(1);
+        parcelable.writeToParcel(parcel, 0);
     }
 }

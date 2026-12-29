@@ -40,7 +40,7 @@ public final class ce implements Runnable {
                     zeVar.dismiss();
                     return;
                 } catch (Exception e) {
-                    tg4.g(e, true);
+                    ug4.g(e, true);
                     return;
                 }
             case 4:
@@ -55,14 +55,14 @@ public final class ce implements Runnable {
                     zeVar.dismiss();
                     return;
                 } catch (Exception e2) {
-                    tg4.g(e2, true);
+                    ug4.g(e2, true);
                     return;
                 }
             default:
                 zeVar.dismiss();
                 e T = LaunchActivity.T();
                 if (T != null) {
-                    n41 Q = u41.b0(T).Q(2131624012, 36, ki6.M0(2131748191, null));
+                    o41 Q = v41.b0(T).Q(2131624012, 36, fj6.M0(2131748158, null));
                     Q.u = true;
                     Q.j();
                     return;

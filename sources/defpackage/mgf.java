@@ -1,222 +1,84 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-import android.opengl.EGL14;
-import android.opengl.EGLConfig;
-import android.opengl.EGLContext;
-import android.opengl.EGLDisplay;
-import android.opengl.EGLExt;
-import android.opengl.EGLSurface;
-import android.view.Surface;
-import org.webrtc.EglBase;
-import org.webrtc.EglBase14;
-import org.webrtc.c;
-public final class mgf implements EglBase14 {
-    public EGLContext a;
-    public EGLConfig b;
-    public EGLDisplay c;
-    public EGLSurface d;
-    public EGLSurface e;
+import android.content.Context;
+import java.util.List;
+public final class mgf implements zef {
+    public final aff a;
+    public final Object b = new Object();
+    public final tlb c;
+    public final boolean d;
+    public final long e;
+    public int f;
+    public int g;
+    public final ngf h;
 
-    public final void a() {
-        if (this.c != EGL14.EGL_NO_DISPLAY && this.a != EGL14.EGL_NO_CONTEXT && this.b != null) {
-            return;
-        }
-        fn4.g("This object has been released");
+    public mgf(ngf ngfVar, Context context, yef yefVar, xn2 xn2Var, d8i d8iVar, List list, tlb tlbVar, long j, boolean z) {
+        this.h = ngfVar;
+        this.c = tlbVar;
+        this.d = z;
+        this.e = j;
+        aff a = yefVar.a(context, xn2Var, this, cs3.a, j, z);
+        this.a = a;
+        a.h(list);
+        a.m(d8iVar);
     }
 
-    public final void b(Object obj, boolean z) {
-        EGLSurface eGLSurface;
-        if (!(obj instanceof Surface) && !(obj instanceof SurfaceTexture)) {
-            vce.b("Input must be either a Surface or SurfaceTexture");
-            return;
+    @Override
+    public final void a(long j) {
+        this.h.h = j;
+        try {
+            this.h.f.b();
+        } catch (cb4 e) {
+            this.c.accept(e);
         }
-        a();
+    }
+
+    public final void b() {
+        boolean z;
+        int i;
+        synchronized (this.b) {
+            int i2 = this.g;
+            if (i2 > 0 && (i = this.f) < -1) {
+                z = true;
+                this.f = i + 1;
+                this.g = i2 - 1;
+            } else {
+                z = false;
+            }
+        }
         if (z) {
-            eGLSurface = this.e;
-        } else {
-            eGLSurface = this.d;
+            this.a.k(-3L);
         }
-        if (eGLSurface == EGL14.EGL_NO_SURFACE) {
-            EGLSurface eglCreateWindowSurface = EGL14.eglCreateWindowSurface(this.c, this.b, obj, new int[]{12344}, 0);
-            if (eglCreateWindowSurface != EGL14.EGL_NO_SURFACE) {
-                if (z) {
-                    this.e = eglCreateWindowSurface;
-                    return;
-                } else {
-                    this.d = eglCreateWindowSurface;
-                    return;
-                }
+    }
+
+    @Override
+    public final void d(hef hefVar) {
+        this.c.accept(cb4.e(hefVar));
+    }
+
+    @Override
+    public final void f(int i, int i2) {
+        iqb iqbVar;
+        try {
+            iqbVar = this.h.f.a(i, i2);
+        } catch (cb4 e) {
+            this.c.accept(e);
+            iqbVar = null;
+        }
+        this.a.p(iqbVar);
+    }
+
+    @Override
+    public final void h(long j, boolean z) {
+        if (!this.d) {
+            synchronized (this.b) {
+                this.g++;
             }
-            wte.n(Integer.toHexString(EGL14.eglGetError()), "Failed to create window surface: 0x");
-            return;
-        }
-        fn4.g("Already has an EGLSurface");
-    }
-
-    public final void c(EGLSurface eGLSurface) {
-        a();
-        if (eGLSurface != EGL14.EGL_NO_SURFACE) {
-            synchronized (EglBase.lock) {
-                if (!EGL14.eglMakeCurrent(this.c, eGLSurface, eGLSurface, this.a)) {
-                    throw new RuntimeException("eglMakeCurrent failed: 0x" + Integer.toHexString(EGL14.eglGetError()));
-                }
-            }
-            return;
-        }
-        fn4.g("No EGLSurface - can't make current");
-    }
-
-    @Override
-    public final void createDummyPbufferSurface() {
-        createPbufferSurface(1, 1);
-    }
-
-    @Override
-    public final void createPbufferSurface(int i, int i2) {
-        a();
-        if (this.d == EGL14.EGL_NO_SURFACE) {
-            EGLSurface eglCreatePbufferSurface = EGL14.eglCreatePbufferSurface(this.c, this.b, new int[]{12375, i, 12374, i2, 12344}, 0);
-            this.d = eglCreatePbufferSurface;
-            if (eglCreatePbufferSurface != EGL14.EGL_NO_SURFACE) {
-                return;
-            }
-            StringBuilder p = du2.p("Failed to create pixel buffer surface with size ", i, "x", i2, ": 0x");
-            p.append(Integer.toHexString(EGL14.eglGetError()));
-            throw new RuntimeException(p.toString());
-        }
-        fn4.g("Already has an EGLSurface");
-    }
-
-    @Override
-    public final void createSurface(Surface surface) {
-        b(surface, false);
-    }
-
-    public final void d(boolean z) {
-        if (z) {
-            EGLSurface eGLSurface = this.e;
-            if (eGLSurface != EGL14.EGL_NO_SURFACE) {
-                EGL14.eglDestroySurface(this.c, eGLSurface);
-                this.e = EGL14.EGL_NO_SURFACE;
-                return;
-            }
-            return;
-        }
-        EGLSurface eGLSurface2 = this.d;
-        if (eGLSurface2 != EGL14.EGL_NO_SURFACE) {
-            EGL14.eglDestroySurface(this.c, eGLSurface2);
-            this.d = EGL14.EGL_NO_SURFACE;
+            b();
         }
     }
 
     @Override
-    public final void detachCurrent() {
-        synchronized (EglBase.lock) {
-            EGLDisplay eGLDisplay = this.c;
-            EGLSurface eGLSurface = EGL14.EGL_NO_SURFACE;
-            if (!EGL14.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, EGL14.EGL_NO_CONTEXT)) {
-                throw new RuntimeException("eglDetachCurrent failed: 0x" + Integer.toHexString(EGL14.eglGetError()));
-            }
-        }
-    }
-
-    public final void e(boolean z) {
-        EGLSurface eGLSurface;
-        a();
-        if (z) {
-            eGLSurface = this.e;
-        } else {
-            eGLSurface = this.d;
-        }
-        if (eGLSurface != EGL14.EGL_NO_SURFACE) {
-            synchronized (EglBase.lock) {
-                EGL14.eglSwapBuffers(this.c, eGLSurface);
-            }
-            return;
-        }
-        fn4.g("No EGLSurface - can't swap buffers");
-    }
-
-    @Override
-    public final EglBase.Context getEglBaseContext() {
-        return new lgf(this.a);
-    }
-
-    @Override
-    public final boolean hasSurface() {
-        if (this.d != EGL14.EGL_NO_SURFACE) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void makeCurrent() {
-        c(this.d);
-    }
-
-    @Override
-    public final void release() {
-        a();
-        d(false);
-        d(true);
-        detachCurrent();
-        synchronized (EglBase.lock) {
-            EGL14.eglDestroyContext(this.c, this.a);
-        }
-        EGL14.eglReleaseThread();
-        EGL14.eglTerminate(this.c);
-        this.a = EGL14.EGL_NO_CONTEXT;
-        this.c = EGL14.EGL_NO_DISPLAY;
-        this.b = null;
-    }
-
-    @Override
-    public final void releaseSurface() {
-        d(false);
-    }
-
-    @Override
-    public final void setDetachSurfaceOnRelease(boolean z) {
-        int i = c.a;
-    }
-
-    @Override
-    public final int surfaceHeight() {
-        int[] iArr = new int[1];
-        EGL14.eglQuerySurface(this.c, this.d, 12374, iArr, 0);
-        return iArr[0];
-    }
-
-    @Override
-    public final int surfaceWidth() {
-        int[] iArr = new int[1];
-        EGL14.eglQuerySurface(this.c, this.d, 12375, iArr, 0);
-        return iArr[0];
-    }
-
-    @Override
-    public final void swapBuffers(long j) {
-        a();
-        EGLSurface eGLSurface = this.d;
-        if (eGLSurface != EGL14.EGL_NO_SURFACE) {
-            synchronized (EglBase.lock) {
-                EGLExt.eglPresentationTimeANDROID(this.c, eGLSurface, j);
-                EGL14.eglSwapBuffers(this.c, eGLSurface);
-            }
-            return;
-        }
-        fn4.g("No EGLSurface - can't swap buffers");
-    }
-
-    @Override
-    public final void createSurface(SurfaceTexture surfaceTexture) {
-        b(surfaceTexture, false);
-    }
-
-    @Override
-    public final void swapBuffers() {
-        e(false);
+    public final void k(float f) {
     }
 }

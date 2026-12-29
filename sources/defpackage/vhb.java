@@ -1,89 +1,51 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.widget.LinearLayout;
-public final class vhb extends LinearLayout {
-    public float a;
-    public float b;
-    public ValueAnimator c;
-    public ValueAnimator d;
-    public final Paint e;
-    public final sn f;
-    public final xhb h;
+import android.view.View;
+public final class vhb extends u6f {
+    public static final int c = 0;
+    public us2 b;
 
-    public vhb(xhb xhbVar, Context context) {
-        super(context);
-        this.h = xhbVar;
-        this.e = new Paint(1);
-        this.f = new sn(this);
-    }
-
-    public final void a(boolean z, boolean z2) {
-        ValueAnimator valueAnimator = this.c;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        float f = 0.0f;
-        int i = 0;
-        if (z2) {
-            setVisibility(0);
-            float f2 = this.b;
-            if (z) {
-                f = getMeasuredHeight();
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-            this.c = ofFloat;
-            ofFloat.addUpdateListener(new uhb(this, (byte) 0));
-            this.c.addListener(new bpa(this, z, (byte) 2));
-            this.c.setDuration(320L);
-            this.c.setInterpolator(h63.h);
-            this.c.start();
-            return;
-        }
-        if (z) {
-            i = 8;
-        }
-        setVisibility(i);
-        if (z) {
-            f = getMeasuredHeight();
-        }
-        this.b = f;
-        super.setTranslationY(f + this.a);
-    }
-
-    public final void b(ValueAnimator valueAnimator) {
-        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-        this.b = floatValue;
-        super.setTranslationY(floatValue + this.a);
+    static {
+        u6f.h(new u6f());
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        super.dispatchDraw(canvas);
-        int i = aje.U6;
-        xhb xhbVar = this.h;
-        cib cibVar = xhbVar.d0;
-        int i2 = cib.W1;
-        int u0 = aje.u0(i, cibVar.K0);
-        Paint paint = this.e;
-        paint.setColor(u0);
-        if (xhbVar.f.canScrollVertically(1)) {
-            f = 1.0f;
+    public final void a(ch9 ch9Var, View view, v6f v6fVar) {
+        boolean z;
+        qsa qsaVar = (qsa) view;
+        if (v6fVar != null && v6fVar.h) {
+            z = true;
         } else {
-            f = 0.0f;
+            z = false;
         }
-        paint.setAlpha((int) (this.f.f(false, f) * 255.0f));
-        canvas.drawRect(0.0f, 0.0f, getWidth(), 1.0f, paint);
+        qsaVar.l(z, false);
     }
 
     @Override
-    public final void setTranslationY(float f) {
-        float f2 = this.b;
-        this.a = f;
-        super.setTranslationY(f2 + f);
+    public final void b(View view, v6f v6fVar, boolean z, f8f f8fVar, l8f l8fVar) {
+        qsa qsaVar = (qsa) view;
+        qsaVar.k(v6fVar.w, (dc7) v6fVar.H, false);
+        qsaVar.j(v6fVar.e, false);
+        qsaVar.l(v6fVar.h, false);
+    }
+
+    @Override
+    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
+        if (this.b == null) {
+            this.b = new us2(context, uleVar);
+        }
+        qsa qsaVar = new qsa(context, this.b, i);
+        qsaVar.A0 = true;
+        qsaVar.h0 = true;
+        return qsaVar;
+    }
+
+    @Override
+    public final boolean e(v6f v6fVar, v6f v6fVar2) {
+        if (v6fVar.r == v6fVar2.r && v6fVar.e == v6fVar2.e && v6fVar.C == v6fVar2.C) {
+            return true;
+        }
+        return false;
     }
 }

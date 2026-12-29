@@ -6,7 +6,7 @@ public enum b00 implements Parcelable {
     PLATFORM("platform"),
     CROSS_PLATFORM("cross-platform");
     
-    public static final Parcelable.Creator<b00> CREATOR = new l3g((byte) 26);
+    public static final Parcelable.Creator<b00> CREATOR = new f7g((byte) 26);
     public final String a;
 
     b00(String str) {
@@ -20,7 +20,7 @@ public enum b00 implements Parcelable {
                 return b00Var;
             }
         }
-        throw new Exception(ss6.o("Attachment ", str, " not supported"));
+        throw new Exception(zt6.o("Attachment ", str, " not supported"));
     }
 
     @Override

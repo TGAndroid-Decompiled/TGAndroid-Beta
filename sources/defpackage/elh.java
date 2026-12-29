@@ -1,17 +1,12 @@
 package defpackage;
-public final class elh implements mz7 {
-    public static final elh a = new Object();
+public final class elh {
+    public final Long a;
+    public final wmh b;
+    public final Boolean c;
 
-    static {
-        fhg.l(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, new ilg(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public elh(sbg sbgVar) {
+        this.a = (Long) sbgVar.b;
+        this.b = (wmh) sbgVar.c;
+        this.c = (Boolean) sbgVar.d;
     }
 }

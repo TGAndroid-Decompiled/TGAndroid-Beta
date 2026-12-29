@@ -1,52 +1,15 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.List;
-import org.json.JSONArray;
-import org.json.JSONObject;
+import android.net.Uri;
 public final class kj2 {
-    public final ArrayList a;
+    public final String a;
+    public final b17 b;
+    public final Uri c;
+    public final String d;
+    public final int e;
+    public final int f;
 
-    public kj2(JSONArray jSONArray) {
-        ArrayList arrayList = new ArrayList();
-        if (jSONArray != null) {
-            for (int i = 0; i < jSONArray.length(); i++) {
-                JSONObject optJSONObject = jSONArray.optJSONObject(i);
-                if (optJSONObject != null) {
-                    arrayList.add(new gx8(optJSONObject));
-                }
-            }
-        }
-        this.a = arrayList;
-    }
-
-    public final synchronized List a() {
-        return DesugarCollections.unmodifiableList(new ArrayList(this.a));
-    }
-
-    public final jj2 b(int i) {
-        return (jj2) this.a.get(i);
-    }
-
-    public kj2(byte b) {
-        switch (b) {
-            case 3:
-                this.a = new ArrayList();
-                return;
-            default:
-                this.a = new ArrayList();
-                return;
-        }
-    }
-
-    public kj2(ArrayList arrayList) {
-        this.a = arrayList;
-    }
-
-    public kj2(jj2 jj2Var) {
-        ArrayList arrayList = new ArrayList(1);
-        this.a = arrayList;
-        arrayList.add(jj2Var);
+    public kj2(defpackage.jj2 r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kj2.<init>(jj2):void");
     }
 }

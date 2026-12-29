@@ -1,51 +1,31 @@
 package defpackage;
-public final class uh9 extends nv5 {
-    public static final uh9 n;
-    public final transient jz7 e;
-    public final transient int f;
-    public transient mv5 h;
 
-    static {
-        ?? obj = new Object();
-        obj.d(3);
-        n = new uh9(obj);
-    }
+import android.util.SparseArray;
+public final class uh9 {
+    public final SparseArray a = new SparseArray();
+    public int b = 0;
 
-    public uh9(jz7 jz7Var) {
-        this.e = jz7Var;
-        long j = 0;
+    public final void a() {
         int i = 0;
         while (true) {
-            int i2 = jz7Var.c;
-            if (i < i2) {
-                evh.j(i, i2);
-                j += jz7Var.b[i];
+            SparseArray sparseArray = this.a;
+            if (i < sparseArray.size()) {
+                ((th9) sparseArray.valueAt(i)).a.clear();
                 i++;
             } else {
-                this.f = eph.e(j);
                 return;
             }
         }
     }
 
-    @Override
-    public final boolean m() {
-        throw null;
-    }
-
-    @Override
-    public final pv5 o() {
-        mv5 mv5Var = this.h;
-        if (mv5Var == null) {
-            mv5 mv5Var2 = new mv5(this, (byte) 1);
-            this.h = mv5Var2;
-            return mv5Var2;
+    public final th9 b(int i) {
+        SparseArray sparseArray = this.a;
+        th9 th9Var = (th9) sparseArray.get(i);
+        if (th9Var == null) {
+            th9 th9Var2 = new th9();
+            sparseArray.put(i, th9Var2);
+            return th9Var2;
         }
-        return mv5Var;
-    }
-
-    @Override
-    public final int size() {
-        return this.f;
+        return th9Var;
     }
 }

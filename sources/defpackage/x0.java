@@ -1,7 +1,5 @@
 package defpackage;
-
-import android.view.View;
-public final class x0 implements d8f {
+public final class x0 implements ubf {
     public final byte a;
     public final Object b;
     public final Object c;
@@ -13,28 +11,21 @@ public final class x0 implements d8f {
     }
 
     private final void b(Object obj) {
-        od2 od2Var = (od2) this.b;
-        yv1 yv1Var = ((kv1) this.c).a;
-        if (((Boolean) obj).booleanValue()) {
-            for (int i = 0; i < yv1Var.E0.getChildCount(); i++) {
-                View childAt = yv1Var.E0.getChildAt(i);
-                if (childAt instanceof od2) {
-                    od2 od2Var2 = (od2) childAt;
-                    if (od2Var2.getMessageObject() != null && od2Var2.getMessageObject().B4()) {
-                        od2Var2.b4();
-                    }
-                }
-            }
+        kv1 kv1Var = (kv1) this.c;
+        x0 x0Var = (x0) this.b;
+        boolean booleanValue = ((Boolean) obj).booleanValue();
+        yv1 yv1Var = kv1Var.a;
+        if (!booleanValue) {
+            v41.b0(yv1Var).I(2131624012, fj6.M0(2131754296, null), fj6.M0(2131754297, null)).j();
             return;
         }
-        if (od2Var.getMessageObject() != null) {
-            od2Var.getMessageObject().u2 = Boolean.FALSE;
-        }
-        od2Var.b4();
+        yv1Var.getMessagesController().X4(true);
+        v41.b0(yv1Var).P(2131623982, nm.I2(nm.S2(fj6.M0(2131745097, null), -1, 2, new vu1(kv1Var, (byte) 9), null), true)).k(true);
+        x0Var.a(Boolean.TRUE);
     }
 
     @Override
-    public final void a(java.lang.Object r30) {
+    public final void a(java.lang.Object r28) {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.x0.a(java.lang.Object):void");
     }
 }

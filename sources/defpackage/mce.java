@@ -5,27 +5,27 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class mce extends TLMethod {
-    public long session_id;
+    public int flags;
+    public String token;
+    public long x;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (1478780131 != i) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
-        }
-        return (qsc) TLObject.TLdeserialize("tonConnectNextEventId", tLObject, inputSerializedData, i, z);
+        return ytc.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "wallet.tonConnectNextEventId";
+        return "stats.loadAsyncGraph";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2002612804);
-        outputSerializedData.writeInt64(this.session_id);
+        outputSerializedData.writeInt32(1646092192);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeString(this.token);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt64(this.x);
+        }
     }
 }

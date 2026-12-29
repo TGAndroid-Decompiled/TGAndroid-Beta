@@ -1,18 +1,12 @@
 package defpackage;
-
-import java.util.ArrayList;
 public abstract class doh {
-    public static final Object a(Object obj, Object obj2) {
-        if (obj == null) {
-            return obj2;
+    public static void a(db4 db4Var, gj9 gj9Var, String str, String str2) {
+        db4Var.a.d(gj9Var);
+        if (str != null) {
+            db4Var.g = str;
         }
-        if (obj instanceof ArrayList) {
-            ((ArrayList) obj).add(obj2);
-            return obj;
+        if (str2 != null) {
+            db4Var.n = str2;
         }
-        ArrayList arrayList = new ArrayList(4);
-        arrayList.add(obj);
-        arrayList.add(obj2);
-        return arrayList;
     }
 }

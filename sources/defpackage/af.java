@@ -79,7 +79,7 @@ public class af extends pq implements DialogInterface {
                 frameLayout.setPadding(0, 0, 0, 0);
             }
             if (beVar.e != null) {
-                ((LinearLayout.LayoutParams) ((nb6) viewGroup.getLayoutParams())).weight = 0.0f;
+                ((LinearLayout.LayoutParams) ((rb6) viewGroup.getLayoutParams())).weight = 0.0f;
             }
         } else {
             viewGroup.setVisibility(8);
@@ -239,8 +239,8 @@ public class af extends pq implements DialogInterface {
                 }
                 View findViewById10 = window.findViewById(2131296632);
                 View findViewById11 = window.findViewById(2131296631);
-                WeakHashMap weakHashMap = fef.a;
-                ydf.b(view3, i | i4, 3);
+                WeakHashMap weakHashMap = cif.a;
+                vhf.b(view3, i | i4, 3);
                 if (findViewById10 != null) {
                     b2.removeView(findViewById10);
                 }

@@ -1,17 +1,17 @@
 package defpackage;
-public enum m3h implements cqh {
-    CLASSIFICATION_UNKNOWN(0),
-    CLASSIFICATION_NONE(1),
-    CLASSIFICATION_ALL(2);
-    
-    public final byte a;
+public final class m3h implements s08 {
+    public static final m3h a = new Object();
 
-    m3h(int i) {
-        this.a = i;
+    static {
+        zkg.l(mob.q(leg.class, new edg(1)));
     }
 
     @Override
-    public final String toString() {
-        return "<" + m3h.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

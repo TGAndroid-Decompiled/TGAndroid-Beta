@@ -1,28 +1,30 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 public final class q9e extends TLMethod {
-    public TLRPC.TL_inputStickerSetItem sticker;
-    public x7c stickerset;
+    public ArrayList<Integer> order;
+    public g8c peer;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.messages_StickerSet.TLdeserialize(inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override
     public final String getName() {
-        return "stickers.addStickerToSet";
+        return "payments.reorderStarGiftCollections";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2041315650);
-        this.stickerset.serializeToStream(outputSerializedData);
-        this.sticker.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-1020594996);
+        this.peer.serializeToStream(outputSerializedData);
+        Vector.serializeInt(outputSerializedData, this.order);
     }
 }

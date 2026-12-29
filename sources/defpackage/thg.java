@@ -1,61 +1,284 @@
 package defpackage;
 
-import android.os.Parcel;
-public final class thg {
-    public byte a;
-    public Object b;
+import j$.util.Objects;
+import java.util.Arrays;
+public abstract class thg {
+    public static final byte[] a = {0, 0, 0, 1};
+    public static final float[] b = {1.0f, 1.0f, 1.0909091f, 0.90909094f, 1.4545455f, 1.2121212f, 2.1818182f, 1.8181819f, 2.909091f, 2.4242425f, 1.6363636f, 1.3636364f, 1.939394f, 1.6161616f, 1.3333334f, 1.5f, 2.0f};
+    public static final Object c = new Object();
+    public static int[] d = new int[10];
 
-    public thg(int i, Object obj) {
-        this.a = i;
-        this.b = obj;
+    public static void a(boolean[] zArr) {
+        zArr[0] = false;
+        zArr[1] = false;
+        zArr[2] = false;
     }
 
-    public final String a(i9i i9iVar) {
-        String str;
-        rkg rkgVar = (rkg) this.b;
-        byte b = this.a;
-        try {
-            if (rkgVar.E != null) {
-                icg icgVar = rkgVar.E;
-                String packageName = rkgVar.C.getPackageName();
-                if (b != 2) {
-                    if (b != 3) {
-                        if (b != 4) {
-                            if (b != 5) {
-                                if (b != 6) {
-                                    str = "QUERY_PRODUCT_DETAILS_ASYNC";
-                                } else {
-                                    str = "START_CONNECTION";
-                                }
-                            } else {
-                                str = "IS_FEATURE_SUPPORTED";
-                            }
-                        } else {
-                            str = "CONSUME_ASYNC";
-                        }
-                    } else {
-                        str = "ACKNOWLEDGE_PURCHASE";
-                    }
-                } else {
-                    str = "LAUNCH_BILLING_FLOW";
-                }
-                bkg bkgVar = new bkg(i9iVar);
-                mbg mbgVar = (mbg) icgVar;
-                Parcel X = mbgVar.X();
-                X.writeString(packageName);
-                X.writeString(str);
-                int i = kbg.a;
-                X.writeStrongBinder(bkgVar);
-                mbgVar.b.transact(1, X, null, 1);
-                X.recycle();
-                return "billingOverrideService.getBillingOverride";
-            }
-            throw null;
-        } catch (Exception e) {
-            rkgVar.E(95, 28, wlg.p);
-            djg.i("BillingClientTesting", "An error occurred while retrieving billing override.", e);
-            i9iVar.a(0);
-            return "billingOverrideService.getBillingOverride";
+    public static int b(byte[] bArr, int i, int i2, boolean[] zArr) {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        int i3 = i2 - i;
+        boolean z4 = false;
+        if (i3 >= 0) {
+            z = true;
+        } else {
+            z = false;
         }
+        wyh.q(z);
+        if (i3 == 0) {
+            return i2;
+        }
+        if (zArr[0]) {
+            a(zArr);
+            return i - 3;
+        } else if (i3 > 1 && zArr[1] && bArr[i] == 1) {
+            a(zArr);
+            return i - 2;
+        } else if (i3 > 2 && zArr[2] && bArr[i] == 0 && bArr[i + 1] == 1) {
+            a(zArr);
+            return i - 1;
+        } else {
+            int i4 = i2 - 1;
+            int i5 = i + 2;
+            while (i5 < i4) {
+                byte b2 = bArr[i5];
+                if ((b2 & 254) == 0) {
+                    int i6 = i5 - 2;
+                    if (bArr[i6] == 0 && bArr[i5 - 1] == 0 && b2 == 1) {
+                        a(zArr);
+                        return i6;
+                    }
+                    i5 -= 2;
+                }
+                i5 += 3;
+            }
+            if (i3 <= 2 ? !(i3 != 2 ? !zArr[1] || bArr[i4] != 1 : !zArr[2] || bArr[i2 - 2] != 0 || bArr[i4] != 1) : !(bArr[i2 - 3] != 0 || bArr[i2 - 2] != 0 || bArr[i4] != 1)) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            zArr[0] = z2;
+            if (i3 <= 1 ? !(!zArr[2] || bArr[i4] != 0) : !(bArr[i2 - 2] != 0 || bArr[i4] != 0)) {
+                z3 = true;
+            } else {
+                z3 = false;
+            }
+            zArr[1] = z3;
+            if (bArr[i4] == 0) {
+                z4 = true;
+            }
+            zArr[2] = z4;
+            return i2;
+        }
+    }
+
+    public static String c(et4 et4Var) {
+        String str = et4Var.t;
+        String str2 = et4Var.l;
+        if (Objects.equals(str, "video/dolby-vision") && str2 != null) {
+            if (!str2.startsWith("dva1") && !str2.startsWith("dvav")) {
+                if (str2.startsWith("dvh1") || str2.startsWith("dvhe")) {
+                    return "video/hevc";
+                }
+            } else {
+                return "video/avc";
+            }
+        }
+        return et4Var.t;
+    }
+
+    public static boolean d(byte[] bArr, int i, et4 et4Var) {
+        int i2;
+        if (Objects.equals(et4Var.t, "video/avc")) {
+            byte b2 = bArr[4];
+            if (((b2 & 96) >> 5) == 0 && ((i2 = b2 & 31) == 1 || i2 == 9 || i2 == 14)) {
+                return false;
+            }
+        } else if (Objects.equals(et4Var.t, "video/hevc")) {
+            qe0 f = f(new ny4(bArr, 4, i + 4));
+            int i3 = f.a;
+            if (i3 != 35) {
+                if (i3 <= 14 && i3 % 2 == 0 && f.c == et4Var.M - 1) {
+                    return false;
+                }
+            } else {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public static int e(et4 et4Var) {
+        String c2 = c(et4Var);
+        if (Objects.equals(c2, "video/avc")) {
+            return 1;
+        }
+        if (!Objects.equals(c2, "video/hevc") && !Objects.equals(c2, "video/vvc")) {
+            return 0;
+        }
+        return 2;
+    }
+
+    public static qe0 f(ny4 ny4Var) {
+        ny4Var.m();
+        return new qe0(ny4Var.h(6), ny4Var.h(6), ny4Var.h(3) - 1);
+    }
+
+    public static defpackage.bs7 g(defpackage.ny4 r19, boolean r20, int r21, defpackage.bs7 r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.thg.g(ny4, boolean, int, bs7):bs7");
+    }
+
+    public static i50 h(int i, int i2, byte[] bArr) {
+        int i3;
+        int max;
+        int max2;
+        int i4 = i + 2;
+        while (true) {
+            i2--;
+            if (bArr[i2] == 0) {
+                if (i2 <= i4) {
+                    return null;
+                }
+            } else if (i2 > i4) {
+                ny4 ny4Var = new ny4(bArr, i4, i2 + 1);
+                while (ny4Var.d(16)) {
+                    int h = ny4Var.h(8);
+                    int i5 = 0;
+                    while (h == 255) {
+                        i5 += 255;
+                        h = ny4Var.h(8);
+                    }
+                    int i6 = i5 + h;
+                    int h2 = ny4Var.h(8);
+                    int i7 = 0;
+                    while (h2 == 255) {
+                        i7 += 255;
+                        h2 = ny4Var.h(8);
+                    }
+                    int i8 = i7 + h2;
+                    if (i8 != 0 && ny4Var.d(i8)) {
+                        if (i6 == 176) {
+                            int i9 = ny4Var.i();
+                            boolean g = ny4Var.g();
+                            if (g) {
+                                i3 = ny4Var.i();
+                            } else {
+                                i3 = 0;
+                            }
+                            int i10 = ny4Var.i();
+                            int i11 = -1;
+                            for (int i12 = 0; i12 <= i10; i12++) {
+                                i11 = ny4Var.i();
+                                ny4Var.i();
+                                int h3 = ny4Var.h(6);
+                                if (h3 != 63) {
+                                    if (h3 == 0) {
+                                        max = Math.max(0, i9 - 30);
+                                    } else {
+                                        max = Math.max(0, (h3 + i9) - 31);
+                                    }
+                                    ny4Var.h(max);
+                                    if (g) {
+                                        int h4 = ny4Var.h(6);
+                                        if (h4 != 63) {
+                                            if (h4 == 0) {
+                                                max2 = Math.max(0, i3 - 30);
+                                            } else {
+                                                max2 = Math.max(0, (h4 + i3) - 31);
+                                            }
+                                            ny4Var.h(max2);
+                                        } else {
+                                            return null;
+                                        }
+                                    }
+                                    if (ny4Var.g()) {
+                                        ny4Var.n(10);
+                                    }
+                                } else {
+                                    return null;
+                                }
+                            }
+                            return new i50(i11);
+                        }
+                        ny4Var.n(i8 << 3);
+                    } else {
+                        return null;
+                    }
+                }
+                return null;
+            } else {
+                return null;
+            }
+        }
+    }
+
+    public static defpackage.es7 i(byte[] r34, int r35, int r36, defpackage.zzf r37) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.thg.i(byte[], int, int, zzf):es7");
+    }
+
+    public static defpackage.zzf j(int r40, int r41, byte[] r42) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.thg.j(int, int, byte[]):zzf");
+    }
+
+    public static defpackage.hs7 k(int r30, int r31, byte[] r32) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.thg.k(int, int, byte[]):hs7");
+    }
+
+    public static void l(ny4 ny4Var) {
+        int i = ny4Var.i() + 1;
+        ny4Var.n(8);
+        for (int i2 = 0; i2 < i; i2++) {
+            ny4Var.i();
+            ny4Var.i();
+            ny4Var.m();
+        }
+        ny4Var.n(20);
+    }
+
+    public static int m(int i, byte[] bArr) {
+        int i2;
+        synchronized (c) {
+            int i3 = 0;
+            int i4 = 0;
+            while (i3 < i) {
+                while (true) {
+                    if (i3 < i - 2) {
+                        if (bArr[i3] == 0 && bArr[i3 + 1] == 0 && bArr[i3 + 2] == 3) {
+                            break;
+                        }
+                        i3++;
+                    } else {
+                        i3 = i;
+                        break;
+                    }
+                }
+                if (i3 < i) {
+                    int[] iArr = d;
+                    if (iArr.length <= i4) {
+                        iArr = Arrays.copyOf(iArr, iArr.length << 1);
+                        d = iArr;
+                    }
+                    iArr[i4] = i3;
+                    i3 += 3;
+                    i4++;
+                }
+            }
+            i2 = i - i4;
+            int i5 = 0;
+            int i6 = 0;
+            for (int i7 = 0; i7 < i4; i7++) {
+                int i8 = d[i7] - i6;
+                System.arraycopy(bArr, i6, bArr, i5, i8);
+                int i9 = i5 + i8;
+                int i10 = i9 + 1;
+                bArr[i9] = 0;
+                i5 = i9 + 2;
+                bArr[i10] = 0;
+                i6 += i8 + 3;
+            }
+            System.arraycopy(bArr, i6, bArr, i5, i2 - i5);
+        }
+        return i2;
     }
 }

@@ -2,30 +2,28 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class mxc extends zsc {
-    public int max_id;
-    public cic peer;
+import org.telegram.tgnet.TLRPC;
+public final class mxc extends rvc {
+    public TLRPC.Message message;
     public int pts;
     public int pts_count;
 
     @Override
     public final String getName() {
-        return "updateReadHistoryOutbox";
+        return "updateEditChannelMessage";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.peer = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.max_id = inputSerializedData.readInt32(z);
+        this.message = TLRPC.Message.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         this.pts = inputSerializedData.readInt32(z);
         this.pts_count = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(791617983);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.max_id);
+        outputSerializedData.writeInt32(457133559);
+        this.message.serializeToStream(outputSerializedData);
         outputSerializedData.writeInt32(this.pts);
         outputSerializedData.writeInt32(this.pts_count);
     }

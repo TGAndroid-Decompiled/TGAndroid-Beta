@@ -2,30 +2,30 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class q6e extends TLMethod {
-    public String slug;
+    private int flags;
+    public u5c peer;
+    public boolean pinned;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (1362093126 != i) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
-        }
-        return (kgd) TLObject.TLdeserialize("payments.uniqueStarGiftValueInfo", tLObject, inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override
     public final String getName() {
-        return "payments.getUniqueStarGiftValueInfo";
+        return "messages.toggleDialogPin";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1130737515);
-        outputSerializedData.writeString(this.slug);
+        outputSerializedData.writeInt32(-1489903017);
+        int flag = TLObject.setFlag(this.flags, 1, this.pinned);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
     }
 }

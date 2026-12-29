@@ -2,43 +2,51 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class tmd extends TLMethod {
     private int flags;
-    public p5c parent_peer;
-    public boolean refund_charged;
-    public boolean require_payment;
-    public b9c user_id;
+    public String phone_code;
+    public String phone_code_hash;
+    public hac sim;
+    public jac status;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+        return y1d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "account.toggleNoPaidMessagesException";
+        return "account.confirmSimBind";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-30483850);
-        boolean z = true;
-        int flag = TLObject.setFlag(this.flags, 1, this.refund_charged);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 4, this.require_payment);
-        this.flags = flag2;
-        if (this.parent_peer == null) {
+        boolean z;
+        outputSerializedData.writeInt32(1515530308);
+        int i = this.flags;
+        boolean z2 = false;
+        if (this.sim != null) {
+            z = true;
+        } else {
             z = false;
         }
-        int flag3 = TLObject.setFlag(flag2, 2, z);
-        this.flags = flag3;
-        outputSerializedData.writeInt32(flag3);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.parent_peer.serializeToStream(outputSerializedData);
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        if (this.status != null) {
+            z2 = true;
         }
-        this.user_id.serializeToStream(outputSerializedData);
+        int flag2 = TLObject.setFlag(flag, 2, z2);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeString(this.phone_code_hash);
+        outputSerializedData.writeString(this.phone_code);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.sim.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.status.serializeToStream(outputSerializedData);
+        }
     }
 }

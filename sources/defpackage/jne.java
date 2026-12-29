@@ -1,44 +1,32 @@
 package defpackage;
-public interface jne {
-    void F(float f);
+public final class jne implements ubf {
+    public final byte a;
+    public final ooe b;
 
-    void H(boolean z);
+    public jne(ooe ooeVar, byte b) {
+        this.a = b;
+        this.b = ooeVar;
+    }
 
-    void K(float f, int i);
-
-    void O(float f);
-
-    void T(long j);
-
-    void X(boolean z);
-
-    void Y(float f, int i);
-
-    void Z(float f);
-
-    void c0(float f);
-
-    void d(int i);
-
-    void d0(float f, int i);
-
-    void f0(float f);
-
-    void g(float f);
-
-    void h0();
-
-    void k0(float f);
-
-    void m0(int i, long j);
-
-    void n(float f);
-
-    void r(long j, boolean z);
-
-    void s0(long j);
-
-    void u();
-
-    void z(boolean z, float f);
+    @Override
+    public final void a(Object obj) {
+        byte b = this.a;
+        ooe ooeVar = this.b;
+        switch (b) {
+            case 0:
+                ooeVar.s1 = ((Float) obj).floatValue();
+                ooeVar.C0.invalidate();
+                ooeVar.f1();
+                return;
+            case 1:
+                ooeVar.a2 = (ujd) obj;
+                ooeVar.Z1 = true;
+                ooeVar.v1(true);
+                ooeVar.Y1 = false;
+                return;
+            default:
+                ooeVar.g1((ki1) obj);
+                return;
+        }
+    }
 }

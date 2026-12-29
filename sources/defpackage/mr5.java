@@ -1,6 +1,11 @@
 package defpackage;
 
-import android.os.IInterface;
-public interface mr5 extends IInterface {
-    public static final String g = "android$support$v4$app$INotificationSideChannel".replace('$', '.');
+import android.os.IBinder;
+public final class mr5 implements or5 {
+    public IBinder a;
+
+    @Override
+    public final IBinder asBinder() {
+        return this.a;
+    }
 }

@@ -1,25 +1,21 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
-public final class wec extends ibc {
-    public ArrayList<nsc> list;
-
+public class wec extends aec {
     @Override
     public final String getName() {
-        return "messageActionTodoAppendTasks";
+        return "messageActionChatMigrateTo";
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.list = Vector.deserialize(inputSerializedData, new dpb((byte) 19), z);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.channel_id = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-940721021);
-        Vector.serialize(outputSerializedData, this.list);
+        outputSerializedData.writeInt32(-519864430);
+        outputSerializedData.writeInt64(this.channel_id);
     }
 }

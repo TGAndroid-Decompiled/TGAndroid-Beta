@@ -1,47 +1,37 @@
 package defpackage;
-public final class no7 implements hm7 {
-    public final int a;
 
-    public no7(int i) {
-        boolean z;
-        if (i != 0 && i != 90 && i != 180 && i != 270) {
-            z = false;
-        } else {
-            z = true;
-        }
-        evh.e("Unsupported orientation", z);
-        this.a = i;
+import android.util.Log;
+import java.util.concurrent.CancellationException;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.FutureTask;
+import java.util.concurrent.atomic.AtomicBoolean;
+public final class no7 extends FutureTask {
+    public final zy a;
+
+    public no7(zy zyVar, mo7 mo7Var) {
+        super(mo7Var);
+        this.a = zyVar;
     }
 
     @Override
-    public final dt4 a() {
-        return null;
-    }
-
-    @Override
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void done() {
+        zy zyVar = this.a;
+        AtomicBoolean atomicBoolean = zyVar.d;
+        try {
+            Object obj = get();
+            if (!atomicBoolean.get()) {
+                zyVar.b(obj);
+            }
+        } catch (InterruptedException e) {
+            Log.w("AsyncTask", e);
+        } catch (CancellationException unused) {
+            if (!atomicBoolean.get()) {
+                zyVar.b(null);
+            }
+        } catch (ExecutionException e2) {
+            cze.g("An error occurred while executing doInBackground()", e2.getCause());
+        } catch (Throwable th) {
+            cze.g("An error occurred while executing doInBackground()", th);
         }
-        if ((obj instanceof no7) && this.a == ((no7) obj).a) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return 527 + this.a;
-    }
-
-    public final String toString() {
-        return "Orientation= " + this.a;
-    }
-
-    @Override
-    public final void b(tz6 tz6Var) {
     }
 }

@@ -2,29 +2,41 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 public final class g7e extends TLMethod {
     private int flags;
-    public boolean keep_original_details;
-    public f7c stargift;
+    public TLRPC.Reaction reaction;
+    public String title;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override
     public final String getName() {
-        return "payments.upgradeStarGift";
+        return "messages.updateSavedReactionTag";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1361648395);
-        int flag = TLObject.setFlag(this.flags, 1, this.keep_original_details);
+        boolean z;
+        outputSerializedData.writeInt32(1613331948);
+        int i = this.flags;
+        if (this.title != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
         this.flags = flag;
         outputSerializedData.writeInt32(flag);
-        this.stargift.serializeToStream(outputSerializedData);
+        this.reaction.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.title);
+        }
     }
 }

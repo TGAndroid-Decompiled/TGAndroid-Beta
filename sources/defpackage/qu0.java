@@ -9,7 +9,7 @@ import org.telegram.ui.ActionBar.e;
 public final class qu0 extends FrameLayout {
     public final int a;
     public final ArrayList b;
-    public final t4f c;
+    public final l8f c;
     public String d;
     public boolean e;
     public boolean f;
@@ -20,8 +20,8 @@ public final class qu0 extends FrameLayout {
     public qu0(ru0 ru0Var, Context context, int i) {
         super(context);
         int i2;
-        wie wieVar;
-        c65 c65Var;
+        ule uleVar;
+        d65 d65Var;
         this.r = ru0Var;
         this.b = new ArrayList();
         this.d = "";
@@ -33,18 +33,18 @@ public final class qu0 extends FrameLayout {
         int classGuid = ru0Var.getClassGuid();
         d dVar = new d(this, (byte) 18);
         ag0 ag0Var = new ag0(this, (byte) 15);
-        wieVar = ((e) ru0Var).resourceProvider;
-        t4f t4fVar = new t4f(context, i2, classGuid, true, dVar, ag0Var, null, wieVar);
-        this.c = t4fVar;
-        t4fVar.A1(nm.M(12.0f), nm.M(16.0f), false);
-        t4fVar.j3.r = false;
-        t4fVar.setCaptureSectionsDecoratorAllowed(true);
-        t4fVar.setClipToPadding(false);
-        t4fVar.setOverScrollMode(0);
-        addView(t4fVar, nqh.c(-1.0f, -1));
-        c65Var = ((e) ru0Var).glassEngine;
-        c65Var.b(t4fVar);
-        t4fVar.l(new x(this, (byte) 9));
+        uleVar = ((e) ru0Var).resourceProvider;
+        l8f l8fVar = new l8f(context, i2, classGuid, true, dVar, ag0Var, null, uleVar);
+        this.c = l8fVar;
+        l8fVar.A1(nm.M(12.0f), nm.M(16.0f), false);
+        l8fVar.j3.r = false;
+        l8fVar.setCaptureSectionsDecoratorAllowed(true);
+        l8fVar.setClipToPadding(false);
+        l8fVar.setOverScrollMode(0);
+        addView(l8fVar, euh.c(-1.0f, -1));
+        d65Var = ((e) ru0Var).glassEngine;
+        d65Var.b(l8fVar);
+        l8fVar.l(new x(this, (byte) 9));
     }
 
     public final void a() {
@@ -70,7 +70,7 @@ public final class qu0 extends FrameLayout {
             }
             tLMethod.outbound = z2;
             i = ((e) ru0Var).currentAccount;
-            tLMethod.peer = gj7.w1(i).n1(ru0Var.b);
+            tLMethod.peer = mk7.w1(i).n1(ru0Var.b);
             String str = this.d;
             tLMethod.offset = str;
             tLMethod.limit = 20;

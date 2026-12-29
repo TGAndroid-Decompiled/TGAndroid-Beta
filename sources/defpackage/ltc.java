@@ -1,23 +1,21 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-public final class ltc extends zsc {
-    public long channel_id;
-
-    @Override
-    public final String getName() {
-        return "updateChannel";
-    }
-
+import org.telegram.tgnet.TLObject;
+public final class ltc extends ktc {
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.channel_id = inputSerializedData.readInt64(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1666927625);
-        outputSerializedData.writeInt64(this.channel_id);
+        int readInt32 = inputSerializedData.readInt32(z) & (-241);
+        this.flags = readInt32;
+        this.canceled = TLObject.hasFlag(readInt32, 1);
+        this.can_refulfill = TLObject.hasFlag(this.flags, 2);
+        this.missing_balance = TLObject.hasFlag(this.flags, 4);
+        this.id = inputSerializedData.readString(z);
+        this.peer = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.until_date = inputSerializedData.readInt32(z);
+        this.pricing = jtc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.chat_invite_hash = inputSerializedData.readString(z);
+        }
     }
 }

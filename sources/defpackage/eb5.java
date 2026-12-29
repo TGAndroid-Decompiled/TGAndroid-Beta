@@ -1,13 +1,10 @@
 package defpackage;
 
-import android.app.Person;
-import android.media.session.MediaSessionManager;
-public abstract class eb5 {
-    public static Person.Builder a() {
-        return new Person.Builder();
-    }
-
-    public static void b(int i, int i2, String str) {
-        new MediaSessionManager.RemoteUserInfo(str, i, i2);
-    }
+import java.util.LinkedHashMap;
+public final class eb5 {
+    public int a;
+    public boolean b;
+    public boolean c;
+    public long d;
+    public Object e = new LinkedHashMap();
 }

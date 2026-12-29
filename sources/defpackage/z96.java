@@ -1,6 +1,6 @@
 package defpackage;
-
-import java.util.concurrent.atomic.AtomicBoolean;
 public abstract class z96 {
-    public static final AtomicBoolean a = new AtomicBoolean(false);
+    public abstract void a(ga6 ga6Var);
+
+    public abstract void b(ga6 ga6Var);
 }

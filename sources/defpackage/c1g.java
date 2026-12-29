@@ -1,12 +1,15 @@
 package defpackage;
-public final class c1g {
+public final class c1g implements Comparable {
     public final int a;
-    public final byte[] b;
-    public final boolean c;
+    public final y0g b;
 
-    public c1g(int i, boolean z, byte[] bArr) {
+    public c1g(int i, y0g y0gVar) {
         this.a = i;
-        this.b = bArr;
-        this.c = z;
+        this.b = y0gVar;
+    }
+
+    @Override
+    public final int compareTo(Object obj) {
+        return Integer.compare(this.a, ((c1g) obj).a);
     }
 }

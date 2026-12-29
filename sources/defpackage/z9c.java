@@ -1,25 +1,23 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
-public final class z9c extends y9c {
-    public ArrayList<y9c> value;
+public final class z9c extends w9c {
+    public int msg_id;
 
     @Override
     public final String getName() {
-        return "jsonArray";
+        return "inputSavedStarGiftUser";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.value = Vector.deserialize(inputSerializedData, new dpb((byte) 14), z);
+        this.msg_id = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-146520221);
-        Vector.serialize(outputSerializedData, this.value);
+        outputSerializedData.writeInt32(1764202389);
+        outputSerializedData.writeInt32(this.msg_id);
     }
 }

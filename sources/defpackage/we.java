@@ -5,18 +5,18 @@ import android.graphics.ColorFilter;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import java.util.HashSet;
-public final class we extends Drawable implements tie {
-    public final sa9 a;
+public final class we extends Drawable implements rle {
+    public final lc9 a;
     public final GradientDrawable b;
     public final int c;
     public final int d;
-    public final wie e;
+    public final ule e;
 
-    public we(sa9 sa9Var, int i, int i2, int i3, wie wieVar) {
-        this.a = sa9Var;
+    public we(lc9 lc9Var, int i, int i2, int i3, ule uleVar) {
+        this.a = lc9Var;
         this.c = i2;
         this.d = i3;
-        this.e = wieVar;
+        this.e = uleVar;
         GradientDrawable gradientDrawable = new GradientDrawable();
         this.b = gradientDrawable;
         gradientDrawable.setColor(i);
@@ -25,11 +25,11 @@ public final class we extends Drawable implements tie {
 
     @Override
     public final void draw(Canvas canvas) {
-        sa9 sa9Var = this.a;
-        int width = sa9Var.getWidth();
+        lc9 lc9Var = this.a;
+        int width = lc9Var.getWidth();
         int i = this.c;
         GradientDrawable gradientDrawable = this.b;
-        gradientDrawable.setBounds((int) ((width - i) / 2.0f), (int) ((sa9Var.getHeight() - i) / 2.0f), (int) ((sa9Var.getWidth() + i) / 2.0f), (int) ((sa9Var.getHeight() + i) / 2.0f));
+        gradientDrawable.setBounds((int) ((width - i) / 2.0f), (int) ((lc9Var.getHeight() - i) / 2.0f), (int) ((lc9Var.getWidth() + i) / 2.0f), (int) ((lc9Var.getHeight() + i) / 2.0f));
         gradientDrawable.draw(canvas);
     }
 
@@ -52,7 +52,7 @@ public final class we extends Drawable implements tie {
     public final void updateColors() {
         int i = this.d;
         if (i >= 0) {
-            this.b.setColor(aje.u0(i, this.e));
+            this.b.setColor(yle.u0(i, this.e));
             invalidateSelf();
         }
     }

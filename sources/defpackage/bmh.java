@@ -1,40 +1,17 @@
 package defpackage;
+public final class bmh implements s08 {
+    public static final bmh a = new Object();
 
-import java.util.concurrent.Future;
-public abstract class bmh {
-    public static Object a(Future future) {
-        Object obj;
-        evh.s(future.isDone(), "Future was expected to be done: %s", future);
-        boolean z = false;
-        while (true) {
-            try {
-                obj = future.get();
-                break;
-            } catch (InterruptedException unused) {
-                z = true;
-            } catch (Throwable th) {
-                if (z) {
-                    Thread.currentThread().interrupt();
-                }
-                throw th;
-            }
-        }
-        if (z) {
-            Thread.currentThread().interrupt();
-        }
-        return obj;
+    static {
+        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)), 3)), 4)));
     }
 
-    public static ru5 b(Exception exc) {
-        ?? obj = new Object();
-        obj.m(exc);
-        return obj;
-    }
-
-    public static su5 c(Object obj) {
+    @Override
+    public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            return su5.b;
+            t08 t08Var = (t08) obj2;
+            throw null;
         }
-        return new su5(obj);
+        throw new ClassCastException();
     }
 }

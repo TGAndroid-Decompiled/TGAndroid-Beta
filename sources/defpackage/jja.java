@@ -1,195 +1,93 @@
 package defpackage;
+public final class jja implements d05 {
+    public static final jja a;
+    private static final oia descriptor;
 
-import java.util.AbstractCollection;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.List;
-import java.util.RandomAccess;
-import java.util.Set;
-public class jja extends AbstractCollection implements Set {
-    public final Set a;
-    public final cs8 b;
-
-    public jja(Set set, cs8 cs8Var) {
-        this.a = set;
-        this.b = cs8Var;
+    static {
+        ?? obj = new Object();
+        a = obj;
+        yq8 yq8Var = new yq8("com.google.firebase.sessions.settings.SessionConfigs", obj, 5);
+        yq8Var.j("sessionsEnabled", false);
+        yq8Var.j("sessionSamplingRate", false);
+        yq8Var.j("sessionTimeoutSeconds", false);
+        yq8Var.j("cacheDurationSeconds", false);
+        yq8Var.j("cacheUpdatedTimeSeconds", false);
+        descriptor = yq8Var;
     }
 
     @Override
-    public final boolean add(Object obj) {
-        evh.f(this.b.apply(obj));
-        return this.a.add(obj);
+    public final e46[] a() {
+        e46 a2 = vwg.a(ho0.a);
+        e46 a3 = vwg.a(lt3.a);
+        ky5 ky5Var = ky5.a;
+        return new e46[]{a2, a3, vwg.a(ky5Var), vwg.a(ky5Var), vwg.a(rp6.a)};
     }
 
     @Override
-    public final boolean addAll(Collection collection) {
-        for (Object obj : collection) {
-            evh.f(this.b.apply(obj));
-        }
-        return this.a.addAll(collection);
+    public final void b(d50 d50Var, Object obj) {
+        lja ljaVar = (lja) obj;
+        ljaVar.getClass();
+        oia oiaVar = descriptor;
+        d50 a2 = d50Var.a(oiaVar);
+        a2.h(oiaVar, 0, ho0.a, ljaVar.a);
+        a2.h(oiaVar, 1, lt3.a, ljaVar.b);
+        ky5 ky5Var = ky5.a;
+        a2.h(oiaVar, 2, ky5Var, ljaVar.c);
+        a2.h(oiaVar, 3, ky5Var, ljaVar.d);
+        a2.h(oiaVar, 4, rp6.a, ljaVar.e);
+        a2.l(oiaVar);
     }
 
     @Override
-    public final void clear() {
-        Set set = this.a;
-        boolean z = set instanceof RandomAccess;
-        cs8 cs8Var = this.b;
-        if (z && (set instanceof List)) {
-            List list = (List) set;
-            cs8Var.getClass();
-            int i = 0;
-            for (int i2 = 0; i2 < list.size(); i2++) {
-                Object obj = list.get(i2);
-                if (!cs8Var.apply(obj)) {
-                    if (i2 > i) {
-                        try {
-                            list.set(i, obj);
-                        } catch (IllegalArgumentException unused) {
-                            pph.d(list, cs8Var, i, i2);
-                            return;
-                        } catch (UnsupportedOperationException unused2) {
-                            pph.d(list, cs8Var, i, i2);
-                            return;
-                        }
-                    }
-                    i++;
-                }
-            }
-            list.subList(i, list.size()).clear();
-            return;
-        }
-        Iterator it = set.iterator();
-        cs8Var.getClass();
-        while (it.hasNext()) {
-            if (cs8Var.apply(it.next())) {
-                it.remove();
-            }
-        }
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        boolean z;
-        Set set = this.a;
-        set.getClass();
-        try {
-            z = set.contains(obj);
-        } catch (ClassCastException | NullPointerException unused) {
-            z = false;
-        }
-        if (!z) {
-            return false;
-        }
-        return this.b.apply(obj);
-    }
-
-    @Override
-    public final boolean containsAll(Collection collection) {
-        for (Object obj : collection) {
-            if (!contains(obj)) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        return jxh.a(this, obj);
-    }
-
-    @Override
-    public final int hashCode() {
-        return jxh.c(this);
-    }
-
-    @Override
-    public final boolean isEmpty() {
-        return !pph.a(this.a, this.b);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        Iterator it = this.a.iterator();
-        it.getClass();
-        cs8 cs8Var = this.b;
-        cs8Var.getClass();
-        return new o16(it, cs8Var);
-    }
-
-    @Override
-    public final boolean remove(Object obj) {
-        if (contains(obj) && this.a.remove(obj)) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean removeAll(Collection collection) {
-        Iterator it = this.a.iterator();
-        boolean z = false;
-        while (it.hasNext()) {
-            Object next = it.next();
-            if (this.b.apply(next) && collection.contains(next)) {
-                it.remove();
-                z = true;
-            }
-        }
-        return z;
-    }
-
-    @Override
-    public final boolean retainAll(Collection collection) {
-        Iterator it = this.a.iterator();
-        boolean z = false;
-        while (it.hasNext()) {
-            Object next = it.next();
-            if (this.b.apply(next) && !collection.contains(next)) {
-                it.remove();
-                z = true;
-            }
-        }
-        return z;
-    }
-
-    @Override
-    public final int size() {
+    public final Object c(cmi cmiVar) {
+        oia oiaVar = descriptor;
+        cmi a2 = cmiVar.a(oiaVar);
         int i = 0;
-        for (Object obj : this.a) {
-            if (this.b.apply(obj)) {
-                i++;
+        Boolean bool = null;
+        Double d = null;
+        Integer num = null;
+        Integer num2 = null;
+        Long l = null;
+        boolean z = true;
+        while (z) {
+            int c = a2.c(oiaVar);
+            if (c != -1) {
+                if (c != 0) {
+                    if (c != 1) {
+                        if (c != 2) {
+                            if (c != 3) {
+                                if (c == 4) {
+                                    l = (Long) a2.j(oiaVar, 4, rp6.a, l);
+                                    i |= 16;
+                                } else {
+                                    throw new v36(c);
+                                }
+                            } else {
+                                num2 = (Integer) a2.j(oiaVar, 3, ky5.a, num2);
+                                i |= 8;
+                            }
+                        } else {
+                            num = (Integer) a2.j(oiaVar, 2, ky5.a, num);
+                            i |= 4;
+                        }
+                    } else {
+                        d = (Double) a2.j(oiaVar, 1, lt3.a, d);
+                        i |= 2;
+                    }
+                } else {
+                    bool = (Boolean) a2.j(oiaVar, 0, ho0.a, bool);
+                    i |= 1;
+                }
+            } else {
+                z = false;
             }
         }
-        return i;
+        a2.o(oiaVar);
+        return new lja(i, bool, d, num, num2, l);
     }
 
     @Override
-    public final Object[] toArray() {
-        Iterator it = iterator();
-        ArrayList arrayList = new ArrayList();
-        while (true) {
-            o16 o16Var = (o16) it;
-            if (o16Var.hasNext()) {
-                arrayList.add(o16Var.next());
-            } else {
-                return arrayList.toArray();
-            }
-        }
-    }
-
-    @Override
-    public final Object[] toArray(Object[] objArr) {
-        Iterator it = iterator();
-        ArrayList arrayList = new ArrayList();
-        while (true) {
-            o16 o16Var = (o16) it;
-            if (o16Var.hasNext()) {
-                arrayList.add(o16Var.next());
-            } else {
-                return arrayList.toArray(objArr);
-            }
-        }
+    public final oia d() {
+        return descriptor;
     }
 }

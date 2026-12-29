@@ -3,7 +3,7 @@ package defpackage;
 import java.util.Collection;
 import java.util.Iterator;
 import java.util.Map;
-public class f3 extends lja {
+public class f3 extends gla {
     public final Map b;
     public final z2 c;
 

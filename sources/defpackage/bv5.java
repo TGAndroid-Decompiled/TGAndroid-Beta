@@ -1,21 +1,28 @@
 package defpackage;
-public final class bv5 extends wu5 {
+
+import java.io.Serializable;
+public final class bv5 extends n3 implements Serializable {
+    public final Object b;
+    public final Object c;
+
+    public bv5(Object obj, Object obj2) {
+        super((byte) 0, false);
+        this.b = obj;
+        this.c = obj2;
+    }
+
     @Override
-    public final xu5 a(Object obj) {
-        c(obj);
-        return this;
+    public final Object getKey() {
+        return this.b;
     }
 
-    public final void f(Object... objArr) {
-        int length = objArr.length;
-        oth.a(length, objArr);
-        e(length);
-        System.arraycopy(objArr, 0, this.a, this.b, length);
-        this.b += length;
+    @Override
+    public final Object getValue() {
+        return this.c;
     }
 
-    public final oh9 g() {
-        this.c = true;
-        return dv5.o(this.b, this.a);
+    @Override
+    public final Object setValue(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

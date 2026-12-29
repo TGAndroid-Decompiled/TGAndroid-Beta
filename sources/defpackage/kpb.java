@@ -1,24 +1,25 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class kpb extends TLObject {
-    public int days;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public interface kpb {
+    boolean a();
 
-    @Override
-    public final String getName() {
-        return "accountDaysTTL";
-    }
+    void c(TextWatcher textWatcher);
 
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.days = inputSerializedData.readInt32(z);
-    }
+    EditTextBoldCursor getEditField();
 
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1194283041);
-        outputSerializedData.writeInt32(this.days);
-    }
+    float getEditFieldBottomOffset();
+
+    Editable getEditText();
+
+    CharSequence getFieldText();
+
+    e getParentFragment();
+
+    int getVisibility();
+
+    void setFieldText(CharSequence charSequence);
 }

@@ -1,12 +1,12 @@
 package defpackage;
-public abstract class pi0 extends at6 {
+public abstract class pi0 extends hu6 {
     public int[] H;
     public final long w;
     public final long x;
-    public v37 y;
+    public c57 y;
 
-    public pi0(h93 h93Var, n93 n93Var, dt4 dt4Var, int i, Object obj, long j, long j2, long j3, long j4, long j5) {
-        super(h93Var, n93Var, dt4Var, i, obj, j, j2, j5, null);
+    public pi0(i93 i93Var, o93 o93Var, et4 et4Var, int i, Object obj, long j, long j2, long j3, long j4, long j5) {
+        super(i93Var, o93Var, et4Var, i, obj, j, j2, j5, null);
         this.w = j3;
         this.x = j4;
     }

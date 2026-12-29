@@ -1,31 +1,19 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class ksc extends TLObject {
-    public static final int a = 0;
-    public String id;
-    public String name;
-    public int utc_offset;
-
-    @Override
-    public final String getName() {
-        return "timezone";
-    }
-
+public final class ksc extends jsc {
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.id = inputSerializedData.readString(z);
         this.name = inputSerializedData.readString(z);
-        this.utc_offset = inputSerializedData.readInt32(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-7173643);
-        outputSerializedData.writeString(this.id);
-        outputSerializedData.writeString(this.name);
-        outputSerializedData.writeInt32(this.utc_offset);
+        this.backdrop_id = inputSerializedData.readInt32(z);
+        this.center_color = inputSerializedData.readInt32(z);
+        this.edge_color = inputSerializedData.readInt32(z);
+        this.pattern_color = inputSerializedData.readInt32(z);
+        this.text_color = inputSerializedData.readInt32(z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        ?? tLObject = new TLObject();
+        tLObject.permille = readInt32;
+        this.rarity = tLObject;
     }
 }

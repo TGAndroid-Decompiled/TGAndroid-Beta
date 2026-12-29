@@ -10,26 +10,26 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLMethod;
-public final class kc extends fs7 implements uv7 {
+public final class kc extends kt7 implements ax7 {
     public final nc V1;
-    public final px8 W1;
+    public final hz8 W1;
     public final boolean X1;
     public final jc Y1;
-    public final t4f Z1;
-    public final t4f a2;
+    public final l8f Z1;
+    public final l8f a2;
     public final FrameLayout b2;
     public final FrameLayout c2;
     public final FrameLayout d2;
     public final TextView e2;
-    public final px3 f2;
+    public final qx3 f2;
     public final TextView g2;
     public final FrameLayout h2;
-    public final v61 i2;
-    public z4d j2;
+    public final w61 i2;
+    public t7d j2;
     public boolean k2;
 
-    public kc(android.app.Activity r26, int r27, defpackage.px8 r28, defpackage.wie r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kc.<init>(android.app.Activity, int, px8, wie):void");
+    public kc(android.app.Activity r26, int r27, defpackage.hz8 r28, defpackage.ule r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kc.<init>(android.app.Activity, int, hz8, ule):void");
     }
 
     public final void V0() {
@@ -37,10 +37,10 @@ public final class kc extends fs7 implements uv7 {
             String trim = this.f2.getText().toString().trim();
             if (!TextUtils.isEmpty(trim)) {
                 this.k2 = true;
-                String M0 = ki6.M0(2131754281, null);
-                v61 v61Var = this.i2;
-                v61Var.i(M0, true, true);
-                v61Var.setLoading(true);
+                String M0 = fj6.M0(2131754281, null);
+                w61 w61Var = this.i2;
+                w61Var.i(M0, true, true);
+                w61Var.setLoading(true);
                 Z0();
                 String str = this.j2.id;
                 x0 x0Var = new x0(this, str, (byte) 1);
@@ -49,7 +49,7 @@ public final class kc extends fs7 implements uv7 {
                 ?? tLMethod = new TLMethod();
                 tLMethod.provider = str;
                 tLMethod.key = trim;
-                ConnectionsManager.getInstance(ncVar.a).sendRequestTyped(tLMethod, new lc((byte) 0), new jg2(ncVar, x0Var, (byte) 1));
+                ConnectionsManager.getInstance(ncVar.a).sendRequestTyped(tLMethod, new lc((byte) 0), new kg2(ncVar, x0Var, (byte) 1));
             }
         }
     }
@@ -62,21 +62,21 @@ public final class kc extends fs7 implements uv7 {
             ImageView imageView = new ImageView(activity);
             imageView.setImageResource(2131231249);
             imageView.setScaleType(ImageView.ScaleType.CENTER);
-            imageView.setColorFilter(new PorterDuffColorFilter(aje.u0(aje.A6, this.K0), PorterDuff.Mode.SRC_IN));
-            imageView.setBackground(aje.d0(aje.u0(aje.c6, this.K0), 1, -1));
+            imageView.setColorFilter(new PorterDuffColorFilter(yle.u0(yle.A6, this.K0), PorterDuff.Mode.SRC_IN));
+            imageView.setBackground(yle.d0(yle.u0(yle.c6, this.K0), 1, -1));
             imageView.setOnClickListener(gcVar);
-            cxh.a(imageView);
-            if (ki6.a0) {
+            u0i.a(imageView);
+            if (fj6.a0) {
                 i = 5;
             } else {
                 i = 3;
             }
-            frameLayout.addView(imageView, nqh.d(48, 48.0f, i | 16, 6.0f, 0.0f, 6.0f, 0.0f));
+            frameLayout.addView(imageView, euh.d(48, 48.0f, i | 16, 6.0f, 0.0f, 6.0f, 0.0f));
         }
         TextView textView = new TextView(activity);
         textView.setTextSize(1, 20.0f);
         textView.setTypeface(nm.o());
-        textView.setTextColor(aje.u0(aje.A6, this.K0));
+        textView.setTextColor(yle.u0(yle.A6, this.K0));
         textView.setSingleLine();
         textView.setEllipsize(TextUtils.TruncateAt.END);
         textView.setText(str);
@@ -85,19 +85,19 @@ public final class kc extends fs7 implements uv7 {
         } else {
             f = 22.0f;
         }
-        frameLayout.addView(textView, nqh.d(-1, -2.0f, 23, f, 0.0f, 22.0f, 0.0f));
+        frameLayout.addView(textView, euh.d(-1, -2.0f, 23, f, 0.0f, 22.0f, 0.0f));
         frameLayout.setMinimumHeight(nm.M(56.0f));
         return frameLayout;
     }
 
-    public final t4f X0(Activity activity, w7f w7fVar, l0 l0Var) {
-        t4f t4fVar = new t4f(activity, this.a, 0, true, w7fVar, l0Var, null, this.K0);
-        t4fVar.j3.r = false;
-        t4fVar.z1();
-        t4fVar.setNestedScrollingEnabled(false);
-        t4fVar.setOverScrollMode(2);
-        t4fVar.setItemAnimator(null);
-        return t4fVar;
+    public final l8f X0(Activity activity, nbf nbfVar, l0 l0Var) {
+        l8f l8fVar = new l8f(activity, this.a, 0, true, nbfVar, l0Var, null, this.K0);
+        l8fVar.j3.r = false;
+        l8fVar.z1();
+        l8fVar.setNestedScrollingEnabled(false);
+        l8fVar.setOverScrollMode(2);
+        l8fVar.setItemAnimator(null);
+        return l8fVar;
     }
 
     public final void Y0(boolean z) {
@@ -108,7 +108,7 @@ public final class kc extends fs7 implements uv7 {
         } else {
             f = 0.0f;
         }
-        vs8.t(animate, f, 220L);
+        nu8.t(animate, f, 220L);
     }
 
     public final void Z0() {
@@ -123,14 +123,14 @@ public final class kc extends fs7 implements uv7 {
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == yv7.g4) {
+        if (i == ex7.g4) {
             this.Z1.j3.O(false);
         }
     }
 
     @Override
     public final void dismiss() {
-        yv7.f(this.a).n(this, yv7.g4);
+        ex7.f(this.a).n(this, ex7.g4);
         nm.x1(this.f2.d);
         super.dismiss();
     }
@@ -152,6 +152,6 @@ public final class kc extends fs7 implements uv7 {
     @Override
     public final void show() {
         super.show();
-        yv7.f(this.a).b(this, yv7.g4);
+        ex7.f(this.a).b(this, ex7.g4);
     }
 }

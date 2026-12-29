@@ -2,36 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class n1c extends TLObject {
-    public String start_param;
-    public String text;
-
-    public static n1c a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (1008755359 != i) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
-        }
-        return (n1c) TLObject.TLdeserialize("inlineBotSwitchPM", tLObject, inputSerializedData, i, z);
-    }
+public final class n1c extends l1c {
+    public String token;
 
     @Override
     public final String getName() {
-        return "inlineBotSwitchPM";
+        return "emailVerificationGoogle";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.text = inputSerializedData.readString(z);
-        this.start_param = inputSerializedData.readString(z);
+        this.token = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1008755359);
-        outputSerializedData.writeString(this.text);
-        outputSerializedData.writeString(this.start_param);
+        outputSerializedData.writeInt32(-611279166);
+        outputSerializedData.writeString(this.token);
     }
 }

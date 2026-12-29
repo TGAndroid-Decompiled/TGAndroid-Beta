@@ -10,11 +10,11 @@ public final class iw1 extends LinearLayout {
         this.a = new jw1[2];
     }
 
-    public final void a(ts1 ts1Var, LinearLayout.LayoutParams layoutParams) {
+    public final void a(vs1 vs1Var, LinearLayout.LayoutParams layoutParams) {
         int childCount = getChildCount();
         if (childCount < 2) {
-            this.a[childCount] = ts1Var;
-            addView(ts1Var, layoutParams);
+            this.a[childCount] = vs1Var;
+            addView(vs1Var, layoutParams);
         }
     }
 

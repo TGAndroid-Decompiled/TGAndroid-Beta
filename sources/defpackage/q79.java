@@ -1,97 +1,72 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class q79 extends View {
-    public final cn a;
-    public final Drawable b;
-    public float c;
-    public boolean d;
+import android.content.SharedPreferences;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+import org.telegram.tgnet.ConnectionsManager;
+public final class q79 implements ax7 {
+    public static final q79 c;
+    public static final List d;
+    public boolean a;
+    public gz8 b;
 
-    public q79(g89 g89Var, Context context, int i, TLRPC.Document document) {
-        super(context);
-        int i2;
-        if (document != null) {
-            this.a = cn.l(g89Var.a, 5, document);
-            this.b = null;
-            return;
-        }
-        this.a = null;
-        if (i == 0) {
-            i2 = 2131231070;
-        } else {
-            i2 = 2131232140;
-        }
-        Drawable mutate = context.getDrawable(i2).mutate();
-        this.b = mutate;
-        mutate.setColorFilter(new PorterDuffColorFilter(-1711276033, PorterDuff.Mode.SRC_IN));
+    static {
+        ?? obj = new Object();
+        obj.b = new gz8(obj, (byte) 14);
+        c = obj;
+        d = Arrays.asList(5, 10, 15, 30, 60);
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        cn cnVar = this.a;
-        if (cnVar != null) {
-            cnVar.b(this);
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        cn cnVar = this.a;
-        if (cnVar != null) {
-            cnVar.o(this);
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        if (this.d) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        float f2 = this.c;
-        if (f2 != f) {
-            if (Math.abs(f2 - f) >= 0.02f) {
-                float f3 = this.c;
-                f = rh4.z(f, f3, 0.35f, f3);
+    public final void a() {
+        this.a = false;
+        if (apa.W0) {
+            ArrayList arrayList = new ArrayList(apa.v1);
+            Collections.sort(arrayList, new il7((byte) 21));
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                zoa zoaVar = (zoa) obj;
+                if (zoaVar != apa.x1 && !zoaVar.c && zoaVar.d) {
+                    SharedPreferences.Editor edit = mk7.g1().edit();
+                    edit.putBoolean("proxy_enabled", true);
+                    zoaVar.a.i(edit);
+                    edit.apply();
+                    apa.x1 = zoaVar;
+                    ex7.e().k(ex7.J4, new Object[0]);
+                    ex7.e().k(ex7.L4, new Object[0]);
+                    ConnectionsManager.setProxySettings(true, apa.x1.a);
+                    return;
+                }
             }
-            this.c = f;
-            invalidate();
-        }
-        float interpolation = (1.0f - (h63.g.getInterpolation(this.c) * 0.15f)) * nm.M(26.0f);
-        float f4 = interpolation / 2.0f;
-        int width = (int) ((getWidth() / 2.0f) - f4);
-        int height = (int) ((getHeight() / 2.0f) - f4);
-        Drawable drawable = this.a;
-        if (drawable == null) {
-            drawable = this.b;
-        }
-        if (drawable != null) {
-            drawable.setBounds(width, height, (int) (width + interpolation), (int) (height + interpolation));
-            s79.b(canvas, drawable);
         }
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 0) {
-            this.d = true;
-            invalidate();
-        } else if (actionMasked == 1 || actionMasked == 3) {
-            this.d = false;
-            invalidate();
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        gz8 gz8Var = this.b;
+        if (i == ex7.K4) {
+            boolean z = apa.a;
+            if (mk7.g1().getBoolean("proxy_enabled", false) && apa.x1 != null && apa.W0 && apa.v1.size() > 1 && this.a) {
+                a();
+            }
+        } else if (i == ex7.J4) {
+            nm.r(gz8Var);
+        } else if (i == ex7.V1 && i2 == t9f.w0) {
+            boolean z2 = apa.a;
+            if (((mk7.g1().getBoolean("proxy_enabled", false) && apa.x1 != null) || apa.W0) && apa.v1.size() > 1) {
+                if (ConnectionsManager.getInstance(i2).getConnectionState() == 4) {
+                    if (!this.a) {
+                        nm.i3(gz8Var, ((Integer) d.get(apa.X0)).intValue() * 1000);
+                        return;
+                    }
+                    return;
+                }
+                nm.r(gz8Var);
+            }
         }
-        return super.onTouchEvent(motionEvent);
     }
 }

@@ -1,26 +1,56 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class ajb implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final xjb b;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+public final class ajb extends LinearLayout {
+    public final RectF a;
+    public final RectF b;
+    public final RectF c;
+    public final Paint d;
+    public final bjb e;
 
-    public ajb(xjb xjbVar, byte b) {
-        this.a = b;
-        this.b = xjbVar;
+    public ajb(bjb bjbVar, Activity activity) {
+        super(activity);
+        this.e = bjbVar;
+        this.a = new RectF();
+        this.b = new RectF();
+        this.c = new RectF();
+        this.d = new Paint(1);
+    }
+
+    public final void a(RectF rectF, int i) {
+        FrameLayout frameLayout;
+        bjb bjbVar = this.e;
+        if (i <= -1) {
+            frameLayout = bjbVar.b;
+        } else if (i >= 1) {
+            frameLayout = bjbVar.f;
+        } else {
+            frameLayout = bjbVar.d;
+        }
+        rectF.set(frameLayout.getLeft(), frameLayout.getBottom() - nm.M(30.0f), frameLayout.getRight(), frameLayout.getBottom());
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        xjb xjbVar = this.b;
-        switch (b) {
-            case 0:
-                xjbVar.g1.m();
-                return;
-            default:
-                xjbVar.n0();
-                return;
-        }
+    public final void dispatchDraw(Canvas canvas) {
+        bjb bjbVar = this.e;
+        RectF rectF = this.a;
+        a(rectF, (int) Math.floor(bjbVar.r));
+        int ceil = (int) Math.ceil(bjbVar.r);
+        RectF rectF2 = this.b;
+        a(rectF2, ceil);
+        float f = bjbVar.r;
+        float floor = f - ((float) Math.floor(f));
+        RectF rectF3 = this.c;
+        nm.Z1(floor, rectF, rectF2, rectF3);
+        int q1 = yle.q1(0.15f, so2.f(bjbVar.n, -1, -16777216));
+        Paint paint = this.d;
+        paint.setColor(q1);
+        canvas.drawRoundRect(rectF3, rectF3.height() / 2.0f, rectF3.height() / 2.0f, paint);
+        super.dispatchDraw(canvas);
     }
 }

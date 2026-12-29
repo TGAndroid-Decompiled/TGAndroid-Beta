@@ -1,77 +1,58 @@
 package defpackage;
-public final class ff3 {
-    public final String a;
-    public int b;
-    public long c;
-    public final a67 d;
-    public boolean e;
-    public boolean f;
-    public final gf3 g;
+public final class ff3 implements r18 {
+    public final q18 a;
+    public final long b;
+    public final long c;
+    public final umb d;
+    public byte e;
+    public long f;
+    public long h;
+    public long n;
+    public long r;
+    public long s;
+    public long w;
+    public long x;
 
-    public ff3(gf3 gf3Var, String str, int i, a67 a67Var) {
-        long j;
-        this.g = gf3Var;
-        this.a = str;
-        this.b = i;
-        if (a67Var == null) {
-            j = -1;
+    public ff3(umb umbVar, long j, long j2, long j3, long j4, boolean z) {
+        boolean z2;
+        if (j >= 0 && j2 > j) {
+            z2 = true;
         } else {
-            j = a67Var.d;
+            z2 = false;
         }
-        this.c = j;
-        if (a67Var != null && a67Var.c()) {
-            this.d = a67Var;
+        wyh.f(z2);
+        this.d = umbVar;
+        this.b = j;
+        this.c = j2;
+        if (j3 != j2 - j && !z) {
+            this.e = (byte) 0;
+        } else {
+            this.f = j4;
+            this.e = (byte) 4;
         }
+        this.a = new q18();
     }
 
-    public final boolean a(al alVar) {
-        a67 a67Var = alVar.d;
-        cne cneVar = alVar.b;
-        if (a67Var == null) {
-            if (this.b != alVar.c) {
-                return true;
-            }
-            return false;
-        }
-        long j = this.c;
-        if (j != -1) {
-            if (a67Var.d <= j) {
-                a67 a67Var2 = this.d;
-                if (a67Var2 != null) {
-                    int i = a67Var2.b;
-                    int b = cneVar.b(a67Var.a);
-                    int b2 = cneVar.b(a67Var2.a);
-                    if (a67Var.d >= a67Var2.d && b >= b2) {
-                        if (b <= b2) {
-                            if (a67Var.c()) {
-                                int i2 = a67Var.b;
-                                int i3 = a67Var.c;
-                                if (i2 <= i) {
-                                    if (i2 == i && i3 > a67Var2.c) {
-                                        return true;
-                                    }
-                                    return false;
-                                }
-                                return true;
-                            }
-                            int i4 = a67Var.e;
-                            if (i4 == -1 || i4 > i) {
-                                return true;
-                            }
-                            return false;
-                        }
-                        return true;
-                    }
-                    return false;
-                }
-                return false;
-            }
-            return true;
-        }
-        return false;
+    @Override
+    public final void M0(long j) {
+        this.n = lbf.k(j, 0L, this.f - 1);
+        this.e = (byte) 2;
+        this.r = this.b;
+        this.s = this.c;
+        this.w = 0L;
+        this.x = this.f;
     }
 
-    public final boolean b(defpackage.cne r7, defpackage.cne r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ff3.b(cne, cne):boolean");
+    @Override
+    public final b9a U() {
+        if (this.f != 0) {
+            return new ef3(this);
+        }
+        return null;
+    }
+
+    @Override
+    public final long i(defpackage.td3 r31) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ff3.i(td3):long");
     }
 }

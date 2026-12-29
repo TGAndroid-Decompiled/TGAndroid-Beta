@@ -1,39 +1,32 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-public final class oj3 implements d8f {
+import org.telegram.ui.PremiumPreviewFragment;
+public final class oj3 implements Runnable {
     public final byte a;
-    public final int b;
+    public final ak3 b;
 
-    public oj3(int i, byte b) {
+    public oj3(ak3 ak3Var, byte b) {
         this.a = b;
-        this.b = i;
+        this.b = ak3Var;
     }
 
     @Override
-    public final void a(Object obj) {
-        ArrayList<azb> arrayList;
+    public final void run() {
         byte b = this.a;
-        int i = this.b;
+        ak3 ak3Var = this.b;
         switch (b) {
             case 0:
-                yj3 yj3Var = (yj3) ((View) obj);
-                yj3Var.invalidate();
-                yj3Var.H.setTextColor(i);
+                ak3Var.p(true, false);
+                return;
+            case 1:
+                an5 an5Var = ak3Var.N;
+                if (an5Var != null) {
+                    an5Var.f(true);
+                }
+                ak3Var.i0.presentFragment(new PremiumPreviewFragment(0, "stories"));
                 return;
             default:
-                obd obdVar = (obd) obj;
-                if (obdVar != null && (arrayList = obdVar.groups) != null) {
-                    int size = arrayList.size();
-                    int i2 = 0;
-                    while (i2 < size) {
-                        azb azbVar = arrayList.get(i2);
-                        i2++;
-                        cn.g(i).b(azbVar.icon_emoji_id, null);
-                    }
-                    return;
-                }
+                ak3Var.c();
                 return;
         }
     }

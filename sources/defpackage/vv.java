@@ -11,7 +11,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.l;
-public final class vv extends FrameLayout implements bhe {
+public final class vv extends FrameLayout implements xje {
     public final ov a;
     public final sv b;
     public kx c;
@@ -40,7 +40,7 @@ public final class vv extends FrameLayout implements bhe {
         sv svVar = new sv(this);
         this.b = svVar;
         ovVar.setAdapter(svVar);
-        addView(ovVar, nqh.c(-2.0f, -1));
+        addView(ovVar, euh.c(-2.0f, -1));
         setWillNotDraw(false);
     }
 
@@ -110,7 +110,7 @@ public final class vv extends FrameLayout implements bhe {
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(ki6.M0(2131754891, null));
+        StringBuilder sb = new StringBuilder(fj6.M0(2131754891, null));
         if (this.c != null) {
             sb.append(", ");
             sb.append(this.c.d.getText());
@@ -146,7 +146,7 @@ public final class vv extends FrameLayout implements bhe {
                 int M2 = nm.M(18.0f) + nm.M(i5 * 14);
                 this.e = M2;
                 this.f = M2;
-                i3 = vs8.C(18.0f, M2, size);
+                i3 = nu8.C(18.0f, M2, size);
                 M = i3;
             } else {
                 this.e = 0;
@@ -171,7 +171,7 @@ public final class vv extends FrameLayout implements bhe {
             if (n != null) {
                 int height = vvVar.c.d.getHeight() + nm.M(4.0f);
                 vvVar.n = height;
-                measuredHeight = g59.v(4.0f, height, measuredHeight);
+                measuredHeight = y69.v(4.0f, height, measuredHeight);
                 kx kxVar = vvVar.c;
                 kxVar.s = vvVar.f;
                 kxVar.w = vvVar.h;
@@ -181,7 +181,7 @@ public final class vv extends FrameLayout implements bhe {
             TL_iv.pageBlockCollage pageblockcollage3 = vvVar.s;
             TL_iv.RichText richText2 = pageblockcollage3.caption.credit;
             if (vvVar.x.K) {
-                alignment = t8b.a();
+                alignment = mab.a();
             }
             kx n2 = l.n(lVar, vvVar, null, richText2, M, 0, pageblockcollage3, alignment, 0, vvVar.x);
             vvVar.d = n2;

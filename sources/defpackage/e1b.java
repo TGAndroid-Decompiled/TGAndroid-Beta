@@ -1,54 +1,60 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
 import android.view.View;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
-public final class e1b extends ClickableSpan {
-    public final boolean[] a;
-    public final int b;
-    public final Context c;
-    public final wie d;
-    public final long e;
-    public final String f;
-    public final String h;
+public final class e1b implements View.OnClickListener {
+    public final byte a;
+    public final v4b b;
+    public final int c;
 
-    public e1b(boolean[] zArr, int i, Context context, wie wieVar, long j, String str, String str2) {
-        this.a = zArr;
-        this.b = i;
-        this.c = context;
-        this.d = wieVar;
-        this.e = j;
-        this.f = str;
-        this.h = str2;
+    public e1b(v4b v4bVar, int i, byte b) {
+        this.a = b;
+        this.b = v4bVar;
+        this.c = i;
     }
 
     @Override
     public final void onClick(View view) {
-        boolean[] zArr = this.a;
-        if (zArr[0]) {
-            return;
+        byte b = this.a;
+        int i = -1;
+        int i2 = this.c;
+        v4b v4bVar = this.b;
+        switch (b) {
+            case 0:
+                v4bVar.T2 = i2;
+                d3b d3bVar = v4bVar.T1;
+                int currentPosition = d3bVar.getCurrentPosition();
+                if (i2 > v4bVar.v1()) {
+                    i = 1;
+                }
+                d3bVar.E(currentPosition + i);
+                return;
+            case 1:
+                v4bVar.T2 = i2;
+                d3b d3bVar2 = v4bVar.T1;
+                int currentPosition2 = d3bVar2.getCurrentPosition();
+                if (i2 > v4bVar.v1()) {
+                    i = 1;
+                }
+                d3bVar2.E(currentPosition2 + i);
+                return;
+            case 2:
+                v4bVar.T2 = i2;
+                d3b d3bVar3 = v4bVar.T1;
+                int currentPosition3 = d3bVar3.getCurrentPosition();
+                if (i2 > v4bVar.v1()) {
+                    i = 1;
+                }
+                d3bVar3.E(currentPosition3 + i);
+                return;
+            default:
+                v4bVar.T2 = i2;
+                d3b d3bVar4 = v4bVar.T1;
+                int currentPosition4 = d3bVar4.getCurrentPosition();
+                if (i2 > v4bVar.v1()) {
+                    i = 1;
+                }
+                d3bVar4.E(currentPosition4 + i);
+                return;
         }
-        zArr[0] = true;
-        int i = this.b;
-        e eVar = new e(zArr, i, this.c, this.d, (byte) 9);
-        long j = this.e;
-        int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-        String str = this.f;
-        if (i2 != 0) {
-            eVar.a(Long.valueOf(j), str);
-            return;
-        }
-        ?? tLMethod = new TLMethod();
-        tLMethod.slug = this.h.concat("-1");
-        ConnectionsManager.getInstance(i).sendRequest(tLMethod, new ata(eVar, str, (byte) 4));
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setColor(textPaint.linkColor);
-        textPaint.setUnderlineText(false);
     }
 }

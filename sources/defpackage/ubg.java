@@ -1,4 +1,10 @@
 package defpackage;
-public abstract class ubg extends n1g implements icg {
-    public static final int b = 0;
+public final class ubg {
+    public final byte a;
+    public final long b = System.currentTimeMillis();
+    public long c;
+
+    public ubg(z10 z10Var) {
+        this.a = z10Var.a;
+    }
 }

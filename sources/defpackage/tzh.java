@@ -1,17 +1,15 @@
 package defpackage;
-public final class tzh implements mz7 {
-    public static final tzh a = new Object();
 
-    static {
-        fhg.l(fhg.h(mkg.class, new hig(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
+import java.lang.ref.Reference;
+import java.util.ArrayList;
+public abstract class tzh {
+    public static void a(ArrayList arrayList, Object obj) {
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            Object obj2 = ((Reference) arrayList.get(size)).get();
+            if (obj2 == null || obj2 == obj) {
+                arrayList.remove(size);
+                return;
+            }
         }
-        throw new ClassCastException();
     }
 }

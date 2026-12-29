@@ -1,80 +1,89 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class ot1 extends FrameLayout {
-    public float a;
-    public float b;
-    public final yv1 c;
+import android.content.Context;
+import android.os.Bundle;
+public final class ot1 extends cd7 {
+    public final yv1 L;
 
-    public ot1(yv1 yv1Var, Activity activity) {
-        super(activity);
-        this.c = yv1Var;
-        setOnLongClickListener(new ku(this, (byte) 2));
+    public ot1(yv1 yv1Var, Context context, yv1 yv1Var2, kn0 kn0Var, hc7 hc7Var, k2d k2dVar, bxb bxbVar, int i, yc7 yc7Var, int i2, boolean z) {
+        super(context, yv1Var2, kn0Var, hc7Var, k2dVar, bxbVar, i, yc7Var, i2, z);
+        this.L = yv1Var;
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        yv1 yv1Var = this.c;
-        if (view == yv1Var.S2) {
-            canvas.save();
-            canvas.clipRect(0, 0, getMeasuredWidth(), nm.M(48.0f));
+    public final void b() {
+        dc7 dc7Var;
+        pv1 pv1Var;
+        yv1 yv1Var = this.L;
+        pv1 pv1Var2 = yv1Var.I5;
+        if (pv1Var2 != null && (dc7Var = pv1Var2.a) != null && ((pv1Var = yv1Var.C5.d) == null || pv1Var.a == null || dc7Var.j1() == yv1Var.C5.d.a.j1())) {
+            return;
         }
-        hua[] huaVarArr = yv1Var.W2;
-        if (view != huaVarArr[0] && view != huaVarArr[1]) {
-            boolean drawChild = super.drawChild(canvas, view, j);
-            if (view == yv1Var.S2) {
-                canvas.restore();
+        yv1Var.I5 = yv1Var.C5.d;
+    }
+
+    @Override
+    public final void c(boolean z) {
+        int i;
+        boolean z2;
+        boolean z3;
+        fc7 fc7Var;
+        int i2 = 0;
+        a(false);
+        yv1 yv1Var = this.L;
+        hc7 hc7Var = yv1Var.C5;
+        if (hc7Var != null) {
+            if (!z) {
+                yv1Var.J5 = true;
             }
-            return drawChild;
-        }
-        canvas.save();
-        canvas.clipRect(0, 0, getMeasuredWidth() - nm.M(38.0f), getMeasuredHeight());
-        boolean drawChild2 = super.drawChild(canvas, view, j);
-        canvas.restore();
-        return drawChild2;
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        yv1 yv1Var = this.c;
-        if (yv1Var.T2) {
-            int i3 = 0;
-            while (true) {
-                AnimatorSet[] animatorSetArr = yv1Var.a3;
-                if (i3 < animatorSetArr.length) {
-                    AnimatorSet animatorSet = animatorSetArr[i3];
-                    if (animatorSet != null) {
-                        animatorSet.start();
+            fc7 fc7Var2 = hc7Var.b;
+            if (fc7Var2 != null) {
+                int size = fc7Var2.e.size();
+                i = 0;
+                z2 = false;
+                for (int i3 = 0; i3 < size; i3++) {
+                    dc7 dc7Var = (dc7) yv1Var.C5.b.e.get(i3);
+                    if (dc7Var.Q4()) {
+                        i = 3;
+                    } else if (dc7Var.g4()) {
+                        if (i != 2) {
+                            if (dc7Var.m4()) {
+                                i = 2;
+                            } else {
+                                i = 1;
+                            }
+                        }
+                    } else if (dc7Var.N3()) {
+                        z2 = true;
                     }
-                    i3++;
-                } else {
-                    yv1Var.T2 = false;
-                    return;
+                    yv1Var.t6[0].put(dc7Var.j1(), dc7Var);
                 }
+            } else {
+                i = 0;
+                z2 = false;
             }
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        this.a = motionEvent.getY();
-        int action = motionEvent.getAction();
-        yv1 yv1Var = this.c;
-        if (action == 1) {
-            yv1Var.finishPreviewFragment();
-        } else if (motionEvent.getAction() == 2) {
-            float f = this.b - this.a;
-            yv1Var.movePreviewFragment(f);
-            if (f < 0.0f) {
-                this.b = this.a;
+            Bundle k = sh4.k(3, "onlySelect", "dialogsType", true);
+            k.putBoolean("quote", !z);
+            if (!z && (fc7Var = yv1Var.C5.a) != null && !fc7Var.e.isEmpty() && yv1Var.C5.d == null) {
+                z3 = true;
+            } else {
+                z3 = false;
             }
+            k.putBoolean("reply_to", z3);
+            if (z3) {
+                yv1Var.hb(k, (dc7) yv1Var.C5.a.e.get(0));
+            }
+            k.putInt("hasPoll", i);
+            k.putBoolean("hasInvoice", z2);
+            fc7 fc7Var3 = yv1Var.C5.b;
+            if (fc7Var3 != null) {
+                i2 = fc7Var3.e.size();
+            }
+            k.putInt("messagesCount", i2);
+            k.putBoolean("canSelectTopics", true);
+            an3 an3Var = new an3(k);
+            an3Var.H2 = yv1Var;
+            yv1Var.presentFragment(an3Var);
         }
-        return super.onTouchEvent(motionEvent);
     }
 }

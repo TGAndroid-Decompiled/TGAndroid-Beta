@@ -11,7 +11,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 public final class ac extends FrameLayout {
-    public final wie a;
+    public final ule a;
     public final ImageView b;
     public final FrameLayout.LayoutParams c;
     public final FrameLayout.LayoutParams d;
@@ -19,62 +19,62 @@ public final class ac extends FrameLayout {
     public final TextView f;
     public final TextView h;
 
-    public ac(Context context, wie wieVar) {
+    public ac(Context context, ule uleVar) {
         super(context);
-        this.a = wieVar;
+        this.a = uleVar;
         ImageView imageView = new ImageView(context);
         this.b = imageView;
         PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
         imageView.setColorFilter(new PorterDuffColorFilter(-1, mode));
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
         imageView.setScaleType(scaleType);
-        FrameLayout.LayoutParams d = nqh.d(28, 28.0f, 51, 17.0f, 14.33f, 0.0f, 0.0f);
+        FrameLayout.LayoutParams d = euh.d(28, 28.0f, 51, 17.0f, 14.33f, 0.0f, 0.0f);
         this.c = d;
         addView(imageView, d);
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
-        FrameLayout.LayoutParams d2 = nqh.d(-1, -2.0f, 55, 62.0f, 10.0f, 40.0f, 8.66f);
+        FrameLayout.LayoutParams d2 = euh.d(-1, -2.0f, 55, 62.0f, 10.0f, 40.0f, 8.66f);
         this.d = d2;
         addView(linearLayout, d2);
         TextView textView = new TextView(context);
         this.e = textView;
-        vs8.w(textView, 1, 15.0f);
-        cke.X(textView, aje.A6, wieVar);
-        TextView l = g59.l(linearLayout, textView, nqh.t(-1, -2, 55, 0, 0, 0, 0), context);
+        nu8.w(textView, 1, 15.0f);
+        ane.X(textView, yle.A6, uleVar);
+        TextView l = y69.l(linearLayout, textView, euh.t(-1, -2, 55, 0, 0, 0, 0), context);
         this.f = l;
         l.setTextSize(1, 14.0f);
-        cke.X(l, aje.t6, wieVar);
-        linearLayout.addView(l, nqh.t(-1, -2, 55, 0, 3, 0, 0));
+        ane.X(l, yle.t6, uleVar);
+        linearLayout.addView(l, euh.t(-1, -2, 55, 0, 3, 0, 0));
         ImageView imageView2 = new ImageView(context);
-        cke.s(imageView2, aje.G6, wieVar, mode);
+        ane.s(imageView2, yle.G6, uleVar, mode);
         imageView2.setImageResource(2131232074);
         imageView2.setScaleType(scaleType);
-        addView(imageView2, nqh.d(24, 24.0f, 21, 0.0f, 0.0f, 10.0f, 0.0f));
+        addView(imageView2, euh.d(24, 24.0f, 21, 0.0f, 0.0f, 10.0f, 0.0f));
         TextView textView2 = new TextView(context);
         this.h = textView2;
         textView2.setTextColor(-1);
         int M = nm.M(4.0f);
-        int i = aje.dk;
-        ShapeDrawable Z = aje.Z(M, aje.u0(i, wieVar));
-        yje M2 = cke.M(i);
+        int i = yle.dk;
+        ShapeDrawable Z = yle.Z(M, yle.u0(i, uleVar));
+        wme M2 = ane.M(i);
         textView2.setBackground(Z);
-        cke.j(textView2, Z, M2, null, wieVar);
+        ane.j(textView2, Z, M2, null, uleVar);
         textView2.setTextSize(1, 13.0f);
         textView2.setTypeface(nm.o());
         textView2.setPadding(nm.M(5.0f), 0, nm.M(4.0f), 0);
         textView2.setGravity(17);
         textView2.setVisibility(8);
-        addView(textView2, nqh.d(-2, 18.0f, 21, 0.0f, 0.0f, 35.33f, 0.0f));
+        addView(textView2, euh.d(-2, 18.0f, 21, 0.0f, 0.0f, 35.33f, 0.0f));
     }
 
     public final void a(int i, int i2, CharSequence charSequence, CharSequence charSequence2) {
         ImageView imageView = this.b;
         imageView.setImageResource(i2);
-        ShapeDrawable Z = aje.Z(nm.M(9.0f), i);
-        int i3 = aje.dk;
-        wie wieVar = this.a;
-        if (i == aje.u0(i3, wieVar)) {
-            cke.B(imageView, Z, cke.M(i3), wieVar);
+        ShapeDrawable Z = yle.Z(nm.M(9.0f), i);
+        int i3 = yle.dk;
+        ule uleVar = this.a;
+        if (i == yle.u0(i3, uleVar)) {
+            ane.B(imageView, Z, ane.M(i3), uleVar);
         } else {
             imageView.setBackground(Z);
         }

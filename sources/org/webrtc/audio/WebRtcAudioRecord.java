@@ -140,10 +140,10 @@ public class WebRtcAudioRecord {
         this.threadChecker = threadChecker;
         threadChecker.detachThread();
         if (z && !WebRtcAudioEffects.isAcousticEchoCancelerSupported()) {
-            ji6.l("HW AEC not supported");
+            ej6.j("HW AEC not supported");
             throw null;
         } else if (z2 && !WebRtcAudioEffects.isNoiseSuppressorSupported()) {
-            ji6.l("HW NS not supported");
+            ej6.j("HW NS not supported");
             throw null;
         } else {
             this.context = context;
@@ -164,7 +164,7 @@ public class WebRtcAudioRecord {
         if (z) {
             return;
         }
-        yl7.j("Expected condition to be true");
+        dn7.j("Expected condition to be true");
     }
 
     private static String audioStateToString(int i) {
@@ -239,7 +239,7 @@ public class WebRtcAudioRecord {
                 i2 = 4;
                 if (i != 4) {
                     if (i != 13) {
-                        ji6.l(emb.j(i, "Bad audio format "));
+                        ej6.j(mob.j(i, "Bad audio format "));
                         return 0;
                     }
                 }
@@ -332,7 +332,7 @@ public class WebRtcAudioRecord {
                         return -1;
                     }
                 }
-                reportWebRtcAudioRecordInitError(emb.j(minBufferSize, "AudioRecord.getMinBufferSize failed: "));
+                reportWebRtcAudioRecordInitError(mob.j(minBufferSize, "AudioRecord.getMinBufferSize failed: "));
                 return -1;
             } catch (OutOfMemoryError | RuntimeException e5) {
                 reportWebRtcAudioRecordInitError("allocateDirect failed: " + e5.getMessage());
@@ -357,15 +357,15 @@ public class WebRtcAudioRecord {
         assertTrue(!list.isEmpty());
         Logging.d("WebRtcAudioRecordExternal", "AudioRecordingConfigurations: ");
         for (AudioRecordingConfiguration audioRecordingConfiguration : list) {
-            AudioRecordingConfiguration d = wte.d(audioRecordingConfiguration);
+            AudioRecordingConfiguration b = xwf.b(audioRecordingConfiguration);
             StringBuilder sb = new StringBuilder("  client audio source=");
-            sb.append(WebRtcAudioUtils.audioSourceToString(d.getClientAudioSource()));
+            sb.append(WebRtcAudioUtils.audioSourceToString(b.getClientAudioSource()));
             sb.append(", client session id=");
-            sb.append(d.getClientAudioSessionId());
+            sb.append(b.getClientAudioSessionId());
             sb.append(" (");
             sb.append(i);
             sb.append(")\n  Device AudioFormat: channel count=");
-            AudioFormat format = d.getFormat();
+            AudioFormat format = b.getFormat();
             sb.append(format.getChannelCount());
             sb.append(", channel index mask=");
             sb.append(format.getChannelIndexMask());
@@ -376,7 +376,7 @@ public class WebRtcAudioRecord {
             sb.append(", sample rate=");
             sb.append(format.getSampleRate());
             sb.append("\n  Client AudioFormat: channel count=");
-            AudioFormat clientFormat = d.getClientFormat();
+            AudioFormat clientFormat = b.getClientFormat();
             sb.append(clientFormat.getChannelCount());
             sb.append(", channel index mask=");
             sb.append(clientFormat.getChannelIndexMask());
@@ -387,7 +387,7 @@ public class WebRtcAudioRecord {
             sb.append(", sample rate=");
             sb.append(clientFormat.getSampleRate());
             sb.append("\n");
-            AudioDeviceInfo audioDevice = d.getAudioDevice();
+            AudioDeviceInfo audioDevice = b.getAudioDevice();
             if (audioDevice != null) {
                 assertTrue(audioDevice.isSource());
                 sb.append("  AudioDevice: type=");
@@ -566,9 +566,9 @@ public class WebRtcAudioRecord {
     private static boolean verifyAudioConfig(int i, int i2, AudioFormat audioFormat, AudioDeviceInfo audioDeviceInfo, List<AudioRecordingConfiguration> list) {
         assertTrue(!list.isEmpty());
         for (AudioRecordingConfiguration audioRecordingConfiguration : list) {
-            AudioRecordingConfiguration d = wte.d(audioRecordingConfiguration);
-            AudioDeviceInfo audioDevice = d.getAudioDevice();
-            if (audioDevice != null && d.getClientAudioSource() == i && d.getClientAudioSessionId() == i2 && d.getClientFormat().getEncoding() == audioFormat.getEncoding() && d.getClientFormat().getSampleRate() == audioFormat.getSampleRate() && d.getClientFormat().getChannelMask() == audioFormat.getChannelMask() && d.getClientFormat().getChannelIndexMask() == audioFormat.getChannelIndexMask() && d.getFormat().getEncoding() != 0 && d.getFormat().getSampleRate() > 0 && (d.getFormat().getChannelMask() != 0 || d.getFormat().getChannelIndexMask() != 0)) {
+            AudioRecordingConfiguration b = xwf.b(audioRecordingConfiguration);
+            AudioDeviceInfo audioDevice = b.getAudioDevice();
+            if (audioDevice != null && b.getClientAudioSource() == i && b.getClientAudioSessionId() == i2 && b.getClientFormat().getEncoding() == audioFormat.getEncoding() && b.getClientFormat().getSampleRate() == audioFormat.getSampleRate() && b.getClientFormat().getChannelMask() == audioFormat.getChannelMask() && b.getClientFormat().getChannelIndexMask() == audioFormat.getChannelIndexMask() && b.getFormat().getEncoding() != 0 && b.getFormat().getSampleRate() > 0 && (b.getFormat().getChannelMask() != 0 || b.getFormat().getChannelIndexMask() != 0)) {
                 if (checkDeviceMatch(audioDevice, audioDeviceInfo)) {
                     Logging.d("WebRtcAudioRecordExternal", "verifyAudioConfig: PASS");
                     return true;

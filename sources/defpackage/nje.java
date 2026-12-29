@@ -1,36 +1,33 @@
 package defpackage;
 
 import android.content.Context;
-import java.util.HashSet;
-import org.telegram.ui.c0;
-public final class nje extends t01 implements tie {
-    public int e;
-    public final c0 f;
+import android.view.MotionEvent;
+public final class nje extends by3 {
+    public final pje l2;
 
-    public nje(c0 c0Var, Context context) {
+    public nje(pje pjeVar, Context context) {
         super(context);
-        this.f = c0Var;
+        this.l2 = pjeVar;
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(aje.Ej));
-    }
-
-    @Override
-    public final void updateColors() {
-        s01 s01Var = this.d;
-        if (s01Var != null) {
-            try {
-                int v0 = aje.v0(null, aje.Ej, false);
-                if (v0 != this.e) {
-                    this.e = v0;
-                    s01Var.setOuterColor(v0);
-                    s01Var.invalidate();
-                }
-            } catch (Exception e) {
-                tg4.g(e, true);
-            }
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        n74 n74Var = this.l2.M;
+        if (n74Var != null && n74Var.getVisibility() == 0) {
+            return super.dispatchTouchEvent(motionEvent);
         }
+        return false;
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.l2.m();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.l2.m();
     }
 }

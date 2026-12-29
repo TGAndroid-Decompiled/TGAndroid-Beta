@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.ui.l;
-public final class hv extends d0i {
+public final class hv extends v3i {
     public final byte a;
     public final l b;
 
@@ -36,7 +36,7 @@ public final class hv extends d0i {
         switch (this.a) {
             case 0:
                 if (nm.H3()) {
-                    new u41(this.b.k0, null).i(ki6.M0(2131743643, null)).j();
+                    new v41(this.b.k0, null).i(fj6.M0(2131743609, null)).j();
                     return;
                 }
                 return;

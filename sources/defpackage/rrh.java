@@ -1,16 +1,17 @@
 package defpackage;
-public abstract class rrh {
-    public static void a(long j, String str) {
-        if (j >= 0) {
-            return;
-        }
-        throw new IllegalArgumentException(str + " (" + j + ") must be >= 0");
+public final class rrh implements s08 {
+    public static final rrh a = new Object();
+
+    static {
+        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)), 3)), 4)), 5)), 6)), 7)));
     }
 
-    public static void b(boolean z) {
-        if (z) {
-            return;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
         }
-        throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
+        throw new ClassCastException();
     }
 }

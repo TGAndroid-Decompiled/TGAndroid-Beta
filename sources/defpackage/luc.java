@@ -1,23 +1,35 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class luc extends zsc {
-    public int shortcut_id;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public class luc extends juc {
+    public static final int constructor = 1087454222;
+    public ArrayList<iuc> packs = new ArrayList<>();
+    public ArrayList<huc> keywords = new ArrayList<>();
+    public ArrayList<TLRPC.Document> documents = new ArrayList<>();
 
     @Override
-    public final String getName() {
-        return "updateDeleteQuickReply";
+    public String getName() {
+        return "stickerSetFullCovered";
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.shortcut_id = inputSerializedData.readInt32(z);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.set = TLRPC.StickerSet.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.packs = Vector.deserialize(inputSerializedData, new nfe((byte) 23), z);
+        this.keywords = Vector.deserialize(inputSerializedData, new nfe((byte) 24), z);
+        this.documents = Vector.deserialize(inputSerializedData, new nfe((byte) 10), z);
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1407644140);
-        outputSerializedData.writeInt32(this.shortcut_id);
+    public void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1087454222);
+        this.set.serializeToStream(outputSerializedData);
+        Vector.serialize(outputSerializedData, this.packs);
+        Vector.serialize(outputSerializedData, this.keywords);
+        Vector.serialize(outputSerializedData, this.documents);
     }
 }

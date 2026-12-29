@@ -1,6 +1,6 @@
 package defpackage;
 public interface jh6 {
-    void a();
+    boolean a();
 
-    void e();
+    void setLoading(boolean z);
 }

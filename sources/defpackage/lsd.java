@@ -4,23 +4,32 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class lsd extends TLMethod {
-    public v2c chatlist;
+    public sbc bot;
+    public byte[] data;
+    public n5d query_type;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserialize(inputSerializedData, i, z, new j57((byte) 26));
+        TLObject tLObject;
+        if (-1783156701 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (hdd) TLObject.TLdeserialize("messages.botWidgetQueryAnswer", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "chatlists.getLeaveChatlistSuggestions";
+        return "bots.getProfileWidgetQueryAnswer";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-37955820);
-        this.chatlist.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-2055962508);
+        this.bot.serializeToStream(outputSerializedData);
+        this.query_type.serializeToStream(outputSerializedData);
+        outputSerializedData.writeByteArray(this.data);
     }
 }

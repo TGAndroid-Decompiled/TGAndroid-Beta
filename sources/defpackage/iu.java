@@ -3,7 +3,7 @@ package defpackage;
 import android.view.KeyEvent;
 import android.view.View;
 import org.telegram.ui.l;
-public final class iu implements mm8, af9, k8 {
+public final class iu implements eo8, sg9, k8 {
     public final l a;
 
     public iu(l lVar) {

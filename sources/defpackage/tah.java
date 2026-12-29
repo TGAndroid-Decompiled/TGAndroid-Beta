@@ -1,19 +1,28 @@
 package defpackage;
+public final class tah extends s8f {
+    public boolean b;
+    public final Object c;
 
-import j$.util.Objects;
-import java.util.Comparator;
-public abstract class tah {
-    public static final Comparator a;
+    public tah(Object obj) {
+        super((byte) 12);
+        this.c = obj;
+    }
 
-    static {
-        Comparator comparator;
-        try {
-            Object[] enumConstants = Class.forName(tah.class.getName().concat("$UnsafeComparator")).getEnumConstants();
-            Objects.requireNonNull(enumConstants);
-            comparator = (Comparator) enumConstants[0];
-        } catch (Throwable unused) {
-            comparator = oah.a;
+    @Override
+    public final boolean hasNext() {
+        if (!this.b) {
+            return true;
         }
-        a = comparator;
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        if (!this.b) {
+            this.b = true;
+            return this.c;
+        }
+        wa5.o();
+        return null;
     }
 }

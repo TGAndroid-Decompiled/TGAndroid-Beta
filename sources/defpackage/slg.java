@@ -1,19 +1,20 @@
 package defpackage;
 
-import java.util.concurrent.Executor;
-public final class slg {
-    public static final slg d = new slg();
-    public final Runnable a;
-    public final Executor b;
-    public slg c;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class slg extends c4 {
+    public static final Parcelable.Creator<slg> CREATOR = new mfg((byte) 27);
+    public final int a;
 
-    public slg() {
-        this.a = null;
-        this.b = null;
+    public slg(int i) {
+        this.a = i;
     }
 
-    public slg(Runnable runnable, Executor executor) {
-        this.a = runnable;
-        this.b = executor;
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = n0i.r(parcel, 20293);
+        n0i.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        n0i.s(parcel, r);
     }
 }

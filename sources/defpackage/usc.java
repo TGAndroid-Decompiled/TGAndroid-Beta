@@ -1,33 +1,28 @@
 package defpackage;
 
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnum;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
-public enum usc implements TLEnum {
-    topPeerCategoryBotsApp(-39945236),
-    topPeerCategoryBotsGuestChat(1814361053),
-    topPeerCategoryBotsInline(344356834),
-    topPeerCategoryBotsPM(-1419371685),
-    topPeerCategoryChannels(371037736),
-    topPeerCategoryCorrespondents(104314861),
-    topPeerCategoryForwardChats(-68239120),
-    topPeerCategoryForwardUsers(-1472172887),
-    topPeerCategoryGroups(-1122524854),
-    topPeerCategoryPhoneCalls(511092620);
-    
-    private final int constructor;
-
-    usc(int i) {
-        this.constructor = i;
-    }
-
-    @Override
-    public final boolean is(TLObject tLObject) {
-        return emb.d(this, tLObject);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(this.constructor);
+public abstract class usc extends TLObject {
+    public static usc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -1758614593) {
+            if (i != -30197422) {
+                if (i != 1998212710) {
+                    tLObject = null;
+                } else {
+                    ?? tLObject2 = new TLObject();
+                    tLObject2.bid_levels = new ArrayList<>();
+                    tLObject2.top_bidders = new ArrayList<>();
+                    tLObject2.rounds = new ArrayList<>();
+                    tLObject = tLObject2;
+                }
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            tLObject = new TLObject();
+        }
+        return (usc) TLObject.TLdeserialize("StarGiftAuctionState", tLObject, inputSerializedData, i, z);
     }
 }

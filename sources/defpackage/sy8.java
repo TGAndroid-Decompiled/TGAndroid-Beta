@@ -1,58 +1,82 @@
 package defpackage;
 
-import android.graphics.RectF;
-import android.view.View;
-import org.telegram.ui.ProfileActivity;
-public final class sy8 extends tb6 {
-    public final ProfileActivity I;
+import android.app.Activity;
+import android.app.Fragment;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+public final class sy8 extends x54 {
+    final ty8 this$0;
 
-    public sy8(ProfileActivity profileActivity) {
-        this.I = profileActivity;
-    }
+    public static final class a extends x54 {
+        final ty8 this$0;
 
-    @Override
-    public final int n0(int i, ij2 ij2Var, hg9 hg9Var) {
-        ProfileActivity profileActivity = this.I;
-        View m = profileActivity.c.m(0);
-        if (m != null && !profileActivity.J0) {
-            int top = m.getTop() - profileActivity.r2();
-            boolean z = true;
-            if (!profileActivity.s2) {
-                if (top > i) {
-                    if (!profileActivity.r0.b1.isEmpty() && profileActivity.i0.getImageReceiver().D() && !nm.E1() && ((!profileActivity.r2 && !nm.S1()) || profileActivity.M0)) {
-                        if (profileActivity.N2 != null) {
-                            z = false;
-                        }
-                        profileActivity.s2 = z;
-                    }
-                    i = top;
-                }
-            } else if (i >= top) {
-                profileActivity.s2 = false;
-                i = top;
-            } else if (profileActivity.a.getScrollState() == 1 && !profileActivity.t2) {
-                i /= 2;
+        public a(ty8 ty8Var) {
+            this.this$0 = ty8Var;
+        }
+
+        @Override
+        public void onActivityPostResumed(Activity activity) {
+            activity.getClass();
+            this.this$0.a();
+        }
+
+        @Override
+        public void onActivityPostStarted(Activity activity) {
+            activity.getClass();
+            ty8 ty8Var = this.this$0;
+            int i = ty8Var.a + 1;
+            ty8Var.a = i;
+            if (i == 1 && ty8Var.d) {
+                ty8Var.f.e(x96.ON_START);
+                ty8Var.d = false;
             }
         }
-        if (profileActivity.R1 && !profileActivity.a.T0) {
-            return 0;
-        }
-        return super.n0(i, ij2Var, hg9Var);
+    }
+
+    public sy8(ty8 ty8Var) {
+        this.this$0 = ty8Var;
     }
 
     @Override
-    public final boolean x0() {
-        if (this.I.u0 != null) {
-            return true;
+    public void onActivityCreated(Activity activity, Bundle bundle) {
+        activity.getClass();
+        if (Build.VERSION.SDK_INT < 29) {
+            int i = pl9.b;
+            Fragment findFragmentByTag = activity.getFragmentManager().findFragmentByTag("androidx.lifecycle.LifecycleDispatcher.report_fragment_tag");
+            findFragmentByTag.getClass();
+            ((pl9) findFragmentByTag).a = this.this$0.n;
         }
-        return false;
     }
 
     @Override
-    public final void y0(hg9 hg9Var, int[] iArr) {
-        super.y0(hg9Var, iArr);
-        int i = iArr[0];
-        RectF rectF = ProfileActivity.o7;
-        iArr[0] = Math.max(i, this.I.q2());
+    public void onActivityPaused(Activity activity) {
+        activity.getClass();
+        ty8 ty8Var = this.this$0;
+        int i = ty8Var.b - 1;
+        ty8Var.b = i;
+        if (i == 0) {
+            Handler handler = ty8Var.e;
+            handler.getClass();
+            handler.postDelayed(ty8Var.h, 700L);
+        }
+    }
+
+    @Override
+    public void onActivityPreCreated(Activity activity, Bundle bundle) {
+        activity.getClass();
+        ry8.a(activity, new a(this.this$0));
+    }
+
+    @Override
+    public void onActivityStopped(Activity activity) {
+        activity.getClass();
+        ty8 ty8Var = this.this$0;
+        int i = ty8Var.a - 1;
+        ty8Var.a = i;
+        if (i == 0 && ty8Var.c) {
+            ty8Var.f.e(x96.ON_STOP);
+            ty8Var.d = true;
+        }
     }
 }

@@ -1,51 +1,39 @@
 package defpackage;
 
-import android.os.Bundle;
-import org.telegram.ui.ActionBar.e;
-public final class pj3 implements Runnable {
+import android.view.View;
+import java.util.ArrayList;
+public final class pj3 implements ubf {
     public final byte a;
-    public final ql3 b;
+    public final int b;
 
-    public pj3(ql3 ql3Var, byte b) {
+    public pj3(int i, byte b) {
         this.a = b;
-        this.b = ql3Var;
+        this.b = i;
     }
 
     @Override
-    public final void run() {
-        int i;
-        int i2;
+    public final void a(Object obj) {
+        ArrayList<r1c> arrayList;
         byte b = this.a;
-        ql3 ql3Var = this.b;
+        int i = this.b;
         switch (b) {
             case 0:
-                zm3 zm3Var = ql3Var.S0;
-                if (zm3Var.P && zm3Var.C3().H()) {
-                    zm3Var.I0.h();
-                    return;
-                } else {
-                    zm3Var.Z4(true, true);
-                    return;
-                }
-            case 1:
-                ql3Var.S0.I0.j(0L);
-                return;
-            case 2:
-                Bundle bundle = new Bundle();
-                zm3 zm3Var2 = ql3Var.S0;
-                i = ((e) zm3Var2).currentAccount;
-                bundle.putLong("dialog_id", b6f.h(i).e());
-                bundle.putInt("type", 1);
-                bundle.putInt("start_from", 9);
-                zm3Var2.presentFragment(new zs6(bundle, null));
+                zj3 zj3Var = (zj3) ((View) obj);
+                zj3Var.invalidate();
+                zj3Var.H.setTextColor(i);
                 return;
             default:
-                Bundle bundle2 = new Bundle();
-                zm3 zm3Var3 = ql3Var.S0;
-                i2 = ((e) zm3Var3).currentAccount;
-                bundle2.putLong("dialog_id", b6f.h(i2).e());
-                bundle2.putInt("type", 1);
-                zm3Var3.presentFragment(new zs6(bundle2, null));
+                ied iedVar = (ied) obj;
+                if (iedVar != null && (arrayList = iedVar.groups) != null) {
+                    int size = arrayList.size();
+                    int i2 = 0;
+                    while (i2 < size) {
+                        r1c r1cVar = arrayList.get(i2);
+                        i2++;
+                        cn.g(i).b(r1cVar.icon_emoji_id, null);
+                    }
+                    return;
+                }
                 return;
         }
     }

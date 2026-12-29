@@ -1,43 +1,34 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 public final class l4e extends TLMethod {
-    public String business_connection_id;
     private int flags;
-    public TLRPC.InputMedia media;
-    public p5c peer;
+    public boolean force;
+    public ArrayList<Integer> order;
+    public g8c peer;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.MessageMedia.TLdeserialize(inputSerializedData, i, z);
+        return y1d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.uploadMedia";
+        return "messages.reorderPinnedForumTopics";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(345405816);
-        int i = this.flags;
-        if (this.business_connection_id != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 1, z);
+        outputSerializedData.writeInt32(242762224);
+        int flag = TLObject.setFlag(this.flags, 1, this.force);
         this.flags = flag;
         outputSerializedData.writeInt32(flag);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.business_connection_id);
-        }
         this.peer.serializeToStream(outputSerializedData);
-        this.media.serializeToStream(outputSerializedData);
+        Vector.serializeInt(outputSerializedData, this.order);
     }
 }

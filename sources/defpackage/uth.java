@@ -1,49 +1,14 @@
 package defpackage;
 
-import java.nio.BufferUnderflowException;
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
 public abstract class uth {
-    public static int a(ByteBuffer byteBuffer) {
-        int i = 0;
-        for (int i2 = 0; i2 < 8; i2++) {
-            byte b = byteBuffer.get();
-            i |= (b & Byte.MAX_VALUE) << (i2 * 7);
-            if ((b & 128) == 0) {
-                return i;
-            }
-        }
-        return i;
-    }
+    public static boolean a = false;
+    public static Method b = null;
+    public static boolean c = false;
+    public static Field d;
 
-    public static ArrayList b(ByteBuffer byteBuffer) {
-        int remaining;
-        ByteBuffer asReadOnlyBuffer = byteBuffer.asReadOnlyBuffer();
-        ArrayList arrayList = new ArrayList();
-        while (asReadOnlyBuffer.hasRemaining()) {
-            ByteBuffer duplicate = asReadOnlyBuffer.duplicate();
-            try {
-                byte b = asReadOnlyBuffer.get();
-                int i = (b >> 3) & 15;
-                if (((b >> 2) & 1) != 0) {
-                    asReadOnlyBuffer.get();
-                }
-                if (((b >> 1) & 1) != 0) {
-                    remaining = a(asReadOnlyBuffer);
-                } else {
-                    remaining = asReadOnlyBuffer.remaining();
-                }
-                if (asReadOnlyBuffer.position() + remaining > asReadOnlyBuffer.limit()) {
-                    break;
-                }
-                duplicate.limit(asReadOnlyBuffer.position());
-                ByteBuffer duplicate2 = asReadOnlyBuffer.duplicate();
-                duplicate2.limit(asReadOnlyBuffer.position() + remaining);
-                arrayList.add(new rz7(i, duplicate2));
-                asReadOnlyBuffer.position(asReadOnlyBuffer.position() + remaining);
-            } catch (BufferUnderflowException unused) {
-            }
-        }
-        return arrayList;
+    public static boolean a(defpackage.m46 r7, android.view.View r8, android.view.Window.Callback r9, android.view.KeyEvent r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.uth.a(m46, android.view.View, android.view.Window$Callback, android.view.KeyEvent):boolean");
     }
 }

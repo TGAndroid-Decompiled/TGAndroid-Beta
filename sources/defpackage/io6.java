@@ -1,15 +1,30 @@
 package defpackage;
-public final class io6 implements y7f {
+public final class io6 implements Runnable {
     public final byte a;
-    public final uv7 b;
+    public final po6 b;
+    public final int c;
 
-    public io6(uv7 uv7Var, byte b) {
+    public io6(po6 po6Var, int i, byte b) {
         this.a = b;
-        this.b = uv7Var;
+        this.b = po6Var;
+        this.c = i;
     }
 
     @Override
-    public final void a(java.lang.Object r18, java.lang.Object r19, java.lang.Object r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.io6.a(java.lang.Object, java.lang.Object, java.lang.Object):void");
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        po6 po6Var = this.b;
+        switch (b) {
+            case 0:
+                nm.h3(new io6(po6Var, i, (byte) 1));
+                return;
+            case 1:
+                po6Var.A(i);
+                return;
+            default:
+                po6Var.f.f[i].E(1.0f);
+                return;
+        }
     }
 }

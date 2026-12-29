@@ -4,33 +4,36 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 public final class m8e extends TLMethod {
+    public String crypto_currency;
     private int flags;
-    public byte[] g_a_hash;
-    public cjc protocol;
-    public int random_id;
-    public b9c user_id;
-    public boolean video;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ugd.a(inputSerializedData, i, z);
+        return Vector.TLDeserialize(inputSerializedData, i, z, new akd((byte) 22));
     }
 
     @Override
     public final String getName() {
-        return "phone.requestCall";
+        return "payments.getOnrampProviders";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1124046573);
-        int flag = TLObject.setFlag(this.flags, 1, this.video);
+        boolean z;
+        outputSerializedData.writeInt32(1061028060);
+        int i = this.flags;
+        if (this.crypto_currency != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
         this.flags = flag;
         outputSerializedData.writeInt32(flag);
-        this.user_id.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.random_id);
-        outputSerializedData.writeByteArray(this.g_a_hash);
-        this.protocol.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.crypto_currency);
+        }
     }
 }

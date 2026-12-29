@@ -6,25 +6,21 @@ import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class zrd extends TLMethod {
-    public boolean active;
-    public h2c channel;
-    public String username;
+    public sbc bot;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override
     public final String getName() {
-        return "channels.toggleUsername";
+        return "bots.canSendMessage";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1358053637);
-        this.channel.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.username);
-        outputSerializedData.writeBool(this.active);
+        outputSerializedData.writeInt32(324662502);
+        this.bot.serializeToStream(outputSerializedData);
     }
 }

@@ -25,7 +25,7 @@ public final class hg implements re {
                     activity.startActivity(intent);
                     return;
                 } catch (Exception e) {
-                    tg4.g(e, true);
+                    ug4.g(e, true);
                     return;
                 }
             case 1:
@@ -35,7 +35,7 @@ public final class hg implements re {
                     activity.startActivity(intent2);
                     return;
                 } catch (Exception e2) {
-                    tg4.g(e2, true);
+                    ug4.g(e2, true);
                     return;
                 }
             case 2:
@@ -45,7 +45,7 @@ public final class hg implements re {
                     activity.startActivity(intent3);
                     return;
                 } catch (Exception e3) {
-                    tg4.g(e3, true);
+                    ug4.g(e3, true);
                     return;
                 }
             case 3:
@@ -55,7 +55,7 @@ public final class hg implements re {
                     activity.startActivity(intent4);
                     return;
                 } catch (Exception e4) {
-                    tg4.g(e4, true);
+                    ug4.g(e4, true);
                     return;
                 }
             default:

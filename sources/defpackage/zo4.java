@@ -1,3 +1,133 @@
 package defpackage;
-public final class zo4 extends ap4 {
+
+import java.nio.ByteOrder;
+import java.util.Collections;
+public final class zo4 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final int i;
+    public final long j;
+    public final kf4 k;
+    public final on7 l;
+
+    public zo4(int i, byte[] bArr) {
+        pf1 pf1Var = new pf1(bArr.length, bArr);
+        pf1Var.l(i << 3);
+        this.a = pf1Var.f(16);
+        this.b = pf1Var.f(16);
+        this.c = pf1Var.f(24);
+        this.d = pf1Var.f(24);
+        int f = pf1Var.f(20);
+        this.e = f;
+        this.f = d(f);
+        this.g = pf1Var.f(3) + 1;
+        int f2 = pf1Var.f(5) + 1;
+        this.h = f2;
+        this.i = a(f2);
+        this.j = pf1Var.h(36);
+        this.k = null;
+        this.l = null;
+    }
+
+    public static int a(int i) {
+        if (i != 8) {
+            if (i != 12) {
+                if (i != 16) {
+                    if (i != 20) {
+                        if (i != 24) {
+                            if (i != 32) {
+                                return -1;
+                            }
+                            return 7;
+                        }
+                        return 6;
+                    }
+                    return 5;
+                }
+                return 4;
+            }
+            return 2;
+        }
+        return 1;
+    }
+
+    public static int d(int i) {
+        switch (i) {
+            case 8000:
+                return 4;
+            case 16000:
+                return 5;
+            case 22050:
+                return 6;
+            case 24000:
+                return 7;
+            case 32000:
+                return 8;
+            case 44100:
+                return 9;
+            case 48000:
+                return 10;
+            case 88200:
+                return 1;
+            case 96000:
+                return 11;
+            case 176400:
+                return 2;
+            case 192000:
+                return 3;
+            default:
+                return -1;
+        }
+    }
+
+    public final long b() {
+        long j = this.j;
+        if (j == 0) {
+            return -9223372036854775807L;
+        }
+        return (j * 1000000) / this.e;
+    }
+
+    public final et4 c(byte[] bArr, on7 on7Var) {
+        bArr[4] = Byte.MIN_VALUE;
+        int i = this.d;
+        if (i <= 0) {
+            i = -1;
+        }
+        on7 on7Var2 = this.l;
+        if (on7Var2 != null) {
+            on7Var = on7Var2.b(on7Var);
+        }
+        dt4 dt4Var = new dt4();
+        dt4Var.s = xn7.n("audio/flac");
+        dt4Var.t = i;
+        dt4Var.M = this.g;
+        dt4Var.O = this.e;
+        String str = lbf.a;
+        dt4Var.P = lbf.H(this.h, ByteOrder.LITTLE_ENDIAN);
+        dt4Var.v = Collections.singletonList(bArr);
+        dt4Var.l = on7Var;
+        return new et4(dt4Var);
+    }
+
+    public zo4(int i, int i2, int i3, int i4, int i5, int i6, int i7, long j, kf4 kf4Var, on7 on7Var) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
+        this.f = d(i5);
+        this.g = i6;
+        this.h = i7;
+        this.i = a(i7);
+        this.j = j;
+        this.k = kf4Var;
+        this.l = on7Var;
+    }
 }

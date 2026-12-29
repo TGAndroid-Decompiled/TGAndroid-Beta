@@ -1,28 +1,26 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.ShapeDrawable;
-public final class mnf extends cn3 {
-    public final ShapeDrawable K;
-    public final cof L;
+import org.webrtc.RendererCommon;
+public final class mnf {
+    public float a;
+    public float b;
 
-    public mnf(cof cofVar, Context context) {
-        super(context);
-        this.L = cofVar;
-        this.K = aje.Z(nm.M(22.0f), cofVar.getThemedColor(aje.X5));
+    public static float a(RendererCommon.ScalingType scalingType) {
+        int i = lnf.a[scalingType.ordinal()];
+        if (i != 1) {
+            if (i != 2) {
+                if (i == 3) {
+                    return 0.5625f;
+                }
+                s98.d();
+                return 0.0f;
+            }
+            return 0.0f;
+        }
+        return 1.0f;
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int ceil = (int) Math.ceil(getMetadata().g.a);
-        if (ceil > 0) {
-            ShapeDrawable shapeDrawable = this.K;
-            shapeDrawable.getPaint().setColor(this.L.getThemedColor(aje.X5));
-            shapeDrawable.setBounds(0, 0, getWidth(), ceil);
-            shapeDrawable.setAlpha((int) (getMetadata().c.a * 255.0f));
-            shapeDrawable.draw(canvas);
-        }
-        super.dispatchDraw(canvas);
+    public final android.graphics.Point b(boolean r8, int r9, int r10, int r11, int r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mnf.b(boolean, int, int, int, int):android.graphics.Point");
     }
 }

@@ -1,18 +1,13 @@
 package defpackage;
-public final class wv5 implements xv5 {
-    public final ev7 a;
-
-    public wv5(ev7 ev7Var) {
-        this.a = ev7Var;
-    }
-
-    @Override
-    public final ev7 b() {
-        return this.a;
-    }
-
-    @Override
-    public final boolean isActive() {
-        return false;
+public final class wv5 {
+    public final gj9 a(int i) {
+        if (i == 2) {
+            return rp7.h;
+        }
+        if (i == 1) {
+            return rp7.n;
+        }
+        yr4 yr4Var = fv5.b;
+        return gj9.e;
     }
 }

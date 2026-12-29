@@ -1,14 +1,22 @@
 package defpackage;
-public final class t26 extends wx4 implements mx4 {
-    public static final t26 a = new wx4(3, v26.class, "onAwaitInternalProcessResFunc", "onAwaitInternalProcessResFunc(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;", 0);
+public final class t26 extends xx4 implements nx4 {
+    public static final t26 a = new xx4(3, w26.class, "onAwaitInternalRegFunc", "onAwaitInternalRegFunc(Lkotlinx/coroutines/selects/SelectInstance;Ljava/lang/Object;)V", 0);
 
     @Override
     public final Object a(Object obj, Object obj2, Object obj3) {
-        int i = v26.c;
-        ((v26) obj).getClass();
-        if (!(obj3 instanceof ur2)) {
-            return obj3;
+        Object v;
+        w26 w26Var = (w26) obj;
+        if (obj2 == null) {
+            int i = w26.c;
+            do {
+                v = w26Var.v();
+                if (!(v instanceof zv5)) {
+                    throw null;
+                }
+            } while (w26Var.K(v) < 0);
+            mth.c(w26Var, true, new q26(w26Var));
+            throw null;
         }
-        throw ((ur2) obj3).a;
+        throw new ClassCastException();
     }
 }

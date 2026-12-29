@@ -1,18 +1,20 @@
 package defpackage;
+
+import android.net.Uri;
+import java.util.Map;
 public final class hh6 {
-    public final byte a;
-    public final long b;
+    public long a;
+    public o93 b;
+    public long c;
+    public Uri d;
+    public Map e = lj9.h;
+    public long f;
+    public long g;
 
-    public hh6(int i, long j) {
-        this.a = i;
-        this.b = j;
-    }
-
-    public final boolean a() {
-        byte b = this.a;
-        if (b == 0 || b == 1) {
-            return true;
-        }
-        return false;
+    public hh6(long j, o93 o93Var, long j2) {
+        this.a = j;
+        this.b = o93Var;
+        this.d = o93Var.a;
+        this.c = j2;
     }
 }

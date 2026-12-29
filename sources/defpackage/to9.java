@@ -1,141 +1,83 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.ViewPropertyAnimator;
-import android.widget.ImageView;
-import java.util.HashSet;
-public final class to9 extends ImageView implements tie {
-    public final int a;
-    public int b;
-    public boolean c;
-    public boolean d;
-    public byte e;
+import android.widget.FrameLayout;
+public abstract class to9 extends FrameLayout {
+    public nm0 a;
+    public final if1 b;
+    public int c;
+    public int d;
+    public int e;
     public int f;
-    public final wie h;
-    public boolean n;
-    public boolean r;
-    public boolean s;
+    public int h;
 
-    public to9(int i, wie wieVar, Context context) {
+    public to9(Context context) {
         super(context);
-        this.e = (byte) 20;
-        this.f = aje.X5;
-        this.n = true;
-        this.s = true;
-        this.b = i;
-        this.a = i;
-        this.h = wieVar;
-        if (i != 0) {
-            setImageResource(i);
-        }
-        setScaleType(ImageView.ScaleType.CENTER);
-        cxh.a(this);
-        updateColors();
+        ?? obj = new Object();
+        obj.b = Long.MIN_VALUE;
+        obj.a = -1;
+        this.b = obj;
     }
 
-    public final void a() {
-        e(this.a);
+    public final void c(nm0 nm0Var) {
+        this.b.a(nm0Var, new o79(this, (byte) 8));
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(aje.xi));
-        hashSet.add(Integer.valueOf(aje.A6));
-        hashSet.add(Integer.valueOf(aje.c6));
-        hashSet.add(Integer.valueOf(this.f));
+    public int d() {
+        return 0;
     }
 
-    public final void b() {
-        if (!this.s) {
-            return;
-        }
-        this.s = false;
-        updateColors();
-    }
-
-    public final void c(int i) {
-        if (this.f == i) {
-            return;
-        }
-        this.f = i;
-        updateColors();
-    }
-
-    public final void d() {
-        this.c = true;
-        vo9 vo9Var = new vo9(getContext(), this.b);
-        vo9Var.d = this.f;
-        vo9Var.a(this.d);
-        setImageDrawable(vo9Var);
-    }
-
-    public final void e(int i) {
-        if (this.b == i) {
-            return;
-        }
-        this.b = i;
-        if (this.c) {
-            vo9 vo9Var = new vo9(getContext(), i);
-            vo9Var.d = this.f;
-            vo9Var.a(this.d);
-            nm.R3(this, vo9Var);
-            return;
-        }
-        nm.Q3(this, i);
-    }
-
-    @Override
-    public void setEnabled(boolean z) {
-        float f;
-        if (this.n == z) {
-            return;
-        }
-        setClickable(z);
-        ViewPropertyAnimator animate = animate();
-        this.n = z;
-        if (z) {
-            f = 1.0f;
+    public void e(int i) {
+        int d;
+        int i2;
+        int i3;
+        int i4;
+        int d2 = zzh.d(this.a);
+        int i5 = 0;
+        if (i <= 0 && d2 <= 0) {
+            d = 0;
         } else {
-            f = 0.5f;
+            d = d();
         }
-        animate.alpha(f).setDuration(320L).setInterpolator(h63.h).start();
-    }
-
-    public void setPremiumLocked(boolean z) {
-        this.d = z;
-        if (getDrawable() instanceof vo9) {
-            ((vo9) getDrawable()).a(z);
-        }
-    }
-
-    @Override
-    public void setSelected(boolean z) {
-        if (this.r == z) {
-            return;
-        }
-        this.r = z;
-        updateColors();
-    }
-
-    @Override
-    public final void updateColors() {
-        int i;
-        boolean z = this.r;
-        wie wieVar = this.h;
-        if (z) {
-            if (this.s) {
-                i = aje.xi;
+        nm0 nm0Var = this.a;
+        if (nm0Var != null && nm0Var.n) {
+            if (nm0Var.l <= 0) {
+                i2 = 0;
             } else {
-                i = aje.A6;
+                i2 = nm.M(((i4 - 1) << 4) + 10);
             }
-            int v0 = aje.v0(null, i, false);
-            setBackground(aje.X(aje.s(aje.u0(this.f, wieVar), aje.q1(0.1f, v0)), aje.q1(0.1f, v0), nm.M(this.e), nm.M(this.e)));
-            setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
-            return;
+        } else {
+            i2 = this.e;
         }
-        setBackground(aje.X(aje.u0(this.f, wieVar), aje.u0(aje.c6, wieVar), nm.M(this.e), nm.M(this.e)));
-        setColorFilter(new PorterDuffColorFilter(aje.u0(aje.A6, wieVar), PorterDuff.Mode.SRC_IN));
+        nm0 nm0Var2 = this.a;
+        if (nm0Var2 != null && nm0Var2.o) {
+            if (nm0Var2.m > 0) {
+                i5 = nm.M(((i3 - 1) << 4) + 10);
+            }
+        } else {
+            i5 = this.h;
+        }
+        int i6 = i + d;
+        int i7 = d2 + d;
+        int i8 = this.d;
+        int i9 = this.f;
+        if (fj6.a0) {
+            setPadding(i8 + i7, i2, i9 + i6, i5);
+        } else {
+            setPadding(i8 + i6, i2, i9 + i7, i5);
+        }
+    }
+
+    public final void f(int i, int i2, int i3, int i4) {
+        this.d = i;
+        this.e = i2;
+        this.f = i3;
+        this.h = i4;
+        int i5 = this.c;
+        if (fj6.a0) {
+            setPadding(i, i2, i3 + i5, i4);
+        } else {
+            setPadding(i + i5, i2, i3, i4);
+        }
     }
 }

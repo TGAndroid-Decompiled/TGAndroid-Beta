@@ -1,45 +1,61 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.ViewPropertyAnimator;
-import android.widget.FrameLayout;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PhotoViewer;
-public final class pk8 extends AnimatorListenerAdapter {
+import org.telegram.ui.PremiumPreviewFragment;
+public final class pk8 implements Runnable {
     public final byte a;
-    public final byte b;
-    public final PhotoViewer c;
+    public final PhotoViewer b;
 
-    public pk8(PhotoViewer photoViewer, int i, byte b) {
+    public pk8(PhotoViewer photoViewer, byte b) {
         this.a = b;
-        this.c = photoViewer;
-        this.b = i;
+        this.b = photoViewer;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void run() {
         byte b = this.a;
-        byte b2 = this.b;
-        PhotoViewer photoViewer = this.c;
+        PhotoViewer photoViewer = this.b;
         switch (b) {
             case 0:
-                qk8 qk8Var = photoViewer.R1;
-                qk8Var.e.setVisibility(0);
-                FrameLayout frameLayout = qk8Var.r;
-                frameLayout.setVisibility(0);
-                frameLayout.setTranslationY(nm.M(18.0f));
-                ViewPropertyAnimator translationY = frameLayout.animate().alpha(1.0f).translationY(0.0f);
-                h63 h63Var = h63.h;
-                vs8.u(translationY, h63Var, 320L);
-                qk8Var.x.animate().alpha(1.0f).translationX(0.0f).setInterpolator(h63Var).setDuration(320L).start();
-                photoViewer.w4 = b2;
-                photoViewer.s6 = null;
-                photoViewer.q6 = -1;
+                Drawable[] drawableArr = PhotoViewer.m9;
+                photoViewer.j9 = false;
+                photoViewer.J0();
+                return;
+            case 1:
+                Drawable[] drawableArr2 = PhotoViewer.m9;
+                photoViewer.H1.b(photoViewer.M2, photoViewer.N2, photoViewer.O2, photoViewer.S2, photoViewer.U2, photoViewer.R2, photoViewer.A1(true), photoViewer.A1(true), photoViewer.P2, photoViewer.Q2, 0.0f, 0.0f, photoViewer.T2);
+                photoViewer.p2(0);
+                return;
+            case 2:
+                Drawable[] drawableArr3 = PhotoViewer.m9;
+                photoViewer.A(false, false);
+                w22 w22Var = photoViewer.e2;
+                if (w22Var != null) {
+                    w22Var.W(true);
+                }
+                e eVar = photoViewer.o4;
+                if (eVar != null) {
+                    eVar.presentFragment(new PremiumPreviewFragment(0, "caption_limit"));
+                    return;
+                }
+                return;
+            case 3:
+                Drawable[] drawableArr4 = PhotoViewer.m9;
+                photoViewer.A7 = null;
+                return;
+            case 4:
+                Drawable[] drawableArr5 = PhotoViewer.m9;
+                photoViewer.A(true, false);
+                return;
+            case 5:
+                Drawable[] drawableArr6 = PhotoViewer.m9;
+                photoViewer.P2();
                 return;
             default:
-                photoViewer.w4 = b2;
-                photoViewer.s6 = null;
-                photoViewer.q6 = -1;
+                Drawable[] drawableArr7 = PhotoViewer.m9;
+                photoViewer.G2();
                 return;
         }
     }

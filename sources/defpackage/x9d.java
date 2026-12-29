@@ -2,36 +2,25 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class x9d extends TLObject {
-    public int pts;
-    public int pts_count;
-
-    public static x9d a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (-2066640507 != i) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
-        }
-        return (x9d) TLObject.TLdeserialize("messages.affectedMessages", tLObject, inputSerializedData, i, z);
-    }
-
+import org.telegram.tgnet.Vector;
+public final class x9d extends w9d {
     @Override
     public final String getName() {
-        return "messages.affectedMessages";
+        return "contacts.blocked";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.pts = inputSerializedData.readInt32(z);
-        this.pts_count = inputSerializedData.readInt32(z);
+        this.blocked = Vector.deserialize(inputSerializedData, new u9d((byte) 1), z);
+        this.chats = Vector.deserialize(inputSerializedData, new nfe((byte) 12), z);
+        this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2066640507);
-        outputSerializedData.writeInt32(this.pts);
-        outputSerializedData.writeInt32(this.pts_count);
+        outputSerializedData.writeInt32(182326673);
+        Vector.serialize(outputSerializedData, this.blocked);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

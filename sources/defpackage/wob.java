@@ -1,3 +1,4 @@
 package defpackage;
-public final class wob extends RuntimeException {
+public interface wob extends sb3 {
+    void b(long j);
 }

@@ -6,50 +6,39 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class e0e extends TLMethod {
-    public agc filter;
+    public boolean emojis;
     private int flags;
     public int limit;
-    public int offset_id;
-    public p5c peer;
-    public p5c saved_peer_id;
+    public boolean masks;
+    public long offset_id;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
         TLObject tLObject;
-        if (1404185519 != i) {
+        if (1338747336 != i) {
             tLObject = null;
         } else {
             ?? tLObject2 = new TLObject();
-            tLObject2.positions = new ArrayList<>();
+            tLObject2.sets = new ArrayList<>();
             tLObject = tLObject2;
         }
-        return (tdd) TLObject.TLdeserialize("messages.searchResultsPositions", tLObject, inputSerializedData, i, z);
+        return (vcd) TLObject.TLdeserialize("messages.archivedStickers", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.getSearchResultsPositions";
+        return "messages.getArchivedStickers";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(-1669386480);
-        int i = this.flags;
-        if (this.saved_peer_id != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 4, z);
+        outputSerializedData.writeInt32(1475442322);
+        int flag = TLObject.setFlag(this.flags, 1, this.masks);
         this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.peer.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.saved_peer_id.serializeToStream(outputSerializedData);
-        }
-        this.filter.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.offset_id);
+        int flag2 = TLObject.setFlag(flag, 2, this.emojis);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeInt64(this.offset_id);
         outputSerializedData.writeInt32(this.limit);
     }
 }

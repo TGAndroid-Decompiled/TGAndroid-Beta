@@ -1,14 +1,9 @@
 package defpackage;
-public final class vwh implements mz7 {
-    public static final vwh a = new Object();
-    public static final kf4 b = new kf4("errorCode", h50.o(fhg.h(mkg.class, new hig(1))));
-    public static final kf4 c = new kf4("subjectSegmenterOptions", h50.o(fhg.h(mkg.class, new hig(2))));
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        yci yciVar = (yci) obj;
-        nz7 nz7Var = (nz7) obj2;
-        nz7Var.a(b, yciVar.a);
-        nz7Var.a(c, yciVar.b);
+public abstract class vwh {
+    public static void a() {
+        for (int i = 0; i < 4; i++) {
+            mk7.w1(i).d4.edit().remove("news_src_archive_answered").remove("news_src_folders_answered").remove("news_tr_answered").remove("news_pinch_done").apply();
+            nm.h3(new wx0(i, (byte) 6));
+        }
     }
 }

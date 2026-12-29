@@ -1,25 +1,24 @@
 package defpackage;
-public final class fof implements Runnable {
-    public final byte a;
-    public final iof b;
 
-    public fof(iof iofVar, byte b) {
-        this.a = b;
-        this.b = iofVar;
-    }
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
+public final class fof extends CharacterStyle implements UpdateAppearance {
+    public final byte a;
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        iof iofVar = this.b;
-        switch (b) {
+    public final void updateDrawState(TextPaint textPaint) {
+        switch (this.a) {
             case 0:
-                iofVar.performClick();
+                int alpha = textPaint.getAlpha();
+                textPaint.setColor(iof.S3);
+                textPaint.setAlpha((int) (alpha * 1.0f));
                 return;
             default:
-                iofVar.h.invalidate();
-                iofVar.n.invalidate();
-                iofVar.e.invalidate();
+                int alpha2 = textPaint.getAlpha();
+                textPaint.setColor(vof.e2);
+                textPaint.setAlpha(alpha2 / 2);
+                textPaint.clearShadowLayer();
                 return;
         }
     }

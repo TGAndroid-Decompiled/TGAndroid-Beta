@@ -1,133 +1,230 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class fn6 implements Runnable {
+import android.os.Bundle;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class fn6 implements RequestDelegate {
     public final byte a;
-    public final un6 b;
+    public final mn6 b;
+    public final vrd c;
 
-    public fn6(un6 un6Var, byte b) {
+    public fn6(mn6 mn6Var, vrd vrdVar, byte b) {
         this.a = b;
-        this.b = un6Var;
+        this.b = mn6Var;
+        this.c = vrdVar;
     }
 
     @Override
-    public final void run() {
-        hm2[] hm2VarArr;
-        View view;
-        byte b = this.a;
-        int i = 0;
-        un6 un6Var = this.b;
-        switch (b) {
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+        switch (this.a) {
             case 0:
-                sa9 sa9Var = un6Var.K;
-                byte b2 = un6Var.l0;
-                ul2 ul2Var = un6Var.f;
-                po6 po6Var = un6Var.y0;
-                if (po6Var.I1()) {
-                    nm.x1(un6Var);
-                } else if (b2 != 3 && (hm2VarArr = ul2Var.f) != null) {
-                    for (int length = hm2VarArr.length - 1; length >= 0; length--) {
-                        if (length == 0 || ul2Var.f[length].length() != 0) {
-                            ul2Var.f[length].requestFocus();
-                            hm2 hm2Var = ul2Var.f[length];
-                            hm2Var.setSelection(hm2Var.length());
-                            po6Var.d2(ul2Var.f[length]);
+                final mn6 mn6Var = this.b;
+                final vrd vrdVar = this.c;
+                nm.h3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        int i;
+                        byte b = r5;
+                        vrd vrdVar2 = vrdVar;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        mn6 mn6Var2 = mn6Var;
+                        switch (b) {
+                            case 0:
+                                byte b2 = mn6Var2.a;
+                                l7 l7Var = mn6Var2.c;
+                                kp6 kp6Var = mn6Var2.e0;
+                                kp6Var.O1(false, true);
+                                if (tL_error2 == null) {
+                                    mn6Var2.V = false;
+                                    kp6Var.b2(false, true);
+                                    mn6Var2.r();
+                                    if (tLObject2 instanceof e8d) {
+                                        e8d e8dVar = (e8d) tLObject2;
+                                        kp6Var.v0 = e8dVar.sim_check_required;
+                                        icd icdVar = e8dVar.terms_of_service;
+                                        if (icdVar != null) {
+                                            kp6Var.y0 = icdVar;
+                                        }
+                                        Bundle bundle = new Bundle();
+                                        bundle.putString("phoneFormated", mn6Var2.K);
+                                        bundle.putString("phoneHash", mn6Var2.L);
+                                        bundle.putString("code", vrdVar2.phone_code);
+                                        kp6Var.a2(5, true, bundle, false);
+                                    } else {
+                                        kp6Var.S1((d8d) tLObject2, false);
+                                    }
+                                } else if (tL_error2.text.contains("SESSION_PASSWORD_NEEDED")) {
+                                    TLMethod<?> tLMethod = new TLMethod<>();
+                                    i = ((e) kp6Var).currentAccount;
+                                    ConnectionsManager.getInstance(i).sendRequest(tLMethod, new fn6(mn6Var2, vrdVar2, (byte) 1), 10);
+                                    mn6Var2.r();
+                                } else {
+                                    mn6Var2.V = false;
+                                    if (b2 != 3) {
+                                        if (tL_error2.text.contains("PHONE_NUMBER_INVALID")) {
+                                            kp6Var.P1(fj6.M0(2131745599, null), fj6.M0(2131748821, "InvalidPhoneNumber"));
+                                        } else if (!tL_error2.text.contains("PHONE_CODE_EMPTY") && !tL_error2.text.contains("PHONE_CODE_INVALID")) {
+                                            if (tL_error2.text.contains("PHONE_CODE_EXPIRED")) {
+                                                mn6Var2.c(true);
+                                                kp6Var.a2(0, true, null, true);
+                                                kp6Var.P1(fj6.M0(2131745599, null), fj6.M0(2131751944, "CodeExpired"));
+                                            } else if (tL_error2.text.startsWith("FLOOD_WAIT")) {
+                                                kp6Var.P1(fj6.M0(2131745599, null), fj6.M0(2131750605, "FloodWait"));
+                                            } else {
+                                                String M0 = fj6.M0(2131745599, null);
+                                                kp6Var.P1(M0, fj6.M0(2131751028, "ErrorOccurred") + "\n" + tL_error2.text);
+                                            }
+                                        } else {
+                                            mn6Var2.s(false);
+                                            l7Var.post(new in6(mn6Var2, (byte) 0));
+                                            return;
+                                        }
+                                        l7Var.setText("");
+                                        l7Var.requestFocus();
+                                        return;
+                                    }
+                                    return;
+                                }
+                                if (b2 == 3) {
+                                    nm.U();
+                                    nm.C3(false);
+                                    return;
+                                }
+                                return;
+                            default:
+                                mn6Var2.V = false;
+                                kp6 kp6Var2 = mn6Var2.e0;
+                                kp6Var2.b2(false, true);
+                                if (tL_error2 == null) {
+                                    j6d j6dVar = (j6d) tLObject2;
+                                    if (!TwoStepVerificationActivity.j0(j6dVar, true)) {
+                                        qk.u0(kp6Var2.getParentActivity(), fj6.M0(2131743235, "UpdateAppAlert"), true);
+                                        return;
+                                    }
+                                    Bundle bundle2 = new Bundle();
+                                    SerializedData serializedData = new SerializedData(j6dVar.getObjectSize());
+                                    j6dVar.serializeToStream(serializedData);
+                                    bundle2.putString("password", Utilities.f(serializedData.toByteArray()));
+                                    bundle2.putString("phoneFormated", mn6Var2.K);
+                                    bundle2.putString("phoneHash", mn6Var2.L);
+                                    bundle2.putString("code", vrdVar2.phone_code);
+                                    kp6Var2.a2(6, true, bundle2, false);
+                                    return;
+                                }
+                                kp6Var2.P1(fj6.M0(2131745599, null), tL_error2.text);
+                                return;
                         }
                     }
-                }
-                pa9 pa9Var = un6Var.a;
-                if (pa9Var != null) {
-                    pa9Var.start();
-                }
-                if (b2 == 15) {
-                    sa9Var.getAnimatedDrawable().J(0, false, false);
-                    sa9Var.getAnimatedDrawable().start();
-                    return;
-                }
+                });
                 return;
-            case 1:
-                nm.h3(new fn6(un6Var, (byte) 6));
-                return;
-            case 2:
-                am6 am6Var = un6Var.x;
-                un6Var.w0 = false;
-                while (true) {
-                    hm2[] hm2VarArr2 = un6Var.f.f;
-                    if (i < hm2VarArr2.length) {
-                        hm2VarArr2[i].B(0.0f);
-                        i++;
-                    } else {
-                        if (un6Var.l0 == 15) {
-                            view = un6Var.J;
-                        } else {
-                            view = un6Var.H;
-                        }
-                        if (am6Var.getCurrentView() != view) {
-                            am6Var.showNext();
-                            return;
-                        }
-                        return;
-                    }
-                }
-            case 3:
-                nm.h3(new fn6(un6Var, (byte) 4));
-                return;
-            case 4:
-                sa9 sa9Var2 = un6Var.s;
-                sa9Var2.setAutoRepeat(true);
-                pa9 pa9Var2 = un6Var.U;
-                pa9Var2.J(0, false, false);
-                pa9Var2.G(1);
-                sa9Var2.setAnimation(pa9Var2);
-                sa9Var2.d();
-                return;
-            case 5:
-                try {
-                    un6Var.y0.fragmentView.performHapticFeedback(3, 2);
-                } catch (Exception unused) {
-                }
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(un6Var.getContext());
-                String M0 = ki6.M0(2131742144, null);
-                ze zeVar = alertDialog$Builder.a;
-                zeVar.V = M0;
-                zeVar.X = ki6.a0(null, null, 2131752477, emb.l(new StringBuilder("+"), un6Var.d, sf8.g()));
-                alertDialog$Builder.j(ki6.M0(2131747396, null), null);
-                zeVar.setOnDismissListener(new qn6(un6Var, (byte) 2));
-                alertDialog$Builder.o();
-                return;
-            case 6:
-                pa9 pa9Var3 = un6Var.V;
-                pa9Var3.v0 = new fn6(un6Var, (byte) 8);
-                sa9 sa9Var3 = un6Var.s;
-                sa9Var3.setAutoRepeat(false);
-                pa9Var3.J(0, false, false);
-                sa9Var3.setAnimation(pa9Var3);
-                sa9Var3.d();
-                return;
-            case 7:
-                un6Var.postDelayed(new fn6(un6Var, (byte) 9), 150L);
-                return;
-            case 8:
-                nm.h3(new fn6(un6Var, (byte) 10));
-                return;
-            case 9:
-                ul2 ul2Var2 = un6Var.f;
-                ul2Var2.e = false;
-                ul2Var2.f[0].requestFocus();
-                while (true) {
-                    hm2[] hm2VarArr3 = ul2Var2.f;
-                    if (i < hm2VarArr3.length) {
-                        hm2VarArr3[i].B(0.0f);
-                        i++;
-                    } else {
-                        return;
-                    }
-                }
             default:
-                sa9 sa9Var4 = un6Var.s;
-                sa9Var4.setAutoRepeat(false);
-                sa9Var4.setAnimation(un6Var.a);
+                final mn6 mn6Var2 = this.b;
+                final vrd vrdVar2 = this.c;
+                nm.h3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        int i;
+                        byte b = r5;
+                        vrd vrdVar22 = vrdVar2;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        mn6 mn6Var22 = mn6Var2;
+                        switch (b) {
+                            case 0:
+                                byte b2 = mn6Var22.a;
+                                l7 l7Var = mn6Var22.c;
+                                kp6 kp6Var = mn6Var22.e0;
+                                kp6Var.O1(false, true);
+                                if (tL_error2 == null) {
+                                    mn6Var22.V = false;
+                                    kp6Var.b2(false, true);
+                                    mn6Var22.r();
+                                    if (tLObject2 instanceof e8d) {
+                                        e8d e8dVar = (e8d) tLObject2;
+                                        kp6Var.v0 = e8dVar.sim_check_required;
+                                        icd icdVar = e8dVar.terms_of_service;
+                                        if (icdVar != null) {
+                                            kp6Var.y0 = icdVar;
+                                        }
+                                        Bundle bundle = new Bundle();
+                                        bundle.putString("phoneFormated", mn6Var22.K);
+                                        bundle.putString("phoneHash", mn6Var22.L);
+                                        bundle.putString("code", vrdVar22.phone_code);
+                                        kp6Var.a2(5, true, bundle, false);
+                                    } else {
+                                        kp6Var.S1((d8d) tLObject2, false);
+                                    }
+                                } else if (tL_error2.text.contains("SESSION_PASSWORD_NEEDED")) {
+                                    TLMethod<?> tLMethod = new TLMethod<>();
+                                    i = ((e) kp6Var).currentAccount;
+                                    ConnectionsManager.getInstance(i).sendRequest(tLMethod, new fn6(mn6Var22, vrdVar22, (byte) 1), 10);
+                                    mn6Var22.r();
+                                } else {
+                                    mn6Var22.V = false;
+                                    if (b2 != 3) {
+                                        if (tL_error2.text.contains("PHONE_NUMBER_INVALID")) {
+                                            kp6Var.P1(fj6.M0(2131745599, null), fj6.M0(2131748821, "InvalidPhoneNumber"));
+                                        } else if (!tL_error2.text.contains("PHONE_CODE_EMPTY") && !tL_error2.text.contains("PHONE_CODE_INVALID")) {
+                                            if (tL_error2.text.contains("PHONE_CODE_EXPIRED")) {
+                                                mn6Var22.c(true);
+                                                kp6Var.a2(0, true, null, true);
+                                                kp6Var.P1(fj6.M0(2131745599, null), fj6.M0(2131751944, "CodeExpired"));
+                                            } else if (tL_error2.text.startsWith("FLOOD_WAIT")) {
+                                                kp6Var.P1(fj6.M0(2131745599, null), fj6.M0(2131750605, "FloodWait"));
+                                            } else {
+                                                String M0 = fj6.M0(2131745599, null);
+                                                kp6Var.P1(M0, fj6.M0(2131751028, "ErrorOccurred") + "\n" + tL_error2.text);
+                                            }
+                                        } else {
+                                            mn6Var22.s(false);
+                                            l7Var.post(new in6(mn6Var22, (byte) 0));
+                                            return;
+                                        }
+                                        l7Var.setText("");
+                                        l7Var.requestFocus();
+                                        return;
+                                    }
+                                    return;
+                                }
+                                if (b2 == 3) {
+                                    nm.U();
+                                    nm.C3(false);
+                                    return;
+                                }
+                                return;
+                            default:
+                                mn6Var22.V = false;
+                                kp6 kp6Var2 = mn6Var22.e0;
+                                kp6Var2.b2(false, true);
+                                if (tL_error2 == null) {
+                                    j6d j6dVar = (j6d) tLObject2;
+                                    if (!TwoStepVerificationActivity.j0(j6dVar, true)) {
+                                        qk.u0(kp6Var2.getParentActivity(), fj6.M0(2131743235, "UpdateAppAlert"), true);
+                                        return;
+                                    }
+                                    Bundle bundle2 = new Bundle();
+                                    SerializedData serializedData = new SerializedData(j6dVar.getObjectSize());
+                                    j6dVar.serializeToStream(serializedData);
+                                    bundle2.putString("password", Utilities.f(serializedData.toByteArray()));
+                                    bundle2.putString("phoneFormated", mn6Var22.K);
+                                    bundle2.putString("phoneHash", mn6Var22.L);
+                                    bundle2.putString("code", vrdVar22.phone_code);
+                                    kp6Var2.a2(6, true, bundle2, false);
+                                    return;
+                                }
+                                kp6Var2.P1(fj6.M0(2131745599, null), tL_error2.text);
+                                return;
+                        }
+                    }
+                });
                 return;
         }
     }

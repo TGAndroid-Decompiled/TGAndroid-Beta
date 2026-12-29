@@ -1,36 +1,17 @@
 package defpackage;
+public final class q8h implements s08 {
+    public static final q8h a = new Object();
 
-import java.util.Iterator;
-public final class q8h extends u6h {
-    public final transient c9h s;
-    public final transient w8h w;
-
-    public q8h(c9h c9hVar, w8h w8hVar) {
-        super((byte) 5);
-        this.s = c9hVar;
-        this.w = w8hVar;
+    static {
+        zkg.l(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, new edg(1)), 2)), 3)));
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (this.s.get(obj) != null) {
-            return true;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return this.w.listIterator(0);
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        return this.w.p(objArr);
-    }
-
-    @Override
-    public final int size() {
-        return this.s.h;
+        throw new ClassCastException();
     }
 }

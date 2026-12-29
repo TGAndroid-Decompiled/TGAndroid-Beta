@@ -1,33 +1,18 @@
 package defpackage;
 
-import android.app.Dialog;
 import android.view.ViewTreeObserver;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class my1 implements ViewTreeObserver.OnPreDrawListener {
-    public final byte a;
-    public final Dialog b;
-    public final ChatActivityEnterView c;
+public final class my1 implements ViewTreeObserver.OnDrawListener {
+    public final rva a;
+    public final vha b;
 
-    public my1(ChatActivityEnterView chatActivityEnterView, Dialog dialog, byte b) {
-        this.a = b;
-        this.c = chatActivityEnterView;
-        this.b = dialog;
+    public my1(rva rvaVar, vha vhaVar) {
+        this.a = rvaVar;
+        this.b = vhaVar;
     }
 
     @Override
-    public final boolean onPreDraw() {
-        byte b = this.a;
-        Dialog dialog = this.b;
-        ChatActivityEnterView chatActivityEnterView = this.c;
-        switch (b) {
-            case 0:
-                chatActivityEnterView.t0.getViewTreeObserver().removeOnPreDrawListener(this);
-                chatActivityEnterView.t0.postDelayed(new ep1(dialog, (byte) 15), 100L);
-                return true;
-            default:
-                chatActivityEnterView.t0.getViewTreeObserver().removeOnPreDrawListener(this);
-                chatActivityEnterView.t0.postDelayed(new ep1(dialog, (byte) 15), 100L);
-                return true;
-        }
+    public final void onDraw() {
+        rva rvaVar = this.a;
+        rvaVar.post(new ip1(this, rvaVar, this.b, (byte) 8));
     }
 }

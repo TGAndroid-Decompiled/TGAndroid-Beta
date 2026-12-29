@@ -2,76 +2,68 @@ package defpackage;
 
 import android.app.Activity;
 import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.os.SystemClock;
 import android.view.View;
-import android.view.ViewGroup;
-public final class nq4 extends ViewGroup {
-    public final oq4 a;
+public final class nq4 extends View {
+    public final RectF a;
+    private final Path b;
+    public final al4 c;
+    public long d;
+    public final pq4 e;
 
-    public nq4(oq4 oq4Var, Activity activity) {
+    public nq4(pq4 pq4Var, Activity activity) {
         super(activity);
-        this.a = oq4Var;
-    }
-
-    public final int a() {
-        if (this.a.d) {
-            return nm.M(3.0f);
-        }
-        return 0;
+        this.e = pq4Var;
+        this.a = new RectF();
+        this.b = new Path();
+        this.c = new al4(this, (byte) 10);
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int i;
-        oq4 oq4Var = this.a;
-        if (oq4Var.e && aje.e3 != null) {
-            yw9 a0 = oq4Var.b.a0();
-            if (a0 != null) {
-                int a = a();
-                aje.e3.setAlpha(255);
-                float f = a;
-                aje.e3.a(canvas, a0.d(f, f, oq4Var.B - (a << 1), nm.M(2.0f)));
+    public final void onDraw(Canvas canvas) {
+        oq4 oq4Var;
+        sy9 sy9Var;
+        pq4 pq4Var = this.e;
+        boolean z = pq4Var.e;
+        mo8 mo8Var = pq4Var.b;
+        long duration = mo8Var.getDuration();
+        if (duration > 0 && yle.e2 != null) {
+            float a = mvh.a(((float) mo8Var.k()) / ((float) duration), 0.0f, 1.0f);
+            float O = nm.O(1.5f);
+            if (z) {
+                sy9Var = mo8Var.b0();
+            } else {
+                sy9Var = null;
             }
-        } else if (oq4Var.d && aje.e3 != null) {
-            int a2 = a();
-            aje.e3.setAlpha(255);
-            aje.e3.setBounds(a2 - nm.M(2.0f), a2 - nm.M(1.0f), nm.M(2.0f) + (oq4Var.B - a2), nm.M(2.0f) + (oq4Var.C - a2));
-            aje.e3.draw(canvas);
-            Paint paint = aje.Q1;
-            if (paint != null) {
-                paint.setColor(aje.v0(null, aje.la, false));
-                canvas.drawCircle(oq4Var.B / 2.0f, oq4Var.C / 2.0f, ((i - (a2 << 1)) / 2.0f) - nm.M(0.5f), aje.Q1);
+            sy9 sy9Var2 = sy9Var;
+            if (sy9Var2 != null) {
+                sy9Var2.h(0.0f, 0.0f, getWidth(), O, a, this.b);
+                canvas.drawPath(this.b, yle.e2);
+            } else {
+                RectF rectF = this.a;
+                rectF.set(O, O, getWidth() - O, getHeight() - O);
+                canvas.drawArc(rectF, -90.0f, a * 360.0f, false, yle.e2);
             }
         }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        oq4 oq4Var = this.a;
-        if (oq4Var.d) {
-            super.draw(canvas);
+        if (z && mo8Var.E() && (oq4Var = pq4Var.k) != null) {
+            oq4Var.invalidate();
+        }
+        al4 al4Var = this.c;
+        removeCallbacks(al4Var);
+        if (pq4Var.O) {
             return;
         }
-        canvas.save();
-        canvas.scale(oq4Var.B / oq4Var.l.getWidth(), oq4Var.C / oq4Var.l.getHeight());
-        super.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int a = a();
-        oq4 oq4Var = this.a;
-        oq4Var.l.layout(a, a, oq4Var.B - a, oq4Var.C - a);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
-        int a = a();
-        oq4 oq4Var = this.a;
-        int i3 = a << 1;
-        oq4Var.l.measure(View.MeasureSpec.makeMeasureSpec(oq4Var.B - i3, 1073741824), View.MeasureSpec.makeMeasureSpec(oq4Var.C - i3, 1073741824));
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (elapsedRealtime - this.d > 500) {
+            this.d = elapsedRealtime;
+            pq4Var.u();
+        }
+        if (mo8Var.g()) {
+            postInvalidateOnAnimation();
+        } else {
+            postDelayed(al4Var, 250L);
+        }
     }
 }

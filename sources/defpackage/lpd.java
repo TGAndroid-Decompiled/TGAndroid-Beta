@@ -1,35 +1,35 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 public final class lpd extends TLMethod {
-    public b9c bot;
+    public x8c key;
+    public ArrayList<y8c> rules = new ArrayList<>();
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        wid widVar;
-        if (i != 828000628) {
-            if (i != 1658259128) {
-                widVar = null;
-            } else {
-                widVar = new wid();
-            }
+        o6d o6dVar;
+        if (1352683077 != i) {
+            o6dVar = null;
         } else {
-            widVar = new wid();
+            o6dVar = new o6d();
         }
-        return (wid) TLObject.TLdeserialize("users.Users", widVar, inputSerializedData, i, z);
+        return (o6d) TLObject.TLdeserialize("account.privacyRules", o6dVar, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "bots.getBotRecommendations";
+        return "account.setPrivacy";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1581840363);
-        this.bot.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-906486552);
+        this.key.serializeToStream(outputSerializedData);
+        Vector.serialize(outputSerializedData, this.rules);
     }
 }

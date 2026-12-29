@@ -1,58 +1,28 @@
 package defpackage;
-public abstract class qt4 extends cne {
-    public final cne e;
+public abstract class qt4 implements b9a {
+    public final b9a a;
 
-    public qt4(cne cneVar) {
-        this.e = cneVar;
+    public qt4(b9a b9aVar) {
+        this.a = b9aVar;
     }
 
     @Override
-    public final int a(boolean z) {
-        return this.e.a(z);
+    public final boolean d() {
+        return this.a.d();
     }
 
     @Override
-    public int b(Object obj) {
-        return this.e.b(obj);
+    public final boolean e() {
+        return this.a.e();
     }
 
     @Override
-    public final int c(boolean z) {
-        return this.e.c(z);
+    public a9a f(long j) {
+        return this.a.f(j);
     }
 
     @Override
-    public int e(int i, int i2, boolean z) {
-        return this.e.e(i, i2, z);
-    }
-
-    @Override
-    public zme f(int i, zme zmeVar, boolean z) {
-        return this.e.f(i, zmeVar, z);
-    }
-
-    @Override
-    public final int h() {
-        return this.e.h();
-    }
-
-    @Override
-    public int k(int i, int i2, boolean z) {
-        return this.e.k(i, i2, z);
-    }
-
-    @Override
-    public Object l(int i) {
-        return this.e.l(i);
-    }
-
-    @Override
-    public bne m(int i, bne bneVar, long j) {
-        return this.e.m(i, bneVar, j);
-    }
-
-    @Override
-    public final int o() {
-        return this.e.o();
+    public long h() {
+        return this.a.h();
     }
 }

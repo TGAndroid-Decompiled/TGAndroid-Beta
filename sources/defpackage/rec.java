@@ -2,22 +2,20 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class rec extends ibc {
-    public gqb birthday;
-
+public final class rec extends aec {
     @Override
     public final String getName() {
-        return "messageActionSuggestBirthday";
+        return "messageActionChatEditTitle";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.birthday = gqb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.title = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(747579941);
-        this.birthday.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-1247687078);
+        outputSerializedData.writeString(this.title);
     }
 }

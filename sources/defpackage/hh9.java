@@ -1,22 +1,38 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.util.Log;
-public final class hh9 {
-    public final ih9 a;
-
-    public hh9(ih9 ih9Var) {
-        this.a = ih9Var;
+import android.database.Observable;
+public final class hh9 extends Observable {
+    public final boolean a() {
+        return !((Observable) this).mObservers.isEmpty();
     }
 
-    public static void a(String str, Bundle bundle) {
-        Log.d("MediaRouteProviderProxy", "Error: " + str + ", data: " + bundle);
+    public final void b() {
+        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
+            ((ih9) ((Observable) this).mObservers.get(size)).a();
+        }
     }
 
-    public final void b(Bundle bundle) {
-        String string = bundle.getString("groupableTitle");
-        ih9 ih9Var = this.a;
-        ih9Var.g = string;
-        ih9Var.h = bundle.getString("transferableTitle");
+    public final void c(int i, int i2) {
+        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
+            ((ih9) ((Observable) this).mObservers.get(size)).e(i, i2);
+        }
+    }
+
+    public final void d(int i, int i2, Object obj) {
+        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
+            ((ih9) ((Observable) this).mObservers.get(size)).c(i, i2, obj);
+        }
+    }
+
+    public final void e(int i, int i2) {
+        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
+            ((ih9) ((Observable) this).mObservers.get(size)).d(i, i2);
+        }
+    }
+
+    public final void f(int i, int i2) {
+        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
+            ((ih9) ((Observable) this).mObservers.get(size)).f(i, i2);
+        }
     }
 }

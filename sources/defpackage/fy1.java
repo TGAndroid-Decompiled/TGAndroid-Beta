@@ -1,63 +1,108 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
+import android.animation.AnimatorSet;
 import android.os.SystemClock;
-import android.view.View;
-import org.telegram.messenger.Utilities;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class fy1 extends odf {
-    public long n0;
-    public final ChatActivityEnterView o0;
+public final class fy1 implements Runnable {
+    public final byte a;
+    public final ChatActivityEnterView b;
 
-    public fy1(ChatActivityEnterView chatActivityEnterView, Context context) {
-        super(context);
-        this.o0 = chatActivityEnterView;
+    public fy1(ChatActivityEnterView chatActivityEnterView, byte b) {
+        this.a = b;
+        this.b = chatActivityEnterView;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        int i;
-        ChatActivityEnterView chatActivityEnterView = this.o0;
-        boolean o3 = chatActivityEnterView.o3();
-        this.a0 = o3;
-        if (o3) {
-            this.b0 = chatActivityEnterView.G2;
-            if (getVideoLength() > 1000) {
-                setMinProgressDiff(1000.0f / ((float) getVideoLength()));
-            }
-        }
-        if (!this.a0) {
-            this.n0 = 0L;
-            super.onDraw(canvas);
-            return;
-        }
-        long uptimeMillis = SystemClock.uptimeMillis();
-        if (this.n0 == 0 || getAlpha() <= 0.0f) {
-            this.n0 = uptimeMillis;
-        }
-        float interpolation = h63.g.getInterpolation(Utilities.i(((float) (uptimeMillis - this.n0)) / 180.0f, 1.0f, 0.0f));
-        if (interpolation < 1.0f) {
-            canvas2 = canvas;
-            i = canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (interpolation * 255.0f));
-        } else {
-            canvas2 = canvas;
-            i = -1;
-        }
-        super.onDraw(canvas2);
-        chatActivityEnterView.B0(canvas2, this);
-        if (i >= 0) {
-            canvas2.restoreToCount(i);
-            invalidate();
-        }
-    }
-
-    @Override
-    public final void onVisibilityChanged(View view, int i) {
-        super.onVisibilityChanged(view, i);
-        if (i != 0) {
-            this.n0 = 0L;
+    public final void run() {
+        long j;
+        long j2;
+        long j3;
+        byte b = this.a;
+        ChatActivityEnterView chatActivityEnterView = this.b;
+        switch (b) {
+            case 0:
+                fy1 fy1Var = chatActivityEnterView.j4;
+                if ((!chatActivityEnterView.N0() || !chatActivityEnterView.B()) && !e.hasSheets(chatActivityEnterView.H3) && !chatActivityEnterView.Q2 && chatActivityEnterView.I0 != null && chatActivityEnterView.c4 && !chatActivityEnterView.r3 && !nm.D && !nm.E) {
+                    zz1 zz1Var = chatActivityEnterView.R3;
+                    if (zz1Var != null) {
+                        zz1Var.B0();
+                    }
+                    chatActivityEnterView.I0.requestFocus();
+                    nm.J3(chatActivityEnterView.I0);
+                    nm.r(fy1Var);
+                    nm.i3(fy1Var, 100L);
+                    return;
+                }
+                return;
+            case 1:
+                fr3 fr3Var = chatActivityEnterView.B6;
+                if (fr3Var != null && fr3Var.d) {
+                    long j4 = fr3Var.e;
+                    if (j4 == 0) {
+                        j3 = 0;
+                    } else {
+                        long j5 = j4 + fr3Var.a;
+                        if (fr3Var.C) {
+                            j2 = 180;
+                        } else {
+                            j2 = 0;
+                        }
+                        j3 = j5 + j2;
+                    }
+                    j = j3 - SystemClock.uptimeMillis();
+                } else {
+                    j = 0;
+                }
+                if (j > 0) {
+                    nm.i3(this, j + 16);
+                    return;
+                }
+                chatActivityEnterView.F6 = null;
+                chatActivityEnterView.D6 = false;
+                chatActivityEnterView.E6 = true;
+                chatActivityEnterView.G6 = SystemClock.uptimeMillis();
+                fr3 fr3Var2 = chatActivityEnterView.B6;
+                if (fr3Var2 != null) {
+                    fr3Var2.c();
+                }
+                try {
+                    chatActivityEnterView.K1();
+                    return;
+                } finally {
+                    chatActivityEnterView.E6 = false;
+                    nm.i3(new hx1(chatActivityEnterView, (byte) 28), 450L);
+                }
+            case 2:
+                dy1 dy1Var = chatActivityEnterView.N0;
+                if (!chatActivityEnterView.Q2 && !chatActivityEnterView.x3 && chatActivityEnterView.I0 != null && dy1Var != null) {
+                    nq3 nq3Var = chatActivityEnterView.m1;
+                    if (nq3Var == null || !nq3Var.q()) {
+                        if (chatActivityEnterView.I0.length() != 0) {
+                            if (dy1Var.getVisibility() == 0 && dy1Var.getAlpha() >= 0.99f && chatActivityEnterView.s2.getVisibility() == 0 && chatActivityEnterView.j3 == null) {
+                                chatActivityEnterView.q1(dy1Var);
+                                return;
+                            }
+                        } else {
+                            return;
+                        }
+                    }
+                    int i = chatActivityEnterView.Y6 + 1;
+                    chatActivityEnterView.Y6 = i;
+                    if (i < 40) {
+                        nm.i3(this, 50L);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                AnimatorSet animatorSet = chatActivityEnterView.Z0;
+                if (animatorSet != null && !animatorSet.isRunning()) {
+                    chatActivityEnterView.Z0.start();
+                    return;
+                }
+                return;
         }
     }
 }

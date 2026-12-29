@@ -4,8 +4,8 @@ import android.graphics.Color;
 import org.telegram.messenger.Utilities;
 public final class rc {
     public final float a;
-    public final fj2 b;
-    public final fj2 c;
+    public final gj2 b;
+    public final gj2 c;
 
     public rc(float f) {
         this.a = f;
@@ -13,7 +13,7 @@ public final class rc {
         this.c = a(4.0f * f, new qc(f, (byte) 1));
     }
 
-    public static fj2 a(float f, qc qcVar) {
+    public static gj2 a(float f, qc qcVar) {
         float pow;
         float[] fArr = new float[32];
         int[] iArr = new int[32];
@@ -30,6 +30,6 @@ public final class rc {
             }
             iArr[i] = Color.argb(Math.round(Utilities.i(pow, 1.0f, 0.0f) * 255.0f), 255, 255, 255);
         }
-        return new fj2(fArr, iArr, (byte) 4);
+        return new gj2(fArr, iArr, (byte) 4);
     }
 }

@@ -1,10 +1,28 @@
 package defpackage;
-public final class lca extends wx4 implements kx4 {
-    public static final lca a = new wx4(2, oca.class, "createSegment", "createSegment(JLkotlinx/coroutines/sync/SemaphoreSegment;)Lkotlinx/coroutines/sync/SemaphoreSegment;", 1);
+
+import android.view.View;
+public final class lca implements View.OnClickListener {
+    public final byte a;
+    public final qca b;
+
+    public lca(qca qcaVar, byte b) {
+        this.a = b;
+        this.b = qcaVar;
+    }
 
     @Override
-    public final Object invoke(Object obj, Object obj2) {
-        int i = oca.a;
-        return new pca(((Number) obj).longValue(), (pca) obj2, 0);
+    public final void onClick(View view) {
+        byte b = this.a;
+        qca qcaVar = this.b;
+        switch (b) {
+            case 0:
+                qcaVar.Y1.clear();
+                qcaVar.S1.d.b(true);
+                qcaVar.e1(true, false);
+                return;
+            default:
+                qcaVar.Z0(false);
+                return;
+        }
     }
 }

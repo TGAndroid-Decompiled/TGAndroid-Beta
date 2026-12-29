@@ -1,57 +1,89 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.TypedArray;
-import android.graphics.drawable.Drawable;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
-import android.widget.ImageView;
-import android.widget.ProgressBar;
-import java.util.ArrayList;
-public final class t07 extends ArrayAdapter implements AdapterView.OnItemClickListener {
-    public final LayoutInflater a;
-    public final Drawable b;
-    public final Drawable c;
-    public final Drawable d;
-    public final Drawable e;
+import android.net.Uri;
+import j$.util.Objects;
+public class t07 {
+    public static final String h;
+    public static final String i;
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public static final String n;
+    public final Uri a;
+    public final String b;
+    public final String c;
+    public final int d;
+    public final int e;
+    public final String f;
+    public final String g;
 
-    public t07(Context context, ArrayList arrayList) {
-        super(context, 0, arrayList);
-        this.a = LayoutInflater.from(context);
-        TypedArray obtainStyledAttributes = getContext().obtainStyledAttributes(new int[]{2130968868, 2130968877, 2130968874, 2130968873});
-        this.b = ypg.a(context, obtainStyledAttributes.getResourceId(0, 0));
-        this.c = ypg.a(context, obtainStyledAttributes.getResourceId(1, 0));
-        this.d = ypg.a(context, obtainStyledAttributes.getResourceId(2, 0));
-        this.e = ypg.a(context, obtainStyledAttributes.getResourceId(3, 0));
-        obtainStyledAttributes.recycle();
+    static {
+        String str = lbf.a;
+        h = "0";
+        i = "1";
+        j = "2";
+        k = "3";
+        l = "4";
+        m = "5";
+        n = "6";
     }
 
-    @Override
-    public final boolean areAllItemsEnabled() {
+    public t07(s07 s07Var) {
+        this.a = s07Var.a;
+        this.b = s07Var.b;
+        this.c = s07Var.c;
+        this.d = s07Var.d;
+        this.e = s07Var.e;
+        this.f = s07Var.f;
+        this.g = s07Var.g;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof t07)) {
+            return false;
+        }
+        t07 t07Var = (t07) obj;
+        if (this.a.equals(t07Var.a) && Objects.equals(this.b, t07Var.b) && Objects.equals(this.c, t07Var.c) && this.d == t07Var.d && this.e == t07Var.e && Objects.equals(this.f, t07Var.f) && Objects.equals(this.g, t07Var.g)) {
+            return true;
+        }
         return false;
     }
 
-    @Override
-    public final android.view.View getView(int r7, android.view.View r8, android.view.ViewGroup r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.t07.getView(int, android.view.View, android.view.ViewGroup):android.view.View");
-    }
-
-    @Override
-    public final boolean isEnabled(int i) {
-        return ((o27) getItem(i)).g;
-    }
-
-    @Override
-    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
-        o27 o27Var = (o27) getItem(i);
-        ImageView imageView = (ImageView) view.findViewById(2131296543);
-        ProgressBar progressBar = (ProgressBar) view.findViewById(2131296545);
-        if (imageView != null && progressBar != null) {
-            imageView.setVisibility(8);
-            progressBar.setVisibility(0);
+    public final int hashCode() {
+        int hashCode;
+        int hashCode2;
+        int hashCode3;
+        int hashCode4 = this.a.hashCode() * 31;
+        int i2 = 0;
+        String str = this.b;
+        if (str == null) {
+            hashCode = 0;
+        } else {
+            hashCode = str.hashCode();
         }
-        o27Var.l();
+        int i3 = (hashCode4 + hashCode) * 31;
+        String str2 = this.c;
+        if (str2 == null) {
+            hashCode2 = 0;
+        } else {
+            hashCode2 = str2.hashCode();
+        }
+        int i4 = (((((i3 + hashCode2) * 31) + this.d) * 31) + this.e) * 31;
+        String str3 = this.f;
+        if (str3 == null) {
+            hashCode3 = 0;
+        } else {
+            hashCode3 = str3.hashCode();
+        }
+        int i5 = (i4 + hashCode3) * 31;
+        String str4 = this.g;
+        if (str4 != null) {
+            i2 = str4.hashCode();
+        }
+        return i5 + i2;
     }
 }

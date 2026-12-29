@@ -1,11 +1,27 @@
 package defpackage;
-public enum zpe extends vre {
-    public zpe() {
-        super("ScriptDataDoubleEscapeStart", 27);
+public final class zpe extends dqe {
+    @Override
+    public final int b(Object obj) {
+        return -1;
     }
 
     @Override
-    public final void c(fpe fpeVar, xl1 xl1Var) {
-        vre.a(fpeVar, xl1Var, vre.V, vre.O);
+    public final aqe f(int i, aqe aqeVar, boolean z) {
+        throw new IndexOutOfBoundsException();
+    }
+
+    @Override
+    public final int h() {
+        return 0;
+    }
+
+    @Override
+    public final Object l(int i) {
+        throw new IndexOutOfBoundsException();
+    }
+
+    @Override
+    public final int o() {
+        return 0;
     }
 }

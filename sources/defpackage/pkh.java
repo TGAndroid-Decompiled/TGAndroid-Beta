@@ -1,51 +1,55 @@
 package defpackage;
-public abstract class pkh {
-    public static void a(String str, boolean z) {
-        if (z) {
-            return;
-        }
-        throw c78.a(str, null);
+
+import java.util.Arrays;
+public final class pkh extends nlh {
+    public final long a;
+
+    public pkh(long j) {
+        this.a = j;
     }
 
-    public static int b(int i) {
-        if (i != 20) {
-            if (i != 30) {
-                switch (i) {
-                    case 5:
-                        return 80000;
-                    case 6:
-                        return 768000;
-                    case 7:
-                        return 192000;
-                    case 8:
-                        return 2250000;
-                    case 9:
-                        return 40000;
-                    case 10:
-                        return 100000;
-                    case 11:
-                        return 16000;
-                    case 12:
-                        return 7000;
-                    default:
-                        switch (i) {
-                            case 14:
-                                return 3062500;
-                            case 15:
-                                return 8000;
-                            case 16:
-                                return 256000;
-                            case 17:
-                                return 336000;
-                            case 18:
-                                return 768000;
-                            default:
-                                return -2147483647;
-                        }
-                }
-            }
-            return 2250000;
+    @Override
+    public final int compareTo(Object obj) {
+        nlh nlhVar = (nlh) obj;
+        if (zza() != nlhVar.zza()) {
+            return zza() - nlhVar.zza();
         }
-        return 63750;
+        int i = (Math.abs(this.a) > Math.abs(((pkh) nlhVar).a) ? 1 : (Math.abs(this.a) == Math.abs(((pkh) nlhVar).a) ? 0 : -1));
+        if (i < 0) {
+            return -1;
+        }
+        if (i > 0) {
+            return 1;
+        }
+        return 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && pkh.class == obj.getClass() && this.a == ((pkh) obj).a) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(zza()), Long.valueOf(this.a)});
+    }
+
+    public final String toString() {
+        return Long.toString(this.a);
+    }
+
+    @Override
+    public final int zza() {
+        byte b;
+        if (this.a >= 0) {
+            b = 0;
+        } else {
+            b = 32;
+        }
+        return nlh.c(b);
     }
 }

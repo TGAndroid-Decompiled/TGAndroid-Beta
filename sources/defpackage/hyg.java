@@ -1,17 +1,32 @@
 package defpackage;
-public final class hyg implements mz7 {
-    public static final hyg a = new Object();
 
-    static {
-        fhg.l(emb.q(rag.class, emb.s(emb.q(rag.class, new k9g(1)), 2)));
+import java.util.Arrays;
+public final class hyg {
+    public final hbi a;
+    public final Boolean b;
+    public final iii c;
+
+    public hyg(sbg sbgVar) {
+        this.a = (hbi) sbgVar.b;
+        this.b = (Boolean) sbgVar.c;
+        this.c = (iii) sbgVar.d;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        throw new ClassCastException();
+        if (!(obj instanceof hyg)) {
+            return false;
+        }
+        hyg hygVar = (hyg) obj;
+        if (kxh.a(this.a, hygVar.a) && kxh.a(this.b, hygVar.b) && kxh.a(null, null) && kxh.a(this.c, hygVar.c)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
     }
 }

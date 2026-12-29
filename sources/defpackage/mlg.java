@@ -1,17 +1,29 @@
 package defpackage;
-public final class mlg implements mz7 {
-    public static final mlg a = new Object();
 
-    static {
-        fhg.l(emb.q(rag.class, emb.s(emb.q(rag.class, emb.s(emb.q(rag.class, new k9g(1)), 2)), 3)));
+import java.util.AbstractMap;
+public final class mlg extends nig {
+    public final rlg h;
+
+    public mlg(rlg rlgVar) {
+        super((byte) 1);
+        this.h = rlgVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Object get(int i) {
+        rlg rlgVar = this.h;
+        ldi.a(i, rlgVar.r ? 1 : 0);
+        int i2 = i << 1;
+        Object[] objArr = rlgVar.n;
+        Object obj = objArr[i2];
+        obj.getClass();
+        Object obj2 = objArr[i2 + 1];
+        obj2.getClass();
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    }
+
+    @Override
+    public final int size() {
+        return this.h.r ? 1 : 0;
     }
 }

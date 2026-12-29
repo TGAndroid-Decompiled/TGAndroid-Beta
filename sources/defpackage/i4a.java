@@ -1,48 +1,33 @@
 package defpackage;
+public class i4a extends b2 implements tz2 {
+    public final wy2 e;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-public final class i4a extends FrameLayout implements tie {
-    private final Path a;
-    public in0 b;
-
-    public i4a(Activity activity) {
-        super(activity);
-        this.a = new Path();
+    public i4a(wy2 wy2Var, jz2 jz2Var) {
+        super(jz2Var, true);
+        this.e = wy2Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.a);
-        super.dispatchDraw(canvas);
-        canvas.restore();
+    public final boolean A() {
+        return true;
     }
 
     @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        this.a.rewind();
-        this.a.addRoundRect(nm.M(9.0f), nm.M(9.0f), i - nm.M(9.0f), i2 - nm.M(9.0f), nm.M(16.0f), nm.M(16.0f), Path.Direction.CW);
-    }
-
-    public void setBlurredBackground(in0 in0Var) {
-        this.b = in0Var;
-        setBackground(in0Var);
+    public void f(Object obj) {
+        k6f.c(ish.a(this.e), ggh.a(obj));
     }
 
     @Override
-    public final void updateColors() {
-        in0 in0Var = this.b;
-        if (in0Var != null) {
-            in0Var.updateColors();
+    public void g(Object obj) {
+        this.e.resumeWith(ggh.a(obj));
+    }
+
+    @Override
+    public final tz2 getCallerFrame() {
+        wy2 wy2Var = this.e;
+        if (wy2Var instanceof tz2) {
+            return (tz2) wy2Var;
         }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+        return null;
     }
 }

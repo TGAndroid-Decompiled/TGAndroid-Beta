@@ -2,25 +2,24 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class s3e extends TLMethod {
-    public boolean enabled;
+    public String hash;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+        return ldd.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.toggleDialogFilterTags";
+        return "messages.importChatInvite";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-47326647);
-        outputSerializedData.writeBool(this.enabled);
+        outputSerializedData.writeInt32(-560905362);
+        outputSerializedData.writeString(this.hash);
     }
 }

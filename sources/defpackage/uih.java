@@ -1,12 +1,16 @@
 package defpackage;
-public final class uih extends i2h {
-    public final void c(nkh nkhVar) {
-        b();
-        gjh.q((gjh) this.b, (glh) nkhVar.a());
-    }
 
-    public final void d(wsh wshVar) {
-        b();
-        gjh.s((gjh) this.b, (eth) wshVar.a());
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+public abstract class uih {
+    public static final byte[] a;
+
+    static {
+        Charset.forName("US-ASCII");
+        Charset.forName("UTF-8");
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        a = bArr;
+        ByteBuffer.wrap(bArr);
     }
 }

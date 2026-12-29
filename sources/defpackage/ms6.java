@@ -1,12 +1,20 @@
 package defpackage;
-public final class ms6 {
-    public long a;
-    public long b;
-    public long c;
-    public boolean d;
-    public long e;
-    public String f;
-    public String g;
-    public String h;
-    public String i;
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class ms6 extends c4 {
+    public static final Parcelable.Creator<ms6> CREATOR = new o4h((byte) 22);
+    public final String a;
+
+    public ms6(String str) {
+        ryh.i(str, "json must not be null");
+        this.a = str;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = n0i.r(parcel, 20293);
+        n0i.l(parcel, 2, this.a);
+        n0i.s(parcel, r);
+    }
 }

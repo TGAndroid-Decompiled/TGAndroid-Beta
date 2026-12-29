@@ -1,39 +1,19 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.Messenger;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class mpg implements Parcelable {
-    public static final Parcelable.Creator<mpg> CREATOR = new sbg((byte) 17);
-    public final Messenger a;
+import java.util.concurrent.Executor;
+public final class mpg {
+    public static final mpg d = new mpg();
+    public final Runnable a;
+    public final Executor b;
+    public mpg c;
 
-    public mpg(IBinder iBinder) {
-        this.a = new Messenger(iBinder);
+    public mpg() {
+        this.a = null;
+        this.b = null;
     }
 
-    @Override
-    public final int describeContents() {
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj != null) {
-            try {
-                return this.a.getBinder().equals(((mpg) obj).a.getBinder());
-            } catch (ClassCastException unused) {
-                return false;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.getBinder().hashCode();
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeStrongBinder(this.a.getBinder());
+    public mpg(Runnable runnable, Executor executor) {
+        this.a = runnable;
+        this.b = executor;
     }
 }

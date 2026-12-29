@@ -2,23 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-public final class dxc extends zsc {
-    public TLRPC.Message message;
+public final class dxc extends rvc {
+    public int shortcut_id;
 
     @Override
     public final String getName() {
-        return "updateQuickReplyMessage";
+        return "updateDeleteQuickReply";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.message = TLRPC.Message.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.shortcut_id = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1040518415);
-        this.message.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(1407644140);
+        outputSerializedData.writeInt32(this.shortcut_id);
     }
 }

@@ -1,14 +1,17 @@
 package defpackage;
-public abstract class gnh {
-    public static final xmh a = new Object();
-    public static final xmh b;
+public final class gnh implements s08 {
+    public static final gnh a = new Object();
 
     static {
-        xmh xmhVar = null;
-        try {
-            xmhVar = (xmh) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+        zkg.l(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, new cpg(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
         }
-        b = xmhVar;
+        throw new ClassCastException();
     }
 }

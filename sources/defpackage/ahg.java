@@ -1,26 +1,19 @@
 package defpackage;
-
-import java.io.Serializable;
-import java.util.Arrays;
-public final class ahg implements Serializable {
-    public final Object a;
-
-    public ahg(Object obj) {
-        this.a = obj;
-    }
+public final class ahg extends pjg {
+    public static final ahg a = new Object();
 
     public final boolean equals(Object obj) {
-        if (obj instanceof ahg) {
-            return w3i.a(this.a, ((ahg) obj).a);
+        if (obj == this) {
+            return true;
         }
         return false;
     }
 
     public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
+        return 2040732332;
     }
 
     public final String toString() {
-        return ss6.o("Suppliers.ofInstance(", this.a.toString(), ")");
+        return "Optional.absent()";
     }
 }

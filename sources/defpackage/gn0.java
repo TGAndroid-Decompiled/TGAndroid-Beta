@@ -8,14 +8,14 @@ import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.RenderNode;
 import android.os.Build;
-public final class gn0 extends fsg {
+public final class gn0 extends zvg {
     public final float a = nm.O(0.55f);
     public final Outline b = new Outline();
     public final Rect c = new Rect();
     public final RenderNode d;
     public final RenderNode e;
     public final Paint f;
-    public rd6 g;
+    public vd6 g;
     public boolean h;
     public boolean i;
     public final RectF j;
@@ -44,20 +44,20 @@ public final class gn0 extends fsg {
     }
 
     @Override
-    public final void b(Canvas canvas, u65 u65Var) {
+    public final void b(Canvas canvas, v65 v65Var) {
         in0 in0Var = this.k;
         hn0 hn0Var = in0Var.V;
         if (!this.d.hasDisplayList() || this.h) {
             e();
         }
-        int q1 = aje.q1(this.d.getAlpha() * in0Var.a0, in0Var.x);
+        int q1 = yle.q1(this.d.getAlpha() * in0Var.a0, in0Var.x);
         int alpha = Color.alpha(q1);
         Paint paint = this.f;
         if (alpha != 0) {
             paint.setShadowLayer(in0Var.Y, 0.0f, in0Var.Z, q1);
             hn0Var.d(canvas, paint, in0Var.X);
         }
-        int q12 = aje.q1(this.d.getAlpha() * in0Var.a0, in0Var.J);
+        int q12 = yle.q1(this.d.getAlpha() * in0Var.a0, in0Var.J);
         if (Color.alpha(q12) != 0) {
             paint.setShadowLayer(this.a, 0.0f, 0.0f, q12);
             hn0Var.d(canvas, paint, in0Var.X);
@@ -130,7 +130,7 @@ public final class gn0 extends fsg {
         }
         if (z != z2 && Build.VERSION.SDK_INT >= 33) {
             if (z) {
-                this.g = new rd6(this.e);
+                this.g = new vd6(this.e);
             } else {
                 this.g = null;
                 this.e.setRenderEffect(null);

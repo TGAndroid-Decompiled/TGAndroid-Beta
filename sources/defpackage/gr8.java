@@ -1,144 +1,139 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.net.Uri;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 import android.text.TextUtils;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-public abstract class gr8 extends FrameLayout {
-    public final mn a;
-    public final TextView b;
-    public final li2 c;
-    public final ir8 d;
+import java.io.File;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.RadialProgress2;
+public final class gr8 extends dr8 {
+    public final String b;
+    public final Uri c;
+    public final String d;
+    public final long e;
+    public final String f;
+    public final Drawable h;
+    public final StaticLayout n;
 
-    public gr8(ir8 ir8Var, Context context) {
-        super(context);
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        this.d = ir8Var;
-        cke.h(aje.c5, null, this);
-        mn mnVar = new mn(getContext());
-        this.a = mnVar;
-        mnVar.setTextSize(1, 14.0f);
-        mnVar.setTypeface(nm.o());
-        int i7 = aje.Z6;
-        cke.X(mnVar, i7, null);
-        mnVar.setSingleLine(true);
-        mnVar.setEllipsize(TextUtils.TruncateAt.END);
-        if (ki6.a0) {
-            i = 5;
-        } else {
-            i = 3;
+    public gr8(String str) {
+        long j;
+        String str2;
+        this.b = str;
+        this.c = null;
+        File file = new File(str);
+        try {
+            j = file.length();
+        } catch (Throwable unused) {
+            j = 0;
         }
-        mnVar.setGravity(i | 16);
-        TextView textView = new TextView(getContext());
-        this.b = textView;
-        textView.setTextSize(1, 14.0f);
-        cke.X(textView, i7, null);
-        if (ki6.a0) {
-            i2 = 5;
+        this.e = j;
+        String name = file.getName();
+        this.d = name;
+        String[] split = name.split("\\.");
+        if (split.length > 1) {
+            str2 = split[split.length - 1];
         } else {
-            i2 = 3;
+            str2 = "?";
         }
-        textView.setGravity(i2 | 16);
-        li2 li2Var = new li2(this, getContext(), (byte) 3);
-        this.c = li2Var;
-        li2Var.setTextSize(nm.M(14.0f));
-        cke.U(li2Var, i7, null);
-        if (ki6.a0) {
-            i3 = 3;
+        this.f = str2;
+        int p1 = nm.p1(name, false);
+        if (p1 != 0) {
+            this.h = a.b.getResources().getDrawable(p1);
         } else {
-            i3 = 5;
+            this.h = null;
         }
-        li2Var.setGravity(i3);
-        li2Var.setOnClickListener(new fr8(this, (byte) 0));
-        boolean z = ki6.a0;
-        if (z) {
-            i4 = 5;
-        } else {
-            i4 = 3;
-        }
-        int i8 = i4 | 48;
-        if (z) {
-            i5 = 0;
-        } else {
-            i5 = 16;
-        }
-        addView(mnVar, nqh.d(-2, -1.0f, i8, i5, 0.0f, z ? 16 : 0, 0.0f));
-        if (ki6.a0) {
-            i6 = 5;
-        } else {
-            i6 = 3;
-        }
-        addView(textView, nqh.d(-2, -1.0f, i6 | 48, 0.0f, 0.0f, 0.0f, 0.0f));
-        addView(li2Var, nqh.d(-2, -1.0f, (ki6.a0 ? 3 : 5) | 48, 16.0f, 0.0f, 16.0f, 0.0f));
-    }
-
-    public final void a(String str, ArrayList arrayList, int i, int i2, int i3, boolean z) {
-        SpannableStringBuilder spannableStringBuilder;
-        mn mnVar = this.a;
-        if (arrayList != null) {
-            yv7.i(mnVar);
-            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(str);
-            sy6.j(arrayList, str, spannableStringBuilder2, -1);
-            CharSequence m = nz3.m(spannableStringBuilder2, mnVar.getPaint().getFontMetricsInt(), false, null, 0);
-            xa7.P5(m, arrayList, mnVar.getPaint().getFontMetricsInt(), false);
-            mnVar.setText(m);
-        } else {
-            mnVar.setText(nz3.m(str, mnVar.getPaint().getFontMetricsInt(), false, null, 0));
-        }
-        String format = String.format("%d", Integer.valueOf(i));
-        if (ki6.a0) {
-            spannableStringBuilder = new SpannableStringBuilder(mq1.o(i, "% – "));
-        } else {
-            spannableStringBuilder = new SpannableStringBuilder(rh4.p(i, " – ", "%"));
-        }
-        spannableStringBuilder.setSpan(new a3f(nm.o()), 3, format.length() + 3, 33);
-        this.b.setText(spannableStringBuilder);
-        li2 li2Var = this.c;
-        if (i3 == 0) {
-            if (this.d.r1.quiz) {
-                li2Var.c(ki6.G(i2, "Answer", new Object[0]), z, true);
-            } else {
-                li2Var.c(ki6.G(i2, "Vote", new Object[0]), z, true);
-            }
-        } else if (i3 == 1) {
-            li2Var.c(ki6.M0(2131746735, null), z, true);
-        } else {
-            li2Var.c(ki6.M0(2131746739, null), z, true);
-        }
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        boolean z2 = ki6.a0;
-        TextView textView = this.b;
-        mn mnVar = this.a;
-        if (z2) {
-            int left = mnVar.getLeft() - textView.getMeasuredWidth();
-            textView.layout(left, textView.getTop(), textView.getMeasuredWidth() + left, textView.getBottom());
+        if (!TextUtils.isEmpty(str2)) {
+            TextPaint textPaint = new TextPaint(1);
+            y69.o(textPaint, nm.M(13.0f));
+            textPaint.setColor(yle.v0(null, yle.kj, false));
+            this.n = new StaticLayout(TextUtils.ellipsize(str2, textPaint, nm.M(34.0f), TextUtils.TruncateAt.END), textPaint, nm.M(34.0f), Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
             return;
         }
-        int right = mnVar.getRight();
-        textView.layout(right, textView.getTop(), textView.getMeasuredWidth() + right, textView.getBottom());
+        this.n = null;
+    }
+
+    public static fr8 d(View view, String str, String str2, TLRPC.Document document, dc7 dc7Var) {
+        fr8 fr8Var = new fr8();
+        fr8Var.a.setColor(yle.v0(null, yle.A6, false));
+        fr8Var.b.setColor(yle.v0(null, yle.s6, false));
+        fr8Var.d = true;
+        RadialProgress2 radialProgress2 = new RadialProgress2(view, null);
+        fr8Var.c = radialProgress2;
+        radialProgress2.setCircleRadius(nm.M(21.0f));
+        fr8Var.c.f(yle.Te, yle.Ue, yle.fd, yle.gd);
+        if (dc7.X3(document)) {
+            if (dc7.k3(document)) {
+                TLRPC.PhotoSize y = pg4.y(document.thumbs, nm.M(22.0f), true, null, false);
+                fr8Var.c.i(pg4.y(document.thumbs, nm.M(44.0f), true, y, true), y, document, dc7Var);
+            } else {
+                String u0 = dc7.u0(document, true);
+                boolean isEmpty = TextUtils.isEmpty(u0);
+                RadialProgress2 radialProgress22 = fr8Var.c;
+                if (!isEmpty) {
+                    radialProgress22.g(u0);
+                } else {
+                    radialProgress22.h(null, null, null);
+                }
+            }
+            fr8Var.c.setIcon(0, false, false);
+        } else {
+            fr8Var.c.setIcon(5, false, false);
+        }
+        if (str == null) {
+            str = "";
+        }
+        fr8Var.e = str;
+        fr8Var.f = str2;
+        fr8Var.m = -1;
+        fr8Var.g = null;
+        fr8Var.h = null;
+        fr8Var.invalidateSelf();
+        view.addOnAttachStateChangeListener(new er8(fr8Var));
+        return fr8Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(nm.M(32.0f), 1073741824);
-        TextView textView = this.b;
-        measureChildWithMargins(textView, i, 0, makeMeasureSpec, 0);
-        li2 li2Var = this.c;
-        measureChildWithMargins(li2Var, i, 0, makeMeasureSpec, 0);
-        int measuredWidth = li2Var.getMeasuredWidth() + textView.getMeasuredWidth();
-        measureChildWithMargins(this.a, i, nm.M(32.0f) + measuredWidth, makeMeasureSpec, 0);
-        setMeasuredDimension(View.MeasureSpec.getSize(i), nm.M(32.0f));
+    public final void c(Canvas canvas, int i, int i2) {
+        Drawable drawable = this.h;
+        if (drawable != null) {
+            drawable.setBounds(0, 0, i, i2);
+            drawable.draw(canvas);
+            canvas.save();
+            canvas.translate((i - nm.M(34.0f)) / 2.0f, nm.M(15.0f));
+            this.n.draw(canvas);
+            canvas.restore();
+        }
+    }
+
+    public gr8(Uri uri) {
+        this.b = null;
+        this.c = uri;
+        String w = MediaController.w(uri);
+        this.d = w;
+        String[] split = w.split("\\.");
+        String str = split.length > 1 ? split[split.length - 1] : "?";
+        this.f = str;
+        this.e = 0L;
+        int p1 = nm.p1(w, false);
+        if (p1 != 0) {
+            this.h = a.b.getResources().getDrawable(p1);
+        } else {
+            this.h = null;
+        }
+        if (!TextUtils.isEmpty(str)) {
+            TextPaint textPaint = new TextPaint(1);
+            y69.o(textPaint, nm.M(13.0f));
+            textPaint.setColor(yle.v0(null, yle.kj, false));
+            this.n = new StaticLayout(TextUtils.ellipsize(str, textPaint, nm.M(34.0f), TextUtils.TruncateAt.END), textPaint, nm.M(34.0f), Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
+            return;
+        }
+        this.n = null;
     }
 }

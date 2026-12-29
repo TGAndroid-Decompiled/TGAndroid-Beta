@@ -1,17 +1,20 @@
 package defpackage;
 
-import android.view.View;
-public final class jd8 implements View.OnClickListener {
-    public final byte a;
-    public final bf8 b;
-
-    public jd8(bf8 bf8Var, byte b) {
-        this.a = b;
-        this.b = bf8Var;
-    }
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class jd8 extends c4 {
+    public static final Parcelable.Creator<jd8> CREATOR = new zag((byte) 15);
+    public int a;
+    public Bundle b;
 
     @Override
-    public final void onClick(android.view.View r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jd8.onClick(android.view.View):void");
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = n0i.r(parcel, 20293);
+        int i2 = this.a;
+        n0i.q(parcel, 2, 4);
+        parcel.writeInt(i2);
+        n0i.b(parcel, 3, this.b);
+        n0i.s(parcel, r);
     }
 }

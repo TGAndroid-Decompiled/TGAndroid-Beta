@@ -1,13 +1,25 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-public final class pzb extends nzb {
+import org.telegram.tgnet.OutputSerializedData;
+public class pzb extends bxb {
+    public static final int constructor = 1704108455;
+
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+    public String getName() {
+        return "chatForbidden";
+    }
+
+    @Override
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
         this.id = inputSerializedData.readInt64(z);
-        this.access_hash = inputSerializedData.readInt64(z);
-        this.size = inputSerializedData.readInt32(z);
-        this.dc_id = inputSerializedData.readInt32(z);
-        this.key_fingerprint = inputSerializedData.readInt32(z);
+        this.title = inputSerializedData.readString(z);
+    }
+
+    @Override
+    public void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1704108455);
+        outputSerializedData.writeInt64(this.id);
+        outputSerializedData.writeString(this.title);
     }
 }

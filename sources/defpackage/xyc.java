@@ -2,22 +2,25 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class xyc extends zsc {
-    public a2d state;
+public final class xyc extends rvc {
+    public h2c message;
+    public int qts;
 
     @Override
     public final String getName() {
-        return "updateWalletState";
+        return "updateNewEncryptedMessage";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.state = a2d.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.message = h2c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.qts = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1791226538);
-        this.state.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(314359194);
+        this.message.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.qts);
     }
 }

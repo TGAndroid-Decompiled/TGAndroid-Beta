@@ -10,7 +10,7 @@ public final class nm0 {
     public int d;
     public boolean e;
     public boolean f;
-    public v67 g;
+    public c87 g;
     public ArrayList h;
     public boolean i;
     public final ArrayList j;

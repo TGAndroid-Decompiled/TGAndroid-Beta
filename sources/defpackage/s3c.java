@@ -1,51 +1,27 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-public final class s3c extends q3c {
-    public final byte a;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public abstract class s3c extends TLObject {
+    public int date;
+    public boolean from_admin;
+    public ukc from_id;
+    public int id;
+    public TLRPC.TL_textWithEntities message;
+    public long paid_message_stars;
 
-    public s3c(byte b) {
-        this.a = b;
-    }
-
-    @Override
-    public final String getName() {
-        switch (this.a) {
-            case 0:
-                return "inputEncryptedFileLocation";
-            default:
-                return "inputSecureFileLocation";
+    public static s3c TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tL_groupCallMessage_layer216;
+        if (i != -1870862194) {
+            if (i != 445316222) {
+                tL_groupCallMessage_layer216 = null;
+            } else {
+                tL_groupCallMessage_layer216 = new TLObject();
+            }
+        } else {
+            tL_groupCallMessage_layer216 = new TLRPC.TL_groupCallMessage_layer216();
         }
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        switch (this.a) {
-            case 0:
-                this.id = inputSerializedData.readInt64(z);
-                this.access_hash = inputSerializedData.readInt64(z);
-                return;
-            default:
-                this.id = inputSerializedData.readInt64(z);
-                this.access_hash = inputSerializedData.readInt64(z);
-                return;
-        }
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        switch (this.a) {
-            case 0:
-                outputSerializedData.writeInt32(-182231723);
-                outputSerializedData.writeInt64(this.id);
-                outputSerializedData.writeInt64(this.access_hash);
-                return;
-            default:
-                outputSerializedData.writeInt32(-876089816);
-                outputSerializedData.writeInt64(this.id);
-                outputSerializedData.writeInt64(this.access_hash);
-                return;
-        }
+        return (s3c) TLObject.TLdeserialize("GroupCallMessage", tL_groupCallMessage_layer216, inputSerializedData, i, z);
     }
 }

@@ -57,8 +57,8 @@ public final class w extends FrameLayout {
             if (photoViewer.L0()) {
                 photoViewer.y(true);
                 return false;
-            } else if (my2.e().E) {
-                my2.e().c();
+            } else if (oy2.e().E) {
+                oy2.e().c();
                 return false;
             } else {
                 PhotoViewer.s0().A(true, false);
@@ -75,7 +75,7 @@ public final class w extends FrameLayout {
 
     @Override
     public final void draw(Canvas canvas) {
-        Drawable[] drawableArr = PhotoViewer.i9;
+        Drawable[] drawableArr = PhotoViewer.m9;
         super.draw(canvas);
     }
 
@@ -135,11 +135,11 @@ public final class w extends FrameLayout {
                 photoViewer.c6 = A1;
                 photoViewer.Z5 = 0.0f;
                 photoViewer.a6 = 0.0f;
-                photoViewer.J2(A1);
+                photoViewer.K2(A1);
             }
             CheckBox checkBox = photoViewer.R0;
             if (checkBox != null) {
-                checkBox.post(new hh8(this, (byte) 13));
+                checkBox.post(new zh8(this, (byte) 15));
             }
         }
         if (photoViewer.W5) {

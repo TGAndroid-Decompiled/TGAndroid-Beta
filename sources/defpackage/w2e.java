@@ -1,39 +1,40 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class w2e extends TLMethod {
-    public NativeByteBuffer data;
-    public j3c peer;
-    public long random_id;
+    private int flags;
+    public long hash;
+    public g8c peer;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return udd.a(inputSerializedData, i, z);
-    }
-
-    @Override
-    public final void freeResources() {
-        NativeByteBuffer nativeByteBuffer;
-        if (!this.disableFree && (nativeByteBuffer = this.data) != null) {
-            nativeByteBuffer.reuse();
-            this.data = null;
-        }
+        return igd.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.sendEncryptedService";
+        return "messages.getSavedReactionTags";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(852769188);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt64(this.random_id);
-        outputSerializedData.writeByteBuffer(this.data);
+        boolean z;
+        outputSerializedData.writeInt32(909631579);
+        int i = this.flags;
+        if (this.peer != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.peer.serializeToStream(outputSerializedData);
+        }
+        outputSerializedData.writeInt64(this.hash);
     }
 }

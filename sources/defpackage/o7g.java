@@ -1,82 +1,70 @@
 package defpackage;
 
-import java.util.Collection;
-import java.util.Iterator;
-public final class o7g extends lja {
-    public final hr2 b;
-    public final s9g c;
+import android.os.Looper;
+import android.os.Message;
+import android.util.Log;
+import java.util.concurrent.locks.ReentrantLock;
+public final class o7g extends yi9 {
+    public final byte a;
+    public final Object b;
 
-    public o7g(s9g s9gVar, hr2 hr2Var) {
-        super((byte) 3);
-        this.c = s9gVar;
-        hr2Var.getClass();
-        this.b = hr2Var;
+    public o7g(Object obj, Looper looper, byte b) {
+        super(looper, (byte) 1);
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void clear() {
-        Iterator it = iterator();
-        while (true) {
-            d3 d3Var = (d3) it;
-            if (d3Var.hasNext()) {
-                d3Var.next();
-                d3Var.remove();
-            } else {
-                return;
-            }
+    public final void handleMessage(Message message) {
+        switch (this.a) {
+            case 0:
+                q7g q7gVar = (q7g) this.b;
+                int i = message.what;
+                if (i != 1) {
+                    if (i != 2) {
+                        StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 20);
+                        sb.append("Unknown message id: ");
+                        sb.append(i);
+                        Log.w("GoogleApiClientImpl", sb.toString());
+                        return;
+                    }
+                    q7gVar.g();
+                    return;
+                }
+                ReentrantLock reentrantLock = q7gVar.b;
+                reentrantLock.lock();
+                try {
+                    if (q7gVar.e()) {
+                        q7gVar.j();
+                    }
+                    return;
+                } finally {
+                    reentrantLock.unlock();
+                }
+            default:
+                int i2 = message.what;
+                if (i2 != 1) {
+                    if (i2 != 2) {
+                        StringBuilder sb2 = new StringBuilder(String.valueOf(i2).length() + 20);
+                        sb2.append("Unknown message id: ");
+                        sb2.append(i2);
+                        Log.w("GACStateManager", sb2.toString());
+                        return;
+                    }
+                    throw ((RuntimeException) message.obj);
+                }
+                u7g u7gVar = (u7g) message.obj;
+                v7g v7gVar = (v7g) this.b;
+                u7gVar.getClass();
+                v7gVar.a.lock();
+                try {
+                    if (v7gVar.m == u7gVar.a) {
+                        u7gVar.a();
+                    }
+                    return;
+                } finally {
+                    v7gVar.a.unlock();
+                }
         }
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        return this.b.containsKey(obj);
-    }
-
-    @Override
-    public final boolean containsAll(Collection collection) {
-        return this.b.keySet().containsAll(collection);
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (this != obj && !this.b.keySet().equals(obj)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final int hashCode() {
-        return this.b.keySet().hashCode();
-    }
-
-    @Override
-    public final boolean isEmpty() {
-        return this.b.isEmpty();
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return new d3(this, this.b.entrySet().iterator(), (byte) 7);
-    }
-
-    @Override
-    public final boolean remove(Object obj) {
-        Collection collection = (Collection) this.b.remove(obj);
-        if (collection != null) {
-            int size = collection.size();
-            collection.clear();
-            this.c.d -= size;
-            if (size > 0) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final int size() {
-        return this.b.size();
     }
 }

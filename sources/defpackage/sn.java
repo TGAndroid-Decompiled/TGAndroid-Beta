@@ -19,7 +19,7 @@ public final class sn {
     public sn(float f, View view, long j, long j2, Interpolator interpolator) {
         this.f = (short) 0;
         this.g = 200L;
-        h63 h63Var = h63.f;
+        i63 i63Var = i63.f;
         this.a = view;
         this.d = f;
         this.c = f;
@@ -43,13 +43,13 @@ public final class sn {
         if (!this.i) {
             return 0.0f;
         }
-        return trh.a(((float) ((SystemClock.elapsedRealtime() - this.j) - this.f)) / ((float) this.g), 0.0f, 1.0f);
+        return mvh.a(((float) ((SystemClock.elapsedRealtime() - this.j) - this.f)) / ((float) this.g), 0.0f, 1.0f);
     }
 
     public final float c() {
         if (this.i) {
             long elapsedRealtime = SystemClock.elapsedRealtime();
-            float a = trh.a(((float) ((elapsedRealtime - this.j) - this.f)) / ((float) this.g), 0.0f, 1.0f);
+            float a = mvh.a(((float) ((elapsedRealtime - this.j) - this.f)) / ((float) this.g), 0.0f, 1.0f);
             if (elapsedRealtime - this.j >= this.f) {
                 float f = this.k;
                 float f2 = this.d;
@@ -117,21 +117,21 @@ public final class sn {
         return f(z2, f);
     }
 
-    public sn(long j, long j2, h63 h63Var) {
+    public sn(long j, long j2, i63 i63Var) {
         this.f = (short) 0;
         this.g = 200L;
-        h63 h63Var2 = h63.f;
+        i63 i63Var2 = i63.f;
         this.a = null;
         this.f = (int) j;
         this.g = j2;
-        this.h = h63Var;
+        this.h = i63Var;
         this.e = true;
     }
 
     public sn(View view) {
         this.f = (short) 0;
         this.g = 200L;
-        this.h = h63.f;
+        this.h = i63.f;
         this.a = view;
         this.e = true;
     }
@@ -139,7 +139,7 @@ public final class sn {
     public sn(long j, View view, Interpolator interpolator) {
         this.f = (short) 0;
         this.g = 200L;
-        h63 h63Var = h63.f;
+        i63 i63Var = i63.f;
         this.a = view;
         this.g = j;
         this.h = interpolator;
@@ -149,7 +149,7 @@ public final class sn {
     public sn(View view, long j, long j2, Interpolator interpolator) {
         this.f = (short) 0;
         this.g = 200L;
-        h63 h63Var = h63.f;
+        i63 i63Var = i63.f;
         this.a = view;
         this.f = (int) j;
         this.g = j2;
@@ -160,52 +160,52 @@ public final class sn {
     public sn(Runnable runnable) {
         this.f = (short) 0;
         this.g = 200L;
-        this.h = h63.f;
+        this.h = i63.f;
         this.b = runnable;
         this.e = true;
     }
 
-    public sn(Runnable runnable, long j, h63 h63Var) {
+    public sn(Runnable runnable, long j, i63 i63Var) {
         this.f = (short) 0;
         this.g = 200L;
-        h63 h63Var2 = h63.f;
+        i63 i63Var2 = i63.f;
         this.b = runnable;
         this.g = j;
-        this.h = h63Var;
+        this.h = i63Var;
         this.e = true;
     }
 
-    public sn(Runnable runnable, long j, h63 h63Var, int i) {
+    public sn(Runnable runnable, long j, i63 i63Var, int i) {
         this.f = (short) 0;
         this.g = 200L;
-        h63 h63Var2 = h63.f;
+        i63 i63Var2 = i63.f;
         this.b = runnable;
         this.f = (short) 0;
         this.g = j;
-        this.h = h63Var;
+        this.h = i63Var;
         this.e = true;
     }
 
     public sn(long j, Interpolator interpolator) {
         this.f = (short) 0;
         this.g = 200L;
-        h63 h63Var = h63.f;
+        i63 i63Var = i63.f;
         this.a = null;
         this.g = j;
         this.h = interpolator;
         this.e = true;
     }
 
-    public sn(float f, Runnable runnable, long j, long j2, h63 h63Var) {
+    public sn(float f, Runnable runnable, long j, long j2, i63 i63Var) {
         this.f = (short) 0;
         this.g = 200L;
-        h63 h63Var2 = h63.f;
+        i63 i63Var2 = i63.f;
         this.b = runnable;
         this.d = f;
         this.c = f;
         this.f = (int) j;
         this.g = j2;
-        this.h = h63Var;
+        this.h = i63Var;
         this.e = false;
     }
 }

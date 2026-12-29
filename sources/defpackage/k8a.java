@@ -1,39 +1,109 @@
 package defpackage;
+public final class k8a implements h5f {
+    public final j8a a;
+    public final r88 b = new r88(32);
+    public int c;
+    public int d;
+    public boolean e;
+    public boolean f;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class k8a extends nd5 {
-    public final byte Q;
-    public final v9a R;
-
-    public k8a(v9a v9aVar, byte b) {
-        super(40);
-        this.Q = b;
-        this.R = v9aVar;
+    public k8a(j8a j8aVar) {
+        this.a = j8aVar;
     }
 
     @Override
-    public final void u0(RecyclerView recyclerView, hg9 hg9Var, int i) {
-        switch (this.Q) {
-            case 0:
-                try {
-                    yz3 yz3Var = new yz3((byte) 3, recyclerView.getContext(), this);
-                    yz3Var.a = i;
-                    v0(yz3Var);
-                    return;
-                } catch (Exception e) {
-                    tg4.g(e, true);
-                    return;
-                }
-            default:
-                try {
-                    yz3 yz3Var2 = new yz3((byte) 5, recyclerView.getContext(), this);
-                    yz3Var2.a = i;
-                    v0(yz3Var2);
-                    return;
-                } catch (Exception e2) {
-                    tg4.g(e2, true);
-                    return;
-                }
+    public final void a(int i, r88 r88Var) {
+        boolean z;
+        int i2;
+        boolean z2;
+        if ((i & 1) != 0) {
+            z = true;
+        } else {
+            z = false;
         }
+        if (z) {
+            i2 = r88Var.b + r88Var.A();
+        } else {
+            i2 = -1;
+        }
+        if (this.f) {
+            if (z) {
+                this.f = false;
+                r88Var.N(i2);
+                this.d = 0;
+            } else {
+                return;
+            }
+        }
+        while (r88Var.a() > 0) {
+            int i3 = this.d;
+            r88 r88Var2 = this.b;
+            if (i3 < 3) {
+                if (i3 == 0) {
+                    int A = r88Var.A();
+                    r88Var.N(r88Var.b - 1);
+                    if (A == 255) {
+                        this.f = true;
+                        return;
+                    }
+                }
+                int min = Math.min(r88Var.a(), 3 - this.d);
+                r88Var.k(this.d, min, r88Var2.a);
+                int i4 = this.d + min;
+                this.d = i4;
+                if (i4 == 3) {
+                    r88Var2.N(0);
+                    r88Var2.M(3);
+                    r88Var2.O(1);
+                    int A2 = r88Var2.A();
+                    int A3 = r88Var2.A();
+                    if ((A2 & 128) != 0) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    this.e = z2;
+                    int i5 = (((A2 & 15) << 8) | A3) + 3;
+                    this.c = i5;
+                    byte[] bArr = r88Var2.a;
+                    if (bArr.length < i5) {
+                        r88Var2.c(Math.min(4098, Math.max(i5, bArr.length << 1)));
+                    }
+                }
+            } else {
+                int min2 = Math.min(r88Var.a(), this.c - this.d);
+                r88Var.k(this.d, min2, r88Var2.a);
+                int i6 = this.d + min2;
+                this.d = i6;
+                int i7 = this.c;
+                if (i6 != i7) {
+                    continue;
+                } else {
+                    if (this.e) {
+                        if (lbf.q(0, i7, -1, r88Var2.a) != 0) {
+                            this.f = true;
+                            return;
+                        }
+                        r88Var2.M(this.c - 4);
+                    } else {
+                        r88Var2.M(i7);
+                    }
+                    r88Var2.N(0);
+                    this.a.e(r88Var2);
+                    this.d = 0;
+                }
+            }
+        }
+    }
+
+    @Override
+    public final void f(bre breVar, zb4 zb4Var, g5f g5fVar) {
+        this.a.f(breVar, zb4Var, g5fVar);
+        this.f = true;
+    }
+
+    @Override
+    public final void g() {
+        this.f = true;
     }
 }

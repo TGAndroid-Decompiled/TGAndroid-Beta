@@ -1,22 +1,17 @@
 package defpackage;
-
-import java.util.concurrent.CancellationException;
-public final class lvg {
-    public static final lvg b;
-    public static final lvg c;
-    public final CancellationException a;
+public final class lvg implements s08 {
+    public static final lvg a = new Object();
 
     static {
-        if (a7i.d) {
-            c = null;
-            b = null;
-            return;
-        }
-        c = new lvg(null);
-        b = new lvg(null);
+        zkg.l(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, new icg(1)), 2)), 3)));
     }
 
-    public lvg(CancellationException cancellationException) {
-        this.a = cancellationException;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

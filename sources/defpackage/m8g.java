@@ -1,79 +1,52 @@
 package defpackage;
 
-import java.util.ListIterator;
-public final class m8g extends b5f implements ListIterator {
-    public final int b;
-    public int c;
-    public final a9g d;
+import android.content.Context;
+import android.os.Bundle;
+import java.util.Set;
+public final class m8g extends d7g implements x75, y75 {
+    public static final sy5 l = r8g.a;
+    public final Context c;
+    public final yi9 d;
+    public final sy5 e;
+    public final Set f;
+    public final bi4 i;
+    public gua j;
+    public a8g k;
 
-    public m8g(a9g a9gVar, int i) {
-        super((byte) 6);
-        int size = a9gVar.size();
-        v9i.b(i, size);
-        this.b = size;
-        this.c = i;
-        this.d = a9gVar;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
+    public m8g(Context context, yi9 yi9Var, bi4 bi4Var) {
+        super((byte) 1);
+        this.c = context;
+        this.d = yi9Var;
+        this.i = bi4Var;
+        this.f = (Set) bi4Var.b;
+        this.e = l;
     }
 
     @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
+    public final void U(g9g g9gVar) {
+        this.d.post(new ay4((Object) this, (Object) g9gVar, false, (byte) 16));
     }
 
     @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
+    public final void onConnected(Bundle bundle) {
+        this.j.B(this);
+    }
+
+    @Override
+    public final void onConnectionFailed(wu2 wu2Var) {
+        this.k.b(wu2Var);
+    }
+
+    @Override
+    public final void onConnectionSuspended(int i) {
+        a8g a8gVar = this.k;
+        y7g y7gVar = (y7g) a8gVar.f.s.get(a8gVar.b);
+        if (y7gVar != null) {
+            if (y7gVar.k) {
+                y7gVar.k(new wu2(17, null, null));
+            } else {
+                y7gVar.onConnectionSuspended(i);
+            }
         }
-        return false;
-    }
-
-    @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
-        }
-        ua5.n();
-        return null;
-    }
-
-    @Override
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        ua5.n();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
     }
 }

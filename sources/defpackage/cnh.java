@@ -1,16 +1,17 @@
 package defpackage;
-public abstract class cnh {
-    public static int a(int i) {
-        return (int) (Integer.rotateLeft((int) (i * (-862048943)), 15) * 461845907);
+public final class cnh implements s08 {
+    public static final cnh a = new Object();
+
+    static {
+        zkg.l(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, new cpg(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)));
     }
 
-    public static int b(Object obj) {
-        int hashCode;
+    @Override
+    public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            hashCode = 0;
-        } else {
-            hashCode = obj.hashCode();
+            t08 t08Var = (t08) obj2;
+            throw null;
         }
-        return a(hashCode);
+        throw new ClassCastException();
     }
 }

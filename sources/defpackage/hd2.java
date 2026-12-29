@@ -1,204 +1,107 @@
 package defpackage;
 
+import android.graphics.Path;
+import android.graphics.Rect;
 import android.graphics.RectF;
-import android.text.style.CharacterStyle;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_keyboard;
-public interface hd2 {
-    void A(od2 od2Var);
-
-    boolean A1(od2 od2Var, tub tubVar);
-
-    void B1(xa7 xa7Var, String str, String str2, String str3, String str4, int i, int i2);
-
-    boolean C0(long j);
-
-    void D1(od2 od2Var);
-
-    void E(od2 od2Var, TLRPC.Document document, RectF rectF);
-
-    boolean E1();
-
-    void F(od2 od2Var);
-
-    void G0(od2 od2Var, boolean z);
-
-    void G1(od2 od2Var, es0 es0Var);
-
-    void H(od2 od2Var, int i, float f, float f2, boolean z);
-
-    void H0(od2 od2Var);
-
-    void I1();
-
-    boolean J();
-
-    boolean J1(nn nnVar);
-
-    void K(od2 od2Var, CharacterStyle characterStyle, boolean z);
-
-    boolean L();
-
-    boolean L1(od2 od2Var, qzc qzcVar);
-
-    int N();
-
-    void N1(od2 od2Var, TLObject tLObject, boolean z);
-
-    void O(od2 od2Var);
-
-    void O1(od2 od2Var);
-
-    int P(od2 od2Var);
-
-    void P0(od2 od2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto);
-
-    void P1(od2 od2Var);
-
-    void Q(od2 od2Var);
-
-    om8 Q1();
-
-    hw1 R();
-
-    void R1(String str, String str2);
-
-    void S0(od2 od2Var);
-
-    boolean S1(long j);
-
-    void T(xa7 xa7Var);
-
-    void T0(od2 od2Var, float f, float f2);
-
-    boolean U0(od2 od2Var, nsc nscVar);
-
-    void U1(od2 od2Var, dc8 dc8Var);
-
-    void V0(od2 od2Var, qzc qzcVar, TLRPC.Document document, String str);
-
-    void V1(od2 od2Var);
-
-    String W0(od2 od2Var);
-
-    void W1(od2 od2Var, qzc qzcVar, float f, float f2);
-
-    void X(int i);
-
-    boolean X1(xa7 xa7Var);
-
-    boolean Y();
-
-    void Y0(od2 od2Var);
-
-    void Y1(od2 od2Var, TL_keyboard.KeyboardInlineButton keyboardInlineButton);
-
-    CharacterStyle Z(od2 od2Var);
-
-    boolean Z1(od2 od2Var);
-
-    boolean a1(od2 od2Var, TL_iv.PageBlock pageBlock);
-
-    boolean b0();
-
-    void b1();
-
-    void b2(od2 od2Var, float f, float f2);
-
-    boolean c();
-
-    void c0(od2 od2Var, tub tubVar, int i, float f, float f2, boolean z);
-
-    void c1(od2 od2Var);
-
-    void d0(xa7 xa7Var);
-
-    void d1(od2 od2Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2);
-
-    void d2();
-
-    void e0(String str);
-
-    void e1(od2 od2Var);
-
-    void e2(od2 od2Var);
-
-    void f0(od2 od2Var, int i);
-
-    void f1(od2 od2Var);
-
-    void f2(od2 od2Var, boolean z, boolean z2);
-
-    void g1(od2 od2Var, ArrayList arrayList, int i, int i2, int i3);
-
-    boolean g2(int i);
-
-    void h0(od2 od2Var);
-
-    boolean h2(od2 od2Var, xa7 xa7Var);
-
-    boolean i0(od2 od2Var, boolean z);
-
-    void i2();
-
-    boolean j();
-
-    void j1(od2 od2Var, float f, float f2);
-
-    void k0(od2 od2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto);
-
-    void k1(od2 od2Var);
-
-    dhe k2();
-
-    void l2(od2 od2Var);
-
-    void m0(od2 od2Var, int i, int i2);
-
-    boolean m1(od2 od2Var, nsc nscVar, boolean z);
-
-    void n();
-
-    boolean n1();
-
-    boolean o1(xa7 xa7Var);
-
-    void p(od2 od2Var);
-
-    boolean p1(od2 od2Var, int i);
-
-    void r(od2 od2Var, TLRPC.PollAnswer pollAnswer, TLRPC.MessageMedia messageMedia, int i);
-
-    void s0(od2 od2Var, float f, float f2, boolean z);
-
-    void s1(od2 od2Var, boolean z);
-
-    void t();
-
-    void t0();
-
-    void t1(ta7 ta7Var);
-
-    void u(od2 od2Var, efc efcVar);
-
-    boolean v0(od2 od2Var, TLRPC.PollAnswer pollAnswer);
-
-    String w(long j);
-
-    void w0(od2 od2Var, long j);
-
-    boolean x0(od2 od2Var);
-
-    void x1(od2 od2Var, int i);
-
-    int y0();
-
-    void y1(od2 od2Var, boolean z, boolean z2);
-
-    void z(od2 od2Var, float f, float f2);
-
-    void z1(od2 od2Var, j2d j2dVar, String str, boolean z);
+public final class hd2 extends md2 {
+    public final boolean d;
+    public final pd2 e;
+
+    public hd2(pd2 pd2Var, int i) {
+        this.e = pd2Var;
+        this.d = i;
+    }
+
+    @Override
+    public final void a() {
+        float f;
+        boolean z;
+        ub7 ub7Var;
+        vd2 vd2Var;
+        int i;
+        int i2;
+        Rect bounds = getBounds();
+        RectF rectF = this.b;
+        rectF.set(bounds.left, bounds.top, bounds.right, bounds.bottom);
+        this.c.rewind();
+        pd2 pd2Var = this.e;
+        int[] iArr = pd2Var.O2;
+        boolean z2 = this.d;
+        int i3 = iArr[z2 ? 1 : 0];
+        if (i3 != 3 && i3 != 4) {
+            float f2 = 0.0f;
+            if (i3 == 2) {
+                dc7 dc7Var = pd2Var.W5;
+                if (dc7Var != null && dc7Var.c4()) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                for (int i4 = 0; i4 < 4; i4++) {
+                    if (!pd2Var.H2) {
+                        if (z) {
+                            i = 3;
+                        } else {
+                            i = 2;
+                        }
+                        if (i4 == i) {
+                            float[] fArr = pd2.Se;
+                            int i5 = i4 << 1;
+                            float M = nm.M(apa.U0);
+                            fArr[i5 + 1] = M;
+                            fArr[i5] = M;
+                        } else if (((pd2Var.I6 && pd2Var.O == null) || pd2Var.I) && (i4 == 2 || i4 == 3)) {
+                            float[] fArr2 = pd2.Se;
+                            int i6 = i4 << 1;
+                            int i7 = i6 + 1;
+                            if (pd2Var.I) {
+                                i2 = Math.min(5, apa.U0);
+                            } else {
+                                i2 = apa.U0;
+                            }
+                            float M2 = nm.M(i2);
+                            fArr2[i7] = M2;
+                            fArr2[i6] = M2;
+                        }
+                    }
+                    float[] fArr3 = pd2.Se;
+                    int i8 = i4 << 1;
+                    fArr3[i8 + 1] = 0.0f;
+                    fArr3[i8] = 0.0f;
+                }
+                if (!z && !pd2Var.M && (ub7Var = pd2Var.O) == null && (ub7Var == null || ((vd2Var = pd2Var.A2) != null && vd2Var.b))) {
+                    this.c.moveTo(rectF.left + nm.M(6.0f), rectF.top);
+                    this.c.lineTo(rectF.left + nm.M(6.0f), (rectF.bottom - nm.M(6.0f)) - nm.M(5.0f));
+                    RectF rectF2 = nm.P;
+                    rectF2.set(rectF.left + nm.M(-7.0f), rectF.bottom - nm.M(23.0f), rectF.left + nm.M(6.0f), rectF.bottom);
+                    this.c.arcTo(rectF2, 0.0f, 83.0f, false);
+                    float f3 = rectF.right;
+                    float[] fArr4 = pd2.Se;
+                    float f4 = rectF.bottom;
+                    rectF2.set(f3 - (fArr4[4] * 2.0f), f4 - (fArr4[5] * 2.0f), f3, f4);
+                    this.c.arcTo(rectF2, 90.0f, -90.0f, false);
+                    this.c.lineTo(rectF.right, rectF.top);
+                    this.c.close();
+                } else {
+                    this.c.addRoundRect(rectF, pd2.Se, Path.Direction.CW);
+                }
+                this.c.close();
+                return;
+            }
+            if (i3 == 0) {
+                f2 = nm.M(6.0f);
+            }
+            this.c.addRoundRect(rectF, f2, f2, Path.Direction.CW);
+            return;
+        }
+        Path path = this.c;
+        float centerX = rectF.centerX();
+        float centerY = rectF.centerY();
+        if (iArr[z2 ? 1 : 0] == 3) {
+            f = 16.0f;
+        } else {
+            f = 20.0f;
+        }
+        path.addCircle(centerX, centerY, nm.M(f), Path.Direction.CW);
+    }
 }

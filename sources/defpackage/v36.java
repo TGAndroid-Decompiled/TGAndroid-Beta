@@ -1,8 +1,6 @@
 package defpackage;
-
-import java.lang.annotation.Retention;
-import java.lang.annotation.RetentionPolicy;
-@Retention(RetentionPolicy.RUNTIME)
-public @interface v36 {
-    String[] names();
+public class v36 extends ria {
+    public v36(int i) {
+        super(mob.j(i, "An unknown field for index "));
+    }
 }

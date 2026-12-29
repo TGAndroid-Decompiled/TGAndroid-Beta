@@ -1,14 +1,27 @@
 package defpackage;
 
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class s4d extends q4d {
+import org.telegram.tgnet.TLObject;
+public final class s4d extends TLObject {
+    public byte[] signature;
+    public int timestamp;
+
     @Override
     public final String getName() {
-        return "account.wallPapersNotModified";
+        return "walletOwnershipProof";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.timestamp = inputSerializedData.readInt32(z);
+        this.signature = inputSerializedData.readByteArray(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(471437699);
+        outputSerializedData.writeInt32(1622985485);
+        outputSerializedData.writeInt32(this.timestamp);
+        outputSerializedData.writeByteArray(this.signature);
     }
 }

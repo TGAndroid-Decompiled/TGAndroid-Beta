@@ -1,95 +1,110 @@
 package defpackage;
 
-import android.graphics.BlendMode;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.RecordingCanvas;
-import android.graphics.RenderNode;
-import android.graphics.RuntimeShader;
-import android.graphics.Shader;
-public final class q15 {
-    public static String f;
-    public final Paint a;
-    public final Paint b;
-    public final RuntimeShader c;
-    public final RuntimeShader d;
-    public final RenderNode e;
+import android.content.Intent;
+import android.net.Uri;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class q15 extends d01 {
+    public final TLRPC.TL_payments_checkedGiftCode R1;
+    public final boolean S1;
+    public p15 T1;
+    public final String U1;
 
-    public q15(RuntimeShader runtimeShader, RuntimeShader runtimeShader2) {
-        BlendMode blendMode;
-        Paint paint = new Paint();
-        this.a = paint;
-        Paint paint2 = new Paint();
-        this.b = paint2;
-        this.e = new RenderNode("giftClub");
-        this.c = runtimeShader;
-        this.d = runtimeShader2;
-        paint.setShader(runtimeShader);
-        paint2.setShader(runtimeShader2);
-        blendMode = BlendMode.PLUS;
-        paint2.setBlendMode(blendMode);
-    }
-
-    public static q15 a() {
-        try {
-            if (f == null) {
-                f = nm.z2(null, 2131624052);
-            }
-            ed.c();
-            RuntimeShader e = ed.e(f);
-            ed.c();
-            RuntimeShader e2 = ed.e(f);
-            e.setFloatUniform("mode", 0.0f);
-            e2.setFloatUniform("mode", 1.0f);
-            RuntimeShader[] runtimeShaderArr = {e, e2};
-            for (int i = 0; i < 2; i++) {
-                RuntimeShader runtimeShader = runtimeShaderArr[i];
-                runtimeShader.setFloatUniform("music", 0.0f, 0.0f);
-                runtimeShader.setFloatUniform("fallback", 1.0f, 1.0f, 1.0f);
-                runtimeShader.setFloatUniform("dropCount", 0.0f);
-            }
-            return new q15(e, e2);
-        } catch (Exception e3) {
-            tg4.g(e3, true);
-            return null;
+    public q15(e eVar, TLRPC.TL_payments_checkedGiftCode tL_payments_checkedGiftCode, String str) {
+        super(eVar, true);
+        boolean z;
+        if (tL_payments_checkedGiftCode.used_date == 0) {
+            z = true;
+        } else {
+            z = false;
         }
+        this.S1 = z;
+        this.R1 = tL_payments_checkedGiftCode;
+        this.U1 = str;
+        this.w0 = false;
+        this.x0 = false;
+        D();
+        S0();
+        p15 p15Var = this.T1;
+        uy0 uy0Var = this.c;
+        p15Var.getClass();
+        p15Var.d = tL_payments_checkedGiftCode.used_date == 0;
+        p15Var.e = eVar;
+        p15Var.f = tL_payments_checkedGiftCode;
+        p15Var.h = str;
+        p15Var.n = uy0Var;
     }
 
-    public final void b(Canvas canvas, float f2, float f3, float f4) {
-        int ceil = (int) Math.ceil(f2 * 0.25f);
-        int ceil2 = (int) Math.ceil(f3 * 0.25f);
-        if (ceil > 0 && ceil2 > 0) {
-            this.e.setPosition(0, 0, ceil, ceil2);
-            this.e.setUseCompositingLayer(true, null);
-            RecordingCanvas beginRecording = this.e.beginRecording(ceil, ceil2);
-            float f5 = 0.25f * f4;
-            beginRecording.scale(f5, f5);
-            beginRecording.drawRect(0.0f, 0.0f, f2 / f4, f3 / f4, this.a);
-            this.e.endRecording();
-            canvas.save();
-            canvas.scale(4.0f, 4.0f);
-            canvas.drawRenderNode(this.e);
-            canvas.restore();
+    public static boolean U0(Intent intent, e21 e21Var) {
+        String scheme;
+        String path;
+        Uri data = intent.getData();
+        if (data != null && (scheme = data.getScheme()) != null) {
+            if (!scheme.equals("http") && !scheme.equals("https")) {
+                if (scheme.equals("tg")) {
+                    String uri = data.toString();
+                    String lastPathSegment = data.getLastPathSegment();
+                    if ((uri.startsWith("tg:giftcode") || uri.startsWith("tg://giftcode")) && lastPathSegment != null) {
+                        V0(LaunchActivity.R(), lastPathSegment, e21Var);
+                        return true;
+                    }
+                    return false;
+                }
+                return false;
+            }
+            String lowerCase = data.getHost().toLowerCase();
+            if ((lowerCase.equals("telegram.me") || lowerCase.equals("t.me") || lowerCase.equals("telegram.dog")) && (path = data.getPath()) != null) {
+                String lastPathSegment2 = data.getLastPathSegment();
+                if (path.startsWith("/giftcode") && lastPathSegment2 != null) {
+                    V0(LaunchActivity.R(), lastPathSegment2, e21Var);
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
+        return false;
     }
 
-    public final void c(float f2, float f3, float f4, float f5, float f6, float f7, int i, float[] fArr, int i2) {
-        this.c.setFloatUniform("avatar", f2, f3, f4, f5);
-        this.c.setFloatUniform("music", f6, f7);
-        this.c.setFloatUniform("fallback", Color.red(i) / 255.0f, Color.green(i) / 255.0f, Color.blue(i) / 255.0f);
-        this.c.setFloatUniform("drops", fArr);
-        this.c.setFloatUniform("dropCount", i2);
-        this.a.setShader(this.c);
+    public static void V0(e eVar, String str, e21 e21Var) {
+        if (eVar == null) {
+            return;
+        }
+        AtomicBoolean atomicBoolean = new AtomicBoolean(false);
+        if (e21Var != null) {
+            e21Var.d();
+            e21Var.b = new to0(atomicBoolean, (byte) 1);
+        }
+        bw0 bw0Var = new bw0(atomicBoolean, eVar, str, e21Var, (byte) 10);
+        no0 no0Var = new no0(atomicBoolean, e21Var, (byte) 1);
+        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(t9f.w0);
+        mk7 w1 = mk7.w1(t9f.w0);
+        ?? tLMethod = new TLMethod();
+        tLMethod.slug = str;
+        connectionsManager.sendRequest(tLMethod, new dp0(w1, bw0Var, no0Var));
     }
 
-    public final void d(float f2, float f3, float f4, float f5, int i, float[] fArr) {
-        this.d.setFloatUniform("avatar", f2, f3, f4, 0.0f);
-        this.d.setFloatUniform("drops", fArr);
-        this.d.setFloatUniform("dropCount", i);
-        Shader shader = this.d;
-        Paint paint = this.b;
-        paint.setShader(shader);
-        paint.setAlpha((int) (f5 * 255.0f));
+    @Override
+    public final bh9 C0(ch9 ch9Var) {
+        p15 p15Var = new p15(this, this.K0);
+        this.T1 = p15Var;
+        return p15Var;
+    }
+
+    @Override
+    public final CharSequence F0() {
+        if (this.S1) {
+            return fj6.M0(2131753455, null);
+        }
+        return fj6.M0(2131753128, null);
+    }
+
+    @Override
+    public final void L0(uwa uwaVar) {
+        o41.a(this.c, new o00((byte) 7));
     }
 }

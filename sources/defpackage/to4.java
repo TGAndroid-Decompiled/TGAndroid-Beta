@@ -1,26 +1,34 @@
 package defpackage;
-public final class to4 extends ur {
-    public static final to4 e;
 
-    static {
-        int[] iArr = new int[288];
-        int i = 0;
-        while (i < 144) {
-            iArr[i] = 8;
-            i++;
+import android.content.Context;
+import android.view.View;
+public final class to4 extends View {
+    public final byte a;
+    public final byte b;
+
+    public to4(Context context, int i, byte b) {
+        super(context);
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = i;
+                super(context);
+                return;
+            default:
+                this.b = i;
+                return;
         }
-        while (i < 256) {
-            iArr[i] = 9;
-            i++;
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(this.b), 1073741824));
+                return;
+            default:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(this.b), 1073741824));
+                return;
         }
-        while (i < 280) {
-            iArr[i] = 7;
-            i++;
-        }
-        while (i < 288) {
-            iArr[i] = 8;
-            i++;
-        }
-        e = new ur(iArr);
     }
 }

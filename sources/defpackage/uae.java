@@ -1,33 +1,36 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class uae extends TLMethod {
-    public ArrayList<Integer> id = new ArrayList<>();
-    public String message;
-    public byte[] option;
-    public p5c peer;
+    public y6c call;
+    public boolean can_self_unmute;
+    private int flags;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return olc.a(inputSerializedData, i, z);
+        TLObject tLObject;
+        if (541839704 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (hjd) TLObject.TLdeserialize("phone.exportedGroupCallInvite", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "stories.report";
+        return "phone.exportGroupCallInvite";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(433646405);
-        this.peer.serializeToStream(outputSerializedData);
-        Vector.serializeInt(outputSerializedData, this.id);
-        outputSerializedData.writeByteArray(this.option);
-        outputSerializedData.writeString(this.message);
+        outputSerializedData.writeInt32(-425040769);
+        int flag = TLObject.setFlag(this.flags, 1, this.can_self_unmute);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.call.serializeToStream(outputSerializedData);
     }
 }

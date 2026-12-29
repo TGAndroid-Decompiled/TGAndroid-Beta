@@ -3,29 +3,30 @@ package defpackage;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class cyc extends zsc {
-    public l4d state;
+public final class cyc extends rvc {
+    private int flags;
+    public d0c params;
+    public boolean presentation;
 
     @Override
     public final String getName() {
-        return "updateSimBindState";
+        return "updateGroupCallConnection";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        TLObject tLObject;
         int readInt32 = inputSerializedData.readInt32(z);
-        if (102119109 != readInt32) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
-        }
-        this.state = (l4d) TLObject.TLdeserialize("account.simBindState", tLObject, inputSerializedData, readInt32, z);
+        this.flags = readInt32;
+        this.presentation = TLObject.hasFlag(readInt32, 1);
+        this.params = d0c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-978470203);
-        this.state.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(192428418);
+        int flag = TLObject.setFlag(this.flags, 1, this.presentation);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.params.serializeToStream(outputSerializedData);
     }
 }

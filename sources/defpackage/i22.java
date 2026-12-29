@@ -1,39 +1,55 @@
 package defpackage;
-
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.ViewGroup;
-public final class i22 {
+public final class i22 extends c6 {
     public final byte a;
-    public final j22 b;
+    public final w22 b;
 
-    public i22(j22 j22Var, byte b) {
+    public i22(w22 w22Var, byte b) {
         this.a = b;
-        this.b = j22Var;
+        this.b = w22Var;
     }
 
-    public final void a(Canvas canvas, RectF rectF) {
+    @Override
+    public final void b(int i) {
+        k22 k22Var;
         byte b = this.a;
-        j22 j22Var = this.b;
+        w22 w22Var = this.b;
         switch (b) {
             case 0:
-                j22Var.g(canvas, rectF);
-                return;
-            case 1:
-                kf9 kf9Var = (kf9) j22Var.y;
-                int width = kf9Var.getWidth();
-                int height = kf9Var.getHeight();
-                if ((kf9Var.getParent() instanceof ViewGroup) && ((ViewGroup) kf9Var.getParent()).getClipChildren()) {
-                    canvas.clipRect(0, 0, width, height);
+                k22 k22Var2 = w22Var.K1;
+                if (i == -1) {
+                    if (!k22Var2.s()) {
+                        w22Var.dismiss();
+                        return;
+                    }
+                    return;
                 }
-                if (kf9Var.getClipToPadding()) {
-                    canvas.clipRect(kf9Var.getPaddingLeft(), kf9Var.getPaddingTop(), width - kf9Var.getPaddingRight(), height - kf9Var.getPaddingBottom());
-                }
-                kf9Var.e(canvas, rectF);
+                k22Var2.J(i);
                 return;
             default:
-                j22Var.f(canvas, rectF);
-                return;
+                gva gvaVar = w22Var.k2;
+                if (i == -100) {
+                    gvaVar.U(w22Var.o2, w22Var.t2);
+                    return;
+                } else if (i == -101) {
+                    w22Var.v2.callOnClick();
+                    return;
+                } else if (i == -102) {
+                    r7 r7Var = w22Var.x2;
+                    if (r7Var != null) {
+                        r7Var.callOnClick();
+                        return;
+                    }
+                    return;
+                } else if (i == -103) {
+                    gvaVar.U(w22Var.r2, w22Var.z2);
+                    return;
+                } else if (i != -1 && (k22Var = w22Var.m4) != null) {
+                    k22Var.J(i);
+                    return;
+                } else {
+                    w22Var.j2.getActionBarMenuOnItemClick().b(i);
+                    return;
+                }
         }
     }
 }

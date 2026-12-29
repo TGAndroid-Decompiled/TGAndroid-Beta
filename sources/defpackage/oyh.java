@@ -1,19 +1,17 @@
 package defpackage;
-public final class oyh {
-    public static final el6 k = new el6("ApplicationAnalyticsSession", null);
-    public static long l = System.currentTimeMillis();
-    public final y8g a;
-    public String b;
-    public String c;
-    public long d = l;
-    public int e = 1;
-    public String f;
-    public int g;
-    public String h;
-    public boolean i;
-    public int j;
+public final class oyh implements s08 {
+    public static final oyh a = new Object();
 
-    public oyh(y8g y8gVar) {
-        this.a = y8gVar;
+    static {
+        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

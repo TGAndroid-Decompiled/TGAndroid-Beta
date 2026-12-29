@@ -1,81 +1,84 @@
 package defpackage;
 
 import android.view.TextureView;
-import org.telegram.messenger.video.VideoPlayerHolderBase;
-public final class cn2 extends VideoPlayerHolderBase {
+import android.view.View;
+import org.telegram.SQLite.SQLitePreparedStatement;
+public final class cn2 implements Runnable {
     public final byte a;
-    public final Object b;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final Object e;
 
-    public cn2(Object obj, byte b) {
+    public cn2(Object obj, int i, int i2, int i3, byte b) {
         this.a = b;
-        this.b = obj;
+        this.e = obj;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
     }
 
     @Override
-    public final boolean needRepeat() {
-        switch (this.a) {
-            case 0:
-                return !((dn2) this.b).p.r0;
-            default:
-                return super.needRepeat();
-        }
-    }
-
-    @Override
-    public final void onRenderedFirstFrame() {
+    public final void run() {
         byte b = this.a;
-        Object obj = this.b;
+        int i = this.d;
+        int i2 = this.c;
+        int i3 = this.b;
+        Object obj = this.e;
         switch (b) {
             case 0:
-                dn2 dn2Var = (dn2) obj;
-                dn2Var.f = true;
-                dn2Var.p.invalidate();
-                return;
-            default:
-                ucf ucfVar = (ucf) obj;
-                TextureView textureView = ucfVar.R;
-                if (textureView != null && !ucfVar.N) {
-                    textureView.setAlpha(0.0f);
-                    textureView.animate().alpha(1.0f).setListener(new jxa(this, (byte) 28)).setDuration(200L);
+                en2 en2Var = (en2) ((dn2) obj).b;
+                fib fibVar = en2Var.n;
+                if (fibVar != null) {
+                    if (fibVar.k0 != i3 || fibVar.l0 != i2 || fibVar.Q != i) {
+                        fibVar.k0 = i3;
+                        fibVar.l0 = i2;
+                        fibVar.Q = i;
+                        TextureView textureView = en2Var.e;
+                        if (textureView != null) {
+                            textureView.requestLayout();
+                            return;
+                        }
+                        return;
+                    }
                     return;
                 }
                 return;
-        }
-    }
-
-    @Override
-    public final void onStateChanged(boolean z, int i) {
-        switch (this.a) {
             case 1:
-                ucf ucfVar = (ucf) this.b;
-                cn2 cn2Var = ucfVar.P;
-                if (cn2Var != null) {
-                    if (i == 4) {
-                        cn2Var.seekTo(0L);
-                        ucfVar.P.play();
-                        return;
-                    } else if (i == 1) {
-                        cn2Var.play();
-                        return;
-                    } else {
-                        return;
+                cn7 cn7Var = (cn7) obj;
+                SQLitePreparedStatement sQLitePreparedStatement = null;
+                try {
+                    try {
+                        sQLitePreparedStatement = cn7Var.b.executeFast("REPLACE INTO messages_seq VALUES(?, ?, ?)");
+                        sQLitePreparedStatement.requery();
+                        sQLitePreparedStatement.bindInteger(1, i3);
+                        sQLitePreparedStatement.bindInteger(2, i2);
+                        sQLitePreparedStatement.bindInteger(3, i);
+                        sQLitePreparedStatement.step();
+                    } catch (Exception e) {
+                        cn7Var.p(e, true);
+                        if (sQLitePreparedStatement == null) {
+                            return;
+                        }
                     }
+                    sQLitePreparedStatement.dispose();
+                    return;
+                } catch (Throwable th) {
+                    if (sQLitePreparedStatement != null) {
+                        sQLitePreparedStatement.dispose();
+                    }
+                    throw th;
+                }
+            case 2:
+                fs9 fs9Var = (fs9) obj;
+                View L4 = fs9Var.L4(i3);
+                if (L4 instanceof xje) {
+                    fs9Var.y3.a0(i2, i, (xje) L4);
+                    return;
                 }
                 return;
             default:
-                super.onStateChanged(z, i);
-                return;
-        }
-    }
-
-    @Override
-    public final void onVideoSizeChanged(int i, int i2, int i3, float f) {
-        switch (this.a) {
-            case 0:
-                nm.h3(new bn2(this, i, i2, i3, (byte) 0));
-                return;
-            default:
-                super.onVideoSizeChanged(i, i2, i3, f);
+                ((vr9) obj).b.H4(i3, i2, i);
                 return;
         }
     }

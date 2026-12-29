@@ -2,7 +2,6 @@ package defpackage;
 
 import android.graphics.RectF;
 import android.graphics.RenderNode;
-import android.graphics.Shader;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 import org.scilab.forge.jlatexmath.ParseException;
@@ -11,15 +10,11 @@ import org.telegram.messenger.voip.CallAudioDevice;
 import org.webrtc.CallSessionFileRotatingLogSink;
 import org.webrtc.NativeLifecycleLock;
 import org.webrtc.audio.JavaAudioDeviceModule;
-public final class pn0 implements mn0, sy7, re, c8f, cua, dua, c11, bva, JavaAudioDeviceModule.SamplesReadyCallback, NativeLifecycleLock.NativeDisposer, ji9, ksa, xe9, uff, ok {
+public final class pn0 implements mn0, yz7, re, tbf, wva, xva, d11, wwa, JavaAudioDeviceModule.SamplesReadyCallback, NativeLifecycleLock.NativeDisposer, bk9, dua, pg9, rjf, ok {
     public final byte a;
 
     public static RenderNode h(Object obj) {
         return (RenderNode) obj;
-    }
-
-    public static Shader.TileMode j() {
-        return Shader.TileMode.DECAL;
     }
 
     public static void k(String str) {
@@ -57,7 +52,7 @@ public final class pn0 implements mn0, sy7, re, c8f, cua, dua, c11, bva, JavaAud
     }
 
     @Override
-    public final void mo5call() {
+    public final void mo24call() {
         throw null;
     }
 
@@ -67,24 +62,24 @@ public final class pn0 implements mn0, sy7, re, c8f, cua, dua, c11, bva, JavaAud
     }
 
     @Override
-    public final int e(wie wieVar, boolean z) {
+    public final int e(ule uleVar, boolean z) {
         switch (this.a) {
             case 0:
-                return aje.q1(0.7f, aje.u0(aje.X5, wieVar));
+                return yle.q1(0.7f, yle.u0(yle.X5, uleVar));
             default:
                 return Integer.MIN_VALUE;
         }
     }
 
     @Override
-    public final Boolean f(d3f d3fVar, View view, Integer num, Float f, Float f2) {
+    public final Boolean f(v6f v6fVar, View view, Integer num, Float f, Float f2) {
         byte b = this.a;
         return Boolean.FALSE;
     }
 
     @Override
     public final float g(RecyclerView recyclerView) {
-        return msa.j(recyclerView);
+        return fua.j(recyclerView);
     }
 
     @Override
@@ -94,30 +89,30 @@ public final class pn0 implements mn0, sy7, re, c8f, cua, dua, c11, bva, JavaAud
 
     @Override
     public final RecyclerView i(View view) {
-        return ((sk1) view).a;
+        return ((tk1) view).a;
     }
 
     @Override
     public final void m(int i) {
         if (i == 0) {
-            fna.B(3);
+            apa.B(3);
         } else if (i == 1) {
-            fna.B(0);
+            apa.B(0);
         } else if (i == 2) {
-            fna.B(1);
+            apa.B(1);
         } else if (i == 3) {
-            fna.B(2);
+            apa.B(2);
         }
-    }
-
-    @Override
-    public final void n(RecyclerView recyclerView) {
-        g59.a(recyclerView);
     }
 
     @Override
     public final void onWebRtcAudioRecordSamplesReady(JavaAudioDeviceModule.AudioSamples audioSamples) {
         CallAudioDevice.lambda$createJavaModule$0(audioSamples);
+    }
+
+    @Override
+    public final void t(RecyclerView recyclerView) {
+        y69.a(recyclerView);
     }
 
     @Override

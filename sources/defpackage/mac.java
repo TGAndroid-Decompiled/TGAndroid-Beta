@@ -2,36 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class mac extends TLObject {
-    public long amount;
-    public String label;
-
-    public static mac a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (-886477832 != i) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
-        }
-        return (mac) TLObject.TLdeserialize("labeledPrice", tLObject, inputSerializedData, i, z);
-    }
+public final class mac extends lac {
+    public long gift_id;
 
     @Override
     public final String getName() {
-        return "labeledPrice";
+        return "inputStarGiftAuction";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.label = inputSerializedData.readString(z);
-        this.amount = inputSerializedData.readInt64(z);
+        this.gift_id = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-886477832);
-        outputSerializedData.writeString(this.label);
-        outputSerializedData.writeInt64(this.amount);
+        outputSerializedData.writeInt32(48327832);
+        outputSerializedData.writeInt64(this.gift_id);
     }
 }

@@ -1,35 +1,35 @@
 package defpackage;
-public final class i70 implements mz7 {
+public final class i70 implements s08 {
     public static final i70 a = new Object();
-    public static final kf4 b = kf4.c("sdkVersion");
-    public static final kf4 c = kf4.c("model");
-    public static final kf4 d = kf4.c("hardware");
-    public static final kf4 e = kf4.c("device");
-    public static final kf4 f = kf4.c("product");
-    public static final kf4 g = kf4.c("osBuild");
-    public static final kf4 h = kf4.c("manufacturer");
-    public static final kf4 i = kf4.c("fingerprint");
-    public static final kf4 j = kf4.c("locale");
-    public static final kf4 k = kf4.c("country");
-    public static final kf4 l = kf4.c("mccMnc");
-    public static final kf4 m = kf4.c("applicationBuild");
+    public static final lf4 b = lf4.c("sdkVersion");
+    public static final lf4 c = lf4.c("model");
+    public static final lf4 d = lf4.c("hardware");
+    public static final lf4 e = lf4.c("device");
+    public static final lf4 f = lf4.c("product");
+    public static final lf4 g = lf4.c("osBuild");
+    public static final lf4 h = lf4.c("manufacturer");
+    public static final lf4 i = lf4.c("fingerprint");
+    public static final lf4 j = lf4.c("locale");
+    public static final lf4 k = lf4.c("country");
+    public static final lf4 l = lf4.c("mccMnc");
+    public static final lf4 m = lf4.c("applicationBuild");
 
     @Override
     public final void a(Object obj, Object obj2) {
         il ilVar = (il) obj;
-        nz7 nz7Var = (nz7) obj2;
-        nz7Var.a(b, ((y90) ilVar).a);
+        t08 t08Var = (t08) obj2;
+        t08Var.a(b, ((y90) ilVar).a);
         y90 y90Var = (y90) ilVar;
-        nz7Var.a(c, y90Var.b);
-        nz7Var.a(d, y90Var.c);
-        nz7Var.a(e, y90Var.d);
-        nz7Var.a(f, y90Var.e);
-        nz7Var.a(g, y90Var.f);
-        nz7Var.a(h, y90Var.g);
-        nz7Var.a(i, y90Var.h);
-        nz7Var.a(j, y90Var.i);
-        nz7Var.a(k, y90Var.j);
-        nz7Var.a(l, y90Var.k);
-        nz7Var.a(m, y90Var.l);
+        t08Var.a(c, y90Var.b);
+        t08Var.a(d, y90Var.c);
+        t08Var.a(e, y90Var.d);
+        t08Var.a(f, y90Var.e);
+        t08Var.a(g, y90Var.f);
+        t08Var.a(h, y90Var.g);
+        t08Var.a(i, y90Var.h);
+        t08Var.a(j, y90Var.i);
+        t08Var.a(k, y90Var.j);
+        t08Var.a(l, y90Var.k);
+        t08Var.a(m, y90Var.l);
     }
 }

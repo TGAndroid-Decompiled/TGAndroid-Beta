@@ -1,17 +1,20 @@
 package defpackage;
-public final class r4h implements mz7 {
-    public static final r4h a = new Object();
 
-    static {
-        fhg.l(emb.q(rag.class, emb.s(emb.q(rag.class, emb.s(emb.q(rag.class, new k9g(1)), 2)), 3)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class r4h extends c4 {
+    public static final Parcelable.Creator<r4h> CREATOR = new o4h((byte) 11);
+    public final int a;
+
+    public r4h(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = n0i.r(parcel, 20293);
+        n0i.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        n0i.s(parcel, r);
     }
 }

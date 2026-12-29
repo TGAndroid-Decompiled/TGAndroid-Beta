@@ -1,44 +1,41 @@
 package defpackage;
+public final class ir9 implements Runnable {
+    public final byte a;
+    public final wp9 b;
+    public final int c;
 
-import android.content.Context;
-import android.view.View;
-public final class ir9 extends c3f {
-    public static final int b = 0;
-
-    static {
-        c3f.h(new c3f());
+    public ir9(wp9 wp9Var, int i, byte b) {
+        this.a = b;
+        this.b = wp9Var;
+        this.c = i;
     }
 
     @Override
-    public final void b(android.view.View r1, defpackage.d3f r2, boolean r3, defpackage.o4f r4, defpackage.t4f r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ir9.b(android.view.View, d3f, boolean, o4f, t4f):void");
-    }
-
-    @Override
-    public final boolean c(d3f d3fVar, d3f d3fVar2) {
-        if (d3fVar.d == d3fVar2.d) {
-            return true;
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        wp9 wp9Var = this.b;
+        switch (b) {
+            case 0:
+                wp9Var.P();
+                wp9Var.setSelection(Math.max(0, Math.min(i, wp9Var.length())));
+                return;
+            case 1:
+                wp9Var.P();
+                wp9Var.setSelection(Math.max(0, Math.min(i, wp9Var.length())));
+                return;
+            case 2:
+                wp9Var.P();
+                wp9Var.setSelection(Math.max(0, Math.min(i, wp9Var.length())));
+                return;
+            case 3:
+                wp9Var.P();
+                wp9Var.setSelection(Math.min(i, wp9Var.length()));
+                return;
+            default:
+                wp9Var.P();
+                wp9Var.setSelection(Math.max(0, Math.min(i, wp9Var.length())));
+                return;
         }
-        return false;
-    }
-
-    @Override
-    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
-        jr9 jr9Var = new jr9(context, wieVar);
-        jr9Var.setBackground(new uo9(aje.u0(aje.X5, wieVar)));
-        return jr9Var;
-    }
-
-    @Override
-    public final boolean e(d3f d3fVar, d3f d3fVar2) {
-        if (d3fVar.d == d3fVar2.d) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean f() {
-        return false;
     }
 }

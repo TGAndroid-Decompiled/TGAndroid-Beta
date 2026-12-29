@@ -7,8 +7,8 @@ public final class fy0 extends hx0 {
     public final byte X0;
     public final Object Y0;
 
-    public fy0(Object obj, Context context, wie wieVar, int i, byte b) {
-        super(i, wieVar, context, true);
+    public fy0(Object obj, Context context, ule uleVar, int i, byte b) {
+        super(i, uleVar, context, true);
         this.X0 = b;
         this.Y0 = obj;
     }
@@ -27,7 +27,7 @@ public final class fy0 extends hx0 {
                     if (ny0Var.o()) {
                         r = ny0Var.A0.e;
                     } else {
-                        r = n6f.r(gj7.w1(ny0Var.L).b2(Long.valueOf(ny0Var.M)));
+                        r = faf.r(mk7.w1(ny0Var.L).b2(Long.valueOf(ny0Var.M)));
                     }
                     lxVar.a(r, str);
                     lx lxVar2 = ny0Var.c1;
@@ -51,33 +51,33 @@ public final class fy0 extends hx0 {
     }
 
     @Override
-    public final void H(cx0 cx0Var) {
+    public final void H(dx0 dx0Var) {
         byte b = this.X0;
         Object obj = this.Y0;
         switch (b) {
             case 0:
                 ny0 ny0Var = (ny0) obj;
-                ny0Var.x.setWebView(cx0Var);
+                ny0Var.x.setWebView(dx0Var);
                 qt0 qt0Var = ny0Var.G0;
                 if (qt0Var != null) {
-                    qt0Var.k = cx0Var;
+                    qt0Var.k = dx0Var;
                 }
-                ny0Var.r0.setWebView(cx0Var);
+                ny0Var.r0.setWebView(dx0Var);
                 ny0Var.K();
                 return;
             default:
-                ((p32) obj).a0.setWebView(cx0Var);
+                ((q32) obj).a0.setWebView(dx0Var);
                 return;
         }
     }
 
     @Override
-    public final void I(cx0 cx0Var) {
+    public final void I(dx0 dx0Var) {
         switch (this.X0) {
             case 0:
                 ny0 ny0Var = (ny0) this.Y0;
                 qt0 qt0Var = ny0Var.G0;
-                if (qt0Var != null && qt0Var.k == cx0Var) {
+                if (qt0Var != null && qt0Var.k == dx0Var) {
                     qt0Var.k = null;
                     qt0Var.b();
                 }
@@ -93,10 +93,10 @@ public final class fy0 extends hx0 {
         switch (this.X0) {
             case 1:
                 if (motionEvent.getAction() == 0) {
-                    p32 p32Var = (p32) this.Y0;
-                    if (!p32Var.f0) {
-                        p32Var.f0 = true;
-                        p32Var.M.O();
+                    q32 q32Var = (q32) this.Y0;
+                    if (!q32Var.f0) {
+                        q32Var.f0 = true;
+                        q32Var.M.O();
                     }
                 }
                 return super.dispatchTouchEvent(motionEvent);

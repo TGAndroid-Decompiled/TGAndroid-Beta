@@ -1,214 +1,217 @@
 package defpackage;
 
 import android.net.Uri;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import j$.util.DesugarCollections;
-import j$.util.Objects;
+import android.net.wifi.WifiManager;
+import android.util.Log;
+import android.util.Pair;
+import java.io.File;
+import java.io.IOException;
+import java.net.InetAddress;
+import java.net.NetworkInterface;
+import java.net.SocketException;
 import java.util.ArrayList;
-import java.util.Arrays;
-public final class ij2 {
-    public int a;
-    public int b;
-    public final Object c;
-    public Object d;
-    public Object e;
-    public Object f;
-    public Object g;
-    public Object h;
+import java.util.Enumeration;
+import java.util.HashMap;
+import java.util.List;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.logging.Level;
+import org.telegram.messenger.a;
+import org.telegram.messenger.secretmedia.ExtendedDefaultDataSourceFactory;
+public final class ij2 extends os7 {
+    public static final kj2 l;
+    public static final HashMap m;
+    public final ExtendedDefaultDataSourceFactory e;
+    public final ay1 f;
+    public final yji g;
+    public final HashMap h;
+    public Pair i;
+    public boolean j;
+    public final AtomicInteger k;
 
-    public ij2(RecyclerView recyclerView) {
-        this.h = recyclerView;
-        ArrayList arrayList = new ArrayList();
-        this.c = arrayList;
-        this.d = null;
-        this.e = new ArrayList();
-        this.f = DesugarCollections.unmodifiableList(arrayList);
-        this.a = 2;
-        this.b = 2;
+    static {
+        kj2 kj2Var = new kj2(new jj2("image/png", Uri.parse("file:///android_asset/cast/default.png"), "/assets/default"));
+        l = kj2Var;
+        kj2[] kj2VarArr = {kj2Var};
+        HashMap hashMap = new HashMap();
+        m = hashMap;
+        kj2 kj2Var2 = kj2VarArr[0];
+        hashMap.put(kj2Var2.d, kj2Var2);
     }
 
-    public final void a(kg9 kg9Var, boolean z) {
-        RecyclerView.p(kg9Var);
-        if (kg9Var.e(16384)) {
-            kg9Var.p(0, 16384);
-            fef.l(kg9Var.a, null);
-        }
-        if (z) {
-            RecyclerView recyclerView = (RecyclerView) this.h;
-            of9 of9Var = recyclerView.x;
-            if (of9Var != null) {
-                of9Var.A(kg9Var);
+    public ij2() {
+        this.c = new ui2((byte) 5);
+        this.h = new HashMap();
+        this.i = null;
+        this.j = false;
+        this.k = new AtomicInteger();
+        this.f = new ay1((byte) 16);
+        this.g = new yji((byte) 20);
+        this.e = new ExtendedDefaultDataSourceFactory(a.b, "Mozilla/5.0 (X11; Linux x86_64; rv:10.0) Gecko/20150101 Firefox/47.0 (Chrome)");
+    }
+
+    public static String h() {
+        int ipAddress = ((WifiManager) a.b.getSystemService("wifi")).getConnectionInfo().getIpAddress();
+        if (ipAddress == 0) {
+            try {
+                Enumeration<NetworkInterface> networkInterfaces = NetworkInterface.getNetworkInterfaces();
+                while (networkInterfaces.hasMoreElements()) {
+                    Enumeration<InetAddress> inetAddresses = networkInterfaces.nextElement().getInetAddresses();
+                    while (inetAddresses.hasMoreElements()) {
+                        InetAddress nextElement = inetAddresses.nextElement();
+                        if (nextElement.isSiteLocalAddress()) {
+                            byte[] address = nextElement.getAddress();
+                            ipAddress = ((address[0] + 256) % 256) + (((address[1] + 256) % 256) << 8) + (((address[2] + 256) % 256) << 16) + (((address[3] + 256) % 256) << 24);
+                        }
+                    }
+                }
+            } catch (SocketException e) {
+                ug4.g(e, true);
             }
-            if (recyclerView.y0 != null) {
-                recyclerView.f.L0(kg9Var);
+        }
+        return (String.valueOf(ipAddress & 255) + '.' + ((ipAddress >> 8) & 255) + '.' + ((ipAddress >> 16) & 255) + '.' + ((ipAddress >> 24) & 255)).concat(":61578");
+    }
+
+    public static String i(String str, String str2) {
+        return zt6.o("http://", str, str2);
+    }
+
+    @Override
+    public final ms7 d(u02 u02Var) {
+        String str;
+        int incrementAndGet = this.k.incrementAndGet();
+        StringBuilder m2 = mob.m(incrementAndGet, "Request ", " ");
+        switch (u02Var.c) {
+            case 1:
+                str = "GET";
+                break;
+            case 2:
+                str = "PUT";
+                break;
+            case 3:
+                str = "POST";
+                break;
+            case 4:
+                str = "DELETE";
+                break;
+            case 5:
+                str = "HEAD";
+                break;
+            case 6:
+                str = "OPTIONS";
+                break;
+            case 7:
+                str = "TRACE";
+                break;
+            case 8:
+                str = "CONNECT";
+                break;
+            case 9:
+                str = "PATCH";
+                break;
+            case 10:
+                str = "PROPFIND";
+                break;
+            case 11:
+                str = "PROPPATCH";
+                break;
+            case 12:
+                str = "MKCOL";
+                break;
+            case 13:
+                str = "MOVE";
+                break;
+            case 14:
+                str = "COPY";
+                break;
+            case 15:
+                str = "LOCK";
+                break;
+            case 16:
+                str = "UNLOCK";
+                break;
+            default:
+                str = "null";
+                break;
+        }
+        m2.append(str);
+        m2.append(" ");
+        m2.append((String) u02Var.g);
+        m2.append(" ");
+        m2.append((String) ((HashMap) u02Var.i).get("range"));
+        Log.d("CAST_SERVER", m2.toString());
+        try {
+            ms7 j = j(u02Var);
+            k02 k02Var = j.e;
+            k02Var.put("Access-Control-Allow-Origin", "*");
+            k02Var.put("Access-Control-Max-Age", "3628800");
+            k02Var.put("Access-Control-Allow-Methods", "*");
+            k02Var.put("Access-Control-Allow-Headers", "*");
+            return j;
+        } catch (Throwable unused) {
+            Log.d("CAST_SERVER", "Error " + incrementAndGet);
+            ms7 b = os7.b(29, "text/plain", "Error reading file");
+            k02 k02Var2 = b.e;
+            k02Var2.put("Access-Control-Allow-Origin", "*");
+            k02Var2.put("Access-Control-Max-Age", "3628800");
+            k02Var2.put("Access-Control-Allow-Methods", "*");
+            k02Var2.put("Access-Control-Allow-Headers", "*");
+            return b;
+        }
+    }
+
+    public final void g() {
+        boolean isEmpty = this.h.isEmpty();
+        boolean z = this.j;
+        if (isEmpty) {
+            if (z) {
+                try {
+                    os7.c(this.a);
+                    ArrayList arrayList = new ArrayList((List) this.c.c);
+                    int size = arrayList.size();
+                    int i = 0;
+                    while (i < size) {
+                        Object obj = arrayList.get(i);
+                        i++;
+                        is7 is7Var = (is7) obj;
+                        os7.c(is7Var.a);
+                        os7.c(is7Var.b);
+                    }
+                    Thread thread = this.b;
+                    if (thread != null) {
+                        thread.join();
+                    }
+                } catch (Exception e) {
+                    os7.d.log(Level.SEVERE, "Could not stop all connections", (Throwable) e);
+                }
+                this.j = false;
+            }
+        } else if (!z) {
+            try {
+                e();
+                this.j = true;
+            } catch (IOException e2) {
+                cze.i(e2);
             }
         }
-        kg9Var.t = null;
-        cg9 cg9Var = (cg9) this.g;
-        if (cg9Var == null) {
-            cg9Var = new cg9();
-            this.g = cg9Var;
-        }
-        int i = kg9Var.f;
-        ArrayList arrayList = cg9Var.b(i).a;
-        if (((bg9) cg9Var.a.get(i)).b <= arrayList.size()) {
-            return;
-        }
-        kg9Var.o();
-        arrayList.add(kg9Var);
     }
 
-    public final int b(int i) {
-        RecyclerView recyclerView = (RecyclerView) this.h;
-        hg9 hg9Var = recyclerView.y0;
-        if (i >= 0 && i < hg9Var.b()) {
-            if (!hg9Var.g) {
-                return i;
-            }
-            return recyclerView.d.f(i, 0);
-        }
-        StringBuilder m = emb.m(i, "invalid position ", ". State item count is ");
-        m.append(hg9Var.b());
-        m.append(recyclerView.F());
-        throw new IndexOutOfBoundsException(m.toString());
+    public final defpackage.ms7 j(defpackage.u02 r40) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ij2.j(u02):ms7");
     }
 
-    public final ij2 c(t20 t20Var) {
-        return new ij2((dt4) this.c, (dt4) this.d, this.a, this.b, t20Var, (l40) this.f, (cne) this.g, this.h);
-    }
-
-    public final boolean d() {
-        return Objects.equals(((dt4) this.c).t, "audio/raw");
-    }
-
-    public final void e(of9 of9Var, of9 of9Var2) {
-        ((ArrayList) this.c).clear();
-        f();
-        cg9 cg9Var = (cg9) this.g;
-        if (cg9Var == null) {
-            cg9Var = new cg9();
-            this.g = cg9Var;
-        }
-        if (of9Var != null) {
-            cg9Var.b--;
-        }
-        if (cg9Var.b == 0) {
-            cg9Var.a();
-        }
-        if (of9Var2 != null) {
-            cg9Var.b++;
-        }
-    }
-
-    public final void f() {
-        ArrayList arrayList = (ArrayList) this.e;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            g(size);
-        }
-        arrayList.clear();
-        int[] iArr = RecyclerView.U0;
-        cp cpVar = ((RecyclerView) this.h).x0;
-        int[] iArr2 = cpVar.b;
-        if (iArr2 != null) {
-            Arrays.fill(iArr2, -1);
-        }
-        cpVar.e = 0;
-    }
-
-    public final void g(int i) {
-        ArrayList arrayList = (ArrayList) this.e;
-        a((kg9) arrayList.get(i), true);
-        arrayList.remove(i);
-    }
-
-    public final void h(View view) {
-        RecyclerView recyclerView = (RecyclerView) this.h;
-        kg9 X = RecyclerView.X(view);
-        if (X.l()) {
-            recyclerView.removeDetachedView(view, false);
-        }
-        if (X.k()) {
-            X.p.l(X);
-        } else if (X.s()) {
-            X.l &= -33;
-        }
-        i(X);
-        if (recyclerView.g0 != null && !X.i()) {
-            recyclerView.g0.f(X);
-        }
-    }
-
-    public final void i(defpackage.kg9 r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ij2.i(kg9):void");
-    }
-
-    public final void j(View view) {
-        tf9 tf9Var;
-        RecyclerView recyclerView = (RecyclerView) this.h;
-        kg9 X = RecyclerView.X(view);
-        if (!X.e(12) && X.m() && (tf9Var = recyclerView.g0) != null && !tf9Var.c(X, X.d())) {
-            ArrayList arrayList = (ArrayList) this.d;
-            if (arrayList == null) {
-                arrayList = new ArrayList();
-                this.d = arrayList;
-            }
-            X.p = this;
-            X.q = true;
-            arrayList.add(X);
-        } else if (X.h() && !X.j() && !recyclerView.x.b) {
-            ji6.l("Called scrap view with an invalid view. Invalid views cannot be reused from scrap, they should rebound from recycler pool.".concat(recyclerView.F()));
+    public final void k(File file, String str) {
+        if (str != null && file != null) {
+            this.i = new Pair(str, file);
         } else {
-            X.p = this;
-            X.q = false;
-            ((ArrayList) this.c).add(X);
+            Pair pair = this.i;
+            if (pair != null && ((File) pair.second).exists()) {
+                try {
+                    ((File) this.i.second).delete();
+                } catch (Exception unused) {
+                }
+            }
+            this.i = null;
         }
-    }
-
-    public final defpackage.kg9 k(int r29, long r30) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ij2.k(int, long):kg9");
-    }
-
-    public final void l(kg9 kg9Var) {
-        if (kg9Var.q) {
-            ((ArrayList) this.d).remove(kg9Var);
-        } else {
-            ((ArrayList) this.c).remove(kg9Var);
-        }
-        kg9Var.p = null;
-        kg9Var.q = false;
-        kg9Var.l &= -33;
-    }
-
-    public final void m() {
-        int i;
-        ArrayList arrayList = (ArrayList) this.e;
-        vf9 vf9Var = ((RecyclerView) this.h).y;
-        if (vf9Var != null) {
-            i = vf9Var.i;
-        } else {
-            i = 0;
-        }
-        this.b = this.a + i;
-        for (int size = arrayList.size() - 1; size >= 0 && arrayList.size() > this.b; size--) {
-            g(size);
-        }
-    }
-
-    public ij2(dt4 dt4Var, dt4 dt4Var2, int i, int i2, t20 t20Var, l40 l40Var, cne cneVar, Object obj) {
-        this.c = dt4Var;
-        this.d = dt4Var2;
-        this.a = i;
-        this.b = i2;
-        this.e = t20Var;
-        this.f = l40Var;
-        this.g = cneVar;
-        this.h = obj;
-    }
-
-    public ij2(String str, Uri uri, String str2) {
-        this.c = str;
-        this.g = uri;
-        this.d = str2;
+        g();
     }
 }

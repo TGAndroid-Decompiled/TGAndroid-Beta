@@ -2,11 +2,11 @@ package defpackage;
 
 import android.content.Context;
 import android.view.MotionEvent;
-public final class vb extends v61 {
+public final class vb extends w61 {
     public final byte p0;
 
-    public vb(Context context, boolean z, wie wieVar, byte b) {
-        super(wieVar, context, z);
+    public vb(Context context, boolean z, ule uleVar, byte b) {
+        super(uleVar, context, z);
         this.p0 = b;
     }
 

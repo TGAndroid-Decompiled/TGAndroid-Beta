@@ -1,63 +1,160 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class rt1 implements Runnable {
-    public final byte a;
-    public final boolean b;
-    public final int c;
-    public final Object d;
-    public final Object e;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.accessibility.AccessibilityNodeInfo;
+import java.util.concurrent.atomic.AtomicReference;
+import org.telegram.ui.ProfileActivity;
+public final class rt1 extends bwa {
+    public final byte R0;
+    public final Object S0;
 
-    public rt1(sy6 sy6Var, int i, boolean z, d8f d8fVar) {
-        this.a = (byte) 8;
-        this.d = sy6Var;
-        this.c = i;
-        this.b = z;
-        this.e = d8fVar;
+    public rt1(Context context, AtomicReference atomicReference) {
+        super(context);
+        this.R0 = (byte) 1;
+        this.S0 = atomicReference;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rt1.run():void");
+    public final boolean k(CharSequence charSequence) {
+        bwa bwaVar;
+        switch (this.R0) {
+            case 1:
+                AtomicReference atomicReference = (AtomicReference) this.S0;
+                if (atomicReference != null && (bwaVar = (bwa) atomicReference.get()) != null) {
+                    bwaVar.k(charSequence);
+                }
+                return l(charSequence, false);
+            default:
+                return super.k(charSequence);
+        }
     }
 
-    public rt1(fj2 fj2Var, boolean z, ArrayList arrayList, int i) {
-        this.a = (byte) 0;
-        this.d = fj2Var;
-        this.b = z;
-        this.e = arrayList;
-        this.c = i;
+    @Override
+    public final void onAttachedToWindow() {
+        switch (this.R0) {
+            case 2:
+                super.onAttachedToWindow();
+                ((ke8) this.S0).s.a();
+                return;
+            default:
+                super.onAttachedToWindow();
+                return;
+        }
     }
 
-    public rt1(nva nvaVar, boolean z, int i, od2 od2Var) {
-        this.a = (byte) 10;
-        this.d = nvaVar;
-        this.b = z;
-        this.c = i;
-        this.e = od2Var;
+    @Override
+    public final void onDetachedFromWindow() {
+        switch (this.R0) {
+            case 2:
+                super.onDetachedFromWindow();
+                ((ke8) this.S0).s.b();
+                return;
+            default:
+                super.onDetachedFromWindow();
+                return;
+        }
     }
 
-    public rt1(Object obj, int i, Object obj2, boolean z, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.c = i;
-        this.e = obj2;
-        this.b = z;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        switch (this.R0) {
+            case 3:
+                int rightDrawableX = getRightDrawableX();
+                super.onDraw(canvas);
+                if (rightDrawableX != getRightDrawableX()) {
+                    ((ProfileActivity) this.S0).h4();
+                    return;
+                }
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
+        }
     }
 
-    public rt1(Object obj, Object obj2, int i, boolean z, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.e = obj2;
-        this.c = i;
-        this.b = z;
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.R0) {
+            case 3:
+                ProfileActivity profileActivity = (ProfileActivity) this.S0;
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                if (isFocusable()) {
+                    if (profileActivity.h != null || profileActivity.n != null) {
+                        StringBuilder sb = new StringBuilder(getText());
+                        if (profileActivity.n != null) {
+                            if (sb.length() > 0) {
+                                sb.append(", ");
+                            }
+                            sb.append(profileActivity.n);
+                        }
+                        if (profileActivity.h != null) {
+                            if (sb.length() > 0) {
+                                sb.append(", ");
+                            }
+                            sb.append(profileActivity.h);
+                        }
+                        accessibilityNodeInfo.setText(sb);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                return;
+        }
     }
 
-    public rt1(Object obj, Object obj2, boolean z, int i, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.e = obj2;
-        this.b = z;
-        this.c = i;
+    @Override
+    public final void setTextColor(int i) {
+        switch (this.R0) {
+            case 3:
+                ProfileActivity profileActivity = (ProfileActivity) this.S0;
+                profileActivity.U5 = i;
+                super.setTextColor(so2.f(profileActivity.R5, i, yle.u0(yle.A6, profileActivity.D0)));
+                return;
+            default:
+                super.setTextColor(i);
+                return;
+        }
+    }
+
+    @Override
+    public final void setTranslationY(float f) {
+        bwa bwaVar;
+        byte b = this.R0;
+        Object obj = this.S0;
+        switch (b) {
+            case 0:
+                super.setTranslationY(f);
+                yv1 yv1Var = (yv1) obj;
+                if (this == yv1Var.W2[0] && yv1Var.a3[1] != null) {
+                    if (yv1Var.h5 && f < 0.0f) {
+                        yv1Var.S2.setTranslationY(f / 2.0f);
+                        return;
+                    } else {
+                        yv1Var.S2.setTranslationY(0.0f);
+                        return;
+                    }
+                }
+                return;
+            case 1:
+                AtomicReference atomicReference = (AtomicReference) obj;
+                if (atomicReference != null && (bwaVar = (bwa) atomicReference.get()) != null) {
+                    bwaVar.setTranslationY(f);
+                }
+                super.setTranslationY(f);
+                return;
+            default:
+                super.setTranslationY(f);
+                return;
+        }
+    }
+
+    public rt1(byte b, Context context, Object obj) {
+        super(context);
+        this.R0 = b;
+        this.S0 = obj;
     }
 }

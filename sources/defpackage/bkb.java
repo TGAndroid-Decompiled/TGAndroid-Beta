@@ -1,30 +1,15 @@
 package defpackage;
-
-import android.animation.ValueAnimator;
-public final class bkb implements ValueAnimator.AnimatorUpdateListener {
+public final class bkb implements Runnable {
     public final byte a;
-    public final ekb b;
+    public final rlb b;
 
-    public bkb(ekb ekbVar, byte b) {
+    public bkb(rlb rlbVar, byte b) {
         this.a = b;
-        this.b = ekbVar;
+        this.b = rlbVar;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        ekb ekbVar = this.b;
-        switch (b) {
-            case 0:
-                qkb qkbVar = ekbVar.m0;
-                qkbVar.b0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                qkbVar.V();
-                return;
-            default:
-                qkb qkbVar2 = ekbVar.m0;
-                qkbVar2.a0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                qkbVar2.V();
-                return;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bkb.run():void");
     }
 }

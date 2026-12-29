@@ -1,32 +1,27 @@
 package defpackage;
-public final class arg implements ssg {
-    public ssg[] a;
 
-    @Override
-    public final boolean zza(Class cls) {
-        for (ssg ssgVar : this.a) {
-            if (ssgVar.zza(cls)) {
-                return true;
-            }
-        }
-        return false;
+import java.util.concurrent.Executor;
+public final class arg implements Executor {
+    public static final arg a;
+    public static final arg[] b;
+
+    static {
+        ?? r0 = new Enum("INSTANCE", 0);
+        a = r0;
+        b = new arg[]{r0};
+    }
+
+    public static arg[] values() {
+        return (arg[]) b.clone();
     }
 
     @Override
-    public final jwg zzb(Class cls) {
-        ssg[] ssgVarArr;
-        String str;
-        for (ssg ssgVar : this.a) {
-            if (ssgVar.zza(cls)) {
-                return ssgVar.zzb(cls);
-            }
-        }
-        String name = cls.getName();
-        if (name.length() != 0) {
-            str = "No factory is available for message type: ".concat(name);
-        } else {
-            str = new String("No factory is available for message type: ");
-        }
-        throw new UnsupportedOperationException(str);
+    public final void execute(Runnable runnable) {
+        runnable.run();
+    }
+
+    @Override
+    public final String toString() {
+        return "MoreExecutors.directExecutor()";
     }
 }

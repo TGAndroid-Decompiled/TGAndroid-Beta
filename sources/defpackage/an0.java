@@ -2,7 +2,7 @@ package defpackage;
 public interface an0 {
     int D0();
 
-    int M1();
+    int N1();
 
     int O0();
 
@@ -10,9 +10,9 @@ public interface an0 {
 
     float R0();
 
-    int l();
+    int k0();
 
-    int l0();
+    int l();
 
     float u1();
 

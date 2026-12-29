@@ -1,4 +1,13 @@
 package defpackage;
-public abstract class r3f extends kz2 {
-    public static final int c = 0;
+
+import java.util.ArrayList;
+public final class r3f {
+    public l3a a;
+    public String e;
+    public int g;
+    public final ArrayList b = new ArrayList();
+    public final ArrayList c = new ArrayList();
+    public final ArrayList d = new ArrayList();
+    public int f = 80;
+    public int h = -1;
 }

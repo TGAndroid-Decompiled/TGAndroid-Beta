@@ -1,17 +1,12 @@
 package defpackage;
-public final class plh implements mz7 {
-    public static final plh a = new Object();
-
-    static {
-        fhg.l(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, new ilg(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
+public abstract class plh {
+    public static Exception a(h1 h1Var, String str, Exception exc) {
+        if (exc instanceof o33) {
+            return new o33(h1Var, str);
         }
-        throw new ClassCastException();
+        if (exc instanceof x05) {
+            return new x05(h1Var, str);
+        }
+        throw new Exception();
     }
 }

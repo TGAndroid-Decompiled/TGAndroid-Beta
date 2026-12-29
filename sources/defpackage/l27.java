@@ -1,16 +1,33 @@
 package defpackage;
-public final class l27 implements Runnable {
-    public final byte a;
-    public final m27 b;
 
-    public l27(m27 m27Var, byte b) {
-        this.a = b;
-        this.b = m27Var;
+import android.widget.SeekBar;
+public final class l27 implements SeekBar.OnSeekBarChangeListener {
+    public final hw6 a = new hw6(this, (byte) 2);
+    public final n27 b;
+
+    public l27(n27 n27Var) {
+        this.b = n27Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        this.b.b();
+    public final void onProgressChanged(SeekBar seekBar, int i, boolean z) {
+        if (z) {
+            short s = n27.J0;
+            ((v37) seekBar.getTag()).j(i);
+        }
+    }
+
+    @Override
+    public final void onStartTrackingTouch(SeekBar seekBar) {
+        n27 n27Var = this.b;
+        if (n27Var.g0 != null) {
+            n27Var.e0.removeCallbacks(this.a);
+        }
+        n27Var.g0 = (v37) seekBar.getTag();
+    }
+
+    @Override
+    public final void onStopTrackingTouch(SeekBar seekBar) {
+        this.b.e0.postDelayed(this.a, 500L);
     }
 }

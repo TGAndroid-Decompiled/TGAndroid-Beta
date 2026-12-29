@@ -1,25 +1,19 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
-public final class nkc extends kkc {
-    public ArrayList<Long> chats;
-
-    @Override
-    public final String getName() {
-        return "privacyValueAllowChatParticipants";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.chats = Vector.deserializeLong(inputSerializedData, z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1796427406);
-        Vector.serializeLong(outputSerializedData, this.chats);
+import org.telegram.tgnet.TLObject;
+public abstract class nkc extends TLObject {
+    public static nkc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -732254058) {
+            if (i != 982592842) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            tLObject = new TLObject();
+        }
+        return (nkc) TLObject.TLdeserialize("PasswordKdfAlgo", tLObject, inputSerializedData, i, z);
     }
 }

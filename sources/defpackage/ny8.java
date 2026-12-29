@@ -1,54 +1,87 @@
 package defpackage;
 
-import android.graphics.RectF;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.ProfileActivity;
-public final class ny8 implements o7, b90 {
-    public final ProfileActivity a;
+import android.content.Context;
+import android.os.Process;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
+public final class ny8 {
+    public final Context a;
+    public final grb b;
+    public final int c;
+    public final grb d;
+    public final grb e;
+    public boolean f;
 
-    public ny8(ProfileActivity profileActivity) {
-        this.a = profileActivity;
+    public ny8(Context context, acf acfVar) {
+        context.getClass();
+        acfVar.getClass();
+        this.a = context;
+        this.b = new grb(new vw4(this) {
+            public final ny8 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final Object invoke() {
+                byte b = r2;
+                ny8 ny8Var = this.b;
+                switch (b) {
+                    case 0:
+                        return ((py8) ny8Var.e.getValue()).a;
+                    default:
+                        return t4.g(ny8Var.a);
+                }
+            }
+        });
+        this.c = Process.myPid();
+        this.d = new grb(new ds2(acfVar, (byte) 2));
+        this.e = new grb(new vw4(this) {
+            public final ny8 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final Object invoke() {
+                byte b = r2;
+                ny8 ny8Var = this.b;
+                switch (b) {
+                    case 0:
+                        return ((py8) ny8Var.e.getValue()).a;
+                    default:
+                        return t4.g(ny8Var.a);
+                }
+            }
+        });
     }
 
-    @Override
-    public final void O() {
-        RectF rectF = ProfileActivity.o7;
-        q2a.d(new xq8(this.a, (byte) 5));
+    public final String a() {
+        return (String) this.b.getValue();
     }
 
-    @Override
-    public final void dismiss() {
-        this.a.W0.U(null, null);
-    }
-
-    @Override
-    public final void x(int i, int i2) {
-        int i3;
-        RectF rectF = ProfileActivity.o7;
-        ProfileActivity profileActivity = this.a;
-        long a = profileActivity.a();
-        profileActivity.getMessagesController().c5(i, a);
-        if (profileActivity.z2 == null && profileActivity.y2 == null) {
-            return;
+    public final Map b(Map map) {
+        grb grbVar = this.d;
+        if (map != null) {
+            LinkedHashMap linkedHashMap = new LinkedHashMap(map);
+            linkedHashMap.put(a(), new ly8(Process.myPid(), (String) grbVar.getValue()));
+            int size = linkedHashMap.size();
+            if (size != 0) {
+                if (size != 1) {
+                    return new LinkedHashMap(linkedHashMap);
+                }
+                Map.Entry entry = (Map.Entry) linkedHashMap.entrySet().iterator().next();
+                Map singletonMap = Collections.singletonMap(entry.getKey(), entry.getValue());
+                singletonMap.getClass();
+                return singletonMap;
+            }
+            return e64.a;
         }
-        UndoView undoView = profileActivity.P;
-        qzc b2 = profileActivity.getMessagesController().b2(Long.valueOf(a));
-        rzc rzcVar = profileActivity.z2;
-        if (rzcVar != null) {
-            i3 = rzcVar.ttl_period;
-        } else {
-            i3 = profileActivity.y2.ttl_period;
-        }
-        undoView.k(a, i2, b2, Integer.valueOf(i3), null, null);
-    }
-
-    @Override
-    public final void z() {
-        this.a.presentFragment(new y80());
-        dismiss();
-    }
-
-    @Override
-    public final void m() {
+        Map singletonMap2 = Collections.singletonMap(a(), new ly8(Process.myPid(), (String) grbVar.getValue()));
+        singletonMap2.getClass();
+        return singletonMap2;
     }
 }

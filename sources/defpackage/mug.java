@@ -1,32 +1,43 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class mug {
-    public final o7i a;
-    public final Boolean b;
-    public final oei c;
-
-    public mug(y7g y7gVar) {
-        this.a = (o7i) y7gVar.b;
-        this.b = (Boolean) y7gVar.c;
-        this.c = (oei) y7gVar.d;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+import java.nio.ByteBuffer;
+public abstract class mug {
+    public static ByteBuffer a(x08 x08Var) {
+        boolean z;
+        ByteBuffer byteBuffer = x08Var.b;
+        ByteBuffer allocate = ByteBuffer.allocate(byteBuffer.remaining() + 9);
+        allocate.put((byte) ((x08Var.a << 3) | 2));
+        int remaining = byteBuffer.remaining();
+        boolean z2 = true;
+        if (remaining > 0) {
+            z = true;
+        } else {
+            z = false;
         }
-        if (!(obj instanceof mug)) {
-            return false;
+        wyh.f(z);
+        int i = remaining;
+        int i2 = 0;
+        do {
+            i2++;
+            i >>= 7;
+        } while (i != 0);
+        ByteBuffer allocate2 = ByteBuffer.allocate(i2);
+        if (i2 >= 8) {
+            z2 = false;
         }
-        mug mugVar = (mug) obj;
-        if (tth.a(this.a, mugVar.a) && tth.a(this.b, mugVar.b) && tth.a(null, null) && tth.a(this.c, mugVar.c)) {
-            return true;
+        wyh.q(z2);
+        for (int i3 = 0; i3 < i2; i3++) {
+            int i4 = (byte) (remaining & 127);
+            remaining >>= 7;
+            if (remaining != 0) {
+                i4 |= 128;
+            }
+            allocate2.put((byte) i4);
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
+        allocate2.flip();
+        allocate.put(allocate2);
+        allocate.put(byteBuffer.duplicate());
+        allocate.flip();
+        return allocate;
     }
 }

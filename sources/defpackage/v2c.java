@@ -3,22 +3,32 @@ package defpackage;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class v2c extends TLObject {
-    public int filter_id;
+public class v2c extends u2c {
+    public static final int constructor = 1767755842;
 
     @Override
-    public final String getName() {
-        return "inputChatlistDialogFilter";
+    public String getName() {
+        return "exportedNoPaidMessagesToken";
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.filter_id = inputSerializedData.readInt32(z);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.token = inputSerializedData.readString(z);
+        this.url = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.expires = inputSerializedData.readInt32(z);
+        }
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-203367885);
-        outputSerializedData.writeInt32(this.filter_id);
+    public void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1767755842);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeString(this.token);
+        outputSerializedData.writeString(this.url);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.expires);
+        }
     }
 }

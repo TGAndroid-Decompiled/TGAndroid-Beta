@@ -1,34 +1,43 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class r7e extends TLMethod {
-    public h4c call;
+    public Boolean canceled;
     private int flags;
-    public ArrayList<Integer> messages = new ArrayList<>();
-    public boolean report_spam;
+    public g8c peer;
+    public String subscription_id;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override
     public final String getName() {
-        return "phone.deleteGroupCallMessages";
+        return "payments.changeStarsSubscription";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-162573065);
-        int flag = TLObject.setFlag(this.flags, 1, this.report_spam);
+        boolean z;
+        outputSerializedData.writeInt32(-948500360);
+        int i = this.flags;
+        if (this.canceled != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
         this.flags = flag;
         outputSerializedData.writeInt32(flag);
-        this.call.serializeToStream(outputSerializedData);
-        Vector.serializeInt(outputSerializedData, this.messages);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.subscription_id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeBool(this.canceled.booleanValue());
+        }
     }
 }

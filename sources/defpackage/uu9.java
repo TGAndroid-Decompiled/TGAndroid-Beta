@@ -1,186 +1,159 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLRPC;
-public final class uu9 {
-    public static volatile long g;
-    public static volatile long h;
-    public static final HashSet i = new HashSet(Arrays.asList("audio/mpeg3", "audio/mpeg", "audio/ogg", "audio/m4a"));
-    public final long a;
-    public final int c;
-    public int d;
-    public boolean f;
-    public String b = null;
-    public final ArrayList e = new ArrayList();
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
+import org.telegram.tgnet.TLObject;
+public final class uu9 extends MetricAffectingSpan {
+    public final xu9 a;
+    public final int b;
+    public final boolean c;
+    public boolean d;
+    public int e;
 
-    public uu9(int i2) {
-        this.c = i2;
-        this.a = b6f.h(i2).n;
-        SharedPreferences d = d();
-        try {
-            g = d.getLong("hash", 0L);
-            h = d.getLong("lastReload", 0L);
-        } catch (Exception e) {
-            tg4.g(e, true);
-        }
-        nm.h3(new su9(this, (byte) 0));
+    public uu9(xu9 xu9Var, int i, boolean z) {
+        this.a = xu9Var;
+        this.b = i;
+        this.c = z;
     }
 
-    public final void a(TLRPC.Document document) {
-        if (document == null || c(document.id) != null) {
-            return;
-        }
-        ?? obj = new Object();
-        obj.a = document;
-        int i2 = this.d;
-        this.d = i2 + 1;
-        obj.c = i2;
-        obj.d = false;
-        this.e.add(obj);
-        h();
-    }
-
-    public final void b() {
-        if (!this.f) {
-            f(true);
-            this.f = true;
-        }
-        Utilities.e.b(new or9(this, new ArrayList(this.e), (byte) 4));
-    }
-
-    public final TLRPC.Document c(long j) {
-        ArrayList arrayList = this.e;
-        if (!this.f) {
-            f(true);
-            this.f = true;
-        }
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            try {
-                if (arrayList.get(i2) != null && ((tu9) arrayList.get(i2)).a != null && ((tu9) arrayList.get(i2)).a.id == j) {
-                    return ((tu9) arrayList.get(i2)).a;
-                }
-            } catch (Exception e) {
-                tg4.g(e, true);
-                return null;
-            }
-        }
-        return null;
-    }
-
-    public final SharedPreferences d() {
-        if (this.b == null) {
-            this.b = "ringtones_pref_" + this.a;
-        }
-        return a.b.getSharedPreferences(this.b, 0);
-    }
-
-    public final String e(long j) {
-        if (!this.f) {
-            f(true);
-            this.f = true;
-        }
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.e;
-            if (i2 < arrayList.size()) {
-                if (((tu9) arrayList.get(i2)).a != null && ((tu9) arrayList.get(i2)).a.id == j) {
-                    if (!TextUtils.isEmpty(((tu9) arrayList.get(i2)).b)) {
-                        return ((tu9) arrayList.get(i2)).b;
-                    }
-                    og4.I(this.c);
-                    return og4.L(((tu9) arrayList.get(i2)).a).toString();
-                }
-                i2++;
+    public final void a(TextPaint textPaint) {
+        boolean z;
+        Typeface typeface;
+        int M;
+        int i;
+        int u0;
+        int i2;
+        int i3;
+        int i4 = this.b;
+        int i5 = i4 & 15;
+        if (i5 == 8) {
+            typeface = Typeface.MONOSPACE;
+        } else if (i5 == 11) {
+            typeface = nm.o();
+        } else if (i5 >= 1 && i5 <= 6) {
+            if (TLObject.hasFlag(i4, 32)) {
+                typeface = nm.r1("fonts/rmediumitalic.ttf");
             } else {
-                return "NoSound";
+                typeface = nm.o();
             }
-        }
-    }
-
-    public final void f(boolean z) {
-        SharedPreferences d = d();
-        int i2 = d.getInt("count", 0);
-        ArrayList arrayList = this.e;
-        arrayList.clear();
-        for (int i3 = 0; i3 < i2; i3++) {
-            String string = d.getString("tone_document" + i3, "");
-            String string2 = d.getString("tone_local_path" + i3, "");
-            SerializedData serializedData = new SerializedData(Utilities.w(string));
-            try {
-                TLRPC.Document TLdeserialize = TLRPC.Document.TLdeserialize(serializedData, serializedData.readInt32(true), true);
-                ?? obj = new Object();
-                obj.a = TLdeserialize;
-                obj.b = string2;
-                int i4 = this.d;
-                this.d = i4 + 1;
-                obj.c = i4;
-                arrayList.add(obj);
-            } catch (Throwable th) {
-                boolean z2 = y21.a;
-                tg4.g(th, true);
-            }
-        }
-        if (z) {
-            nm.h3(new su9(this, (byte) 1));
-        }
-    }
-
-    public final void g(boolean z) {
-        boolean z2;
-        if (!z && System.currentTimeMillis() - h <= 86400000) {
-            z2 = false;
+        } else if (TLObject.hasFlag(i4, 256)) {
+            typeface = Typeface.MONOSPACE;
         } else {
-            z2 = true;
-        }
-        ?? tLMethod = new TLMethod();
-        tLMethod.hash = g;
-        if (z2) {
-            ConnectionsManager.getInstance(this.c).sendRequest(tLMethod, new wj5(this, (byte) 26));
-            return;
-        }
-        if (!this.f) {
-            f(true);
-            this.f = true;
-        }
-        b();
-    }
-
-    public final void h() {
-        SharedPreferences d = d();
-        d.edit().clear().apply();
-        SharedPreferences.Editor edit = d.edit();
-        int i2 = 0;
-        int i3 = 0;
-        while (true) {
-            ArrayList arrayList = this.e;
-            if (i2 < arrayList.size()) {
-                if (!((tu9) arrayList.get(i2)).d) {
-                    i3++;
-                    TLRPC.Document document = ((tu9) arrayList.get(i2)).a;
-                    String str = ((tu9) arrayList.get(i2)).b;
-                    SerializedData serializedData = new SerializedData(document.getObjectSize());
-                    document.serializeToStream(serializedData);
-                    edit.putString("tone_document" + i2, Utilities.f(serializedData.toByteArray()));
-                    if (str != null) {
-                        edit.putString("tone_local_path" + i2, str);
-                    }
-                }
-                i2++;
+            boolean hasFlag = TLObject.hasFlag(i4, 16);
+            if (!TLObject.hasFlag(i4, 32) && i5 != 12) {
+                z = false;
             } else {
-                edit.putInt("count", i3);
-                edit.apply();
-                yv7.f(this.c).k(yv7.n5, new Object[0]);
-                return;
+                z = true;
+            }
+            if (hasFlag) {
+                if (z) {
+                    typeface = nm.r1("fonts/rmediumitalic.ttf");
+                } else {
+                    typeface = nm.o();
+                }
+            } else if (z) {
+                typeface = nm.r1("fonts/ritalic.ttf");
+            } else {
+                typeface = null;
             }
         }
+        if (typeface != null) {
+            textPaint.setTypeface(typeface);
+        }
+        int i6 = apa.S0;
+        if (i5 == 14 && this.d) {
+            M = nm.M(i6);
+        } else {
+            switch (i5) {
+                case 1:
+                    M = nm.M(i6 + 4);
+                    break;
+                case 2:
+                    M = nm.M(i6 + 2);
+                    break;
+                case 3:
+                    M = nm.M(i6 + 1);
+                    break;
+                case 4:
+                case 5:
+                case 6:
+                    M = nm.M(i6);
+                    break;
+                case 7:
+                case 13:
+                    M = nm.M(i6 - 2);
+                    break;
+                case 8:
+                    int i7 = i6 - 2;
+                    M = nm.M(Math.max(Math.min(10, i7), i7 - this.e));
+                    break;
+                case 9:
+                case 11:
+                case 12:
+                    M = nm.M(i6 - 2);
+                    break;
+                case 10:
+                    M = nm.M(i6 - 2);
+                    break;
+                case 14:
+                    M = nm.M(Math.max(8, i6 - 2));
+                    break;
+                case 15:
+                    M = nm.M(i6 - 2);
+                    break;
+                default:
+                    M = nm.M(i6);
+                    break;
+            }
+        }
+        if (TLObject.hasFlag(i4, 6144)) {
+            M -= nm.M(4.0f);
+        }
+        textPaint.setTextSize(M);
+        if (!this.c) {
+            textPaint.setFlags(TLObject.setFlag(TLObject.setFlag(textPaint.getFlags(), 8, TLObject.hasFlag(i4, 64)), 16, TLObject.hasFlag(i4, 128)));
+            if (i5 != 8) {
+                xu9 xu9Var = this.a;
+                if (i5 == 11) {
+                    if (xu9Var.D()) {
+                        i3 = yle.Nb;
+                    } else {
+                        i3 = yle.Hd;
+                    }
+                    u0 = yle.u0(i3, xu9Var.D);
+                } else if (i5 == 10) {
+                    if (xu9Var.D()) {
+                        i2 = yle.Qc;
+                    } else {
+                        i2 = yle.Pc;
+                    }
+                    u0 = yle.q1(0.5f, yle.u0(i2, xu9Var.D));
+                } else {
+                    if (xu9Var.D()) {
+                        i = yle.Qc;
+                    } else {
+                        i = yle.Pc;
+                    }
+                    u0 = yle.u0(i, xu9Var.D);
+                }
+                textPaint.setColor(u0);
+            }
+        }
+        if (TLObject.hasFlag(i4, 4096)) {
+            textPaint.baselineShift -= nm.M(6.0f);
+        } else if (TLObject.hasFlag(i4, 2048)) {
+            textPaint.baselineShift = nm.M(2.0f) + textPaint.baselineShift;
+        }
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        a(textPaint);
+    }
+
+    @Override
+    public final void updateMeasureState(TextPaint textPaint) {
+        a(textPaint);
     }
 }

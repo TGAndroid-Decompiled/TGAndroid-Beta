@@ -1,45 +1,33 @@
 package defpackage;
 
-import android.text.TextUtils;
-public final class rmf implements d8f {
+import java.util.HashSet;
+import org.telegram.messenger.voip.VoIPService;
+public final class rmf implements Runnable {
     public final byte a;
-    public final v61 b;
-    public final dz0 c;
-    public final wie d;
+    public final VoIPService b;
+    public final HashSet c;
+    public final String d;
 
-    public rmf(v61 v61Var, dz0 dz0Var, wie wieVar, byte b) {
+    public rmf(VoIPService voIPService, HashSet hashSet, String str, byte b) {
         this.a = b;
-        this.b = v61Var;
-        this.c = dz0Var;
-        this.d = wieVar;
+        this.b = voIPService;
+        this.c = hashSet;
+        this.d = str;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
         byte b = this.a;
-        wie wieVar = this.d;
-        dz0 dz0Var = this.c;
-        v61 v61Var = this.b;
-        String str = (String) obj;
+        String str = this.d;
+        HashSet hashSet = this.c;
+        VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                v61Var.setLoading(false);
-                if (!TextUtils.isEmpty(str)) {
-                    new u41(dz0Var.H, wieVar).f0(str, false);
-                    return;
-                } else {
-                    dz0Var.dismiss();
-                    return;
-                }
+                voIPService.lambda$startConferenceGroupCall$53(hashSet, str);
+                return;
             default:
-                v61Var.setLoading(false);
-                if (str != null) {
-                    new u41(dz0Var.H, wieVar).f0(str, false);
-                    return;
-                } else {
-                    dz0Var.dismiss();
-                    return;
-                }
+                voIPService.lambda$startConferenceGroupCall$45(hashSet, str);
+                return;
         }
     }
 }

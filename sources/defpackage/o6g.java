@@ -1,54 +1,63 @@
 package defpackage;
 
+import android.os.IBinder;
 import android.os.IInterface;
-import android.os.Parcel;
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-import com.google.android.gms.common.api.Status;
-public final class o6g extends n1g implements IInterface {
-    public final byte b;
-    public final r6g c;
-
-    public o6g(r6g r6gVar, byte b) {
-        super("com.google.android.gms.auth.api.signin.internal.ISignInCallbacks", (byte) 2);
-        this.b = b;
-        this.c = r6gVar;
+import java.io.FileDescriptor;
+import java.io.PrintWriter;
+import java.util.Set;
+public final class o6g extends q75 {
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        iBinder.getClass();
+        int i = x6g.b;
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.firebase.pnv.internal.IFpnvService");
+        if (queryLocalInterface instanceof z6g) {
+            return (z6g) queryLocalInterface;
+        }
+        return new v6g(iBinder);
     }
 
     @Override
-    public final boolean c(int i, Parcel parcel, Parcel parcel2) {
-        r6g r6gVar = this.c;
-        byte b = this.b;
-        switch (i) {
-            case 101:
-                GoogleSignInAccount googleSignInAccount = (GoogleSignInAccount) i6g.a(parcel, GoogleSignInAccount.CREATOR);
-                Status status = (Status) i6g.a(parcel, Status.CREATOR);
-                i6g.b(parcel);
-                i1g.a();
-                return false;
-            case 102:
-                Status status2 = (Status) i6g.a(parcel, Status.CREATOR);
-                i6g.b(parcel);
-                switch (b) {
-                    case 0:
-                        r6gVar.a(status2);
-                        break;
-                    default:
-                        throw new UnsupportedOperationException();
-                }
-            case 103:
-                Status status3 = (Status) i6g.a(parcel, Status.CREATOR);
-                i6g.b(parcel);
-                switch (b) {
-                    case 1:
-                        r6gVar.a(status3);
-                        break;
-                    default:
-                        throw new UnsupportedOperationException();
-                }
-            default:
-                return false;
+    public final void e(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
+        if (fileDescriptor != null && strArr != null) {
+            super.e(str, fileDescriptor, printWriter, strArr);
         }
-        parcel2.writeNoException();
+    }
+
+    @Override
+    public final tc4[] f() {
+        return akg.b;
+    }
+
+    @Override
+    public final int i() {
+        return 17895000;
+    }
+
+    @Override
+    public final void j(lp5 lp5Var, Set set) {
+        if (set != null) {
+            super.j(lp5Var, set);
+        }
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.firebase.pnv.internal.IFpnvService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.firebase.fpnv.service.START";
+    }
+
+    @Override
+    public final boolean p() {
+        return true;
+    }
+
+    @Override
+    public final boolean x() {
         return true;
     }
 }

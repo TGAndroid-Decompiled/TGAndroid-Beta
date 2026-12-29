@@ -1,32 +1,20 @@
 package defpackage;
+public final class lpf {
+    public final short a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final byte[] g;
 
-import org.telegram.ui.Wallet.WalletEngine2;
-public final class lpf implements Runnable {
-    public final byte a;
-    public final WalletEngine2 b;
-    public final w7f c;
-
-    public lpf(WalletEngine2 walletEngine2, w7f w7fVar, byte b) {
-        this.a = b;
-        this.b = walletEngine2;
-        this.c = w7fVar;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        w7f w7fVar = this.c;
-        WalletEngine2 walletEngine2 = this.b;
-        switch (b) {
-            case 0:
-                walletEngine2.lambda$emulateRotateKey$33(w7fVar);
-                return;
-            case 1:
-                walletEngine2.lambda$prepareSendNFT$27(w7fVar);
-                return;
-            default:
-                walletEngine2.lambda$balance$17(w7fVar);
-                return;
-        }
+    public lpf(int i, int i2, int i3, int i4, int i5, int i6, byte[] bArr) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
+        this.f = i6;
+        this.g = bArr;
     }
 }

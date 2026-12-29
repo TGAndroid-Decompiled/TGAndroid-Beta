@@ -1,41 +1,15 @@
 package defpackage;
-
-import org.telegram.messenger.camera.CameraController;
 public final class vib implements Runnable {
     public final byte a;
-    public final xib b;
+    public final Object b;
 
-    public vib(xib xibVar, byte b) {
+    public vib(Object obj, byte b) {
         this.a = b;
-        this.b = xibVar;
+        this.b = obj;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        xib xibVar = this.b;
-        switch (b) {
-            case 0:
-                xjb xjbVar = xibVar.a;
-                wd1 wd1Var = xjbVar.G0;
-                if (wd1Var != null) {
-                    wd1Var.g(false);
-                }
-                if (xjbVar.U1 && xjbVar.V1 && xjbVar.F0 != null) {
-                    xjbVar.j0(false);
-                    CameraController.getInstance().stopVideoRecording(xjbVar.F0.getCameraSessionRecording(), false, false);
-                    return;
-                }
-                return;
-            case 1:
-                xibVar.a.J(1, true);
-                return;
-            case 2:
-                xibVar.a.J(1, true);
-                return;
-            default:
-                xibVar.a.J(1, true);
-                return;
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vib.run():void");
     }
 }

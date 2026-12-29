@@ -61,7 +61,7 @@ public final class ac0 {
                         return true;
                     }
                     return false;
-                } else if (vs8.c(i2, i)) {
+                } else if (nu8.c(i2, i)) {
                     return true;
                 } else {
                     return false;
@@ -108,7 +108,7 @@ public final class ac0 {
         int i5 = (i4 ^ hashCode4) * 1000003;
         int i6 = this.e;
         if (i6 != 0) {
-            i = vs8.F(i6);
+            i = nu8.F(i6);
         }
         return i5 ^ i;
     }

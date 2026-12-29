@@ -1,494 +1,212 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.content.Context;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.drawable.ShapeDrawable;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Shader;
+import android.text.SpannableStringBuilder;
+import android.text.TextPaint;
 import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.TextView;
 import java.util.ArrayList;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-public final class is4 extends d01 {
-    public static final int z2 = 0;
-    public String R1;
-    public int S1;
-    public t6d T1;
-    public w6d U1;
-    public final boolean V1;
-    public String W1;
-    public ArrayList X1;
-    public boolean Y1;
-    public CharSequence Z1;
-    public ArrayList a2;
-    public ArrayList b2;
-    public ArrayList c2;
-    public ArrayList d2;
-    public FrameLayout e2;
-    public es4 f2;
-    public View g2;
-    public hs4 h2;
-    public int i2;
-    public int j2;
-    public int k2;
-    public int l2;
-    public int m2;
-    public int n2;
-    public int o2;
-    public int p2;
-    public int q2;
-    public int r2;
-    public fs4 s2;
-    public int t2;
-    public boolean u2;
-    public d8f v2;
-    public int w2;
-    public long x2;
-    public long y2;
+import java.util.HashSet;
+public final class is4 extends FrameLayout implements rle {
+    public final boolean a;
+    public final CharSequence b;
+    public final hs4 c;
+    public final mn d;
+    public final mn e;
+    public final js4 f;
 
-    public is4(e eVar, int i, ArrayList arrayList) {
-        super(eVar, false);
-        ni7 ni7Var;
-        tub O0;
-        this.S1 = -1;
-        this.W1 = "";
-        this.X1 = new ArrayList();
-        this.Z1 = "";
-        this.b2 = new ArrayList();
-        ArrayList arrayList2 = new ArrayList();
-        this.c2 = arrayList2;
-        this.t2 = -1;
-        this.w2 = -5;
-        this.S1 = i;
-        this.V1 = true;
-        this.a2 = new ArrayList();
-        arrayList2.clear();
-        if (arrayList != null) {
-            arrayList2.addAll(arrayList);
-        }
-        ArrayList arrayList3 = eVar.getMessagesController().L0;
-        if (arrayList3 != null) {
-            for (int i2 = 0; i2 < arrayList3.size(); i2++) {
-                if (((ni7) arrayList3.get(i2)).a == i) {
-                    ni7Var = (ni7) arrayList3.get(i2);
-                    break;
-                }
-            }
-        }
-        ni7Var = null;
-        if (ni7Var != null) {
-            this.W1 = ni7Var.b;
-            this.X1 = ni7Var.c;
-            this.Y1 = ni7Var.n;
-            for (int i3 = 0; i3 < this.c2.size(); i3++) {
-                cic C1 = eVar.getMessagesController().C1(((Long) this.c2.get(i3)).longValue());
-                if ((C1 instanceof ric) || (C1 instanceof pic)) {
-                    this.a2.add(C1);
-                }
-            }
-            for (int i4 = 0; i4 < ni7Var.h.size(); i4++) {
-                Long l = (Long) ni7Var.h.get(i4);
-                long longValue = l.longValue();
-                if (!this.c2.contains(l)) {
-                    cic C12 = eVar.getMessagesController().C1(longValue);
-                    if (((C12 instanceof ric) || (C12 instanceof pic)) && ((O0 = eVar.getMessagesController().O0(Long.valueOf(-longValue))) == null || !pe2.r0(O0))) {
-                        this.a2.add(C12);
-                    }
-                }
-            }
-        }
-        W0();
-    }
-
-    public static void X0(e eVar, int i, d8f d8fVar) {
-        ni7 ni7Var;
-        ArrayList arrayList = eVar.getMessagesController().L0;
-        if (arrayList != null) {
-            for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                if (((ni7) arrayList.get(i2)).a == i) {
-                    ni7Var = (ni7) arrayList.get(i2);
-                    break;
-                }
-            }
-        }
-        ni7Var = null;
-        ll7 ll7Var = new ll7(i, eVar, d8fVar, (byte) 28);
-        if (ni7Var != null && ni7Var.e()) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(eVar.getContext());
-            String M0 = ki6.M0(2131750713, null);
-            ze zeVar = alertDialog$Builder.a;
-            zeVar.V = M0;
-            zeVar.X = ki6.M0(2131750711, null);
-            alertDialog$Builder.g(ki6.M0(2131752532, null), new s72(d8fVar, (byte) 1));
-            alertDialog$Builder.j(ki6.M0(2131751521, null), new tu3(ll7Var, (byte) 26));
-            eVar.showDialog(zeVar);
-            TextView textView = (TextView) zeVar.d(-1);
-            if (textView != null) {
-                cke.X(textView, aje.k7, null);
-                return;
-            }
-            return;
-        }
-        ll7Var.run();
-    }
-
-    @Override
-    public final jf9 C0(kf9 kf9Var) {
-        return new vc(this, (byte) 8);
-    }
-
-    @Override
-    public final CharSequence F0() {
-        if (this.V1) {
-            return ki6.M0(2131750551, null);
-        }
-        if (this.T1 instanceof u6d) {
-            return ki6.M0(2131750554, null);
-        }
-        ArrayList arrayList = this.a2;
-        if (arrayList != null && !arrayList.isEmpty()) {
-            return ki6.M0(2131750553, null);
-        }
-        return ki6.M0(2131750552, null);
-    }
-
-    @Override
-    public final void L0(zua zuaVar) {
-        float f;
-        kf9 kf9Var = this.m1;
-        kf9Var.setOverScrollMode(2);
-        int M = nm.M(6.0f);
-        int M2 = nm.M(6.0f);
-        if (this.f2 != null) {
-            f = 68.0f;
-        } else {
-            f = 0.0f;
-        }
-        kf9Var.setPadding(M, 0, M2, nm.M(f));
-        kf9Var.setOnItemClickListener(new dl4(this, (byte) 3));
-    }
-
-    public final void U0(boolean z) {
-        String str;
-        String G = ki6.G(this.c2.size(), "FilterInviteHeaderChats", new Object[0]);
-        if (z && this.s2 != null) {
-            str = ", " + ((Object) this.s2.b.getText());
-        } else {
-            str = "";
-        }
-        nm.k2(G.concat(str));
-    }
-
-    public final void V0(fs4 fs4Var, boolean z) {
+    public is4(js4 js4Var, Context context, boolean z, CharSequence charSequence, ArrayList arrayList, boolean z2) {
+        super(context);
+        CharSequence spannableStringBuilder;
         int i;
-        ArrayList arrayList = this.a2;
-        ArrayList arrayList2 = this.c2;
-        arrayList2.clear();
-        arrayList2.addAll(this.b2);
-        int i2 = 0;
-        if (!z) {
-            for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                long n = fj3.n((cic) arrayList.get(i3));
-                if (!arrayList2.contains(Long.valueOf(n))) {
-                    arrayList2.add(Long.valueOf(n));
-                }
-            }
-        }
-        Y0(true);
-        if (z) {
-            i = 2131745226;
+        int i2;
+        this.f = js4Var;
+        this.a = z;
+        String M0 = fj6.M0(2131750569, null);
+        String M02 = fj6.M0(2131750568, null);
+        if (charSequence == null) {
+            spannableStringBuilder = "";
         } else {
-            i = 2131751380;
+            spannableStringBuilder = new SpannableStringBuilder(charSequence);
         }
-        fs4Var.a(ki6.M0(i, null), new eg7(this, fs4Var, z, (byte) 21));
-        U0(true);
-        while (true) {
-            kf9 kf9Var = this.m1;
-            if (i2 < kf9Var.getChildCount()) {
-                View childAt = kf9Var.getChildAt(i2);
-                if (childAt instanceof qj5) {
-                    Object tag = childAt.getTag();
-                    if (tag instanceof Long) {
-                        ((qj5) childAt).c(arrayList2.contains((Long) tag), true);
-                    }
-                }
-                i2++;
-            } else {
-                return;
-            }
-        }
-    }
-
-    public final void W0() {
-        boolean z;
-        long j;
-        boolean r0;
-        ArrayList arrayList = this.d2;
-        this.Z1 = nm.L2(this.W1, "✱", "*");
-        ArrayList arrayList2 = this.a2;
-        if (arrayList2 != null) {
-            for (int i = 0; i < arrayList2.size(); i++) {
-                cic cicVar = (cic) arrayList2.get(i);
-                if (cicVar != null) {
-                    if (cicVar instanceof tic) {
-                        j = cicVar.user_id;
-                        z = false;
-                    } else {
-                        boolean z3 = cicVar instanceof ric;
-                        e eVar = this.q1;
-                        if (z3) {
-                            j = -cicVar.chat_id;
-                            r0 = pe2.r0(eVar.getMessagesController().O0(Long.valueOf(-j)));
-                        } else if (cicVar instanceof pic) {
-                            j = -cicVar.channel_id;
-                            r0 = pe2.r0(eVar.getMessagesController().O0(Long.valueOf(-j)));
-                        } else {
-                            z = false;
-                            j = 0;
-                        }
-                        z = !r0;
-                    }
-                    if (j != 0 && !this.V1) {
-                        if (z) {
-                            this.b2.add(Long.valueOf(j));
-                        }
-                        this.c2.add(Long.valueOf(j));
-                    }
-                }
-            }
-        }
-        this.i2 = 1;
-        if (arrayList2 != null && !arrayList2.isEmpty()) {
-            int i2 = this.i2;
-            int i3 = i2 + 1;
-            this.j2 = i2;
-            int i4 = i2 + 2;
-            this.i2 = i4;
-            this.k2 = i3;
-            this.l2 = i4;
-            int size = arrayList2.size() + i4;
-            this.i2 = size;
-            this.m2 = size;
-        } else {
-            this.j2 = -1;
-            this.k2 = -1;
-            this.l2 = -1;
-            this.m2 = -1;
-        }
-        int i5 = this.i2;
-        this.i2 = i5 + 1;
-        this.n2 = i5;
-        if (arrayList != null && !arrayList.isEmpty()) {
-            int i6 = this.i2;
-            int i7 = i6 + 1;
-            this.i2 = i7;
-            this.o2 = i6;
-            this.p2 = i7;
-            int size2 = arrayList.size() + i7;
-            this.q2 = size2;
-            this.i2 = size2 + 1;
-            this.r2 = size2;
-        } else {
-            this.o2 = -1;
-            this.p2 = -1;
-            this.q2 = -1;
-            this.r2 = -1;
-        }
-        Context context = getContext();
-        ?? frameLayout = new FrameLayout(context);
-        h63 h63Var = h63.h;
-        frameLayout.e = new sn(350L, h63Var);
-        float f = 0.0f;
-        frameLayout.n = 0.0f;
-        frameLayout.w = 1.0f;
-        frameLayout.H = 1.0f;
-        frameLayout.I = true;
-        frameLayout.M = aje.I.o();
-        View view = new View(context);
-        frameLayout.f = view;
-        int i8 = aje.xi;
-        view.setBackground(sie.d(0, sie.b(aje.v0(null, i8, false)), 8.0f));
-        frameLayout.addView(view, nqh.c(-1.0f, -1));
-        ShapeDrawable Z = aje.Z(nm.M(8.0f), aje.v0(null, i8, false));
-        frameLayout.h = Z;
-        frameLayout.setBackground(Z);
+        ?? view = new View(context);
+        TextPaint textPaint = new TextPaint(1);
+        view.a = textPaint;
+        TextPaint textPaint2 = new TextPaint(1);
+        view.b = textPaint2;
         Paint paint = new Paint(1);
-        frameLayout.a = paint;
-        int i9 = aje.Bi;
-        paint.setColor(aje.v0(null, i9, false));
-        uo uoVar = new uo(true, true, false);
-        frameLayout.b = uoVar;
-        uoVar.n(0.3f, 250L, h63Var);
-        uoVar.setCallback(frameLayout);
-        uoVar.w(nm.M(14.0f));
+        view.c = paint;
+        view.d = new Path();
+        float[] fArr = new float[8];
+        view.e = fArr;
+        Paint paint2 = new Paint(1);
+        view.w = paint2;
+        Paint paint3 = new Paint(1);
+        view.x = paint3;
+        view.y = new Matrix();
+        view.H = new Matrix();
+        int i3 = yle.ni;
+        textPaint.setColor(yle.q1(0.8f, yle.v0(null, i3, false)));
+        y69.o(textPaint, nm.M(15.33f));
+        int i4 = yle.i6;
+        textPaint2.setColor(yle.v0(null, i4, false));
+        y69.o(textPaint2, nm.M(17.0f));
+        paint.setColor(yle.v0(null, yle.Ci, false));
+        uo uoVar = new uo(false, true, true);
+        view.I = uoVar;
+        uoVar.n(0.3f, 250L, i63.h);
+        uoVar.setCallback(view);
+        uoVar.w(nm.M(11.66f));
+        uoVar.u(yle.v0(null, yle.X5, false));
         uoVar.x(nm.o());
-        uoVar.u(aje.v0(null, i9, false));
-        uoVar.t("", true, true);
         uoVar.b = 1;
-        uo uoVar2 = new uo(false, false, true);
-        frameLayout.c = uoVar2;
-        uoVar2.n(0.3f, 250L, h63Var);
-        uoVar2.setCallback(frameLayout);
-        uoVar2.w(nm.M(12.0f));
-        uoVar2.x(nm.o());
-        uoVar2.u(aje.v0(null, i8, false));
-        uoVar2.t("", true, true);
-        uoVar2.b = 1;
-        frameLayout.setWillNotDraw(false);
-        this.f2 = frameLayout;
-        frameLayout.setOnClickListener(new th3(this, (byte) 21));
-        this.b.addView(this.f2, nqh.d(-1, 48.0f, 87, 16.0f, 10.0f, 16.0f, 10.0f));
-        View view2 = new View(getContext());
-        this.g2 = view2;
-        cke.h(aje.U6, null, view2);
-        this.b.addView(this.g2, nqh.d(-1, 1.0f / nm.p, 87, 6.0f, 0.0f, 6.0f, 68.0f));
-        int M = nm.M(6.0f);
-        int M2 = nm.M(6.0f);
-        if (this.f2 != null) {
-            f = 68.0f;
-        }
-        this.m1.setPadding(M, 0, M2, nm.M(f));
-        FrameLayout frameLayout2 = new FrameLayout(getContext());
-        this.e2 = frameLayout2;
-        this.b.addView(frameLayout2, nqh.d(-1, 100.0f, 87, 6.0f, 0.0f, 6.0f, 68.0f));
-        E(aje.v0(null, aje.b5, false));
-        Y0(false);
-        this.n1.setTitle(F0());
-    }
-
-    public final void Y0(boolean z) {
-        String M0;
-        float f;
-        int i;
-        t6d t6dVar = this.T1;
-        ArrayList arrayList = this.c2;
-        int size = arrayList.size();
-        es4 es4Var = this.f2;
-        if (es4Var != null) {
-            if (this.V1) {
-                if (size > 0) {
-                    i = 2131750587;
-                } else {
-                    i = 2131750588;
-                }
-                es4Var.b(ki6.M0(i, null), z);
-            } else {
-                ArrayList arrayList2 = this.a2;
-                if (arrayList2 != null && !arrayList2.isEmpty()) {
-                    int i2 = 0;
-                    if (t6dVar instanceof u6d) {
-                        this.f2.b(ki6.V(null, null, 2131750593, xa7.P5(nz3.m(this.W1, this.f2.b.a.getFontMetricsInt(), false, null, 0), this.X1, this.f2.b.a.getFontMetricsInt(), false)), z);
-                        es4 es4Var2 = this.f2;
-                        if (this.Y1) {
-                            i2 = 26;
-                        }
-                        es4Var2.b.p = i2;
-                    } else {
-                        es4 es4Var3 = this.f2;
-                        if (size > 0) {
-                            M0 = ki6.G(size, "FolderLinkButtonJoinPlural", new Object[0]);
-                        } else {
-                            M0 = ki6.M0(2131750589, null);
-                        }
-                        es4Var3.b(M0, z);
-                    }
-                } else {
-                    this.f2.b(ki6.M0(2131747396, null), z);
-                }
-            }
-            es4 es4Var4 = this.f2;
-            uo uoVar = es4Var4.c;
-            if (z) {
-                uoVar.a();
-                int i3 = es4Var4.y;
-                if (size != i3 && size > 0 && i3 > 0) {
-                    ValueAnimator valueAnimator = es4Var4.x;
-                    if (valueAnimator != null) {
-                        valueAnimator.cancel();
-                        es4Var4.x = null;
-                    }
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                    es4Var4.x = ofFloat;
-                    ofFloat.addUpdateListener(new cs4(es4Var4, (byte) 1));
-                    es4Var4.x.addListener(new ti4(es4Var4, (byte) 2));
-                    h50.p(2.0f, es4Var4.x);
-                    es4Var4.x.setDuration(200L);
-                    es4Var4.x.start();
-                }
-            }
-            es4Var4.y = size;
-            if (size != 0) {
-                f = 1.0f;
-            } else {
-                f = 0.0f;
-            }
-            es4Var4.d = f;
-            uoVar.t(String.valueOf(size), z, true);
-            es4Var4.invalidate();
-            if (t6dVar instanceof u6d) {
-                this.f2.setEnabled(!arrayList.isEmpty());
-            }
-        }
-        hs4 hs4Var = this.h2;
-        if (hs4Var != null) {
-            hs4Var.a();
-        }
-    }
-
-    public final void Z0() {
-        int i;
-        ArrayList arrayList = this.b2;
-        ArrayList arrayList2 = this.a2;
-        fs4 fs4Var = this.s2;
-        if (fs4Var == null) {
-            return;
-        }
-        boolean z = false;
-        if (this.V1) {
-            fs4Var.b(ki6.G(arrayList2.size(), "FolderLinkHeaderChatsQuit", new Object[0]), false);
+        int q1 = yle.q1(0.8f, yle.v0(null, i3, false));
+        int v0 = yle.v0(null, i4, false);
+        mie mieVar = new mie(hs4.a(M0), 15.33f, nm.o());
+        mieVar.q(view);
+        mieVar.a.setColor(q1);
+        view.f = mieVar;
+        CharSequence a = hs4.a(spannableStringBuilder);
+        mie mieVar2 = new mie(a, 15.33f, nm.o());
+        mieVar2.q(view);
+        TextPaint textPaint3 = mieVar2.a;
+        textPaint3.setColor(v0);
+        view.h = mieVar2;
+        mieVar2.p(dc7.Q5(oz3.m(a, textPaint3.getFontMetricsInt(), false, null, 0), arrayList, textPaint3.getFontMetricsInt(), false));
+        if (z2) {
+            i = 26;
         } else {
-            fs4Var.b(ki6.G(arrayList2.size(), "FolderLinkHeaderChatsJoin", new Object[0]), false);
+            i = 0;
         }
-        if (arrayList2 != null && arrayList2.size() - arrayList.size() > 1) {
-            if (this.c2.size() >= arrayList2.size() - arrayList.size()) {
-                z = true;
-            }
-            fs4 fs4Var2 = this.s2;
-            if (z) {
-                i = 2131751380;
+        mieVar2.n(i);
+        mie mieVar3 = new mie(hs4.a(M02), 15.33f, nm.o());
+        mieVar3.q(view);
+        mieVar3.a.setColor(q1);
+        view.n = mieVar3;
+        float M = nm.M(3.0f);
+        fArr[3] = M;
+        fArr[2] = M;
+        fArr[1] = M;
+        fArr[0] = M;
+        float M2 = nm.M(1.0f);
+        fArr[7] = M2;
+        fArr[6] = M2;
+        fArr[5] = M2;
+        fArr[4] = M2;
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, nm.M(80.0f), 0.0f, new int[]{-1, 16777215}, new float[]{0.0f, 1.0f}, tileMode);
+        view.r = linearGradient;
+        paint2.setShader(linearGradient);
+        PorterDuff.Mode mode = PorterDuff.Mode.DST_OUT;
+        paint2.setXfermode(new PorterDuffXfermode(mode));
+        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, nm.M(80.0f), 0.0f, new int[]{16777215, -1}, new float[]{0.0f, 1.0f}, tileMode);
+        view.s = linearGradient2;
+        paint3.setShader(linearGradient2);
+        paint3.setXfermode(new PorterDuffXfermode(mode));
+        this.c = view;
+        addView((View) view, euh.d(-1, 44.0f, 55, 0.0f, 17.33f, 0.0f, 0.0f));
+        mn mnVar = new mn(context);
+        this.d = mnVar;
+        int i5 = yle.A6;
+        ane.X(mnVar, i5, null);
+        mnVar.setTextSize(1, 20.0f);
+        mnVar.setTypeface(nm.o());
+        mnVar.setGravity(17);
+        mnVar.setLineSpacing(nm.M(-1.0f), 1.0f);
+        CharSequence n = oz3.n(new SpannableStringBuilder(charSequence), mnVar.getPaint().getFontMetricsInt(), false, null, 0, 0.8f, 0);
+        this.b = n;
+        this.b = dc7.R5(n, arrayList, mnVar.getPaint().getFontMetricsInt(), false, 0.8f, 0);
+        mnVar.setText(js4Var.F0());
+        if (z2) {
+            i2 = 26;
+        } else {
+            i2 = 0;
+        }
+        mnVar.setCacheType(i2);
+        mnVar.setEmojiColor(yle.u0(yle.xi, js4Var.K0));
+        addView(mnVar, euh.d(-1, -2.0f, 48, 32.0f, 78.3f, 32.0f, 0.0f));
+        mn mnVar2 = new mn(context);
+        this.e = mnVar2;
+        ane.X(mnVar2, i5, null);
+        mnVar2.setTextSize(1, 14.0f);
+        mnVar2.setLines(2);
+        mnVar2.setGravity(17);
+        mnVar2.setLineSpacing(0.0f, 1.15f);
+        addView(mnVar2, euh.d(-1, -2.0f, 48, 32.0f, 113.0f, 32.0f, 0.0f));
+        a();
+    }
+
+    public final void a() {
+        int i;
+        String str;
+        int i2;
+        js4 js4Var = this.f;
+        ArrayList arrayList = js4Var.a2;
+        boolean z = js4Var.V1;
+        CharSequence charSequence = this.b;
+        mn mnVar = this.e;
+        if (z) {
+            mnVar.setText(nm.W2(fj6.V(null, null, 2131750555, charSequence)));
+        } else if (this.a) {
+            if (arrayList != null) {
+                i = arrayList.size();
             } else {
-                i = 2131745226;
+                i = 0;
             }
-            fs4Var2.a(ki6.M0(i, null), new a6f(this, z, (byte) 20));
-            return;
+            hs4 hs4Var = this.c;
+            uo uoVar = hs4Var.I;
+            if (i > 0) {
+                str = mob.j(i, "+");
+            } else {
+                str = "";
+            }
+            uoVar.t(str, false, true);
+            hs4Var.invalidate();
+            if (arrayList != null && !arrayList.isEmpty()) {
+                if (arrayList != null) {
+                    i2 = arrayList.size();
+                } else {
+                    i2 = 0;
+                }
+                mnVar.setText(nm.W2(fj6.F("FolderLinkSubtitleChats", i2, charSequence)));
+                return;
+            }
+            mnVar.setText(nm.W2(fj6.V(null, null, 2131750559, charSequence)));
+        } else if (arrayList != null && !arrayList.isEmpty()) {
+            mnVar.setText(nm.W2(fj6.V(null, null, 2131750560, charSequence)));
+        } else {
+            mnVar.setText(nm.W2(fj6.V(null, null, 2131750559, charSequence)));
         }
-        this.s2.a("", null);
     }
 
     @Override
-    public final void dismiss() {
-        super.dismiss();
-        if (this.t2 >= 0) {
-            this.q1.getConnectionsManager().cancelRequest(this.t2, true);
-        }
-        d8f d8fVar = this.v2;
-        if (d8fVar != null) {
-            d8fVar.a(Boolean.valueOf(this.u2));
-            this.v2 = null;
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(172.0f), 1073741824));
     }
 
     @Override
-    public final void m0() {
-        super.m0();
+    public final void updateColors() {
         try {
-            int v0 = aje.v0(null, aje.b5, false);
-            if (this.I0 != v0) {
-                E(v0);
+            mn mnVar = this.d;
+            if (mnVar != null) {
+                int i = yle.xi;
+                js4 js4Var = this.f;
+                int i2 = js4.z2;
+                mnVar.setEmojiColor(yle.u0(i, js4Var.K0));
             }
         } catch (Exception e) {
-            tg4.g(e, true);
+            ug4.g(e, true);
         }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

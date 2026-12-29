@@ -1,11 +1,17 @@
 package defpackage;
+public final class bpg implements s08 {
+    public static final bpg a = new Object();
 
-import com.google.android.gms.common.api.Status;
-public abstract class bpg {
-    public static np a(Status status) {
-        if (status.c != null) {
-            return new np(status);
+    static {
+        zkg.l(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, new icg(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
         }
-        return new np(status);
+        throw new ClassCastException();
     }
 }

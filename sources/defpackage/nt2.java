@@ -1,28 +1,47 @@
 package defpackage;
 
-import java.util.concurrent.ThreadFactory;
-public final class nt2 implements ThreadFactory {
-    public final byte a;
-    public final String b;
+import java.io.Serializable;
+import java.util.Arrays;
+import java.util.Comparator;
+public final class nt2 extends q48 implements Serializable {
+    public final Comparator[] a;
 
-    public nt2(String str, byte b) {
-        this.a = b;
-        this.b = str;
+    public nt2(x61 x61Var, x61 x61Var2) {
+        this.a = new Comparator[]{x61Var, x61Var2};
     }
 
     @Override
-    public final Thread newThread(Runnable runnable) {
-        byte b = this.a;
-        String str = this.b;
-        switch (b) {
-            case 0:
-                Thread thread = new Thread(runnable, str);
-                thread.setPriority(10);
-                return thread;
-            case 1:
-                return new Thread(runnable, str);
-            default:
-                return new Thread(runnable, str);
+    public final int compare(Object obj, Object obj2) {
+        int i = 0;
+        while (true) {
+            Comparator[] comparatorArr = this.a;
+            if (i >= comparatorArr.length) {
+                return 0;
+            }
+            int compare = comparatorArr[i].compare(obj, obj2);
+            if (compare != 0) {
+                return compare;
+            }
+            i++;
         }
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof nt2) {
+            return Arrays.equals(this.a, ((nt2) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(this.a);
+    }
+
+    public final String toString() {
+        return h50.k(new StringBuilder("Ordering.compound("), Arrays.toString(this.a), ")");
     }
 }

@@ -41,15 +41,15 @@ public final class tm extends ImageReceiver {
                 return super.f0(drawable, str, i, z, i2);
             case 3:
                 if (drawable != null && i != 1) {
-                    vs8.u(((pj6) ((od0) obj).L).h.animate().alpha(1.0f).translationY(0.0f), h63.k, 250L);
+                    nu8.u(((kk6) ((od0) obj).L).h.animate().alpha(1.0f).translationY(0.0f), i63.k, 250L);
                 }
                 return super.f0(drawable, str, i, z, i2);
             case 4:
-                bf8 bf8Var = (bf8) obj;
+                tg8 tg8Var = (tg8) obj;
                 boolean f03 = super.f0(drawable, str, i, z, i2);
-                if (i == 1 && (runnable = bf8Var.M0) != null) {
+                if (i == 1 && (runnable = tg8Var.M0) != null) {
                     runnable.run();
-                    bf8Var.M0 = null;
+                    tg8Var.M0 = null;
                 }
                 return f03;
             case 5:
@@ -69,7 +69,7 @@ public final class tm extends ImageReceiver {
                 super.invalidate();
                 return;
             case 2:
-                View view = ((v92) obj).b;
+                View view = ((w92) obj).b;
                 if (view != null) {
                     view.invalidate();
                     return;
@@ -77,9 +77,9 @@ public final class tm extends ImageReceiver {
                 return;
             case 6:
                 super.invalidate();
-                hqf hqfVar = ((gqf) obj).d0;
-                int i = hqf.M1;
-                hqfVar.h0();
+                auf aufVar = ((ztf) obj).d0;
+                int i = auf.M1;
+                aufVar.h0();
                 return;
             default:
                 super.invalidate();

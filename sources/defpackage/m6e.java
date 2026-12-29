@@ -2,22 +2,27 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class m6e extends TLMethod {
+    public long import_id;
+    public g8c peer;
+
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserialize(inputSerializedData, i, z, new dhd((byte) 27));
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override
     public final String getName() {
-        return "payments.getStarsTopupOptions";
+        return "messages.startHistoryImport";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1072773165);
+        outputSerializedData.writeInt32(-1271008444);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.import_id);
     }
 }

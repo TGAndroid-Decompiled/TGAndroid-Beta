@@ -1,36 +1,29 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import org.telegram.messenger.camera.CameraView;
-public final class uw9 extends CameraView {
-    private final Path a;
-    public final vw9 b;
+import android.graphics.Outline;
+import android.view.View;
+import android.view.ViewOutlineProvider;
+public final class uw9 extends ViewOutlineProvider {
+    public final byte a = 1;
+    public float b;
 
-    public uw9(vw9 vw9Var, Context context) {
-        super(context, true, false);
-        this.b = vw9Var;
-        this.a = new Path();
+    public uw9(int i) {
+        this.b = i;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        this.a.rewind();
-        this.a.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, Math.min(getWidth() / 2.0f, getHeight() / 2.0f), Path.Direction.CW);
-        canvas.clipPath(this.a);
-        super.dispatchDraw(canvas);
-        canvas.restore();
+    public final void getOutline(View view, Outline outline) {
+        switch (this.a) {
+            case 0:
+                outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), nm.O(this.b));
+                return;
+            default:
+                outline.setRoundRect(view.getPaddingLeft(), view.getPaddingTop(), view.getMeasuredWidth() - view.getPaddingRight(), view.getMeasuredHeight() - view.getPaddingBottom(), this.b);
+                return;
+        }
     }
 
-    @Override
-    public final void receivedAmplitude(double d) {
-        ((md1) this.b).J.setAmplitude(d);
-    }
-
-    @Override
-    public final boolean square() {
-        return true;
+    public uw9(float f) {
+        this.b = f;
     }
 }

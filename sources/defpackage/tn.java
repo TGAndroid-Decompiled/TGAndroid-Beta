@@ -22,16 +22,16 @@ public final class tn implements ToIntFunction {
             case 2:
                 return ((em0) obj).a;
             case 3:
-                return ((xa7) obj).j1();
+                return ((dc7) obj).j1();
             case 4:
                 return -((TLRPC.TL_forumTopic) obj).top_message;
             case 5:
-                return ((c15) obj).e.bid_date;
+                return ((d15) obj).e.bid_date;
             case 6:
                 return ((String) ((Map.Entry) obj).getKey()).hashCode();
             case 7:
-                wo5 wo5Var = (wo5) obj;
-                return wo5Var.d - wo5Var.b;
+                yo5 yo5Var = (yo5) obj;
+                return yo5Var.d - yo5Var.b;
             case 8:
                 return Integer.parseInt((String) obj);
             case 9:
@@ -39,21 +39,21 @@ public final class tn implements ToIntFunction {
             case 10:
                 return ((TLRPC.Message) obj).id;
             case 11:
-                kfc kfcVar = (kfc) obj;
-                int i = kfcVar.date;
-                if (i <= 0 || kfcVar.reaction != null) {
+                cic cicVar = (cic) obj;
+                int i = cicVar.date;
+                if (i <= 0 || cicVar.reaction != null) {
                     return Integer.MIN_VALUE;
                 }
                 return -i;
             case 12:
-                kfc kfcVar2 = (kfc) obj;
-                int i2 = kfcVar2.date;
-                if (i2 <= 0 || kfcVar2.reaction != null) {
+                cic cicVar2 = (cic) obj;
+                int i2 = cicVar2.date;
+                if (i2 <= 0 || cicVar2.reaction != null) {
                     return Integer.MIN_VALUE;
                 }
                 return -i2;
             case 13:
-                return -((zrc) obj).date;
+                return -((ruc) obj).date;
             case 14:
                 return ((TL_stars.StarGift) obj).sold_out ? 1 : 0;
             case 15:
@@ -75,7 +75,7 @@ public final class tn implements ToIntFunction {
             case 20:
                 return ((TL_stories.StoryItem) obj).date;
             case 21:
-                return -((TL_stories.StoryItem) h50.g(1, ((nic) obj).stories)).date;
+                return -((TL_stories.StoryItem) h50.g(1, ((flc) obj).stories)).date;
             default:
                 return ((Integer) ((Object[]) obj)[1]).intValue();
         }

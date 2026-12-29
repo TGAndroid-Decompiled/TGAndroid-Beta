@@ -1,17 +1,30 @@
 package defpackage;
-public final class fnh implements mz7 {
-    public static final fnh a = new Object();
 
-    static {
-        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
+import android.content.Context;
+import android.util.Log;
+public abstract class fnh {
+    public static String a(Context context, int i) {
+        if (context == null) {
+            return "";
         }
-        throw new ClassCastException();
+        if (i != 1) {
+            if (i != 7) {
+                switch (i) {
+                    case 9:
+                        break;
+                    case 10:
+                        return context.getString(2131689613);
+                    case 11:
+                        return context.getString(2131689612);
+                    case 12:
+                        return context.getString(2131689610);
+                    default:
+                        Log.e("BiometricUtils", "Unknown error code: " + i);
+                        return context.getString(2131689578);
+                }
+            }
+            return context.getString(2131689611);
+        }
+        return context.getString(2131689609);
     }
 }

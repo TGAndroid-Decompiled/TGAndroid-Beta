@@ -2,27 +2,27 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class kbe extends TLMethod {
-    public byte[] file_token;
-    public byte[] request_token;
+    public d0c debug;
+    public u8c peer;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserialize(inputSerializedData, i, z, new dhd((byte) 8));
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override
     public final String getName() {
-        return "upload.reuploadCdnFile";
+        return "phone.saveCallDebug";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1691921240);
-        outputSerializedData.writeByteArray(this.file_token);
-        outputSerializedData.writeByteArray(this.request_token);
+        outputSerializedData.writeInt32(662363518);
+        this.peer.serializeToStream(outputSerializedData);
+        this.debug.serializeToStream(outputSerializedData);
     }
 }

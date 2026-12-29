@@ -36,21 +36,21 @@ public final class rf implements Predicate {
         switch (b) {
             case 0:
                 TLObject tLObject = (TLObject) obj;
-                if (tLObject instanceof qzc) {
-                    if (((qzc) tLObject).id != j) {
+                if (tLObject instanceof k2d) {
+                    if (((k2d) tLObject).id != j) {
                         return true;
                     }
-                } else if (tLObject instanceof tub) {
-                    return true ^ pe2.N((tub) tLObject);
+                } else if (tLObject instanceof bxb) {
+                    return true ^ qe2.N((bxb) tLObject);
                 }
                 return false;
             case 1:
-                if (((qzc) obj).id == j) {
+                if (((k2d) obj).id == j) {
                     return true;
                 }
                 return false;
             case 2:
-                if (((qzc) obj).id == j) {
+                if (((k2d) obj).id == j) {
                     return true;
                 }
                 return false;

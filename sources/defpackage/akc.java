@@ -1,32 +1,37 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class akc extends zjc {
-    public int forwards;
-    public int msg_id;
-    public int reactions;
-    public int views;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_iv;
+public class akc extends zjc {
+    public ArrayList<TL_iv.PageBlock> blocks = new ArrayList<>();
+    int flags;
 
     @Override
     public final String getName() {
-        return "postInteractionCountersMessage";
+        return "pageListItemBlocks";
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.msg_id = inputSerializedData.readInt32(z);
-        this.views = inputSerializedData.readInt32(z);
-        this.forwards = inputSerializedData.readInt32(z);
-        this.reactions = inputSerializedData.readInt32(z);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.checkbox = TLObject.hasFlag(readInt32, 1);
+        this.checked = TLObject.hasFlag(this.flags, 2);
+        this.blocks = Vector.deserialize(inputSerializedData, new rfe((byte) 1), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-419066241);
-        outputSerializedData.writeInt32(this.msg_id);
-        outputSerializedData.writeInt32(this.views);
-        outputSerializedData.writeInt32(this.forwards);
-        outputSerializedData.writeInt32(this.reactions);
+        outputSerializedData.writeInt32(1674209194);
+        int flag = TLObject.setFlag(this.flags, 1, this.checkbox);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.checked);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        Vector.serialize(outputSerializedData, this.blocks);
     }
 }

@@ -1,107 +1,78 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import java.util.ArrayList;
-public final class w39 extends lff {
-    public boolean a;
-    public final noa b;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+public final class w39 extends Drawable {
+    public final byte a;
+    public final ShapeDrawable b;
+    public final Rect c;
 
-    public w39(noa noaVar) {
-        this.b = noaVar;
+    public w39(zzf zzfVar) {
+        this.a = (byte) 1;
+        int M = nm.M(16.0f);
+        int M2 = nm.M(16.0f);
+        int i = yle.X5;
+        ule uleVar = (ule) zzfVar.d;
+        this.b = yle.a0(M, M2, yle.s(yle.u0(i, uleVar), yle.q1(0.04f, yle.u0(yle.A6, uleVar))));
+        this.c = new Rect();
     }
 
     @Override
-    public final void a(ArrayList arrayList) {
-        noa noaVar = this.b;
-        sff sffVar = noaVar.b;
-        ArrayList arrayList2 = new ArrayList();
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            Integer num = (Integer) obj;
-            int intValue = num.intValue();
-            if (intValue != -1 && intValue != -2 && intValue != 0) {
-                arrayList2.add(num);
-            }
-        }
-        int f = f(sffVar.getCurrentPosition());
-        noaVar.c.e(arrayList2);
-        if (f >= 0) {
-            int i2 = i(f);
-            sffVar.g(0.0f, i2, i2);
+    public final void draw(Canvas canvas) {
+        byte b = this.a;
+        ShapeDrawable shapeDrawable = this.b;
+        Rect rect = this.c;
+        switch (b) {
+            case 0:
+                rect.set(getBounds());
+                rect.inset(nm.M(2.0f), nm.M(8.0f));
+                shapeDrawable.setBounds(rect);
+                shapeDrawable.draw(canvas);
+                return;
+            default:
+                rect.set(getBounds());
+                rect.inset(nm.M(2.0f), nm.M(8.0f));
+                shapeDrawable.setBounds(rect);
+                shapeDrawable.draw(canvas);
+                return;
         }
     }
 
     @Override
-    public final boolean c(int i) {
-        if (i == 0) {
-            return false;
-        }
-        if (this.a && i == e() - 1) {
-            return false;
-        }
-        return true;
+    public final int getOpacity() {
+        byte b = this.a;
+        return -2;
     }
 
     @Override
-    public final View d(int i) {
-        if (i == -1) {
-            return null;
+    public final void setAlpha(int i) {
+        switch (this.a) {
+            case 0:
+                this.b.setAlpha(i);
+                return;
+            default:
+                this.b.setAlpha(i);
+                return;
         }
-        return new View(this.b.getContext());
     }
 
     @Override
-    public final int e() {
-        return this.b.c.h.size() + 1 + (this.a ? 1 : 0);
+    public final void setColorFilter(ColorFilter colorFilter) {
+        byte b = this.a;
     }
 
-    @Override
-    public final int f(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        if (this.a && i == e() - 1) {
-            return -1;
-        }
-        return ((xdb) this.b.c.h.get(i - 1)).a;
+    private final void a(ColorFilter colorFilter) {
     }
 
-    @Override
-    public final CharSequence g(int i) {
-        if (i == 0) {
-            return ki6.M0(2131744239, null);
-        }
-        if (this.a && i == e() - 1) {
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("+ ");
-            spannableStringBuilder.append((CharSequence) ki6.M0(2131744260, null));
-            so2 so2Var = new so2(2131232591, 0);
-            so2Var.K = 0.8f;
-            spannableStringBuilder.setSpan(so2Var, 0, 1, 33);
-            return spannableStringBuilder;
-        }
-        return ((xdb) this.b.c.h.get(i - 1)).b;
+    private final void b(ColorFilter colorFilter) {
     }
 
-    @Override
-    public final int h(int i) {
-        if (this.a && i == e() - 1) {
-            return -1;
-        }
-        return i;
-    }
-
-    public final int i(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        int c = this.b.c.c(i);
-        if (c == -1) {
-            return -1;
-        }
-        return c + 1;
+    public w39(eqa eqaVar) {
+        this.a = (byte) 0;
+        this.b = yle.a0(nm.M(16.0f), nm.M(16.0f), 0);
+        this.c = new Rect();
     }
 }

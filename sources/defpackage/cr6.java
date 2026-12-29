@@ -1,17 +1,17 @@
 package defpackage;
-public final class cr6 {
-    public static br6 a(Object obj, Object obj2) {
-        br6 br6Var = (br6) obj;
-        br6 br6Var2 = (br6) obj2;
-        if (!br6Var2.isEmpty()) {
-            if (!br6Var.a) {
-                br6Var = br6Var.c();
-            }
-            br6Var.b();
-            if (!br6Var2.isEmpty()) {
-                br6Var.putAll(br6Var2);
-            }
-        }
-        return br6Var;
+
+import android.view.View;
+public final class cr6 implements View.OnClickListener {
+    public final byte a;
+    public final Object b;
+
+    public cr6(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override
+    public final void onClick(android.view.View r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cr6.onClick(android.view.View):void");
     }
 }

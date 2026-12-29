@@ -1,100 +1,40 @@
 package defpackage;
-public final class g7a {
-    public static final g7a c;
-    public static final g7a d;
-    public static final g7a e;
-    public static final g7a f;
-    public final long a;
-    public final long b;
 
-    static {
-        g7a g7aVar = new g7a(0L, 0L);
-        c = g7aVar;
-        d = new g7a(Long.MAX_VALUE, Long.MAX_VALUE);
-        e = new g7a(Long.MAX_VALUE, 0L);
-        new g7a(0L, Long.MAX_VALUE);
-        f = g7aVar;
+import android.app.Activity;
+import android.text.TextUtils;
+import java.util.ArrayList;
+public final class g7a extends un3 {
+    public final an3 j0;
+    public final im3 k0;
+
+    public g7a(im3 im3Var, ch9 ch9Var, Activity activity, int i, int i2, an3 an3Var) {
+        super(ch9Var, activity, i, i2);
+        this.k0 = im3Var;
+        this.j0 = an3Var;
     }
 
-    public g7a(long j, long j2) {
-        boolean z;
-        if (j >= 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        evh.f(z);
-        evh.f(j2 >= 0);
-        this.a = j;
-        this.b = j2;
-    }
-
-    public final long a(long j, long j2, long j3) {
-        boolean z;
+    @Override
+    public final void O(boolean z) {
         boolean z2;
-        long j4;
-        boolean z3;
-        long j5 = this.a;
-        int i = (j5 > 0L ? 1 : (j5 == 0L ? 0 : -1));
-        long j6 = this.b;
-        if (i == 0 && j6 == 0) {
-            return j;
-        }
-        String str = t7f.a;
-        long j7 = j - j5;
-        int i2 = ((j5 ^ j) > 0L ? 1 : ((j5 ^ j) == 0L ? 0 : -1));
-        boolean z4 = true;
-        if (i2 >= 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if ((j ^ j7) >= 0) {
-            z2 = true;
-        } else {
+        ArrayList arrayList;
+        ArrayList arrayList2;
+        ArrayList arrayList3;
+        ArrayList arrayList4;
+        super.O(z);
+        y6a y6aVar = this.k0.m0;
+        if (!this.c0 && !this.d0 && (arrayList = this.V) != null && arrayList.isEmpty() && (arrayList2 = this.W) != null && arrayList2.isEmpty() && (arrayList3 = this.Y) != null && arrayList3.isEmpty() && (arrayList4 = this.X) != null && arrayList4.isEmpty()) {
             z2 = false;
-        }
-        if (z | z2) {
-            j4 = j7;
         } else {
-            j4 = ((j7 >>> 63) ^ 1) + Long.MAX_VALUE;
+            z2 = true;
         }
-        if ((j4 == Long.MIN_VALUE && j7 != Long.MIN_VALUE) || (j4 == Long.MAX_VALUE && j7 != Long.MAX_VALUE)) {
-            j4 = Long.MIN_VALUE;
+        y6aVar.e(z2, z);
+        if (TextUtils.isEmpty(this.h0)) {
+            y6aVar.d.setText(fj6.M0(2131747767, null));
+            y6aVar.e.setVisibility(0);
+            y6aVar.e.setText(fj6.M0(2131747768, null));
+            return;
         }
-        long a = t7f.a(j, j6);
-        if (j4 <= j2 && j2 <= a) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        if (j4 > j3 || j3 > a) {
-            z4 = false;
-        }
-        if (z3) {
-            if (!z4 || Math.abs(j2 - j) <= Math.abs(j3 - j)) {
-                return j2;
-            }
-        } else if (!z4) {
-            return j4;
-        }
-        return j3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && g7a.class == obj.getClass()) {
-            g7a g7aVar = (g7a) obj;
-            if (this.a == g7aVar.a && this.b == g7aVar.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return (((int) this.a) * 31) + ((int) this.b);
+        y6aVar.d.setText(fj6.M0(2131747703, null));
+        y6aVar.e.setVisibility(8);
     }
 }

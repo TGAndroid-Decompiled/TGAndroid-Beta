@@ -24,9 +24,9 @@ public final class p20 {
             }
             this.d = false;
             this.a = textureView;
-            en3 en3Var = (en3) this.b;
-            if (en3Var != null) {
-                en3Var.a(textureView);
+            fn3 fn3Var = (fn3) this.b;
+            if (fn3Var != null) {
+                fn3Var.a(textureView);
             }
         }
     }

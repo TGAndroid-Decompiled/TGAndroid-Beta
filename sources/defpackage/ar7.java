@@ -1,12 +1,10 @@
 package defpackage;
 public final class ar7 {
-    public final int a;
-    public final byte b;
-    public final int c;
+    public final o55 a;
+    public final long b;
 
-    public ar7(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+    public ar7(o55 o55Var, long j) {
+        this.a = o55Var;
+        this.b = j;
     }
 }

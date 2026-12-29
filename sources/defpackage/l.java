@@ -1,5 +1,5 @@
 package defpackage;
-public final class l implements d8f {
+public final class l implements ubf {
     public final byte a;
     public final a1 b;
     public final z0 c;
@@ -25,10 +25,10 @@ public final class l implements d8f {
                 }
                 return;
             default:
-                lpb lpbVar = (lpb) obj;
-                if (a1Var.o2 != lpbVar) {
-                    z0Var.d(lpbVar, true);
-                    a1Var.m1(lpbVar);
+                srb srbVar = (srb) obj;
+                if (a1Var.o2 != srbVar) {
+                    z0Var.d(srbVar, true);
+                    a1Var.m1(srbVar);
                     return;
                 }
                 return;

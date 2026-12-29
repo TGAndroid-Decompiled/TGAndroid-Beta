@@ -12,14 +12,14 @@ public final class pg implements Runnable {
     public final Object f;
     public final Object h;
 
-    public pg(v61 v61Var, TLObject tLObject, dz0[] dz0VarArr, wie wieVar, int i, qvd qvdVar) {
+    public pg(w61 w61Var, TLObject tLObject, dz0[] dz0VarArr, ule uleVar, int i, lyd lydVar) {
         this.a = (byte) 12;
-        this.c = v61Var;
+        this.c = w61Var;
         this.d = tLObject;
         this.e = dz0VarArr;
-        this.h = wieVar;
+        this.h = uleVar;
         this.b = i;
-        this.f = qvdVar;
+        this.f = lydVar;
     }
 
     @Override
@@ -27,9 +27,9 @@ public final class pg implements Runnable {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.pg.run():void");
     }
 
-    public pg(cgb cgbVar, TLObject tLObject, Object obj, ArrayList arrayList, boolean[] zArr, int i) {
+    public pg(xhb xhbVar, TLObject tLObject, Object obj, ArrayList arrayList, boolean[] zArr, int i) {
         this.a = (byte) 13;
-        this.c = cgbVar;
+        this.c = xhbVar;
         this.d = tLObject;
         this.e = obj;
         this.f = arrayList;
@@ -77,13 +77,13 @@ public final class pg implements Runnable {
         this.h = obj5;
     }
 
-    public pg(TLObject tLObject, int i, ze zeVar, Context context, wie wieVar, zi5 zi5Var) {
+    public pg(TLObject tLObject, int i, ze zeVar, Context context, ule uleVar, bj5 bj5Var) {
         this.a = (byte) 4;
         this.c = tLObject;
         this.b = i;
         this.d = zeVar;
         this.e = context;
-        this.h = wieVar;
-        this.f = zi5Var;
+        this.h = uleVar;
+        this.f = bj5Var;
     }
 }

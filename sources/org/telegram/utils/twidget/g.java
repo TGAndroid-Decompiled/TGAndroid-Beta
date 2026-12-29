@@ -1,5 +1,5 @@
 package org.telegram.utils.twidget;
-public final class g implements txf, sxf {
+public final class g implements n1g, m1g {
     public final Object a;
 
     public g(Object obj) {
@@ -13,6 +13,6 @@ public final class g implements txf, sxf {
 
     @Override
     public final void mo22run() {
-        WidgetEngineBackend.m((txf) this.a);
+        WidgetEngineBackend.m((n1g) this.a);
     }
 }

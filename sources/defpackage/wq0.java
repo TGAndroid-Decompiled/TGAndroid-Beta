@@ -8,7 +8,7 @@ import android.view.animation.OvershootInterpolator;
 import android.widget.FrameLayout;
 public abstract class wq0 extends FrameLayout {
     public ObjectAnimator a;
-    public b99 b;
+    public ua9 b;
     public ov c;
     public Paint d;
     public float e;
@@ -45,9 +45,9 @@ public abstract class wq0 extends FrameLayout {
             this.a = ofFloat;
             ofFloat.addListener(new g0(this, (byte) 26));
             this.a.setDuration(150L);
-            this.a.setInterpolator(h63.f);
+            this.a.setInterpolator(i63.f);
             this.a.start();
-            ar0 ar0Var = ((sy1) this).w.p0;
+            ar0 ar0Var = ((ty1) this).w.p0;
             if (ar0Var != null) {
                 ar0Var.setOpened(false);
             }
@@ -66,7 +66,7 @@ public abstract class wq0 extends FrameLayout {
             this.a.setInterpolator(new OvershootInterpolator(0.8f));
         } else {
             ofFloat.setDuration(150L);
-            this.a.setInterpolator(h63.f);
+            this.a.setInterpolator(i63.f);
         }
         this.a.start();
     }
@@ -79,7 +79,7 @@ public abstract class wq0 extends FrameLayout {
         return super.dispatchTouchEvent(motionEvent);
     }
 
-    public kf9 getListView() {
+    public ch9 getListView() {
         return this.c;
     }
 

@@ -1,6 +1,5 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-public abstract class mxh {
-    public static SharedPreferences a;
+import java.util.RandomAccess;
+public abstract class mxh extends jkh implements s1i, RandomAccess {
 }

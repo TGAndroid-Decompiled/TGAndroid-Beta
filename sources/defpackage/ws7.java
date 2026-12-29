@@ -1,33 +1,51 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class ws7 implements RequestDelegate {
-    public final byte a;
-    public final st7 b;
-
-    public ws7(st7 st7Var, byte b) {
-        this.a = b;
-        this.b = st7Var;
+import android.view.View;
+import android.view.accessibility.AccessibilityEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.ScrollView;
+import androidx.core.widget.NestedScrollView;
+public final class ws7 extends r4 {
+    @Override
+    public final void b(View view, AccessibilityEvent accessibilityEvent) {
+        boolean z;
+        super.b(view, accessibilityEvent);
+        NestedScrollView nestedScrollView = (NestedScrollView) view;
+        accessibilityEvent.setClassName(ScrollView.class.getName());
+        if (nestedScrollView.getScrollRange() > 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        accessibilityEvent.setScrollable(z);
+        accessibilityEvent.setScrollX(nestedScrollView.getScrollX());
+        accessibilityEvent.setScrollY(nestedScrollView.getScrollY());
+        accessibilityEvent.setMaxScrollX(nestedScrollView.getScrollX());
+        accessibilityEvent.setMaxScrollY(nestedScrollView.getScrollRange());
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        st7 st7Var = this.b;
-        switch (b) {
-            case 0:
-                nm.h3(new yj7(st7Var, tLObject, (byte) 21));
-                return;
-            default:
-                if (tLObject instanceof ezc) {
-                    st7Var.getMessagesController().f4((ezc) tLObject, false);
-                    return;
-                } else {
-                    st7Var.getClass();
-                    return;
-                }
+    public final void c(View view, v4 v4Var) {
+        int scrollRange;
+        AccessibilityNodeInfo accessibilityNodeInfo = v4Var.a;
+        this.a.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfo);
+        NestedScrollView nestedScrollView = (NestedScrollView) view;
+        v4Var.i("android.widget.ScrollView");
+        if (nestedScrollView.isEnabled() && (scrollRange = nestedScrollView.getScrollRange()) > 0) {
+            accessibilityNodeInfo.setScrollable(true);
+            if (nestedScrollView.getScrollY() > 0) {
+                v4Var.b(s4.g);
+                v4Var.b(s4.h);
+            }
+            if (nestedScrollView.getScrollY() < scrollRange) {
+                v4Var.b(s4.f);
+                v4Var.b(s4.i);
+            }
         }
+    }
+
+    @Override
+    public final boolean d(android.view.View r4, int r5, android.os.Bundle r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ws7.d(android.view.View, int, android.os.Bundle):boolean");
     }
 }

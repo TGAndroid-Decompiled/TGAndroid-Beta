@@ -1,82 +1,157 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class gkf extends FrameLayout {
-    public final jgf a;
-    public fkf b;
-    public int c;
-    public final TextView d;
-    public final TextView e;
+import android.animation.ValueAnimator;
+import android.graphics.Bitmap;
+import android.graphics.Paint;
+import android.view.View;
+import android.view.animation.LinearInterpolator;
+import java.util.ArrayList;
+public final class gkf {
+    public final qq a;
+    public final qq b;
+    public qq c;
+    public qq d;
+    public boolean e;
     public int f;
+    public int g;
+    public int h;
+    public boolean i;
+    public final Paint j;
+    public final Paint k;
+    public final Paint l;
+    public final ArrayList m;
 
-    public gkf(Activity activity, jgf jgfVar) {
-        super(activity);
-        this.a = jgfVar;
-        setWillNotDraw(true);
-        fkf fkfVar = new fkf(activity, jgfVar);
-        this.b = fkfVar;
-        addView(fkfVar, nqh.a(53.5f, 53.5f, 1));
-        TextView textView = new TextView(activity);
-        this.d = textView;
-        textView.setGravity(1);
-        textView.setTextSize(1, 11.0f);
-        textView.setTextColor(-1);
-        textView.setImportantForAccessibility(2);
-        addView(textView, nqh.d(-1, -2.0f, 0, 0.0f, 58.0f, 0.0f, 2.0f));
-        TextView textView2 = new TextView(activity);
-        this.e = textView2;
-        textView2.setGravity(1);
-        textView2.setTextSize(1, 11.0f);
-        textView2.setTextColor(-1);
-        textView2.setImportantForAccessibility(2);
-        addView(textView2, nqh.d(-1, -2.0f, 0, 0.0f, 58.0f, 0.0f, 2.0f));
-        textView.setVisibility(8);
-        textView2.setVisibility(8);
+    public gkf() {
+        qq qqVar = new qq(80, 80);
+        this.a = qqVar;
+        qq qqVar2 = new qq(80, 80);
+        this.b = qqVar2;
+        this.f = 0;
+        this.g = 0;
+        Paint paint = new Paint(1);
+        this.j = paint;
+        Paint paint2 = new Paint(1);
+        this.k = paint2;
+        Paint paint3 = new Paint(1);
+        this.l = paint3;
+        this.m = new ArrayList();
+        qqVar2.l(0.0f, 0.0f, 80.0f, 80.0f);
+        qqVar.l(0.0f, 0.0f, 80.0f, 80.0f);
+        paint.setColor(-1);
+        paint.setAlpha(35);
+        paint2.setColor(-16777216);
+        paint2.setAlpha(102);
+        paint3.setColor(-16777216);
+        paint3.setAlpha(35);
+        ((Paint) qqVar2.a).setAlpha(180);
     }
 
-    public final void a(int i) {
-        this.b.a = new pa9(2131623946, i, i, true, null);
-        this.b.b = new pa9(2131623946, i, i, true, null);
-        this.b.b.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
+    public final void a(View view) {
+        this.m.add(view);
     }
 
-    public final void b(int i, int i2, int i3, boolean z) {
-        fkf fkfVar = new fkf(getContext(), this.a);
-        if (i == 2131623963) {
-            pa9 pa9Var = new pa9(i, i2, i2, true, null);
-            fkfVar.c = pa9Var;
-            pa9Var.N(fkfVar);
-        } else {
-            fkfVar.a = new pa9(i, i2, i2, true, null);
-            pa9 pa9Var2 = new pa9(i, i2, i2, true, null);
-            fkfVar.b = pa9Var2;
-            pa9Var2.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
+    public final Paint b() {
+        if (this.i) {
+            return this.k;
         }
-        fkfVar.a(i3, z, false);
-        fkfVar.setAlpha(0.0f);
-        fkfVar.setOnBtnClickedListener(this.b.y);
-        addView(fkfVar, nqh.a(53.5f, 53.5f, 1));
-        fkf fkfVar2 = this.b;
-        this.b = fkfVar;
-        fkfVar.animate().alpha(1.0f).setDuration(250L).start();
-        fkfVar2.animate().alpha(0.0f).setDuration(250L).setListener(new e98((Object) this, (Object) fkfVar2, (byte) 27)).start();
+        return (Paint) this.b.a;
     }
 
-    public final void c(int i) {
-        this.b.a = new pa9(2131624217, i, i, true, null);
-        this.b.b = new pa9(2131624217, i, i, true, null);
-        this.b.b.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
+    public final void c() {
+        ArrayList arrayList = this.m;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((View) obj).invalidate();
+        }
     }
 
-    public final void d(int r17, boolean r18, boolean r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gkf.d(int, boolean, boolean):void");
+    public final void d(float f, float f2) {
+        float f3 = this.g * 1.12f;
+        qq qqVar = this.b;
+        float f4 = -f;
+        float f5 = -f2;
+        qqVar.n(f4 - ((f3 - this.f) / 2.0f), f5 - ((f3 - this.g) / 2.0f), f3 / ((Bitmap) qqVar.c).getHeight(), this.h);
+        this.d.l(f4, f5, this.f - f, this.g - f2);
     }
 
-    public void setOnBtnClickedListener(ekf ekfVar) {
-        this.b.setOnBtnClickedListener(ekfVar);
+    public final void e(boolean z) {
+        if (this.i && !z) {
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(1.0f, 0.0f);
+            ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
+                public final gkf b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                    byte b = r2;
+                    gkf gkfVar = this.b;
+                    gkfVar.getClass();
+                    switch (b) {
+                        case 0:
+                            float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                            int i = (int) (35.0f * floatValue);
+                            gkfVar.l.setAlpha(i);
+                            gkfVar.k.setAlpha((int) (floatValue * 102.0f));
+                            gkfVar.j.setAlpha(i);
+                            gkfVar.c();
+                            return;
+                        default:
+                            float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                            ((Paint) gkfVar.b.a).setAlpha((int) (180.0f * floatValue2));
+                            ((Paint) gkfVar.a.a).setAlpha((int) (floatValue2 * 255.0f));
+                            gkfVar.c();
+                            return;
+                    }
+                }
+            });
+            ofFloat.setInterpolator(new LinearInterpolator());
+            ofFloat.setDuration(80L);
+            ofFloat.addListener(new fkf(this, (byte) 0));
+            ofFloat.start();
+            ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
+            ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
+                public final gkf b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                    byte b = r2;
+                    gkf gkfVar = this.b;
+                    gkfVar.getClass();
+                    switch (b) {
+                        case 0:
+                            float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                            int i = (int) (35.0f * floatValue);
+                            gkfVar.l.setAlpha(i);
+                            gkfVar.k.setAlpha((int) (floatValue * 102.0f));
+                            gkfVar.j.setAlpha(i);
+                            gkfVar.c();
+                            return;
+                        default:
+                            float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                            ((Paint) gkfVar.b.a).setAlpha((int) (180.0f * floatValue2));
+                            ((Paint) gkfVar.a.a).setAlpha((int) (floatValue2 * 255.0f));
+                            gkfVar.c();
+                            return;
+                    }
+                }
+            });
+            ofFloat2.setInterpolator(new LinearInterpolator());
+            ofFloat2.setStartDelay(80L);
+            ofFloat2.setDuration(80L);
+            ofFloat2.start();
+        } else {
+            this.i = z;
+        }
+        c();
     }
 }

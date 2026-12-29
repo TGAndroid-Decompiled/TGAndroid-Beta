@@ -5,23 +5,21 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class yrd extends TLMethod {
-    public h2c channel;
-    public int seconds;
+    public sbc bot;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
+        return y1d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "channels.toggleSlowMode";
+        return "bots.allowSendMessage";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-304832784);
-        this.channel.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.seconds);
+        outputSerializedData.writeInt32(-248323089);
+        this.bot.serializeToStream(outputSerializedData);
     }
 }

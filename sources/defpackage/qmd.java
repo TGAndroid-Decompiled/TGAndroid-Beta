@@ -1,35 +1,26 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class qmd extends TLMethod {
-    public g6c key;
-    public ArrayList<h6c> rules = new ArrayList<>();
+    public sbc bot_id;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        u3d u3dVar;
-        if (1352683077 != i) {
-            u3dVar = null;
-        } else {
-            u3dVar = new u3d();
-        }
-        return (u3d) TLObject.TLdeserialize("account.privacyRules", u3dVar, inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override
     public final String getName() {
-        return "account.setPrivacy";
+        return "account.confirmBotConnection";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-906486552);
-        this.key.serializeToStream(outputSerializedData);
-        Vector.serialize(outputSerializedData, this.rules);
+        outputSerializedData.writeInt32(1743593320);
+        this.bot_id.serializeToStream(outputSerializedData);
     }
 }

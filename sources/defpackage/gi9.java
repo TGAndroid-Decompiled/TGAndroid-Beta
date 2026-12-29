@@ -1,103 +1,134 @@
 package defpackage;
 
-import java.io.BufferedReader;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.net.URLConnection;
-import java.util.Map;
-import javax.net.ssl.HttpsURLConnection;
-import org.json.JSONObject;
-public final class gi9 extends dob implements kx4 {
-    public byte a;
-    public final hi9 b;
-    public final Map c;
-    public final wj1 d;
-    public final v93 e;
+import android.view.MotionEvent;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+public final class gi9 implements rh9 {
+    public RecyclerView a;
+    public boolean c;
+    public int d;
+    public int e;
+    public int f;
+    public boolean g;
+    public boolean h;
+    public int i;
+    public final fi9 k;
+    public int b = -1;
+    public final int j = nm.M(80.0f);
+    public final hw6 l = new hw6(this, (byte) 19);
 
-    public gi9(hi9 hi9Var, Map map, wj1 wj1Var, v93 v93Var, uy2 uy2Var) {
-        super(2, uy2Var);
-        this.b = hi9Var;
-        this.c = map;
-        this.d = wj1Var;
-        this.e = v93Var;
+    public gi9(fi9 fi9Var) {
+        this.k = fi9Var;
     }
 
     @Override
-    public final uy2 create(Object obj, uy2 uy2Var) {
-        return new gi9(this.b, this.c, this.d, this.e, uy2Var);
-    }
-
-    @Override
-    public final Object invoke(Object obj, Object obj2) {
-        return ((gi9) create((pz2) obj, (uy2) obj2)).invokeSuspend(j4f.a);
-    }
-
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        byte b = this.a;
-        j4f j4fVar = j4f.a;
-        v93 v93Var = this.e;
-        qz2 qz2Var = qz2.a;
-        try {
-        } catch (Exception e) {
-            String message = e.getMessage();
-            if (message == null) {
-                message = e.toString();
-            }
-            this.a = (byte) 3;
-            v93Var.invoke(message, this);
-            if (j4fVar == qz2Var) {
-            }
-        }
-        if (b != 0) {
-            if (b != 1 && b != 2) {
-                if (b == 3) {
-                    gwh.b(obj);
-                } else {
-                    vce.b("call to 'resume' before 'invoke' with coroutine");
-                    return null;
-                }
-            } else {
-                gwh.b(obj);
-            }
+    public final void a(RecyclerView recyclerView, MotionEvent motionEvent) {
+        int i;
+        int i2;
+        View H = recyclerView.H(motionEvent.getX(), motionEvent.getY());
+        if (H != null) {
+            i = RecyclerView.U(H);
         } else {
-            gwh.b(obj);
-            URLConnection openConnection = this.b.a().openConnection();
-            openConnection.getClass();
-            HttpsURLConnection httpsURLConnection = (HttpsURLConnection) openConnection;
-            httpsURLConnection.setRequestMethod("GET");
-            httpsURLConnection.setRequestProperty("Accept", "application/json");
-            for (Map.Entry entry : this.c.entrySet()) {
-                httpsURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
-            }
-            int responseCode = httpsURLConnection.getResponseCode();
-            if (responseCode == 200) {
-                InputStream inputStream = httpsURLConnection.getInputStream();
-                BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(inputStream));
-                StringBuilder sb = new StringBuilder();
-                while (true) {
-                    String readLine = bufferedReader.readLine();
-                    if (readLine == null) {
-                        break;
+            i = -1;
+        }
+        float y = motionEvent.getY();
+        int action = motionEvent.getAction();
+        fi9 fi9Var = this.k;
+        hw6 hw6Var = this.l;
+        if (action != 1) {
+            if (action == 2) {
+                if (this.j > -1) {
+                    if (y >= 0.0f && y <= this.d) {
+                        this.h = false;
+                        if (!this.g) {
+                            this.g = true;
+                            nm.r(hw6Var);
+                            nm.h3(hw6Var);
+                        }
+                        this.i = ((int) (this.d - (y - 0.0f))) / 2;
+                    } else if (y >= this.e && y <= this.f) {
+                        this.g = false;
+                        if (!this.h) {
+                            this.h = true;
+                            nm.r(hw6Var);
+                            nm.h3(hw6Var);
+                        }
+                        this.i = ((int) ((y + this.f) - (this.e + i2))) / 2;
+                    } else if (this.g || this.h) {
+                        nm.r(hw6Var);
+                        this.g = false;
+                        this.h = false;
                     }
-                    sb.append(readLine);
                 }
-                bufferedReader.close();
-                inputStream.close();
-                JSONObject jSONObject = new JSONObject(sb.toString());
-                wj1 wj1Var = this.d;
-                this.a = (byte) 1;
-                if (wj1Var.invoke(jSONObject, this) == qz2Var) {
-                    return qz2Var;
+                if (i != -1 && this.b != i) {
+                    this.b = i;
+                    fi9Var.m0(H, !fi9Var.K0(i));
+                    return;
                 }
-            } else {
-                this.a = (byte) 2;
-                v93Var.invoke("Bad response code: " + responseCode, this);
-                if (j4fVar == qz2Var) {
-                    return qz2Var;
-                }
+                return;
+            }
+            return;
+        }
+        this.c = false;
+        this.g = false;
+        this.h = false;
+        nm.r(hw6Var);
+        fi9Var.s(false);
+    }
+
+    @Override
+    public final boolean b(RecyclerView recyclerView, MotionEvent motionEvent) {
+        boolean z;
+        boolean z2;
+        if (recyclerView.getAdapter() != null && recyclerView.getAdapter().b() != 0) {
+            z = false;
+        } else {
+            z = true;
+        }
+        if (this.c && !z) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (z2) {
+            this.a = recyclerView;
+            int i = this.j;
+            if (i > -1) {
+                this.d = i;
+                this.e = recyclerView.getMeasuredHeight() - i;
+                this.f = recyclerView.getMeasuredHeight();
             }
         }
-        return j4fVar;
+        if (z2 && motionEvent.getAction() == 1) {
+            this.c = false;
+            this.g = false;
+            this.h = false;
+            nm.r(this.l);
+            this.k.s(false);
+        }
+        return z2;
+    }
+
+    public final void d(int i, View view, boolean z) {
+        if (this.c) {
+            return;
+        }
+        this.b = -1;
+        nm.r(this.l);
+        this.g = false;
+        this.h = false;
+        fi9 fi9Var = this.k;
+        if (!fi9Var.B(i)) {
+            this.c = false;
+            return;
+        }
+        fi9Var.s(true);
+        fi9Var.m0(view, z);
+        this.c = true;
+        this.b = i;
+    }
+
+    @Override
+    public final void c(boolean z) {
     }
 }

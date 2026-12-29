@@ -3,7 +3,7 @@ package defpackage;
 import android.animation.ValueAnimator;
 import android.view.View;
 import android.widget.TextView;
-public final class h0 extends xfe {
+public final class h0 extends tie {
     public boolean O;
     public float P;
     public float Q;

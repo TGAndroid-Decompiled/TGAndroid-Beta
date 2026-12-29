@@ -1,22 +1,29 @@
 package defpackage;
-public final class fv7 implements ts3, ri2 {
-    public static final fv7 a = new Object();
 
-    @Override
-    public final boolean a(Throwable th) {
-        return false;
+import android.animation.ValueAnimator;
+import android.view.ViewTreeObserver;
+import android.widget.LinearLayout;
+public final class fv7 implements ViewTreeObserver.OnGlobalLayoutListener {
+    public final LinearLayout a;
+    public final int[] b;
+    public final int c;
+    public final int d;
+    public final ValueAnimator[] e;
+    public final float[] f;
+    public final h16 h;
+
+    public fv7(LinearLayout linearLayout, int[] iArr, int i, int i2, ValueAnimator[] valueAnimatorArr, float[] fArr, h16 h16Var) {
+        this.a = linearLayout;
+        this.b = iArr;
+        this.c = i;
+        this.d = i2;
+        this.e = valueAnimatorArr;
+        this.f = fArr;
+        this.h = h16Var;
     }
 
     @Override
-    public final h26 getParent() {
-        return null;
-    }
-
-    public final String toString() {
-        return "NonDisposableHandle";
-    }
-
-    @Override
-    public final void dispose() {
+    public final void onGlobalLayout() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fv7.onGlobalLayout():void");
     }
 }

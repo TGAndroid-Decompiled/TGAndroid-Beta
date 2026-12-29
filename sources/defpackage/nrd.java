@@ -2,27 +2,32 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class nrd extends TLMethod {
-    public h2c channel;
-    public x7c stickerset;
+    public String api_hash;
+    public int api_id;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+        TLObject tLObject;
+        if (-503089271 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (j8d) TLObject.TLdeserialize("auth.passkeyLoginOptions", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "channels.setEmojiStickers";
+        return "auth.initPasskeyLogin";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1020866743);
-        this.channel.serializeToStream(outputSerializedData);
-        this.stickerset.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(1368051895);
+        outputSerializedData.writeInt32(this.api_id);
+        outputSerializedData.writeString(this.api_hash);
     }
 }

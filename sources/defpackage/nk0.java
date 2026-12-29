@@ -1,10 +1,10 @@
 package defpackage;
-public final class nk0 extends bpe {
+public final class nk0 extends cse {
     public final int c;
     public final int d;
 
-    public nk0(bpe bpeVar, int i, int i2) {
-        super(bpeVar);
+    public nk0(cse cseVar, int i, int i2) {
+        super(cseVar);
         this.c = i;
         this.d = i2;
     }

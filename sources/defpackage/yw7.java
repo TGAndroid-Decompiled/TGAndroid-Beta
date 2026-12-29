@@ -1,8 +1,7 @@
 package defpackage;
 
-import android.app.Notification;
-public abstract class yw7 {
-    public static Notification.Action.Builder a(Notification.Action.Builder builder, boolean z) {
-        return builder.setAuthenticationRequired(z);
-    }
+import android.os.SystemClock;
+public final class yw7 {
+    public int[] a;
+    public final long b = SystemClock.elapsedRealtime();
 }

@@ -12,7 +12,7 @@ public final class b9 extends xq implements d9 {
         setFocusable(true);
         setVisibility(0);
         setEnabled(true);
-        p0i.a(this, getContentDescription());
+        g4i.a(this, getContentDescription());
         setOnTouchListener(new x8(this, this));
     }
 

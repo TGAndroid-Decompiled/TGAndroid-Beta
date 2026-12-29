@@ -1,155 +1,36 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.text.style.CharacterStyle;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.ArrayList;
-public final class jj7 extends FrameLayout {
-    public final wie a;
-    public final he0 b;
-    public final TextView[] c;
-    public final TextView[] d;
-    public float e;
-    public ValueAnimator f;
+import org.telegram.tgnet.TLMethod;
+public final class jj7 extends v81 {
+    public final mk7 e;
 
-    public jj7(Context context, wie wieVar) {
-        super(context);
-        int i;
-        this.c = new TextView[2];
-        this.d = new TextView[2];
-        this.a = wieVar;
-        setWillNotDraw(false);
-        he0 he0Var = new he0(this, false);
-        this.b = he0Var;
-        he0Var.l = true;
-        he0Var.p = nm.M(75.0f);
-        he0Var.o = nm.M(48.0f);
-        he0Var.x = true;
-        he0Var.s = nm.M(22.0f);
-        for (int i2 = 0; i2 < 2; i2++) {
-            this.c[i2] = new TextView(context);
-            cke.X(this.c[i2], aje.A6, wieVar);
-            this.c[i2].setTypeface(nm.o());
-            this.c[i2].setTextSize(1, 14.0f);
-            TextView textView = this.c[i2];
-            int i3 = 8;
-            if (i2 == 0) {
-                i = 0;
-            } else {
-                i = 8;
-            }
-            textView.setVisibility(i);
-            addView(this.c[i2], nqh.d(-1, -2.0f, 48, 76.0f, 7.0f, 40.0f, 0.0f));
-            this.d[i2] = new TextView(context);
-            cke.X(this.d[i2], aje.t6, wieVar);
-            this.d[i2].setTextSize(1, 12.0f);
-            TextView textView2 = this.d[i2];
-            if (i2 == 0) {
-                i3 = 0;
-            }
-            textView2.setVisibility(i3);
-            addView(this.d[i2], nqh.d(-1, -2.0f, 48, 76.0f, 26.33f, 40.0f, 0.0f));
-        }
-        ImageView l = rh4.l(context, 2131232074);
-        cke.s(l, aje.J5, wieVar, PorterDuff.Mode.SRC_IN);
-        addView(l, nqh.d(24, 24.0f, 21, 0.0f, 0.0f, 8.66f, 0.0f));
-    }
-
-    public final boolean a(rdb rdbVar) {
-        String str;
-        he0 he0Var;
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = rdbVar.i;
-            str = rdbVar.D;
-            int size = arrayList.size();
-            he0Var = this.b;
-            if (i >= size || i2 >= 3) {
-                break;
-            }
-            xa7 xa7Var = (xa7) rdbVar.i.get(i);
-            long j = xa7Var.l.dialogId;
-            TextUtils.isEmpty(str);
-            he0Var.j(i2, rdbVar.c, xa7Var.l);
-            i2++;
-            i++;
-        }
-        he0Var.i(i2);
-        he0Var.a(false, true);
-        boolean isEmpty = TextUtils.isEmpty(str);
-        TextView[] textViewArr = this.c;
-        if (!isEmpty) {
-            textViewArr[0].setText(c(ki6.K("HashtagStoriesFoundChannel", rdbVar.J, ' ', h50.i("@", str))));
-        } else {
-            textViewArr[0].setText(ki6.H(' ', "HashtagStoriesFound", rdbVar.J));
-        }
-        this.d[0].setText(ki6.a0(null, null, 2131748990, rdbVar.C));
-        if (i2 <= 0) {
-            return false;
-        }
-        return true;
-    }
-
-    public final void b(int i, String str, String str2) {
-        boolean isEmpty = TextUtils.isEmpty(str2);
-        TextView[] textViewArr = this.c;
-        if (!isEmpty) {
-            textViewArr[1].setText(c(ki6.K("HashtagMessagesFoundChannel", i, ' ', h50.i("@", str2))));
-        } else {
-            textViewArr[1].setText(ki6.H(' ', "HashtagMessagesFound", i));
-        }
-        this.d[1].setText(ki6.a0(null, null, 2131748999, str));
-    }
-
-    public final SpannableStringBuilder c(String str) {
-        int i = aje.xi;
-        wie wieVar = this.a;
-        SpannableStringBuilder R2 = nm.R2(str, i, wieVar, null, false);
-        try {
-            CharacterStyle[] characterStyleArr = (CharacterStyle[]) R2.getSpans(0, R2.length(), CharacterStyle.class);
-            for (int i2 = 0; i2 < characterStyleArr.length; i2++) {
-                int spanStart = R2.getSpanStart(characterStyleArr[i2]);
-                int spanEnd = R2.getSpanEnd(characterStyleArr[i2]);
-                R2.removeSpan(characterStyleArr[i2]);
-                R2.setSpan(new at4(aje.xi, wieVar), spanStart, spanEnd, 0);
-            }
-            return R2;
-        } catch (Exception e) {
-            tg4.g(e, true);
-            return R2;
-        }
+    public jj7(mk7 mk7Var) {
+        this.e = mk7Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        if (this.e > 0.0f) {
-            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - this.e) * 255.0f), 31);
-        } else {
-            canvas.save();
-        }
-        canvas.translate(nm.Y1(this.e, 0, -nm.M(62.0f)), 0.0f);
-        this.b.g(canvas);
-        canvas.restore();
-        super.onDraw(canvas);
-        Paint V0 = aje.V0(this.a);
-        if (V0 == null) {
-            V0 = aje.h0;
-        }
-        canvas.drawRect(0.0f, getHeight() - 1, getWidth(), getHeight(), V0);
+    public final void e(int i, Object obj, nbf nbfVar) {
+        Integer num = (Integer) obj;
+        this.e.getMessagesStorage().a.b(new hj7(i, (e) nbfVar, (byte) 0));
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(48.0f), 1073741824));
+    public final void f(int i, Object obj, long j, u81 u81Var) {
+        Integer num = (Integer) obj;
+        ?? tLMethod = new TLMethod();
+        tLMethod.hash = (int) j;
+        this.e.getConnectionsManager().sendRequest(tLMethod, new ij7(u81Var, (byte) 0));
+    }
+
+    @Override
+    public final void g(int i, Object obj, Object obj2) {
+        Integer num = (Integer) obj;
+        cn7.c0(i).a.b(new l23(i, (fbd) obj2, (byte) 26));
+    }
+
+    @Override
+    public final boolean j(Object obj) {
+        Integer num = (Integer) obj;
+        return false;
     }
 }

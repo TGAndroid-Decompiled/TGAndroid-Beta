@@ -1,17 +1,65 @@
 package defpackage;
-public final class mjh implements mz7 {
-    public static final mjh a = new Object();
 
-    static {
-        fhg.l(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, new ilg(1)), 2)));
+import android.hardware.biometrics.BiometricPrompt;
+import android.os.Build;
+import android.security.identity.IdentityCredential;
+import android.security.keystore.KeyGenParameterSpec;
+import android.util.Log;
+import java.io.IOException;
+import java.security.InvalidAlgorithmParameterException;
+import java.security.InvalidKeyException;
+import java.security.KeyStore;
+import java.security.KeyStoreException;
+import java.security.NoSuchAlgorithmException;
+import java.security.NoSuchProviderException;
+import java.security.Signature;
+import java.security.UnrecoverableKeyException;
+import java.security.cert.CertificateException;
+import javax.crypto.Cipher;
+import javax.crypto.KeyGenerator;
+import javax.crypto.Mac;
+import javax.crypto.NoSuchPaddingException;
+import javax.crypto.SecretKey;
+public abstract class mjh {
+    public static fl0 a() {
+        try {
+            KeyStore keyStore = KeyStore.getInstance("AndroidKeyStore");
+            keyStore.load(null);
+            KeyGenParameterSpec.Builder b = f63.b("androidxBiometric", 3);
+            f63.d(b);
+            f63.e(b);
+            KeyGenerator keyGenerator = KeyGenerator.getInstance("AES", "AndroidKeyStore");
+            f63.c(keyGenerator, f63.a(b));
+            keyGenerator.generateKey();
+            Cipher cipher = Cipher.getInstance("AES/CBC/PKCS7Padding");
+            cipher.init(1, (SecretKey) keyStore.getKey("androidxBiometric", null));
+            return new fl0(cipher);
+        } catch (IOException | InvalidAlgorithmParameterException | InvalidKeyException | KeyStoreException | NoSuchAlgorithmException | NoSuchProviderException | UnrecoverableKeyException | CertificateException | NoSuchPaddingException e) {
+            Log.w("CryptoObjectUtils", "Failed to create fake crypto object.", e);
+            return null;
+        }
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
+    public static BiometricPrompt.CryptoObject b(fl0 fl0Var) {
+        IdentityCredential identityCredential;
+        if (fl0Var == null) {
+            return null;
         }
-        throw new ClassCastException();
+        Cipher cipher = fl0Var.b;
+        if (cipher != null) {
+            return g63.b(cipher);
+        }
+        Signature signature = fl0Var.a;
+        if (signature != null) {
+            return g63.a(signature);
+        }
+        Mac mac = fl0Var.c;
+        if (mac != null) {
+            return g63.c(mac);
+        }
+        if (Build.VERSION.SDK_INT < 30 || (identityCredential = fl0Var.d) == null) {
+            return null;
+        }
+        return h63.a(identityCredential);
     }
 }

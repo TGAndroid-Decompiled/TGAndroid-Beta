@@ -1,152 +1,132 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.style.URLSpan;
+import android.util.SparseIntArray;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.MediaController;
 import org.telegram.tgnet.TLRPC;
-public final class y22 implements w7f {
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import org.telegram.ui.ProfileActivity;
+public final class y22 implements vbf {
     public final byte a;
-    public final f32 b;
-    public final gj7 c;
-    public final int d;
+    public final Object b;
 
-    public y22(f32 f32Var, gj7 gj7Var, int i, byte b) {
+    public y22(Object obj, byte b) {
         this.a = b;
-        this.b = f32Var;
-        this.c = gj7Var;
-        this.d = i;
+        this.b = obj;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        String str;
-        TLRPC.TL_documentAttributeAudio tL_documentAttributeAudio;
-        TLRPC.TL_documentAttributeAudio tL_documentAttributeAudio2;
+    public final Object a(Object obj) {
+        View view;
+        ch9 ch9Var;
+        wd1 wd1Var;
+        l8f l8fVar;
+        View view2;
         byte b = this.a;
+        int i = 6;
         boolean z = false;
-        int i = this.d;
-        gj7 gj7Var = this.c;
-        f32 f32Var = this.b;
+        Object obj2 = this.b;
         switch (b) {
             case 0:
-                kad kadVar = (kad) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                f32Var.s0 = -1;
-                f32Var.B0 = false;
-                if (kadVar != null) {
-                    gj7Var.q4(kadVar.users, false);
-                    ArrayList<frb> arrayList = kadVar.results;
-                    int size = arrayList.size();
-                    int i2 = 0;
-                    while (i2 < size) {
-                        frb frbVar = arrayList.get(i2);
-                        i2++;
-                        frb frbVar2 = frbVar;
-                        if (frbVar2 instanceof grb) {
-                            grb grbVar = (grb) frbVar2;
-                            if (grbVar.document != null) {
-                                TLRPC.TL_message tL_message = new TLRPC.TL_message();
-                                tL_message.out = true;
-                                int i3 = f32Var.A0;
-                                f32Var.A0 = i3 - 1;
-                                tL_message.id = i3;
-                                tL_message.peer_id = new TLObject();
-                                ?? tLObject = new TLObject();
-                                tL_message.from_id = tLObject;
-                                cic cicVar = tL_message.peer_id;
-                                long e = b6f.h(i).e();
-                                tLObject.user_id = e;
-                                cicVar.user_id = e;
-                                tL_message.date = (int) (System.currentTimeMillis() / 1000);
-                                tL_message.message = "";
-                                TLRPC.TL_messageMediaDocument tL_messageMediaDocument = new TLRPC.TL_messageMediaDocument();
-                                tL_message.media = tL_messageMediaDocument;
-                                tL_messageMediaDocument.flags |= 3;
-                                tL_messageMediaDocument.document = grbVar.document;
-                                tL_message.flags |= 768;
-                                ?? obj3 = new Object();
-                                xa7 xa7Var = new xa7(i, tL_message, false, true);
-                                obj3.e = xa7Var;
-                                TLRPC.Document I0 = xa7Var.I0();
-                                if (I0 != null) {
-                                    int i4 = 0;
-                                    while (true) {
-                                        if (i4 < I0.attributes.size()) {
-                                            if (I0.attributes.get(i4) instanceof TLRPC.TL_documentAttributeAudio) {
-                                                tL_documentAttributeAudio = (TLRPC.TL_documentAttributeAudio) I0.attributes.get(i4);
-                                            } else {
-                                                i4++;
-                                            }
-                                        } else {
-                                            tL_documentAttributeAudio = null;
-                                        }
-                                    }
-                                    if (tL_documentAttributeAudio != null) {
-                                        obj3.a = tL_documentAttributeAudio.performer;
-                                        obj3.b = tL_documentAttributeAudio.title;
-                                        obj3.c = (int) tL_documentAttributeAudio.duration;
-                                        f32Var.e0.add(obj3);
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    f32Var.z0 = kadVar.next_offset;
-                    f32Var.v0 = !TextUtils.isEmpty(str);
-                    f32Var.h0();
-                    return;
+                dc7 dc7Var = (dc7) obj;
+                ((g32) obj2).g0 = dc7Var;
+                return Boolean.valueOf(MediaController.x().m0(zt6.t(dc7Var), dc7Var, 0L, true, null, 0L));
+            case 1:
+                kr8 kr8Var = (kr8) obj2;
+                View view3 = (View) obj;
+                ImageReceiver imageReceiver = new ImageReceiver(view3);
+                int i2 = yle.Ac;
+                if (yle.I.o()) {
+                    i = 3;
                 }
-                return;
+                tqb c = bt3.c(i * 0.12f, i2);
+                c.s = true;
+                c.l = yle.bf;
+                imageReceiver.Y(au5.p(wyf.b(kr8Var.b.geo, 300, 168, 15, Math.min(2, (int) Math.ceil(nm.p)))), null, null, null, new dl2(c), null, 0);
+                view3.addOnAttachStateChangeListener(new jr8(imageReceiver, (byte) 0));
+                imageReceiver.o0(nm.M(14.0f));
+                return new pc1(imageReceiver, view3.getContext().getResources().getDrawable(2131231656).mutate(), false, (byte) 4);
+            case 2:
+                if (((View) obj).getParent() != ((z85) obj2).c) {
+                    return Boolean.FALSE;
+                }
+                return Boolean.valueOf(!f8f.K(ch9Var.W(view).f));
+            case 3:
+                Paint[] paintArr = ((am5) obj2).h;
+                return paintArr[((Integer) obj).intValue() % paintArr.length];
+            case 4:
+                u56 u56Var = (u56) obj2;
+                Integer num = (Integer) obj;
+                if (num.intValue() == 2) {
+                    w22 w22Var = new w22(u56Var.getContext(), new wh1(u56Var), false, false, false, u56Var.v1);
+                    w22Var.Y0(fj6.M0(2131754421, null));
+                    w22Var.g3 = new kf4(u56Var, w22Var, false, (byte) 10);
+                    w22Var.setOnDismissListener(new h5((byte) 5));
+                    w22Var.X0(1, false);
+                    w22Var.v0();
+                    MediaController.Q1 = true;
+                    w22Var.s1.getClass();
+                    ChatAttachAlertPhotoLayout.D0();
+                    w22Var.show();
+                } else if (num.intValue() == 6 && (wd1Var = u56Var.E1) != null) {
+                    wd1Var.a();
+                }
+                return Boolean.TRUE;
+            case 5:
+                uo6 uo6Var = (uo6) obj2;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj;
+                if (tL_error != null && "PHONE_CODE_EXPIRED".equalsIgnoreCase(tL_error.text)) {
+                    nm.h3(new qo6(uo6Var, (byte) 3));
+                    return Boolean.TRUE;
+                }
+                return Boolean.FALSE;
+            case 6:
+                f38 f38Var = (f38) obj2;
+                if (!"STARGIFT_ONCHAIN_PRICE_CHANGED".equals((String) obj)) {
+                    return Boolean.FALSE;
+                }
+                f38Var.run();
+                return Boolean.TRUE;
+            case 7:
+                ProfileActivity profileActivity = (ProfileActivity) obj2;
+                URLSpan uRLSpan = (URLSpan) obj;
+                RectF rectF = ProfileActivity.o7;
+                profileActivity.getClass();
+                if (uRLSpan != null) {
+                    profileActivity.C3(uRLSpan.getURL(), null);
+                    return Boolean.TRUE;
+                }
+                return Boolean.FALSE;
+            case 8:
+                int i3 = ((SparseIntArray) obj2).get(((Integer) obj).intValue(), -1);
+                if (i3 == -1) {
+                    return Boolean.TRUE;
+                }
+                if (i3 == 1) {
+                    z = true;
+                }
+                return Boolean.valueOf(z);
+            case 9:
+                dc7 dc7Var2 = (dc7) obj;
+                ((uba) obj2).j2 = dc7Var2;
+                return Boolean.valueOf(MediaController.x().m0(zt6.t(dc7Var2), dc7Var2, 0L, true, null, 0L));
+            case 10:
+                r8b r8bVar = (r8b) obj2;
+                return r8bVar.r[((Integer) obj).intValue() % r8bVar.r.length];
+            case 11:
+                ufe ufeVar = (ufe) obj2;
+                return ufeVar.r[((Integer) obj).intValue() % ufeVar.r.length];
+            case 12:
+                if (((View) obj).getParent() != ((l8f) obj2)) {
+                    return Boolean.FALSE;
+                }
+                return Boolean.valueOf(!f8f.K(l8fVar.W(view2).f));
             default:
-                pcd pcdVar = (pcd) obj;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                ArrayList arrayList2 = f32Var.d0;
-                f32Var.m0 = -1;
-                f32Var.o0 = false;
-                if (pcdVar != null) {
-                    gj7Var.q4(pcdVar.users, false);
-                    gj7Var.j4(pcdVar.chats, false);
-                    ArrayList<TLRPC.Message> arrayList3 = pcdVar.messages;
-                    int size2 = arrayList3.size();
-                    int i5 = 0;
-                    while (i5 < size2) {
-                        TLRPC.Message message = arrayList3.get(i5);
-                        i5++;
-                        ?? obj4 = new Object();
-                        xa7 xa7Var2 = new xa7(i, message, false, true);
-                        obj4.e = xa7Var2;
-                        TLRPC.Document I02 = xa7Var2.I0();
-                        if (I02 != null) {
-                            int i6 = 0;
-                            while (true) {
-                                if (i6 < I02.attributes.size()) {
-                                    if (I02.attributes.get(i6) instanceof TLRPC.TL_documentAttributeAudio) {
-                                        tL_documentAttributeAudio2 = (TLRPC.TL_documentAttributeAudio) I02.attributes.get(i6);
-                                    } else {
-                                        i6++;
-                                    }
-                                } else {
-                                    tL_documentAttributeAudio2 = null;
-                                }
-                            }
-                            if (tL_documentAttributeAudio2 != null) {
-                                obj4.a = tL_documentAttributeAudio2.performer;
-                                obj4.b = tL_documentAttributeAudio2.title;
-                                obj4.c = (int) tL_documentAttributeAudio2.duration;
-                                arrayList2.add(obj4);
-                            }
-                        }
-                    }
-                    int i7 = pcdVar.next_rate;
-                    f32Var.q0 = i7;
-                    if (i7 != 0 || (pcdVar.count > 0 && arrayList2.size() < pcdVar.count)) {
-                        z = true;
-                    }
-                    f32Var.r0 = z;
-                    f32Var.h0();
-                    return;
-                }
-                return;
+                return new jxf((fv) obj2, (Integer) obj, (byte) 4);
         }
     }
 }

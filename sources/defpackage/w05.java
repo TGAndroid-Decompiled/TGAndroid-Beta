@@ -1,9 +1,25 @@
 package defpackage;
-public final class w05 extends q05 {
-    public static final int b = 0;
-    public static final int c = 0;
 
-    public w05(defpackage.h1 r2, java.lang.String r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.w05.<init>(h1, java.lang.String):void");
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class w05 implements kab {
+    public final TaskCompletionSource a;
+
+    public w05(TaskCompletionSource taskCompletionSource) {
+        this.a = taskCompletionSource;
+    }
+
+    @Override
+    public final boolean a(Exception exc) {
+        return false;
+    }
+
+    @Override
+    public final boolean b(kc0 kc0Var) {
+        int i = kc0Var.b;
+        if (i == 3 || i == 4 || i == 5) {
+            this.a.trySetResult(kc0Var.a);
+            return true;
+        }
+        return false;
     }
 }

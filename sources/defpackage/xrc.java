@@ -1,70 +1,46 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class xrc extends TLObject {
-    public int album_id;
-    private int flags;
-    public TLRPC.Photo icon_photo;
-    public TLRPC.Document icon_video;
-    public String title;
+import org.telegram.tgnet.tl.TL_stars;
+public abstract class xrc extends TLObject {
+    public String name;
+    public dsc rarity;
 
-    public static xrc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (-1826262950 != i) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
+    public static xrc TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject stargiftattributebackdrop_layer202;
+        switch (i) {
+            case -1809377438:
+                stargiftattributebackdrop_layer202 = new TL_stars.starGiftAttributeBackdrop_layer202();
+                break;
+            case -1624963868:
+                stargiftattributebackdrop_layer202 = new TLObject();
+                break;
+            case -1070837941:
+                stargiftattributebackdrop_layer202 = new TLObject();
+                break;
+            case -650279524:
+                stargiftattributebackdrop_layer202 = new TLObject();
+                break;
+            case -524291476:
+                stargiftattributebackdrop_layer202 = new TLObject();
+                break;
+            case 330104601:
+                stargiftattributebackdrop_layer202 = new TLObject();
+                break;
+            case 970559507:
+                stargiftattributebackdrop_layer202 = new TLObject();
+                break;
+            case 1315997162:
+                stargiftattributebackdrop_layer202 = new TLObject();
+                break;
+            case 1448235490:
+                stargiftattributebackdrop_layer202 = new TLObject();
+                break;
+            default:
+                stargiftattributebackdrop_layer202 = null;
+                break;
         }
-        return (xrc) TLObject.TLdeserialize("storyAlbum", tLObject, inputSerializedData, i, z);
-    }
-
-    @Override
-    public final String getName() {
-        return "storyAlbum";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.album_id = inputSerializedData.readInt32(z);
-        this.title = inputSerializedData.readString(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.icon_photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.icon_video = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(-1826262950);
-        int i = this.flags;
-        boolean z2 = false;
-        if (this.icon_photo != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 1, z);
-        this.flags = flag;
-        if (this.icon_video != null) {
-            z2 = true;
-        }
-        int flag2 = TLObject.setFlag(flag, 2, z2);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        outputSerializedData.writeInt32(this.album_id);
-        outputSerializedData.writeString(this.title);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.icon_photo.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.icon_video.serializeToStream(outputSerializedData);
-        }
+        return (xrc) TLObject.TLdeserialize("StarGiftAttribute", stargiftattributebackdrop_layer202, inputSerializedData, i, z);
     }
 }

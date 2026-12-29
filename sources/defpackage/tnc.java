@@ -1,94 +1,43 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public abstract class tnc extends TLObject {
-    public static tnc TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+public final class tnc extends TLObject {
+    public int count;
+    public String shortcut;
+    public int shortcut_id;
+    public int top_message;
+
+    public static tnc a(InputSerializedData inputSerializedData, int i, boolean z) {
         TLObject tLObject;
-        switch (i) {
-            case -1997373508:
-                tLObject = new TLObject();
-                break;
-            case -1884362354:
-                tLObject = new TLRPC.TL_sendMessageUploadDocumentAction_old();
-                break;
-            case -1845219337:
-                tLObject = new TLRPC.TL_sendMessageUploadVideoAction_old();
-                break;
-            case -1727382502:
-                tLObject = new TLRPC.TL_sendMessageUploadPhotoAction_old();
-                break;
-            case -1584933265:
-                tLObject = new TLObject();
-                break;
-            case -1441998364:
-                tLObject = new TLObject();
-                break;
-            case -1336228175:
-                tLObject = new TLObject();
-                break;
-            case -1234857938:
-                tLObject = new TLObject();
-                break;
-            case -1150187996:
-                tLObject = new TLRPC.TL_sendMessageUploadRoundAction_layer66();
-                break;
-            case -774682074:
-                tLObject = new TLObject();
-                break;
-            case -718310409:
-                tLObject = new TLObject();
-                break;
-            case -651419003:
-                tLObject = new TLObject();
-                break;
-            case -606432698:
-                tLObject = new TLObject();
-                break;
-            case -580219064:
-                tLObject = new TLObject();
-                break;
-            case -424899985:
-                tLObject = new TLRPC.TL_sendMessageUploadAudioAction_old();
-                break;
-            case -378127636:
-                tLObject = new TLObject();
-                break;
-            case -212740181:
-                tLObject = new TLObject();
-                break;
-            case -67566928:
-                tLObject = new TLObject();
-                break;
-            case -44119819:
-                tLObject = new TLObject();
-                break;
-            case 381645902:
-                tLObject = new TLObject();
-                break;
-            case 393186209:
-                tLObject = new TLObject();
-                break;
-            case 608050278:
-                tLObject = new TLObject();
-                break;
-            case 630664139:
-                tLObject = new TLObject();
-                break;
-            case 909162586:
-                tLObject = new TLObject();
-                break;
-            case 1381386387:
-                tLObject = new TLObject();
-                break;
-            case 1653390447:
-                tLObject = new TLObject();
-                break;
-            default:
-                tLObject = null;
-                break;
+        if (110563371 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
         }
-        return (tnc) TLObject.TLdeserialize("SendMessageAction", tLObject, inputSerializedData, i, z);
+        return (tnc) TLObject.TLdeserialize("quickReply", tLObject, inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "quickReply";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.shortcut_id = inputSerializedData.readInt32(z);
+        this.shortcut = inputSerializedData.readString(z);
+        this.top_message = inputSerializedData.readInt32(z);
+        this.count = inputSerializedData.readInt32(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(110563371);
+        outputSerializedData.writeInt32(this.shortcut_id);
+        outputSerializedData.writeString(this.shortcut);
+        outputSerializedData.writeInt32(this.top_message);
+        outputSerializedData.writeInt32(this.count);
     }
 }

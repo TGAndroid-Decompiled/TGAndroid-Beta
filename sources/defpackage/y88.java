@@ -1,86 +1,67 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import android.widget.TextView;
-import java.io.Serializable;
-import java.util.HashMap;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class y88 implements TextWatcher {
-    public final byte a = 1;
-    public final EditTextBoldCursor b;
-    public final Serializable c;
-    public final Object d;
-    public final uv7 e;
+import org.telegram.ui.PasscodeActivity;
+public final class y88 implements Runnable {
+    public final byte a;
+    public final PasscodeActivity b;
 
-    public y88(tcb tcbVar, int[] iArr, TextView textView, EditTextBoldCursor editTextBoldCursor) {
-        this.e = tcbVar;
-        this.c = iArr;
-        this.d = textView;
-        this.b = editTextBoldCursor;
+    public y88(PasscodeActivity passcodeActivity, byte b) {
+        this.a = b;
+        this.b = passcodeActivity;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        boolean z;
-        switch (this.a) {
-            case 0:
-                u98 u98Var = (u98) this.e;
-                String str = (String) this.c;
-                if (((HashMap) this.d) == u98Var.x1) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                EditTextBoldCursor editTextBoldCursor = this.b;
-                u98Var.X0(editTextBoldCursor, str, editable, z);
-                int intValue = ((Integer) editTextBoldCursor.getTag()).intValue();
-                EditTextBoldCursor editTextBoldCursor2 = u98Var.c0[intValue];
-                if (intValue == 6) {
-                    u98Var.Z0(true);
-                    return;
-                }
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final void run() {
+        long j;
         byte b = this.a;
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        switch (this.a) {
+        PasscodeActivity passcodeActivity = this.b;
+        switch (b) {
             case 0:
+                passcodeActivity.n.postDelayed(passcodeActivity.W, 3000L);
+                passcodeActivity.V = true;
                 return;
-            default:
-                if (((int[]) this.c)[0] == 2) {
-                    ((tcb) this.e).A0((TextView) this.d, this.b.getText().toString(), false);
+            case 1:
+                nj4 nj4Var = passcodeActivity.Z;
+                if (nj4Var != null) {
+                    nm.h3(nj4Var);
+                    passcodeActivity.Z = null;
+                }
+                passcodeActivity.finishFragment();
+                return;
+            case 2:
+                passcodeActivity.presentFragment(new PasscodeActivity(0), true);
+                xc6 xc6Var = passcodeActivity.Y;
+                if (xc6Var != null) {
+                    nm.h3(xc6Var);
+                    passcodeActivity.Y = null;
                     return;
                 }
                 return;
+            case 3:
+                y88 y88Var = new y88(passcodeActivity, (byte) 4);
+                if (passcodeActivity.y0()) {
+                    j = 150;
+                } else {
+                    j = 1000;
+                }
+                nm.i3(y88Var, j);
+                return;
+            case 4:
+                if (passcodeActivity.y0()) {
+                    for (im2 im2Var : passcodeActivity.n.f) {
+                        im2Var.B(0.0f);
+                    }
+                    return;
+                }
+                passcodeActivity.f.a(0.0f);
+                return;
+            case 5:
+                passcodeActivity.V = false;
+                nm.W3(passcodeActivity.r, false);
+                return;
+            default:
+                passcodeActivity.F0();
+                return;
         }
-    }
-
-    public y88(u98 u98Var, EditTextBoldCursor editTextBoldCursor, String str, HashMap hashMap) {
-        this.e = u98Var;
-        this.b = editTextBoldCursor;
-        this.c = str;
-        this.d = hashMap;
-    }
-
-    private final void a(Editable editable) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

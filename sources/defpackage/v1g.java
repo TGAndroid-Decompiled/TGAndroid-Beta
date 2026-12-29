@@ -1,83 +1,78 @@
 package defpackage;
 
-import java.util.ListIterator;
-public final class v1g extends b5f implements ListIterator {
-    public final int b;
-    public int c;
-    public final x1g d;
+import android.content.Context;
+import android.os.Bundle;
+import android.util.Log;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.Task;
+import java.io.IOException;
+public final class v1g implements Continuation, ye6, qs2, jnh {
+    public static final v1g b = new v1g((byte) 1);
+    public final byte a;
 
-    public v1g(x1g x1gVar, int i) {
-        super((byte) 1);
-        int size = x1gVar.size();
-        if (i >= 0 && i <= size) {
-            this.b = size;
-            this.c = i;
-            this.d = x1gVar;
-            return;
+    public v1g(byte b2) {
+        this.a = b2;
+    }
+
+    public static void b(f2g f2gVar, boolean z) {
+        String str;
+        lt0 lt0Var;
+        ew9 ew9Var;
+        w1g g = z1g.g(f2gVar);
+        StringBuilder sb = new StringBuilder("widget ");
+        sb.append(f2gVar.a);
+        sb.append(": engine process died");
+        if (z) {
+            str = ", restarting";
+        } else {
+            str = "";
         }
-        as3.f(x2i.c(i, size, "index"));
-        throw null;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
+        y69.r(str, sb);
+        if (z && g != null && (ew9Var = g.y) != null) {
+            if (ew9Var.k0 && ew9Var.d0 != null) {
+                ew9Var.t0();
+                ew9Var.s0();
+            }
+        } else if (z && g != null && (lt0Var = g.p) != null && lt0Var.J) {
+            lt0Var.i();
+            lt0Var.g();
         }
-        return false;
     }
 
     @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
+    public final byte[] a(int i, int i2, byte[] bArr) {
+        byte[] bArr2 = new byte[i2];
+        System.arraycopy(bArr, i, bArr2, 0, i2);
+        return bArr2;
+    }
+
+    @Override
+    public final void q(Object obj) {
+        ((e85) obj).getClass();
+    }
+
+    @Override
+    public final Object q0(vn2 vn2Var) {
+        switch (this.a) {
+            case 3:
+                do7 do7Var = (do7) vn2Var.b(do7.class);
+                synchronized (tji.class) {
+                    tji.a(new Object());
+                }
+                return new Object();
+            default:
+                return new ssa((Context) vn2Var.b(Context.class));
         }
-        return false;
     }
 
     @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
+    public final Object then(Task task) {
+        if (task.isSuccessful()) {
+            return (Bundle) task.getResult();
         }
-        ua5.n();
-        return null;
-    }
-
-    @Override
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
+        if (Log.isLoggable("Rpc", 3)) {
+            Log.d("Rpc", "Error making request: ".concat(String.valueOf(task.getException())));
         }
-        ua5.n();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+        throw new IOException("SERVICE_NOT_AVAILABLE", task.getException());
     }
 }

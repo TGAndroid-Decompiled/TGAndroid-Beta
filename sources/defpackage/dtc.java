@@ -1,31 +1,48 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
-public final class dtc extends zsc {
-    public long bot_id;
-    public ArrayList<lqb> commands;
-    public cic peer;
+import org.telegram.tgnet.TLObject;
+public final class dtc extends TLObject {
+    public static final int a = 0;
+    public long amount;
+    public String currency;
+    public boolean extended;
+    private int flags;
+    public boolean loadingStorePrice;
+    public boolean missingStorePrice;
+    public long stars;
+    public String store_product;
 
     @Override
     public final String getName() {
-        return "updateBotCommands";
+        return "starsGiftOption";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.peer = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.bot_id = inputSerializedData.readInt64(z);
-        this.commands = Vector.deserialize(inputSerializedData, new vce((byte) 1), z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.extended = TLObject.hasFlag(readInt32, 2);
+        this.stars = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.store_product = inputSerializedData.readString(z);
+        }
+        this.currency = inputSerializedData.readString(z);
+        this.amount = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1299263278);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt64(this.bot_id);
-        Vector.serialize(outputSerializedData, this.commands);
+        outputSerializedData.writeInt32(1577421297);
+        int flag = TLObject.setFlag(this.flags, 2, this.extended);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt64(this.stars);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.store_product);
+        }
+        outputSerializedData.writeString(this.currency);
+        outputSerializedData.writeInt64(this.amount);
     }
 }

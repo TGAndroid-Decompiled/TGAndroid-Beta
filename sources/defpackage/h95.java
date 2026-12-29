@@ -1,23 +1,38 @@
 package defpackage;
-public final class h95 implements Runnable {
-    public final byte a;
-    public final j95 b;
 
-    public h95(j95 j95Var, byte b) {
+import org.telegram.tgnet.TLMethod;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class h95 implements re {
+    public final byte a;
+    public final TwoStepVerificationActivity b;
+
+    public h95(TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
         this.a = b;
-        this.b = j95Var;
+        this.b = twoStepVerificationActivity;
     }
 
     @Override
-    public final void run() {
+    public final void u(ze zeVar, int i) {
         byte b = this.a;
-        j95 j95Var = this.b;
+        TwoStepVerificationActivity twoStepVerificationActivity = this.b;
         switch (b) {
             case 0:
-                k95.d(j95Var);
+                twoStepVerificationActivity.presentFragment(new i6f(6, null));
+                return;
+            case 1:
+                twoStepVerificationActivity.finishFragment();
+                return;
+            case 2:
+                twoStepVerificationActivity.getConnectionsManager().sendRequest(new TLMethod<>(), new s5f(twoStepVerificationActivity, (byte) 0));
+                return;
+            case 3:
+                twoStepVerificationActivity.l0();
+                return;
+            case 4:
+                twoStepVerificationActivity.H0();
                 return;
             default:
-                k95.d(j95Var);
+                twoStepVerificationActivity.H0();
                 return;
         }
     }

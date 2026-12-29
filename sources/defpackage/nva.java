@@ -1,259 +1,189 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import java.lang.ref.WeakReference;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.Components.RLottieNative;
-public final class nva extends oa9 {
-    public int d1;
-    public int e1;
-    public int f1;
-    public Bitmap g1;
-    public final RLottieNative[] h1;
-    public final int[] i1;
-    public final int[] j1;
-    public final RLottieNative[] k1;
-    public final int[] l1;
-    public final int[] m1;
-    public boolean n1;
+import android.content.Context;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class nva extends r7 {
+    public final mva F0;
+    public boolean G0;
+    public n7 H0;
+    public boolean I0;
+    public boolean J0;
 
-    public nva(String str, int i, int i2) {
-        super(str, i, i2);
-        this.h1 = new RLottieNative[5];
-        this.i1 = new int[5];
-        this.j1 = new int[5];
-        this.k1 = new RLottieNative[3];
-        this.l1 = new int[3];
-        this.m1 = new int[3];
+    public nva(Context context, mva mvaVar, int i, int i2, boolean z, ule uleVar) {
+        super(context, null, i, i2, z, uleVar);
+        this.I0 = true;
+        this.J0 = true;
+        this.F0 = mvaVar;
+        setDelegate(new kva(mvaVar));
     }
 
-    public static int T(int i) {
-        if (i == 0) {
-            return 1;
+    @Override
+    public final void G() {
+        n7 n7Var = this.H0;
+        if (n7Var != null) {
+            n7Var.k(getSearchField());
         }
-        if (i == 1) {
-            return 2;
-        }
-        if (i != 2) {
-            return 4;
-        }
-        return 3;
     }
 
-    public final void S(boolean z) {
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            RLottieNative[] rLottieNativeArr = this.h1;
-            if (i2 >= rLottieNativeArr.length) {
-                break;
-            }
-            RLottieNative rLottieNative = rLottieNativeArr[i2];
-            if (rLottieNative != null) {
-                if (z && rLottieNative == this.o0) {
-                    this.o0 = null;
-                }
-                this.h1[i2].d();
-                this.h1[i2] = null;
-            }
-            i2++;
+    @Override
+    public final void H(boolean z) {
+        this.F0.a.W(z, true);
+    }
+
+    @Override
+    public final r7 L(n7 n7Var) {
+        this.H0 = n7Var;
+        return this;
+    }
+
+    @Override
+    public final r7 N() {
+        O();
+        return this;
+    }
+
+    @Override
+    public final r7 O() {
+        this.G0 = true;
+        this.F0.a.setSearchItem(this);
+        return this;
+    }
+
+    @Override
+    public final void Q(CharSequence charSequence, boolean z) {
+        this.F0.a.setSearchFieldText(charSequence);
+    }
+
+    @Override
+    public final boolean U(boolean z) {
+        gva gvaVar = this.F0.a;
+        if (gvaVar.Q) {
+            gvaVar.y(z);
+            return false;
         }
-        while (true) {
-            RLottieNative[] rLottieNativeArr2 = this.k1;
-            if (i < rLottieNativeArr2.length) {
-                RLottieNative rLottieNative2 = rLottieNativeArr2[i];
-                if (rLottieNative2 != null) {
-                    if (z && rLottieNative2 == this.W0) {
-                        this.W0 = null;
-                    }
-                    this.k1[i].d();
-                    this.k1[i] = null;
-                }
-                i++;
+        return gvaVar.W(z, true);
+    }
+
+    public final void Y() {
+        if (!this.I0) {
+            super.setVisibility(8);
+        }
+    }
+
+    public final void Z(boolean z, boolean z2) {
+        boolean z3 = this.I0;
+        mva mvaVar = this.F0;
+        if (z3 == z) {
+            if (!z && !z2 && getVisibility() != 8) {
+                super.setVisibility(8);
+                mvaVar.f = true;
+                mvaVar.requestLayout();
+                return;
+            } else if (z && getVisibility() != 0) {
+                super.setVisibility(0);
+                return;
             } else {
                 return;
             }
         }
-    }
-
-    @Override
-    public final int e() {
-        if (this.n0) {
-            return 3;
-        }
-        if (this.o0 == null || (this.N == 2 && this.W0 == null)) {
-            return 2;
-        }
-        return 1;
-    }
-
-    @Override
-    public final void l() {
-        if (this.Z) {
-            i();
-            if (this.T == null) {
-                S(false);
-            }
-        }
-        if (this.o0 == null && this.W0 == null) {
-            A();
-            return;
-        }
-        this.X = true;
-        if (!r()) {
-            stop();
-        }
-        E();
-    }
-
-    @Override
-    public final int x(Bitmap bitmap, boolean z) {
-        Runnable runnable;
-        boolean z2;
-        if (this.g1 == null) {
-            try {
-                this.g1 = Bitmap.createBitmap(this.b, this.c, Bitmap.Config.ARGB_8888);
-            } catch (Throwable th) {
-                tg4.g(th, true);
-                return 2;
-            }
-        }
-        int i = -1;
-        if (this.N == 1) {
-            int i2 = 0;
-            while (true) {
-                RLottieNative[] rLottieNativeArr = this.h1;
-                if (i2 >= rLottieNativeArr.length) {
-                    break;
-                }
-                RLottieNative rLottieNative = rLottieNativeArr[i2];
-                int i3 = this.j1[i2];
-                Bitmap bitmap2 = this.g1;
-                if (i2 == 0) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                i = rLottieNative.c(i3, bitmap2, z2);
-                if (i2 != 0) {
-                    int[] iArr = this.j1;
-                    int i4 = iArr[i2] + 1;
-                    if (i4 < this.i1[i2]) {
-                        iArr[i2] = i4;
-                    } else if (i2 != 4) {
-                        iArr[i2] = 0;
-                        this.R = false;
-                        if (this.W0 != null) {
-                            this.N = (byte) 2;
-                        }
-                    }
-                }
-                i2++;
-            }
+        this.I0 = z;
+        if (z) {
+            setEnabled(this.J0);
+            super.setVisibility(0);
         } else {
-            if (this.Z0) {
-                int i5 = 0;
-                while (true) {
-                    int[] iArr2 = this.m1;
-                    if (i5 >= iArr2.length) {
-                        break;
-                    }
-                    iArr2[i5] = this.l1[i5] - 1;
-                    i5++;
-                }
+            this.J0 = isEnabled();
+            setEnabled(false);
+            if (!z2 || !isLaidOut() || !mvaVar.isLaidOut()) {
+                super.setVisibility(8);
             }
-            if (this.n1) {
-                int[] iArr3 = this.j1;
-                int i6 = iArr3[0] + 1;
-                if (i6 < this.i1[0]) {
-                    iArr3[0] = i6;
-                } else {
-                    iArr3[0] = -1;
-                }
-            }
-            this.h1[0].c(Math.max(this.j1[0], 0), this.g1, true);
-            int i7 = 0;
-            while (true) {
-                RLottieNative[] rLottieNativeArr2 = this.k1;
-                if (i7 >= rLottieNativeArr2.length) {
-                    break;
-                }
-                RLottieNative rLottieNative2 = rLottieNativeArr2[i7];
-                int i8 = this.m1[i7];
-                if (i8 < 0) {
-                    i8 = this.l1[i7] - 1;
-                }
-                rLottieNative2.c(i8, this.g1, false);
-                if (!this.R) {
-                    int[] iArr4 = this.m1;
-                    int i9 = iArr4[i7] + 1;
-                    if (i9 < this.l1[i7]) {
-                        iArr4[i7] = i9;
-                    } else {
-                        iArr4[i7] = -1;
-                    }
-                }
-                i7++;
-            }
-            int c = this.h1[4].c(this.j1[4], this.g1, false);
-            int[] iArr5 = this.j1;
-            int i10 = iArr5[4] + 1;
-            if (i10 < this.i1[4]) {
-                iArr5[4] = i10;
-            }
-            int[] iArr6 = this.m1;
-            if (iArr6[0] == -1 && iArr6[1] == -1 && iArr6[2] == -1) {
-                this.R = true;
-                this.Q++;
-            }
-            int i11 = this.d1;
-            int i12 = this.f1;
-            if (i11 == i12 && i12 == this.e1) {
-                if (this.m1[0] == this.l1[0] - 100) {
-                    this.n1 = true;
-                    if (i11 == 5) {
-                        WeakReference weakReference = this.L;
-                        if (weakReference == null) {
-                            runnable = null;
-                        } else {
-                            runnable = (Runnable) weakReference.get();
-                        }
-                        if (runnable != null) {
-                            nm.h3(runnable);
-                        }
-                    }
-                }
-            } else {
-                this.j1[0] = -1;
-            }
-            i = c;
         }
-        if (i < 0) {
-            return 2;
+        if (!z2 || !mvaVar.a.O()) {
+            mvaVar.f = true;
         }
-        Utilities.copyBitmaps(this.g1, bitmap);
-        return 1;
+        mvaVar.requestLayout();
+    }
+
+    public mva getParentMenu() {
+        return this.F0;
     }
 
     @Override
-    public final void y(boolean z) {
-        this.m0 = false;
-        this.n0 = true;
-        i();
-        g();
-        if (!this.a1 && !this.X0) {
-            if (this.T == null) {
-                S(true);
-                A();
-                return;
+    public EditTextBoldCursor getSearchField() {
+        return this.F0.a.getSearchField();
+    }
+
+    public n7 getSearchListener() {
+        return this.H0;
+    }
+
+    @Override
+    public pva getSubMenuOverlay() {
+        return this.F0.a.getMenuOverlay();
+    }
+
+    @Override
+    public y97 getSubMenuOverlayHost() {
+        return this.F0.a;
+    }
+
+    @Override
+    public final boolean j() {
+        mva mvaVar = this.F0;
+        if (mvaVar.b && !mvaVar.a.N()) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final void o() {
+        this.F0.a.setSearchFieldText("");
+    }
+
+    @Override
+    public void setSearchFieldCaption(CharSequence charSequence) {
+        this.F0.a.setSearchFieldCaption(charSequence);
+    }
+
+    @Override
+    public void setSearchFieldHint(CharSequence charSequence) {
+        this.F0.a.setSearchFieldHint(charSequence);
+        setContentDescription(charSequence);
+    }
+
+    @Override
+    public void setVisibility(int i) {
+        boolean z;
+        mva mvaVar = this.F0;
+        if (mvaVar != null && i != 4) {
+            boolean z2 = false;
+            if (i == 0) {
+                z = true;
+            } else {
+                z = false;
             }
-            this.Z = true;
+            gva gvaVar = mvaVar.a;
+            if (mvaVar.isLaidOut() && gvaVar.O() && (!mvaVar.b || (gvaVar.N() && gvaVar.getActionModeFactor() > 0.0f))) {
+                z2 = true;
+            }
+            Z(z, z2);
             return;
         }
-        this.Y0 = true;
+        super.setVisibility(i);
     }
 
     @Override
-    public final void d() {
+    public final boolean v() {
+        return this.G0;
+    }
+
+    @Override
+    public final boolean w() {
+        return this.F0.a.Q;
+    }
+
+    @Override
+    public final boolean x() {
+        return this.F0.a.Q;
     }
 }

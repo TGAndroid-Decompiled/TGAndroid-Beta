@@ -1,65 +1,76 @@
 package defpackage;
 
-import android.content.DialogInterface;
+import android.animation.ValueAnimator;
+import android.graphics.drawable.BitmapDrawable;
 import android.view.KeyEvent;
-import android.view.View;
-import android.view.Window;
-public final class k87 implements DialogInterface.OnKeyListener, DialogInterface.OnClickListener, DialogInterface.OnDismissListener, c97 {
-    public j87 a;
-    public af b;
-    public he6 c;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class k87 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public final float e;
+    public final int f;
+    public final KeyEvent.Callback g;
 
-    @Override
-    public final boolean A0(j87 j87Var) {
-        return false;
+    public k87(KeyEvent.Callback callback, float f, float f2, float f3, float f4, int i, byte b) {
+        this.a = b;
+        this.g = callback;
+        this.b = f;
+        this.c = f2;
+        this.d = f3;
+        this.e = f4;
+        this.f = i;
     }
 
     @Override
-    public final void e(j87 j87Var, boolean z) {
-        af afVar;
-        if ((z || j87Var == this.a) && (afVar = this.b) != null) {
-            afVar.dismiss();
-        }
-    }
-
-    @Override
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        j87 j87Var = this.a;
-        he6 he6Var = this.c;
-        ge6 ge6Var = he6Var.f;
-        if (ge6Var == null) {
-            ge6Var = new ge6(he6Var);
-            he6Var.f = ge6Var;
-        }
-        j87Var.q(ge6Var.getItem(i), null, 0);
-    }
-
-    @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
-        this.c.e(this.a, true);
-    }
-
-    @Override
-    public final boolean onKey(DialogInterface dialogInterface, int i, KeyEvent keyEvent) {
-        Window window;
-        View decorView;
-        KeyEvent.DispatcherState keyDispatcherState;
-        View decorView2;
-        KeyEvent.DispatcherState keyDispatcherState2;
-        j87 j87Var = this.a;
-        if (i == 82 || i == 4) {
-            if (keyEvent.getAction() == 0 && keyEvent.getRepeatCount() == 0) {
-                Window window2 = this.b.getWindow();
-                if (window2 != null && (decorView2 = window2.getDecorView()) != null && (keyDispatcherState2 = decorView2.getKeyDispatcherState()) != null) {
-                    keyDispatcherState2.startTracking(keyEvent, this);
-                    return true;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        int i = this.f;
+        float f = this.e;
+        float f2 = this.d;
+        float f3 = this.c;
+        float f4 = this.b;
+        KeyEvent.Callback callback = this.g;
+        switch (b) {
+            case 0:
+                p87 p87Var = (p87) callback;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                p87Var.y = floatValue;
+                float z = sh4.z(1.0f, f4, floatValue, f4);
+                o87 o87Var = p87Var.H;
+                o87Var.setScaleX(z);
+                o87Var.setScaleY(z);
+                o87Var.setTranslationX((1.0f - p87Var.y) * f3);
+                o87Var.setTranslationY((1.0f - p87Var.y) * f2);
+                int i2 = (int) ((1.0f - p87Var.y) * f);
+                p87Var.h.N(i2, i2);
+                float a = mvh.a((p87Var.y * 2.0f) - 1.0f, 0.0f, 1.0f);
+                p87Var.c.setAlpha((int) (a * 255.0f));
+                p87Var.d.setAlpha(a);
+                p87Var.e.setAlpha(a);
+                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = p87Var.f;
+                actionBarPopupWindow$ActionBarPopupWindowLayout.setTranslationY((1.0f - p87Var.y) * i);
+                actionBarPopupWindow$ActionBarPopupWindowLayout.setAlpha(a);
+                BitmapDrawable bitmapDrawable = p87Var.x;
+                if (bitmapDrawable != null) {
+                    bitmapDrawable.setAlpha((int) (p87Var.y * 255.0f));
                 }
-            } else if (keyEvent.getAction() == 1 && !keyEvent.isCanceled() && (window = this.b.getWindow()) != null && (decorView = window.getDecorView()) != null && (keyDispatcherState = decorView.getKeyDispatcherState()) != null && keyDispatcherState.isTracking(keyEvent)) {
-                j87Var.c(true);
-                dialogInterface.dismiss();
-                return true;
-            }
+                p87Var.n.setAlpha(a);
+                return;
+            default:
+                fvf fvfVar = (fvf) callback;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                i63 i63Var = i63.h;
+                float interpolation = i63Var.getInterpolation(floatValue2);
+                float interpolation2 = i63Var.getInterpolation(Math.min(1.0f, (floatValue2 * 320.0f) / 120.0f));
+                fvfVar.d.setAlpha(((f3 - f4) * interpolation2) + f4);
+                fvfVar.f.setAlpha(((f - f2) * interpolation2) + f2);
+                FrameLayout frameLayout = fvfVar.e;
+                frameLayout.getLayoutParams().width = Math.round(((fvfVar.H - i) * interpolation) + i);
+                frameLayout.requestLayout();
+                return;
         }
-        return j87Var.performShortcut(i, keyEvent, 0);
     }
 }

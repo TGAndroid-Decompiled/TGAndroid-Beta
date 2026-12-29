@@ -1,6 +1,26 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-public abstract class nub extends TLObject {
-    public String q;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class nub extends mub {
+    public String new_value;
+    public String prev_value;
+
+    @Override
+    public final String getName() {
+        return "channelAdminLogEventActionChangeAbout";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.prev_value = inputSerializedData.readString(z);
+        this.new_value = inputSerializedData.readString(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1427671598);
+        outputSerializedData.writeString(this.prev_value);
+        outputSerializedData.writeString(this.new_value);
+    }
 }

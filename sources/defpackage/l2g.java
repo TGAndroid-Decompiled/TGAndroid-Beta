@@ -1,29 +1,25 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class l2g extends c4 {
-    public static final Parcelable.Creator<l2g> CREATOR = new r37((byte) 22);
-    public final int a;
-    public final String b;
-    public final int c;
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+public abstract class l2g {
+    public static final ExecutorService a = Executors.newFixedThreadPool(4, new z40((byte) 12));
+    public static File b;
 
-    public l2g(int i, int i2, String str) {
-        str.getClass();
-        this.a = i;
-        this.b = str;
-        this.c = i2;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = wwh.r(parcel, 20293);
-        wwh.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        wwh.l(parcel, 2, this.b);
-        wwh.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        wwh.s(parcel, r);
+    public static String a(InputStream inputStream) {
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+        byte[] bArr = new byte[16384];
+        while (true) {
+            int read = inputStream.read(bArr);
+            if (read != -1) {
+                byteArrayOutputStream.write(bArr, 0, read);
+            } else {
+                return new String(byteArrayOutputStream.toByteArray(), StandardCharsets.UTF_8);
+            }
+        }
     }
 }

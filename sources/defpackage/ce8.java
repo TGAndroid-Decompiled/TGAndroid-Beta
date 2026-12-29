@@ -1,10 +1,15 @@
 package defpackage;
+public final class ce8 extends hba {
+    public final fe8 e;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class ce8 implements RequestDelegate {
+    public ce8(fe8 fe8Var, be8 be8Var) {
+        super(be8Var);
+        this.e = fe8Var;
+    }
+
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void dismiss() {
+        super.dismiss();
+        this.e.s0 = null;
     }
 }

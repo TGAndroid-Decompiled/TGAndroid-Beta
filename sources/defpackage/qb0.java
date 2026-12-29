@@ -1,34 +1,34 @@
 package defpackage;
 
 import android.content.Context;
-public final class qb0 extends v33 {
+public final class qb0 extends w33 {
     public final Context a;
-    public final il2 b;
-    public final il2 c;
+    public final jl2 b;
+    public final jl2 c;
     public final String d;
 
-    public qb0(Context context, il2 il2Var, il2 il2Var2, String str) {
+    public qb0(Context context, jl2 jl2Var, jl2 jl2Var2, String str) {
         if (context != null) {
             this.a = context;
-            if (il2Var != null) {
-                this.b = il2Var;
-                if (il2Var2 != null) {
-                    this.c = il2Var2;
+            if (jl2Var != null) {
+                this.b = jl2Var;
+                if (jl2Var2 != null) {
+                    this.c = jl2Var2;
                     if (str != null) {
                         this.d = str;
                         return;
                     } else {
-                        i1g.h("Null backendName");
+                        i3g.j("Null backendName");
                         throw null;
                     }
                 }
-                i1g.h("Null monotonicClock");
+                i3g.j("Null monotonicClock");
                 throw null;
             }
-            i1g.h("Null wallClock");
+            i3g.j("Null wallClock");
             throw null;
         }
-        i1g.h("Null applicationContext");
+        i3g.j("Null applicationContext");
         throw null;
     }
 
@@ -36,8 +36,8 @@ public final class qb0 extends v33 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof v33) {
-            qb0 qb0Var = (qb0) ((v33) obj);
+        if (obj instanceof w33) {
+            qb0 qb0Var = (qb0) ((w33) obj);
             if (this.a.equals(qb0Var.a) && this.b.equals(qb0Var.b) && this.c.equals(qb0Var.c) && this.d.equals(qb0Var.d)) {
                 return true;
             }

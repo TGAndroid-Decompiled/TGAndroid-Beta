@@ -1,193 +1,186 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.view.View;
 import android.widget.FrameLayout;
-import java.io.Serializable;
-import org.telegram.ui.ActionBar.e;
-public final class jq2 implements b8f, c08, c8f {
+import java.util.ArrayList;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLRPC;
+public final class jq2 implements nbf {
     public final byte a;
-    public final tq2 b;
+    public final uq2 b;
 
-    public jq2(tq2 tq2Var, byte b) {
+    public jq2(uq2 uq2Var, byte b) {
         this.a = b;
-        this.b = tq2Var;
+        this.b = uq2Var;
     }
 
     @Override
-    public final Boolean f(d3f d3fVar, View view, Integer num, Float f, Float f2) {
+    public final void a(Object obj, Object obj2) {
+        String G;
+        String str;
         boolean z;
-        long j;
-        boolean z2;
-        boolean z3;
-        int i = tq2.O1;
-        Object obj = d3fVar.H;
-        boolean z4 = obj instanceof tub;
-        tq2 tq2Var = this.b;
-        boolean z5 = true;
-        if (z4) {
-            tub tubVar = (tub) obj;
-            long j2 = -tubVar.id;
-            boolean V = pe2.V(tubVar);
-            tub tubVar2 = tq2Var.o1;
-            if (tubVar2 != null && (tubVar.creator || pe2.y(27, tubVar2))) {
-                z = true;
-            } else {
-                z = false;
-            }
-            j = j2;
-            z3 = V;
-            z2 = false;
-        } else {
-            if (obj instanceof qzc) {
-                qzc qzcVar = (qzc) obj;
-                long j3 = qzcVar.id;
-                boolean v = n6f.v(qzcVar);
-                tub tubVar3 = tq2Var.o1;
-                if (tubVar3 != null && ((qzcVar.bot && qzcVar.bot_can_edit) || pe2.y(27, tubVar3))) {
+        byte b = this.a;
+        boolean z2 = true;
+        int i = 0;
+        uq2 uq2Var = this.b;
+        switch (b) {
+            case 0:
+                f8f f8fVar = (f8f) obj2;
+                uq2Var.A0((ArrayList) obj, true);
+                return;
+            case 1:
+                TLEnumObject tLEnumObject = (TLEnumObject) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                if (tL_error != null) {
+                    nu8.v((FrameLayout) uq2Var.b, uq2Var.K0, tL_error, false);
+                    return;
+                }
+                return;
+            case 2:
+                ArrayList arrayList = (ArrayList) obj;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                uq2Var.q1.setLoading(false);
+                if (tL_error2 != null) {
+                    nu8.v((FrameLayout) uq2Var.b, uq2Var.K0, tL_error2, false);
+                    return;
+                } else if (arrayList != null) {
+                    uq2Var.J1 = arrayList;
+                    if (arrayList.isEmpty()) {
+                        eu2.v(null, 2131751828, new v41((FrameLayout) uq2Var.b, uq2Var.K0), 2131624084, 36);
+                        return;
+                    }
+                    uq2Var.v1.d.j3.O(false);
+                    uq2Var.m1.E(2);
+                    return;
+                } else {
+                    return;
+                }
+            case 3:
+                f8f f8fVar2 = (f8f) obj2;
+                int i2 = uq2.O1;
+                uq2Var.A0((ArrayList) obj, false);
+                return;
+            case 4:
+                ArrayList arrayList2 = (ArrayList) obj;
+                f8f f8fVar3 = (f8f) obj2;
+                int i3 = uq2.O1;
+                arrayList2.add(v6f.G(99, Math.min(nm.M(176.0f) + nm.m, (int) (nm.q.y * 0.25f))));
+                arrayList2.add(v6f.G(0, nm.M(56.0f)));
+                String M0 = fj6.M0(2131751772, null);
+                v6f v6fVar = new v6f(39);
+                v6fVar.d = 101;
+                v6fVar.m = M0;
+                v6fVar.A = 0;
+                v6fVar.N(uq2Var.p1);
+                arrayList2.add(v6fVar);
+                arrayList2.add(v6f.D(2, fj6.M0(2131751771, null)));
+                cr2 cr2Var = uq2Var.F1;
+                if (cr2Var.n && cr2Var.l == 1 && cr2Var.j.size() == 1) {
+                    arrayList2.add(v6f.u(3, fj6.M0(2131751827, null)));
+                    cr2Var.c(arrayList2);
+                    arrayList2.add(v6f.G(5, nm.M(14.33f)));
+                } else {
+                    int i4 = cr2Var.l;
+                    if (i4 > 0) {
+                        int i5 = cr2Var.p;
+                        if (i4 == i5) {
+                            G = fj6.M0(2131751818, null);
+                        } else {
+                            G = fj6.G(i4, "CommunityPendingRequestsRow", new Object[0]);
+                        }
+                        if (i5 > 0) {
+                            str = Integer.toString(i5);
+                        } else {
+                            str = null;
+                        }
+                        int i6 = hq2.b;
+                        v6f M = v6f.M(hq2.class);
+                        M.d = 100;
+                        M.k = 2131231173;
+                        M.m = G;
+                        M.o = str;
+                        M.C = -66560164762966547L;
+                        M.r = true;
+                        arrayList2.add(M);
+                        arrayList2.add(v6f.G(5, nm.M(14.33f)));
+                    }
+                }
+                zia v = mk7.w1(uq2Var.a).v(uq2Var.n1);
+                ArrayList arrayList3 = (ArrayList) v.e;
+                ArrayList arrayList4 = (ArrayList) v.d;
+                ArrayList arrayList5 = (ArrayList) v.c;
+                ArrayList arrayList6 = (ArrayList) v.b;
+                if (!arrayList6.isEmpty()) {
+                    arrayList2.add(v6f.u(21, fj6.M0(2131751801, null)));
+                    int size = arrayList6.size();
+                    int i7 = 0;
+                    while (i7 < size) {
+                        Object obj3 = arrayList6.get(i7);
+                        i7++;
+                        arrayList2.add(yq2.i((rj7) obj3, uq2Var));
+                    }
                     z = true;
                 } else {
                     z = false;
                 }
-                j = j3;
-                z2 = v;
-                z3 = false;
-            }
-            z5 = false;
-            return Boolean.valueOf(z5);
-        }
-        if (z) {
-            g16 I = g16.I(tq2Var.c, null, view);
-            I.b(2131232102, ki6.M0(2131751838, null), new nn1(tq2Var, z2, z3, j, (byte) 2), true);
-            I.Z(tq2Var.t1.d.c1(view, true));
-            I.c0();
-            return Boolean.valueOf(z5);
-        }
-        z5 = false;
-        return Boolean.valueOf(z5);
-    }
-
-    @Override
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        long j;
-        tub tubVar;
-        int i;
-        byte b = this.a;
-        tq2 tq2Var = this.b;
-        d3f d3fVar = (d3f) obj;
-        View view = (View) obj2;
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        switch (b) {
-            case 0:
-                tq2Var.C0(d3fVar);
-                return;
-            case 1:
-            default:
-                int i2 = tq2.O1;
-                tq2Var.z0(d3fVar);
-                return;
-            case 2:
-                int i3 = tq2.O1;
-                tq2Var.C0(d3fVar);
-                return;
-            case 3:
-                int i4 = tq2.O1;
-                e eVar = tq2Var.s1;
-                if (!tq2Var.z0(d3fVar)) {
-                    int i5 = d3fVar.d;
-                    boolean z = false;
-                    if (i5 == 101) {
-                        tq2Var.p1 = !tq2Var.p1;
-                        gj7.w1(tq2Var.a).z5(tq2Var.n1, tq2Var.p1);
-                        if (view instanceof wfe) {
-                            ((wfe) view).getCheckBox().c(tq2Var.p1, true);
-                            return;
-                        } else {
-                            tq2Var.t1.d.j3.O(false);
-                            return;
-                        }
-                    } else if (i5 == 100) {
-                        tq2Var.m1.E(1);
-                        tq2Var.F1.e();
-                        return;
-                    } else {
-                        Object obj3 = d3fVar.H;
-                        if (obj3 instanceof tub) {
-                            tub tubVar2 = (tub) obj3;
-                            z = pe2.V(tubVar2);
-                            j = -tubVar2.id;
-                            tubVar = tubVar2;
-                        } else if (obj3 instanceof qzc) {
-                            j = ((qzc) obj3).id;
-                            tubVar = null;
-                        } else {
-                            return;
-                        }
-                        int b2 = cr2.b(tq2Var.a, j);
-                        if (b2 != 1 && b2 != 2) {
-                            if (b2 == 3) {
-                                g36 g36Var = new g36(tq2Var.getContext(), tubVar, null, tq2Var.s1, tq2Var.K0);
-                                g36Var.r1 = new u41((FrameLayout) tq2Var.b, tq2Var.K0);
-                                g36Var.show();
-                                return;
-                            } else if (b2 == 4) {
-                                u41 u41Var = new u41((FrameLayout) tq2Var.b, tq2Var.K0);
-                                if (z) {
-                                    i = 2131751853;
-                                } else {
-                                    i = 2131751850;
-                                }
-                                du2.v(null, i, u41Var, 2131624007, 36);
-                                return;
-                            } else {
-                                return;
-                            }
-                        }
-                        if (eVar instanceof yv1) {
-                            yv1 yv1Var = (yv1) eVar;
-                            tub tubVar3 = yv1Var.e;
-                            qzc i6 = yv1Var.i();
-                            if ((tubVar3 != null && tubVar3.id == (-j)) || (i6 != null && i6.id == j)) {
-                                tq2Var.dismiss();
-                                return;
-                            }
-                        }
-                        Bundle bundle = new Bundle();
-                        if (j > 0) {
-                            bundle.putLong("user_id", j);
-                        } else {
-                            bundle.putLong("chat_id", -j);
-                        }
-                        if (pe2.c0(tubVar)) {
-                            if (pe2.a(tubVar)) {
-                                yv1 yv1Var2 = new yv1(bundle);
-                                kt4.a(yv1Var2, wl7.a(j, gj7.w1(tq2Var.a).d4.getLong(ss6.n(tubVar.id, "forumlasttopic"), 1L)));
-                                eVar.presentFragment(yv1Var2);
-                            } else {
-                                eVar.presentFragment(new uue(bundle));
-                            }
-                        } else {
-                            eVar.presentFragment(new yv1(bundle));
-                        }
-                        tq2Var.dismiss();
-                        return;
+                if (!arrayList5.isEmpty()) {
+                    if (z) {
+                        arrayList2.add(v6f.G(22, nm.M(12.0f)));
                     }
+                    arrayList2.add(v6f.u(23, fj6.M0(2131751798, null)));
+                    int size2 = arrayList5.size();
+                    int i8 = 0;
+                    while (i8 < size2) {
+                        Object obj4 = arrayList5.get(i8);
+                        i8++;
+                        arrayList2.add(yq2.i((rj7) obj4, uq2Var));
+                    }
+                    z = true;
+                }
+                if (!arrayList4.isEmpty()) {
+                    if (z) {
+                        arrayList2.add(v6f.G(24, nm.M(12.0f)));
+                    }
+                    arrayList2.add(v6f.u(25, fj6.M0(2131751799, null)));
+                    int size3 = arrayList4.size();
+                    int i9 = 0;
+                    while (i9 < size3) {
+                        Object obj5 = arrayList4.get(i9);
+                        i9++;
+                        arrayList2.add(yq2.i((rj7) obj5, uq2Var));
+                    }
+                } else {
+                    z2 = z;
+                }
+                if (!arrayList3.isEmpty()) {
+                    if (z2) {
+                        arrayList2.add(v6f.G(26, nm.M(12.0f)));
+                    }
+                    arrayList2.add(v6f.u(27, fj6.M0(2131751796, null)));
+                    int size4 = arrayList3.size();
+                    while (i < size4) {
+                        Object obj6 = arrayList3.get(i);
+                        i++;
+                        arrayList2.add(yq2.i((rj7) obj6, uq2Var));
+                    }
+                    return;
                 }
                 return;
+            default:
+                ArrayList arrayList7 = (ArrayList) obj;
+                f8f f8fVar4 = (f8f) obj2;
+                int i10 = uq2.O1;
+                cr2 cr2Var2 = uq2Var.F1;
+                arrayList7.add(v6f.G(99, (int) (nm.q.y * 0.35f)));
+                arrayList7.add(v6f.G(0, nm.M(48.0f)));
+                if (qe2.w(2, uq2Var.o1)) {
+                    arrayList7.add(v6f.D(1, nm.I2(nm.S2(fj6.M0(2131751817, null), -1, 0, new lq2(uq2Var, (byte) 2), null), true)));
+                } else {
+                    arrayList7.add(v6f.D(1, fj6.M0(2131751816, null)));
+                }
+                arrayList7.add(v6f.j(2, uq2Var.E1));
+                arrayList7.add(v6f.u(3, fj6.G(cr2Var2.l, "CommunityPendingRequestsSuggestedHeader", new Object[0])));
+                cr2Var2.c(arrayList7);
+                return;
         }
-    }
-
-    @Override
-    public final g0g q1(View view, g0g g0gVar) {
-        d0g d0gVar = g0gVar.a;
-        dx5 f = d0gVar.f(527);
-        tq2 tq2Var = this.b;
-        tq2Var.M1 = f;
-        tq2Var.N1 = d0gVar.f(519);
-        tq2Var.y1.j(nm.M(56.0f) + tq2Var.M1.b, tq2Var.M1.d, false);
-        tq2Var.A1.invalidate();
-        return g0g.b;
     }
 }

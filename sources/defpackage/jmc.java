@@ -1,61 +1,46 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_stars;
-public final class jmc extends emc {
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z) & (-1572865);
-        this.flags = readInt32;
-        this.name_hidden = TLObject.hasFlag(readInt32, 1);
-        this.unsaved = TLObject.hasFlag(this.flags, 32);
-        this.refunded = TLObject.hasFlag(this.flags, 512);
-        this.can_upgrade = TLObject.hasFlag(this.flags, 1024);
-        this.pinned_to_top = TLObject.hasFlag(this.flags, 4096);
-        this.upgrade_separate = TLObject.hasFlag(this.flags, 131072);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.from_id = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+public abstract class jmc extends TLObject {
+    public boolean can_view_stats;
+    public int flags;
+    public boolean has_unread_votes;
+    public boolean min;
+    public String solution;
+    public TLRPC.MessageMedia solution_media;
+    public int total_voters;
+    public ArrayList<hmc> results = new ArrayList<>();
+    public ArrayList<ukc> recent_voters = new ArrayList<>();
+    public ArrayList<TLRPC.MessageEntity> solution_entities = new ArrayList<>();
+
+    public static jmc TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject jmcVar;
+        switch (i) {
+            case -1166298786:
+                jmcVar = new jmc();
+                break;
+            case -1159937629:
+                jmcVar = new TLRPC.TL_pollResults_layer131();
+                break;
+            case -932174686:
+                jmcVar = new TLRPC.TL_pollResults_layer111();
+                break;
+            case -591909213:
+                jmcVar = new TLRPC.TL_pollResults_layer158();
+                break;
+            case 1465219162:
+                jmcVar = new jmc();
+                break;
+            case 2061444128:
+                jmcVar = new jmc();
+                break;
+            default:
+                jmcVar = null;
+                break;
         }
-        this.date = inputSerializedData.readInt32(z);
-        this.gift = TL_stars.StarGift.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.message = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.msg_id = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 2048)) {
-            this.saved_id = inputSerializedData.readInt64(z);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.convert_stars = inputSerializedData.readInt64(z);
-        }
-        if (TLObject.hasFlag(this.flags, 64)) {
-            this.upgrade_stars = inputSerializedData.readInt64(z);
-        }
-        if (TLObject.hasFlag(this.flags, 128)) {
-            this.can_export_at = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 256)) {
-            this.transfer_stars = inputSerializedData.readInt64(z);
-        }
-        if (TLObject.hasFlag(this.flags, 8192)) {
-            this.can_transfer_at = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 16384)) {
-            this.can_resell_at = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 32768)) {
-            this.collection_id = Vector.deserializeInt(inputSerializedData, z);
-        }
-        if (TLObject.hasFlag(this.flags, 65536)) {
-            this.prepaid_upgrade_hash = inputSerializedData.readString(z);
-        }
-        if (TLObject.hasFlag(this.flags, 262144)) {
-            this.drop_original_details_stars = inputSerializedData.readInt64(z);
-        }
+        return (jmc) TLObject.TLdeserialize("PollResults", jmcVar, inputSerializedData, i, z);
     }
 }

@@ -3,27 +3,28 @@ package defpackage;
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
 public final class psd extends TLMethod {
-    public v2c chatlist;
-    public ArrayList<p5c> peers;
+    public sbc bot;
+    public ArrayList<String> order;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override
     public final String getName() {
-        return "chatlists.leaveChatlist";
+        return "bots.reorderUsernames";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1962598714);
-        this.chatlist.serializeToStream(outputSerializedData);
-        Vector.serialize(outputSerializedData, this.peers);
+        outputSerializedData.writeInt32(-1760972350);
+        this.bot.serializeToStream(outputSerializedData);
+        Vector.serializeString(outputSerializedData, this.order);
     }
 }

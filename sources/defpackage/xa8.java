@@ -1,410 +1,779 @@
 package defpackage;
 
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.graphics.SurfaceTexture;
+import android.graphics.drawable.Drawable;
 import android.text.Editable;
 import android.text.TextUtils;
-import android.text.TextWatcher;
+import android.util.Log;
+import android.view.View;
+import android.view.ViewGroup;
+import androidx.recyclerview.widget.RecyclerView;
+import j$.util.DesugarCollections;
+import java.io.File;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.MediaController;
 import org.telegram.messenger.Utilities;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.m;
-public final class xa8 implements TextWatcher {
-    public boolean a;
-    public String b;
-    public boolean c;
-    public int d;
-    public int e;
-    public boolean f;
-    public final char[] h = {',', '.', 1643, 12289, 11841, 65040, 65041, 65104, 65105, 65292, 65380, 699};
-    public final m n;
+public final class xa8 implements q22, fd8, doa, o7, jj8, eef, s31, t18, wff, ohf, r8a, ok, bp9, vp9, j1a, fr4, sff, p5a, epa, v8a, fu5 {
+    public final byte a;
+    public Object b;
 
-    public xa8(m mVar) {
-        this.n = mVar;
-    }
-
-    public final int a(String str) {
-        int i = 0;
-        while (true) {
-            char[] cArr = this.h;
-            if (i < cArr.length) {
-                int indexOf = str.indexOf(cArr[i]);
-                if (indexOf >= 0) {
-                    return indexOf;
-                }
-                i++;
-            } else {
-                return -1;
-            }
-        }
-    }
-
-    @Override
-    public final void afterTextChanged(Editable editable) {
-        long j;
-        boolean z;
-        String str;
-        String str2;
-        String substring;
-        m mVar = this.n;
-        if (mVar.q0) {
-            return;
-        }
-        Long l = mVar.L0;
-        if (l != null) {
-            j = l.longValue();
-        } else {
-            j = 0;
-        }
-        String str3 = this.b;
-        if (str3 == null) {
-            str3 = ki6.n(editable.toString());
-        }
-        int a = a(str3);
-        if (a >= 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        String str4 = mVar.G0.invoice.currency;
-        str4.getClass();
-        int i = 10;
-        char c = 65535;
-        switch (str4.hashCode()) {
-            case 65726:
-                if (str4.equals("BHD")) {
-                    c = 0;
-                    break;
-                }
-                break;
-            case 65759:
-                if (str4.equals("BIF")) {
-                    c = 1;
-                    break;
-                }
-                break;
-            case 66267:
-                if (str4.equals("BYR")) {
-                    c = 2;
-                    break;
-                }
-                break;
-            case 66813:
-                if (str4.equals("CLF")) {
-                    c = 3;
-                    break;
-                }
-                break;
-            case 66823:
-                if (str4.equals("CLP")) {
-                    c = 4;
-                    break;
-                }
-                break;
-            case 67122:
-                if (str4.equals("CVE")) {
-                    c = 5;
-                    break;
-                }
-                break;
-            case 67712:
-                if (str4.equals("DJF")) {
-                    c = 6;
-                    break;
-                }
-                break;
-            case 70719:
-                if (str4.equals("GNF")) {
-                    c = 7;
-                    break;
-                }
-                break;
-            case 72732:
-                if (str4.equals("IQD")) {
-                    c = '\b';
-                    break;
-                }
-                break;
-            case 72801:
-                if (str4.equals("ISK")) {
-                    c = '\t';
-                    break;
-                }
-                break;
-            case 73631:
-                if (str4.equals("JOD")) {
-                    c = '\n';
-                    break;
-                }
-                break;
-            case 73683:
-                if (str4.equals("JPY")) {
-                    c = 11;
-                    break;
-                }
-                break;
-            case 74532:
-                if (str4.equals("KMF")) {
-                    c = '\f';
-                    break;
-                }
-                break;
-            case 74704:
-                if (str4.equals("KRW")) {
-                    c = '\r';
-                    break;
-                }
-                break;
-            case 74840:
-                if (str4.equals("KWD")) {
-                    c = 14;
-                    break;
-                }
-                break;
-            case 75863:
-                if (str4.equals("LYD")) {
-                    c = 15;
-                    break;
-                }
-                break;
-            case 76263:
-                if (str4.equals("MGA")) {
-                    c = 16;
-                    break;
-                }
-                break;
-            case 76618:
-                if (str4.equals("MRO")) {
-                    c = 17;
-                    break;
-                }
-                break;
-            case 78388:
-                if (str4.equals("OMR")) {
-                    c = 18;
-                    break;
-                }
-                break;
-            case 79710:
-                if (str4.equals("PYG")) {
-                    c = 19;
-                    break;
-                }
-                break;
-            case 81569:
-                if (str4.equals("RWF")) {
-                    c = 20;
-                    break;
-                }
-                break;
-            case 83210:
-                if (str4.equals("TND")) {
-                    c = 21;
-                    break;
-                }
-                break;
-            case 83974:
-                if (str4.equals("UGX")) {
-                    c = 22;
-                    break;
-                }
-                break;
-            case 84517:
-                if (str4.equals("UYI")) {
-                    c = 23;
-                    break;
-                }
-                break;
-            case 85132:
-                if (str4.equals("VND")) {
-                    c = 24;
-                    break;
-                }
-                break;
-            case 85367:
-                if (str4.equals("VUV")) {
-                    c = 25;
-                    break;
-                }
-                break;
-            case 86653:
-                if (str4.equals("XAF")) {
-                    c = 26;
-                    break;
-                }
-                break;
-            case 87087:
-                if (str4.equals("XOF")) {
-                    c = 27;
-                    break;
-                }
-                break;
-            case 87118:
-                if (str4.equals("XPF")) {
-                    c = 28;
-                    break;
-                }
-                break;
-        }
-        switch (c) {
-            case 0:
-            case '\b':
-            case '\n':
-            case 14:
-            case 15:
-            case 18:
-            case 21:
-                i = 1000;
-                break;
-            case 1:
-            case 2:
-            case 4:
-            case 5:
-            case 6:
-            case 7:
-            case '\t':
-            case 11:
-            case '\f':
-            case '\r':
-            case 16:
-            case 19:
-            case 20:
-            case 22:
-            case 23:
-            case 24:
-            case 25:
-            case 26:
-            case 27:
-            case 28:
-                i = 1;
-                break;
-            case 3:
-                i = 10000;
-                break;
-            case 17:
-                break;
-            default:
-                i = 100;
-                break;
-        }
-        String str5 = "";
-        if (a >= 0) {
-            str = str3.substring(0, a);
-            str2 = str3.substring(a + 1);
-        } else {
-            str = str3;
-            str2 = "";
-        }
-        long longValue = Utilities.B(sf8.i(str, false)).longValue() * i;
-        long longValue2 = Utilities.B(sf8.i(str2, false)).longValue();
-        String valueOf = String.valueOf(longValue2);
-        String valueOf2 = String.valueOf(i - 1);
-        if (a > 0 && valueOf.length() > valueOf2.length()) {
-            if (this.e - a < valueOf.length()) {
-                substring = valueOf.substring(0, valueOf2.length());
-            } else {
-                substring = valueOf.substring(valueOf.length() - valueOf2.length());
-            }
-            longValue2 = Utilities.B(substring).longValue();
-        }
-        Long valueOf3 = Long.valueOf(longValue + longValue2);
-        mVar.L0 = valueOf3;
-        if (mVar.G0.invoice.max_tip_amount != 0) {
-            long longValue3 = valueOf3.longValue();
-            long j2 = mVar.G0.invoice.max_tip_amount;
-            if (longValue3 > j2) {
-                mVar.L0 = Long.valueOf(j2);
-            }
-        }
-        int selectionStart = mVar.f[0].getSelectionStart();
-        mVar.q0 = true;
-        int i2 = (mVar.L0.longValue() > 0L ? 1 : (mVar.L0.longValue() == 0L ? 0 : -1));
-        EditTextBoldCursor[] editTextBoldCursorArr = mVar.f;
-        if (i2 == 0) {
-            editTextBoldCursorArr[0].setText("");
-        } else {
-            EditTextBoldCursor editTextBoldCursor = editTextBoldCursorArr[0];
-            str5 = ki6.D0().q(mVar.L0.longValue(), false, z, true, mVar.G0.invoice.currency);
-            editTextBoldCursor.setText(str5);
-        }
-        if (j < mVar.L0.longValue() && j != 0 && this.a && selectionStart >= 0) {
-            EditTextBoldCursor editTextBoldCursor2 = mVar.f[0];
-            editTextBoldCursor2.setSelection(Math.min(selectionStart, editTextBoldCursor2.length()));
-        } else if (this.c && this.d != mVar.f[0].length()) {
-            EditTextBoldCursor editTextBoldCursor3 = mVar.f[0];
-            editTextBoldCursor3.setSelection(Math.max(0, Math.min(selectionStart, editTextBoldCursor3.length())));
-        } else if (!this.f && z && a >= 0) {
-            int a2 = a(str5);
-            EditTextBoldCursor[] editTextBoldCursorArr2 = mVar.f;
-            if (a2 > 0) {
-                editTextBoldCursorArr2[0].setSelection(a2 + 1);
-            } else {
-                EditTextBoldCursor editTextBoldCursor4 = editTextBoldCursorArr2[0];
-                editTextBoldCursor4.setSelection(editTextBoldCursor4.length());
-            }
-        } else {
-            EditTextBoldCursor editTextBoldCursor5 = mVar.f[0];
-            editTextBoldCursor5.setSelection(editTextBoldCursor5.length());
-        }
-        this.f = z;
-        mVar.Z0();
-        this.b = null;
-        mVar.q0 = false;
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        int length;
-        boolean z;
-        String str;
-        if (!this.n.q0) {
-            this.a = !TextUtils.isEmpty(charSequence);
-            this.b = null;
-            if (charSequence == null) {
-                length = 0;
-            } else {
-                length = charSequence.length();
-            }
-            this.d = length;
-            this.e = i;
-            if (i2 == 1 && i3 == 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            this.c = z;
-            if (z) {
-                String n = ki6.n(charSequence);
-                char charAt = n.charAt(i);
-                int a = a(n);
-                if (a >= 0) {
-                    str = n.substring(a + 1);
-                } else {
-                    str = "";
-                }
-                long longValue = Utilities.B(sf8.i(str, false)).longValue();
-                if ((charAt >= '0' && charAt <= '9') || (str.length() != 0 && longValue == 0)) {
-                    if (a > 0 && i > a && longValue == 0) {
-                        this.b = n.substring(0, a - 1);
-                        return;
+    public xa8(Context context) {
+        boolean isEmpty;
+        this.a = (byte) 29;
+        SharedPreferences sharedPreferences = context.getSharedPreferences("com.google.android.gms.appid", 0);
+        this.b = sharedPreferences;
+        File file = new File(context.getNoBackupFilesDir(), "com.google.android.gms.appid-no-backup");
+        if (!file.exists()) {
+            try {
+                if (file.createNewFile()) {
+                    synchronized (this) {
+                        isEmpty = sharedPreferences.getAll().isEmpty();
                     }
+                    if (!isEmpty) {
+                        Log.i("FirebaseMessaging", "App restored, clearing state");
+                        z();
+                    }
+                }
+            } catch (IOException e) {
+                if (Log.isLoggable("FirebaseMessaging", 3)) {
+                    Log.d("FirebaseMessaging", "Error creating file in no backup dir: " + e.getMessage());
+                }
+            }
+        }
+    }
+
+    @Override
+    public final void A(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        ic9 x;
+        boolean[] zArr = (boolean[]) this.b;
+        if (z && (x = imageReceiver.x()) != null && !zArr[0]) {
+            x.J(0, false, false);
+            nm.h3(new i15(x, (byte) 0));
+            zArr[0] = true;
+        }
+    }
+
+    @Override
+    public final void A0(CharSequence charSequence) {
+        us9 us9Var = ((ws9) this.b).K;
+        if (us9Var != null) {
+            bs9 bs9Var = (bs9) us9Var;
+            if (charSequence != null && charSequence.length() > 0) {
+                bs9Var.a.D4(charSequence.toString());
+            }
+        }
+    }
+
+    public final void B(int i) {
+        RecyclerView recyclerView = (RecyclerView) this.b;
+        View childAt = recyclerView.getChildAt(i);
+        if (childAt != null) {
+            recyclerView.u(childAt);
+            childAt.clearAnimation();
+        }
+        recyclerView.removeViewAt(i);
+    }
+
+    @Override
+    public final void B0() {
+        nm.x1(((mb8) this.b).fragmentView.findFocus());
+    }
+
+    @Override
+    public final void C(int i, int i2, boolean z) {
+        qq9 qq9Var = (qq9) this.b;
+        qq9Var.E0(i, i2, z);
+        be7 be7Var = qq9Var.S0;
+        if (be7Var != null) {
+            be7Var.g();
+            qq9Var.S0 = null;
+        }
+    }
+
+    @Override
+    public final void C1(wp9 wp9Var) {
+        nm0 nm0Var;
+        gv9 gv9Var = (gv9) this.b;
+        ev9 ev9Var = gv9Var.s;
+        if (ev9Var != null && (nm0Var = gv9Var.a) != null) {
+            fs9 fs9Var = ((mr9) ev9Var).a;
+            ArrayList arrayList = fs9Var.w3;
+            long j = nm0Var.t;
+            if (j != 0) {
+                int i = -1;
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    if (((nm0) arrayList.get(i2)).k.contains(Long.valueOf(j))) {
+                        i = i2;
+                    }
+                }
+                if (i >= 0) {
+                    uq9 uq9Var = fs9Var.U3;
+                    if (uq9Var != null) {
+                        uq9Var.d();
+                    }
+                    nm0 nm0Var2 = new nm0(new TL_iv.pageBlockParagraph(), 0, 0);
+                    ArrayList arrayList2 = nm0Var.k;
+                    ArrayList arrayList3 = nm0Var2.k;
+                    arrayList3.addAll(arrayList2);
+                    if (!arrayList3.isEmpty()) {
+                        sh4.v(1, arrayList3);
+                    }
+                    arrayList.add(i + 1, nm0Var2);
+                    fs9Var.C4();
+                    fs9Var.j3.O(false);
+                    uq9 uq9Var2 = fs9Var.U3;
+                    if (uq9Var2 != null) {
+                        uq9Var2.h();
+                    }
+                    fs9Var.post(new br9(fs9Var, nm0Var2, (byte) 26));
+                }
+            }
+        }
+    }
+
+    @Override
+    public final void D(wp9 wp9Var, int i, int i2) {
+        ev9 ev9Var;
+        yje textSelectionHelper;
+        gv9 gv9Var = (gv9) this.b;
+        if (!gv9Var.x && i != i2 && (ev9Var = gv9Var.s) != null && (textSelectionHelper = ((mr9) ev9Var).a.getTextSelectionHelper()) != null) {
+            wp9Var.post(new z01(this, wp9Var, i2, textSelectionHelper, i, (byte) 4));
+        }
+    }
+
+    @Override
+    public final int E() {
+        return ((nh9) this.b).F();
+    }
+
+    @Override
+    public final xje E0() {
+        return (ws9) this.b;
+    }
+
+    @Override
+    public final boolean F1(boolean z) {
+        return false;
+    }
+
+    @Override
+    public final void I(t31 t31Var, d31 d31Var, e31 e31Var, px pxVar) {
+        ((zn8) this.b).g(false, d31Var, e31Var, pxVar);
+    }
+
+    @Override
+    public final int L() {
+        nh9 nh9Var = (nh9) this.b;
+        return nh9Var.n - nh9Var.B();
+    }
+
+    @Override
+    public final nm0 L0() {
+        return ((ws9) this.b).a;
+    }
+
+    @Override
+    public final boolean L1() {
+        return false;
+    }
+
+    @Override
+    public final boolean M(wp9 wp9Var) {
+        return false;
+    }
+
+    @Override
+    public final void M0(boolean z, float[] fArr) {
+        ((i8a) this.b).a0.d(z, fArr);
+    }
+
+    @Override
+    public final void N(eae eaeVar) {
+        m mVar = (m) this.b;
+        mVar.M0 = eaeVar;
+        mVar.P0(eaeVar.info);
+    }
+
+    @Override
+    public final void O() {
+        int i;
+        int i2;
+        kj8 kj8Var = (kj8) this.b;
+        a8 a8Var = kj8Var.U;
+        if (kj8Var.c0) {
+            i = 2131744869;
+        } else {
+            i = 2131744868;
+        }
+        a8Var.setText(fj6.M0(i, null));
+        a8 a8Var2 = kj8Var.U;
+        if (kj8Var.c0) {
+            i2 = 2131232234;
+        } else {
+            i2 = 2131232223;
+        }
+        a8Var2.setIcon(i2);
+    }
+
+    @Override
+    public final View R(int i) {
+        return ((nh9) this.b).q(i);
+    }
+
+    @Override
+    public final boolean T() {
+        if (((i8a) this.b).a0.i != null) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void U1() {
+        us9 us9Var = ((ws9) this.b).K;
+        if (us9Var != null) {
+            ((bs9) us9Var).a.f4();
+        }
+    }
+
+    @Override
+    public final sp6 X0() {
+        return null;
+    }
+
+    @Override
+    public final boolean Z() {
+        return false;
+    }
+
+    @Override
+    public final boolean Z0() {
+        us9 us9Var = ((ws9) this.b).K;
+        if (us9Var != null && ((bs9) us9Var).a.e5()) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void a(wp9 wp9Var) {
+        switch (this.a) {
+            case 16:
+                us9 us9Var = ((ws9) this.b).K;
+                if (us9Var != null) {
+                    fs9 fs9Var = ((bs9) us9Var).a;
+                    fs9Var.r4(wp9Var);
+                    fs9Var.s3.L(wp9Var, true);
                     return;
                 }
-                while (true) {
-                    int i4 = i - 1;
-                    if (i4 >= 0) {
-                        char charAt2 = n.charAt(i4);
-                        if (charAt2 >= '0' && charAt2 <= '9') {
-                            this.b = n.substring(0, i4).concat(n.substring(i));
-                            return;
-                        }
-                        i = i4;
-                    } else {
-                        return;
+                return;
+            default:
+                ev9 ev9Var = ((gv9) this.b).s;
+                if (ev9Var != null) {
+                    fs9 fs9Var2 = ((mr9) ev9Var).a;
+                    fs9Var2.r4(wp9Var);
+                    fs9Var2.s3.L(wp9Var, true);
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final int a0(View view) {
+        return nh9.v(view) + ((ViewGroup.MarginLayoutParams) ((oh9) view.getLayoutParams())).bottomMargin;
+    }
+
+    @Override
+    public final void b() {
+        sj8 sj8Var = (sj8) this.b;
+        sj8Var.a.k0();
+        sj8Var.b.k0();
+    }
+
+    @Override
+    public final boolean c() {
+        return !((nsa) this.b).r1;
+    }
+
+    @Override
+    public final void d(t31 t31Var, d31 d31Var, nt0 nt0Var, i62 i62Var) {
+        ((zn8) this.b).g(true, d31Var, nt0Var, i62Var);
+    }
+
+    @Override
+    public final void e(String str, boolean z) {
+        nsa nsaVar = (nsa) this.b;
+        e eVar = nsaVar.k1;
+        if (z) {
+            dz0 j = nu8.j(eVar.getParentActivity(), false, 1, null);
+            j.R = str;
+            j.S = false;
+            CharSequence[] charSequenceArr = {fj6.M0(2131747349, "Open"), fj6.M0(2131751690, "Copy")};
+            zi ziVar = new zi(this, str, (byte) 13);
+            j.O = charSequenceArr;
+            j.N = ziVar;
+            eVar.showDialog(j);
+            return;
+        }
+        nsaVar.f1(str);
+    }
+
+    @Override
+    public final java.lang.Object f(defpackage.gr4 r5, defpackage.wy2 r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xa8.f(gr4, wy2):java.lang.Object");
+    }
+
+    @Override
+    public final int f0() {
+        ywa ywaVar = ((zwa) this.b).r;
+        if (ywaVar == null) {
+            return 0;
+        }
+        int[] iArr = ywaVar.c;
+        if (iArr != null) {
+            return (iArr.length - 1) * ywaVar.d;
+        }
+        return ywaVar.a() - ywaVar.b();
+    }
+
+    @Override
+    public final void g(float f) {
+        so9 so9Var = (so9) this.b;
+        dc7 dc7Var = so9Var.T;
+        if (dc7Var == null) {
+            return;
+        }
+        dc7Var.b0 = f;
+        MediaController.x().f0(so9Var.T, f);
+    }
+
+    @Override
+    public final CharSequence getContentDescription() {
+        obf obfVar;
+        zwa zwaVar = (zwa) this.b;
+        try {
+            StringBuilder sb = new StringBuilder();
+            if (!TextUtils.isEmpty(zwaVar.s)) {
+                sb.append(zwaVar.s);
+            }
+            ywa ywaVar = zwaVar.r;
+            if (ywaVar != null && (obfVar = ywaVar.e) != null) {
+                CharSequence charSequence = (CharSequence) obfVar.h(0, Integer.valueOf(zwaVar.f));
+                if (!TextUtils.isEmpty(charSequence)) {
+                    if (sb.length() > 0) {
+                        sb.append(", ");
                     }
+                    sb.append(charSequence);
+                }
+                CharSequence charSequence2 = (CharSequence) zwaVar.r.e.h(-1, Integer.valueOf(zwaVar.r.b()));
+                CharSequence charSequence3 = (CharSequence) zwaVar.r.e.h(1, Integer.valueOf(zwaVar.r.a()));
+                if (!TextUtils.isEmpty(charSequence2) && !TextUtils.isEmpty(charSequence3)) {
+                    if (sb.length() > 0) {
+                        sb.append(", ");
+                    }
+                    sb.append(charSequence2);
+                    sb.append(" – ");
+                    sb.append(charSequence3);
+                }
+            }
+            if (sb.length() > 0) {
+                return sb.toString();
+            }
+            return null;
+        } catch (Throwable th) {
+            ug4.g(th, true);
+            return zwaVar.s;
+        }
+    }
+
+    @Override
+    public final boolean h() {
+        return false;
+    }
+
+    @Override
+    public final void h1(int i, int i2) {
+        uq9 uq9Var;
+        us9 us9Var = ((ws9) this.b).K;
+        if (us9Var != null && (uq9Var = ((bs9) us9Var).a.U3) != null) {
+            uq9Var.f(i, i2);
+        }
+    }
+
+    @Override
+    public final void i(float f) {
+        dc7 dc7Var = ((so9) this.b).T;
+        if (dc7Var == null) {
+            return;
+        }
+        dc7Var.b0 = f;
+    }
+
+    @Override
+    public final void i1(Editable editable) {
+        ((gv9) this.b).g();
+    }
+
+    @Override
+    public final void invalidate() {
+        ((PhotoViewer) this.b).i0.invalidate();
+    }
+
+    @Override
+    public final int j(View view) {
+        return nh9.y(view) - ((ViewGroup.MarginLayoutParams) ((oh9) view.getLayoutParams())).topMargin;
+    }
+
+    @Override
+    public final void k(o1 o1Var) {
+        o1Var.run();
+    }
+
+    @Override
+    public final void l1() {
+        us9 us9Var = ((ws9) this.b).K;
+        if (us9Var != null) {
+            fs9 fs9Var = ((bs9) us9Var).a;
+            uq9 uq9Var = fs9Var.U3;
+            if (uq9Var != null) {
+                uq9Var.g();
+            }
+            fs9Var.s3.onContentChanged();
+        }
+    }
+
+    @Override
+    public final boolean m0() {
+        ((tg8) this.b).C0();
+        return true;
+    }
+
+    @Override
+    public final void n(d5d d5dVar, dc7 dc7Var) {
+        nsa nsaVar = (nsa) this.b;
+        hz3.E0(nsaVar.k1, dc7Var, nsaVar.g1, d5dVar.site_name, d5dVar.description, d5dVar.url, d5dVar.embed_url, d5dVar.embed_width, d5dVar.embed_height, -1, false);
+    }
+
+    @Override
+    public final void n0(String str) {
+        ((sj8) this.b).u0(str);
+    }
+
+    @Override
+    public final void o(boolean z, float f) {
+        int[] iArr;
+        int round;
+        zwa zwaVar = (zwa) this.b;
+        ywa ywaVar = zwaVar.r;
+        if (ywaVar != null && zwaVar.n != null) {
+            if (ywaVar.c != null) {
+                double length = f * (iArr.length - 1);
+                int j = Utilities.j((int) Math.floor(length), zwaVar.r.c.length - 1, 0);
+                int j2 = Utilities.j((int) Math.ceil(length), zwaVar.r.c.length - 1, 0);
+                int[] iArr2 = zwaVar.r.c;
+                round = Math.round(nm.Y1(Math.round(((float) (length - Math.floor(length))) * zwaVar.r.d) / zwaVar.r.d, iArr2[j], iArr2[j2]));
+            } else {
+                round = Math.round(((zwaVar.r.a() - zwaVar.r.b()) * f) + ywaVar.b());
+            }
+            int i = zwaVar.h;
+            if (i != Integer.MIN_VALUE) {
+                round = Math.max(round, i);
+            }
+            int i2 = zwaVar.f;
+            if (i2 != round) {
+                if (zwaVar.c(i2) != zwaVar.c(round)) {
+                    nm.c4(zwaVar.e);
+                }
+                zwaVar.f = round;
+                zwaVar.e(round, true);
+                ubf ubfVar = zwaVar.n;
+                if (ubfVar != null) {
+                    ubfVar.a(Integer.valueOf(zwaVar.f));
                 }
             }
         }
     }
 
     @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final void onRejoinRequested() {
+        nm.h3(new um9(this, (byte) 17));
+    }
+
+    @Override
+    public final void onStateChanged(boolean z, int i) {
+        tw8 tw8Var = (tw8) this.b;
+        yff yffVar = tw8Var.y;
+        if (yffVar == null) {
+            return;
+        }
+        boolean c0 = yffVar.c0();
+        sw8 sw8Var = tw8Var.Q;
+        if (c0) {
+            nm.h3(sw8Var);
+        } else {
+            nm.r(sw8Var);
+        }
+    }
+
+    @Override
+    public final void onStreamChannels(ArrayList arrayList) {
+        nm.h3(new po9(this, arrayList, (byte) 19));
+    }
+
+    @Override
+    public final boolean onSurfaceDestroyed(SurfaceTexture surfaceTexture) {
+        return false;
+    }
+
+    @Override
+    public final void onVideoSizeChanged(int i, int i2, int i3, float f) {
+        uz9 uz9Var = ((tw8) this.b).x;
+        if (uz9Var != null) {
+            float f2 = i / i2;
+            if (Math.abs(uz9Var.D0 - f2) >= 1.0E-4f) {
+                uz9Var.D0 = f2;
+                uz9Var.requestLayout();
+            }
+        }
+    }
+
+    @Override
+    public final boolean p0(wp9 wp9Var) {
+        return false;
+    }
+
+    @Override
+    public final void q(int i) {
+        koa koaVar = (koa) this.b;
+        noa noaVar = koaVar.O;
+        koaVar.s = i;
+        if (koaVar.w != i) {
+            koaVar.d.clear();
+        }
+        int i2 = koaVar.N;
+        if (koaVar.b() == 0 && !koaVar.e.e() && !koaVar.M) {
+            noaVar.K1.e(false, true);
+        } else {
+            noaVar.r2.b(i2);
+        }
+        koaVar.f();
+        int i3 = noa.S2;
+        noaVar.z0(true);
+    }
+
+    @Override
+    public final boolean q1(int i) {
+        if (i == ((koa) this.b).r) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void r(gj9 gj9Var) {
+        for (int i = 0; i < gj9Var.d; i++) {
+            ((HashSet) this.b).add(new hja(((Integer) gj9Var.get(i)).intValue()));
+        }
+    }
+
+    @Override
+    public final void r1(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
+        w22 w22Var;
+        mb8 mb8Var = (mb8) this.b;
+        if (mb8Var.getParentActivity() != null && (w22Var = mb8Var.V0) != null) {
+            if (i != 8) {
+                if (i == 7) {
+                    w22Var.W(true);
+                } else {
+                    w22Var.Y(i);
+                    mb8Var.Q1(i);
+                    return;
+                }
+            }
+            HashMap<Object, Object> selectedPhotos = mb8Var.V0.s1.getSelectedPhotos();
+            ArrayList<Object> selectedPhotosOrder = mb8Var.V0.s1.getSelectedPhotosOrder();
+            if (!selectedPhotos.isEmpty()) {
+                ArrayList arrayList = new ArrayList();
+                for (int i4 = 0; i4 < selectedPhotosOrder.size(); i4++) {
+                    bw6 bw6Var = (bw6) selectedPhotos.get(selectedPhotosOrder.get(i4));
+                    ?? obj = new Object();
+                    String str = bw6Var.h;
+                    if (str != null) {
+                        obj.c = str;
+                    } else {
+                        obj.c = bw6Var.I;
+                    }
+                    arrayList.add(obj);
+                    bw6Var.e();
+                }
+                mb8Var.R1(arrayList);
+            }
+        }
+    }
+
+    @Override
+    public final void s() {
+        ws9 ws9Var = (ws9) this.b;
+        us9 us9Var = ws9Var.K;
+        if (us9Var != null) {
+            ((bs9) us9Var).a.c4(ws9Var.a);
+        }
+    }
+
+    @Override
+    public final sp6 t0() {
+        return null;
+    }
+
+    public final defpackage.cc7 u(defpackage.c57 r44) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xa8.u(c57):cc7");
+    }
+
+    @Override
+    public final boolean v(String str, String str2, boolean z, e8c e8cVar, tkc tkcVar) {
+        return false;
+    }
+
+    @Override
+    public final b4g w1(View view, b4g b4gVar) {
+        ns8 ns8Var = (ns8) this.b;
+        ex5 g = b4gVar.a.g(519);
+        ns8Var.r = g;
+        ns8Var.d.setPadding(g.a, g.b, g.c, g.d);
+        ns8Var.c.requestLayout();
+        return b4g.b;
+    }
+
+    public final synchronized void z() {
+        ((SharedPreferences) this.b).edit().clear().commit();
+    }
+
+    @Override
+    public final yje z0() {
+        us9 us9Var = ((ws9) this.b).K;
+        if (us9Var != null) {
+            return ((bs9) us9Var).a.getTextSelectionHelper();
+        }
+        return null;
+    }
+
+    @Override
+    public final void onRenderedFirstFrame() {
+    }
+
+    @Override
+    public final void G() {
+    }
+
+    @Override
+    public final void m() {
+    }
+
+    @Override
+    public final void o0() {
+    }
+
+    @Override
+    public final void q0() {
+    }
+
+    @Override
+    public final void t() {
+    }
+
+    @Override
+    public final void y() {
+    }
+
+    @Override
+    public final void H1(ArrayList arrayList) {
+    }
+
+    @Override
+    public final void I0(CharSequence charSequence) {
+    }
+
+    @Override
+    public final void K0(Object obj) {
+    }
+
+    @Override
+    public final void V(k2d k2dVar) {
+    }
+
+    @Override
+    public final void onRenderedFirstFrame(al alVar) {
+    }
+
+    @Override
+    public final void onSeekFinished(al alVar) {
+    }
+
+    @Override
+    public final void onSeekStarted(al alVar) {
+    }
+
+    @Override
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+    }
+
+    @Override
+    public final void p(ImageReceiver imageReceiver) {
+    }
+
+    @Override
+    public final void w(j6d j6dVar) {
+    }
+
+    @Override
+    public final void J(int i, Drawable drawable) {
+    }
+
+    @Override
+    public final void onError(yff yffVar, Exception exc) {
+    }
+
+    @Override
+    public final void x(int i, int i2) {
+    }
+
+    public xa8(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    public xa8(byte b) {
+        this.a = b;
+        switch (b) {
+            case 22:
+                this.b = new HashSet();
+                return;
+            default:
+                this.b = new oag((byte) 25);
+                return;
+        }
+    }
+
+    public xa8(byte b, boolean z) {
+        this.a = b;
+    }
+
+    public xa8(ArrayList arrayList) {
+        this.a = (byte) 27;
+        this.b = DesugarCollections.unmodifiableList(arrayList);
+    }
+
+    @Override
+    public final void N0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
     }
 }

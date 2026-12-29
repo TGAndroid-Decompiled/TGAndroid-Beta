@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.ArrayList;
-public abstract class ma extends jf9 {
+public abstract class ma extends bh9 {
     public final ka c = new ka();
 
     public final void E(ArrayList arrayList, ArrayList arrayList2) {
@@ -11,6 +11,6 @@ public abstract class ma extends jf9 {
         ka kaVar = this.c;
         kaVar.b = arrayList;
         kaVar.c = arrayList2;
-        s2f.b(kaVar, true).c(this);
+        p88.a(kaVar, true).c(this);
     }
 }

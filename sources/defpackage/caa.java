@@ -1,82 +1,51 @@
 package defpackage;
 
-import android.text.TextUtils;
 import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
-public final class caa implements uv7 {
-    public final int a;
-    public final tub b;
-    public nub c;
-    public boolean f;
-    public boolean h;
-    public boolean r;
-    public boolean s;
-    public final ArrayList d = new ArrayList();
-    public final ArrayList e = new ArrayList();
-    public int n = -1;
+public final class caa extends kq {
+    public final byte c;
+    public final qba d;
 
-    public caa(int i, long j, nub nubVar) {
-        this.a = i;
-        this.b = gj7.w1(i).O0(Long.valueOf(j));
-        vub P0 = gj7.w1(i).P0(j);
-        this.c = nubVar;
-        if (P0 == null) {
-            if (!this.s) {
-                this.s = true;
-                yv7.f(i).b(this, yv7.V);
-            }
-            gj7.w1(i).j3(0, j, false);
-        }
-    }
-
-    public final void a() {
-        if (!this.s) {
-            return;
-        }
-        this.s = false;
-        int i = this.a;
-        yv7.f(i).n(this, yv7.V);
-        if (this.n >= 0) {
-            ConnectionsManager.getInstance(i).cancelRequest(this.n, true);
-            this.n = -1;
-        }
-        this.f = false;
-    }
-
-    public final void b() {
-        int size;
-        if (!this.f && !this.h) {
-            nub nubVar = this.c;
-            if (!(nubVar instanceof sub) || !TextUtils.isEmpty(nubVar.q)) {
-                this.f = true;
-                tub tubVar = this.b;
-                if (pe2.T(tubVar)) {
-                    ?? tLMethod = new TLMethod();
-                    tLMethod.channel = gj7.k1(tubVar);
-                    tLMethod.filter = this.c;
-                    tLMethod.limit = 30;
-                    if (this.r) {
-                        size = 0;
-                    } else {
-                        size = this.d.size();
-                    }
-                    tLMethod.offset = size;
-                    ConnectionsManager.getInstance(this.a).sendRequestTyped(tLMethod, new lc((byte) 0), new xq8(this, (byte) 19));
-                }
-            }
-        }
+    public caa(qba qbaVar, byte b) {
+        this.c = b;
+        this.d = qbaVar;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == yv7.V) {
-            long j = ((vub) objArr[0]).id;
-            tub tubVar = this.b;
-            if (j == tubVar.id && !pe2.T(tubVar) && this.f) {
-                this.f = false;
-                b();
-            }
+    public final int i(int i) {
+        int i2;
+        byte b = this.c;
+        qba qbaVar = this.d;
+        switch (b) {
+            case 0:
+                if (qbaVar.A0.indexOfKey(i) < 0 && qbaVar.D0.indexOfKey(i) < 0 && i != qbaVar.f && i != qbaVar.H && i != qbaVar.n && i != qbaVar.h && i != qbaVar.w && i != qbaVar.a && i != qbaVar.y) {
+                    if ((i >= qbaVar.I && i < qbaVar.J) || qbaVar.U) {
+                        return 8;
+                    }
+                    return 5;
+                }
+                return qbaVar.v0.J;
+            default:
+                bba bbaVar = qbaVar.u0;
+                int d = bbaVar.d(i);
+                if (d == 6) {
+                    return qbaVar.v0.J;
+                }
+                if (d == 5) {
+                    return 8;
+                }
+                qba qbaVar2 = bbaVar.s;
+                if (qbaVar2.d0 == 14) {
+                    ArrayList arrayList = qbaVar2.G1;
+                    if (arrayList != null && i >= (i2 = bbaVar.c) && i - i2 < arrayList.size()) {
+                        return 8;
+                    }
+                } else {
+                    int i3 = bbaVar.c;
+                    if (i > i3 && (i - i3) - 1 < qbaVar2.H1.size()) {
+                        return 8;
+                    }
+                }
+                return 5;
         }
     }
 }

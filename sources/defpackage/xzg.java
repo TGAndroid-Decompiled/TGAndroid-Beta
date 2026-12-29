@@ -1,17 +1,63 @@
 package defpackage;
-public final class xzg implements mz7 {
-    public static final xzg a = new Object();
+
+import java.util.AbstractList;
+import java.util.ArrayList;
+public final class xzg extends ggg {
+    public static final xzg c;
+    public final ArrayList b;
 
     static {
-        fhg.l(emb.q(rag.class, emb.s(emb.q(rag.class, new k9g(1)), 2)));
+        xzg xzgVar = new xzg(new ArrayList(10));
+        c = xzgVar;
+        xzgVar.a = false;
+    }
+
+    public xzg(ArrayList arrayList) {
+        this.b = arrayList;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
+    public final void add(int i, Object obj) {
+        c();
+        this.b.add(i, obj);
+        ((AbstractList) this).modCount++;
+    }
+
+    @Override
+    public final Object get(int i) {
+        return this.b.get(i);
+    }
+
+    @Override
+    public final mqg i(int i) {
+        ArrayList arrayList = this.b;
+        if (i >= arrayList.size()) {
+            ArrayList arrayList2 = new ArrayList(i);
+            arrayList2.addAll(arrayList);
+            return new xzg(arrayList2);
         }
-        throw new ClassCastException();
+        s98.d();
+        return null;
+    }
+
+    @Override
+    public final Object remove(int i) {
+        c();
+        Object remove = this.b.remove(i);
+        ((AbstractList) this).modCount++;
+        return remove;
+    }
+
+    @Override
+    public final Object set(int i, Object obj) {
+        c();
+        Object obj2 = this.b.set(i, obj);
+        ((AbstractList) this).modCount++;
+        return obj2;
+    }
+
+    @Override
+    public final int size() {
+        return this.b.size();
     }
 }

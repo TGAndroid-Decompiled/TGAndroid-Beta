@@ -2,25 +2,28 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class gvc extends zsc {
-    public int msg_id;
-    public cic peer;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class gvc extends TLObject {
+    public static final int a = 0;
+    public int id;
+    public TLRPC.TL_textWithEntities title;
 
     @Override
     public final String getName() {
-        return "updateGeoLiveViewed";
+        return "todoItem";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.peer = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.msg_id = inputSerializedData.readInt32(z);
+        this.id = inputSerializedData.readInt32(z);
+        this.title = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2027964103);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.msg_id);
+        outputSerializedData.writeInt32(-878074577);
+        outputSerializedData.writeInt32(this.id);
+        this.title.serializeToStream(outputSerializedData);
     }
 }

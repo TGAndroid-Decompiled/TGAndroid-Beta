@@ -1,106 +1,109 @@
 package defpackage;
 
-import android.media.MediaMetadata;
-import android.media.session.MediaController;
-import android.media.session.MediaSession;
-import android.media.session.PlaybackState;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.Parcel;
-import android.support.v4.media.MediaDescriptionCompat;
-import android.support.v4.media.MediaMetadataCompat;
-import android.support.v4.media.session.MediaSessionCompat$QueueItem;
-import android.support.v4.media.session.PlaybackStateCompat;
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
-import java.util.List;
-public final class ev6 extends MediaController.Callback {
-    public final WeakReference a;
+import android.hardware.Sensor;
+import android.hardware.SensorManager;
+import android.os.PowerManager;
+import android.telephony.TelephonyManager;
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.a;
+public final class ev6 implements Runnable {
+    public final byte a;
+    public final MediaController b;
 
-    public ev6(d17 d17Var) {
-        this.a = new WeakReference(d17Var);
+    public ev6(MediaController mediaController, byte b) {
+        this.a = b;
+        this.b = mediaController;
     }
 
     @Override
-    public final void onAudioInfoChanged(MediaController.PlaybackInfo playbackInfo) {
-        if (((d17) this.a.get()) != null) {
-            playbackInfo.getPlaybackType();
-            playbackInfo.getAudioAttributes();
-            if (Build.VERSION.SDK_INT >= 26) {
-            }
-            playbackInfo.getVolumeControl();
-            playbackInfo.getMaxVolume();
-            playbackInfo.getCurrentVolume();
-        }
-    }
-
-    @Override
-    public final void onExtrasChanged(Bundle bundle) {
-        w37.D(bundle);
-        d17 d17Var = (d17) this.a.get();
-    }
-
-    @Override
-    public final void onMetadataChanged(MediaMetadata mediaMetadata) {
-        MediaMetadataCompat mediaMetadataCompat;
-        d17 d17Var = (d17) this.a.get();
-        if (d17Var != null) {
-            bu buVar = MediaMetadataCompat.d;
-            if (mediaMetadata != null) {
-                Parcel obtain = Parcel.obtain();
-                mediaMetadata.writeToParcel(obtain, 0);
-                obtain.setDataPosition(0);
-                mediaMetadataCompat = MediaMetadataCompat.CREATOR.createFromParcel(obtain);
-                obtain.recycle();
-                mediaMetadataCompat.b = mediaMetadata;
-            } else {
-                mediaMetadataCompat = null;
-            }
-            d17Var.a(mediaMetadataCompat);
-        }
-    }
-
-    @Override
-    public final void onPlaybackStateChanged(PlaybackState playbackState) {
-        d17 d17Var = (d17) this.a.get();
-        if (d17Var != null && d17Var.c == null) {
-            d17Var.b(PlaybackStateCompat.a(playbackState));
-        }
-    }
-
-    @Override
-    public final void onQueueChanged(List list) {
-        MediaSessionCompat$QueueItem mediaSessionCompat$QueueItem;
-        if (((d17) this.a.get()) != null && list != null) {
-            ArrayList arrayList = new ArrayList(list.size());
-            for (Object obj : list) {
-                if (obj != null) {
-                    MediaSession.QueueItem queueItem = (MediaSession.QueueItem) obj;
-                    mediaSessionCompat$QueueItem = new MediaSessionCompat$QueueItem(queueItem, MediaDescriptionCompat.a(s37.b(queueItem)), s37.c(queueItem));
-                } else {
-                    mediaSessionCompat$QueueItem = null;
+    public final void run() {
+        byte b = this.a;
+        MediaController mediaController = this.b;
+        switch (b) {
+            case 0:
+                ConcurrentHashMap concurrentHashMap = MediaController.N1;
+                try {
+                    mediaController.t0 = mk7.g1().getFloat("playbackSpeed", 1.0f);
+                    mediaController.u0 = mk7.g1().getFloat("musicPlaybackSpeed", 1.0f);
+                    mediaController.v0 = mk7.g1().getFloat("fastPlaybackSpeed", 1.8f);
+                    mediaController.w0 = mk7.g1().getFloat("fastMusicPlaybackSpeed", 1.8f);
+                    SensorManager sensorManager = (SensorManager) a.b.getSystemService("sensor");
+                    mediaController.c = sensorManager;
+                    mediaController.h = sensorManager.getDefaultSensor(10);
+                    Sensor defaultSensor = mediaController.c.getDefaultSensor(9);
+                    mediaController.n = defaultSensor;
+                    if (mediaController.h == null || defaultSensor == null) {
+                        if (z21.a) {
+                            ug4.b("gravity or linear sensor not found");
+                        }
+                        mediaController.f = mediaController.c.getDefaultSensor(1);
+                        mediaController.h = null;
+                        mediaController.n = null;
+                    }
+                    mediaController.e = mediaController.c.getDefaultSensor(8);
+                    mediaController.d = ((PowerManager) a.b.getSystemService("power")).newWakeLock(32, "telegram:proximity_lock");
+                } catch (Exception e) {
+                    ug4.g(e, true);
                 }
-                arrayList.add(mediaSessionCompat$QueueItem);
-            }
+                try {
+                    ov6 ov6Var = new ov6(mediaController);
+                    TelephonyManager telephonyManager = (TelephonyManager) a.b.getSystemService("phone");
+                    if (telephonyManager != null) {
+                        telephonyManager.listen(ov6Var, 32);
+                        return;
+                    }
+                    return;
+                } catch (Exception e2) {
+                    ug4.g(e2, true);
+                    return;
+                }
+            case 1:
+                ConcurrentHashMap concurrentHashMap2 = MediaController.N1;
+                for (int i = 0; i < 4; i++) {
+                    ex7.f(i).a(mediaController, 145);
+                    ex7.f(i).a(mediaController, 138);
+                    ex7.f(i).a(mediaController, 1);
+                    ex7.f(i).a(mediaController, 7);
+                    ex7.f(i).a(mediaController, 44);
+                    ex7.f(i).a(mediaController, 76);
+                    ex7.f(i).a(mediaController, 35);
+                    ex7.f(i).a(mediaController, 252);
+                    ex7.e().a(mediaController, 294);
+                }
+                return;
+            case 2:
+                ConcurrentHashMap concurrentHashMap3 = MediaController.N1;
+                Sensor sensor = mediaController.h;
+                if (sensor != null) {
+                    mediaController.c.unregisterListener(mediaController, sensor);
+                }
+                Sensor sensor2 = mediaController.n;
+                if (sensor2 != null) {
+                    mediaController.c.unregisterListener(mediaController, sensor2);
+                }
+                Sensor sensor3 = mediaController.f;
+                if (sensor3 != null) {
+                    mediaController.c.unregisterListener(mediaController, sensor3);
+                }
+                mediaController.c.unregisterListener(mediaController, mediaController.e);
+                return;
+            default:
+                ConcurrentHashMap concurrentHashMap4 = MediaController.N1;
+                Sensor sensor4 = mediaController.n;
+                if (sensor4 != null) {
+                    mediaController.c.registerListener(mediaController, sensor4, 30000);
+                }
+                Sensor sensor5 = mediaController.h;
+                if (sensor5 != null) {
+                    mediaController.c.registerListener(mediaController, sensor5, 30000);
+                }
+                Sensor sensor6 = mediaController.f;
+                if (sensor6 != null) {
+                    mediaController.c.registerListener(mediaController, sensor6, 30000);
+                }
+                mediaController.c.registerListener(mediaController, mediaController.e, 3);
+                return;
         }
-    }
-
-    @Override
-    public final void onQueueTitleChanged(CharSequence charSequence) {
-        d17 d17Var = (d17) this.a.get();
-    }
-
-    @Override
-    public final void onSessionDestroyed() {
-        d17 d17Var = (d17) this.a.get();
-        if (d17Var != null) {
-            d17Var.d();
-        }
-    }
-
-    @Override
-    public final void onSessionEvent(String str, Bundle bundle) {
-        w37.D(bundle);
-        d17 d17Var = (d17) this.a.get();
     }
 }

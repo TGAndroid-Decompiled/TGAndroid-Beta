@@ -1,83 +1,76 @@
 package defpackage;
 
-import java.lang.reflect.Modifier;
-import java.nio.ByteBuffer;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Map;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-public abstract class lz7 {
-    public static final Logger a = Logger.getLogger(lz7.class.getName());
-    public static final HashMap b = new HashMap();
+import j$.util.Objects;
+public final class lz7 extends la {
+    public int c;
+    public int d;
+    public String e;
+    public String f;
+    public qz7 g;
+    public int h;
+    public boolean i;
 
-    static {
-        HashSet hashSet = new HashSet();
-        hashSet.add(bc3.class);
-        hashSet.add(d0a.class);
-        hashSet.add(rh0.class);
-        hashSet.add(jb4.class);
-        hashSet.add(kz7.class);
-        hashSet.add(f39.class);
-        hashSet.add(b60.class);
-        hashSet.add(kb4.class);
-        hashSet.add(pw3.class);
-        hashSet.add(sb3.class);
-        Iterator it = hashSet.iterator();
-        while (it.hasNext()) {
-            Class cls = (Class) it.next();
-            di3 di3Var = (di3) cls.getAnnotation(di3.class);
-            int[] tags = di3Var.tags();
-            int objectTypeIndication = di3Var.objectTypeIndication();
-            Map map = (Map) b.get(Integer.valueOf(objectTypeIndication));
-            if (map == null) {
-                map = new HashMap();
-            }
-            for (int i : tags) {
-                map.put(Integer.valueOf(i), cls);
-            }
-            b.put(Integer.valueOf(objectTypeIndication), map);
-        }
+    public static lz7 b(int i, String str, boolean z) {
+        ?? laVar = new la(1, true);
+        laVar.c = i;
+        laVar.e = str;
+        laVar.i = z;
+        return laVar;
     }
 
-    public static rh0 a(int i, ByteBuffer byteBuffer) {
-        rh0 rh0Var;
-        int i2 = lph.i(byteBuffer);
-        Integer valueOf = Integer.valueOf(i);
-        HashMap hashMap = b;
-        Map map = (Map) hashMap.get(valueOf);
-        if (map == null) {
-            map = (Map) hashMap.get(-1);
-        }
-        Class cls = (Class) map.get(Integer.valueOf(i2));
-        Logger logger = a;
-        if (cls != null && !cls.isInterface() && !Modifier.isAbstract(cls.getModifiers())) {
-            try {
-                rh0Var = (rh0) cls.newInstance();
-            } catch (Exception e) {
-                logger.log(Level.SEVERE, "Couldn't instantiate BaseDescriptor class " + cls + " for objectTypeIndication " + i + " and tag " + i2, (Throwable) e);
-                wte.l(e);
-                return null;
+    public static lz7 c(int i, String str, String str2) {
+        ?? laVar = new la(5, true);
+        laVar.c = i;
+        laVar.e = str;
+        laVar.f = str2;
+        return laVar;
+    }
+
+    public static lz7 d(int i, String str) {
+        ?? laVar = new la(4, true);
+        laVar.c = i;
+        laVar.e = str;
+        return laVar;
+    }
+
+    @Override
+    public final boolean a(la laVar) {
+        if (this != laVar) {
+            if (lz7.class == laVar.getClass()) {
+                lz7 lz7Var = (lz7) laVar;
+                if (this.c == lz7Var.c && this.d == lz7Var.d && this.h == lz7Var.h && this.i == lz7Var.i && Objects.equals(this.e, lz7Var.e) && Objects.equals(this.f, lz7Var.f) && this.g == lz7Var.g) {
+                    return true;
+                }
+                return false;
             }
-        } else {
-            logger.warning("No ObjectDescriptor found for objectTypeIndication " + Integer.toHexString(i) + " and tag " + Integer.toHexString(i2) + " found: " + cls);
-            rh0Var = new Object();
+            return false;
         }
-        rh0Var.a = i2;
-        int a2 = lph.a(byteBuffer.get());
-        rh0Var.b = a2 & 127;
-        int i3 = 1;
-        while ((a2 >>> 7) == 1) {
-            a2 = lph.a(byteBuffer.get());
-            i3++;
-            rh0Var.b = (rh0Var.b << 7) | (a2 & 127);
+        return true;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && lz7.class == obj.getClass()) {
+                lz7 lz7Var = (lz7) obj;
+                if (this.c == lz7Var.c && this.h == lz7Var.h) {
+                    if (this.a != 8) {
+                        if (this.d == lz7Var.d && Objects.equals(this.e, lz7Var.e)) {
+                            if (this.a != 6 && !Objects.equals(this.f, lz7Var.f)) {
+                                return false;
+                            }
+                        } else {
+                            return false;
+                        }
+                    }
+                    if (this.g == lz7Var.g) {
+                        return true;
+                    }
+                    return false;
+                }
+                return false;
+            }
+            return false;
         }
-        rh0Var.c = i3;
-        ByteBuffer slice = byteBuffer.slice();
-        slice.limit(rh0Var.b);
-        rh0Var.b(slice);
-        byteBuffer.position(byteBuffer.position() + rh0Var.b);
-        return rh0Var;
+        return true;
     }
 }

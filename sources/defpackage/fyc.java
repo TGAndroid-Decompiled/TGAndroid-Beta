@@ -1,26 +1,31 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class fyc extends zsc {
-    public long gift_id;
-    public gqc user_state;
+import org.telegram.tgnet.Vector;
+public final class fyc extends rvc {
+    public y6c call;
+    public ArrayList<u3c> participants;
+    public int version;
 
     @Override
     public final String getName() {
-        return "updateStarGiftAuctionUserState";
+        return "updateGroupCallParticipants";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.gift_id = inputSerializedData.readInt64(z);
-        this.user_state = gqc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.call = y6c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.participants = Vector.deserialize(inputSerializedData, new wxc((byte) 1), z);
+        this.version = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-598150370);
-        outputSerializedData.writeInt64(this.gift_id);
-        this.user_state.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-219423922);
+        this.call.serializeToStream(outputSerializedData);
+        Vector.serialize(outputSerializedData, this.participants);
+        outputSerializedData.writeInt32(this.version);
     }
 }

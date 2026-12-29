@@ -1,11 +1,15 @@
 package defpackage;
+public final class fn3 implements ubf {
+    public final byte a;
+    public final Object b;
 
-import android.content.Context;
-public final class fn3 extends ho3 {
-    public final kn3 f;
+    public fn3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
 
-    public fn3(kn3 kn3Var, Context context) {
-        super(context);
-        this.f = kn3Var;
+    @Override
+    public final void a(java.lang.Object r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fn3.a(java.lang.Object):void");
     }
 }

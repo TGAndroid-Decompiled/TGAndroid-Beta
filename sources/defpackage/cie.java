@@ -1,80 +1,78 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-import android.view.TextureView;
-import java.util.concurrent.CountDownLatch;
-import org.webrtc.Logging;
-import org.webrtc.ThreadUtils;
-import org.webrtc.VideoFrame;
-public final class cie extends qgf implements TextureView.SurfaceTextureListener {
-    public die P;
-    public final Object Q;
-    public boolean R;
-    public boolean S;
-    public int T;
-    public int U;
-    public int V;
+import java.io.File;
+import java.util.HashMap;
+import java.util.Iterator;
+public final class cie implements ax7 {
+    public final int a;
+    public final boolean b;
+    public final HashMap c = new HashMap();
+    public boolean d;
 
-    public cie(String str) {
-        super(str);
-        this.Q = new Object();
+    public cie(int i, boolean z) {
+        this.a = i;
+        this.b = z;
+        ex7.f(i).a(this, ex7.W1);
     }
 
-    @Override
-    public final void g(float f) {
-        boolean z;
-        synchronized (this.Q) {
-            if (f == 0.0f) {
-                z = true;
-            } else {
-                z = false;
-            }
-            this.R = z;
+    public final synchronized void a(long j, File file, long j2, long j3) {
+        bie bieVar = (bie) this.c.get(Long.valueOf(j));
+        if (!this.d && bieVar != null && !bieVar.e) {
+            e(bieVar);
+            bieVar.b = Math.max(bieVar.b, j2 + j3);
+            pg4.I(this.a).p(file.getAbsolutePath(), this.b, bieVar.b, 0L, null);
         }
-        super.g(f);
     }
 
-    @Override
-    public final void onFrame(VideoFrame videoFrame) {
-        synchronized (this.Q) {
-            if (!this.R) {
-                if (this.T != videoFrame.getRotatedWidth() || this.U != videoFrame.getRotatedHeight() || this.V != videoFrame.getRotation()) {
-                    Logging.d("TextureEglRenderer", this.b + ": " + ("Reporting frame resolution changed to " + videoFrame.getBuffer().getWidth() + "x" + videoFrame.getBuffer().getHeight() + " with rotation " + videoFrame.getRotation()));
-                    die dieVar = this.P;
-                    if (dieVar != null) {
-                        dieVar.onFrameResolutionChanged(videoFrame.getBuffer().getWidth(), videoFrame.getBuffer().getHeight(), videoFrame.getRotation());
-                    }
-                    this.T = videoFrame.getRotatedWidth();
-                    this.U = videoFrame.getRotatedHeight();
-                    this.V = videoFrame.getRotation();
+    public final synchronized void b(long j, long j2, File file) {
+        bie bieVar = (bie) this.c.get(Long.valueOf(j));
+        if (!this.d && bieVar != null && !bieVar.e) {
+            e(bieVar);
+            bieVar.b = Math.max(bieVar.b, j2);
+            bieVar.c = j2;
+            pg4.I(this.a).p(file.getAbsolutePath(), this.b, bieVar.b, j2, null);
+        }
+    }
+
+    public final synchronized void c(long j) {
+        bie bieVar = (bie) this.c.remove(Long.valueOf(j));
+        if (bieVar == null) {
+            return;
+        }
+        bieVar.e = true;
+        if (bieVar.d) {
+            pg4.I(this.a).b(bieVar.a.getAbsolutePath(), this.b);
+        }
+    }
+
+    public final synchronized void d(boolean z) {
+        if (this.d) {
+            return;
+        }
+        this.d = true;
+        ex7.f(this.a).n(this, ex7.W1);
+        if (z) {
+            Iterator it = this.c.values().iterator();
+            while (it.hasNext()) {
+                bie bieVar = (bie) it.next();
+                if (bieVar.d && !bieVar.e) {
+                    pg4.I(this.a).b(bieVar.a.getAbsolutePath(), this.b);
                 }
+                it.remove();
             }
         }
-        super.onFrame(videoFrame);
     }
 
     @Override
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        ThreadUtils.checkIsOnMainThread();
-        a(surfaceTexture, false);
+    public final synchronized void didReceivedNotification(int r4, int r5, java.lang.Object... r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cie.didReceivedNotification(int, int, java.lang.Object[]):void");
     }
 
-    @Override
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        ThreadUtils.checkIsOnMainThread();
-        CountDownLatch countDownLatch = new CountDownLatch(1);
-        f(new zq3(countDownLatch, (byte) 1), false);
-        ThreadUtils.awaitUninterruptibly(countDownLatch);
-        return true;
-    }
-
-    @Override
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        ThreadUtils.checkIsOnMainThread();
-        Logging.d("TextureEglRenderer", this.b + ": " + ("surfaceChanged: size: " + i + "x" + i2));
-    }
-
-    @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+    public final void e(bie bieVar) {
+        if (bieVar.d) {
+            return;
+        }
+        bieVar.d = true;
+        pg4.I(this.a).j0(bieVar.a.getAbsolutePath(), this.b, false, 1L, 33554432, false);
     }
 }

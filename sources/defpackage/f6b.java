@@ -1,42 +1,36 @@
 package defpackage;
-
-import org.telegram.ui.Components.EditTextBoldCursor;
 public final class f6b implements Runnable {
     public final byte a;
-    public final EditTextBoldCursor b;
-    public final dz0[] c;
+    public final h7b b;
+    public final aid c;
 
-    public f6b(dz0[] dz0VarArr, EditTextBoldCursor editTextBoldCursor) {
-        this.a = (byte) 0;
-        this.c = dz0VarArr;
-        this.b = editTextBoldCursor;
+    public f6b(h7b h7bVar, aid aidVar, byte b) {
+        this.a = b;
+        this.b = h7bVar;
+        this.c = aidVar;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        dz0[] dz0VarArr = this.c;
-        EditTextBoldCursor editTextBoldCursor = this.b;
+        aid aidVar = this.c;
+        h7b h7bVar = this.b;
         switch (b) {
             case 0:
-                dz0VarArr[0].s0(true);
-                editTextBoldCursor.requestFocus();
-                nm.h3(new k(editTextBoldCursor, (byte) 6));
+                mk7.w1(h7bVar.a).d4(aidVar.updates, false);
                 return;
             case 1:
-                nm.x1(editTextBoldCursor);
-                dz0VarArr[0].dismiss();
+                mk7.w1(h7bVar.a).d4(aidVar.updates, false);
+                return;
+            case 2:
+                mk7.w1(h7bVar.a).d4(aidVar.updates, false);
+                return;
+            case 3:
+                mk7.w1(h7bVar.a).d4(aidVar.updates, false);
                 return;
             default:
-                nm.x1(editTextBoldCursor);
-                dz0VarArr[0].dismiss();
+                mk7.w1(h7bVar.a).d4(aidVar.updates, false);
                 return;
         }
-    }
-
-    public f6b(EditTextBoldCursor editTextBoldCursor, dz0[] dz0VarArr, byte b) {
-        this.a = b;
-        this.b = editTextBoldCursor;
-        this.c = dz0VarArr;
     }
 }

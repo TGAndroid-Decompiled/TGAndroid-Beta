@@ -1,18 +1,36 @@
 package defpackage;
 
-import org.json.JSONObject;
-public final class gx8 {
-    public final String a;
-    public final long b;
-    public final String c;
-    public final String d;
+import java.util.Arrays;
+public final class gx8 extends ms5 {
+    public final String b;
+    public final byte[] c;
 
-    public gx8(JSONObject jSONObject) {
-        this.d = jSONObject.optString("billingPeriod");
-        this.c = jSONObject.optString("priceCurrencyCode");
-        this.a = jSONObject.optString("formattedPrice");
-        this.b = jSONObject.optLong("priceAmountMicros");
-        jSONObject.optInt("recurrenceMode");
-        jSONObject.optInt("billingCycleCount");
+    public gx8(String str, byte[] bArr) {
+        super("PRIV");
+        this.b = str;
+        this.c = bArr;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && gx8.class == obj.getClass()) {
+                gx8 gx8Var = (gx8) obj;
+                if (this.b.equals(gx8Var.b) && Arrays.equals(this.c, gx8Var.c)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(this.c) + eu2.k(527, 31, this.b);
+    }
+
+    @Override
+    public final String toString() {
+        return this.a + ": owner=" + this.b;
     }
 }

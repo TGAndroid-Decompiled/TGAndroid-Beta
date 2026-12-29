@@ -1,68 +1,42 @@
 package defpackage;
 
-import android.text.StaticLayout;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class md2 {
-    public StaticLayout A;
-    public jn B;
-    public int C;
-    public int D;
-    public final od2 E;
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public float e;
-    public int f;
-    public float g;
-    public float h;
-    public boolean i;
-    public int j;
-    public boolean k;
-    public boolean l;
-    public float m;
-    public float n;
-    public boolean o;
-    public StaticLayout p;
-    public qfe q;
-    public jn r;
-    public TLRPC.PollAnswer s;
-    public nsc t;
-    public boolean u;
-    public int v;
-    public wu9 w;
-    public wp8 x;
-    public sd0 y;
-    public ImageReceiver z;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public abstract class md2 extends Drawable {
+    public final Paint a;
+    public final RectF b;
+    public final Path c;
 
-    public md2(od2 od2Var) {
-        this.E = od2Var;
+    public md2() {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(-1);
+        this.b = new RectF();
+        this.c = new Path();
     }
 
-    public final void a() {
-        ImageReceiver imageReceiver = this.z;
-        if (imageReceiver != null) {
-            imageReceiver.H();
-        }
-        wp8 wp8Var = this.x;
-        if (wp8Var != null) {
-            wp8Var.b.a();
-            wp8Var.c.H();
-            wp8Var.I.d();
-        }
+    public abstract void a();
+
+    @Override
+    public final void draw(Canvas canvas) {
+        a();
+        canvas.drawPath(this.c, this.a);
     }
 
-    public final void b() {
-        ImageReceiver imageReceiver = this.z;
-        if (imageReceiver != null) {
-            imageReceiver.J();
-        }
-        wp8 wp8Var = this.x;
-        if (wp8Var != null) {
-            wp8Var.b.b();
-            wp8Var.c.J();
-            wp8Var.I.e();
-        }
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,9 +1,14 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
-public final class uic extends tic {
+import org.telegram.tgnet.OutputSerializedData;
+public final class uic extends sic {
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.user_id = inputSerializedData.readInt32(z);
+    public final String getName() {
+        return "inputMessagesFilterDocument";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1629621880);
     }
 }

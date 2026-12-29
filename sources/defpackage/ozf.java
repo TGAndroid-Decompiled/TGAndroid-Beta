@@ -1,71 +1,92 @@
 package defpackage;
 
-import android.os.Build;
-import android.view.WindowInsets;
-import android.view.WindowInsetsAnimation;
-import android.view.WindowInsetsAnimation$Callback;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-public final class ozf extends WindowInsetsAnimation$Callback {
-    public final ezf a;
-    public List b;
-    public ArrayList c;
-    public final HashMap d;
+import android.graphics.Bitmap;
+import android.view.TextureView;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+public final class ozf implements Runnable {
+    public final byte a;
+    public final vzf b;
 
-    public ozf(ezf ezfVar) {
-        super(0);
-        this.d = new HashMap();
-        this.a = ezfVar;
+    public ozf(vzf vzfVar, byte b) {
+        this.a = b;
+        this.b = vzfVar;
     }
 
-    public final rzf a(WindowInsetsAnimation windowInsetsAnimation) {
-        HashMap hashMap = this.d;
-        rzf rzfVar = (rzf) hashMap.get(windowInsetsAnimation);
-        if (rzfVar == null) {
-            rzfVar = new rzf(0, null, 0L);
-            if (Build.VERSION.SDK_INT >= 30) {
-                rzfVar.a = new pzf(windowInsetsAnimation);
-            }
-            hashMap.put(windowInsetsAnimation, rzfVar);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        vzf vzfVar = this.b;
+        switch (b) {
+            case 0:
+                rzf rzfVar = vzfVar.j0;
+                yff yffVar = vzfVar.a;
+                if (yffVar != null && yffVar.c0()) {
+                    rzfVar.c((int) (yffVar.S() / 1000));
+                    rzfVar.x = (int) (yffVar.J() / 1000);
+                    rzfVar.invalidate();
+                    nm.i3(vzfVar.m0, 1000L);
+                    return;
+                }
+                return;
+            default:
+                rzf rzfVar2 = vzfVar.j0;
+                ImageView imageView = vzfVar.e;
+                TextureView textureView = vzfVar.d;
+                vzfVar.d0 = false;
+                Bitmap bitmap = vzfVar.h;
+                if (bitmap != null) {
+                    bitmap.recycle();
+                    vzfVar.h = null;
+                }
+                vzfVar.W = true;
+                if (imageView != null) {
+                    try {
+                        int width = textureView.getWidth();
+                        int height = textureView.getHeight();
+                        Bitmap.Config config = Bitmap.Config.ARGB_8888;
+                        Bitmap a = e13.a(width, height);
+                        vzfVar.h = a;
+                        textureView.getBitmap(a);
+                    } catch (Throwable th) {
+                        Bitmap bitmap2 = vzfVar.h;
+                        if (bitmap2 != null) {
+                            bitmap2.recycle();
+                            vzfVar.h = null;
+                        }
+                        ug4.g(th, true);
+                    }
+                    if (vzfVar.h != null) {
+                        imageView.setVisibility(0);
+                        imageView.setImageBitmap(vzfVar.h);
+                    } else {
+                        imageView.setImageDrawable(null);
+                    }
+                }
+                vzfVar.b0 = true;
+                vzfVar.n();
+                vzfVar.o();
+                vzfVar.k();
+                vzfVar.m();
+                ViewGroup viewGroup = (ViewGroup) rzfVar2.getParent();
+                if (viewGroup != null) {
+                    viewGroup.removeView(rzfVar2);
+                }
+                szf szfVar = vzfVar.w;
+                rzf rzfVar3 = vzfVar.j0;
+                boolean z = vzfVar.b0;
+                int i = vzfVar.k0;
+                int i2 = vzfVar.l0;
+                vzfVar.c.getVideoRotation();
+                TextureView f = szfVar.f(rzfVar3, z, i, i2, vzfVar.M);
+                vzfVar.n = f;
+                f.setVisibility(4);
+                ViewGroup viewGroup2 = (ViewGroup) textureView.getParent();
+                if (viewGroup2 != null) {
+                    viewGroup2.removeView(textureView);
+                }
+                rzfVar2.d(false, false);
+                return;
         }
-        return rzfVar;
-    }
-
-    public final void onEnd(WindowInsetsAnimation windowInsetsAnimation) {
-        this.a.b(a(windowInsetsAnimation));
-        this.d.remove(windowInsetsAnimation);
-    }
-
-    public final void onPrepare(WindowInsetsAnimation windowInsetsAnimation) {
-        this.a.c(a(windowInsetsAnimation));
-    }
-
-    public final WindowInsets onProgress(WindowInsets windowInsets, List list) {
-        ArrayList arrayList = this.c;
-        if (arrayList == null) {
-            ArrayList arrayList2 = new ArrayList(list.size());
-            this.c = arrayList2;
-            this.b = DesugarCollections.unmodifiableList(arrayList2);
-        } else {
-            arrayList.clear();
-        }
-        for (int size = list.size() - 1; size >= 0; size--) {
-            WindowInsetsAnimation windowInsetsAnimation = (WindowInsetsAnimation) list.get(size);
-            rzf a = a(windowInsetsAnimation);
-            a.a.d(windowInsetsAnimation.getFraction());
-            this.c.add(a);
-        }
-        g0g h = g0g.h(null, windowInsets);
-        this.a.d(h, this.b);
-        return h.g();
-    }
-
-    public final WindowInsetsAnimation.Bounds onStart(WindowInsetsAnimation windowInsetsAnimation, WindowInsetsAnimation.Bounds bounds) {
-        ck9 e = this.a.e(a(windowInsetsAnimation), new ck9(bounds));
-        e.getClass();
-        of3.d();
-        return of3.a(((dx5) e.b).d(), ((dx5) e.c).d());
     }
 }

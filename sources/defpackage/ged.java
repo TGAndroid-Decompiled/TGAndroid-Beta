@@ -1,60 +1,30 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class ged extends TLObject {
-    public int flags;
-    public boolean pending;
-    public String text;
-    public ArrayList<ysc> timestamps;
-    public long transcription_id;
-    public int trial_remains_num;
-    public int trial_remains_until_date;
+    public byte[] seed;
+    public long stake_ton_amount;
+    public long ton_amount;
 
     @Override
     public final String getName() {
-        return "messages.transcribedAudio";
+        return "messages.emojiGameOutcome";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.pending = TLObject.hasFlag(readInt32, 1);
-        this.transcription_id = inputSerializedData.readInt64(z);
-        this.text = inputSerializedData.readString(z);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.trial_remains_num = inputSerializedData.readInt32(z);
-            this.trial_remains_until_date = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.timestamps = Vector.deserialize(inputSerializedData, new wbe((byte) 17), z);
-        }
+        this.seed = inputSerializedData.readByteArray(z);
+        this.stake_ton_amount = inputSerializedData.readInt64(z);
+        this.ton_amount = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(523819625);
-        boolean z = true;
-        int flag = TLObject.setFlag(this.flags, 1, this.pending);
-        this.flags = flag;
-        if (this.timestamps == null) {
-            z = false;
-        }
-        int flag2 = TLObject.setFlag(flag, 4, z);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        outputSerializedData.writeInt64(this.transcription_id);
-        outputSerializedData.writeString(this.text);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeInt32(this.trial_remains_num);
-            outputSerializedData.writeInt32(this.trial_remains_until_date);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            Vector.serialize(outputSerializedData, this.timestamps);
-        }
+        outputSerializedData.writeInt32(-634726841);
+        outputSerializedData.writeByteArray(this.seed);
+        outputSerializedData.writeInt64(this.stake_ton_amount);
+        outputSerializedData.writeInt64(this.ton_amount);
     }
 }

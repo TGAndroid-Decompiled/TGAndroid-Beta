@@ -1,33 +1,23 @@
 package defpackage;
-
-import android.content.Context;
-public final class d18 implements d8f {
+public final class d18 implements Runnable {
     public final byte a;
-    public final Context b;
-    public final int c;
-    public final wie d;
-    public final c18 e;
+    public final g18 b;
 
-    public d18(Context context, int i, wie wieVar, c18 c18Var, byte b) {
+    public d18(g18 g18Var, byte b) {
         this.a = b;
-        this.b = context;
-        this.c = i;
-        this.d = wieVar;
-        this.e = c18Var;
+        this.b = g18Var;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
         byte b = this.a;
-        c18 c18Var = this.e;
+        g18 g18Var = this.b;
         switch (b) {
             case 0:
-                u41 i = c18Var.i();
-                d28.v(this.b, this.c, this.d, i, (String) obj, null);
+                g18Var.k0();
                 return;
             default:
-                u41 i2 = c18Var.i();
-                d28.v(this.b, this.c, this.d, i2, (String) obj, null);
+                g18Var.j0();
                 return;
         }
     }

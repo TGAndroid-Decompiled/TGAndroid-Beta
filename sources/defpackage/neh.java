@@ -1,16 +1,19 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class neh implements IInterface {
-    public final IBinder a;
+import j$.util.Objects;
+import java.util.Comparator;
+public abstract class neh {
+    public static final Comparator a;
 
-    public neh(IBinder iBinder) {
-        this.a = iBinder;
-    }
-
-    @Override
-    public final IBinder asBinder() {
-        return this.a;
+    static {
+        Comparator comparator;
+        try {
+            Object[] enumConstants = Class.forName(neh.class.getName().concat("$UnsafeComparator")).getEnumConstants();
+            Objects.requireNonNull(enumConstants);
+            comparator = (Comparator) enumConstants[0];
+        } catch (Throwable unused) {
+            comparator = ieh.a;
+        }
+        a = comparator;
     }
 }

@@ -1,36 +1,25 @@
 package defpackage;
+public final class iv5 {
+    public final Object a;
+    public final Object b;
+    public final Object c;
 
-import j$.util.Objects;
-import java.util.Map;
-public final class iv5 extends b5f {
-    public final b5f b;
-    public Object c;
-    public b5f d;
-
-    public iv5(ev5 ev5Var) {
-        super((byte) 0);
-        this.b = ev5Var.e.entrySet().n();
-        this.c = null;
-        this.d = q16.e;
+    public iv5(Object obj, Object obj2, Object obj3) {
+        this.a = obj;
+        this.b = obj2;
+        this.c = obj3;
     }
 
-    @Override
-    public final boolean hasNext() {
-        if (!this.d.hasNext() && !this.b.hasNext()) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final Object next() {
-        if (!this.d.hasNext()) {
-            Map.Entry entry = (Map.Entry) this.b.next();
-            this.c = entry.getKey();
-            this.d = ((yu5) entry.getValue()).n();
-        }
-        Object obj = this.c;
-        Objects.requireNonNull(obj);
-        return new zu5(obj, this.d.next());
+    public final IllegalArgumentException a() {
+        StringBuilder sb = new StringBuilder("Multiple entries with same key: ");
+        Object obj = this.a;
+        sb.append(obj);
+        sb.append("=");
+        sb.append(this.b);
+        sb.append(" and ");
+        sb.append(obj);
+        sb.append("=");
+        sb.append(this.c);
+        return new IllegalArgumentException(sb.toString());
     }
 }

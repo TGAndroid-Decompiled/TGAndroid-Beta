@@ -1,183 +1,209 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Message;
-import android.os.SystemClock;
-import android.support.v4.media.MediaMetadataCompat;
-import android.support.v4.media.session.PlaybackStateCompat;
-import android.util.Pair;
-import java.io.FileNotFoundException;
-import java.io.IOException;
-import java.util.List;
-public final class ad3 extends Handler {
-    public final byte a = 0;
-    public boolean b;
-    public final Object c;
+import android.content.Context;
+import android.net.Uri;
+import android.text.TextUtils;
+import j$.util.Objects;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Map;
+public final class ad3 implements i93 {
+    public final Context a;
+    public final ArrayList b;
+    public final i93 c;
+    public pf4 d;
+    public ty e;
+    public rx2 f;
+    public i93 h;
+    public e7f n;
+    public b93 r;
+    public fd9 s;
+    public i93 w;
 
-    public ad3(d17 d17Var, Looper looper) {
-        super(looper);
-        this.c = d17Var;
-        this.b = false;
+    public ad3(Context context, i93 i93Var) {
+        this.a = context.getApplicationContext();
+        i93Var.getClass();
+        this.c = i93Var;
+        this.b = new ArrayList();
     }
 
-    public final boolean a(Message message, xy6 xy6Var) {
-        Throwable iOException;
-        long min;
-        bd3 bd3Var = (bd3) message.obj;
-        if (bd3Var.b) {
-            int i = bd3Var.e + 1;
-            bd3Var.e = i;
-            ((cd3) this.c).i.getClass();
-            if (i <= 3) {
-                dh6 dh6Var = new dh6(bd3Var.a, xy6Var.a, SystemClock.elapsedRealtime());
-                dh6Var.d = xy6Var.b;
-                dh6Var.e = xy6Var.c;
-                dh6Var.f = SystemClock.elapsedRealtime() - bd3Var.c;
-                dh6Var.g = xy6Var.d;
-                eh6 eh6Var = new eh6(dh6Var);
-                if (xy6Var.getCause() instanceof IOException) {
-                    iOException = (IOException) xy6Var.getCause();
-                } else {
-                    iOException = new IOException(xy6Var.getCause());
-                }
-                k4i k4iVar = ((cd3) this.c).i;
-                int i2 = bd3Var.e;
-                k4iVar.getClass();
-                while (iOException != null) {
-                    if (!(iOException instanceof c78) && !(iOException instanceof FileNotFoundException) && !(iOException instanceof xo5) && !(iOException instanceof lh6) && (!(iOException instanceof k93) || ((k93) iOException).a != 2008)) {
-                        iOException = iOException.getCause();
-                    } else {
-                        min = -9223372036854775807L;
-                        break;
-                    }
-                }
-                min = Math.min((i2 - 1) * 1000, 5000);
-                if (min != -9223372036854775807L) {
-                    synchronized (((cd3) this.c).o) {
-                        ae3 ae3Var = ((cd3) this.c).y;
-                        if (ae3Var != null) {
-                            ((bv5) ae3Var.b).c(eh6Var);
-                        }
-                    }
-                    synchronized (this) {
-                        if (this.b) {
-                            return false;
-                        }
-                        sendMessageDelayed(Message.obtain(message), min);
-                        return true;
-                    }
-                }
+    public static void b(i93 i93Var, b1f b1fVar) {
+        if (i93Var != null) {
+            i93Var.addTransferListener(b1fVar);
+        }
+    }
+
+    public final void a(i93 i93Var) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i < arrayList.size()) {
+                i93Var.addTransferListener((b1f) arrayList.get(i));
+                i++;
+            } else {
+                return;
             }
         }
-        return false;
-    }
-
-    public final synchronized void b() {
-        removeCallbacksAndMessages(null);
-        this.b = true;
     }
 
     @Override
-    public final void handleMessage(Message message) {
-        wy6 wy6Var;
-        eh6 eh6Var;
-        switch (this.a) {
-            case 0:
-                bd3 bd3Var = (bd3) message.obj;
-                try {
-                    int i = message.what;
-                    if (i != 1) {
-                        if (i == 2) {
-                            cd3 cd3Var = (cd3) this.c;
-                            wy6 q = cd3Var.k.q(cd3Var.l, (k94) bd3Var.d);
-                            synchronized (((cd3) this.c).o) {
-                                try {
-                                    ae3 ae3Var = ((cd3) this.c).y;
-                                    if (ae3Var != null && (eh6Var = q.b) != null) {
-                                        dh6 a = eh6Var.a();
-                                        a.a = bd3Var.a;
-                                        a.f = SystemClock.elapsedRealtime() - bd3Var.c;
-                                        ((bv5) ae3Var.b).c(new eh6(a));
-                                    }
-                                } finally {
-                                }
-                            }
-                        } else {
-                            throw new RuntimeException();
-                        }
-                    } else {
-                        wy6Var = ((cd3) this.c).k.r((l94) bd3Var.d);
-                    }
-                } catch (xy6 e) {
-                    boolean a2 = a(message, e);
-                    wy6Var = e;
-                    if (a2) {
-                        return;
-                    }
-                } catch (Exception e2) {
-                    cdg.h("DefaultDrmSession", "Key/provisioning request produced an unexpected exception. Not retrying.", e2);
-                    wy6Var = e2;
-                }
-                k4i k4iVar = ((cd3) this.c).i;
-                long j = bd3Var.a;
-                k4iVar.getClass();
-                synchronized (this) {
-                    if (!this.b) {
-                        ((cd3) this.c).n.obtainMessage(message.what, Pair.create(bd3Var.d, wy6Var)).sendToTarget();
-                    }
-                }
-                return;
-            default:
-                d17 d17Var = (d17) this.c;
-                if (this.b) {
-                    switch (message.what) {
-                        case 1:
-                            w37.D(message.getData());
-                            String str = (String) message.obj;
-                            return;
-                        case 2:
-                            d17Var.b((PlaybackStateCompat) message.obj);
-                            return;
-                        case 3:
-                            d17Var.a((MediaMetadataCompat) message.obj);
-                            return;
-                        case 4:
-                            jv6 jv6Var = (jv6) message.obj;
-                            return;
-                        case 5:
-                            List list = (List) message.obj;
-                            return;
-                        case 6:
-                            CharSequence charSequence = (CharSequence) message.obj;
-                            return;
-                        case 7:
-                            w37.D((Bundle) message.obj);
-                            return;
-                        case 8:
-                            d17Var.d();
-                            return;
-                        case 9:
-                            ((Integer) message.obj).getClass();
-                            return;
-                        case 10:
-                        default:
-                            return;
-                        case 11:
-                            ((Boolean) message.obj).getClass();
-                            return;
-                        case 12:
-                            ((Integer) message.obj).getClass();
-                            return;
-                    }
-                }
-                return;
+    public final void addTransferListener(b1f b1fVar) {
+        b1fVar.getClass();
+        this.c.addTransferListener(b1fVar);
+        this.b.add(b1fVar);
+        b(this.d, b1fVar);
+        b(this.e, b1fVar);
+        b(this.f, b1fVar);
+        b(this.h, b1fVar);
+        b(this.n, b1fVar);
+        b(this.r, b1fVar);
+        b(this.s, b1fVar);
+    }
+
+    @Override
+    public final void close() {
+        i93 i93Var = this.w;
+        if (i93Var != null) {
+            try {
+                i93Var.close();
+            } finally {
+                this.w = null;
+            }
         }
     }
 
-    public ad3(cd3 cd3Var, Looper looper) {
-        super(looper);
-        this.c = cd3Var;
+    @Override
+    public final Map getResponseHeaders() {
+        i93 i93Var = this.w;
+        if (i93Var == null) {
+            return Collections.EMPTY_MAP;
+        }
+        return i93Var.getResponseHeaders();
+    }
+
+    @Override
+    public final Uri getUri() {
+        i93 i93Var = this.w;
+        if (i93Var == null) {
+            return null;
+        }
+        return i93Var.getUri();
+    }
+
+    @Override
+    public final long open(o93 o93Var) {
+        boolean z;
+        i93 i93Var;
+        if (this.w == null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        wyh.q(z);
+        Uri uri = o93Var.a;
+        String scheme = uri.getScheme();
+        String str = lbf.a;
+        String scheme2 = uri.getScheme();
+        boolean isEmpty = TextUtils.isEmpty(scheme2);
+        Context context = this.a;
+        if (!isEmpty && !Objects.equals(scheme2, "file")) {
+            if ("asset".equals(scheme)) {
+                if (this.e == null) {
+                    ty tyVar = new ty(context);
+                    this.e = tyVar;
+                    a(tyVar);
+                }
+                i93Var = this.e;
+                this.w = i93Var;
+            } else if ("content".equals(scheme)) {
+                if (this.f == null) {
+                    rx2 rx2Var = new rx2(context);
+                    this.f = rx2Var;
+                    a(rx2Var);
+                }
+                i93Var = this.f;
+                this.w = i93Var;
+            } else {
+                boolean equals = "rtmp".equals(scheme);
+                i93 i93Var2 = this.c;
+                if (equals) {
+                    i93Var = this.h;
+                    if (i93Var == null) {
+                        try {
+                            i93 i93Var3 = (i93) Class.forName("androidx.media3.datasource.rtmp.RtmpDataSource").getConstructor(null).newInstance(null);
+                            this.h = i93Var3;
+                            a(i93Var3);
+                        } catch (ClassNotFoundException unused) {
+                            tgg.g("DefaultDataSource", "Attempting to play RTMP stream without depending on the RTMP extension");
+                        } catch (Exception e) {
+                            cze.g("Error instantiating RTMP extension", e);
+                            return 0L;
+                        }
+                        i93 i93Var4 = this.h;
+                        if (i93Var4 == null) {
+                            this.h = i93Var2;
+                        } else {
+                            i93Var2 = i93Var4;
+                        }
+                        i93Var = i93Var2;
+                    }
+                    this.w = i93Var;
+                } else if ("udp".equals(scheme)) {
+                    if (this.n == null) {
+                        e7f e7fVar = new e7f();
+                        this.n = e7fVar;
+                        a(e7fVar);
+                    }
+                    i93Var = this.n;
+                    this.w = i93Var;
+                } else if ("data".equals(scheme)) {
+                    if (this.r == null) {
+                        ?? qh0Var = new qh0(false);
+                        this.r = qh0Var;
+                        a(qh0Var);
+                    }
+                    i93Var = this.r;
+                    this.w = i93Var;
+                } else if (!"rawresource".equals(scheme) && !"android.resource".equals(scheme)) {
+                    this.w = i93Var2;
+                    i93Var = i93Var2;
+                } else {
+                    if (this.s == null) {
+                        fd9 fd9Var = new fd9(context);
+                        this.s = fd9Var;
+                        a(fd9Var);
+                    }
+                    i93Var = this.s;
+                    this.w = i93Var;
+                }
+            }
+        } else {
+            String path = uri.getPath();
+            if (path != null && path.startsWith("/android_asset/")) {
+                if (this.e == null) {
+                    ty tyVar2 = new ty(context);
+                    this.e = tyVar2;
+                    a(tyVar2);
+                }
+                i93Var = this.e;
+                this.w = i93Var;
+            } else {
+                if (this.d == null) {
+                    ?? qh0Var2 = new qh0(false);
+                    this.d = qh0Var2;
+                    a(qh0Var2);
+                }
+                i93Var = this.d;
+                this.w = i93Var;
+            }
+        }
+        return i93Var.open(o93Var);
+    }
+
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        i93 i93Var = this.w;
+        i93Var.getClass();
+        return i93Var.read(bArr, i, i2);
     }
 }

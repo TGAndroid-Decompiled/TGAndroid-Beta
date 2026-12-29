@@ -1,62 +1,43 @@
 package defpackage;
 
-import android.os.SystemClock;
-public final class rg2 implements ct6 {
-    public long a;
-    public long b;
-    public boolean c;
-    public Object d;
-    public Object e;
+import java.util.Iterator;
+import java.util.List;
+import org.telegram.tgnet.ResultCallback;
+import org.telegram.tgnet.TLRPC;
+public final class rg2 implements ResultCallback {
+    public final fne a;
+    public final rm1 b;
 
-    public final void a(long j) {
-        this.a = j;
-        if (this.c) {
-            ((apb) this.d).getClass();
-            this.b = SystemClock.elapsedRealtime();
-        }
-    }
-
-    public final void b() {
-        if (!this.c) {
-            ((apb) this.d).getClass();
-            this.b = SystemClock.elapsedRealtime();
-            this.c = true;
-        }
+    public rg2(fne fneVar, rm1 rm1Var) {
+        this.a = fneVar;
+        this.b = rm1Var;
     }
 
     @Override
-    public final void c(zn8 zn8Var) {
-        if (this.c) {
-            a(o());
-        }
-        this.e = zn8Var;
-    }
-
-    @Override
-    public final zn8 j() {
-        return (zn8) this.e;
-    }
-
-    @Override
-    public final long o() {
-        long j;
-        long j2 = this.a;
-        if (this.c) {
-            ((apb) this.d).getClass();
-            long elapsedRealtime = SystemClock.elapsedRealtime() - this.b;
-            zn8 zn8Var = (zn8) this.e;
-            if (zn8Var.a == 1.0f) {
-                j = t7f.X(elapsedRealtime);
+    public final void onComplete(Object obj) {
+        rm1 rm1Var;
+        y24 y24Var;
+        Iterator it = ((List) obj).iterator();
+        do {
+            boolean hasNext = it.hasNext();
+            rm1Var = this.b;
+            if (hasNext) {
+                y24Var = (y24) it.next();
             } else {
-                j = elapsedRealtime * zn8Var.c;
+                rm1Var.onComplete(null);
+                return;
             }
-            return j + j2;
-        }
-        return j2;
+        } while (!this.a.equals(y24Var.c));
+        y24Var.l();
+        rm1Var.onComplete(y24Var);
     }
 
     @Override
-    public final boolean s() {
-        return false;
+    public final void onError(TLRPC.TL_error tL_error) {
+        this.b.onComplete(null);
+    }
+
+    @Override
+    public final void onError(Throwable th) {
     }
 }

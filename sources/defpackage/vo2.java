@@ -1,178 +1,131 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public class vo2 extends Drawable implements Drawable.Callback {
-    public Drawable a;
-    public final Drawable b;
-    public final int c;
-    public final int d;
-    public int e;
-    public int f;
-    public int h;
-    public int n;
-    public boolean r;
-    public int s;
-    public int w;
-    public boolean x;
-    public float y;
+import java.io.Serializable;
+public final class vo2 implements jz2, Serializable {
+    public final jz2 a;
+    public final hz2 b;
 
-    public vo2(Drawable drawable, Drawable drawable2, int i, int i2) {
-        this.a = drawable;
-        this.b = drawable2;
-        this.c = i;
-        this.d = i2;
-        if (drawable2 != null) {
-            drawable2.setCallback(this);
-        }
+    public vo2(hz2 hz2Var, jz2 jz2Var) {
+        jz2Var.getClass();
+        this.a = jz2Var;
+        this.b = hz2Var;
     }
 
-    @Override
-    public void draw(Canvas canvas) {
-        canvas.save();
-        canvas.translate(this.y, 0.0f);
-        if (this.r) {
-            Rect bounds = getBounds();
-            setBounds(bounds.centerX() - (getIntrinsicWidth() / 2), bounds.centerY() - (getIntrinsicHeight() / 2), (getIntrinsicWidth() / 2) + bounds.centerX(), (getIntrinsicHeight() / 2) + bounds.centerY());
-        }
-        Drawable drawable = this.a;
-        if (drawable != null) {
-            drawable.setBounds(getBounds());
-            this.a.draw(canvas);
-        }
-        Drawable drawable2 = this.b;
-        if (drawable2 != null) {
-            boolean z = this.x;
-            int i = this.d;
-            int i2 = this.c;
-            if (z) {
-                Rect bounds2 = getBounds();
-                if (i2 != 0) {
-                    drawable2.setBounds(bounds2.left + i2, bounds2.top + i, bounds2.right - i2, bounds2.bottom - i);
-                } else {
-                    drawable2.setBounds(bounds2);
+    public final boolean equals(Object obj) {
+        boolean z;
+        if (this != obj) {
+            if (obj instanceof vo2) {
+                vo2 vo2Var = (vo2) obj;
+                int i = 2;
+                vo2 vo2Var2 = vo2Var;
+                int i2 = 2;
+                while (true) {
+                    jz2 jz2Var = vo2Var2.a;
+                    if (jz2Var instanceof vo2) {
+                        vo2Var2 = (vo2) jz2Var;
+                    } else {
+                        vo2Var2 = null;
+                    }
+                    if (vo2Var2 == null) {
+                        break;
+                    }
+                    i2++;
                 }
-            } else if (this.e != 0) {
-                int centerX = (getBounds().centerX() - (this.e / 2)) + i2 + this.s;
-                int centerY = getBounds().centerY();
-                int i3 = this.f;
-                int i4 = (centerY - (i3 / 2)) + i + this.w;
-                drawable2.setBounds(centerX, i4, this.e + centerX, i3 + i4);
-            } else {
-                int centerX2 = (getBounds().centerX() - (drawable2.getIntrinsicWidth() / 2)) + i2;
-                int centerY2 = (getBounds().centerY() - (drawable2.getIntrinsicHeight() / 2)) + i;
-                drawable2.setBounds(centerX2, centerY2, drawable2.getIntrinsicWidth() + centerX2, drawable2.getIntrinsicHeight() + centerY2);
+                vo2 vo2Var3 = this;
+                while (true) {
+                    jz2 jz2Var2 = vo2Var3.a;
+                    if (jz2Var2 instanceof vo2) {
+                        vo2Var3 = (vo2) jz2Var2;
+                    } else {
+                        vo2Var3 = null;
+                    }
+                    if (vo2Var3 == null) {
+                        break;
+                    }
+                    i++;
+                }
+                if (i2 == i) {
+                    while (true) {
+                        hz2 hz2Var = this.b;
+                        if (!vy5.a(vo2Var.get(hz2Var.getKey()), hz2Var)) {
+                            z = false;
+                            break;
+                        }
+                        jz2 jz2Var3 = this.a;
+                        if (jz2Var3 instanceof vo2) {
+                            this = (vo2) jz2Var3;
+                        } else {
+                            jz2Var3.getClass();
+                            hz2 hz2Var2 = (hz2) jz2Var3;
+                            z = vy5.a(vo2Var.get(hz2Var2.getKey()), hz2Var2);
+                            break;
+                        }
+                    }
+                    if (z) {
+                        return true;
+                    }
+                }
             }
-            drawable2.draw(canvas);
+            return false;
         }
-        canvas.restore();
-    }
-
-    @Override
-    public final Drawable.ConstantState getConstantState() {
-        return this.b.getConstantState();
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        int i = this.n;
-        if (i != 0) {
-            return i;
-        }
-        return this.a.getIntrinsicHeight();
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        int i = this.h;
-        if (i != 0) {
-            return i;
-        }
-        return this.a.getIntrinsicWidth();
-    }
-
-    @Override
-    public final int getMinimumHeight() {
-        int i = this.n;
-        if (i != 0) {
-            return i;
-        }
-        return this.a.getMinimumHeight();
-    }
-
-    @Override
-    public final int getMinimumWidth() {
-        int i = this.h;
-        if (i != 0) {
-            return i;
-        }
-        return this.a.getMinimumWidth();
-    }
-
-    @Override
-    public final int getOpacity() {
-        return this.b.getOpacity();
-    }
-
-    @Override
-    public final int[] getState() {
-        return this.b.getState();
-    }
-
-    @Override
-    public final void invalidateDrawable(Drawable drawable) {
-        invalidateSelf();
-    }
-
-    @Override
-    public final boolean isStateful() {
-        return this.b.isStateful();
-    }
-
-    @Override
-    public final void jumpToCurrentState() {
-        this.b.jumpToCurrentState();
-    }
-
-    @Override
-    public final boolean onStateChange(int[] iArr) {
         return true;
     }
 
     @Override
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
-        scheduleSelf(runnable, j);
+    public final Object fold(Object obj, lx4 lx4Var) {
+        return lx4Var.invoke(this.a.fold(obj, lx4Var), this.b);
     }
 
     @Override
-    public final void setAlpha(int i) {
-        this.b.setAlpha(i);
-        this.a.setAlpha(i);
-    }
-
-    @Override
-    public void setColorFilter(ColorFilter colorFilter) {
-        this.b.setColorFilter(colorFilter);
-    }
-
-    @Override
-    public final boolean setState(int[] iArr) {
-        this.b.setState(iArr);
-        return true;
-    }
-
-    @Override
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-        unscheduleSelf(runnable);
-    }
-
-    public vo2(Drawable drawable, Drawable drawable2) {
-        this.a = drawable;
-        this.b = drawable2;
-        if (drawable2 != null) {
-            drawable2.setCallback(this);
+    public final hz2 get(iz2 iz2Var) {
+        iz2Var.getClass();
+        while (true) {
+            hz2 hz2Var = this.b.get(iz2Var);
+            if (hz2Var != null) {
+                return hz2Var;
+            }
+            jz2 jz2Var = this.a;
+            if (jz2Var instanceof vo2) {
+                this = (vo2) jz2Var;
+            } else {
+                return jz2Var.get(iz2Var);
+            }
         }
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + this.a.hashCode();
+    }
+
+    @Override
+    public final jz2 minusKey(iz2 iz2Var) {
+        iz2Var.getClass();
+        hz2 hz2Var = this.b;
+        hz2 hz2Var2 = hz2Var.get(iz2Var);
+        jz2 jz2Var = this.a;
+        if (hz2Var2 != null) {
+            return jz2Var;
+        }
+        jz2 minusKey = jz2Var.minusKey(iz2Var);
+        if (minusKey == jz2Var) {
+            return this;
+        }
+        if (minusKey == a64.a) {
+            return hz2Var;
+        }
+        return new vo2(hz2Var, minusKey);
+    }
+
+    @Override
+    public final jz2 plus(jz2 jz2Var) {
+        jz2Var.getClass();
+        if (jz2Var == a64.a) {
+            return this;
+        }
+        return (jz2) jz2Var.fold(this, new uo2((byte) 1));
+    }
+
+    public final String toString() {
+        return "[" + ((String) fold("", new uo2((byte) 0))) + ']';
     }
 }

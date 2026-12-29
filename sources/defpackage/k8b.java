@@ -1,23 +1,34 @@
 package defpackage;
-public final class k8b extends pt4 {
-    public final f7a b;
-    public final ti2 c;
 
-    public k8b(ti2 ti2Var, f7a f7aVar, f7a f7aVar2) {
-        super(f7aVar);
-        this.c = ti2Var;
-        this.b = f7aVar2;
+import android.content.Context;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+public final class k8b extends ClickableSpan {
+    public final dz0[] a;
+    public final Context b;
+    public final boolean c;
+
+    public k8b(dz0[] dz0VarArr, Context context, boolean z) {
+        this.a = dz0VarArr;
+        this.b = context;
+        this.c = z;
     }
 
     @Override
-    public final e7a f(long j) {
-        e7a f = this.b.f(j);
-        h7a h7aVar = f.a;
-        long j2 = h7aVar.a;
-        long j3 = h7aVar.b;
-        long j4 = this.c.b;
-        h7a h7aVar2 = new h7a(j2, j3 + j4);
-        h7a h7aVar3 = f.b;
-        return new e7a(h7aVar2, new h7a(h7aVar3.a, h7aVar3.b + j4));
+    public final void onClick(View view) {
+        int i;
+        this.a[0].dismiss();
+        if (this.c) {
+            i = 2131744347;
+        } else {
+            i = 2131744344;
+        }
+        f21.u(this.b, fj6.M0(i, null));
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(false);
     }
 }

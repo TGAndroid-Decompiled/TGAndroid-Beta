@@ -1,72 +1,78 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class iz5 extends FrameLayout {
-    public final in0 a;
-    private final Path b;
-    public final RectF c;
-    public float d;
-    public final kz5 e;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+public final class iz5 implements Runnable {
+    public final byte a;
+    public final f03 b;
+    public final String c;
 
-    public iz5(kz5 kz5Var, Context context) {
-        super(context);
-        this.e = kz5Var;
-        this.b = new Path();
-        this.c = new RectF();
-        this.d = -1.0f;
-        in0 c = kz5Var.getBaseSimpleGlass().c.c(this, null, false);
-        c.q(ksg.m(kz5Var.getResourceProvider()));
-        c.r(nm.M(6.0f));
-        this.a = c;
-        setWillNotDraw(false);
-        addView(kz5Var.e, nqh.c(-1.0f, -1));
+    public iz5(f03 f03Var, String str, byte b) {
+        this.a = b;
+        this.b = f03Var;
+        this.c = str;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f = this.e.a.f;
-        if (f < 1.0f) {
-            return;
+    public final void run() {
+        int i;
+        switch (this.a) {
+            case 0:
+                Utilities.g.b(new iz5(this.b, this.c, (byte) 1));
+                return;
+            default:
+                f03 f03Var = this.b;
+                String str = this.c;
+                jz5 jz5Var = (jz5) f03Var.c;
+                String lowerCase = str.trim().toLowerCase();
+                if (lowerCase.isEmpty()) {
+                    ArrayList arrayList = new ArrayList();
+                    ArrayList arrayList2 = new ArrayList();
+                    jz5Var.getClass();
+                    nm.h3(new hz5(jz5Var, arrayList, arrayList2, (byte) 0));
+                    return;
+                }
+                String S0 = fj6.D0().S0(lowerCase, true, false);
+                S0 = (lowerCase.equals(S0) || S0.isEmpty()) ? null : null;
+                if (S0 != null) {
+                    i = 1;
+                } else {
+                    i = 0;
+                }
+                int i2 = i + 1;
+                String[] strArr = new String[i2];
+                strArr[0] = lowerCase;
+                if (S0 != null) {
+                    strArr[1] = S0;
+                }
+                ArrayList arrayList3 = new ArrayList();
+                ArrayList arrayList4 = new ArrayList();
+                for (int i3 = 0; i3 < jz5Var.n.w.size(); i3++) {
+                    gx2 gx2Var = (gx2) jz5Var.n.w.get(i3);
+                    String lowerCase2 = jx2.m(0, gx2Var.i, gx2Var.j).toLowerCase();
+                    String S02 = fj6.D0().S0(lowerCase2, true, false);
+                    if (lowerCase2.equals(S02)) {
+                        S02 = null;
+                    }
+                    int i4 = 0;
+                    boolean z = false;
+                    while (true) {
+                        if (i4 < i2) {
+                            String str2 = strArr[i4];
+                            if (lowerCase2.startsWith(str2) || y69.s(" ", str2, lowerCase2) || (S02 != null && (S02.startsWith(str2) || y69.s(" ", str2, S02)))) {
+                                z = true;
+                            }
+                            if (z) {
+                                arrayList4.add(nm.s0(gx2Var.i, gx2Var.j, str2));
+                                arrayList3.add(gx2Var);
+                            } else {
+                                i4++;
+                            }
+                        }
+                    }
+                }
+                nm.h3(new hz5(jz5Var, arrayList3, arrayList4, (byte) 0));
+                return;
         }
-        float min = Math.min(1.0f, f / nm.M(44.0f));
-        float M = (1.0f - min) * nm.M(24.0f);
-        RectF rectF = this.c;
-        rectF.set(M, 0.0f, getWidth() - M, f);
-        float min2 = Math.min(f / 2.0f, nm.M(22.0f));
-        int i = (Math.abs(min2 - this.d) > 0.5f ? 1 : (Math.abs(min2 - this.d) == 0.5f ? 0 : -1));
-        in0 in0Var = this.a;
-        if (i > 0) {
-            this.d = min2;
-            in0Var.s(min2);
-        }
-        int M2 = nm.M(6.0f);
-        in0Var.setBounds(((int) rectF.left) - M2, ((int) rectF.top) - M2, ((int) rectF.right) + M2, ((int) rectF.bottom) + M2);
-        in0Var.setAlpha((int) (min * 255.0f));
-        in0Var.draw(canvas);
-        canvas.save();
-        this.b.rewind();
-        this.b.addRoundRect(rectF, min2, min2, Path.Direction.CW);
-        canvas.clipPath(this.b);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0 && motionEvent.getY() > this.e.a.f) {
-            return false;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(this.e.x, 1073741824));
     }
 }

@@ -21,7 +21,7 @@ public final class kc0 {
         if ((b & 2) == 0) {
             sb.append(" tokenCreationEpochInSecs");
         }
-        vce.b(du2.o("Missing required properties:", sb));
+        rfe.b(eu2.o("Missing required properties:", sb));
     }
 
     public kc0(String str, int i, String str2, String str3, long j, long j2, String str4) {
@@ -60,7 +60,7 @@ public final class kc0 {
                 } else if (!str2.equals(str)) {
                     return false;
                 }
-                if (vs8.c(this.b, kc0Var.b)) {
+                if (nu8.c(this.b, kc0Var.b)) {
                     String str3 = kc0Var.c;
                     String str4 = this.c;
                     if (str4 == null) {
@@ -113,7 +113,7 @@ public final class kc0 {
         } else {
             hashCode = str.hashCode();
         }
-        int F = (((hashCode ^ 1000003) * 1000003) ^ vs8.F(this.b)) * 1000003;
+        int F = (((hashCode ^ 1000003) * 1000003) ^ nu8.F(this.b)) * 1000003;
         String str2 = this.c;
         if (str2 == null) {
             hashCode2 = 0;

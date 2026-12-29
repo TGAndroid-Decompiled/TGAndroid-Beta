@@ -1,20 +1,33 @@
 package defpackage;
 
-import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
 import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class kbg {
-    public static final int a = 0;
+public final class kbg implements IInterface {
+    public final IBinder a;
 
-    static {
-        kbg.class.getClassLoader();
+    public kbg(IBinder iBinder) {
+        this.a = iBinder;
     }
 
-    public static Parcelable a(Parcel parcel) {
-        Parcelable.Creator creator = Bundle.CREATOR;
-        if (parcel.readInt() == 0) {
-            return null;
+    public final void a(ntg ntgVar, z05 z05Var) {
+        Parcel obtain = Parcel.obtain();
+        Parcel obtain2 = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("com.google.android.gms.common.internal.IGmsServiceBroker");
+            obtain.writeStrongBinder(ntgVar);
+            obtain.writeInt(1);
+            w5i.a(z05Var, obtain, 0);
+            this.a.transact(46, obtain, obtain2, 0);
+            obtain2.readException();
+        } finally {
+            obtain2.recycle();
+            obtain.recycle();
         }
-        return (Parcelable) creator.createFromParcel(parcel);
+    }
+
+    @Override
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

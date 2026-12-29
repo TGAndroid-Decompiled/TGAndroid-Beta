@@ -14,18 +14,18 @@ public final class d extends dz0 {
     public final ai0 k1;
     public final boolean l1;
     public final e m1;
-    public final jr5[] n1;
+    public final lr5[] n1;
     public final dz0[] o1;
 
-    public d(Activity activity, wie wieVar, ai0 ai0Var, boolean z, e eVar, jr5[] jr5VarArr, dz0[] dz0VarArr) {
-        super(1, wieVar, (Context) activity, true);
+    public d(Activity activity, ule uleVar, ai0 ai0Var, boolean z, e eVar, lr5[] lr5VarArr, dz0[] dz0VarArr) {
+        super(1, uleVar, (Context) activity, true);
         boolean z2;
         boolean z3;
         boolean z4;
         this.k1 = ai0Var;
         this.l1 = z;
         this.m1 = eVar;
-        this.n1 = jr5VarArr;
+        this.n1 = lr5VarArr;
         this.o1 = dz0VarArr;
         boolean z5 = true;
         if (ai0Var != null && ai0Var.e) {
@@ -48,27 +48,27 @@ public final class d extends dz0 {
         this.I = z4;
         this.h = (z2 || z) ? false : z5;
         if (!z && eVar.useSimpleActionBar()) {
-            this.d0 = aje.U6;
+            this.d0 = yle.U6;
         }
-        jr5VarArr[0].setFragmentStack(new ArrayList());
-        ((ActionBarLayout) jr5VarArr[0]).b(-1, eVar);
-        ((ActionBarLayout) jr5VarArr[0]).e0();
-        ViewGroup view = jr5VarArr[0].getView();
+        lr5VarArr[0].setFragmentStack(new ArrayList());
+        ((ActionBarLayout) lr5VarArr[0]).b(-1, eVar);
+        ((ActionBarLayout) lr5VarArr[0]).e0();
+        ViewGroup view = lr5VarArr[0].getView();
         int i = this.v0;
         view.setPadding(i, 0, i, 0);
-        this.b = jr5VarArr[0].getView();
+        this.b = lr5VarArr[0].getView();
         this.x0 = false;
         setOnDismissListener(new yg(eVar, ai0Var, (byte) 3));
     }
 
     @Override
     public final boolean B(MotionEvent motionEvent) {
-        jr5[] jr5VarArr;
-        jr5 jr5Var;
+        lr5[] lr5VarArr;
+        lr5 lr5Var;
         ai0 ai0Var = this.k1;
-        if (ai0Var != null && ai0Var.a && (jr5Var = (jr5VarArr = this.n1)[0]) != null && jr5Var.getFragmentStack().size() <= 1) {
-            if (jr5VarArr[0].getFragmentStack().size() == 1) {
-                e eVar = (e) jr5VarArr[0].getFragmentStack().get(0);
+        if (ai0Var != null && ai0Var.a && (lr5Var = (lr5VarArr = this.n1)[0]) != null && lr5Var.getFragmentStack().size() <= 1) {
+            if (lr5VarArr[0].getFragmentStack().size() == 1) {
+                e eVar = (e) lr5VarArr[0].getFragmentStack().get(0);
                 if (eVar.isSwipeBackEnabled(motionEvent)) {
                     View fragmentView = eVar.getFragmentView();
                     if (motionEvent != null && (fragmentView instanceof ViewGroup) && fragmentView.isAttachedToWindow()) {
@@ -93,24 +93,24 @@ public final class d extends dz0 {
         }
         super.dismiss();
         ArrayList arrayList = LaunchActivity.N1.T;
-        jr5[] jr5VarArr = this.n1;
-        arrayList.remove(jr5VarArr[0]);
-        jr5VarArr[0] = null;
+        lr5[] lr5VarArr = this.n1;
+        arrayList.remove(lr5VarArr[0]);
+        lr5VarArr[0] = null;
     }
 
     @Override
     public final void i0() {
         ViewGroup viewGroup;
-        wzf szfVar;
+        r3g n3gVar;
         int i;
         boolean z;
         int i2;
-        wzf szfVar2;
+        r3g n3gVar2;
         WindowInsets windowInsets = this.f;
-        jr5[] jr5VarArr = this.n1;
+        lr5[] lr5VarArr = this.n1;
         boolean z2 = this.l1;
-        if (z2 && jr5VarArr[0] != null && windowInsets != null) {
-            dx5 J0 = nm.J0(g0g.h(null, windowInsets), false);
+        if (z2 && lr5VarArr[0] != null && windowInsets != null) {
+            ex5 J0 = nm.J0(b4g.h(null, windowInsets), false);
             if (windowInsets.getSystemWindowInsetBottom() > nm.M(10.0f) + nm.n) {
                 z = true;
             } else {
@@ -122,38 +122,38 @@ public final class d extends dz0 {
             } else {
                 i2 = J0.d;
             }
-            dx5 b = dx5.b(0, i3, 0, i2);
-            ViewGroup view = jr5VarArr[0].getView();
+            ex5 b = ex5.b(0, i3, 0, i2);
+            ViewGroup view = lr5VarArr[0].getView();
             int i4 = Build.VERSION.SDK_INT;
             if (i4 >= 34) {
-                szfVar2 = new vzf();
+                n3gVar2 = new q3g();
             } else if (i4 >= 30) {
-                szfVar2 = new uzf();
+                n3gVar2 = new p3g();
             } else if (i4 >= 29) {
-                szfVar2 = new tzf();
+                n3gVar2 = new o3g();
             } else {
-                szfVar2 = new szf();
+                n3gVar2 = new n3g();
             }
-            szfVar2.c(519, b);
-            szfVar2.d(519, b);
-            fef.b(view, szfVar2.b());
+            n3gVar2.c(519, b);
+            n3gVar2.d(519, b);
+            cif.b(view, n3gVar2.b());
         }
-        jr5 jr5Var = jr5VarArr[0];
-        if (jr5Var != null) {
-            for (e eVar : jr5Var.getFragmentStack()) {
+        lr5 lr5Var = lr5VarArr[0];
+        if (lr5Var != null) {
+            for (e eVar : lr5Var.getFragmentStack()) {
                 if (eVar.getFragmentView() != null) {
                     if (!z2) {
                         viewGroup = eVar.listViewForSimpleGlass;
                         if (viewGroup != null) {
                             int i5 = Build.VERSION.SDK_INT;
                             if (i5 >= 34) {
-                                szfVar = new vzf();
+                                n3gVar = new q3g();
                             } else if (i5 >= 30) {
-                                szfVar = new uzf();
+                                n3gVar = new p3g();
                             } else if (i5 >= 29) {
-                                szfVar = new tzf();
+                                n3gVar = new o3g();
                             } else {
-                                szfVar = new szf();
+                                n3gVar = new n3g();
                             }
                             int i6 = (int) (this.i0 * 1.0f);
                             if (this.w) {
@@ -161,8 +161,8 @@ public final class d extends dz0 {
                             } else {
                                 i = 0;
                             }
-                            szfVar.c(519, dx5.b(0, i6, 0, i));
-                            eVar.onInsetsInternal(eVar.getFragmentView(), szfVar.b());
+                            n3gVar.c(519, ex5.b(0, i6, 0, i));
+                            eVar.onInsetsInternal(eVar.getFragmentView(), n3gVar.b());
                         }
                     }
                     eVar.getFragmentView().requestLayout();
@@ -183,18 +183,18 @@ public final class d extends dz0 {
 
     @Override
     public final void onBackPressed() {
-        jr5[] jr5VarArr = this.n1;
-        jr5 jr5Var = jr5VarArr[0];
-        if (jr5Var != null && jr5Var.getFragmentStack().size() > 1) {
-            ((ActionBarLayout) jr5VarArr[0]).F();
+        lr5[] lr5VarArr = this.n1;
+        lr5 lr5Var = lr5VarArr[0];
+        if (lr5Var != null && lr5Var.getFragmentStack().size() > 1) {
+            ((ActionBarLayout) lr5VarArr[0]).F();
             return;
         }
-        jr5 jr5Var2 = jr5VarArr[0];
-        if (jr5Var2 != null && !jr5Var2.getFragmentStack().isEmpty()) {
-            e eVar = (e) jr5VarArr[0].getFragmentStack().get(0);
+        lr5 lr5Var2 = lr5VarArr[0];
+        if (lr5Var2 != null && !lr5Var2.getFragmentStack().isEmpty()) {
+            e eVar = (e) lr5VarArr[0].getFragmentStack().get(0);
             if (!eVar.closeOpenMenuOverlay(true)) {
-                mta mtaVar = eVar.simpleActionBar;
-                if ((mtaVar != null && mtaVar.S()) || !eVar.onBackPressed(true)) {
+                gva gvaVar = eVar.simpleActionBar;
+                if ((gvaVar != null && gvaVar.S()) || !eVar.onBackPressed(true)) {
                     return;
                 }
             } else {
@@ -209,9 +209,9 @@ public final class d extends dz0 {
         int i;
         super.onCreate(bundle);
         boolean z = false;
-        jr5 jr5Var = this.n1[0];
+        lr5 lr5Var = this.n1[0];
         dz0[] dz0VarArr = this.o1;
-        jr5Var.setWindow(dz0VarArr[0].getWindow());
+        lr5Var.setWindow(dz0VarArr[0].getWindow());
         boolean z2 = this.l1;
         ai0 ai0Var = this.k1;
         e eVar = this.m1;
@@ -225,9 +225,9 @@ public final class d extends dz0 {
             nm.n3(dz0VarArr[0], true);
         } else {
             if (eVar.useSimpleActionBar()) {
-                i = aje.U6;
+                i = yle.U6;
             } else {
-                i = aje.c5;
+                i = yle.c5;
             }
             F(i);
         }

@@ -1,108 +1,27 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class lee extends FrameLayout {
-    public final nee a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class lee extends TLMethod {
+    public ArrayList<sbc> id = new ArrayList<>();
 
-    public lee(nee neeVar, View view, boolean z) {
-        super(neeVar.getContext());
-        this.a = neeVar;
-        setWillNotDraw(false);
-        if (!z) {
-            setPadding(nm.M(12.66f), nm.M(9.33f), nm.M(12.66f), nm.M(9.33f));
-        }
-        addView(view, nqh.c(-1.0f, -1));
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return Vector.TLDeserialize(inputSerializedData, i, z, new akd((byte) 28));
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float f;
-        float f2;
-        float f3;
-        Path path;
-        float f4;
-        Path path2;
-        Path path3;
-        Path path4;
-        boolean z = this.c;
-        nee neeVar = this.a;
-        if (!z && !this.d) {
-            if (this.b) {
-                float f5 = neeVar.h;
-                float f6 = neeVar.h;
-                canvas2 = canvas;
-                canvas2.drawRect(f5, f5, getWidth() + f6, getHeight() + f6, neeVar.d);
-            } else {
-                canvas2 = canvas;
-            }
-            float f7 = neeVar.h;
-            float f8 = neeVar.h;
-            canvas2.drawRect(f7, f7, getWidth() - f8, getHeight() + f8, neeVar.e);
-        } else {
-            canvas2 = canvas;
-            float M = nm.M(10.0f);
-            float[] fArr = neeVar.c;
-            float f9 = neeVar.h;
-            boolean z2 = this.c;
-            if (z2) {
-                f = M;
-            } else {
-                f = 0.0f;
-            }
-            fArr[1] = f;
-            fArr[0] = f;
-            if (z2) {
-                f2 = M;
-            } else {
-                f2 = 0.0f;
-            }
-            fArr[3] = f2;
-            fArr[2] = f2;
-            boolean z3 = this.d;
-            if (z3) {
-                f3 = M;
-            } else {
-                f3 = 0.0f;
-            }
-            fArr[5] = f3;
-            fArr[4] = f3;
-            if (!z3) {
-                M = 0.0f;
-            }
-            fArr[7] = M;
-            fArr[6] = M;
-            path = neeVar.b;
-            path.rewind();
-            RectF rectF = nm.P;
-            float width = getWidth() - f9;
-            float height = getHeight();
-            if (this.d) {
-                f4 = -1.0f;
-            } else {
-                f4 = 1.0f;
-            }
-            rectF.set(f9, f9, width, (f4 * f9) + height);
-            path2 = neeVar.b;
-            path2.addRoundRect(rectF, neeVar.c, Path.Direction.CW);
-            if (this.b) {
-                path4 = neeVar.b;
-                canvas2.drawPath(path4, neeVar.d);
-            }
-            path3 = neeVar.b;
-            canvas2.drawPath(path3, neeVar.e);
-        }
-        super.onDraw(canvas2);
+    public final String getName() {
+        return "users.getRequirementsToContact";
     }
 
-    public void setFilled(boolean z) {
-        this.b = z;
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-660962397);
+        Vector.serialize(outputSerializedData, this.id);
     }
 }

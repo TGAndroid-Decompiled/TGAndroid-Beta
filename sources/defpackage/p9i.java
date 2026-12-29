@@ -1,118 +1,111 @@
 package defpackage;
 
-import android.content.ContentResolver;
-import android.content.Context;
-import android.net.Uri;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
+import android.os.SystemClock;
+import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashMap;
-public final class p9i {
-    public static final Charset b = Charset.forName("UTF-8");
-    public static final y7g c;
-    public static final y7g d;
-    public static final ConcurrentHashMap e;
-    public static final HashMap f;
-    public static Boolean g;
-    public static Long h;
-    public static final y9g i;
-    public final Context a;
+public final class p9i implements Runnable {
+    public final byte a = 1;
+    public final long b;
+    public final Object c;
+    public final Object d;
 
-    static {
-        y7g y7gVar = new y7g((byte) 2, Uri.parse("content://com.google.android.gms.phenotype/com.google.android.gms.clearcut.public"), "LogSamplingRules__", "gms:playlog:service:samplingrules_");
-        c = y7gVar;
-        d = new y7g((byte) 2, Uri.parse("content://com.google.android.gms.phenotype/com.google.android.gms.clearcut.public"), "LogSampling__", "gms:playlog:service:sampling_");
-        e = new ConcurrentHashMap();
-        f = new HashMap();
-        g = null;
-        h = null;
-        i = new y9g(y7gVar, "enable_log_sampling_rules", Boolean.FALSE, (byte) 0);
+    public p9i(mki mkiVar, hyg hygVar, long j) {
+        kbi kbiVar = kbi.UNKNOWN_EVENT;
+        this.c = mkiVar;
+        this.d = hygVar;
+        this.b = j;
     }
 
-    public p9i(Context context) {
-        this.a = context;
-        if (context != null) {
-            p8g.b(context);
-        }
-    }
-
-    public static long a(long j, String str) {
-        if (str != null && !str.isEmpty()) {
-            byte[] bytes = str.getBytes(b);
-            ByteBuffer allocate = ByteBuffer.allocate(bytes.length + 8);
-            allocate.put(bytes);
-            allocate.putLong(j);
-            return s8i.c(allocate.array());
-        }
-        return s8i.c(ByteBuffer.allocate(8).putLong(j).array());
-    }
-
-    public static boolean b(long j, long j2, long j3) {
-        if (j2 >= 0 && j3 > 0) {
-            if (j < 0) {
-                j = ((j & Long.MAX_VALUE) % j3) + (Long.MAX_VALUE % j3) + 1;
-            }
-            if (j % j3 >= j2) {
-                return false;
-            }
-            return true;
-        }
-        return true;
-    }
-
-    public static boolean c(Context context) {
-        boolean z;
-        Boolean bool = g;
-        if (bool == null) {
-            if (a1g.a(context).a.checkCallingOrSelfPermission("com.google.android.providers.gsf.permission.READ_GSERVICES") == 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            bool = Boolean.valueOf(z);
-            g = bool;
-        }
-        return bool.booleanValue();
-    }
-
-    public static long d(Context context) {
-        Object obj;
-        long j = 0;
-        Long l = 0L;
-        Long l2 = h;
-        if (l2 == null) {
-            if (context == null) {
-                return 0L;
-            }
-            if (c(context)) {
-                ContentResolver contentResolver = context.getContentResolver();
-                Uri uri = qji.a;
-                synchronized (qji.class) {
-                    qji.c(contentResolver);
-                    obj = qji.k;
-                }
-                HashMap hashMap = qji.i;
-                Long l3 = (Long) qji.a(hashMap, "android_id", l);
-                if (l3 != null) {
-                    j = l3.longValue();
-                } else {
-                    String b2 = qji.b(contentResolver, "android_id");
-                    if (b2 != null) {
-                        try {
-                            long parseLong = Long.parseLong(b2);
-                            l3 = Long.valueOf(parseLong);
-                            j = parseLong;
-                        } catch (NumberFormatException unused) {
-                        }
+    @Override
+    public final void run() {
+        byte b = this.a;
+        long j = this.b;
+        Object obj = this.d;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                v9i v9iVar = (v9i) obj2;
+                avg avgVar = (avg) obj;
+                HashMap hashMap = v9iVar.j;
+                yyh yyhVar = yyh.AGGREGATED_ON_DEVICE_IMAGE_LABEL_DETECTION;
+                if (!hashMap.containsKey(yyhVar)) {
+                    ir2 ir2Var = new ir2((byte) 2);
+                    ?? obj3 = new Object();
+                    if (ir2Var.isEmpty()) {
+                        obj3.c = ir2Var;
+                        hashMap.put(yyhVar, obj3);
+                    } else {
+                        s98.d();
+                        throw null;
                     }
-                    qji.e(obj, hashMap, "android_id", l3);
                 }
-                l = Long.valueOf(j);
-            }
-            h = l;
-        } else {
-            l = l2;
+                mdg mdgVar = (mdg) hashMap.get(yyhVar);
+                Long valueOf = Long.valueOf(j);
+                ir2 ir2Var2 = mdgVar.c;
+                Collection collection = (Collection) ir2Var2.get(avgVar);
+                if (collection == null) {
+                    ArrayList arrayList = new ArrayList(3);
+                    if (arrayList.add(valueOf)) {
+                        mdgVar.d++;
+                        ir2Var2.put(avgVar, arrayList);
+                    } else {
+                        dn7.j("New Collection violated the Collection spec");
+                        return;
+                    }
+                } else if (collection.add(valueOf)) {
+                    mdgVar.d++;
+                }
+                long elapsedRealtime = SystemClock.elapsedRealtime();
+                if (v9iVar.c(yyhVar, elapsedRealtime)) {
+                    v9iVar.i.put(yyhVar, Long.valueOf(elapsedRealtime));
+                    zkg.a(1, new o9g(v9iVar, (byte) 9));
+                    return;
+                }
+                return;
+            default:
+                mki mkiVar = (mki) obj2;
+                kbi kbiVar = kbi.AGGREGATED_ON_DEVICE_SUBJECT_SEGMENTATION_INFERENCE;
+                hyg hygVar = (hyg) obj;
+                HashMap hashMap2 = mkiVar.j;
+                if (!hashMap2.containsKey(kbiVar)) {
+                    ir2 ir2Var3 = new ir2((byte) 1);
+                    ?? obj4 = new Object();
+                    if (ir2Var3.isEmpty()) {
+                        obj4.c = ir2Var3;
+                        hashMap2.put(kbiVar, obj4);
+                    } else {
+                        s98.d();
+                        throw null;
+                    }
+                }
+                Long valueOf2 = Long.valueOf(j);
+                ir2 ir2Var4 = ((pni) hashMap2.get(kbiVar)).c;
+                Collection collection2 = (Collection) ir2Var4.get(hygVar);
+                if (collection2 == null) {
+                    ArrayList arrayList2 = new ArrayList(3);
+                    if (arrayList2.add(valueOf2)) {
+                        ir2Var4.put(hygVar, arrayList2);
+                    } else {
+                        dn7.j("New Collection violated the Collection spec");
+                        return;
+                    }
+                } else {
+                    collection2.add(valueOf2);
+                }
+                long elapsedRealtime2 = SystemClock.elapsedRealtime();
+                if (mkiVar.d(kbiVar, elapsedRealtime2)) {
+                    mkiVar.i.put(kbiVar, Long.valueOf(elapsedRealtime2));
+                    zkg.a(1, new o9g(mkiVar));
+                    return;
+                }
+                return;
         }
-        return l.longValue();
+    }
+
+    public p9i(v9i v9iVar, avg avgVar, long j) {
+        this.c = v9iVar;
+        this.d = avgVar;
+        this.b = j;
     }
 }

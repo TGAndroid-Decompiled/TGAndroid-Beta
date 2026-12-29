@@ -1,128 +1,48 @@
 package defpackage;
 
-import java.math.RoundingMode;
-public final class aoe {
-    public long a;
-    public long b;
-    public long c;
-    public final ThreadLocal d = new ThreadLocal();
+import android.graphics.Point;
+public final class aoe extends uug {
+    public final byte a;
+    public final ax7 b;
 
-    public aoe(long j) {
-        g(j);
+    public aoe(ax7 ax7Var, byte b) {
+        this.a = b;
+        this.b = ax7Var;
     }
 
-    public final synchronized long a(long j) {
-        if (j == -9223372036854775807L) {
-            return -9223372036854775807L;
+    @Override
+    public final void a() {
+        switch (this.a) {
+            case 1:
+                ((jlf) this.b).w.invalidate();
+                return;
+            default:
+                return;
         }
-        if (!f()) {
-            long j2 = this.a;
-            if (j2 == 9223372036854775806L) {
-                Long l = (Long) this.d.get();
-                l.getClass();
-                j2 = l.longValue();
-            }
-            this.b = j2 - j;
-            notifyAll();
-        }
-        this.c = j;
-        return j + this.b;
     }
 
-    public final synchronized long b(long j) {
-        if (j == -9223372036854775807L) {
-            return -9223372036854775807L;
-        }
-        long j2 = this.c;
-        if (j2 != -9223372036854775807L) {
-            String str = t7f.a;
-            long g0 = t7f.g0(j2, 90000L, 1000000L, RoundingMode.DOWN);
-            long j3 = (4294967296L + g0) / 8589934592L;
-            long j4 = ((j3 - 1) * 8589934592L) + j;
-            long j5 = (j3 * 8589934592L) + j;
-            if (Math.abs(j4 - g0) < Math.abs(j5 - g0)) {
-                j = j4;
-            } else {
-                j = j5;
-            }
-        }
-        long j6 = j;
-        String str2 = t7f.a;
-        return a(t7f.g0(j6, 1000000L, 90000L, RoundingMode.DOWN));
-    }
-
-    public final synchronized long c(long j) {
-        if (j == -9223372036854775807L) {
-            return -9223372036854775807L;
-        }
-        long j2 = this.c;
-        if (j2 != -9223372036854775807L) {
-            String str = t7f.a;
-            long g0 = t7f.g0(j2, 90000L, 1000000L, RoundingMode.DOWN);
-            long j3 = g0 / 8589934592L;
-            Long.signum(j3);
-            long j4 = (j3 * 8589934592L) + j;
-            long j5 = ((j3 + 1) * 8589934592L) + j;
-            if (j4 >= g0) {
-                j = j4;
-            } else {
-                j = j5;
-            }
-        }
-        long j6 = j;
-        String str2 = t7f.a;
-        return a(t7f.g0(j6, 1000000L, 90000L, RoundingMode.DOWN));
-    }
-
-    public final synchronized long d() {
-        long j;
-        j = this.a;
-        return (j == Long.MAX_VALUE || j == 9223372036854775806L) ? -9223372036854775807L : -9223372036854775807L;
-    }
-
-    public final synchronized long e() {
-        return this.b;
-    }
-
-    public final synchronized boolean f() {
+    @Override
+    public final void b(int i, int i2) {
         boolean z;
-        if (this.b != -9223372036854775807L) {
-            z = true;
-        } else {
-            z = false;
-        }
-        return z;
-    }
-
-    public final synchronized void g(long j) {
-        long j2;
-        this.a = j;
-        if (j == Long.MAX_VALUE) {
-            j2 = 0;
-        } else {
-            j2 = -9223372036854775807L;
-        }
-        this.b = j2;
-        this.c = -9223372036854775807L;
-    }
-
-    public final synchronized void h(long j, boolean z) {
-        boolean z2;
-        if (this.a == 9223372036854775806L) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        evh.q(z2);
-        if (f()) {
-            return;
-        }
-        if (z) {
-            this.d.set(Long.valueOf(j));
-        } else {
-            while (!f()) {
-                wait();
-            }
+        switch (this.a) {
+            case 0:
+                Point point = nm.q;
+                boolean z2 = false;
+                if (point.x <= point.y) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                if (i <= i2) {
+                    z2 = true;
+                }
+                if (z == z2) {
+                    ((ooe) this.b).C0.invalidate();
+                    return;
+                }
+                return;
+            default:
+                return;
         }
     }
 }

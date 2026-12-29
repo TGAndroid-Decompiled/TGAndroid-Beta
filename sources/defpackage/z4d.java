@@ -1,49 +1,31 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class z4d extends TLObject {
-    public static final int a = 0;
-    private int flags;
-    public long icon_emoji_id;
-    public String id;
-    public String key_url;
-    public boolean models_searchable;
-    public String title;
-    public String vendor;
+import org.telegram.tgnet.TLRPC;
+public abstract class z4d extends TLObject {
+    public long access_hash;
+    public ArrayList<u0c> attributes = new ArrayList<>();
+    public String mime_type;
+    public int size;
+    public String url;
 
-    @Override
-    public final String getName() {
-        return "agentProvider";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.models_searchable = TLObject.hasFlag(readInt32, 1);
-        this.id = inputSerializedData.readString(z);
-        this.title = inputSerializedData.readString(z);
-        this.vendor = inputSerializedData.readString(z);
-        this.key_url = inputSerializedData.readString(z);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.icon_emoji_id = inputSerializedData.readInt64(z);
+    public static z4d TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tL_webDocument_layer81;
+        if (i != -971322408) {
+            if (i != -104284986) {
+                if (i != 475467473) {
+                    tL_webDocument_layer81 = null;
+                } else {
+                    tL_webDocument_layer81 = new z4d();
+                }
+            } else {
+                tL_webDocument_layer81 = new z4d();
+            }
+        } else {
+            tL_webDocument_layer81 = new TLRPC.TL_webDocument_layer81();
         }
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1194491015);
-        int flag = TLObject.setFlag(this.flags, 1, this.models_searchable);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeString(this.id);
-        outputSerializedData.writeString(this.title);
-        outputSerializedData.writeString(this.vendor);
-        outputSerializedData.writeString(this.key_url);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeInt64(this.icon_emoji_id);
-        }
+        return (z4d) TLObject.TLdeserialize("WebDocument", tL_webDocument_layer81, inputSerializedData, i, z);
     }
 }

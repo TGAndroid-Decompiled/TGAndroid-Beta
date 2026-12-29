@@ -1,73 +1,71 @@
 package defpackage;
 
-import android.os.Bundle;
-import java.util.HashSet;
-public final class a37 {
-    public static final oha f;
-    public static final oha g;
-    public static final lo8 h;
-    public static final lo8 i;
-    public final oha a;
-    public final lo8 b;
-    public final dv5 c;
-    public final dv5 d;
-    public final Bundle e;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.ImageButton;
+import androidx.mediarouter.app.MediaRouteVolumeSlider;
+import java.util.HashMap;
+public abstract class a37 extends ci9 {
+    public v37 v;
+    public final ImageButton w;
+    public final MediaRouteVolumeSlider x;
+    public final i37 y;
 
-    static {
-        int i2;
-        HashSet hashSet = new HashSet();
-        oh9 oh9Var = nha.d;
-        int i3 = 0;
-        while (true) {
-            int i4 = oh9Var.d;
-            i2 = oh9Var.d;
-            if (i3 >= i4) {
-                break;
-            }
-            hashSet.add(new nha(((Integer) oh9Var.get(i3)).intValue()));
-            i3++;
+    public a37(i37 i37Var, View view, ImageButton imageButton, MediaRouteVolumeSlider mediaRouteVolumeSlider) {
+        super(view);
+        int color;
+        int color2;
+        this.y = i37Var;
+        this.w = imageButton;
+        this.x = mediaRouteVolumeSlider;
+        Context context = i37Var.H;
+        Drawable a = wsg.a(context, 2131232009);
+        if (vvh.h(context)) {
+            a.setTint(context.getColor(2131099765));
         }
-        oh9 oh9Var2 = nha.e;
-        for (int i5 = 0; i5 < oh9Var2.d; i5++) {
-            hashSet.add(new nha(((Integer) oh9Var2.get(i5)).intValue()));
+        imageButton.setImageDrawable(a);
+        if (vvh.h(context)) {
+            color = context.getColor(2131099757);
+            color2 = context.getColor(2131099755);
+        } else {
+            color = context.getColor(2131099756);
+            color2 = context.getColor(2131099754);
         }
-        f = new oha(hashSet);
-        HashSet hashSet2 = new HashSet();
-        for (int i6 = 0; i6 < i2; i6++) {
-            hashSet2.add(new nha(((Integer) oh9Var.get(i6)).intValue()));
-        }
-        g = new oha(hashSet2);
-        f98 f98Var = new f98((byte) 22);
-        oh9 oh9Var3 = nha.f;
-        f98Var.r(oh9Var3);
-        f98Var.r(nha.g);
-        f98Var.r(nha.d);
-        f98Var.r(nha.e);
-        new oha((HashSet) f98Var.b);
-        HashSet hashSet3 = new HashSet();
-        for (int i7 = 0; i7 < oh9Var3.d; i7++) {
-            hashSet3.add(new nha(((Integer) oh9Var3.get(i7)).intValue()));
-        }
-        for (int i8 = 0; i8 < i2; i8++) {
-            hashSet3.add(new nha(((Integer) oh9Var.get(i8)).intValue()));
-        }
-        new oha(hashSet3);
-        ko8 ko8Var = new ko8();
-        cp4 cp4Var = ko8.b;
-        e51 e51Var = ko8Var.a;
-        e51Var.e(cp4Var);
-        e51Var.e(ko8.c);
-        h = ko8Var.b();
-        ko8 ko8Var2 = new ko8();
-        ko8Var2.a.e(cp4Var);
-        i = ko8Var2.b();
+        mediaRouteVolumeSlider.a(color, color2);
     }
 
-    public a37(oha ohaVar, lo8 lo8Var, dv5 dv5Var, dv5 dv5Var2, Bundle bundle) {
-        this.a = ohaVar;
-        this.b = lo8Var;
-        this.c = dv5Var;
-        this.d = dv5Var2;
-        this.e = bundle;
+    public final void t(v37 v37Var) {
+        boolean z;
+        this.v = v37Var;
+        int i = v37Var.p;
+        if (i == 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        ImageButton imageButton = this.w;
+        imageButton.setActivated(z);
+        imageButton.setOnClickListener(new g6(this, (byte) 11));
+        v37 v37Var2 = this.v;
+        MediaRouteVolumeSlider mediaRouteVolumeSlider = this.x;
+        mediaRouteVolumeSlider.setTag(v37Var2);
+        mediaRouteVolumeSlider.setMax(v37Var.q);
+        mediaRouteVolumeSlider.setProgress(i);
+        mediaRouteVolumeSlider.setOnSeekBarChangeListener(this.y.O);
+    }
+
+    public final void u(boolean z) {
+        ImageButton imageButton = this.w;
+        if (imageButton.isActivated() == z) {
+            return;
+        }
+        imageButton.setActivated(z);
+        HashMap hashMap = this.y.R;
+        if (z) {
+            hashMap.put(this.v.c, Integer.valueOf(this.x.getProgress()));
+        } else {
+            hashMap.remove(this.v.c);
+        }
     }
 }

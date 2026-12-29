@@ -1,28 +1,27 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 public final class s8e extends TLMethod {
-    public h4c call;
-    public byte[] encrypted_message;
+    public ArrayList<w9c> stargift = new ArrayList<>();
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+        return cid.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "phone.sendGroupCallEncryptedMessage";
+        return "payments.getSavedStarGift";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-441473683);
-        this.call.serializeToStream(outputSerializedData);
-        outputSerializedData.writeByteArray(this.encrypted_message);
+        outputSerializedData.writeInt32(-1269456634);
+        Vector.serialize(outputSerializedData, this.stargift);
     }
 }

@@ -38,46 +38,46 @@ public final class fg implements RequestDelegate {
         switch (b) {
             case 0:
                 j5 j5Var = (j5) obj;
-                if (tLObject instanceof ezc) {
-                    gj7.w1(j5Var.a).f4((ezc) tLObject, false);
+                if (tLObject instanceof y1d) {
+                    mk7.w1(j5Var.a).d4((y1d) tLObject, false);
                     return;
                 }
                 return;
             case 1:
-                nm.h3(new jy6((Object) ((st) obj), (Object) tL_error, (Object) tLObject, (byte) 9));
+                nm.h3(new qz6((st) obj, tL_error, tLObject, (byte) 10));
                 return;
             case 2:
-                nm.h3(new jy6((Object) ((cf0) obj), (Object) tL_error, (Object) tLObject, (byte) 14));
+                nm.h3(new qz6((cf0) obj, tL_error, tLObject, (byte) 15));
                 return;
             case 3:
                 nm.h3(new j20((ml0) obj, tLObject, (byte) 10));
                 return;
             case 4:
-                taa taaVar = (taa) obj;
+                nca ncaVar = (nca) obj;
                 if (tLObject != null) {
-                    r8d r8dVar = (r8d) tLObject;
+                    lbd lbdVar = (lbd) tLObject;
                     HashMap hashMap = new HashMap();
                     ArrayList arrayList = new ArrayList();
-                    for (int i2 = 0; i2 < r8dVar.countries.size(); i2++) {
-                        t8d t8dVar = r8dVar.countries.get(i2);
-                        String str2 = t8dVar.name;
+                    for (int i2 = 0; i2 < lbdVar.countries.size(); i2++) {
+                        nbd nbdVar = lbdVar.countries.get(i2);
+                        String str2 = nbdVar.name;
                         if (str2 != null) {
-                            t8dVar.default_name = str2;
+                            nbdVar.default_name = str2;
                         }
-                        if (!t8dVar.hidden && !t8dVar.iso2.equalsIgnoreCase("FT")) {
-                            String upperCase = t8dVar.default_name.substring(0, 1).toUpperCase();
+                        if (!nbdVar.hidden && !nbdVar.iso2.equalsIgnoreCase("FT")) {
+                            String upperCase = nbdVar.default_name.substring(0, 1).toUpperCase();
                             List list = (List) hashMap.get(upperCase);
                             if (list == null) {
                                 list = new ArrayList();
                                 hashMap.put(upperCase, list);
                                 arrayList.add(upperCase);
                             }
-                            list.add(t8dVar);
+                            list.add(nbdVar);
                         }
                     }
                     if (Build.VERSION.SDK_INT >= 24) {
-                        if (ki6.D0().y != null) {
-                            locale = ki6.D0().y;
+                        if (fj6.D0().y != null) {
+                            locale = fj6.D0().y;
                         } else {
                             locale = Locale.getDefault();
                         }
@@ -91,42 +91,42 @@ public final class fg implements RequestDelegate {
                     for (List list2 : hashMap.values()) {
                         Collections.sort(list2, new kp0(uaVar, (byte) 0));
                     }
-                    nm.h3(new jy6(taaVar, hashMap, arrayList, (byte) 20));
+                    nm.h3(new qz6(ncaVar, hashMap, arrayList, (byte) 21));
                     return;
                 }
                 return;
             case 5:
-                mg2 mg2Var = (mg2) obj;
+                ng2 ng2Var = (ng2) obj;
                 if (tLObject != null) {
-                    r8d r8dVar2 = (r8d) tLObject;
+                    lbd lbdVar2 = (lbd) tLObject;
                     HashMap hashMap2 = new HashMap();
                     ArrayList arrayList2 = new ArrayList();
-                    for (int i3 = 0; i3 < r8dVar2.countries.size(); i3++) {
-                        t8d t8dVar2 = r8dVar2.countries.get(i3);
-                        boolean equalsIgnoreCase = t8dVar2.iso2.equalsIgnoreCase("FT");
-                        String str3 = t8dVar2.name;
+                    for (int i3 = 0; i3 < lbdVar2.countries.size(); i3++) {
+                        nbd nbdVar2 = lbdVar2.countries.get(i3);
+                        boolean equalsIgnoreCase = nbdVar2.iso2.equalsIgnoreCase("FT");
+                        String str3 = nbdVar2.name;
                         if (str3 != null) {
-                            t8dVar2.default_name = str3;
+                            nbdVar2.default_name = str3;
                         }
-                        if (!t8dVar2.hidden || equalsIgnoreCase) {
+                        if (!nbdVar2.hidden || equalsIgnoreCase) {
                             if (equalsIgnoreCase) {
-                                String M0 = ki6.M0(2131750439, null);
-                                t8dVar2.default_name = M0;
-                                t8dVar2.name = M0;
+                                String M0 = fj6.M0(2131750439, null);
+                                nbdVar2.default_name = M0;
+                                nbdVar2.name = M0;
                             }
-                            String upperCase2 = t8dVar2.default_name.substring(0, 1).toUpperCase();
+                            String upperCase2 = nbdVar2.default_name.substring(0, 1).toUpperCase();
                             List list3 = (List) hashMap2.get(upperCase2);
                             if (list3 == null) {
                                 list3 = new ArrayList();
                                 hashMap2.put(upperCase2, list3);
                                 arrayList2.add(upperCase2);
                             }
-                            list3.add(t8dVar2);
+                            list3.add(nbdVar2);
                         }
                     }
                     if (Build.VERSION.SDK_INT >= 24) {
-                        if (ki6.D0().y != null) {
-                            locale2 = ki6.D0().y;
+                        if (fj6.D0().y != null) {
+                            locale2 = fj6.D0().y;
                         } else {
                             locale2 = Locale.getDefault();
                         }
@@ -140,7 +140,7 @@ public final class fg implements RequestDelegate {
                     for (List list4 : hashMap2.values()) {
                         Collections.sort(list4, new kp0(uaVar2, (byte) 1));
                     }
-                    nm.h3(new jy6(mg2Var, hashMap2, arrayList2, (byte) 22));
+                    nm.h3(new qz6(ng2Var, hashMap2, arrayList2, (byte) 23));
                     return;
                 }
                 return;
@@ -151,57 +151,57 @@ public final class fg implements RequestDelegate {
                 nm.h3(new j20((zu0) obj, tLObject, (byte) 20));
                 return;
             case 8:
-                nm.h3(new z11((p51) obj, tLObject, (byte) 4));
+                nm.h3(new a21((q51) obj, tLObject, (byte) 4));
                 return;
             case 9:
-                x51 x51Var = (x51) obj;
-                x51Var.getClass();
-                nm.h3(new fx0(x51Var, tL_error, tLObject, (byte) 5));
+                y51 y51Var = (y51) obj;
+                y51Var.getClass();
+                nm.h3(new kw0(y51Var, tL_error, tLObject, (byte) 6));
                 return;
             case 10:
-                nm.h3(new fx0((za1) obj, tL_error, tLObject, (byte) 12));
+                nm.h3(new kw0((ab1) obj, tL_error, tLObject, (byte) 13));
                 return;
             case 11:
-                nm.h3(new az1((p32) obj, tL_error, (byte) 11));
+                nm.h3(new bz1((q32) obj, tL_error, (byte) 11));
                 return;
             case 12:
-                nm.h3(new va2((wa2) obj, (byte) 0));
+                nm.h3(new wa2((xa2) obj, (byte) 0));
                 return;
             case 13:
-                nm.h3(new zb2((dc2) obj, tLObject, (byte) 0));
+                nm.h3(new ac2((ec2) obj, tLObject, (byte) 0));
                 return;
             case 14:
-                uh2 uh2Var = (uh2) obj;
+                vh2 vh2Var = (vh2) obj;
                 if (tLObject != null) {
-                    ezc ezcVar = (ezc) tLObject;
-                    uh2Var.getMessagesController().f4(ezcVar, false);
-                    if (!ezcVar.chats.isEmpty()) {
-                        nm.i3(new zb2(uh2Var, ezcVar, (byte) 15), 1000L);
+                    y1d y1dVar = (y1d) tLObject;
+                    vh2Var.getMessagesController().d4(y1dVar, false);
+                    if (!y1dVar.chats.isEmpty()) {
+                        nm.i3(new ac2(vh2Var, y1dVar, (byte) 15), 1000L);
                         return;
                     }
                     return;
                 }
                 return;
             case 15:
-                bw2 bw2Var = (bw2) obj;
-                bw2Var.getClass();
-                nm.h3(new pv2(bw2Var, (byte) 2));
+                cw2 cw2Var = (cw2) obj;
+                cw2Var.getClass();
+                nm.h3(new qv2(cw2Var, (byte) 2));
                 return;
             case 16:
-                nm.h3(new yw2((t33) obj, tLObject, (byte) 14));
+                nm.h3(new zw2((u33) obj, tLObject, (byte) 14));
                 return;
             case 17:
                 DataSettingsActivity dataSettingsActivity = (DataSettingsActivity) obj;
                 dataSettingsActivity.getClass();
-                nm.h3(new b93(dataSettingsActivity, (byte) 0));
+                nm.h3(new c93(dataSettingsActivity, (byte) 0));
                 return;
             case 18:
-                nm.h3(new zg3((qn3) obj, tLObject, (byte) 9));
+                nm.h3(new ah3((rn3) obj, tLObject, (byte) 9));
                 return;
             case 19:
-                i5a i5aVar = (i5a) obj;
-                i5aVar.getClass();
-                nm.h3(new zg3(i5aVar, tLObject, (byte) 11));
+                e7a e7aVar = (e7a) obj;
+                e7aVar.getClass();
+                nm.h3(new ah3(e7aVar, tLObject, (byte) 11));
                 return;
             case 20:
                 CountDownLatch countDownLatch = (CountDownLatch) obj;
@@ -212,18 +212,18 @@ public final class fg implements RequestDelegate {
                     while (i < size) {
                         Object obj2 = arrayList4.get(i);
                         i++;
-                        if (obj2 instanceof xsc) {
-                            xsc xscVar = (xsc) obj2;
-                            if (xscVar.document instanceof TLRPC.TL_document) {
-                                arrayList3.add(xscVar);
+                        if (obj2 instanceof pvc) {
+                            pvc pvcVar = (pvc) obj2;
+                            if (pvcVar.document instanceof TLRPC.TL_document) {
+                                arrayList3.add(pvcVar);
                             }
                         }
                     }
-                    synchronized (cr3.class) {
-                        cr3.a = arrayList3;
-                        cr3.l(arrayList3);
+                    synchronized (dr3.class) {
+                        dr3.a = arrayList3;
+                        dr3.l(arrayList3);
                     }
-                    tg4.b("Dictation: speech models: " + arrayList3.size() + " from the server");
+                    ug4.b("Dictation: speech models: " + arrayList3.size() + " from the server");
                     DictationAsr.r0();
                     DictationAsr.v();
                 } else {
@@ -233,49 +233,49 @@ public final class fg implements RequestDelegate {
                     } else {
                         str = null;
                     }
-                    g59.r(str, sb);
+                    y69.r(str, sb);
                 }
-                synchronized (cr3.class) {
-                    cr3.c = null;
+                synchronized (dr3.class) {
+                    dr3.c = null;
                 }
                 countDownLatch.countDown();
                 return;
             case 21:
-                nm.h3(new og2((au3) obj, tLObject, (byte) 2));
+                nm.h3(new pg2((bu3) obj, tLObject, (byte) 2));
                 return;
             case 22:
-                nm.h3(new b04((c04) obj, tLObject, (byte) 0));
+                nm.h3(new c04((d04) obj, tLObject, (byte) 0));
                 return;
             case 23:
-                nm.h3(new b04((v34) obj, tLObject, (byte) 3));
+                nm.h3(new c04((w34) obj, tLObject, (byte) 3));
                 return;
             case 24:
-                z44 z44Var = (z44) obj;
+                a54 a54Var = (a54) obj;
                 if (tLObject != null) {
-                    nm.h3(new b04(z44Var, tLObject, (byte) 7));
+                    nm.h3(new c04(a54Var, tLObject, (byte) 7));
                     return;
                 }
                 return;
             case 25:
-                nm.h3(new rj4((vj4) obj, tL_error, tLObject, (byte) 0));
+                nm.h3(new oj4((wj4) obj, tL_error, tLObject, (byte) 1));
                 return;
             case 26:
-                xl4 xl4Var = (xl4) obj;
-                if (xl4Var != null) {
-                    nm.h3(xl4Var);
+                yl4 yl4Var = (yl4) obj;
+                if (yl4Var != null) {
+                    nm.h3(yl4Var);
                     return;
                 }
                 return;
             case 27:
-                nm.h3(new mj4((j95) obj, tLObject, (byte) 25));
+                nm.h3(new nj4((k95) obj, tLObject, (byte) 25));
                 return;
             case 28:
-                nm.h3(new rj4((kd5) obj, tL_error, tLObject, (byte) 21));
+                nm.h3(new oj4((md5) obj, tL_error, tLObject, (byte) 22));
                 return;
             default:
-                rf5 rf5Var = (rf5) obj;
-                if (tLObject instanceof jzc) {
-                    gj7.w1(rf5Var.b.m1.a).f4((jzc) tLObject, false);
+                tf5 tf5Var = (tf5) obj;
+                if (tLObject instanceof d2d) {
+                    mk7.w1(tf5Var.b.m1.a).d4((d2d) tLObject, false);
                     return;
                 }
                 return;

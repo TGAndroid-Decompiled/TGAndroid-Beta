@@ -9,8 +9,8 @@ public final class nk {
     public final int g;
     public final int h;
 
-    public nk(defpackage.wie r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nk.<init>(wie):void");
+    public nk(defpackage.ule r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nk.<init>(ule):void");
     }
 
     public nk(int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9) {

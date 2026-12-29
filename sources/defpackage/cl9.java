@@ -1,13 +1,7 @@
 package defpackage;
-public enum cl9 {
-    b(2131745700, "BY_PRICE"),
-    c(2131745700, "BY_PRICE_DESC"),
-    d(2131745704, "BY_DATE"),
-    e(2131745702, "BY_NUMBER");
-    
-    public final int a;
 
-    cl9(int i, String str) {
-        this.a = r2;
-    }
+import org.telegram.ui.Components.EditTextBoldCursor;
+public abstract class cl9 extends dz0 {
+    public bl9 k1;
+    public EditTextBoldCursor l1;
 }

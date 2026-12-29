@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.ui.l;
-public final class cv extends lsg {
+public final class cv extends fwg {
     public final byte a;
     public final Object b;
 
@@ -14,7 +14,7 @@ public final class cv extends lsg {
     public final void a() {
         switch (this.a) {
             case 3:
-                ((rma) this.b).S1 = true;
+                ((noa) this.b).S1 = true;
                 return;
             default:
                 return;
@@ -29,17 +29,17 @@ public final class cv extends lsg {
         switch (b) {
             case 0:
                 l lVar = (l) obj;
-                che cheVar = lVar.U0;
-                if (cheVar == null || !cheVar.w()) {
+                yje yjeVar = lVar.U0;
+                if (yjeVar == null || !yjeVar.w()) {
                     return true;
                 }
                 lVar.U0.e(false);
                 return false;
             case 1:
-                z = ((pc5) obj).m;
+                z = ((rc5) obj).m;
                 break;
             case 2:
-                z = ((fd5) obj).d;
+                z = ((hd5) obj).d;
                 break;
             default:
                 return super.b();

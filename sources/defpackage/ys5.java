@@ -1,61 +1,111 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class ys5 {
-    public final String a;
-    public final float b;
-    public final int c;
-    public final String d;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.util.Log;
+import com.google.android.gms.tasks.Task;
+import java.io.Closeable;
+import java.io.InputStream;
+import java.net.URL;
+import java.net.URLConnection;
+import java.util.ArrayDeque;
+import java.util.concurrent.Future;
+public final class ys5 implements Closeable {
+    public final URL a;
+    public volatile Future b;
+    public Task c;
 
-    public ys5(float f, int i, String str, String str2) {
-        int i2 = feh.a;
-        this.a = str == null ? "" : str;
-        this.b = f;
-        this.c = i;
-        this.d = str2;
+    public ys5(URL url) {
+        this.a = url;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final Bitmap a() {
+        byte[] a;
+        int i;
+        boolean isLoggable = Log.isLoggable("FirebaseMessaging", 4);
+        URL url = this.a;
+        if (isLoggable) {
+            Log.i("FirebaseMessaging", "Starting download of: " + url);
         }
-        if (!(obj instanceof ys5)) {
-            return false;
+        URLConnection openConnection = url.openConnection();
+        if (openConnection.getContentLength() <= 1048576) {
+            InputStream inputStream = openConnection.getInputStream();
+            try {
+                c71 c71Var = new c71(inputStream);
+                ArrayDeque arrayDeque = new ArrayDeque(20);
+                int i2 = 128;
+                int i3 = 0;
+                loop0: while (true) {
+                    int i4 = 2;
+                    if (i3 < 2147483639) {
+                        int min = Math.min(i2, 2147483639 - i3);
+                        byte[] bArr = new byte[min];
+                        arrayDeque.add(bArr);
+                        int i5 = 0;
+                        while (i5 < min) {
+                            int read = c71Var.read(bArr, i5, min - i5);
+                            if (read == -1) {
+                                a = cxg.a(arrayDeque, i3);
+                                break loop0;
+                            }
+                            i5 += read;
+                            i3 += read;
+                        }
+                        long j = i2;
+                        if (i2 < 4096) {
+                            i4 = 4;
+                        }
+                        long j2 = j * i4;
+                        if (j2 > 2147483647L) {
+                            i = Integer.MAX_VALUE;
+                        } else if (j2 < -2147483648L) {
+                            i = Integer.MIN_VALUE;
+                        } else {
+                            i = (int) j2;
+                        }
+                        i2 = i;
+                    } else if (c71Var.read() == -1) {
+                        a = cxg.a(arrayDeque, 2147483639);
+                    } else {
+                        throw new OutOfMemoryError("input is too large to fit in a byte array");
+                    }
+                }
+                if (inputStream != null) {
+                    inputStream.close();
+                }
+                if (Log.isLoggable("FirebaseMessaging", 2)) {
+                    Log.v("FirebaseMessaging", "Downloaded " + a.length + " bytes from " + url);
+                }
+                if (a.length <= 1048576) {
+                    Bitmap decodeByteArray = BitmapFactory.decodeByteArray(a, 0, a.length);
+                    if (decodeByteArray != null) {
+                        if (Log.isLoggable("FirebaseMessaging", 3)) {
+                            Log.d("FirebaseMessaging", "Successfully downloaded image: " + url);
+                        }
+                        return decodeByteArray;
+                    }
+                    jz.f(url, "Failed to decode image: ");
+                    return null;
+                }
+                ej6.n("Image exceeds max size of 1048576");
+                return null;
+            } catch (Throwable th) {
+                if (inputStream != null) {
+                    try {
+                        inputStream.close();
+                    } catch (Throwable th2) {
+                        th.addSuppressed(th2);
+                    }
+                }
+                throw th;
+            }
         }
-        ys5 ys5Var = (ys5) obj;
-        if (tth.a(this.a, ys5Var.a) && Float.compare(this.b, ys5Var.b) == 0 && this.c == ys5Var.c && tth.a(this.d, ys5Var.d)) {
-            return true;
-        }
-        return false;
+        ej6.n("Content-Length exceeds max size of 1048576");
+        return null;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, Float.valueOf(this.b), Integer.valueOf(this.c), this.d});
-    }
-
-    public final String toString() {
-        y7g y7gVar = new y7g(ys5.class.getSimpleName(), (byte) 11);
-        y7g y7gVar2 = new y7g((byte) 8);
-        ((y7g) y7gVar.d).d = y7gVar2;
-        y7gVar.d = y7gVar2;
-        y7gVar2.b = this.a;
-        y7gVar2.c = "text";
-        String valueOf = String.valueOf(this.b);
-        y7g y7gVar3 = new y7g((byte) 8);
-        ((y7g) y7gVar.d).d = y7gVar3;
-        y7gVar.d = y7gVar3;
-        y7gVar3.b = valueOf;
-        y7gVar3.c = "confidence";
-        String valueOf2 = String.valueOf(this.c);
-        y7g y7gVar4 = new y7g((byte) 8);
-        ((y7g) y7gVar.d).d = y7gVar4;
-        y7gVar4.b = valueOf2;
-        y7gVar4.c = "index";
-        y7g y7gVar5 = new y7g((byte) 8);
-        y7gVar4.d = y7gVar5;
-        y7gVar.d = y7gVar5;
-        y7gVar5.b = this.d;
-        y7gVar5.c = "mid";
-        return y7gVar.toString();
+    @Override
+    public final void close() {
+        this.b.cancel(true);
     }
 }

@@ -1,18 +1,33 @@
 package defpackage;
 
-import android.view.View;
-import android.view.WindowInsets;
-public abstract class vdf {
-    public static WindowInsets a(View view, WindowInsets windowInsets) {
-        int i = hef.a;
-        return view.dispatchApplyWindowInsets(windowInsets);
+import android.text.TextUtils;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+public final class vdf extends TLRPC.TL_messageEntityCustomEmoji {
+    public String a;
+    public wdf b;
+    public byte c;
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        super.readParams(inputSerializedData, z);
+        this.c = inputSerializedData.readByte(z);
+        if (inputSerializedData.readBool(z)) {
+            this.a = inputSerializedData.readString(z);
+        }
+        if (TextUtils.isEmpty(this.a)) {
+            this.a = null;
+        }
     }
 
-    public static WindowInsets b(View view, WindowInsets windowInsets) {
-        return view.onApplyWindowInsets(windowInsets);
-    }
-
-    public static void c(View view) {
-        view.requestApplyInsets();
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        super.serializeToStream(outputSerializedData);
+        outputSerializedData.writeByte(this.c);
+        outputSerializedData.writeBool(!TextUtils.isEmpty(this.a));
+        if (!TextUtils.isEmpty(this.a)) {
+            outputSerializedData.writeString(this.a);
+        }
     }
 }

@@ -1,28 +1,37 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-public final class kld extends TLMethod {
-    public t1d settings;
-    public i9c wallpaper;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
-    }
+import org.telegram.tgnet.Vector;
+public final class kld extends ild {
+    public int dc_id;
+    public byte[] encryption_iv;
+    public byte[] encryption_key;
+    public ArrayList<f3c> file_hashes;
+    public byte[] file_token;
 
     @Override
     public final String getName() {
-        return "account.installWallPaper";
+        return "upload.fileCdnRedirect";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.dc_id = inputSerializedData.readInt32(z);
+        this.file_token = inputSerializedData.readByteArray(z);
+        this.encryption_key = inputSerializedData.readByteArray(z);
+        this.encryption_iv = inputSerializedData.readByteArray(z);
+        this.file_hashes = Vector.deserialize(inputSerializedData, new akd((byte) 7), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-18000023);
-        this.wallpaper.serializeToStream(outputSerializedData);
-        this.settings.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-242427324);
+        outputSerializedData.writeInt32(this.dc_id);
+        outputSerializedData.writeByteArray(this.file_token);
+        outputSerializedData.writeByteArray(this.encryption_key);
+        outputSerializedData.writeByteArray(this.encryption_iv);
+        Vector.serialize(outputSerializedData, this.file_hashes);
     }
 }

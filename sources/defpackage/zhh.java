@@ -1,12 +1,10 @@
 package defpackage;
+
+import java.util.logging.Logger;
 public abstract class zhh {
-    public static Exception a(h1 h1Var, String str, Exception exc) {
-        if (exc instanceof n33) {
-            return new n33(h1Var, str);
-        }
-        if (exc instanceof w05) {
-            return new w05(h1Var, str);
-        }
-        throw new Exception();
+    public static final int a = 0;
+
+    static {
+        Logger.getLogger(zhh.class.getName());
     }
 }

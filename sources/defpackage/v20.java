@@ -8,7 +8,7 @@ import org.telegram.ui.Components.q;
 import org.telegram.ui.PremiumPreviewFragment;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.ThemeActivity;
-public final class v20 implements dke {
+public final class v20 implements bne {
     public final byte a;
     public final Object b;
 
@@ -31,9 +31,9 @@ public final class v20 implements dke {
                 ((j40) obj).A0();
                 return;
             case 1:
-                ni3 ni3Var = ((s81) obj).d0;
-                if (ni3Var != null) {
-                    ni3Var.p0(aje.v0(null, aje.b5, false));
+                oi3 oi3Var = ((t81) obj).d0;
+                if (oi3Var != null) {
+                    oi3Var.p0(yle.v0(null, yle.b5, false));
                     return;
                 }
                 return;
@@ -41,56 +41,56 @@ public final class v20 implements dke {
                 ((yv1) obj).Ib();
                 return;
             case 3:
-                ((a62) obj).f0();
+                ((b62) obj).f0();
                 return;
             case 4:
-                ((ze2) obj).h.f();
+                ((af2) obj).h.f();
                 return;
             case 5:
                 q qVar = (q) obj;
                 r7 r7Var = qVar.M;
-                r7Var.setIconColor(aje.u0(aje.A6, qVar.h0));
-                aje.B1(aje.u0(aje.C5, qVar.h0), r7Var.getBackground());
-                r7Var.O(aje.u0(aje.y8, qVar.h0), false);
-                r7Var.O(aje.u0(aje.z8, qVar.h0), true);
-                r7Var.I(aje.u0(aje.A8, qVar.h0));
+                r7Var.setIconColor(yle.u0(yle.A6, qVar.h0));
+                yle.B1(yle.u0(yle.C5, qVar.h0), r7Var.getBackground());
+                r7Var.P(yle.u0(yle.y8, qVar.h0), false);
+                r7Var.P(yle.u0(yle.z8, qVar.h0), true);
+                r7Var.J(yle.u0(yle.A8, qVar.h0));
                 return;
             case 6:
-                zm3 zm3Var = (zm3) obj;
-                hm3 hm3Var = zm3Var.G0;
-                if (hm3Var != null) {
-                    r6 actionMode = hm3Var.getActionMode();
+                an3 an3Var = (an3) obj;
+                im3 im3Var = an3Var.G0;
+                if (im3Var != null) {
+                    r6 actionMode = im3Var.getActionMode();
                     if (actionMode != null) {
-                        cke.h(aje.q8, zm3Var.getResourceProvider(), actionMode);
+                        ane.h(yle.q8, an3Var.getResourceProvider(), actionMode);
                     }
-                    r7 speedItem = zm3Var.G0.getSpeedItem();
+                    r7 speedItem = an3Var.G0.getSpeedItem();
                     if (speedItem != null) {
-                        speedItem.getIconView().setColorFilter(new PorterDuffColorFilter(zm3Var.getThemedColor(aje.s8), PorterDuff.Mode.SRC_IN));
+                        speedItem.getIconView().setColorFilter(new PorterDuffColorFilter(an3Var.getThemedColor(yle.s8), PorterDuff.Mode.SRC_IN));
                         return;
                     }
                     return;
                 }
                 return;
             case 7:
-                ((y85) obj).F0();
+                ((z85) obj).F0();
                 return;
             case 8:
-                ((az5) obj).i0(true);
+                ((bz5) obj).i0(true);
                 return;
             case 9:
-                ((po6) obj).g2();
+                ((kp6) obj).g2();
                 return;
             case 10:
-                ((xq6) obj).l0();
+                ((sr6) obj).l0();
                 return;
             case 11:
-                ((dd7) obj).k0();
+                ((je7) obj).k0();
                 return;
             case 12:
-                ((uc8) obj).R0();
+                ((ne8) obj).R0();
                 return;
             case 13:
-                ((ir8) obj).D0();
+                ((at8) obj).D0();
                 return;
             case 14:
                 ((PremiumPreviewFragment) obj).H0();
@@ -100,12 +100,12 @@ public final class v20 implements dke {
                 ((ProfileActivity) obj).d4();
                 return;
             case 16:
-                ((zc9) obj).b.f();
+                ((re9) obj).b.f();
                 return;
             case 17:
-                m5a m5aVar = ((hm3) obj).D0;
-                if (m5aVar != null) {
-                    m5aVar.setTextColor(aje.v0(null, aje.s8, false));
+                i7a i7aVar = ((im3) obj).D0;
+                if (i7aVar != null) {
+                    i7aVar.setTextColor(yle.v0(null, yle.s8, false));
                     return;
                 }
                 return;
@@ -113,10 +113,10 @@ public final class v20 implements dke {
                 ((Runnable) obj).run();
                 return;
             case 19:
-                ((z9b) obj).A0();
+                ((sbb) obj).A0();
                 return;
             case 20:
-                ((tcb) obj).N0(false);
+                ((meb) obj).N0(false);
                 return;
             case 21:
                 ThemeActivity themeActivity = (ThemeActivity) obj;
@@ -124,43 +124,43 @@ public final class v20 implements dke {
                     View childAt = themeActivity.b.getChildAt(i);
                     if (childAt instanceof at) {
                         ((at) childAt).getAdapter().f();
-                    } else if (childAt instanceof wb8) {
-                        ((wb8) childAt).updateColors();
+                    } else if (childAt instanceof qd8) {
+                        ((qd8) childAt).updateColors();
                     }
                 }
                 for (int i2 = 0; i2 < themeActivity.b.getCachedChildCount(); i2++) {
                     View S = themeActivity.b.S(i2);
                     if (S instanceof at) {
                         ((at) S).getAdapter().f();
-                    } else if (S instanceof wb8) {
-                        ((wb8) S).updateColors();
+                    } else if (S instanceof qd8) {
+                        ((qd8) S).updateColors();
                     }
                 }
                 for (int i3 = 0; i3 < themeActivity.b.getHiddenChildCount(); i3++) {
                     View Z = themeActivity.b.Z(i3);
                     if (Z instanceof at) {
                         ((at) Z).getAdapter().f();
-                    } else if (Z instanceof wb8) {
-                        ((wb8) Z).updateColors();
+                    } else if (Z instanceof qd8) {
+                        ((qd8) Z).updateColors();
                     }
                 }
                 for (int i4 = 0; i4 < themeActivity.b.getAttachedScrapChildCount(); i4++) {
                     View R = themeActivity.b.R(i4);
                     if (R instanceof at) {
                         ((at) R).getAdapter().f();
-                    } else if (R instanceof wb8) {
-                        ((wb8) R).updateColors();
+                    } else if (R instanceof qd8) {
+                        ((qd8) R).updateColors();
                     }
                 }
                 return;
             case 22:
-                ((ple) obj).a1();
+                ((ooe) obj).a1();
                 return;
             case 23:
-                ((dse) obj).h0();
+                ((eve) obj).h0();
                 return;
             default:
-                ((g1f) obj).d();
+                ((y4f) obj).d();
                 return;
         }
     }

@@ -1,67 +1,74 @@
 package defpackage;
 
 import android.app.Activity;
+import android.content.Context;
+import android.graphics.Point;
+import android.graphics.Rect;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.ui.Dictation.DictationAsr;
-public final class vwa implements View.OnClickListener {
-    public final byte a;
-    public final xwa b;
+public abstract class vwa extends uwa {
+    public Activity a0;
+    public final Rect b0;
+    public int c0;
+    public boolean d0;
 
-    public vwa(xwa xwaVar, byte b) {
-        this.a = b;
-        this.b = xwaVar;
+    public vwa(Context context, Activity activity) {
+        super(context, null);
+        this.b0 = new Rect();
+        setActivity(activity);
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        xwa xwaVar = this.b;
-        switch (b) {
-            case 0:
-                DictationAsr.D0(!DictationAsr.M());
-                xwaVar.r0();
-                return;
-            default:
-                Activity parentActivity = xwaVar.getParentActivity();
-                wie resourceProvider = xwaVar.getResourceProvider();
-                int i = aje.H6;
-                t1 t1Var = new t1((byte) 13, parentActivity, false);
-                t1Var.setOrientation(1);
-                t1Var.addView(new swa(i, resourceProvider, parentActivity), nqh.t(-1, 120, 1, 0, 16, 0, 10));
-                TextView textView = new TextView(parentActivity);
-                textView.setTextSize(1, 20.0f);
-                int i2 = aje.d5;
-                textView.setTextColor(aje.u0(i2, resourceProvider));
-                textView.setTypeface(nm.o());
-                textView.setGravity(1);
-                textView.setText(ki6.M0(2131744739, null));
-                t1Var.addView(textView, nqh.t(-1, -2, 1, 32, 0, 32, 9));
-                TextView textView2 = new TextView(parentActivity);
-                textView2.setTextSize(1, 14.0f);
-                textView2.setTextColor(aje.u0(aje.t6, resourceProvider));
-                textView2.setGravity(1);
-                textView2.setText(ki6.M0(2131744740, null));
-                t1Var.addView(textView2, nqh.t(-1, -2, 1, 32, 0, 32, 25));
-                int u0 = aje.u0(i2, resourceProvider);
-                t1Var.addView(wxh.a(parentActivity, resourceProvider, 2131232783, u0, ki6.M0(2131744750, null), ki6.M0(2131744749, null)), nqh.t(-1, -2, 7, 32, 0, 32, 16));
-                t1Var.addView(wxh.a(parentActivity, resourceProvider, 2131232781, u0, ki6.M0(2131744746, null), ki6.M0(2131744745, null)), nqh.t(-1, -2, 7, 32, 0, 32, 16));
-                t1Var.addView(wxh.a(parentActivity, resourceProvider, 2131232782, u0, ki6.M0(2131744748, null), ki6.M0(2131744747, null)), nqh.t(-1, -2, 7, 32, 0, 32, 16));
-                v61 v61Var = new v61(resourceProvider, parentActivity, true);
-                v61Var.setRoundRadius(24);
-                v61Var.i(c3b.k2(ki6.M0(2131743337, null)), false, true);
-                v61Var.setOnClickListener(new g5(r1, (byte) 3));
-                t1Var.addView(v61Var, nqh.k(14.0f, 18.0f, 14.0f, 0.0f, -1, 48));
-                FrameLayout frameLayout = new FrameLayout(parentActivity);
-                frameLayout.addView(t1Var, nqh.e(-1, -2, 1));
-                dz0 j = vs8.j(parentActivity, false, 1, resourceProvider);
-                j.Q = frameLayout;
-                j.V0 = (byte) 49;
-                j.show();
-                dz0[] dz0VarArr = {j};
-                j.F(aje.b5);
-                return;
+    public int J() {
+        View rootView = getRootView();
+        Rect rect = this.b0;
+        getWindowVisibleDisplayFrame(rect);
+        int i = 0;
+        if (this.d0) {
+            int height = rootView.getHeight();
+            if (rect.top != 0) {
+                i = nm.m;
+            }
+            return ((height - i) - nm.s1(rootView)) - (rect.bottom - rect.top);
         }
+        int height2 = (this.a0.getWindow().getDecorView().getHeight() - nm.s1(rootView)) - rootView.getBottom();
+        if (height2 <= Math.max(nm.M(10.0f), nm.m)) {
+            return 0;
+        }
+        return height2;
+    }
+
+    @Override
+    public void K() {
+        boolean z;
+        if (this.n == null && this.r.isEmpty()) {
+            return;
+        }
+        this.c0 = J();
+        Point point = nm.q;
+        if (point.x > point.y) {
+            z = true;
+        } else {
+            z = false;
+        }
+        post(new f18(this, z, (byte) 14));
+    }
+
+    @Override
+    public int getKeyboardHeight() {
+        return this.c0;
+    }
+
+    @Override
+    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        K();
+    }
+
+    public void setActivity(Activity activity) {
+        this.a0 = activity;
+    }
+
+    public void setWithoutWindow(boolean z) {
+        this.d0 = z;
     }
 }

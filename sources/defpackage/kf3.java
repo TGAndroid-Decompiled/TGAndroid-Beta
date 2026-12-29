@@ -1,20 +1,30 @@
 package defpackage;
+public final class kf3 extends v84 {
+    public static final kf3 d;
+    public qz2 c;
 
-import java.util.concurrent.Executor;
-import java.util.logging.Logger;
-public final class kf3 {
-    public static final Logger f = Logger.getLogger(p0f.class.getName());
-    public final bl2 a;
-    public final Executor b;
-    public final km7 c;
-    public final h0a d;
-    public final h0a e;
+    static {
+        int i = xhe.c;
+        int i2 = xhe.d;
+        long j = xhe.e;
+        String str = xhe.a;
+        ?? mz2Var = new mz2();
+        mz2Var.c = new qz2(i, j, str, i2);
+        d = mz2Var;
+    }
 
-    public kf3(Executor executor, km7 km7Var, bl2 bl2Var, h0a h0aVar, h0a h0aVar2) {
-        this.b = executor;
-        this.c = km7Var;
-        this.a = bl2Var;
-        this.d = h0aVar;
-        this.e = h0aVar2;
+    @Override
+    public final void close() {
+        throw new UnsupportedOperationException("Dispatchers.Default cannot be closed");
+    }
+
+    @Override
+    public final void d(jz2 jz2Var, Runnable runnable) {
+        this.c.b(runnable, false);
+    }
+
+    @Override
+    public final String toString() {
+        return "Dispatchers.Default";
     }
 }

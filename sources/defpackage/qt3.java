@@ -1,52 +1,39 @@
 package defpackage;
 
-import android.net.Uri;
-public final class qt3 implements d8f {
+import java.io.File;
+import org.telegram.messenger.MediaController;
+public final class qt3 implements Runnable {
     public final byte a;
-    public final ut3 b;
+    public final vt3 b;
+    public final File c;
 
-    public qt3(ut3 ut3Var, byte b) {
+    public qt3(vt3 vt3Var, File file, byte b) {
         this.a = b;
-        this.b = ut3Var;
+        this.b = vt3Var;
+        this.c = file;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
         byte b = this.a;
-        ut3 ut3Var = this.b;
+        File file = this.c;
+        vt3 vt3Var = this.b;
         switch (b) {
             case 0:
-                Float f = (Float) obj;
-                tt3 tt3Var = ut3Var.n;
-                if (tt3Var != null) {
-                    tt3Var.setProgress(f.floatValue());
+                if (vt3Var.c && vt3Var.r != null) {
+                    MediaController.b0(file.getAbsolutePath(), vt3Var.getContext(), 1, null, null, new rt3(vt3Var, (byte) 1));
                     return;
                 }
                 return;
             case 1:
-                Uri uri = (Uri) obj;
-                if (ut3Var.c && ut3Var.r != null) {
-                    ut3Var.n.b(2131624072, 3500, ki6.N0("VideoSavedHint"));
-                    ut3Var.c = false;
-                    ut3Var.d();
-                    ut3Var.w = uri;
+                vt3Var.r.c(file);
+                if (vt3Var.c && vt3Var.r != null) {
+                    nm.h3(new qt3(vt3Var, file, (byte) 2));
                     return;
                 }
                 return;
             default:
-                Uri uri2 = (Uri) obj;
-                ut3Var.c = false;
-                ut3Var.d();
-                tt3 tt3Var2 = ut3Var.n;
-                if (tt3Var2 != null) {
-                    tt3Var2.a();
-                    ut3Var.n = null;
-                }
-                tt3 tt3Var3 = new tt3(ut3Var.getContext());
-                ut3Var.n = tt3Var3;
-                tt3Var3.b(2131624072, 2500, ki6.N0("PhotoSavedHint"));
-                ut3Var.b.addView(ut3Var.n);
-                ut3Var.w = uri2;
+                MediaController.b0(file.getAbsolutePath(), vt3Var.getContext(), 0, null, null, new rt3(vt3Var, (byte) 2));
                 return;
         }
     }

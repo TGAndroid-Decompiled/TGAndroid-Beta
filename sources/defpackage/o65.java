@@ -1,16 +1,16 @@
 package defpackage;
 public final class o65 {
-    public final n65 a;
-    public final n65 b;
-    public float c;
-    public float d;
+    public static final o65 c = new o65(false, Float.POSITIVE_INFINITY);
+    public final float a;
+    public final boolean b;
 
-    static {
-        n65 n65Var = n65.c;
-    }
-
-    public o65(n65 n65Var, n65 n65Var2) {
-        this.a = n65Var;
-        this.b = n65Var2;
+    public o65(boolean z, float f) {
+        if (!Float.isNaN(f) && f >= 0.0f) {
+            this.a = f;
+            this.b = z;
+            return;
+        }
+        ej6.j("distance must be >= 0");
+        throw null;
     }
 }

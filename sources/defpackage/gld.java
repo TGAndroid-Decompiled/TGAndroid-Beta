@@ -1,25 +1,33 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-public final class gld extends TLMethod {
-    public i9c wallpaper;
+public final class gld extends fld {
+    public NativeByteBuffer bytes;
 
     @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return s1d.TLdeserialize(inputSerializedData, i, z);
+    public final void freeResources() {
+        NativeByteBuffer nativeByteBuffer;
+        if (!this.disableFree && (nativeByteBuffer = this.bytes) != null) {
+            nativeByteBuffer.reuse();
+            this.bytes = null;
+        }
     }
 
     @Override
     public final String getName() {
-        return "account.getWallPaper";
+        return "upload.cdnFile";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.bytes = inputSerializedData.readByteBuffer(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-57811990);
-        this.wallpaper.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-1449145777);
+        outputSerializedData.writeByteBuffer(this.bytes);
     }
 }

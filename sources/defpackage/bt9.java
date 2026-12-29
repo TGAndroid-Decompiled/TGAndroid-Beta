@@ -1,47 +1,44 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.Region;
+import android.content.Context;
 import android.view.View;
-import org.telegram.messenger.Utilities;
-public final class bt9 {
-    public float a;
-    public boolean b;
-    public float c;
-    public float d;
-    public float e;
-    public ValueAnimator f;
-    private final Path g = new Path();
+public final class bt9 extends u6f {
+    public static final int b = 0;
 
-    public final void a(Canvas canvas) {
-        if (this.a > 0.0f) {
-            this.g.rewind();
-            this.g.addCircle(this.c, this.d, this.e * this.a, Path.Direction.CW);
-            canvas.clipPath(this.g, Region.Op.DIFFERENCE);
-        }
+    static {
+        u6f.h(new u6f());
     }
 
-    public final boolean b() {
-        if (this.b && this.a >= 1.0f) {
+    @Override
+    public final void b(android.view.View r1, defpackage.v6f r2, boolean r3, defpackage.f8f r4, defpackage.l8f r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bt9.b(android.view.View, v6f, boolean, f8f, l8f):void");
+    }
+
+    @Override
+    public final boolean c(v6f v6fVar, v6f v6fVar2) {
+        if (v6fVar.d == v6fVar2.d) {
             return true;
         }
         return false;
     }
 
-    public final void c(View view, float f, float f2, float f3, float f4) {
-        if (!this.b && this.f == null) {
-            this.c = f;
-            this.d = f2;
-            this.e = (float) Math.sqrt((f4 * f4) + (f3 * f3));
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            this.f = ofFloat;
-            ofFloat.setDuration(Utilities.i(this.e * 0.3f, 550.0f, 250.0f));
-            this.f.setInterpolator(h63.j);
-            this.f.addUpdateListener(new rl(this, view, (byte) 29));
-            this.f.addListener(new e98((Object) this, (Object) view, (byte) 13));
-            this.f.start();
+    @Override
+    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
+        ct9 ct9Var = new ct9(context, uleVar);
+        ct9Var.setBackground(new nq9(yle.u0(yle.X5, uleVar)));
+        return ct9Var;
+    }
+
+    @Override
+    public final boolean e(v6f v6fVar, v6f v6fVar2) {
+        if (v6fVar.d == v6fVar2.d) {
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final boolean f() {
+        return false;
     }
 }

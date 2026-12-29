@@ -1,14 +1,43 @@
 package defpackage;
 
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 public final class l6c extends h6c {
+    public y6c call;
+    public int flags;
+    public int scale;
+    public long time_ms;
+    public int video_channel;
+    public int video_quality;
+
     @Override
     public final String getName() {
-        return "inputPrivacyValueAllowCloseFriends";
+        return "inputGroupCallStream";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.call = y6c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.time_ms = inputSerializedData.readInt64(z);
+        this.scale = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.video_channel = inputSerializedData.readInt32(z);
+            this.video_quality = inputSerializedData.readInt32(z);
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(793067081);
+        outputSerializedData.writeInt32(93890858);
+        outputSerializedData.writeInt32(this.flags);
+        this.call.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.time_ms);
+        outputSerializedData.writeInt32(this.scale);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.video_channel);
+            outputSerializedData.writeInt32(this.video_quality);
+        }
     }
 }

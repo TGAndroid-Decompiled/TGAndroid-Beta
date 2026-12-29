@@ -1,24 +1,28 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public abstract class j3d extends TLObject {
-    public long hash;
-    public ArrayList<TLRPC.EmojiStatus> statuses = new ArrayList<>();
+public class j3d extends h3d {
+    int flags;
 
-    public static j3d a(InputSerializedData inputSerializedData, int i, boolean z) {
-        j3d j3dVar;
-        if (i != -1866176559) {
-            if (i != -796072379) {
-                j3dVar = null;
-            } else {
-                j3dVar = new j3d();
-            }
-        } else {
-            j3dVar = new j3d();
-        }
-        return (j3d) TLObject.TLdeserialize("account.EmojiStatuses", j3dVar, inputSerializedData, i, z);
+    @Override
+    public final String getName() {
+        return "userStatusLastMonth";
+    }
+
+    @Override
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.by_me = TLObject.hasFlag(readInt32, 1);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1703516023);
+        int flag = TLObject.setFlag(this.flags, 1, this.by_me);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
     }
 }

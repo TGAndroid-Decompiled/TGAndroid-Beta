@@ -1,79 +1,22 @@
 package defpackage;
 public abstract class juh {
-    public static boolean a(int i, CharSequence charSequence) {
-        if (i < charSequence.length()) {
-            char charAt = charSequence.charAt(i);
-            switch (charAt) {
-                case '!':
-                case '\"':
-                case '#':
-                case '$':
-                case '%':
-                case '&':
-                case '\'':
-                case '(':
-                case ')':
-                case '*':
-                case '+':
-                case ',':
-                case '-':
-                case '.':
-                case '/':
-                    return true;
-                default:
-                    switch (charAt) {
-                        case ':':
-                        case ';':
-                        case '<':
-                        case '=':
-                        case '>':
-                        case '?':
-                        case '@':
-                            return true;
-                        default:
-                            switch (charAt) {
-                                case '[':
-                                case '\\':
-                                case ']':
-                                case '^':
-                                case '_':
-                                case '`':
-                                    return true;
-                                default:
-                                    switch (charAt) {
-                                        case '{':
-                                        case '|':
-                                        case '}':
-                                        case '~':
-                                            return true;
-                                        default:
-                                            return false;
-                                    }
-                            }
-                    }
+    public static final void a(hif hifVar, aq aqVar, z96 z96Var) {
+        AutoCloseable autoCloseable;
+        aqVar.getClass();
+        z96Var.getClass();
+        iif iifVar = hifVar.a;
+        synchronized (iifVar.a) {
+            autoCloseable = (AutoCloseable) iifVar.b.get("androidx.lifecycle.savedstate.vm.tag");
+        }
+        p3a p3aVar = (p3a) autoCloseable;
+        if (p3aVar != null && !p3aVar.c) {
+            p3aVar.a(aqVar, z96Var);
+            y96 y96Var = ((ja6) z96Var).b;
+            if (y96Var != y96.b && y96Var.compareTo(y96.d) < 0) {
+                z96Var.a(new te3(z96Var, aqVar, (byte) 1));
+            } else {
+                aqVar.g();
             }
         }
-        return false;
-    }
-
-    public static int b(char c, String str, int i, int i2) {
-        while (i < i2) {
-            if (str.charAt(i) != c) {
-                return i;
-            }
-            i++;
-        }
-        return i2;
-    }
-
-    public static int c(int i, int i2, CharSequence charSequence) {
-        while (i < i2) {
-            char charAt = charSequence.charAt(i);
-            if (charAt != '\t' && charAt != ' ') {
-                return i;
-            }
-            i++;
-        }
-        return i2;
     }
 }

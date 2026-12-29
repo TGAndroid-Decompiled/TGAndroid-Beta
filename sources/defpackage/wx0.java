@@ -22,13 +22,13 @@ public final class wx0 implements Runnable {
     @Override
     public final void run() {
         File R0;
-        lyf lyfVar;
+        f2g f2gVar;
         byte b = this.a;
         boolean z = true;
         int i = this.b;
         switch (b) {
             case 0:
-                sy6.e0(i).I0(false, true, null);
+                zz6.e0(i).I0(false, true, null);
                 return;
             case 1:
                 ConnectionsManager.lambda$onUpdate$12(i);
@@ -41,10 +41,10 @@ public final class wx0 implements Runnable {
                 return;
             case 4:
                 try {
-                    xl7.b0(i).b.executeFast("DELETE FROM search_recent WHERE 1").stepThis().dispose();
+                    cn7.c0(i).b.executeFast("DELETE FROM search_recent WHERE 1").stepThis().dispose();
                     return;
                 } catch (Exception e) {
-                    tg4.g(e, true);
+                    ug4.g(e, true);
                     return;
                 }
             case 5:
@@ -52,16 +52,16 @@ public final class wx0 implements Runnable {
                 a.I = true;
                 a.K = 0L;
                 if (VoIPService.getSharedInstance() == null) {
-                    gj7.w1(i).f4 = false;
+                    mk7.w1(i).f4 = false;
                     return;
                 }
                 return;
             case 6:
-                yv7.f(i).k(29, new Object[0]);
+                ex7.f(i).k(29, new Object[0]);
                 return;
             case 7:
                 int i2 = NotificationRepeat.a;
-                xx7.o0.b(new lx7(xx7.n(i), (byte) 1));
+                dz7.o0.b(new ry7(dz7.n(i), (byte) 1));
                 return;
             case 8:
                 OpusDred.lambda$prefetch$5(i);
@@ -86,44 +86,44 @@ public final class wx0 implements Runnable {
                 try {
                     R0 = nm.R0();
                 } catch (Throwable th) {
-                    tg4.g(th, true);
+                    ug4.g(th, true);
                 }
                 if (R0 != null) {
                     Utilities.clearDir(R0.getAbsolutePath(), 0, j, false);
-                    SharedPreferences.Editor edit = gj7.g1().edit();
-                    edit.putInt("lastLogsCheckTime", fna.G);
+                    SharedPreferences.Editor edit = mk7.g1().edit();
+                    edit.putInt("lastLogsCheckTime", apa.G);
                     edit.apply();
                     return;
                 }
                 return;
             case 15:
-                sy6.e0(i).E(5);
+                zz6.e0(i).E(5);
                 return;
             case 16:
-                boolean z2 = fna.a;
+                boolean z2 = apa.a;
                 if (i != 1) {
                     z = false;
                 }
-                fna.B0 = z;
-                gj7.g1().edit().putBoolean("compactMode", fna.B0).apply();
-                aje.j(false, false);
-                yv7.e().k(286, new Object[0]);
+                apa.B0 = z;
+                mk7.g1().edit().putBoolean("compactMode", apa.B0).apply();
+                yle.j(false, false);
+                ex7.e().k(286, new Object[0]);
                 return;
             case 17:
-                String o = mq1.o(i, "/");
-                fyf.y(o, fyf.b.keySet());
-                fyf.y(o, fyf.c.keySet());
-                fyf.y(o, fyf.d.keySet());
+                String o = oq1.o(i, "/");
+                z1g.y(o, z1g.b.keySet());
+                z1g.y(o, z1g.c.keySet());
+                z1g.y(o, z1g.d.keySet());
                 return;
             default:
-                fyf.y(i + "/", fyf.b.keySet());
-                for (cyf cyfVar : fyf.a.values()) {
-                    if (cyfVar.b == i && cyfVar.x.isEmpty() && (lyfVar = cyfVar.v) != null) {
-                        lyfVar.n();
-                        lyfVar.f = null;
-                        lyfVar.h = 0;
-                        lyfVar.j = 0;
-                        lyfVar.k = false;
+                z1g.y(i + "/", z1g.b.keySet());
+                for (w1g w1gVar : z1g.a.values()) {
+                    if (w1gVar.b == i && w1gVar.x.isEmpty() && (f2gVar = w1gVar.v) != null) {
+                        f2gVar.n();
+                        f2gVar.f = null;
+                        f2gVar.h = 0;
+                        f2gVar.j = 0;
+                        f2gVar.k = false;
                     }
                 }
                 return;

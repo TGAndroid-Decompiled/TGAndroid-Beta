@@ -1,24 +1,43 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-public abstract class iqb extends TLObject {
-    public long access_hash;
-    public long id;
-    public String short_name;
-    public String title;
+import android.view.Surface;
+public final class iqb {
+    public final Surface a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final boolean e;
 
-    public static iqb a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -1778593322) {
-            if (i != 1571189943) {
-                tLObject = null;
-            } else {
-                tLObject = new TLObject();
-            }
+    public iqb(Surface surface, int i, int i2, int i3, boolean z) {
+        boolean z2;
+        if (i3 != 0 && i3 != 90 && i3 != 180 && i3 != 270) {
+            z2 = false;
         } else {
-            tLObject = new TLObject();
+            z2 = true;
         }
-        return (iqb) TLObject.TLdeserialize("BotApp", tLObject, inputSerializedData, i, z);
+        wyh.e("orientationDegrees must be 0, 90, 180, or 270", z2);
+        this.a = surface;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = z;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof iqb) {
+                iqb iqbVar = (iqb) obj;
+                if (this.b == iqbVar.b && this.c == iqbVar.c && this.d == iqbVar.d && this.e == iqbVar.e && this.a.equals(iqbVar.a)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return (((((((this.a.hashCode() * 31) + this.b) * 31) + this.c) * 31) + this.d) * 31) + (this.e ? 1 : 0);
     }
 }

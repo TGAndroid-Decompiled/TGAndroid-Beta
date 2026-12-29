@@ -1,10 +1,6 @@
 package defpackage;
-public interface ct6 {
-    void c(zn8 zn8Var);
 
-    zn8 j();
-
-    long o();
-
-    boolean s();
+import org.telegram.tgnet.tl.TL_iv;
+public final class ct6 extends TL_iv.RichText {
+    public int a;
 }

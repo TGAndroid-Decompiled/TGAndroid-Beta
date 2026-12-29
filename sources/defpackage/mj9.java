@@ -1,44 +1,51 @@
 package defpackage;
+public final class mj9 extends pv5 {
+    public static final mj9 n;
+    public final transient p08 e;
+    public final transient int f;
+    public transient ov5 h;
 
-import android.app.Activity;
-public final class mj9 implements Runnable {
-    public final byte a;
-    public final yv1 b;
-    public final Activity c;
-    public final wie d;
-    public final xa7 e;
+    static {
+        ?? obj = new Object();
+        obj.d(3);
+        n = new mj9(obj);
+    }
 
-    public mj9(yv1 yv1Var, Activity activity, wie wieVar, xa7 xa7Var, byte b) {
-        this.a = b;
-        this.b = yv1Var;
-        this.c = activity;
-        this.d = wieVar;
-        this.e = xa7Var;
+    public mj9(p08 p08Var) {
+        this.e = p08Var;
+        long j = 0;
+        int i = 0;
+        while (true) {
+            int i2 = p08Var.c;
+            if (i < i2) {
+                wyh.j(i, i2);
+                j += p08Var.b[i];
+                i++;
+            } else {
+                this.f = xsh.e(j);
+                return;
+            }
+        }
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        xa7 xa7Var = this.e;
-        wie wieVar = this.d;
-        Activity activity = this.c;
-        yv1 yv1Var = this.b;
-        switch (b) {
-            case 0:
-                u41.b0(yv1Var).c(nm.S2(ki6.M0(2131754480, null), -1, 2, new n9(activity, (byte) 3), wieVar)).j();
-                yv1Var.lb(xa7Var);
-                yv1Var.nb(xa7Var);
-                return;
-            case 1:
-                u41.b0(yv1Var).c(nm.S2(ki6.M0(2131754480, null), -1, 2, new n9(activity, (byte) 2), wieVar)).j();
-                yv1Var.lb(xa7Var);
-                yv1Var.nb(xa7Var);
-                return;
-            default:
-                u41.b0(yv1Var).c(nm.S2(ki6.M0(2131754480, null), -1, 2, new n9(activity, (byte) 4), wieVar)).j();
-                yv1Var.lb(xa7Var);
-                yv1Var.nb(xa7Var);
-                return;
+    public final boolean m() {
+        throw null;
+    }
+
+    @Override
+    public final rv5 o() {
+        ov5 ov5Var = this.h;
+        if (ov5Var == null) {
+            ov5 ov5Var2 = new ov5(this, (byte) 1);
+            this.h = ov5Var2;
+            return ov5Var2;
         }
+        return ov5Var;
+    }
+
+    @Override
+    public final int size() {
+        return this.f;
     }
 }

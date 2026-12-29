@@ -1,29 +1,45 @@
 package defpackage;
 
-import android.util.Pair;
-public final class j67 implements Runnable {
-    public final byte a;
-    public final k67 b;
-    public final Pair c;
+import android.text.TextUtils;
+import j$.util.Objects;
+public class j67 {
+    public final String a;
+    public final int b;
+    public final int c;
 
-    public j67(k67 k67Var, Pair pair, byte b) {
-        this.a = b;
-        this.b = k67Var;
-        this.c = pair;
+    public j67(String str, int i, int i2) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        Pair pair = this.c;
-        k67 k67Var = this.b;
-        switch (b) {
-            case 0:
-                k67Var.b.i.J(((Integer) pair.first).intValue(), (a67) pair.second);
-                return;
-            default:
-                k67Var.b.i.z(((Integer) pair.first).intValue(), (a67) pair.second);
-                return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof j67)) {
+            return false;
+        }
+        j67 j67Var = (j67) obj;
+        int i = j67Var.c;
+        String str = j67Var.a;
+        int i2 = j67Var.b;
+        int i3 = this.c;
+        String str2 = this.a;
+        int i4 = this.b;
+        if (i4 >= 0 && i2 >= 0) {
+            if (TextUtils.equals(str2, str) && i4 == i2 && i3 == i) {
+                return true;
+            }
+            return false;
+        } else if (TextUtils.equals(str2, str) && i3 == i) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, Integer.valueOf(this.c));
     }
 }

@@ -1,156 +1,166 @@
 package defpackage;
 
+import android.os.SystemClock;
 import android.view.View;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.SerializedData;
-public abstract class fb1 extends View {
-    public static final int a = 0;
-    public static final int b = 0;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import org.telegram.messenger.voip.VideoCapturerDevice;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.ui.LaunchActivity;
+import org.webrtc.RendererCommon;
+public final class fb1 extends ViewGroup {
+    public final eb1 H;
+    public final FrameLayout a;
+    public final enf b;
+    public final int c;
+    public final int d;
+    public boolean e;
+    public boolean f;
+    public boolean h;
+    public float n;
+    public volatile long r;
+    public volatile int s;
+    public volatile int w;
+    public volatile boolean x;
+    public final db1 y;
 
-    public static void a(int i, kgb kgbVar) {
-        aib aibVar;
-        if (kgbVar != null) {
-            try {
-                String string = gj7.w1(i).d4.getString("story_privacy2", null);
-                if (string == null) {
-                    aibVar = new aib();
-                } else {
-                    SerializedData serializedData = new SerializedData(Utilities.w(string));
-                    aibVar = b(serializedData);
-                    serializedData.cleanup();
-                    if (aibVar.f.isEmpty() && aibVar.b.isEmpty()) {
-                        aibVar = new aib();
-                    } else {
-                        HashSet hashSet = new HashSet();
-                        hashSet.addAll(aibVar.c);
-                        for (ArrayList arrayList : aibVar.d.values()) {
-                            hashSet.addAll(arrayList);
-                        }
-                        if (!hashSet.isEmpty()) {
-                            xl7 b0 = xl7.b0(i);
-                            b0.a.b(new wz8(b0, hashSet, i, (byte) 25));
-                        }
-                    }
-                }
-            } catch (Exception e) {
-                tg4.g(e, true);
-                aibVar = new aib();
-            }
-            kgbVar.E0 = aibVar;
-            kgbVar.F0.clear();
-            kgbVar.F0.addAll(kgbVar.E0.b);
-            if (b6f.h(i).p()) {
-                kgbVar.I0 = gj7.w1(i).d4.getInt("story_period", 86400);
+    public fb1(LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.c = nm.M(6.0f);
+        this.d = nm.M(6.0f);
+        this.h = true;
+        this.y = new db1(this, (byte) 0);
+        this.H = new eb1(this, (byte) 0);
+        FrameLayout frameLayout = new FrameLayout(launchActivity);
+        this.a = frameLayout;
+        frameLayout.setBackgroundColor(-14999773);
+        frameLayout.setOutlineProvider(new cn0(this, (byte) 2));
+        frameLayout.setClipToOutline(true);
+        frameLayout.setElevation(nm.M(2.0f));
+        enf enfVar = new enf(launchActivity, false, true, false, false);
+        this.b = enfVar;
+        RendererCommon.ScalingType scalingType = RendererCommon.ScalingType.SCALE_ASPECT_FILL;
+        dnf dnfVar = enfVar.d;
+        dnfVar.setScalingType(scalingType);
+        dnfVar.setEnableHardwareScaler(true);
+        dnfVar.setMirror(true);
+        enfVar.e0 = (byte) 0;
+        View view = enfVar.h;
+        if (view != null) {
+            view.setVisibility(8);
+        }
+        frameLayout.addView(enfVar);
+        frameLayout.setAlpha(0.0f);
+        frameLayout.setScaleX(0.6f);
+        frameLayout.setScaleY(0.6f);
+        frameLayout.setVisibility(4);
+        addView(frameLayout);
+    }
+
+    public final void a() {
+        if (this.e) {
+            return;
+        }
+        this.e = true;
+        this.b.d.b(VideoCapturerDevice.getEglBase().getEglBaseContext(), null);
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null) {
+            sharedInstance.addExtraLocalSink(this.H);
+        }
+        c();
+    }
+
+    public final void b() {
+        if (!this.e) {
+            return;
+        }
+        this.e = false;
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null) {
+            sharedInstance.removeExtraLocalSink(this.H);
+        }
+        nm.r(this.y);
+        this.x = false;
+        this.b.d.e();
+    }
+
+    public final void c() {
+        boolean z;
+        boolean z2;
+        float f;
+        boolean z3;
+        if (this.e) {
+            VoIPService sharedInstance = VoIPService.getSharedInstance();
+            if (sharedInstance != null && sharedInstance.getVideoState(false) == 2 && !sharedInstance.isScreencast()) {
+                z = true;
             } else {
-                kgbVar.I0 = 86400;
+                z = false;
             }
+            if (SystemClock.elapsedRealtime() - this.r < 1000) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            if (sharedInstance != null && this.h != sharedInstance.isFrontFaceCamera()) {
+                boolean isFrontFaceCamera = sharedInstance.isFrontFaceCamera();
+                this.h = isFrontFaceCamera;
+                this.b.d.setMirror(isFrontFaceCamera);
+            }
+            int i = this.s;
+            int i2 = this.w;
+            if (i > 0 && i2 > 0) {
+                f = i / i2;
+            } else {
+                f = 0.0f;
+            }
+            if (f > 0.0f && Math.abs(f - this.n) > 0.01f) {
+                this.n = f;
+                requestLayout();
+            }
+            if (z && z2) {
+                z3 = true;
+            } else {
+                z3 = false;
+            }
+            FrameLayout frameLayout = this.a;
+            if (this.f == z3) {
+                return;
+            }
+            this.f = z3;
+            frameLayout.animate().cancel();
+            if (z3) {
+                frameLayout.setVisibility(0);
+                frameLayout.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(220L).setInterpolator(i63.h).withEndAction(null).start();
+                return;
+            }
+            frameLayout.animate().alpha(0.0f).scaleX(0.6f).scaleY(0.6f).setDuration(180L).setInterpolator(i63.g).withEndAction(new db1(this, (byte) 1)).start();
         }
     }
 
-    public static aib b(SerializedData serializedData) {
-        boolean z = true;
-        int readInt32 = serializedData.readInt32(true);
-        if (serializedData.readInt32(true) == 481674261) {
-            int readInt322 = serializedData.readInt32(true);
-            ArrayList arrayList = new ArrayList(readInt322);
-            for (int i = 0; i < readInt322; i++) {
-                arrayList.add(b9c.a(serializedData, serializedData.readInt32(true), true));
-            }
-            if (serializedData.readInt32(true) == 481674261) {
-                int readInt323 = serializedData.readInt32(true);
-                ArrayList arrayList2 = new ArrayList(readInt323);
-                for (int i2 = 0; i2 < readInt323; i2++) {
-                    arrayList2.add(Long.valueOf(serializedData.readInt64(true)));
-                }
-                if (serializedData.readInt32(true) == 481674261) {
-                    int readInt324 = serializedData.readInt32(true);
-                    HashMap hashMap = new HashMap();
-                    int i3 = 0;
-                    while (i3 < readInt324) {
-                        long readInt64 = serializedData.readInt64(z);
-                        if (serializedData.readInt32(z) == 481674261) {
-                            int readInt325 = serializedData.readInt32(z);
-                            ArrayList arrayList3 = new ArrayList(readInt325);
-                            int i4 = 0;
-                            while (i4 < readInt325) {
-                                arrayList3.add(Long.valueOf(serializedData.readInt64(z)));
-                                i4++;
-                                z = true;
-                            }
-                            hashMap.put(Long.valueOf(readInt64), arrayList3);
-                            i3++;
-                            z = true;
-                        } else {
-                            fn4.g("wrong Vector magic in TL_StoryPrivacy (4)");
-                            return null;
-                        }
-                    }
-                    HashSet hashSet = new HashSet();
-                    hashSet.addAll(arrayList2);
-                    for (ArrayList arrayList4 : hashMap.values()) {
-                        hashSet.addAll(arrayList4);
-                    }
-                    aib aibVar = new aib(readInt32, arrayList, 0);
-                    ArrayList arrayList5 = aibVar.c;
-                    arrayList5.clear();
-                    arrayList5.addAll(arrayList2);
-                    HashMap hashMap2 = aibVar.d;
-                    hashMap2.clear();
-                    hashMap2.putAll(hashMap);
-                    return aibVar;
-                }
-                fn4.g("wrong Vector magic in TL_StoryPrivacy (3)");
-                return null;
-            }
-            fn4.g("wrong Vector magic in TL_StoryPrivacy (2)");
-            return null;
-        }
-        fn4.g("wrong Vector magic in TL_StoryPrivacy");
-        return null;
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5 = this.c;
+        int i6 = (i3 - i) - i5;
+        FrameLayout frameLayout = this.a;
+        frameLayout.layout(i6 - frameLayout.getMeasuredWidth(), i5, i6, frameLayout.getMeasuredHeight() + i5);
+        frameLayout.setPivotX(frameLayout.getMeasuredWidth());
+        frameLayout.setPivotY(0.0f);
     }
 
-    public static void c(SerializedData serializedData, aib aibVar) {
-        int i = aibVar.a;
-        HashMap hashMap = aibVar.d;
-        ArrayList arrayList = aibVar.c;
-        serializedData.writeInt32(i);
-        serializedData.writeInt32(481674261);
-        ArrayList arrayList2 = aibVar.e;
-        serializedData.writeInt32(arrayList2.size());
-        int size = arrayList2.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList2.get(i2);
-            i2++;
-            ((b9c) obj).serializeToStream(serializedData);
+    @Override
+    public final void onMeasure(int i, int i2) {
+        float f;
+        float f2;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        setMeasuredDimension(size, size2);
+        float f3 = this.n;
+        if (f3 <= 0.0f) {
+            f3 = 0.75f;
         }
-        serializedData.writeInt32(481674261);
-        serializedData.writeInt32(arrayList.size());
-        int size2 = arrayList.size();
-        int i3 = 0;
-        while (i3 < size2) {
-            Object obj2 = arrayList.get(i3);
-            i3++;
-            serializedData.writeInt64(((Long) obj2).longValue());
-        }
-        serializedData.writeInt32(481674261);
-        serializedData.writeInt32(hashMap.size());
-        for (Map.Entry entry : hashMap.entrySet()) {
-            serializedData.writeInt64(((Long) entry.getKey()).longValue());
-            serializedData.writeInt32(481674261);
-            serializedData.writeInt32(((ArrayList) entry.getValue()).size());
-            ArrayList arrayList3 = (ArrayList) entry.getValue();
-            int size3 = arrayList3.size();
-            int i4 = 0;
-            while (i4 < size3) {
-                Object obj3 = arrayList3.get(i4);
-                i4++;
-                serializedData.writeInt64(((Long) obj3).longValue());
-            }
-        }
+        float sqrt = (float) Math.sqrt(((0.1f * f) * f2) / f3);
+        float f4 = f3 * sqrt;
+        float min = Math.min(1.0f, Math.min((size * 0.42f) / Math.max(1.0f, f4), (size2 * 0.42f) / Math.max(1.0f, sqrt)));
+        this.a.measure(View.MeasureSpec.makeMeasureSpec(Math.max(1, Math.round(f4 * min)), 1073741824), View.MeasureSpec.makeMeasureSpec(Math.max(1, Math.round(sqrt * min)), 1073741824));
     }
 }

@@ -2,22 +2,23 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class a3c extends z2c {
-    public String phone;
+import org.telegram.tgnet.TLRPC;
+public final class a3c extends y2c {
+    public TLRPC.Message message;
 
     @Override
     public final String getName() {
-        return "inputCollectiblePhone";
+        return "feedItemMessage";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.phone = inputSerializedData.readString(z);
+        this.message = TLRPC.Message.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1562241884);
-        outputSerializedData.writeString(this.phone);
+        outputSerializedData.writeInt32(2121511845);
+        this.message.serializeToStream(outputSerializedData);
     }
 }

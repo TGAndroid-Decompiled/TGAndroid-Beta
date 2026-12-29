@@ -1,29 +1,31 @@
 package defpackage;
-public final class yf2 implements ole {
-    public final byte a;
-    public final v22 b;
-    public final mi1 c;
 
-    public yf2(v22 v22Var, mi1 mi1Var, byte b) {
-        this.a = b;
-        this.b = v22Var;
-        this.c = mi1Var;
+import android.animation.ValueAnimator;
+public final class yf2 implements ValueAnimator.AnimatorUpdateListener {
+    public boolean a = false;
+    public final uoe b;
+    public final float c;
+    public final boolean d;
+    public final ig2 e;
+
+    public yf2(ig2 ig2Var, uoe uoeVar, float f, boolean z) {
+        this.e = ig2Var;
+        this.b = uoeVar;
+        this.c = f;
+        this.d = z;
     }
 
     @Override
-    public final void a(s1d s1dVar) {
-        byte b = this.a;
-        mi1 mi1Var = this.c;
-        v22 v22Var = this.b;
-        switch (b) {
-            case 0:
-                v22Var.d();
-                mi1Var.a(s1dVar);
-                return;
-            default:
-                v22Var.d();
-                mi1Var.a(s1dVar);
-                return;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        ig2 ig2Var = this.e;
+        ig2Var.K1 = floatValue;
+        if (!this.d) {
+            floatValue = 1.0f - floatValue;
+        }
+        this.b.setRadius(this.c * floatValue);
+        if (!this.a && ig2Var.K1 > 0.5f) {
+            this.a = true;
         }
     }
 }

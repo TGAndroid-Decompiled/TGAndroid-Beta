@@ -1,3 +1,8 @@
 package defpackage;
-public final class dh3 extends b2 implements ch3 {
+public interface dh3 extends i26 {
+    Object await(wy2 wy2Var);
+
+    Object getCompleted();
+
+    Throwable getCompletionExceptionOrNull();
 }

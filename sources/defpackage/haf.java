@@ -1,35 +1,28 @@
 package defpackage;
-
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.VideoEncodingService;
-public final class haf implements Runnable {
+public final class haf implements ubf {
     public final byte a;
-    public final VideoEncodingService b;
+    public final naf b;
 
-    public haf(VideoEncodingService videoEncodingService, byte b) {
+    public haf(naf nafVar, byte b) {
         this.a = b;
-        this.b = videoEncodingService;
+        this.b = nafVar;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj) {
         byte b = this.a;
-        VideoEncodingService videoEncodingService = this.b;
+        naf nafVar = this.b;
         switch (b) {
             case 0:
-                VideoEncodingService videoEncodingService2 = VideoEncodingService.e;
-                videoEncodingService.b();
+                ((Boolean) obj).getClass();
+                nafVar.dismiss();
                 return;
             default:
-                VideoEncodingService videoEncodingService3 = VideoEncodingService.e;
-                zu6 zu6Var = MediaController.x().e0;
-                if (zu6Var != null) {
-                    videoEncodingService.a(zu6Var);
-                    return;
-                } else {
-                    videoEncodingService.stopSelf();
-                    return;
-                }
+                nafVar.h2 = (String) obj;
+                oca ocaVar = nafVar.o2;
+                nm.r(ocaVar);
+                nm.i3(ocaVar, 350L);
+                return;
         }
     }
 }

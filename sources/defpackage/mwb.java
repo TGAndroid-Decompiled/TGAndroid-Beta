@@ -2,27 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
-public class mwb extends lwb {
-    public static final int constructor = 1018991608;
+public final class mwb extends mub {
+    public boolean new_value;
 
     @Override
-    public String getName() {
-        return "chatParticipants";
+    public final String getName() {
+        return "channelAdminLogEventActionToggleSignatures";
     }
 
     @Override
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.chat_id = inputSerializedData.readInt64(z);
-        this.participants = Vector.deserialize(inputSerializedData, new wbe((byte) 7), z);
-        this.version = inputSerializedData.readInt32(z);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.new_value = inputSerializedData.readBool(z);
     }
 
     @Override
-    public void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1018991608);
-        outputSerializedData.writeInt64(this.chat_id);
-        Vector.serialize(outputSerializedData, this.participants);
-        outputSerializedData.writeInt32(this.version);
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(648939889);
+        outputSerializedData.writeBool(this.new_value);
     }
 }

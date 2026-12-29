@@ -1,54 +1,22 @@
 package defpackage;
 
 import java.util.ArrayList;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-public final class shd extends TLObject {
-    public ArrayList<tub> chats;
-    public int count;
-    private int flags;
-    public String next_offset;
-    public ArrayList<r0c> stories;
-    public ArrayList<qzc> users;
-
-    @Override
-    public final String getName() {
-        return "stories.foundStories";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.count = inputSerializedData.readInt32(z);
-        this.stories = Vector.deserialize(inputSerializedData, new dhd((byte) 4), z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.next_offset = inputSerializedData.readString(z);
-        }
-        this.chats = Vector.deserialize(inputSerializedData, new wbe((byte) 13), z);
-        this.users = Vector.deserialize(inputSerializedData, new wbe((byte) 6), z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(-488736969);
-        int i = this.flags;
-        if (this.next_offset != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 1, z);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt32(this.count);
-        Vector.serialize(outputSerializedData, this.stories);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.next_offset);
-        }
-        Vector.serialize(outputSerializedData, this.chats);
-        Vector.serialize(outputSerializedData, this.users);
-    }
+public abstract class shd extends TLObject {
+    public long bot_id;
+    public boolean can_save_credentials;
+    public String description;
+    public long form_id;
+    public lcc invoice;
+    public d0c native_params;
+    public String native_provider;
+    public boolean password_missing;
+    public z4d photo;
+    public long provider_id;
+    public skc saved_info;
+    public String title;
+    public String url;
+    public ArrayList<rkc> additional_methods = new ArrayList<>();
+    public ArrayList<tkc> saved_credentials = new ArrayList<>();
+    public ArrayList<k2d> users = new ArrayList<>();
 }

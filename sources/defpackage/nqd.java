@@ -2,29 +2,36 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class nqd extends TLMethod {
-    public String address;
-    public h2c channel;
-    public f4c geo_point;
+    public o1c purpose;
+    public l1c verification;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+        TLObject tLObject;
+        if (i != -507835039) {
+            if (i != 731303195) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            tLObject = new TLObject();
+        }
+        return (a6d) TLObject.TLdeserialize("account.EmailVerified", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "channels.editLocation";
+        return "account.verifyEmail";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1491484525);
-        this.channel.serializeToStream(outputSerializedData);
-        this.geo_point.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.address);
+        outputSerializedData.writeInt32(53322959);
+        this.purpose.serializeToStream(outputSerializedData);
+        this.verification.serializeToStream(outputSerializedData);
     }
 }

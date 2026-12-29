@@ -1,11 +1,8 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
 public interface du5 {
-    void A(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3);
-
-    void J(int i, Drawable drawable);
-
-    void p(ImageReceiver imageReceiver);
+    void g(Canvas canvas, Bitmap bitmap, BitmapShader bitmapShader, int i, float f, int i2, int i3);
 }

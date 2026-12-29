@@ -1,117 +1,331 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.HorizontalScrollView;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class r79 extends HorizontalScrollView {
-    public ed8 a;
-    public z79 b;
-    public final oje c;
-    public final Paint d;
-    public int e;
-    public float f;
-    public final g89 h;
+import android.content.SharedPreferences;
+import android.text.TextUtils;
+import android.util.Base64;
+import j$.util.Objects;
+import java.io.UnsupportedEncodingException;
+import java.net.IDN;
+import java.net.URLEncoder;
+import java.util.Locale;
+import java.util.regex.Pattern;
+public final class r79 {
+    public static final Pattern g = Pattern.compile("[A-Za-z0-9][A-Za-z0-9_-]*(/[A-Za-z0-9][A-Za-z0-9_-]*)*");
+    public static final Pattern h = Pattern.compile("[A-Za-z0-9_-]+");
+    public static final r79 i = a().c();
+    public final int a;
+    public final String b;
+    public final int c;
+    public final String d;
+    public final String e;
+    public final String f;
 
-    public r79(g89 g89Var, Activity activity) {
-        super(activity);
-        this.h = g89Var;
-        Paint paint = new Paint(1);
-        this.d = paint;
-        this.e = -1;
-        this.f = Float.NaN;
-        setHorizontalScrollBarEnabled(false);
-        setOverScrollMode(2);
-        setFillViewport(true);
-        setWillNotDraw(false);
-        oje ojeVar = new oje((byte) 13, activity, this);
-        this.c = ojeVar;
-        ojeVar.setOrientation(0);
-        ojeVar.setGravity(16);
-        ojeVar.setPadding(nm.M(3.0f), 0, nm.M(3.0f), 0);
-        addView(ojeVar, new FrameLayout.LayoutParams(-2, -1));
-        paint.setColor(1560281087);
+    public r79(ld6 ld6Var) {
+        int i2 = ld6Var.a;
+        this.a = i2;
+        this.b = (String) ld6Var.c;
+        if (i2 == 3) {
+            this.f = (String) ld6Var.f;
+            this.c = 0;
+            this.d = "";
+            this.e = "";
+        } else if (i2 == 2) {
+            this.f = (String) ld6Var.f;
+            this.c = ld6Var.b;
+            this.d = "";
+            this.e = "";
+        } else if (i2 == 1) {
+            this.f = "";
+            this.c = ld6Var.b;
+            this.d = (String) ld6Var.d;
+            this.e = (String) ld6Var.e;
+        } else {
+            s98.d();
+            throw null;
+        }
     }
 
-    public final void a(int i, boolean z) {
-        if (i != this.e && i >= 0) {
-            oje ojeVar = this.c;
-            if (i < ojeVar.getChildCount()) {
-                this.e = i;
-                if (!z) {
-                    this.f = Float.NaN;
-                }
-                View childAt = ojeVar.getChildAt(i);
-                int left = childAt.getLeft() - nm.M(30.0f);
-                int M = nm.M(30.0f) + childAt.getRight();
-                if (left < getScrollX()) {
-                    if (z) {
-                        smoothScrollTo(left, 0);
-                    } else {
-                        scrollTo(left, 0);
+    public static ld6 a() {
+        ?? obj = new Object();
+        obj.a = 1;
+        obj.c = "";
+        obj.d = "";
+        obj.e = "";
+        obj.f = "";
+        return obj;
+    }
+
+    public static String b(String str) {
+        if (!TextUtils.isEmpty(str) && h.matcher(str).matches()) {
+            try {
+                byte[] decode = Base64.decode(str, 11);
+                if (decode.length >= 17 && (decode[0] & 255) == 112) {
+                    char[] cArr = new char[(decode.length - 1) << 1];
+                    char[] cArr2 = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'};
+                    for (int i2 = 1; i2 < decode.length; i2++) {
+                        byte b = decode[i2];
+                        int i3 = (i2 - 1) << 1;
+                        cArr[i3] = cArr2[(b & 255) >>> 4];
+                        cArr[i3 + 1] = cArr2[b & 15];
                     }
-                } else {
-                    if (M > getWidth() + getScrollX()) {
-                        if (z) {
-                            smoothScrollTo(M - getWidth(), 0);
-                        } else {
-                            scrollTo(M - getWidth(), 0);
+                    String str2 = new String(cArr);
+                    if (!h(str2)) {
+                        return null;
+                    }
+                    if (Base64.encodeToString(decode, 11).equals(str)) {
+                        return str2;
+                    }
+                }
+            } catch (IllegalArgumentException unused) {
+            }
+        }
+        return null;
+    }
+
+    public static r79 c(SharedPreferences sharedPreferences) {
+        int i2;
+        String str = "";
+        String string = sharedPreferences.getString("proxy_ip", "");
+        String string2 = sharedPreferences.getString("proxy_user", "");
+        String string3 = sharedPreferences.getString("proxy_pass", "");
+        String string4 = sharedPreferences.getString("proxy_secret", "");
+        int i3 = sharedPreferences.getInt("proxy_port", 1080);
+        int i4 = 2;
+        if (TextUtils.isEmpty(string4)) {
+            i2 = 1;
+        } else {
+            i2 = 2;
+        }
+        int F = nu8.F(i2);
+        if (F != 1) {
+            if (F != 2) {
+                i4 = 0;
+            }
+        } else {
+            i4 = 1;
+        }
+        int f = f(sharedPreferences.getInt("proxy_type", i4));
+        ld6 a = a();
+        if (string == null) {
+            string = "";
+        }
+        a.c = string;
+        if (string2 == null) {
+            string2 = "";
+        }
+        a.d = string2;
+        if (string3 == null) {
+            string3 = "";
+        }
+        a.e = string3;
+        if (string4 != null) {
+            str = string4;
+        }
+        a.f = str;
+        a.b = i3;
+        a.o(f);
+        return a.c();
+    }
+
+    public static defpackage.r79 d(android.net.Uri r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.r79.d(android.net.Uri):r79");
+    }
+
+    public static int f(int i2) {
+        if (i2 != 0) {
+            if (i2 == 1) {
+                return 2;
+            }
+            if (i2 == 2) {
+                return 3;
+            }
+        }
+        return 1;
+    }
+
+    public static boolean h(String str) {
+        if (str != null) {
+            if (str.length() == 32) {
+                for (int i2 = 0; i2 < str.length(); i2++) {
+                    if (Character.digit(str.charAt(i2), 16) < 0) {
+                        return false;
+                    }
+                }
+                return true;
+            } else if (str.length() == 34 && str.regionMatches(true, 0, "dd", 0, 2)) {
+                for (int i3 = 2; i3 < str.length(); i3++) {
+                    if (Character.digit(str.charAt(i3), 16) < 0) {
+                        return false;
+                    }
+                }
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final String e() {
+        StringBuilder sb;
+        boolean z;
+        String str = this.e;
+        String str2 = this.d;
+        String str3 = this.b;
+        String str4 = this.f;
+        int i2 = this.a;
+        int F = nu8.F(i2);
+        if (F != 1) {
+            if (F != 2) {
+                sb = new StringBuilder("https://t.me/socks?");
+            } else {
+                sb = new StringBuilder("https://t.me/webproxy?");
+            }
+        } else {
+            sb = new StringBuilder("https://t.me/proxy?");
+        }
+        try {
+            sb.append("server=");
+            sb.append(URLEncoder.encode(str3, "UTF-8"));
+            if (i2 != 3) {
+                sb.append("&port=");
+                sb.append(this.c);
+            }
+            if (!TextUtils.isEmpty(str2)) {
+                sb.append("&user=");
+                sb.append(URLEncoder.encode(str2, "UTF-8"));
+            }
+            if (!TextUtils.isEmpty(str)) {
+                sb.append("&pass=");
+                sb.append(URLEncoder.encode(str, "UTF-8"));
+            }
+            if (!TextUtils.isEmpty(str4)) {
+                if (i2 == 3) {
+                    if (str3 != null && str3.indexOf(47) >= 0) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    if (z && h(str4)) {
+                        int length = str4.length() / 2;
+                        byte[] bArr = new byte[length];
+                        for (int i3 = 0; i3 < length; i3++) {
+                            int i4 = i3 << 1;
+                            bArr[i3] = (byte) ((Character.digit(str4.charAt(i4), 16) << 4) | Character.digit(str4.charAt(i4 + 1), 16));
+                        }
+                        byte[] bArr2 = new byte[length + 1];
+                        bArr2[0] = 112;
+                        System.arraycopy(bArr, 0, bArr2, 1, length);
+                        str4 = Base64.encodeToString(bArr2, 11);
+                    }
+                }
+                sb.append("&secret=");
+                sb.append(URLEncoder.encode(str4, "UTF-8"));
+            }
+        } catch (UnsupportedEncodingException unused) {
+        }
+        return sb.toString();
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof r79) {
+                r79 r79Var = (r79) obj;
+                if (this.c == r79Var.c && this.a == r79Var.a && Objects.equals(this.b, r79Var.b) && Objects.equals(this.d, r79Var.d) && Objects.equals(this.e, r79Var.e) && Objects.equals(this.f, r79Var.f)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final boolean g() {
+        boolean z;
+        String str;
+        String str2;
+        String str3 = this.b;
+        if (!TextUtils.isEmpty(str3)) {
+            if (this.a == 3) {
+                if (!TextUtils.isEmpty(str3)) {
+                    int indexOf = str3.indexOf(47);
+                    if (indexOf >= 0) {
+                        str = str3.substring(0, indexOf);
+                        str2 = str3.substring(indexOf + 1);
+                    } else {
+                        str = str3;
+                        str2 = null;
+                    }
+                    if (!TextUtils.isEmpty(str) && str.indexOf(58) < 0 && str.indexOf(63) < 0 && str.indexOf(35) < 0 && (str2 == null || (str2.length() <= 128 && g.matcher(str2).matches()))) {
+                        try {
+                            z = str.equals(IDN.toASCII(str, 3).toLowerCase(Locale.US));
+                        } catch (IllegalArgumentException unused) {
+                        }
+                        if (!z && h(this.f)) {
+                            return true;
                         }
                     }
                 }
-                ojeVar.invalidate();
+                z = false;
+                return !z ? false : false;
+            } else if (this.c > 0) {
+                return true;
             }
         }
+        return false;
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        Canvas canvas2;
-        ed8 ed8Var = this.a;
-        if (ed8Var != null) {
-            canvas2 = canvas;
-            ((i89) ed8Var.c).s0(canvas2, (r79) ed8Var.b, getScrollX(), getWidth() + getScrollX(), getHeight());
-        } else {
-            canvas2 = canvas;
-        }
-        super.draw(canvas2);
-        z79 z79Var = this.b;
-        if (z79Var != null) {
-            float width = getWidth() + getScrollX();
-            i89 i89Var = z79Var.a;
-            RectF rectF = i89Var.t0;
-            float f = i89Var.e0;
-            rectF.set(getScrollX() + f, 0.0f + i89Var.f0, width - f, getHeight() - i89Var.g0);
-            i89Var.s0.a(rectF.height() / 2.0f, 1.0f, 0, canvas2, rectF);
-        }
+    public final int hashCode() {
+        return Objects.hash(nu8.b(this.a), this.b, Integer.valueOf(this.c), this.d, this.e, this.f);
     }
 
-    public void setSections(ArrayList<p79> arrayList) {
-        TLRPC.Document document;
-        oje ojeVar = this.c;
-        ojeVar.removeAllViews();
-        for (int i = 0; i < arrayList.size(); i++) {
-            p79 p79Var = arrayList.get(i);
-            Context context = getContext();
-            byte b = p79Var.a;
-            if (b == 2) {
-                document = (TLRPC.Document) p79Var.c.get(0);
+    public final void i(SharedPreferences.Editor editor) {
+        int i2;
+        int i3 = this.a;
+        int F = nu8.F(i3);
+        if (F != 1) {
+            if (F != 2) {
+                i2 = 0;
             } else {
-                document = null;
+                i2 = 2;
             }
-            q79 q79Var = new q79(this.h, context, b, document);
-            q79Var.setOnClickListener(new v0(this, i, (byte) 22));
-            q79Var.setContentDescription(p79Var.b);
-            ojeVar.addView(q79Var, new LinearLayout.LayoutParams(nm.M(34.0f), nm.M(30.0f)));
+        } else {
+            i2 = 1;
         }
-        this.e = -1;
-        this.f = Float.NaN;
+        editor.putInt("proxy_type", i2);
+        editor.putString("proxy_ip", this.b);
+        int F2 = nu8.F(i3);
+        int i4 = this.c;
+        if (F2 != 0) {
+            String str = this.f;
+            if (F2 != 1) {
+                if (F2 != 2) {
+                    return;
+                }
+                editor.putString("proxy_secret", str);
+                editor.remove("proxy_port");
+                editor.remove("proxy_pass");
+                editor.remove("proxy_user");
+                return;
+            }
+            editor.putString("proxy_secret", str);
+            editor.putInt("proxy_port", i4);
+            editor.remove("proxy_pass");
+            editor.remove("proxy_user");
+            return;
+        }
+        editor.putInt("proxy_port", i4);
+        editor.remove("proxy_secret");
+        String str2 = this.e;
+        if (TextUtils.isEmpty(str2)) {
+            editor.remove("proxy_pass");
+        } else {
+            editor.putString("proxy_pass", str2);
+        }
+        String str3 = this.d;
+        if (TextUtils.isEmpty(str3)) {
+            editor.remove("proxy_user");
+        } else {
+            editor.putString("proxy_user", str3);
+        }
     }
 }

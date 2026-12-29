@@ -2,25 +2,27 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class msb extends esb {
-    public long new_value;
-    public long prev_value;
+import org.telegram.tgnet.TLObject;
+public final class msb extends TLObject {
+    public static final int a = 0;
+    public String name;
+    public String url;
 
     @Override
     public final String getName() {
-        return "channelAdminLogEventActionChangeLinkedChat";
+        return "bankCardOpenUrl";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.prev_value = inputSerializedData.readInt64(z);
-        this.new_value = inputSerializedData.readInt64(z);
+        this.url = inputSerializedData.readString(z);
+        this.name = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(84703944);
-        outputSerializedData.writeInt64(this.prev_value);
-        outputSerializedData.writeInt64(this.new_value);
+        outputSerializedData.writeInt32(-177732982);
+        outputSerializedData.writeString(this.url);
+        outputSerializedData.writeString(this.name);
     }
 }

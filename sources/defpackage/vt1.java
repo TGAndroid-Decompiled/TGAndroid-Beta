@@ -1,25 +1,31 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import java.util.ArrayList;
-public final class vt1 extends hl8 {
-    public final Bitmap a;
-    public final ArrayList b;
-    public final yv1 c;
+import android.app.Activity;
+import android.graphics.Canvas;
+public final class vt1 extends mke {
+    public final yv1 O;
 
-    public vt1(yv1 yv1Var, Bitmap bitmap, ArrayList arrayList) {
-        this.c = yv1Var;
-        this.a = bitmap;
-        this.b = arrayList;
+    public vt1(yv1 yv1Var, ule uleVar, Activity activity) {
+        super(activity, uleVar);
+        this.O = yv1Var;
+    }
+
+    public final void d() {
+        int i = -(nm.M(16.0f) + getMeasuredHeight());
+        yv1 yv1Var = this.O;
+        int top = yv1Var.e0.getTop() - yv1Var.q1.getMeasuredHeight();
+        setTranslationY(top - ((1.0f - getPrepareProgress()) * (top + i)));
     }
 
     @Override
-    public final void L(int i, daf dafVar, boolean z, int i2, int i3, boolean z2) {
-        this.c.M((uu6) this.b.get(0), dafVar, z, i2, z2, 0L);
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        d();
     }
 
     @Override
-    public final au5 k(int i) {
-        return new au5(this.a, null, 0);
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        d();
     }
 }

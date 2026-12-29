@@ -1,55 +1,54 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public abstract class myb extends TLObject {
-    public q1c ai_style;
+public final class myb extends TLObject {
+    public static final int a = 0;
+    public String about;
+    public long approved_by;
     public int date;
-    public long effect;
-    public ArrayList<TLRPC.MessageEntity> entities = new ArrayList<>();
-    public int flags;
-    public String message;
-    public boolean no_webpage;
-    public t6c reply_to;
-    public ylc rich_message;
-    public gsc suggested_post;
+    private int flags;
+    public boolean requested;
+    public long user_id;
+    public boolean via_chatlist;
 
-    public static myb TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject mybVar;
-        switch (i) {
-            case -1763006997:
-                mybVar = new myb();
-                break;
-            case -1666067206:
-                mybVar = new myb();
-                break;
-            case -1169445179:
-                mybVar = new pyb((byte) 1);
-                break;
-            case -40996577:
-                mybVar = new TLRPC.TL_draftMessage_layer165();
-                break;
-            case 453805082:
-                mybVar = new pyb((byte) 0);
-                break;
-            case 583289800:
-                mybVar = new myb();
-                break;
-            case 761606687:
-                mybVar = new myb();
-                break;
-            case 1070397423:
-                mybVar = new myb();
-                break;
-            case 1627271828:
-                mybVar = new myb();
-                break;
-            default:
-                mybVar = null;
-                break;
+    @Override
+    public final String getName() {
+        return "chatInviteImporter";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.requested = TLObject.hasFlag(readInt32, 1);
+        this.via_chatlist = TLObject.hasFlag(this.flags, 8);
+        this.user_id = inputSerializedData.readInt64(z);
+        this.date = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.about = inputSerializedData.readString(z);
         }
-        return (myb) TLObject.TLdeserialize("DraftMessage", mybVar, inputSerializedData, i, z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.approved_by = inputSerializedData.readInt64(z);
+        }
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1940201511);
+        int flag = TLObject.setFlag(this.flags, 1, this.requested);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 8, this.via_chatlist);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeInt64(this.user_id);
+        outputSerializedData.writeInt32(this.date);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeString(this.about);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt64(this.approved_by);
+        }
     }
 }

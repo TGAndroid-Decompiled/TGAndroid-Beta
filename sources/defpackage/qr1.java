@@ -1,30 +1,31 @@
 package defpackage;
-public final class qr1 extends m8 {
-    public final yv1 p;
 
-    public qr1(yv1 yv1Var, or1 or1Var) {
-        super(or1Var, -2, -2);
-        this.p = yv1Var;
+import android.app.Activity;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class qr1 extends FrameLayout {
+    public final yv1 a;
+
+    public qr1(yv1 yv1Var, Activity activity) {
+        super(activity);
+        this.a = yv1Var;
     }
 
     @Override
-    public final void dismiss() {
-        d(true);
-        yv1 yv1Var = this.p;
-        if (yv1Var.p9 == this) {
-            yv1Var.p9 = null;
-            yv1Var.u9 = null;
-            yv1Var.t9 = null;
-            yv1Var.G0.R = true;
-            if (yv1Var.q9) {
-                yv1Var.F6(false, true, 0.0f);
-            } else {
-                yv1Var.q9 = true;
-            }
-            rs1 rs1Var = yv1Var.e0;
-            if (rs1Var != null && rs1Var.getEditField() != null) {
-                yv1Var.e0.getEditField().setAllowDrawCursor(true);
-            }
+    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0) {
+            this.a.T5(true);
         }
+        return super.dispatchKeyEvent(keyEvent);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int min = Math.min(View.MeasureSpec.getSize(i2), nm.M(300.0f));
+        if (min == 0) {
+            min = nm.M(300.0f);
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(min, Integer.MIN_VALUE));
     }
 }

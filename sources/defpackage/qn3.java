@@ -1,43 +1,35 @@
 package defpackage;
 
 import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
-public final class qn3 {
-    public final int a;
-    public final nn3 b;
-    public boolean c;
-    public boolean d;
-    public boolean e;
-    public long f;
-    public String g;
-    public final ArrayList h = new ArrayList();
-    public boolean i = false;
+public final class qn3 implements Runnable {
+    public final byte a;
+    public final rn3 b;
 
-    public qn3(int i, nn3 nn3Var) {
-        this.a = i;
-        this.b = nn3Var;
+    public qn3(rn3 rn3Var, byte b) {
+        this.a = b;
+        this.b = rn3Var;
     }
 
-    public final void a() {
-        if (!this.c && !this.e) {
-            this.c = true;
-            boolean z = this.d;
-            int i = this.a;
-            if (!z) {
-                pn3 pn3Var = new pn3(this, (byte) 0);
-                xl7 b0 = xl7.b0(i);
-                b0.a.b(new u03(this, b0, pn3Var, (byte) 5));
+    @Override
+    public final void run() {
+        byte b = this.a;
+        rn3 rn3Var = this.b;
+        switch (b) {
+            case 0:
+                rn3Var.c = false;
+                rn3Var.b.run();
+                ArrayList arrayList = rn3Var.h;
+                if (arrayList.isEmpty() || System.currentTimeMillis() - rn3Var.f > 3600000) {
+                    arrayList.clear();
+                    rn3Var.e = false;
+                    rn3Var.g = null;
+                    rn3Var.a();
+                    return;
+                }
                 return;
-            }
-            ?? tLMethod = new TLMethod();
-            tLMethod.limit = 20;
-            String str = this.g;
-            if (str == null) {
-                str = "";
-            }
-            tLMethod.offset = str;
-            ConnectionsManager.getInstance(i).sendRequest(tLMethod, new fg(this, (byte) 18));
+            default:
+                rn3Var.i = false;
+                return;
         }
     }
 }

@@ -1,12 +1,34 @@
 package defpackage;
-public interface ny5 {
-    Object a(na3 na3Var);
 
-    Object b(uy2 uy2Var);
+import android.content.Intent;
+import android.content.IntentSender;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class ny5 implements Parcelable {
+    public static final Parcelable.Creator<ny5> CREATOR = new y41((byte) 23);
+    public final IntentSender a;
+    public final Intent b;
+    public final int c;
+    public final int d;
 
-    Object c(ww4 ww4Var, uy2 uy2Var);
+    public ny5(IntentSender intentSender, Intent intent, int i, int i2) {
+        this.a = intentSender;
+        this.b = intent;
+        this.c = i;
+        this.d = i2;
+    }
 
-    er4 d();
+    @Override
+    public final int describeContents() {
+        return 0;
+    }
 
-    Object e(kx4 kx4Var, uy2 uy2Var);
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        parcel.writeParcelable(this.a, i);
+        parcel.writeParcelable(this.b, i);
+        parcel.writeInt(this.c);
+        parcel.writeInt(this.d);
+    }
 }

@@ -2,31 +2,24 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class c1e extends TLMethod {
-    public boolean good;
-    public int msg_id;
-    public p5c peer;
-    public long transcription_id;
+    public int hash;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+        return hed.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.rateTranscribedAudio";
+        return "messages.getEmojiStickerGroups";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2132608815);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.msg_id);
-        outputSerializedData.writeInt64(this.transcription_id);
-        outputSerializedData.writeBool(this.good);
+        outputSerializedData.writeInt32(500711669);
+        outputSerializedData.writeInt32(this.hash);
     }
 }

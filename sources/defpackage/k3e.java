@@ -2,27 +2,40 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class k3e extends TLMethod {
-    public j3c peer;
-    public boolean typing;
+    public int add_offset;
+    private int flags;
+    public int limit;
+    public int max_id;
+    public int min_id;
+    public int offset_id;
+    public g8c peer;
+    public int top_msg_id;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+        return ifd.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.setEncryptedTyping";
+        return "messages.getUnreadPollVotes";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2031374829);
+        outputSerializedData.writeInt32(1126722802);
+        outputSerializedData.writeInt32(this.flags);
         this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeBool(this.typing);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.top_msg_id);
+        }
+        outputSerializedData.writeInt32(this.offset_id);
+        outputSerializedData.writeInt32(this.add_offset);
+        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(this.max_id);
+        outputSerializedData.writeInt32(this.min_id);
     }
 }

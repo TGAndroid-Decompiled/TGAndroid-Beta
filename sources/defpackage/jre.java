@@ -1,37 +1,27 @@
 package defpackage;
-public enum jre extends vre {
-    public jre() {
-        super("BetweenDoctypePublicAndSystemIdentifiers", 59);
+public final class jre implements Runnable {
+    public final byte a;
+    public final pre b;
+
+    public jre(pre preVar, byte b) {
+        this.a = b;
+        this.b = preVar;
     }
 
     @Override
-    public final void c(fpe fpeVar, xl1 xl1Var) {
-        char d = xl1Var.d();
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '\"') {
-                if (d != '\'') {
-                    qpe qpeVar = vre.a;
-                    if (d != '>') {
-                        if (d != 65535) {
-                            fpeVar.m(this);
-                            fpeVar.c = vre.G0;
-                            return;
-                        }
-                        fpeVar.l(this);
-                        fpeVar.j();
-                        fpeVar.c = qpeVar;
-                        return;
-                    }
-                    fpeVar.j();
-                    fpeVar.c = qpeVar;
-                    return;
-                }
-                fpeVar.m(this);
-                fpeVar.c = vre.E0;
+    public final void run() {
+        byte b = this.a;
+        pre preVar = this.b;
+        switch (b) {
+            case 0:
+                preVar.b(false);
                 return;
-            }
-            fpeVar.m(this);
-            fpeVar.c = vre.D0;
+            case 1:
+                preVar.c();
+                return;
+            default:
+                preVar.b(false);
+                return;
         }
     }
 }

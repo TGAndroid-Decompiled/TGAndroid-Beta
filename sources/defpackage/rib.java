@@ -1,29 +1,13 @@
 package defpackage;
-public final class rib implements Runnable {
-    public final byte a;
-    public final xjb b;
+public final class rib extends re3 {
+    public final uib F;
 
-    public rib(xjb xjbVar, byte b) {
-        this.a = b;
-        this.b = xjbVar;
+    public rib(uib uibVar) {
+        this.F = uibVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        xjb xjbVar = this.b;
-        switch (b) {
-            case 0:
-                xjbVar.j0(false);
-                xjbVar.i2 = null;
-                return;
-            case 1:
-                xjbVar.j0(false);
-                xjbVar.i2 = null;
-                return;
-            default:
-                xjbVar.T();
-                return;
-        }
+    public final void P(ci9 ci9Var) {
+        this.F.b.invalidate();
     }
 }

@@ -1,43 +1,29 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class blc extends TLObject {
-    public int count;
-    public String shortcut;
-    public int shortcut_id;
-    public int top_message;
-
-    public static blc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (110563371 != i) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
-        }
-        return (blc) TLObject.TLdeserialize("quickReply", tLObject, inputSerializedData, i, z);
-    }
-
-    @Override
-    public final String getName() {
-        return "quickReply";
-    }
-
+public final class blc extends alc {
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.shortcut_id = inputSerializedData.readInt32(z);
-        this.shortcut = inputSerializedData.readString(z);
-        this.top_message = inputSerializedData.readInt32(z);
-        this.count = inputSerializedData.readInt32(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(110563371);
-        outputSerializedData.writeInt32(this.shortcut_id);
-        outputSerializedData.writeString(this.shortcut);
-        outputSerializedData.writeInt32(this.top_message);
-        outputSerializedData.writeInt32(this.count);
+        int readInt32 = inputSerializedData.readInt32(z) & (-1985);
+        this.flags = readInt32;
+        if (TLObject.hasFlag(readInt32, 1)) {
+            this.show_previews = inputSerializedData.readBool(z);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.silent = inputSerializedData.readBool(z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.mute_until = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.ios_sound = hjc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.android_sound = hjc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.other_sound = hjc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
     }
 }

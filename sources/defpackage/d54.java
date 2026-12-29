@@ -1,129 +1,45 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.ImageView;
-import org.telegram.tgnet.TLRPC;
-public final class d54 extends ImageView {
-    public int a;
-    public boolean b;
-    public nn c;
-    public cn d;
-    public i44 e;
-    public float f;
-    public ValueAnimator h;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class d54 {
+    public final ArrayList a = new ArrayList();
+    public final u54 b;
 
-    public d54(Context context) {
-        super(context);
-        setScaleType(ImageView.ScaleType.CENTER);
-        int i = aje.c6;
-        wu9 W = aje.W(aje.v0(null, i, false), nm.M(2.0f), nm.M(2.0f));
-        yje M = cke.M(i);
-        setBackground(W);
-        cke.j(this, W, null, M, null);
+    public d54(u54 u54Var) {
+        this.b = u54Var;
     }
 
-    public final void a(jz3 jz3Var, boolean z) {
-        setImageDrawable(jz3Var);
-        this.b = z;
-    }
-
-    public final void b(nn nnVar, int i) {
-        this.c = nnVar;
-        cn cnVar = null;
-        if (nnVar != null) {
-            if (nnVar.standard) {
-                i = 8;
-            } else {
-                int i2 = nnVar.cacheType;
-                if (i2 >= 0) {
-                    i = i2;
-                }
+    public final void a(String str, boolean z) {
+        u54 u54Var = this.b;
+        int i = u54Var.g1;
+        String o = zt6.o("gif_search_", str, "_");
+        if (!z || !u54Var.p0.containsKey(o)) {
+            String str2 = str;
+            jk1 jk1Var = new jk1(this, str2, z, o, (byte) 5);
+            ArrayList arrayList = this.a;
+            if (z) {
+                arrayList.add(o);
+                cn7.c0(i).P(o, jk1Var);
+                return;
             }
-            TLRPC.Document document = nnVar.document;
-            int i3 = b6f.w0;
-            if (document != null) {
-                cnVar = cn.l(i3, i, document);
-            } else {
-                cnVar = cn.m(i3, nnVar.documentId, null, i);
+            mk7 w1 = mk7.w1(i);
+            TLObject g2 = w1.g2(w1.u3);
+            if (!(g2 instanceof k2d)) {
+                return;
             }
-        }
-        cn cnVar2 = this.d;
-        if (cnVar2 == cnVar) {
-            return;
-        }
-        if (cnVar2 != null && isAttachedToWindow()) {
-            this.d.o(this);
-        }
-        this.d = cnVar;
-        if (cnVar != null && isAttachedToWindow()) {
-            this.d.b(this);
-        }
-        invalidate();
-    }
-
-    public nn getSpan() {
-        return this.c;
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        cn cnVar = this.d;
-        if (cnVar != null) {
-            cnVar.b(this);
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        cn cnVar = this.d;
-        if (cnVar != null) {
-            cnVar.o(this);
-        }
-    }
-
-    @Override
-    public final void onDraw(android.graphics.Canvas r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.d54.onDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.view.View");
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i));
-    }
-
-    @Override
-    public void setPressed(boolean z) {
-        ValueAnimator valueAnimator;
-        if (isPressed() != z) {
-            super.setPressed(z);
-            invalidate();
-            if (z && (valueAnimator = this.h) != null) {
-                valueAnimator.removeAllListeners();
-                this.h.cancel();
+            arrayList.add(o);
+            ?? tLMethod = new TLMethod();
+            if (str2 == null) {
+                str2 = "";
             }
-            if (!z) {
-                float f = this.f;
-                if (f != 0.0f) {
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
-                    this.h = ofFloat;
-                    ofFloat.addUpdateListener(new ht1(this, (byte) 28));
-                    this.h.addListener(new ch2(this, (byte) 22));
-                    h50.p(5.0f, this.h);
-                    this.h.setDuration(350L);
-                    this.h.start();
-                }
-            }
+            tLMethod.query = str2;
+            tLMethod.bot = w1.u1((k2d) g2);
+            tLMethod.offset = "";
+            tLMethod.peer = new TLObject();
+            ConnectionsManager.getInstance(i).sendRequest(tLMethod, jk1Var, 2);
         }
     }
 }

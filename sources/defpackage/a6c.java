@@ -2,24 +2,26 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public class a6c extends p5c {
+import org.telegram.tgnet.TLObject;
+public final class a6c extends TLObject {
+    public long access_hash;
+    public int chat_id;
+
     @Override
     public final String getName() {
-        return "inputPeerUserFromMessage";
+        return "inputEncryptedChat";
     }
 
     @Override
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.peer = p5c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.msg_id = inputSerializedData.readInt32(z);
-        this.user_id = inputSerializedData.readInt64(z);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.chat_id = inputSerializedData.readInt32(z);
+        this.access_hash = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1468331492);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.msg_id);
-        outputSerializedData.writeInt64(this.user_id);
+        outputSerializedData.writeInt32(-247351839);
+        outputSerializedData.writeInt32(this.chat_id);
+        outputSerializedData.writeInt64(this.access_hash);
     }
 }

@@ -1,205 +1,131 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.view.View;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-import java.util.Collections;
 import org.telegram.messenger.Utilities;
-public abstract class qu8 extends kf9 implements uv7, q38 {
-    public final ArrayList i3;
-    public final tb6 j3;
-    public boolean k3;
-    public boolean l3;
-    public final int m3;
-    public boolean n3;
-    public boolean o3;
-    public final bv6 p3;
-    public final h63 q3;
-    public final ArrayList r3;
-    public final yk7 s3;
-    public View t3;
-    public boolean u3;
-    public int v3;
-    public int w3;
-    public boolean x3;
-    public boolean y3;
+public final class qu8 extends FrameLayout implements j58 {
+    public final ule a;
+    public final ArrayList b;
+    public final pu8 c;
+    public final pu8 d;
+    public final pu8 e;
+    public final boolean f;
 
-    public qu8(Context context, int i) {
-        super(context, null);
-        ArrayList arrayList = new ArrayList();
-        this.i3 = arrayList;
-        this.k3 = true;
-        this.l3 = true;
-        ft8 ft8Var = (ft8) this;
-        this.p3 = new bv6(ft8Var, (byte) 14);
-        this.q3 = new h63(0.0f, 0.5f, 0.5f, 1.0f);
-        this.r3 = new ArrayList();
-        this.s3 = new yk7((byte) 11);
-        this.w3 = -1;
-        this.m3 = i;
-        tb6 tb6Var = new tb6();
-        this.j3 = tb6Var;
-        setLayoutManager(tb6Var);
-        setAdapter(new nu8(ft8Var));
-        setClipChildren(false);
-        setOnScrollListener(new rc7(ft8Var, (byte) 9));
-        setOnItemClickListener(new dl4(ft8Var, (byte) 25));
-        sy6.e0(i).r1();
-        arrayList.clear();
-        arrayList.addAll(sy6.e0(i).F0);
-        getAdapter().f();
-        invalidate();
-    }
-
-    public final void I1(View view, boolean z) {
-        boolean z2;
-        if (view != null) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        this.n3 = z2;
-        for (int i = 0; i < getChildCount(); i++) {
-            pu8 pu8Var = (pu8) getChildAt(i);
-            if (pu8Var == view) {
-                pu8Var.a(true, true, z);
-            } else {
-                pu8Var.a(!this.n3, false, z);
+    public qu8(Context context, ule uleVar) {
+        super(context);
+        f96[] values;
+        this.b = new ArrayList();
+        this.a = uleVar;
+        for (f96 f96Var : f96.values()) {
+            if (f96Var.e) {
+                this.b.add(f96Var);
+            }
+            if (this.b.size() == 3) {
+                break;
             }
         }
-    }
-
-    public final void J1() {
-        if (!this.y3) {
+        if (this.b.size() < 3) {
+            ug4.g(new IllegalArgumentException("There should be at least 3 premium icons!"), true);
+            this.f = true;
             return;
         }
-        bv6 bv6Var = this.p3;
-        nm.r(bv6Var);
-        nm.i3(bv6Var, 2700L);
+        this.c = a(context, 0);
+        this.d = a(context, 1);
+        this.e = a(context, 2);
+        setClipChildren(false);
     }
 
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == yv7.u5) {
-            ArrayList arrayList = this.i3;
-            arrayList.clear();
-            arrayList.addAll(sy6.e0(this.m3).F0);
-            getAdapter().f();
-            invalidate();
+    public final pu8 a(Context context, int i) {
+        f96 f96Var = (f96) this.b.get(i);
+        ?? ysVar = new ys(context);
+        b5b b5bVar = new b5b(20);
+        ysVar.e = b5bVar;
+        Paint paint = new Paint(1);
+        ysVar.f = paint;
+        b5bVar.r = (byte) 12;
+        b5bVar.s = (byte) 8;
+        b5bVar.t = (byte) 6;
+        if (i == 1) {
+            b5bVar.N = 1001;
         }
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.x3) {
-            ArrayList arrayList = this.r3;
-            arrayList.clear();
-            for (int i = 0; i < getChildCount(); i++) {
-                pu8 pu8Var = (pu8) getChildAt(i);
-                float measuredHeight = ((pu8Var.getMeasuredHeight() + pu8Var.getTop()) + (pu8Var.getMeasuredHeight() >> 1)) / (pu8Var.getMeasuredHeight() + (getMeasuredHeight() >> 1));
-                if (measuredHeight > 1.0f) {
-                    measuredHeight = 2.0f - measuredHeight;
-                }
-                float i2 = Utilities.i(measuredHeight, 1.0f, 0.0f);
-                pu8Var.a = i2;
-                pu8Var.b.setTranslationX((1.0f - this.q3.getInterpolation(i2)) * (-getMeasuredWidth()) * 2.0f);
-                arrayList.add(pu8Var);
-            }
-            Collections.sort(arrayList, this.s3);
-            if ((this.l3 || this.u3) && arrayList.size() > 0 && !this.i3.isEmpty()) {
-                View view = (View) h50.g(1, arrayList);
-                this.t3 = view;
-                I1(view, !this.l3);
-                this.l3 = false;
-                this.u3 = false;
-            } else if (this.t3 != h50.g(1, arrayList)) {
-                this.t3 = (View) h50.g(1, arrayList);
-                if (this.o3) {
-                    try {
-                        performHapticFeedback(3);
-                    } catch (Exception unused) {
-                    }
-                }
-            }
-            for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                canvas.save();
-                canvas.translate(((pu8) arrayList.get(i3)).getX(), ((pu8) arrayList.get(i3)).getY());
-                ((pu8) arrayList.get(i3)).draw(canvas);
-                canvas.restore();
-            }
+        if (i == 0) {
+            b5bVar.N = 1002;
         }
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        return true;
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        yv7.f(this.m3).b(this, yv7.u5);
-        J1();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        yv7.f(this.m3).n(this, yv7.u5);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        if (this.k3 && !this.i3.isEmpty() && getChildCount() > 0) {
-            this.k3 = false;
-            nm.h3(new hh8(this, (byte) 25));
-        }
-        int i5 = this.w3;
-        if (i5 > 0) {
-            kg9 N = N(i5);
-            if (N != null) {
-                I1(N.a, false);
-            }
-            this.w3 = -1;
-        }
+        b5bVar.O = this.a;
+        b5bVar.P = yle.Ik;
+        b5bVar.c();
+        paint.setColor(-1);
+        ysVar.setLayoutParams(euh.d(-2, -2.0f, 17, 0.0f, 52.0f, 0.0f, 0.0f));
+        ysVar.setForeground(f96Var.c);
+        ysVar.setBackgroundResource(f96Var.b);
+        ysVar.setPadding(nm.M(8.0f));
+        ysVar.setBackgroundOuterPadding(nm.M(32.0f));
+        addView(ysVar);
+        return ysVar;
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        if (View.MeasureSpec.getSize(i2) > View.MeasureSpec.getSize(i)) {
-            this.v3 = View.MeasureSpec.getSize(i);
-        } else {
-            this.v3 = View.MeasureSpec.getSize(i2);
-        }
         super.onMeasure(i, i2);
-    }
-
-    public void setAutoPlayEnabled(boolean z) {
-        if (this.y3 != z) {
-            this.y3 = z;
-            if (z) {
-                J1();
-                this.u3 = true;
-                invalidate();
-                return;
-            }
-            nm.r(this.p3);
-            I1(null, true);
+        if (this.f) {
+            return;
         }
+        int min = Math.min(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
+        int M = nm.M(76.0f);
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.c.getLayoutParams();
+        layoutParams.height = M;
+        layoutParams.width = M;
+        float f = M;
+        layoutParams.bottomMargin = (int) ((min * 0.1f) + f);
+        FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) this.d.getLayoutParams();
+        layoutParams2.height = M;
+        layoutParams2.width = M;
+        int i3 = (int) (f * 0.95f);
+        layoutParams2.rightMargin = i3;
+        FrameLayout.LayoutParams layoutParams3 = (FrameLayout.LayoutParams) this.e.getLayoutParams();
+        layoutParams3.height = M;
+        layoutParams3.width = M;
+        layoutParams3.leftMargin = i3;
     }
 
+    @Override
     public void setOffset(float f) {
-        boolean z;
-        if (Math.abs(f / getMeasuredWidth()) < 1.0f) {
-            z = true;
-        } else {
-            z = false;
+        if (this.f) {
+            return;
         }
-        if (this.x3 != z) {
-            this.x3 = z;
-            invalidate();
+        float abs = Math.abs(f / getMeasuredWidth());
+        float interpolation = i63.i.getInterpolation(abs);
+        int right = getRight();
+        pu8 pu8Var = this.e;
+        pu8Var.setTranslationX(((pu8Var.getWidth() * 1.5f) + (right - pu8Var.getRight()) + nm.M(32.0f)) * interpolation);
+        pu8Var.setTranslationY(nm.M(16.0f) * interpolation);
+        float f2 = 1.0f;
+        float i = Utilities.i(nm.V1(1.0f, 1.5f, interpolation), 1.0f, 0.0f);
+        pu8Var.setScaleX(i);
+        pu8Var.setScaleY(i);
+        int top = getTop();
+        pu8 pu8Var2 = this.c;
+        pu8Var2.setTranslationY((((top - pu8Var2.getTop()) - (pu8Var2.getHeight() * 1.8f)) - nm.M(32.0f)) * abs);
+        pu8Var2.setTranslationX(nm.M(16.0f) * abs);
+        float i2 = Utilities.i(nm.V1(1.0f, 1.8f, abs), 1.0f, 0.0f);
+        pu8Var2.setScaleX(i2);
+        pu8Var2.setScaleY(i2);
+        float interpolation2 = i63.g.getInterpolation(abs);
+        int left = getLeft();
+        pu8 pu8Var3 = this.d;
+        pu8Var3.setTranslationX((((left - pu8Var3.getLeft()) - (pu8Var3.getWidth() * 2.5f)) + nm.M(32.0f)) * interpolation2);
+        pu8Var3.setTranslationY(((pu8Var3.getHeight() * 2.5f) + (getBottom() - pu8Var3.getBottom()) + nm.M(32.0f)) * interpolation2);
+        float i3 = Utilities.i(nm.V1(1.0f, 2.5f, abs), 1.0f, 0.0f);
+        pu8Var3.setScaleX(i3);
+        pu8Var3.setScaleY(i3);
+        if (abs < 0.4f) {
+            f2 = abs / 0.4f;
         }
+        pu8Var.h = f2;
+        pu8Var2.h = f2;
+        pu8Var3.h = f2;
     }
 }

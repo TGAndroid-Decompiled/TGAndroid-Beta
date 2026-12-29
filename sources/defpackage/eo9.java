@@ -1,71 +1,44 @@
 package defpackage;
+public final class eo9 {
+    public static final eo9 a;
+    public static final eo9 b;
+    public static final eo9 c;
+    public static final eo9 d;
+    public static final eo9 e;
+    public static final eo9 f;
+    public static final eo9[] h;
+    eo9 EF0;
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
-public final class eo9 implements Runnable {
-    public final byte a;
-    public final xo9 b;
-    public final nm0 c;
-
-    public eo9(xo9 xo9Var, nm0 nm0Var, byte b) {
-        this.a = b;
-        this.b = xo9Var;
-        this.c = nm0Var;
+    static {
+        Enum r0 = new Enum("OTHER", 0);
+        Enum r1 = new Enum("ORIENTATION", 1);
+        ?? r3 = new Enum("BYTE_SEGMENTS", 2);
+        a = r3;
+        ?? r5 = new Enum("ERROR_CORRECTION_LEVEL", 3);
+        b = r5;
+        ?? r7 = new Enum("ERRORS_CORRECTED", 4);
+        c = r7;
+        Enum r9 = new Enum("ERASURES_CORRECTED", 5);
+        Enum r11 = new Enum("ISSUE_NUMBER", 6);
+        Enum r13 = new Enum("SUGGESTED_PRICE", 7);
+        Enum r15 = new Enum("POSSIBLE_COUNTRY", 8);
+        Enum r2 = new Enum("UPC_EAN_EXTENSION", 9);
+        Enum r4 = new Enum("PDF417_EXTRA_METADATA", 10);
+        Enum r6 = new Enum("READER_INIT", 11);
+        ?? r8 = new Enum("STRUCTURED_APPEND_SEQUENCE", 12);
+        d = r8;
+        ?? r10 = new Enum("STRUCTURED_APPEND_PARITY", 13);
+        e = r10;
+        ?? r12 = new Enum("SYMBOLOGY_IDENTIFIER", 14);
+        f = r12;
+        h = new eo9[]{r0, r1, r3, r5, r7, r9, r11, r13, r15, r2, r4, r6, r8, r10, r12};
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        nm0 nm0Var = this.c;
-        xo9 xo9Var = this.b;
-        switch (b) {
-            case 0:
-                View L1 = xo9Var.T.L1(nm0Var);
-                boolean z = L1 instanceof dr9;
-                mq9 mq9Var = xo9Var.T;
-                if (z) {
-                    ((dr9) L1).g(nm0Var, mq9Var.getMapDelegate());
-                    return;
-                } else {
-                    mq9Var.j3.O(false);
-                    return;
-                }
-            case 1:
-                mq9 mq9Var2 = xo9Var.T;
-                ArrayList arrayList = mq9.D4;
-                TL_iv.pageBlockPullquote pageblockpullquote = new TL_iv.pageBlockPullquote();
-                pageblockpullquote.caption = new TL_iv.textEmpty();
-                mq9Var2.g5(this.c, pageblockpullquote, 0, 0, false, false);
-                return;
-            case 2:
-                xo9Var.T.h5(nm0Var, new TL_iv.pageBlockPreformatted());
-                return;
-            case 3:
-                xo9Var.T.h5(nm0Var, new TL_iv.pageBlockFooter());
-                return;
-            case 4:
-                xo9Var.T.h5(nm0Var, new TL_iv.pageBlockParagraph());
-                return;
-            case 5:
-                mq9 mq9Var3 = xo9Var.T;
-                ArrayList arrayList2 = mq9.D4;
-                TL_iv.pageBlockBlockquote pageblockblockquote = new TL_iv.pageBlockBlockquote();
-                pageblockblockquote.caption = new TL_iv.textEmpty();
-                mq9Var3.g5(this.c, pageblockblockquote, 0, 0, false, false);
-                return;
-            case 6:
-                xo9Var.T.i5(nm0Var, 0);
-                return;
-            case 7:
-                xo9Var.T.i5(nm0Var, 1);
-                return;
-            case 8:
-                xo9Var.T.i5(nm0Var, 2);
-                return;
-            default:
-                xo9Var.T.i5(nm0Var, 3);
-                return;
-        }
+    public static eo9 valueOf(String str) {
+        return (eo9) Enum.valueOf(eo9.class, str);
+    }
+
+    public static eo9[] values() {
+        return (eo9[]) h.clone();
     }
 }

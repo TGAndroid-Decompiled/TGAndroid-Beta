@@ -1,11 +1,10 @@
 package defpackage;
 
-import android.os.IBinder;
-public final class yq5 implements ar5 {
-    public IBinder a;
+import android.os.IInterface;
+public interface yq5 extends IInterface {
+    void g(int i);
 
-    @Override
-    public final IBinder asBinder() {
-        return this.a;
-    }
+    void i(int i);
+
+    void j(vp8 vp8Var);
 }

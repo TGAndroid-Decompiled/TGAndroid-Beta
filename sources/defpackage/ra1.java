@@ -1,58 +1,40 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.FragmentContextView;
-public final class ra1 extends FragmentContextView {
-    public final byte a1;
-    public final uv7 b1;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+public final class ra1 extends sh9 {
+    public boolean a;
+    public final ab1 b;
 
-    public ra1(uue uueVar, Context context, uue uueVar2) {
-        super(context, uueVar2, null, false, null);
-        this.a1 = (byte) 2;
-        this.b1 = uueVar;
+    public ra1(ab1 ab1Var) {
+        this.b = ab1Var;
     }
 
     @Override
-    public final void setVisibility(int i) {
-        byte b = this.a1;
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        int abs;
+        ab1 ab1Var = this.b;
+        ArrayList arrayList = ab1Var.x;
+        int K0 = ab1Var.b.K0();
         boolean z = false;
-        uv7 uv7Var = this.b1;
-        switch (b) {
-            case 0:
-                za1 za1Var = (za1) uv7Var;
-                cn3 cn3Var = za1Var.L;
-                FrameLayout frameLayout = za1Var.M;
-                if (i == 0) {
-                    z = true;
-                }
-                cn3Var.j(frameLayout, z, true);
-                return;
-            case 1:
-                uqa uqaVar = (uqa) uv7Var;
-                cn3 cn3Var2 = uqaVar.G0;
-                FrameLayout frameLayout2 = uqaVar.H0;
-                if (i == 0) {
-                    z = true;
-                }
-                cn3Var2.j(frameLayout2, z, true);
-                return;
-            default:
-                uue uueVar = (uue) uv7Var;
-                cn3 cn3Var3 = uueVar.Y0;
-                FrameLayout frameLayout3 = uueVar.J0;
-                if (i == 0) {
-                    z = true;
-                }
-                cn3Var3.j(frameLayout3, z, true);
-                return;
+        if (K0 == -1) {
+            abs = 0;
+        } else {
+            abs = Math.abs(ab1Var.b.M0() - K0) + 1;
         }
-    }
-
-    public ra1(uv7 uv7Var, Context context, e eVar, FrameLayout frameLayout, wie wieVar, byte b) {
-        super(context, eVar, frameLayout, false, wieVar);
-        this.a1 = b;
-        this.b1 = uv7Var;
+        if (abs > 0) {
+            int size = ab1Var.c.j3.H.size();
+            if (!ab1Var.I && !ab1Var.y && !arrayList.isEmpty() && K0 + abs >= size - 5) {
+                nm.h3(new a21(this, (xa1) h50.g(1, arrayList), (byte) 9));
+            }
+        }
+        if (i2 != 0 && this.a) {
+            ru4 ru4Var = ab1Var.f;
+            if (i2 < 0) {
+                z = true;
+            }
+            ru4Var.e(z, true);
+        }
+        this.a = true;
     }
 }

@@ -1,73 +1,87 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.os.AsyncTask;
-import java.util.ArrayList;
-public final class hdf extends AsyncTask {
-    public int a = 0;
-    public final Paint b = new Paint(3);
-    public final kdf c;
+import android.os.Parcel;
+import android.util.SparseIntArray;
+public final class hdf extends gdf {
+    public final SparseIntArray d;
+    public final Parcel e;
+    public final int f;
+    public final int g;
+    public final String h;
+    public int i;
+    public int j;
+    public int k;
 
-    public hdf(kdf kdfVar) {
-        this.c = kdfVar;
+    public hdf(Parcel parcel) {
+        this(parcel, parcel.dataPosition(), parcel.dataSize(), "", new qva(0), new qva(0), new qva(0));
     }
 
     @Override
-    public final Object doInBackground(Object[] objArr) {
-        Bitmap frameAtTime;
-        kdf kdfVar = this.c;
-        this.a = ((Integer[]) objArr)[0].intValue();
-        Bitmap bitmap = null;
-        if (!isCancelled()) {
-            try {
-                frameAtTime = kdfVar.T.getFrameAtTime(kdfVar.a0 * this.a * 1000, 2);
-            } catch (Exception e) {
-                e = e;
-            }
-            try {
-                if (!isCancelled()) {
-                    if (frameAtTime != null) {
-                        Bitmap createBitmap = Bitmap.createBitmap(kdfVar.b0, kdfVar.c0, frameAtTime.getConfig());
-                        Canvas canvas = new Canvas(createBitmap);
-                        float max = Math.max(kdfVar.b0 / frameAtTime.getWidth(), kdfVar.c0 / frameAtTime.getHeight());
-                        int width = (int) (frameAtTime.getWidth() * max);
-                        int height = (int) (frameAtTime.getHeight() * max);
-                        Rect rect = new Rect(0, 0, frameAtTime.getWidth(), frameAtTime.getHeight());
-                        int i = kdfVar.b0;
-                        int i2 = kdfVar.c0;
-                        canvas.drawBitmap(frameAtTime, rect, new Rect((i - width) / 2, (i2 - height) / 2, (i + width) / 2, (i2 + height) / 2), this.b);
-                        frameAtTime.recycle();
-                        return createBitmap;
+    public final hdf a() {
+        Parcel parcel = this.e;
+        int dataPosition = parcel.dataPosition();
+        int i = this.j;
+        if (i == this.f) {
+            i = this.g;
+        }
+        return new hdf(parcel, dataPosition, i, h50.k(new StringBuilder(), this.h, "  "), this.a, this.b, this.c);
+    }
+
+    @Override
+    public final boolean e(int i) {
+        while (true) {
+            int i2 = this.j;
+            int i3 = this.k;
+            if (i2 < this.g) {
+                if (i3 != i) {
+                    if (String.valueOf(i3).compareTo(String.valueOf(i)) <= 0) {
+                        int i4 = this.j;
+                        Parcel parcel = this.e;
+                        parcel.setDataPosition(i4);
+                        int readInt = parcel.readInt();
+                        this.k = parcel.readInt();
+                        this.j += readInt;
+                    } else {
+                        return false;
                     }
-                    return frameAtTime;
+                } else {
+                    return true;
                 }
-            } catch (Exception e2) {
-                e = e2;
-                bitmap = frameAtTime;
-                tg4.g(e, true);
-                return bitmap;
+            } else if (i3 == i) {
+                return true;
+            } else {
+                return false;
             }
         }
-        return null;
     }
 
     @Override
-    public final void onPostExecute(Object obj) {
-        Bitmap bitmap = (Bitmap) obj;
-        if (!isCancelled()) {
-            kdf kdfVar = this.c;
-            ArrayList arrayList = kdfVar.V;
-            ?? obj2 = new Object();
-            obj2.a = bitmap;
-            arrayList.add(obj2);
-            kdfVar.invalidate();
-            int i = this.a;
-            if (i < kdfVar.d0) {
-                kdfVar.i(i + 1);
-            }
+    public final void i(int i) {
+        int i2 = this.i;
+        SparseIntArray sparseIntArray = this.d;
+        Parcel parcel = this.e;
+        if (i2 >= 0) {
+            int i3 = sparseIntArray.get(i2);
+            int dataPosition = parcel.dataPosition();
+            parcel.setDataPosition(i3);
+            parcel.writeInt(dataPosition - i3);
+            parcel.setDataPosition(dataPosition);
         }
+        this.i = i;
+        sparseIntArray.put(i, parcel.dataPosition());
+        parcel.writeInt(0);
+        parcel.writeInt(i);
+    }
+
+    public hdf(Parcel parcel, int i, int i2, String str, bu buVar, bu buVar2, bu buVar3) {
+        super(buVar, buVar2, buVar3);
+        this.d = new SparseIntArray();
+        this.i = -1;
+        this.k = -1;
+        this.e = parcel;
+        this.f = i;
+        this.g = i2;
+        this.j = i;
+        this.h = str;
     }
 }

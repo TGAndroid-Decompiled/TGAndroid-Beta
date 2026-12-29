@@ -2,32 +2,37 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class vsd extends TLMethod {
-    public h2c community;
     private int flags;
-    public p5c participant;
-    public boolean unban;
+    public String query;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+        return dpc.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "communities.toggleParticipantBanned";
+        return "channels.checkSearchPostsFlood";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1721258737);
-        int flag = TLObject.setFlag(this.flags, 1, this.unban);
+        boolean z;
+        outputSerializedData.writeInt32(576090389);
+        int i = this.flags;
+        if (this.query != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
         this.flags = flag;
         outputSerializedData.writeInt32(flag);
-        this.community.serializeToStream(outputSerializedData);
-        this.participant.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.query);
+        }
     }
 }

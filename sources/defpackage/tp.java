@@ -25,7 +25,7 @@ public final class tp {
             return false;
         }
         tp tpVar = (tp) obj;
-        if (!tth.a(this.b, tpVar.b) || !tth.a(this.c, tpVar.c) || !tth.a(this.d, tpVar.d)) {
+        if (!kxh.a(this.b, tpVar.b) || !kxh.a(this.c, tpVar.c) || !kxh.a(this.d, tpVar.d)) {
             return false;
         }
         return true;

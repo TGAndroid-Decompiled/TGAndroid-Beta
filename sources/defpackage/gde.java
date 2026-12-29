@@ -1,22 +1,27 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public abstract class gde {
-    public int a;
-    public ByteBuffer b;
-    public int c;
-    public int d;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class gde extends TLMethod {
+    public ArrayList<g8c> id;
 
-    public gde() {
-        if (chi.I == null) {
-            chi.I = new chi((byte) 29);
-        }
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return Vector.TLDeserialize(inputSerializedData, i, z, new akd((byte) 27));
     }
 
-    public final int a(int i) {
-        if (i < this.d) {
-            return this.b.getShort(this.c + i);
-        }
-        return 0;
+    @Override
+    public final String getName() {
+        return "stories.getPeerMaxIDs";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2018087280);
+        Vector.serialize(outputSerializedData, this.id);
     }
 }

@@ -2,22 +2,25 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.Vector;
 public final class s1c extends r1c {
-    public String tone;
-
     @Override
     public final String getName() {
-        return "inputAiComposeToneDefault";
+        return "emojiGroup";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.tone = inputSerializedData.readString(z);
+        this.title = inputSerializedData.readString(z);
+        this.icon_emoji_id = inputSerializedData.readInt64(z);
+        this.emoticons = Vector.deserializeString(inputSerializedData, z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(535407039);
-        outputSerializedData.writeString(this.tone);
+        outputSerializedData.writeInt32(2056961449);
+        outputSerializedData.writeString(this.title);
+        outputSerializedData.writeInt64(this.icon_emoji_id);
+        Vector.serializeString(outputSerializedData, this.emoticons);
     }
 }

@@ -1,31 +1,41 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class zpb extends TLObject {
-    public static final int a = 0;
-    public long amount;
-    public int date;
-    public int pos;
+import java.io.Serializable;
+public final class zpb implements ypb, Serializable {
+    public final transient Object a = new Object();
+    public final ypb b;
+    public volatile transient boolean c;
+    public transient Object d;
 
-    @Override
-    public final String getName() {
-        return "auctionBidLevel";
+    public zpb(ypb ypbVar) {
+        this.b = ypbVar;
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.pos = inputSerializedData.readInt32(z);
-        this.amount = inputSerializedData.readInt64(z);
-        this.date = inputSerializedData.readInt32(z);
+    public final Object get() {
+        if (!this.c) {
+            synchronized (this.a) {
+                if (!this.c) {
+                    Object obj = this.b.get();
+                    this.d = obj;
+                    this.c = true;
+                    return obj;
+                }
+            }
+        }
+        return this.d;
     }
 
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(822231244);
-        outputSerializedData.writeInt32(this.pos);
-        outputSerializedData.writeInt64(this.amount);
-        outputSerializedData.writeInt32(this.date);
+    public final String toString() {
+        Object obj;
+        StringBuilder sb = new StringBuilder("Suppliers.memoize(");
+        if (this.c) {
+            obj = "<supplier that returned " + this.d + ">";
+        } else {
+            obj = this.b;
+        }
+        sb.append(obj);
+        sb.append(")");
+        return sb.toString();
     }
 }

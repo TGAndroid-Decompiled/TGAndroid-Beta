@@ -1,58 +1,23 @@
 package defpackage;
+public final class p8f extends mz2 {
+    public static final p8f c = new mz2();
 
-import android.graphics.RectF;
-public final class p8f {
-    public final RectF e = new RectF();
-    public final o8f a = new o8f(0.0f);
-    public final o8f b = new o8f(0.0f);
-    public final o8f c = new o8f(0.0f);
-    public final o8f d = new o8f(0.0f);
-
-    public final boolean a(float f) {
-        boolean z;
-        boolean z2;
-        boolean a = this.a.a(f);
-        if (!this.b.a(f) && !a) {
-            z = false;
-        } else {
-            z = true;
-        }
-        if (!this.c.a(f) && !z) {
-            z2 = false;
-        } else {
-            z2 = true;
-        }
-        if (this.d.a(f) || z2) {
-            return true;
-        }
-        return false;
+    @Override
+    public final void d(jz2 jz2Var, Runnable runnable) {
+        kf3.d.c.b(runnable, true);
     }
 
-    public final boolean b(float f, float f2, float f3, float f4) {
-        if (!this.a.b(f) && !this.b.b(f2) && !this.c.b(f3) && !this.d.b(f4)) {
-            return false;
+    @Override
+    public final mz2 f(int i) {
+        nuh.a(i);
+        if (i >= xhe.d) {
+            return this;
         }
-        return true;
+        return super.f(i);
     }
 
-    public final void c(boolean z) {
-        this.a.c(z);
-        this.b.c(z);
-        this.c.c(z);
-        this.d.c(z);
-    }
-
-    public final void d(float f, float f2, float f3, float f4) {
-        this.a.d(f);
-        this.b.d(f2);
-        this.c.d(f3);
-        this.d.d(f4);
-    }
-
-    public final void e(float f, float f2, float f3, float f4) {
-        this.a.c = f;
-        this.b.c = f2;
-        this.c.c = f3;
-        this.d.c = f4;
+    @Override
+    public final String toString() {
+        return "Dispatchers.IO";
     }
 }

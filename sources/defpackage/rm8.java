@@ -1,43 +1,111 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class rm8 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final sm8 b;
+import android.media.MediaExtractor;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.camera.Size;
+import org.telegram.ui.Components.AnimatedFileNative;
+import org.telegram.ui.PhotoViewer;
+public final class rm8 implements Runnable {
+    public final String a;
+    public final long b;
+    public final int c;
+    public final PhotoViewer d;
 
-    public rm8(sm8 sm8Var, byte b) {
-        this.a = b;
-        this.b = sm8Var;
+    public rm8(PhotoViewer photoViewer, String str, long j, int i) {
+        this.d = photoViewer;
+        this.a = str;
+        this.b = j;
+        this.c = i;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        sm8 sm8Var = this.b;
-        switch (b) {
-            case 0:
-                sm8Var.h = false;
-                sm8Var.a = sm8Var.c;
-                sm8Var.invalidate();
-                int i = sm8Var.N;
-                if (i >= 0) {
-                    sm8Var.b(i);
-                    sm8Var.N = -1;
-                    return;
+    public final void run() {
+        boolean z;
+        boolean z2;
+        if (this.d.L8 == this) {
+            int B = MediaController.B(this.a);
+            int[] iArr = new int[11];
+            AnimatedFileNative.d(this.a, iArr, this.b);
+            boolean z3 = false;
+            if (iArr[10] != 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            PhotoViewer photoViewer = this.d;
+            if (iArr[0] != 0 && (!z || iArr[9] != 0)) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            photoViewer.y8 = z2;
+            PhotoViewer photoViewer2 = this.d;
+            if (B == -1) {
+                B = iArr[3];
+            }
+            photoViewer2.u8 = B;
+            photoViewer2.v8 = B;
+            if (this.d.y8) {
+                PhotoViewer photoViewer3 = this.d;
+                int i = iArr[1];
+                photoViewer3.q8 = i;
+                photoViewer3.s8 = i;
+                PhotoViewer photoViewer4 = this.d;
+                int i2 = iArr[2];
+                photoViewer4.r8 = i2;
+                photoViewer4.t8 = i2;
+                PhotoViewer photoViewer5 = this.d;
+                int max = Math.max(photoViewer5.q8, this.d.r8);
+                if (max > 1280) {
+                    photoViewer5.n8 = 4;
+                } else if (max > 854) {
+                    photoViewer5.n8 = 3;
+                } else if (max > 640) {
+                    photoViewer5.n8 = 2;
+                } else {
+                    photoViewer5.n8 = 1;
                 }
-                return;
-            default:
-                sm8Var.n = false;
-                sm8Var.h = false;
-                sm8Var.invalidate();
-                int i2 = sm8Var.N;
-                if (i2 >= 0) {
-                    sm8Var.b(i2);
-                    sm8Var.N = -1;
+                PhotoViewer photoViewer6 = this.d;
+                int i3 = this.c;
+                if (i3 == -1) {
+                    i3 = photoViewer6.F1();
                 }
-                sm8Var.a();
+                photoViewer6.m8 = i3;
+                PhotoViewer photoViewer7 = this.d;
+                if (photoViewer7.u8 != 0 && photoViewer7.g2 != 1) {
+                    Size h = photoViewer7.h();
+                    if (h.getWidth() == photoViewer7.q8 && h.getHeight() == photoViewer7.r8) {
+                        MediaController.q(h.getWidth(), h.getHeight(), photoViewer7.v8, false);
+                    } else {
+                        MediaController.q(h.getWidth(), h.getHeight(), MediaController.O(photoViewer7.r8, photoViewer7.q8, photoViewer7.v8, h.getHeight(), h.getWidth()), false);
+                    }
+                }
+                PhotoViewer photoViewer8 = this.d;
+                String str = this.a;
+                MediaExtractor mediaExtractor = new MediaExtractor();
+                try {
+                    try {
+                        mediaExtractor.setDataSource(str);
+                        int r = MediaController.r(mediaExtractor, false);
+                        if (r >= 0) {
+                            if (mediaExtractor.getTrackFormat(r).getString("mime").equals("video/avc")) {
+                                z3 = true;
+                            }
+                        }
+                    } catch (Exception e) {
+                        ug4.g(e, true);
+                    }
+                    mediaExtractor.release();
+                    photoViewer8.z8 = z3;
+                } catch (Throwable th) {
+                    mediaExtractor.release();
+                    throw th;
+                }
+            }
+            if (this.d.L8 != this) {
                 return;
+            }
+            nm.h3(new s28(this, this, iArr, (byte) 19));
         }
     }
 }

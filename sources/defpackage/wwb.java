@@ -1,29 +1,60 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_stars;
-public final class wwb extends uwb {
-    public TL_stars.StarGift gift;
-    public ArrayList<hsc> theme_settings;
+public final class wwb extends vwb {
+    public final byte a;
+
+    public wwb(byte b) {
+        this.a = b;
+    }
 
     @Override
     public final String getName() {
-        return "chatThemeUniqueGift";
+        switch (this.a) {
+            case 0:
+                return "channelParticipantsAdmins";
+            case 1:
+                return "channelParticipantsBanned";
+            case 2:
+                return "channelParticipantsKicked";
+            default:
+                return "channelParticipantsRecent";
+        }
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.gift = TL_stars.StarGift.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.theme_settings = Vector.deserialize(inputSerializedData, new wbe((byte) 29), z);
+        switch (this.a) {
+            case 1:
+                this.q = inputSerializedData.readString(z);
+                return;
+            case 2:
+                this.q = inputSerializedData.readString(z);
+                return;
+            default:
+                super.readParams(inputSerializedData, z);
+                return;
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(878246344);
-        this.gift.serializeToStream(outputSerializedData);
-        Vector.serialize(outputSerializedData, this.theme_settings);
+        switch (this.a) {
+            case 0:
+                outputSerializedData.writeInt32(-1268741783);
+                return;
+            case 1:
+                outputSerializedData.writeInt32(338142689);
+                outputSerializedData.writeString(this.q);
+                return;
+            case 2:
+                outputSerializedData.writeInt32(-1548400251);
+                outputSerializedData.writeString(this.q);
+                return;
+            default:
+                outputSerializedData.writeInt32(-566281095);
+                return;
+        }
     }
 }

@@ -3,68 +3,87 @@ package defpackage;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class aic extends TLObject {
-    public String email;
-    public int flags;
-    public String name;
-    public String phone;
-    public yjc shipping_address;
+public class aic extends zhc {
+    public static final int constructor = 1313731771;
 
-    public static aic a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (-1868808300 != i) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
-        }
-        return (aic) TLObject.TLdeserialize("paymentRequestedInfo", tLObject, inputSerializedData, i, z);
+    @Override
+    public String getName() {
+        return "messageFwdHeader";
     }
 
     @Override
-    public final String getName() {
-        return "paymentRequestedInfo";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        TLObject tLObject;
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
         int readInt32 = inputSerializedData.readInt32(z);
         this.flags = readInt32;
-        if (TLObject.hasFlag(readInt32, 1)) {
-            this.name = inputSerializedData.readString(z);
+        this.imported = TLObject.hasFlag(readInt32, 128);
+        this.saved_out = TLObject.hasFlag(this.flags, 2048);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.from_id = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.phone = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.from_name = inputSerializedData.readString(z);
         }
+        this.date = inputSerializedData.readInt32(z);
         if (TLObject.hasFlag(this.flags, 4)) {
-            this.email = inputSerializedData.readString(z);
+            this.channel_post = inputSerializedData.readInt32(z);
         }
         if (TLObject.hasFlag(this.flags, 8)) {
-            int readInt322 = inputSerializedData.readInt32(z);
-            if (512535275 != readInt322) {
-                tLObject = null;
-            } else {
-                tLObject = new TLObject();
-            }
-            this.shipping_address = (yjc) TLObject.TLdeserialize("postAddress", tLObject, inputSerializedData, readInt322, z);
+            this.post_author = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.saved_from_peer = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.saved_from_msg_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 256)) {
+            this.saved_from_id = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 512)) {
+            this.saved_from_name = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 1024)) {
+            this.saved_date = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 64)) {
+            this.psa_type = inputSerializedData.readString(z);
         }
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1868808300);
-        outputSerializedData.writeInt32(this.flags);
+    public void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1313731771);
+        int flag = TLObject.setFlag(this.flags, 128, this.imported);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2048, this.saved_out);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
         if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.name);
+            this.from_id.serializeToStream(outputSerializedData);
         }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeString(this.phone);
+        if (TLObject.hasFlag(this.flags, 32)) {
+            outputSerializedData.writeString(this.from_name);
         }
+        outputSerializedData.writeInt32(this.date);
         if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeString(this.email);
+            outputSerializedData.writeInt32(this.channel_post);
         }
         if (TLObject.hasFlag(this.flags, 8)) {
-            this.shipping_address.serializeToStream(outputSerializedData);
+            outputSerializedData.writeString(this.post_author);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.saved_from_peer.serializeToStream(outputSerializedData);
+            outputSerializedData.writeInt32(this.saved_from_msg_id);
+        }
+        if (TLObject.hasFlag(this.flags, 256)) {
+            this.saved_from_id.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 512)) {
+            outputSerializedData.writeString(this.saved_from_name);
+        }
+        if (TLObject.hasFlag(this.flags, 1024)) {
+            outputSerializedData.writeInt32(this.saved_date);
+        }
+        if (TLObject.hasFlag(this.flags, 64)) {
+            outputSerializedData.writeString(this.psa_type);
         }
     }
 }

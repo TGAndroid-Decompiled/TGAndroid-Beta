@@ -1,20 +1,92 @@
 package defpackage;
-public interface cdh {
-    void a(Object obj, vrf vrfVar);
 
-    void b(Object obj, byte[] bArr, int i, int i2, js6 js6Var);
+import java.util.Iterator;
+public final class cdh extends oah {
+    public static final Object[] I;
+    public static final cdh J;
+    public final transient int H;
+    public final transient Object[] s;
+    public final transient int w;
+    public final transient Object[] x;
+    public final transient int y;
 
-    boolean c(g4h g4hVar, g4h g4hVar2);
+    static {
+        Object[] objArr = new Object[0];
+        I = objArr;
+        J = new cdh(0, 0, 0, objArr, objArr);
+    }
 
-    int d(g4h g4hVar);
+    public cdh(int i, int i2, int i3, Object[] objArr, Object[] objArr2) {
+        super((byte) 5);
+        this.s = objArr;
+        this.w = i;
+        this.x = objArr2;
+        this.y = i2;
+        this.H = i3;
+    }
 
-    boolean e(Object obj);
+    @Override
+    public final boolean contains(Object obj) {
+        if (obj != null) {
+            Object[] objArr = this.x;
+            if (objArr.length != 0) {
+                int a = dai.a(obj.hashCode());
+                while (true) {
+                    int i = a & this.y;
+                    Object obj2 = objArr[i];
+                    if (obj2 == null) {
+                        return false;
+                    }
+                    if (obj2.equals(obj)) {
+                        return true;
+                    }
+                    a = i + 1;
+                }
+            }
+        }
+        return false;
+    }
 
-    int f(g4h g4hVar);
+    @Override
+    public final int hashCode() {
+        return this.w;
+    }
 
-    g4h zze();
+    @Override
+    public final Iterator iterator() {
+        s9h s9hVar = this.n;
+        if (s9hVar == null) {
+            s9hVar = s9h.z(this.H, this.s);
+            this.n = s9hVar;
+        }
+        return s9hVar.listIterator(0);
+    }
 
-    void zzf(Object obj);
+    @Override
+    public final int p(Object[] objArr) {
+        Object[] objArr2 = this.s;
+        int i = this.H;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
 
-    void zzg(Object obj, Object obj2);
+    @Override
+    public final int q() {
+        return this.H;
+    }
+
+    @Override
+    public final int s() {
+        return 0;
+    }
+
+    @Override
+    public final int size() {
+        return this.H;
+    }
+
+    @Override
+    public final Object[] x() {
+        return this.s;
+    }
 }

@@ -1,52 +1,36 @@
 package defpackage;
-
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.app.Activity;
-import org.telegram.ui.ActionBar.e;
-public final class fue extends AnimatorListenerAdapter {
-    public final byte a;
-    public final boolean b;
-    public final uue c;
-
-    public fue(uue uueVar, boolean z, byte b) {
-        this.a = b;
-        this.c = uueVar;
-        this.b = z;
+public enum fue extends wue {
+    public fue() {
+        super("BeforeDoctypePublicIdentifier", 55);
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        float f;
-        int i;
-        byte b = this.a;
-        uue uueVar = this.c;
-        boolean z = this.b;
-        switch (b) {
-            case 0:
-                super.onAnimationEnd(animator);
-                if (z) {
-                    f = 1.0f;
-                } else {
-                    f = 0.0f;
-                }
-                uueVar.e1(f);
-                if (z) {
-                    uueVar.u0.setVisibility(8);
+    public final void c(gse gseVar, yl1 yl1Var) {
+        char d = yl1Var.d();
+        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
+            if (d != '\"') {
+                if (d != '\'') {
+                    rse rseVar = wue.a;
+                    if (d != '>') {
+                        if (d != 65535) {
+                            gseVar.m(this);
+                            gseVar.c = wue.G0;
+                            return;
+                        }
+                        gseVar.l(this);
+                        gseVar.j();
+                        gseVar.c = rseVar;
+                        return;
+                    }
+                    gseVar.m(this);
+                    gseVar.j();
+                    gseVar.c = rseVar;
                     return;
                 }
-                Activity parentActivity = uueVar.getParentActivity();
-                i = ((e) uueVar).classGuid;
-                nm.l3(parentActivity, i);
-                uueVar.v0.setVisibility(8);
-                uueVar.c1(true);
+                gseVar.c = wue.y0;
                 return;
-            default:
-                if (!z) {
-                    uueVar.s0.setVisibility(8);
-                    return;
-                }
-                return;
+            }
+            gseVar.c = wue.x0;
         }
     }
 }

@@ -1,20 +1,14 @@
 package defpackage;
+public interface m63 {
+    fv5 C(long j);
 
-import java.util.List;
-public final class m63 {
-    public final dv5 a;
-    public final long b;
-    public final long c;
-    public final long d;
+    long T(long j);
 
-    public m63(long j, long j2, List list) {
-        this.a = dv5.q(list);
-        this.b = j;
-        this.c = j2;
-        long j3 = -9223372036854775807L;
-        if (j != -9223372036854775807L && j2 != -9223372036854775807L) {
-            j3 = j + j2;
-        }
-        this.d = j3;
-    }
+    void clear();
+
+    long f(long j);
+
+    boolean j(n63 n63Var, long j);
+
+    void m0(long j);
 }

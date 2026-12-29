@@ -1,3 +1,17 @@
 package defpackage;
-public abstract class ax5 {
+
+import android.content.ClipDescription;
+import android.net.Uri;
+public interface ax5 {
+    Uri a();
+
+    void b();
+
+    Uri c();
+
+    Object d();
+
+    void e();
+
+    ClipDescription getDescription();
 }

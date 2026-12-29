@@ -20,13 +20,13 @@ public final class a01 extends a {
     public final void dispatchDraw(Canvas canvas) {
         switch (this.L1) {
             case 1:
-                bj2 bj2Var = (bj2) this.M1;
+                cj2 cj2Var = (cj2) this.M1;
                 super.dispatchDraw(canvas);
                 if (getAdditionalSubtitleTextView().getVisibility() == 0) {
                     canvas.save();
                     canvas.translate(getSubtitleTextView().getLeft(), getSubtitleTextView().getY() - nm.M(1.0f));
-                    bj2Var.f = (int) (getAdditionalSubtitleTextView().getAlpha() * 255.0f);
-                    bj2Var.draw(canvas);
+                    cj2Var.f = (int) (getAdditionalSubtitleTextView().getAlpha() * 255.0f);
+                    cj2Var.draw(canvas);
                     canvas.restore();
                     invalidate();
                     return;
@@ -58,14 +58,14 @@ public final class a01 extends a {
             case 0:
                 if (getAlpha() != f) {
                     super.setAlpha(f);
-                    ((zua) this.M1).invalidate();
+                    ((uwa) this.M1).invalidate();
                     return;
                 }
                 return;
             default:
                 if (getAlpha() != f) {
                     super.setAlpha(f);
-                    ((mg5) this.N1).b.invalidate();
+                    ((og5) this.N1).b.invalidate();
                     return;
                 }
                 return;

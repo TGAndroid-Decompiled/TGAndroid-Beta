@@ -1,12 +1,12 @@
 package defpackage;
-public final class t9 implements m59 {
+public final class t9 implements e79 {
     public final Object a;
 
     public final Object a() {
-        if (vgg.b == null) {
-            vgg.b = new Exception();
+        if (okg.b == null) {
+            okg.b = new Exception();
         }
-        synchronized (vgg.a) {
+        synchronized (okg.a) {
         }
         throw new IllegalStateException("Must call PhenotypeContext.setContext() first");
     }

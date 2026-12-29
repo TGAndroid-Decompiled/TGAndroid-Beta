@@ -1,17 +1,28 @@
 package defpackage;
+
+import org.xmlpull.v1.XmlPullParser;
 public abstract class o6i {
-    public static int a(int i, int i2) {
-        if (i2 >= 0) {
-            int i3 = i + (i >> 1) + 1;
-            if (i3 < i2) {
-                i3 = Integer.highestOneBit(i2 - 1) << 1;
+    public static String a(XmlPullParser xmlPullParser, String str) {
+        int attributeCount = xmlPullParser.getAttributeCount();
+        for (int i = 0; i < attributeCount; i++) {
+            if (xmlPullParser.getAttributeName(i).equals(str)) {
+                return xmlPullParser.getAttributeValue(i);
             }
-            if (i3 < 0) {
-                return Integer.MAX_VALUE;
-            }
-            return i3;
         }
-        yl7.j("cannot store more than MAX_VALUE elements");
-        return 0;
+        return null;
+    }
+
+    public static boolean b(XmlPullParser xmlPullParser, String str) {
+        if (xmlPullParser.getEventType() == 3 && xmlPullParser.getName().equals(str)) {
+            return true;
+        }
+        return false;
+    }
+
+    public static boolean c(XmlPullParser xmlPullParser, String str) {
+        if (xmlPullParser.getEventType() == 2 && xmlPullParser.getName().equals(str)) {
+            return true;
+        }
+        return false;
     }
 }

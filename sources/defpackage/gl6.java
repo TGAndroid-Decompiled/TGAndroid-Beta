@@ -1,37 +1,28 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class gl6 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final po6 b;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
+public final class gl6 extends c4 implements do9 {
+    public static final Parcelable.Creator<gl6> CREATOR = new zag((byte) 3);
+    public final Status a;
+    public final hl6 b;
 
-    public gl6(po6 po6Var, byte b) {
-        this.a = b;
-        this.b = po6Var;
+    public gl6(Status status, hl6 hl6Var) {
+        this.a = status;
+        this.b = hl6Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        po6 po6Var = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                po6Var.c.setAlpha(floatValue);
-                po6Var.c.setTranslationY((1.0f - floatValue) * nm.M(230.0f));
-                return;
-            case 1:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                po6Var.c.setAlpha(floatValue2);
-                po6Var.c.setTranslationY((1.0f - floatValue2) * nm.M(230.0f));
-                return;
-            default:
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float f = (0.9f * floatValue3) + 0.1f;
-                po6Var.Z.setScaleX(f);
-                po6Var.Z.setScaleY(f);
-                po6Var.Z.setAlpha(floatValue3);
-                return;
-        }
+    public final Status a() {
+        return this.a;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = n0i.r(parcel, 20293);
+        n0i.k(parcel, 1, this.a, i);
+        n0i.k(parcel, 2, this.b, i);
+        n0i.s(parcel, r);
     }
 }

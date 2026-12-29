@@ -17,14 +17,14 @@ public final class ss0 implements View.OnClickListener {
         bt0 bt0Var = this.b;
         switch (b) {
             case 0:
-                koa koaVar = bt0Var.J;
-                qdb qdbVar = bt0Var.a;
-                if (qdbVar == null) {
+                dqa dqaVar = bt0Var.J;
+                jfb jfbVar = bt0Var.a;
+                if (jfbVar == null) {
                     str = "";
                 } else {
-                    str = qdbVar.E;
+                    str = jfbVar.E;
                 }
-                koaVar.a(str);
+                dqaVar.a(str);
                 return;
             default:
                 bt0Var.J.b(bt0Var.a.E);

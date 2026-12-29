@@ -14,12 +14,12 @@ public final class e20 {
     public boolean h;
     public int i;
     public final ArrayList a = new ArrayList();
-    public final mc3 b = new mc3();
+    public final nc3 b = new nc3();
     public m40 d = m40.e;
     public ByteBuffer g = q40.a;
 
-    public e20(chi chiVar, oh9 oh9Var) {
-        this.c = new l40(oh9Var);
+    public e20(wki wkiVar, gj9 gj9Var) {
+        this.c = new l40(gj9Var);
     }
 
     public final ByteBuffer a() {
@@ -27,17 +27,17 @@ public final class e20 {
         boolean z2;
         boolean z3;
         boolean z4;
-        mc3 mc3Var = this.b;
+        nc3 nc3Var = this.b;
         boolean z5 = false;
         if (this.f) {
             z = true;
         } else {
             if (!this.e) {
                 try {
-                    mc3Var.d(this.d);
+                    nc3Var.d(this.d);
                     this.e = true;
                 } catch (p40 e) {
-                    throw bb4.b(e, "Error while configuring mixer");
+                    throw cb4.b(e, "Error while configuring mixer");
                 }
             }
             this.f = true;
@@ -59,10 +59,10 @@ public final class e20 {
                                 d20Var.b = Integer.MIN_VALUE;
                                 this.i--;
                             } else {
-                                d20Var.b = mc3Var.a(g20Var.a, j);
+                                d20Var.b = nc3Var.a(g20Var.a, j);
                             }
                         } catch (p40 e2) {
-                            throw bb4.b(e2, "Unhandled format while adding source " + d20Var.b);
+                            throw cb4.b(e2, "Unhandled format while adding source " + d20Var.b);
                         }
                     }
                 }
@@ -77,9 +77,9 @@ public final class e20 {
             while (listIterator2.hasNext()) {
                 d20 d20Var2 = (d20) listIterator2.next();
                 int i = d20Var2.b;
-                mc3 mc3Var2 = this.b;
-                mc3Var2.c();
-                if (mc3Var2.a.indexOfKey(i) >= 0) {
+                nc3 nc3Var2 = this.b;
+                nc3Var2.c();
+                if (nc3Var2.a.indexOfKey(i) >= 0) {
                     z2 = true;
                 } else {
                     z2 = false;
@@ -88,25 +88,25 @@ public final class e20 {
                 if (!z2) {
                     z3 = g20Var2.m;
                 } else if (g20Var2.o()) {
-                    mc3 mc3Var3 = this.b;
-                    mc3Var3.c();
-                    long j2 = mc3Var3.j;
-                    SparseArray sparseArray = mc3Var3.a;
-                    String str = t7f.a;
+                    nc3 nc3Var3 = this.b;
+                    nc3Var3.c();
+                    long j2 = nc3Var3.j;
+                    SparseArray sparseArray = nc3Var3.a;
+                    String str = lbf.a;
                     if (sparseArray.indexOfKey(i) >= 0) {
                         z4 = true;
                     } else {
                         z4 = false;
                     }
-                    evh.p("Source not found.", z4);
-                    mc3Var3.j = Math.max(j2, ((lc3) sparseArray.get(i)).a);
-                    mc3Var3.a.delete(i);
-                    LinkedHashMap linkedHashMap = mb3.a;
-                    synchronized (mb3.class) {
+                    wyh.p("Source not found.", z4);
+                    nc3Var3.j = Math.max(j2, ((mc3) sparseArray.get(i)).a);
+                    nc3Var3.a.delete(i);
+                    LinkedHashMap linkedHashMap = nb3.a;
+                    synchronized (nb3.class) {
                     }
-                    if (!mc3Var3.k && mc3Var3.f()) {
-                        mb3.c();
-                        mc3Var3.k = true;
+                    if (!nc3Var3.k && nc3Var3.f()) {
+                        nb3.c();
+                        nc3Var3.k = true;
                     }
                     d20Var2.b = Integer.MIN_VALUE;
                     this.i--;
@@ -129,7 +129,7 @@ public final class e20 {
                 try {
                     this.b.g(i3, d20Var3.a.j());
                 } catch (p40 e3) {
-                    throw bb4.b(e3, "AudioGraphInput (sourceId=" + i3 + ") reconfiguration");
+                    throw cb4.b(e3, "AudioGraphInput (sourceId=" + i3 + ") reconfiguration");
                 }
             }
         }
@@ -151,9 +151,9 @@ public final class e20 {
         }
         byteBuffer.position();
         byteBuffer.remaining();
-        mb3.b();
+        nb3.b();
         if (b() && !this.h) {
-            mb3.c();
+            nb3.c();
             this.h = true;
         }
         return byteBuffer;
@@ -171,22 +171,22 @@ public final class e20 {
             z = l40Var.e();
         }
         if (z && !this.h) {
-            mb3.c();
+            nb3.c();
             this.h = true;
         }
         return z;
     }
 
-    public final g20 c(jy3 jy3Var, dt4 dt4Var) {
+    public final g20 c(ky3 ky3Var, et4 et4Var) {
         boolean z;
-        if (dt4Var.Q != -1) {
+        if (et4Var.Q != -1) {
             z = true;
         } else {
             z = false;
         }
-        evh.f(z);
+        wyh.f(z);
         try {
-            g20 g20Var = new g20(this.d, jy3Var, dt4Var);
+            g20 g20Var = new g20(this.d, ky3Var, et4Var);
             if (Objects.equals(this.d, m40.e)) {
                 m40 m40Var = g20Var.a;
                 this.d = m40Var;
@@ -195,16 +195,16 @@ public final class e20 {
                 n40 n40Var = new n40((byte) 0);
                 n40Var.a = 0L;
                 l40Var.b(n40Var.a());
-                LinkedHashMap linkedHashMap = mb3.a;
-                synchronized (mb3.class) {
+                LinkedHashMap linkedHashMap = nb3.a;
+                synchronized (nb3.class) {
                 }
             }
             this.a.add(new d20(g20Var));
             this.i++;
-            mb3.b();
+            nb3.b();
             return g20Var;
         } catch (p40 e) {
-            throw bb4.b(e, "Error while registering input " + this.a.size());
+            throw cb4.b(e, "Error while registering input " + this.a.size());
         }
     }
 
@@ -213,40 +213,40 @@ public final class e20 {
         c20 c20Var = new c20((byte) 0);
         Iterator it = arrayList.iterator();
         it.getClass();
-        o16 o16Var = new o16(it, c20Var);
-        while (o16Var.hasNext()) {
-            g20 g20Var = ((d20) o16Var.next()).a;
-            evh.q(!g20Var.m);
+        p16 p16Var = new p16(it, c20Var);
+        while (p16Var.hasNext()) {
+            g20 g20Var = ((d20) p16Var.next()).a;
+            wyh.q(!g20Var.m);
             g20Var.g.j();
             g20Var.h.j();
             g20Var.d.clear();
             g20Var.b.clear();
             g20Var.c.clear();
             g20Var.m = true;
-            LinkedHashMap linkedHashMap = mb3.a;
-            synchronized (mb3.class) {
+            LinkedHashMap linkedHashMap = nb3.a;
+            synchronized (nb3.class) {
             }
         }
         this.a.clear();
-        mc3 mc3Var = this.b;
-        mc3Var.a.clear();
-        mc3Var.b = 0;
+        nc3 nc3Var = this.b;
+        nc3Var.a.clear();
+        nc3Var.b = 0;
         m40 m40Var = m40.e;
-        mc3Var.c = m40Var;
-        mc3Var.d = -1;
-        mc3Var.e = new kc3[0];
-        mc3Var.f = -9223372036854775807L;
-        mc3Var.g = -1L;
-        mc3Var.h = 0L;
-        mc3Var.i = Long.MAX_VALUE;
-        mc3Var.j = 0L;
-        mc3Var.k = false;
-        mb3.c();
+        nc3Var.c = m40Var;
+        nc3Var.d = -1;
+        nc3Var.e = new lc3[0];
+        nc3Var.f = -9223372036854775807L;
+        nc3Var.g = -1L;
+        nc3Var.h = 0L;
+        nc3Var.i = Long.MAX_VALUE;
+        nc3Var.j = 0L;
+        nc3Var.k = false;
+        nb3.c();
         this.c.j();
         this.i = 0;
         this.g = q40.a;
         this.d = m40Var;
         this.h = false;
-        mb3.c();
+        nb3.c();
     }
 }

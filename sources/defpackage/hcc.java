@@ -1,14 +1,35 @@
 package defpackage;
 
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class hcc extends ibc {
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class hcc extends TLObject {
+    public ArrayList<u0c> attributes;
+    public String mime_type;
+    public int size;
+    public String url;
+
     @Override
     public final String getName() {
-        return "messageActionContactSignUp";
+        return "inputWebDocument";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.url = inputSerializedData.readString(z);
+        this.size = inputSerializedData.readInt32(z);
+        this.mime_type = inputSerializedData.readString(z);
+        this.attributes = Vector.deserialize(inputSerializedData, new nfe((byte) 7), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-202219658);
+        outputSerializedData.writeInt32(-1678949555);
+        outputSerializedData.writeString(this.url);
+        outputSerializedData.writeInt32(this.size);
+        outputSerializedData.writeString(this.mime_type);
+        Vector.serialize(outputSerializedData, this.attributes);
     }
 }

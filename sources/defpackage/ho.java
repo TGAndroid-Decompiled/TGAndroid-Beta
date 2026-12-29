@@ -17,8 +17,8 @@ public final class ho extends Drawable.ConstantState {
     public boolean F;
     public boolean G;
     public int[][] H;
-    public xo6 I;
-    public mwa J;
+    public sp6 I;
+    public hya J;
     public final ko a;
     public Resources b;
     public int c;
@@ -142,8 +142,8 @@ public final class ho extends Drawable.ConstantState {
             return;
         }
         this.H = new int[this.g.length];
-        this.I = new xo6();
-        this.J = new mwa();
+        this.I = new sp6();
+        this.J = new hya();
     }
 
     public final int a(Drawable drawable) {
@@ -269,11 +269,11 @@ public final class ho extends Drawable.ConstantState {
         if (i < 0) {
             return 0;
         }
-        mwa mwaVar = this.J;
+        hya hyaVar = this.J;
         Integer num = 0;
-        mwaVar.getClass();
-        int b = uy5.b(mwaVar.c, i, mwaVar.a);
-        if (b >= 0 && (obj = mwaVar.b[b]) != tfg.a) {
+        hyaVar.getClass();
+        int b = vy5.b(hyaVar.c, i, hyaVar.a);
+        if (b >= 0 && (obj = hyaVar.b[b]) != kjg.a) {
             num = obj;
         }
         return num.intValue();

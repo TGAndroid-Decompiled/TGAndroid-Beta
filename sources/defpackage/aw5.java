@@ -1,9 +1,8 @@
 package defpackage;
-public final class aw5 extends im0 {
-    public String g;
+public final class aw5 {
+    public final zv5 a;
 
-    @Override
-    public final void a(eog eogVar) {
-        eogVar.j(this);
+    public aw5(zv5 zv5Var) {
+        this.a = zv5Var;
     }
 }

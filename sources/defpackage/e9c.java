@@ -1,28 +1,25 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public class e9c extends b9c {
-    public int msg_id;
-    public p5c peer;
+import org.telegram.tgnet.Vector;
+public final class e9c extends y8c {
+    public ArrayList<sbc> users = new ArrayList<>();
 
     @Override
     public final String getName() {
-        return "inputUserFromMessage";
+        return "inputPrivacyValueAllowUsers";
     }
 
     @Override
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.peer = p5c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.msg_id = inputSerializedData.readInt32(z);
-        this.user_id = inputSerializedData.readInt64(z);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.users = Vector.deserialize(inputSerializedData, new xrb((byte) 8), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(497305826);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.msg_id);
-        outputSerializedData.writeInt64(this.user_id);
+        outputSerializedData.writeInt32(320652927);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

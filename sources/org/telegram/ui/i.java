@@ -2,7 +2,7 @@ package org.telegram.ui;
 
 import android.app.Activity;
 import android.view.MotionEvent;
-public final class i extends dff {
+public final class i extends ajf {
     public final yw A0;
 
     public i(yw ywVar, Activity activity) {

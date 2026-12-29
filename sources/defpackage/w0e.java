@@ -1,35 +1,38 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class w0e extends TLMethod {
-    public p3c file;
-    public int media_count;
-    public p5c peer;
+    public int msg_id;
+    public g8c peer;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
         TLObject tLObject;
-        if (375566091 != i) {
+        if (-1506535550 != i) {
             tLObject = null;
         } else {
-            tLObject = new TLObject();
+            ?? tLObject2 = new TLObject();
+            tLObject2.messages = new ArrayList<>();
+            tLObject2.chats = new ArrayList<>();
+            tLObject2.users = new ArrayList<>();
+            tLObject = tLObject2;
         }
-        return (hcd) TLObject.TLdeserialize("messages.historyImport", tLObject, inputSerializedData, i, z);
+        return (ced) TLObject.TLdeserialize("messages.discussionMessage", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.initHistoryImport";
+        return "messages.getDiscussionMessage";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(873008187);
+        outputSerializedData.writeInt32(1147761405);
         this.peer.serializeToStream(outputSerializedData);
-        this.file.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.media_count);
+        outputSerializedData.writeInt32(this.msg_id);
     }
 }

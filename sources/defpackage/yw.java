@@ -13,7 +13,7 @@ import java.util.HashSet;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.i;
 import org.telegram.ui.l;
-public final class yw extends FrameLayout implements bhe, tie {
+public final class yw extends FrameLayout implements xje, rle {
     public final l H;
     public int a;
     public final i b;
@@ -45,7 +45,7 @@ public final class yw extends FrameLayout implements bhe, tie {
         ww wwVar = new ww(this);
         this.c = wwVar;
         iVar.setAdapter(wwVar);
-        int v0 = aje.v0(null, aje.X5, false);
+        int v0 = yle.v0(null, yle.X5, false);
         this.a = v0;
         nm.B3(iVar, v0);
         addView(iVar);
@@ -57,7 +57,7 @@ public final class yw extends FrameLayout implements bhe, tie {
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(aje.X5));
+        hashSet.add(Integer.valueOf(yle.X5));
     }
 
     @Override
@@ -127,7 +127,7 @@ public final class yw extends FrameLayout implements bhe, tie {
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(ki6.M0(2131754851, null));
+        StringBuilder sb = new StringBuilder(fj6.M0(2131754851, null));
         if (this.f != null) {
             sb.append(", ");
             sb.append(this.f.d.getText());
@@ -174,7 +174,7 @@ public final class yw extends FrameLayout implements bhe, tie {
             if (n != null) {
                 int height = ywVar.f.d.getHeight() + nm.M(4.0f);
                 ywVar.s = height;
-                M = g59.v(4.0f, height, M);
+                M = y69.v(4.0f, height, M);
                 kx kxVar = ywVar.f;
                 kxVar.s = i4;
                 kxVar.w = ywVar.r;
@@ -184,7 +184,7 @@ public final class yw extends FrameLayout implements bhe, tie {
             TL_iv.pageBlockSlideshow pageblockslideshow2 = ywVar.e;
             TL_iv.RichText richText2 = pageblockslideshow2.caption.credit;
             if (ywVar.y.K) {
-                alignment = t8b.a();
+                alignment = mab.a();
             }
             kx n2 = l.n(lVar, ywVar, null, richText2, M2, 0, pageblockslideshow2, alignment, 0, ywVar.y);
             ywVar.h = n2;
@@ -222,13 +222,13 @@ public final class yw extends FrameLayout implements bhe, tie {
         i iVar = this.b;
         if (iVar != null) {
             try {
-                int v0 = aje.v0(null, aje.X5, false);
+                int v0 = yle.v0(null, yle.X5, false);
                 if (v0 != this.a) {
                     this.a = v0;
                     nm.B3(iVar, v0);
                 }
             } catch (Exception e) {
-                tg4.g(e, true);
+                ug4.g(e, true);
             }
         }
     }

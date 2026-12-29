@@ -1,8 +1,12 @@
 package defpackage;
-public abstract class pjg {
-    public static final int a = 0;
 
-    static {
-        pjg.class.getClassLoader();
+import java.io.Serializable;
+public abstract class pjg implements Serializable {
+    public Object a() {
+        throw new IllegalStateException("Optional.get() cannot be called on an absent value");
+    }
+
+    public boolean b() {
+        return false;
     }
 }

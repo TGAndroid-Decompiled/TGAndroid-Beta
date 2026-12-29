@@ -1,33 +1,17 @@
 package defpackage;
-public final class qsg extends g4h {
-    private static final qsg zzb;
-    private int zzd;
-    private String zze = "";
+public final class qsg implements s08 {
+    public static final qsg a = new Object();
 
     static {
-        qsg qsgVar = new qsg();
-        zzb = qsgVar;
-        g4h.k(qsg.class, qsgVar);
+        zkg.l(mob.p(jdg.class, new icg(1)));
     }
 
     @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new i2h(zzb);
-                }
-                return new qsg();
-            }
-            return new wch(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001ဈ\u0000", new Object[]{"zzd", "zze"});
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
         }
-        return (byte) 1;
+        throw new ClassCastException();
     }
 }

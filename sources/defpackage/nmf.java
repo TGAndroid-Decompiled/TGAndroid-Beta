@@ -1,26 +1,38 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class nmf implements ValueAnimator.AnimatorUpdateListener {
+import java.util.ArrayList;
+import org.telegram.messenger.voip.VoIPService;
+public final class nmf implements Runnable {
     public final byte a;
-    public final cof b;
+    public final VoIPService b;
+    public final ArrayList c;
+    public final ArrayList d;
+    public final ArrayList e;
+    public final String f;
 
-    public nmf(cof cofVar, byte b) {
+    public nmf(VoIPService voIPService, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, String str, byte b) {
         this.a = b;
-        this.b = cofVar;
+        this.b = voIPService;
+        this.c = arrayList;
+        this.d = arrayList2;
+        this.e = arrayList3;
+        this.f = str;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void run() {
         byte b = this.a;
-        cof cofVar = this.b;
+        String str = this.f;
+        ArrayList arrayList = this.e;
+        ArrayList arrayList2 = this.d;
+        ArrayList arrayList3 = this.c;
+        VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                cofVar.c1(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                voIPService.lambda$startConferenceGroupCall$50(arrayList3, arrayList2, arrayList, str);
                 return;
             default:
-                cofVar.T0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                cofVar.m1();
+                voIPService.lambda$startConferenceGroupCall$42(arrayList3, arrayList2, arrayList, str);
                 return;
         }
     }

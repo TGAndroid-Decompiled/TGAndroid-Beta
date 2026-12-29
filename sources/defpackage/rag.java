@@ -1,6 +1,3 @@
 package defpackage;
-public @interface rag {
-    int zza();
-
-    lag zzb() default lag.a;
+public final class rag extends i5g {
 }

@@ -1,49 +1,24 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-public final class phd extends ohd {
-    public int count;
-    private int flags;
-    public boolean has_more;
-    public String state;
-    public wrc stealth_mode;
-    public ArrayList<nic> peer_stories = new ArrayList<>();
-    public ArrayList<tub> chats = new ArrayList<>();
-    public ArrayList<qzc> users = new ArrayList<>();
-
-    @Override
-    public final String getName() {
-        return "stories.allStories";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.has_more = TLObject.hasFlag(readInt32, 1);
-        this.count = inputSerializedData.readInt32(z);
-        this.state = inputSerializedData.readString(z);
-        this.peer_stories = Vector.deserialize(inputSerializedData, new dhd((byte) 3), z);
-        this.chats = Vector.deserialize(inputSerializedData, new wbe((byte) 13), z);
-        this.users = Vector.deserialize(inputSerializedData, new wbe((byte) 6), z);
-        this.stealth_mode = wrc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1862033025);
-        int flag = TLObject.setFlag(this.flags, 1, this.has_more);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt32(this.count);
-        outputSerializedData.writeString(this.state);
-        Vector.serialize(outputSerializedData, this.peer_stories);
-        Vector.serialize(outputSerializedData, this.chats);
-        Vector.serialize(outputSerializedData, this.users);
-        this.stealth_mode.serializeToStream(outputSerializedData);
+import org.telegram.tgnet.TLRPC;
+public abstract class phd extends TLObject {
+    public static phd TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -512366993) {
+            if (i != 13456752) {
+                if (i != 1130879648) {
+                    tLObject = null;
+                } else {
+                    tLObject = new TLObject();
+                }
+            } else {
+                tLObject = new TLRPC.TL_payments_giveawayInfoResults_layer186();
+            }
+        } else {
+            tLObject = new TLObject();
+        }
+        return (phd) TLObject.TLdeserialize("payments.GiveawayInfo", tLObject, inputSerializedData, i, z);
     }
 }

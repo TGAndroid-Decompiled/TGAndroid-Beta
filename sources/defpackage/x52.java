@@ -1,51 +1,70 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.TextView;
-public final class x52 extends sj6 {
-    public final byte H = 0;
-    public final uv7 I;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+public final class x52 extends sh9 {
+    public final byte a;
+    public final b62 b;
 
-    public x52(qj6 qj6Var, Context context, wie wieVar, boolean z) {
-        super(wieVar, context, false, z);
-        this.I = qj6Var;
+    public x52(b62 b62Var, byte b) {
+        this.a = b;
+        this.b = b62Var;
     }
 
     @Override
-    public final void f() {
-        byte b = this.H;
-        uv7 uv7Var = this.I;
+    public final void a(RecyclerView recyclerView, int i) {
+        mg9 mg9Var;
+        byte b = this.a;
+        b62 b62Var = this.b;
+        boolean z = true;
         switch (b) {
             case 0:
-                a62 a62Var = (a62) uv7Var;
-                x52 x52Var = a62Var.l0;
-                tta ttaVar = a62Var.Q;
-                if (ttaVar != null) {
-                    ttaVar.setShowSearchProgress(x52Var.w);
+                ov ovVar = b62Var.j0;
+                w22 w22Var = b62Var.d;
+                if (i == 0) {
+                    z = false;
                 }
-                TextView textView = a62Var.P;
-                if (textView != null) {
-                    textView.setText(ki6.a0(null, null, 2131747734, x52Var.h));
+                b62Var.f0 = z;
+                if (!z && b62Var.d0 != null) {
+                    b62Var.d0 = null;
                 }
-                super.f();
+                if (i == 0) {
+                    int q0 = w22Var.q0();
+                    int i2 = w22Var.s;
+                    if (((w22Var.i3.b[0] - i2) - q0) + i2 < w22Var.N0() && (mg9Var = (mg9) ovVar.N(0)) != null) {
+                        View view = mg9Var.a;
+                        if (view.getTop() > 0) {
+                            ovVar.C0(0, view.getTop(), null);
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                }
                 return;
             default:
-                qj6 qj6Var = (qj6) uv7Var;
-                tta ttaVar2 = qj6Var.r;
-                if (ttaVar2 != null) {
-                    ttaVar2.setShowSearchProgress(qj6Var.W.w);
+                if (i == 1 && b62Var.x0 && b62Var.y0) {
+                    w22 w22Var2 = b62Var.d;
+                    w22Var2.j(w22Var2.getCurrentFocus());
+                    return;
                 }
-                TextView textView2 = qj6Var.n;
-                if (textView2 != null) {
-                    textView2.setText(ki6.a0(null, null, 2131747734, qj6Var.W.h));
-                }
-                super.f();
                 return;
         }
     }
 
-    public x52(a62 a62Var, Context context, wie wieVar, boolean z) {
-        super(wieVar, context, z, false);
-        this.I = a62Var;
+    @Override
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        switch (this.a) {
+            case 0:
+                b62 b62Var = this.b;
+                b62Var.x0();
+                if (b62Var.d0 != null) {
+                    b62Var.e0 += i2;
+                }
+                b62Var.d.q1(b62Var, i2);
+                return;
+            default:
+                return;
+        }
     }
 }

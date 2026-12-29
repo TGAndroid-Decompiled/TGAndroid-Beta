@@ -1,5 +1,23 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-public abstract class l4c extends TLObject {
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class l4c extends i4c {
+    public String custom_prompt;
+
+    @Override
+    public final String getName() {
+        return "inputAiComposeToneSingleUse";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.custom_prompt = inputSerializedData.readString(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(235681199);
+        outputSerializedData.writeString(this.custom_prompt);
+    }
 }

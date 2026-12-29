@@ -21,14 +21,14 @@ public final class pk0 implements Runnable {
         switch (b) {
             case 0:
                 kl0 kl0Var = zk0Var.p0;
-                yrg yrgVar = kl0Var.c;
-                yrg yrgVar2 = yrgVar;
-                if (yrgVar == null) {
+                nvg nvgVar = kl0Var.c;
+                nvg nvgVar2 = nvgVar;
+                if (nvgVar == null) {
                     ?? obj = new Object();
                     kl0Var.c = obj;
-                    yrgVar2 = obj;
+                    nvgVar2 = obj;
                 }
-                yrgVar2.a(i, charSequence);
+                nvgVar2.a(i, charSequence);
                 return;
             default:
                 zk0Var.U(i, charSequence);

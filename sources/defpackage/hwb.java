@@ -2,22 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class hwb extends dwb {
+public final class hwb extends mub {
+    public boolean join_muted;
+
     @Override
     public final String getName() {
-        return "chatInvitePeek";
+        return "channelAdminLogEventActionToggleGroupCallSetting";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.chat = tub.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.expires = inputSerializedData.readInt32(z);
+        this.join_muted = inputSerializedData.readBool(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1634294960);
-        this.chat.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.expires);
+        outputSerializedData.writeInt32(1456906823);
+        outputSerializedData.writeBool(this.join_muted);
     }
 }

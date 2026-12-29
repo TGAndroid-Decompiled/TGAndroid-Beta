@@ -4,15 +4,15 @@ public final class vh implements Runnable {
     public final int b;
     public final long c;
     public final long d;
-    public final d8f e;
+    public final ubf e;
     public final long f;
 
-    public vh(int i, long j, long j2, d8f d8fVar, long j3, byte b) {
+    public vh(int i, long j, long j2, ubf ubfVar, long j3, byte b) {
         this.a = b;
         this.b = i;
         this.c = j;
         this.d = j2;
-        this.e = d8fVar;
+        this.e = ubfVar;
         this.f = j3;
     }
 

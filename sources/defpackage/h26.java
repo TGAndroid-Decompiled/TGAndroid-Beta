@@ -1,24 +1,21 @@
 package defpackage;
 
-import java.util.concurrent.CancellationException;
-public interface h26 extends fz2 {
-    ri2 attachChild(ui2 ui2Var);
+import java.io.Serializable;
+public enum h26 {
+    VOID(Void.class, null),
+    INT(Integer.class, 0),
+    LONG(Long.class, 0L),
+    FLOAT(Float.class, Float.valueOf(0.0f)),
+    DOUBLE(Double.class, Double.valueOf(0.0d)),
+    BOOLEAN(Boolean.class, Boolean.FALSE),
+    STRING(String.class, ""),
+    BYTE_STRING(h71.class, h71.c),
+    ENUM(Integer.class, null),
+    MESSAGE(Object.class, null);
+    
+    public final Class a;
 
-    void cancel(CancellationException cancellationException);
-
-    CancellationException getCancellationException();
-
-    iga getChildren();
-
-    ts3 invokeOnCompletion(ww4 ww4Var);
-
-    ts3 invokeOnCompletion(boolean z, boolean z2, ww4 ww4Var);
-
-    boolean isActive();
-
-    boolean isCancelled();
-
-    Object join(uy2 uy2Var);
-
-    boolean start();
+    h26(Class cls, Serializable serializable) {
+        this.a = cls;
+    }
 }

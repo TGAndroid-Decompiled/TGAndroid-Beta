@@ -1,46 +1,19 @@
 package defpackage;
-public final class z6i extends g9i {
-    public final transient int h;
-    public final transient int n;
-    public final g9i r;
-
-    public z6i(g9i g9iVar, int i, int i2) {
-        super((byte) 2);
-        this.r = g9iVar;
-        this.h = i;
-        this.n = i2;
-    }
-
-    @Override
-    public final int g() {
-        return this.r.h() + this.h + this.n;
-    }
-
-    @Override
-    public final Object get(int i) {
-        v5i.a(i, this.n);
-        return this.r.get(i + this.h);
-    }
-
-    @Override
-    public final int h() {
-        return this.r.h() + this.h;
-    }
-
-    @Override
-    public final Object[] k() {
-        return this.r.k();
-    }
-
-    @Override
-    public final g9i subList(int i, int i2) {
-        v5i.b(i, i2, this.n);
-        int i3 = this.h;
-        return this.r.subList(i + i3, i2 + i3);
-    }
-
-    @Override
-    public final int size() {
-        return this.n;
+public abstract class z6i {
+    public static String a(int i) {
+        if (i != 100) {
+            if (i != 102) {
+                if (i != 104) {
+                    if (i == 105) {
+                        return "PASSIVE";
+                    }
+                    s98.d();
+                    return null;
+                }
+                return "LOW_POWER";
+            }
+            return "BALANCED_POWER_ACCURACY";
+        }
+        return "HIGH_ACCURACY";
     }
 }

@@ -36,7 +36,7 @@ public final class nf implements Predicate {
         boolean z2;
         switch (this.a) {
             case 0:
-                return !xa7.p3(((xa7) obj).k);
+                return !dc7.q3(((dc7) obj).k);
             case 1:
                 return Objects.nonNull((TLObject) obj);
             case 2:

@@ -1,46 +1,55 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-public final class ya2 implements TextWatcher {
-    public final byte a = 0;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import org.telegram.ui.ProfileActivity;
+public final class ya2 extends pie {
+    public final byte e0 = 0;
 
-    public ya2() {
+    public ya2(z19 z19Var, Context context, ule uleVar) {
+        super(18, uleVar, context, false, false);
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        byte b = this.a;
+    public final int e(int i) {
+        switch (this.e0) {
+            case 1:
+                RectF rectF = ProfileActivity.o7;
+                return i;
+            default:
+                return i;
+        }
     }
 
     @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        switch (this.e0) {
+            case 0:
+                if (fj6.a0) {
+                    M = 0.0f;
+                } else {
+                    M = nm.M(20.0f);
+                }
+                float f = M;
+                float measuredHeight = getMeasuredHeight() - 1;
+                int measuredWidth = getMeasuredWidth();
+                if (fj6.a0) {
+                    i = nm.M(20.0f);
+                } else {
+                    i = 0;
+                }
+                canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, yle.h0);
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
+        }
     }
 
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    public ya2(q2f q2fVar) {
-    }
-
-    private final void a(Editable editable) {
-    }
-
-    private final void b(Editable editable) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void e(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void f(int i, int i2, int i3, CharSequence charSequence) {
+    public ya2(Context context) {
+        super(context);
     }
 }

@@ -51,7 +51,7 @@ public abstract class u4 {
         }
     }
 
-    public static o7c c(TelephonyManager telephonyManager, int i, int i2, int i3) {
+    public static fac c(TelephonyManager telephonyManager, int i, int i2, int i3) {
         ?? tLObject = new TLObject();
         tLObject.subscription_id = i;
         if (i2 >= 0 && i2 <= 7) {
@@ -74,27 +74,27 @@ public abstract class u4 {
         return tLObject;
     }
 
-    public static s23 d(Intent intent) {
+    public static t23 d(Intent intent) {
         CreateCredentialException serializableExtra = intent.getSerializableExtra("android.service.credentials.extra.CREATE_CREDENTIAL_EXCEPTION", CreateCredentialException.class);
         if (serializableExtra == null) {
             return null;
         }
         String type = serializableExtra.getType();
         type.getClass();
-        return mdh.a(serializableExtra.getMessage(), type);
+        return chh.a(serializableExtra.getMessage(), type);
     }
 
-    public static z23 e(String str, Intent intent) {
+    public static a33 e(String str, Intent intent) {
         CreateCredentialResponse createCredentialResponse = (CreateCredentialResponse) intent.getParcelableExtra("android.service.credentials.extra.CREATE_CREDENTIAL_RESPONSE", CreateCredentialResponse.class);
         if (createCredentialResponse == null) {
             return null;
         }
         Bundle data = createCredentialResponse.getData();
         data.getClass();
-        return kfh.a(str, data);
+        return djh.a(str, data);
     }
 
-    public static q05 f(Intent intent) {
+    public static r05 f(Intent intent) {
         intent.getClass();
         GetCredentialException serializableExtra = intent.getSerializableExtra("android.service.credentials.extra.GET_CREDENTIAL_EXCEPTION", GetCredentialException.class);
         if (serializableExtra == null) {
@@ -102,10 +102,10 @@ public abstract class u4 {
         }
         String type = serializableExtra.getType();
         type.getClass();
-        return mdh.b(serializableExtra.getMessage(), type);
+        return chh.b(serializableExtra.getMessage(), type);
     }
 
-    public static t05 g(Intent intent) {
+    public static u05 g(Intent intent) {
         intent.getClass();
         GetCredentialResponse getCredentialResponse = (GetCredentialResponse) intent.getParcelableExtra("android.service.credentials.extra.GET_CREDENTIAL_RESPONSE", GetCredentialResponse.class);
         if (getCredentialResponse == null) {
@@ -117,7 +117,7 @@ public abstract class u4 {
         type.getClass();
         Bundle data = credential.getData();
         data.getClass();
-        return new t05(ofh.a(type, data));
+        return new u05(hjh.a(type, data));
     }
 
     public static void h(Context context, TelephonyManager telephonyManager, ArrayList arrayList, ArrayList arrayList2) {
@@ -150,7 +150,7 @@ public abstract class u4 {
                     }
                 }
             } catch (Throwable th) {
-                tg4.g(th, true);
+                ug4.g(th, true);
             }
         }
     }
@@ -191,8 +191,8 @@ public abstract class u4 {
         return accessibilityNodeInfo.isAccessibilityDataSensitive();
     }
 
-    public static defpackage.p68 q(android.content.Context r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.u4.q(android.content.Context):p68");
+    public static defpackage.h88 q(android.content.Context r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.u4.q(android.content.Context):h88");
     }
 
     public static ArrayList r(Context context, int[] iArr) {
@@ -279,7 +279,7 @@ public abstract class u4 {
                 }
                 return null;
             } catch (Throwable th) {
-                tg4.g(th, true);
+                ug4.g(th, true);
                 return null;
             }
         }
@@ -318,7 +318,7 @@ public abstract class u4 {
         fg0Var.h("uGainmapGamma", gamma);
         fg0Var.g("uDisplayRatioHdr", gainmap.getDisplayRatioForFullHdr());
         fg0Var.g("uDisplayRatioSdr", gainmap.getMinDisplayRatioForHdrTransition());
-        ncg.d();
+        agg.d();
     }
 
     public static int t(Context context, int i) {

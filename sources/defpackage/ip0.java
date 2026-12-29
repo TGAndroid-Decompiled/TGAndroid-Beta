@@ -21,13 +21,13 @@ public final class ip0 implements RequestDelegate {
     public final Object f;
     public final Object g;
 
-    public ip0(ix8 ix8Var, fk0 fk0Var, w7f w7fVar, Activity activity, m8c m8cVar, List list, byte b) {
+    public ip0(zy8 zy8Var, fk0 fk0Var, nbf nbfVar, Activity activity, dbc dbcVar, List list, byte b) {
         this.a = b;
-        this.e = ix8Var;
+        this.e = zy8Var;
         this.c = fk0Var;
-        this.f = w7fVar;
+        this.f = nbfVar;
         this.d = activity;
-        this.g = m8cVar;
+        this.g = dbcVar;
         this.b = list;
     }
 
@@ -42,77 +42,77 @@ public final class ip0 implements RequestDelegate {
         Object obj6 = this.e;
         switch (b) {
             case 0:
-                nm.h3(new lp0(tL_error, (rp0) obj6, tLObject, (List) obj5, (fk0) obj4, (rp0) obj3, (e) obj2, (q8c) obj, (byte) 1));
+                nm.h3(new lp0(tL_error, (rp0) obj6, tLObject, (List) obj5, (fk0) obj4, (rp0) obj3, (e) obj2, (hbc) obj, (byte) 1));
                 return;
             case 1:
-                nm.h3(new lp0(tL_error, (d8f) obj6, tLObject, (List) obj5, (fk0) obj4, (d8f) obj3, (e) obj2, (p8c) obj, (byte) 0));
+                nm.h3(new lp0(tL_error, (ubf) obj6, tLObject, (List) obj5, (fk0) obj4, (ubf) obj3, (e) obj2, (gbc) obj, (byte) 0));
                 return;
             case 2:
-                nm.h3(new lp0((oo6) obj6, tL_error, tLObject, (Bundle) obj5, (String) obj4, (bl2) obj3, (lxb) obj2, (TLMethod) obj, (byte) 7));
+                nm.h3(new lp0((jp6) obj6, tL_error, tLObject, (Bundle) obj5, (String) obj4, (cl2) obj3, (tzb) obj2, (TLMethod) obj, (byte) 7));
                 return;
             case 3:
-                gj7 gj7Var = (gj7) obj6;
+                mk7 mk7Var = (mk7) obj6;
                 Activity activity = (Activity) obj5;
                 ze zeVar = (ze) obj4;
-                ol7 ol7Var = (ol7) obj3;
+                tm7 tm7Var = (tm7) obj3;
                 e eVar = (e) obj2;
-                cqd cqdVar = (cqd) obj;
-                gj7Var.getClass();
+                xsd xsdVar = (xsd) obj;
+                mk7Var.getClass();
                 if (tL_error == null) {
                     if (activity != null) {
-                        nm.h3(new th7(activity, zeVar, (byte) 0));
+                        nm.h3(new yi7(activity, zeVar, (byte) 0));
                     }
-                    gj7Var.f4((ezc) tLObject, false);
-                    nm.h3(new rg(ol7Var, (byte) 2));
+                    mk7Var.d4((y1d) tLObject, false);
+                    nm.h3(new rg(tm7Var, (byte) 2));
                     return;
                 }
-                nm.h3(new xg7(gj7Var, ol7Var, activity, zeVar, tL_error, eVar, cqdVar, (byte) 1));
+                nm.h3(new di7(mk7Var, tm7Var, activity, zeVar, tL_error, eVar, xsdVar, (byte) 1));
                 return;
             case 4:
-                gu7 gu7Var = (gu7) obj6;
-                gu7Var.getClass();
-                nm.h3(new lp0(gu7Var, tL_error, (TLObject) obj5, tLObject, (zn1) obj4, (String) obj3, (ConnectionsManager) obj2, (bu1) obj, (byte) 9));
+                ov7 ov7Var = (ov7) obj6;
+                ov7Var.getClass();
+                nm.h3(new lp0(ov7Var, tL_error, (TLObject) obj5, tLObject, (ao1) obj4, (String) obj3, (ConnectionsManager) obj2, (ev) obj, (byte) 9));
                 return;
             case 5:
-                nm.h3(new lp0(tLObject, (ix8) obj6, (fk0) obj4, (jg2) obj3, (Activity) obj2, (t8c) obj, (List) obj5, tL_error, (byte) 11));
+                nm.h3(new lp0(tLObject, (zy8) obj6, (fk0) obj4, (kg2) obj3, (Activity) obj2, (kbc) obj, (List) obj5, tL_error, (byte) 11));
                 return;
             case 6:
-                nm.h3(new lp0(tLObject, (ix8) obj6, (fk0) obj4, (a15) obj3, (Activity) obj2, (s8c) obj, (List) obj5, tL_error, (byte) 10));
+                nm.h3(new lp0(tLObject, (zy8) obj6, (fk0) obj4, (b15) obj3, (Activity) obj2, (jbc) obj, (List) obj5, tL_error, (byte) 10));
                 return;
             case 7:
-                final i0f i0fVar = (i0f) obj6;
+                final x3f x3fVar = (x3f) obj6;
                 final TL_stories.StoryItem storyItem = (TL_stories.StoryItem) obj5;
                 final String str = (String) obj4;
-                final g0f g0fVar = (g0f) obj3;
+                final v3f v3fVar = (v3f) obj3;
                 final tu tuVar = (tu) obj2;
                 TLRPC.TL_textWithEntities tL_textWithEntities = (TLRPC.TL_textWithEntities) obj;
-                i0fVar.getClass();
-                if (tLObject instanceof ied) {
-                    ArrayList<TLRPC.TL_textWithEntities> arrayList = ((ied) tLObject).result;
+                x3fVar.getClass();
+                if (tLObject instanceof chd) {
+                    ArrayList<TLRPC.TL_textWithEntities> arrayList = ((chd) tLObject).result;
                     if (arrayList.size() <= 0) {
                         nm.h3(new Runnable() {
                             @Override
                             public final void run() {
                                 byte b2 = r6;
                                 tu tuVar2 = tuVar;
-                                g0f g0fVar2 = g0fVar;
+                                v3f v3fVar2 = v3fVar;
                                 String str2 = str;
                                 TL_stories.StoryItem storyItem2 = storyItem;
-                                i0f i0fVar2 = i0fVar;
-                                i0fVar2.getClass();
+                                x3f x3fVar2 = x3fVar;
+                                x3fVar2.getClass();
                                 switch (b2) {
                                     case 0:
                                         storyItem2.translatedLng = str2;
                                         storyItem2.translatedText = null;
-                                        i0fVar2.getMessagesController().S1().k.h(storyItem2.dialogId, storyItem2);
-                                        i0fVar2.P.remove(g0fVar2);
+                                        x3fVar2.getMessagesController().S1().k.h(storyItem2.dialogId, storyItem2);
+                                        x3fVar2.T.remove(v3fVar2);
                                         tuVar2.run();
                                         return;
                                     default:
                                         storyItem2.translatedLng = str2;
                                         storyItem2.translatedText = null;
-                                        i0fVar2.getMessagesController().S1().k.h(storyItem2.dialogId, storyItem2);
-                                        i0fVar2.P.remove(g0fVar2);
+                                        x3fVar2.getMessagesController().S1().k.h(storyItem2.dialogId, storyItem2);
+                                        x3fVar2.T.remove(v3fVar2);
                                         tuVar2.run();
                                         return;
                                 }
@@ -120,7 +120,7 @@ public final class ip0 implements RequestDelegate {
                         });
                         return;
                     } else {
-                        nm.h3(new xg7(i0fVar, storyItem, str, tL_textWithEntities, arrayList.get(0), g0fVar, tuVar, (byte) 21));
+                        nm.h3(new di7(x3fVar, storyItem, str, tL_textWithEntities, arrayList.get(0), v3fVar, tuVar, (byte) 21));
                         return;
                     }
                 }
@@ -129,24 +129,24 @@ public final class ip0 implements RequestDelegate {
                     public final void run() {
                         byte b2 = r6;
                         tu tuVar2 = tuVar;
-                        g0f g0fVar2 = g0fVar;
+                        v3f v3fVar2 = v3fVar;
                         String str2 = str;
                         TL_stories.StoryItem storyItem2 = storyItem;
-                        i0f i0fVar2 = i0fVar;
-                        i0fVar2.getClass();
+                        x3f x3fVar2 = x3fVar;
+                        x3fVar2.getClass();
                         switch (b2) {
                             case 0:
                                 storyItem2.translatedLng = str2;
                                 storyItem2.translatedText = null;
-                                i0fVar2.getMessagesController().S1().k.h(storyItem2.dialogId, storyItem2);
-                                i0fVar2.P.remove(g0fVar2);
+                                x3fVar2.getMessagesController().S1().k.h(storyItem2.dialogId, storyItem2);
+                                x3fVar2.T.remove(v3fVar2);
                                 tuVar2.run();
                                 return;
                             default:
                                 storyItem2.translatedLng = str2;
                                 storyItem2.translatedText = null;
-                                i0fVar2.getMessagesController().S1().k.h(storyItem2.dialogId, storyItem2);
-                                i0fVar2.P.remove(g0fVar2);
+                                x3fVar2.getMessagesController().S1().k.h(storyItem2.dialogId, storyItem2);
+                                x3fVar2.T.remove(v3fVar2);
                                 tuVar2.run();
                                 return;
                         }
@@ -154,7 +154,7 @@ public final class ip0 implements RequestDelegate {
                 });
                 return;
             default:
-                nm.h3(new lp0((UserInfoActivity) obj6, tL_error, (TLMethod) obj5, (gqb) obj4, (rzc) obj3, tLObject, (int[]) obj2, (ArrayList) obj));
+                nm.h3(new lp0((UserInfoActivity) obj6, tL_error, (TLMethod) obj5, (osb) obj4, (l2d) obj3, tLObject, (int[]) obj2, (ArrayList) obj));
                 return;
         }
     }

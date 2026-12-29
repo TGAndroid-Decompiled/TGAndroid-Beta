@@ -2,23 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class dgd extends TLObject {
-    public String url;
+public final class dgd extends agd {
+    public int count;
 
     @Override
     public final String getName() {
-        return "payments.starsRevenueAdsAccountUrl";
+        return "messages.savedDialogsNotModified";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.url = inputSerializedData.readString(z);
+        this.count = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(961445665);
-        outputSerializedData.writeString(this.url);
+        outputSerializedData.writeInt32(-1071681560);
+        outputSerializedData.writeInt32(this.count);
     }
 }

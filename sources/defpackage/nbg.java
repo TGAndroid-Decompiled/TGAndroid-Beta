@@ -1,4 +1,5 @@
 package defpackage;
-public abstract class nbg extends n1g implements wbg {
-    public static final int b = 0;
+
+import android.os.IInterface;
+public interface nbg extends IInterface {
 }

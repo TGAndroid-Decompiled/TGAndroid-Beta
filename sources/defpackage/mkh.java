@@ -1,17 +1,6 @@
 package defpackage;
-public final class mkh implements mz7 {
-    public static final mkh a = new Object();
-
-    static {
-        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public abstract class mkh {
+    public static defpackage.qs4 a(android.content.Context r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mkh.a(android.content.Context):qs4");
     }
 }

@@ -1,14 +1,14 @@
 package defpackage;
 
 import org.telegram.tgnet.OutputSerializedData;
-public final class arc extends vqc {
+public final class arc extends lqc {
     @Override
     public final String getName() {
-        return "starsTransactionPeerFragment";
+        return "sendMessageTypingAction";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-382740222);
+        outputSerializedData.writeInt32(381645902);
     }
 }

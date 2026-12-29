@@ -2,22 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class dzb extends azb {
+public final class dzb extends czb {
+    public String emoticon;
+
     @Override
     public final String getName() {
-        return "emojiGroupPremium";
+        return "chatTheme";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.title = inputSerializedData.readString(z);
-        this.icon_emoji_id = inputSerializedData.readInt64(z);
+        this.emoticon = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(154914612);
-        outputSerializedData.writeString(this.title);
-        outputSerializedData.writeInt64(this.icon_emoji_id);
+        outputSerializedData.writeInt32(-1008731132);
+        outputSerializedData.writeString(this.emoticon);
     }
 }

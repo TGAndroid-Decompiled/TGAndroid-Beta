@@ -5,7 +5,7 @@ import java.util.HashMap;
 public final class tb0 {
     public final String a;
     public final Integer b;
-    public final o64 c;
+    public final p64 c;
     public final long d;
     public final long e;
     public final HashMap f;
@@ -14,10 +14,10 @@ public final class tb0 {
     public final byte[] i;
     public final byte[] j;
 
-    public tb0(String str, Integer num, o64 o64Var, long j, long j2, HashMap hashMap, Integer num2, String str2, byte[] bArr, byte[] bArr2) {
+    public tb0(String str, Integer num, p64 p64Var, long j, long j2, HashMap hashMap, Integer num2, String str2, byte[] bArr, byte[] bArr2) {
         this.a = str;
         this.b = num;
-        this.c = o64Var;
+        this.c = p64Var;
         this.d = j;
         this.e = j2;
         this.f = hashMap;
@@ -53,18 +53,18 @@ public final class tb0 {
             obj.b = this.h;
             obj.i = this.i;
             obj.j = this.j;
-            o64 o64Var = this.c;
-            if (o64Var != null) {
-                obj.e = o64Var;
+            p64 p64Var = this.c;
+            if (p64Var != null) {
+                obj.e = p64Var;
                 obj.f = Long.valueOf(this.d);
                 obj.g = Long.valueOf(this.e);
                 obj.h = new HashMap(this.f);
                 return obj;
             }
-            i1g.h("Null encodedPayload");
+            i3g.j("Null encodedPayload");
             return null;
         }
-        i1g.h("Null transportName");
+        i3g.j("Null transportName");
         return null;
     }
 

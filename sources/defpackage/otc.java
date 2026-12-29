@@ -2,28 +2,20 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class otc extends zsc {
-    public long channel_id;
-    public int id;
-    public int views;
-
+public final class otc extends ntc {
     @Override
     public final String getName() {
-        return "updateChannelMessageViews";
+        return "starsTransactionPeer";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.channel_id = inputSerializedData.readInt64(z);
-        this.id = inputSerializedData.readInt32(z);
-        this.views = inputSerializedData.readInt32(z);
+        this.peer = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-232346616);
-        outputSerializedData.writeInt64(this.channel_id);
-        outputSerializedData.writeInt32(this.id);
-        outputSerializedData.writeInt32(this.views);
+        outputSerializedData.writeInt32(-670195363);
+        this.peer.serializeToStream(outputSerializedData);
     }
 }

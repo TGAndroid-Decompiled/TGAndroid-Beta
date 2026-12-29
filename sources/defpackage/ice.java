@@ -2,46 +2,37 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class ice extends TLMethod {
-    public String app_request_id;
-    public byte[] challenge_answer;
-    public boolean declined;
+    public y4c channel;
+    public boolean dark;
     private int flags;
     public int msg_id;
-    public long session_id;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+        TLObject tLObject;
+        if (2145983508 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (yjd) TLObject.TLdeserialize("stats.messageStats", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "wallet.tonConnectClaimRequest";
+        return "stats.getMessageStats";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(1723169601);
-        int flag = TLObject.setFlag(this.flags, 2, this.declined);
+        outputSerializedData.writeInt32(-1226791947);
+        int flag = TLObject.setFlag(this.flags, 1, this.dark);
         this.flags = flag;
-        if (this.challenge_answer != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag2 = TLObject.setFlag(flag, 1, z);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        outputSerializedData.writeInt64(this.session_id);
+        outputSerializedData.writeInt32(flag);
+        this.channel.serializeToStream(outputSerializedData);
         outputSerializedData.writeInt32(this.msg_id);
-        outputSerializedData.writeString(this.app_request_id);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeByteArray(this.challenge_answer);
-        }
     }
 }

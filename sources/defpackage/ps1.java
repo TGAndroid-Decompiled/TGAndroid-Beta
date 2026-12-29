@@ -1,30 +1,33 @@
 package defpackage;
 
 import android.content.Context;
-public final class ps1 extends of2 {
-    public final yv1 f;
+import android.os.Bundle;
+public final class ps1 extends gw1 {
+    public final byte f;
+    public boolean h;
 
-    public ps1(yv1 yv1Var, Context context) {
-        super(context);
-        this.f = yv1Var;
+    public ps1(Context context, lr5 lr5Var, Bundle bundle, byte b) {
+        super(context, lr5Var, bundle);
+        this.f = b;
     }
 
     @Override
-    public final void a(boolean z) {
-        yv1 yv1Var = this.f;
-        yv1Var.M5();
-        yv1Var.K5();
-        yv1Var.N5();
-        yv1Var.O5();
-        it1 it1Var = yv1Var.fc;
-        if (it1Var != null) {
-            it1Var.setTranslationY(yv1Var.ca + getCurrentHeight());
+    public final void a() {
+        switch (this.f) {
+            case 0:
+                if (!this.h) {
+                    this.h = true;
+                    super.a();
+                    return;
+                }
+                return;
+            default:
+                if (!this.h) {
+                    this.h = true;
+                    super.a();
+                    return;
+                }
+                return;
         }
-        if (z) {
-            yv1Var.ma = true;
-            yv1Var.hd();
-            return;
-        }
-        yv1Var.W7();
     }
 }

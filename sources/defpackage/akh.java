@@ -1,30 +1,9 @@
 package defpackage;
 
 import android.content.Context;
-import android.util.Log;
+import java.io.File;
 public abstract class akh {
-    public static String a(Context context, int i) {
-        if (context == null) {
-            return "";
-        }
-        if (i != 1) {
-            if (i != 7) {
-                switch (i) {
-                    case 9:
-                        break;
-                    case 10:
-                        return context.getString(2131689613);
-                    case 11:
-                        return context.getString(2131689612);
-                    case 12:
-                        return context.getString(2131689610);
-                    default:
-                        Log.e("BiometricUtils", "Unknown error code: " + i);
-                        return context.getString(2131689578);
-                }
-            }
-            return context.getString(2131689611);
-        }
-        return context.getString(2131689609);
+    public static final File a(Context context, String str) {
+        return new File(context.getApplicationContext().getFilesDir(), "datastore/".concat(str));
     }
 }

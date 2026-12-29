@@ -1,20 +1,13 @@
 package defpackage;
+public final class xu4 implements gv4 {
+    public final au4 a;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class xu4 implements Parcelable {
-    public static final Parcelable.Creator<xu4> CREATOR = new x41((byte) 18);
-    public String a;
-    public int b;
-
-    @Override
-    public final int describeContents() {
-        return 0;
+    public xu4(au4 au4Var) {
+        this.a = au4Var;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
-        parcel.writeInt(this.b);
+    public final void a() {
+        this.a.getClass();
     }
 }

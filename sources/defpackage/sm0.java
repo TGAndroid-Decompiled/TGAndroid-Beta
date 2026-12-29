@@ -23,25 +23,25 @@ public final class sm0 implements View.OnClickListener {
                 tm0Var.w = i;
                 if (i >= 10) {
                     tm0Var.setVisibility(8);
-                    fna.f1 = null;
-                    fna.z();
+                    apa.f1 = null;
+                    apa.z();
                     return;
                 }
                 return;
             default:
                 a.t();
-                boolean z = y21.a;
+                boolean z = z21.a;
                 if (a.a.b(tm0Var.getContext())) {
-                    o8d o8dVar = tm0Var.n;
-                    if (o8dVar.document instanceof TLRPC.TL_document) {
+                    ibd ibdVar = tm0Var.n;
+                    if (ibdVar.document instanceof TLRPC.TL_document) {
                         if (!a.a.u((Activity) tm0Var.getContext(), tm0Var.n.document)) {
-                            og4.I(tm0Var.s).a0(tm0Var.n.document, "update", 3, 1);
+                            pg4.I(tm0Var.s).a0(tm0Var.n.document, "update", 3, 1);
                             tm0Var.a(true);
                             return;
                         }
                         return;
-                    } else if (o8dVar.url != null) {
-                        e21.u(tm0Var.getContext(), tm0Var.n.url);
+                    } else if (ibdVar.url != null) {
+                        f21.u(tm0Var.getContext(), tm0Var.n.url);
                         return;
                     } else {
                         return;

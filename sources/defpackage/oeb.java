@@ -1,17 +1,10 @@
 package defpackage;
-public final class oeb implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
 
-    public oeb(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-    }
-
+import android.view.View;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class oeb extends EditTextBoldCursor {
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.oeb.run():void");
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(50.0f), 1073741824));
     }
 }

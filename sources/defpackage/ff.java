@@ -24,8 +24,8 @@ public final class ff extends ze {
     public short w1;
     public final b1 x1;
 
-    public ff(int i, wie wieVar, Context context) {
-        super(i, wieVar, context);
+    public ff(int i, ule uleVar, Context context) {
+        super(i, uleVar, context);
         this.v1 = false;
         this.w1 = (short) 0;
         this.x1 = new b1(this, (byte) 13);
@@ -90,7 +90,7 @@ public final class ff extends ze {
         frameLayout.setOnClickListener(new j1(this, (byte) 9));
         View view = new View(getContext());
         this.s1 = view;
-        view.setBackgroundColor(aje.q1(attributes.dimAmount, -16777216));
+        view.setBackgroundColor(yle.q1(attributes.dimAmount, -16777216));
         frameLayout.addView(this.s1, new FrameLayout.LayoutParams(-1, -1));
         FrameLayout frameLayout2 = new FrameLayout(getContext());
         frameLayout2.addView(this.r1, new FrameLayout.LayoutParams(-1, -2, 17));
@@ -98,9 +98,9 @@ public final class ff extends ze {
         this.q1 = frameLayout;
         u().addView(this.q1);
         FrameLayout frameLayout3 = this.q1;
-        WeakHashMap weakHashMap = fef.a;
-        vdf.c(frameLayout3);
-        xdf.i(this.q1, new bf(frameLayout2, (byte) 0));
+        WeakHashMap weakHashMap = cif.a;
+        shf.c(frameLayout3);
+        uhf.i(this.q1, new bf(frameLayout2, (byte) 0));
         this.q1.setVisibility(4);
         long j = this.w1;
         int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));

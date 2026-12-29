@@ -1,17 +1,11 @@
 package defpackage;
-public final class vmh implements mz7 {
-    public static final vmh a = new Object();
+public final class vmh {
+    public static final t9 a;
 
     static {
-        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        int i = mog.r;
+        Object[] objArr = urg.I;
+        new ysg("FIDO");
+        a = new t9(Boolean.FALSE);
     }
 }

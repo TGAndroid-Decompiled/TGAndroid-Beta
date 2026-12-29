@@ -1,120 +1,92 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.UndoView;
+import android.graphics.RectF;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
 import org.telegram.ui.ProfileActivity;
-public final class hz8 implements if2 {
-    public final int a;
-    public final TLRPC.ChatParticipant b;
-    public final boolean c;
-    public final boolean[] d;
-    public final ProfileActivity e;
+public final class hz8 implements ubf {
+    public final byte a;
+    public final ProfileActivity b;
 
-    public hz8(ProfileActivity profileActivity, int i, TLRPC.ChatParticipant chatParticipant, boolean z, boolean[] zArr) {
-        this.e = profileActivity;
-        this.a = i;
-        this.b = chatParticipant;
-        this.c = z;
-        this.d = zArr;
+    public hz8(ProfileActivity profileActivity, byte b) {
+        this.a = b;
+        this.b = profileActivity;
     }
 
     @Override
-    public final void a(qzc qzcVar) {
-        int i;
-        ProfileActivity profileActivity = this.e;
-        UndoView undoView = profileActivity.P;
-        long j = -profileActivity.i1;
-        if (profileActivity.I2.megagroup) {
-            i = 10;
-        } else {
-            i = 9;
-        }
-        undoView.m(j, qzcVar, i);
-    }
-
-    @Override
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        vub vubVar;
-        boolean z;
-        TLRPC.ChatParticipant tL_chatParticipant;
-        TLRPC.ChannelParticipant tL_channelParticipant;
-        int i2 = 0;
-        TLRPC.ChatParticipant chatParticipant = this.b;
-        ProfileActivity profileActivity = this.e;
-        int i3 = this.a;
-        if (i3 == 0) {
-            if (chatParticipant instanceof TLRPC.TL_chatChannelParticipant) {
-                TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = (TLRPC.TL_chatChannelParticipant) chatParticipant;
-                if (i == 1) {
-                    tL_channelParticipant = new TLRPC.TL_channelParticipantAdmin();
-                    tL_chatChannelParticipant.channelParticipant = tL_channelParticipant;
-                    tL_channelParticipant.flags |= 4;
+    public final void a(Object obj) {
+        String r;
+        byte b = this.a;
+        ProfileActivity profileActivity = this.b;
+        switch (b) {
+            case 0:
+                String str = (String) obj;
+                RectF rectF = ProfileActivity.o7;
+                t7d d = profileActivity.getMessagesController().E0().d(str);
+                k2d b2 = profileActivity.getMessagesController().b2(Long.valueOf(profileActivity.h1));
+                if (d != null) {
+                    str = d.title;
+                }
+                if (b2 != null && faf.p(b2) != null) {
+                    r = "@" + faf.p(b2);
                 } else {
-                    tL_channelParticipant = new TLRPC.TL_channelParticipant();
-                    tL_chatChannelParticipant.channelParticipant = tL_channelParticipant;
+                    r = faf.r(b2);
                 }
-                tL_channelParticipant.inviter_id = profileActivity.getUserConfig().e();
-                tL_chatChannelParticipant.channelParticipant.peer = new TLObject();
-                TLRPC.ChannelParticipant channelParticipant = tL_chatChannelParticipant.channelParticipant;
-                channelParticipant.peer.user_id = chatParticipant.user_id;
-                channelParticipant.date = chatParticipant.date;
-                channelParticipant.banned_rights = tL_chatBannedRights;
-                channelParticipant.admin_rights = tL_chatAdminRights;
-                channelParticipant.rank = str;
-            } else if (chatParticipant != null) {
-                if (i == 1) {
-                    tL_chatParticipant = new TLRPC.TL_chatParticipantAdmin();
-                } else {
-                    tL_chatParticipant = new TLRPC.TL_chatParticipant();
+                v41.b0(profileActivity).L(2131623990, fj6.a0(null, null, 2131754267, str), fj6.a0(null, null, 2131754266, r), fj6.M0(2131754262, null), new zc6(profileActivity, (byte) 7)).j();
+                return;
+            case 1:
+                View view = (View) obj;
+                RectF rectF2 = ProfileActivity.o7;
+                if (view instanceof zie) {
+                    zie zieVar = (zie) view;
+                    zieVar.a.setLoading(profileActivity.x5);
+                    zieVar.b.setLoading(profileActivity.x5);
+                    return;
                 }
-                tL_chatParticipant.user_id = chatParticipant.user_id;
-                tL_chatParticipant.date = chatParticipant.date;
-                tL_chatParticipant.inviter_id = chatParticipant.inviter_id;
-                int indexOf = profileActivity.y2.participants.participants.indexOf(chatParticipant);
-                if (indexOf >= 0) {
-                    profileActivity.y2.participants.participants.set(indexOf, tL_chatParticipant);
+                return;
+            case 2:
+                RectF rectF3 = ProfileActivity.o7;
+                profileActivity.S2((Boolean) obj);
+                return;
+            case 3:
+                View view2 = (View) obj;
+                RectF rectF4 = ProfileActivity.o7;
+                if (view2 instanceof bm5) {
+                    ((bm5) view2).setTextColor(yle.u0(yle.F6, profileActivity.D0));
+                } else if (view2 instanceof zie) {
+                    ((zie) view2).updateColors();
+                } else if (view2 instanceof pie) {
+                    ((pie) view2).updateColors();
+                } else if (view2 instanceof s1) {
+                    ((s1) view2).updateColors();
+                } else if (view2 instanceof qy7) {
+                    ((qy7) view2).getCheckBox().invalidate();
+                } else if (view2 instanceof t49) {
+                    t49 t49Var = (t49) view2;
+                    xk2 xk2Var = t49Var.r;
+                    int M = nm.M(8.0f);
+                    int i = yle.i6;
+                    ule uleVar = t49Var.a;
+                    int q1 = yle.q1(0.1f, yle.u0(i, uleVar));
+                    int q12 = yle.q1(0.22f, yle.u0(i, uleVar));
+                    xk2Var.setBackground(yle.h0(M, M, M, M, q1, q12, q12));
+                    xk2Var.setTextColor(yle.u0(i, uleVar));
+                } else if (view2 instanceof y29) {
+                    ((y29) view2).updateColors();
                 }
-            }
-            if (i == 1 && !this.c) {
-                this.d[0] = true;
-            }
-        } else if (i3 == 1 && i == 0 && profileActivity.I2.megagroup && (vubVar = profileActivity.y2) != null && vubVar.participants != null) {
-            int i4 = 0;
-            while (true) {
-                if (i4 < profileActivity.y2.participants.participants.size()) {
-                    if (xa7.G1(((TLRPC.TL_chatChannelParticipant) profileActivity.y2.participants.participants.get(i4)).channelParticipant.peer) == chatParticipant.user_id) {
-                        vub vubVar2 = profileActivity.y2;
-                        vubVar2.participants_count--;
-                        vubVar2.participants.participants.remove(i4);
-                        z = true;
-                        break;
-                    }
-                    i4++;
-                } else {
-                    z = false;
-                    break;
-                }
-            }
-            vub vubVar3 = profileActivity.y2;
-            if (vubVar3 != null && vubVar3.participants != null) {
-                while (true) {
-                    if (i2 >= profileActivity.y2.participants.participants.size()) {
-                        break;
-                    } else if (profileActivity.y2.participants.participants.get(i2).user_id == chatParticipant.user_id) {
-                        profileActivity.y2.participants.participants.remove(i2);
-                        z = true;
-                        break;
-                    } else {
-                        i2++;
-                    }
-                }
-            }
-            if (z) {
-                profileActivity.z4(true);
-                profileActivity.C4();
-                profileActivity.d.f();
-            }
+                z19 z19Var = profileActivity.d;
+                profileActivity.a.getClass();
+                z19Var.d(RecyclerView.U(view2));
+                profileActivity.d.getClass();
+                return;
+            default:
+                RectF rectF5 = ProfileActivity.o7;
+                profileActivity.getClass();
+                ArrayList arrayList = new ArrayList(1);
+                arrayList.add((oac) obj);
+                profileActivity.showDialog(new f24(profileActivity, profileActivity.getParentActivity(), profileActivity.D0, arrayList));
+                return;
         }
     }
 }

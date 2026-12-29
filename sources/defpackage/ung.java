@@ -1,50 +1,34 @@
 package defpackage;
 
 import j$.util.Objects;
-public final class ung extends dkg {
-    public static final ung w = new ung(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient int s;
+import java.util.AbstractMap;
+public final class ung extends elg {
+    public final bog c;
 
-    public ung(int i, Object[] objArr) {
-        super((byte) 4);
-        this.r = objArr;
-        this.s = i;
+    public ung(bog bogVar) {
+        this.c = bogVar;
     }
 
     @Override
     public final Object get(int i) {
-        y3i.a(i, this.s);
-        Object obj = this.r[i];
+        bog bogVar = this.c;
+        l7i.a(i, bogVar.e);
+        Object[] objArr = bogVar.d;
+        int i2 = i << 1;
+        Object obj = objArr[i2];
         Objects.requireNonNull(obj);
-        return obj;
+        Object obj2 = objArr[i2 + 1];
+        Objects.requireNonNull(obj2);
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
     }
 
     @Override
-    public final int p(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        int i = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override
-    public final int q() {
-        return this.s;
-    }
-
-    @Override
-    public final int s() {
-        return 0;
+    public final boolean l() {
+        return true;
     }
 
     @Override
     public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final Object[] v() {
-        return this.r;
+        return this.c.e;
     }
 }

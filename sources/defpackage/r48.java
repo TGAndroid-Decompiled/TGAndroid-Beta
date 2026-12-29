@@ -1,68 +1,38 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.view.View;
-public final class r48 extends kf9 implements uv7 {
-    private Path i3;
-    public ov2 j3;
+import android.os.Build;
+import java.util.ArrayList;
+import org.telegram.ui.LaunchActivity;
+public final class r48 {
+    public final LaunchActivity a;
+    public final ArrayList b = new ArrayList();
+    public int c = Integer.MIN_VALUE;
 
-    public r48(Context context) {
-        super(context, null);
-        this.i3 = new Path();
-        setWillNotDraw(false);
-        setLayoutManager(new tb6());
-        setAdapter(new of9());
-        setPadding(0, nm.M(8.0f), 0, nm.M(8.0f));
-        setClipToPadding(false);
+    public r48(LaunchActivity launchActivity) {
+        this.a = launchActivity;
     }
 
-    @Override
-    public final Integer d1(int i) {
-        return 285212671;
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == yv7.L5) {
-            getAdapter().f();
+    public final void a() {
+        boolean isEmpty = this.b.isEmpty();
+        LaunchActivity launchActivity = this.a;
+        try {
+            if (!isEmpty && launchActivity.getResources().getConfiguration().smallestScreenWidthDp < 600 && (Build.VERSION.SDK_INT < 24 || !launchActivity.isInMultiWindowMode())) {
+                if (this.c == Integer.MIN_VALUE) {
+                    this.c = launchActivity.getRequestedOrientation();
+                }
+                if (launchActivity.getRequestedOrientation() != 1) {
+                    launchActivity.setRequestedOrientation(1);
+                    return;
+                }
+                return;
+            }
+            int i = this.c;
+            if (i != Integer.MIN_VALUE) {
+                launchActivity.setRequestedOrientation(i);
+                this.c = Integer.MIN_VALUE;
+            }
+        } catch (Exception e) {
+            ug4.g(e, true);
         }
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        ov2 ov2Var = this.j3;
-        if (ov2Var != null) {
-            ov2Var.accept(this.i3);
-            canvas.save();
-            canvas.clipPath(this.i3);
-        }
-        super.draw(canvas);
-        if (this.j3 != null) {
-            canvas.restore();
-        }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        yv7.e().b(this, yv7.L5);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        yv7.e().n(this, yv7.L5);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(16.0f) + (nm.M(48.0f) * Math.min(p48.a().size(), 6)), 1073741824));
-    }
-
-    public void setMaskProvider(ov2 ov2Var) {
-        this.j3 = ov2Var;
-        invalidate();
     }
 }

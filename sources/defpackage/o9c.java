@@ -1,53 +1,27 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class o9c extends n9c {
-    public byte[] anchor_public_key;
-    private int flags;
-    public y1d proof;
-    public byte[] public_key;
-
-    @Override
-    public final String getName() {
-        return "inputWalletImported";
-    }
-
+import org.telegram.tgnet.Vector;
+public final class o9c extends m9c {
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        TLObject tLObject;
-        this.flags = inputSerializedData.readInt32(z);
-        this.public_key = inputSerializedData.readByteArray(z);
+        this.flags = inputSerializedData.readInt32(z) & (-481);
+        this.reply_to_msg_id = inputSerializedData.readInt32(z);
         if (TLObject.hasFlag(this.flags, 1)) {
-            this.anchor_public_key = inputSerializedData.readByteArray(z);
+            this.top_msg_id = inputSerializedData.readInt32(z);
         }
-        int readInt32 = inputSerializedData.readInt32(z);
-        if (1622985485 != readInt32) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.reply_to_peer_id = g8c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        this.proof = (y1d) TLObject.TLdeserialize("walletOwnershipProof", tLObject, inputSerializedData, readInt32, z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(1722182203);
-        int i = this.flags;
-        if (this.anchor_public_key != null) {
-            z = true;
-        } else {
-            z = false;
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.quote_text = inputSerializedData.readString(z);
         }
-        int flag = TLObject.setFlag(i, 1, z);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeByteArray(this.public_key);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeByteArray(this.anchor_public_key);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.quote_entities = Vector.deserialize(inputSerializedData, new r67((byte) 28), z);
         }
-        this.proof.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.quote_offset = inputSerializedData.readInt32(z);
+        }
     }
 }

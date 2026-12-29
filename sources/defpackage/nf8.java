@@ -1,249 +1,218 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.List;
-import org.telegram.messenger.a;
-public final class nf8 {
-    public static final List m;
-    public static final List n;
-    public static final int o;
-    public static final int p;
-    public static final int q;
-    public static final nf8[] r;
-    public final SharedPreferences a;
-    public final ArrayList b;
-    public final HashMap c;
-    public List d;
-    public boolean e;
-    public int f;
-    public int g;
-    public int h;
-    public float i;
-    public String j;
-    public boolean k;
-    public boolean l;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.graphics.RectF;
+import android.text.Spannable;
+import android.text.TextPaint;
+import android.view.Menu;
+import android.view.MotionEvent;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.NumberTextView;
+public final class nf8 extends ChatActivityEnterView {
+    public ValueAnimator A9;
+    public int B9;
+    public int C9;
+    public int D9;
+    public final tg8 E9;
 
-    static {
-        List asList = Arrays.asList(-2645892, -8409090, -5926949, -2386514, -4531041);
-        m = asList;
-        List asList2 = Arrays.asList(-47814, -30208, -10742, -13318311, -10230046, -16087809, -4236558, -16777216, -1);
-        n = asList2;
-        int size = asList.size();
-        o = size;
-        int size2 = asList2.size();
-        p = size2;
-        q = size + size2;
-        r = new nf8[4];
+    public nf8(tg8 tg8Var, Activity activity, tg8 tg8Var2, gw0 gw0Var) {
+        super(activity, tg8Var2, null, true, gw0Var);
+        this.E9 = tg8Var;
     }
 
-    public nf8(int i) {
-        List list;
-        int i2 = q;
-        this.b = new ArrayList(i2);
-        HashMap hashMap = new HashMap(n21.a.size());
-        this.c = hashMap;
-        this.d = new ArrayList(i2);
-        int i3 = 0;
-        SharedPreferences sharedPreferences = a.b.getSharedPreferences("photo_color_palette_" + i, 0);
-        this.a = sharedPreferences;
-        this.f = sharedPreferences.getInt("brush", 0);
-        this.i = sharedPreferences.getFloat("weight", 0.5f);
-        this.j = sharedPreferences.getString("typeface", "roboto");
-        this.g = sharedPreferences.getInt("text_alignment", 0);
-        this.h = sharedPreferences.getInt("text_type", 0);
-        this.k = sharedPreferences.getBoolean("fill_shapes", false);
-        int i4 = 0;
-        while (i4 < o) {
-            i4 = ss6.g((int) sharedPreferences.getLong(emb.j(i4, "color_"), ((Integer) m.get(i4)).intValue()), i4, 1, this.b);
+    public final void A3() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nf8.A3():void");
+    }
+
+    @Override
+    public final void H0(Menu menu) {
+        yv1.M6(menu, null, false, !this.E9.s1.f, true, true);
+    }
+
+    @Override
+    public final boolean K1() {
+        long messageMinPrice;
+        int i;
+        int i2;
+        if (this.s2.getAlpha() < 0.5f) {
+            u1();
+            return false;
         }
-        while (true) {
-            if (i3 < n21.a.size()) {
-                hashMap.put(Integer.valueOf(i3), Integer.valueOf((int) sharedPreferences.getLong(emb.j(i3, "brush_color_"), ((n21) list.get(i3)).b())));
-                i3++;
+        tg8 tg8Var = this.E9;
+        if (tg8Var.s1.f) {
+            long j = tg8Var.o3;
+            messageMinPrice = tg8Var.getMessageMinPrice();
+            long max = Math.max(j, messageMinPrice);
+            TLRPC.TL_textWithEntities textWithEntities = getTextWithEntities();
+            CharSequence k0 = dc7.k0(textWithEntities, false, false, new TextPaint());
+            int length = k0.length();
+            int[] iArr = mk7.w1(tg8Var.g2).Z3;
+            if (iArr != null && iArr.length > 2) {
+                i = iArr[2];
             } else {
-                hashMap.put(-1, Integer.valueOf((int) sharedPreferences.getLong("brush_color_-1", -1L)));
-                return;
+                i = 400;
             }
-        }
-    }
-
-    public static nf8 e(int i) {
-        nf8[] nf8VarArr = r;
-        if (nf8VarArr[i] == null) {
-            nf8VarArr[i] = new nf8(i);
-        }
-        return nf8VarArr[i];
-    }
-
-    public final void a() {
-        this.d.clear();
-        this.d.addAll(m);
-        SharedPreferences.Editor edit = this.a.edit();
-        for (int i = 0; i < n21.a.size(); i++) {
-            edit.remove("brush_color_" + i);
-        }
-        edit.remove("brush_color_-1");
-        this.c.clear();
-        edit.apply();
-        g();
-    }
-
-    public final int b(int i) {
-        int i2 = q;
-        if (i >= 0 && i < i2) {
-            List list = n;
-            ArrayList arrayList = new ArrayList(list);
-            arrayList.addAll(this.b);
-            if (i >= arrayList.size()) {
-                int i3 = p;
-                if (i < i3) {
-                    return ((Integer) list.get(i)).intValue();
+            if (length > i) {
+                NumberTextView numberTextView = this.f0;
+                if (numberTextView != null) {
+                    nm.F3(3.5f, numberTextView, null);
+                    try {
+                        this.f0.performHapticFeedback(3, 2);
+                    } catch (Exception unused) {
+                    }
                 }
-                return ((Integer) m.get(i - i3)).intValue();
+                return false;
             }
-            return ((Integer) arrayList.get(i)).intValue();
-        }
-        as3.f(emb.j(i2, "Color palette index should be in range 0 ... "));
-        return 0;
-    }
-
-    public final int c() {
-        long b;
-        Integer valueOf = Integer.valueOf(this.f);
-        HashMap hashMap = this.c;
-        Integer num = (Integer) hashMap.get(valueOf);
-        if (num == null) {
-            String str = "brush_color_" + this.f;
-            int i = this.f;
-            if (i == -1) {
-                b = -1;
-            } else {
-                b = ((n21) n21.a.get(i)).b();
-            }
-            num = Integer.valueOf((int) this.a.getLong(str, b));
-            hashMap.put(Integer.valueOf(this.f), num);
-        }
-        return num.intValue();
-    }
-
-    public final int d() {
-        int c = c();
-        ArrayList arrayList = new ArrayList(n);
-        arrayList.addAll(this.b);
-        for (int i = 0; i < arrayList.size(); i++) {
-            if (((Integer) arrayList.get(i)).intValue() == c) {
-                return i;
-            }
-        }
-        return 0;
-    }
-
-    public final float f(String str, float f) {
-        return this.a.getFloat("weight_" + str, f);
-    }
-
-    public final void g() {
-        Integer num;
-        List list;
-        if (this.d.isEmpty() && !this.e) {
-            return;
-        }
-        SharedPreferences.Editor edit = this.a.edit();
-        if (!this.d.isEmpty()) {
-            for (int i = 0; i < o; i++) {
-                String j = emb.j(i, "color_");
-                if (i < this.d.size()) {
-                    list = this.d;
+            if (!tg8Var.p0(true)) {
+                if (k0 instanceof Spannable) {
+                    Spannable spannable = (Spannable) k0;
+                    i2 = ((nn[]) spannable.getSpans(0, k0.length(), nn.class)).length + ((lz3[]) spannable.getSpans(0, k0.length(), lz3.class)).length;
                 } else {
-                    list = m;
+                    i2 = 0;
                 }
-                edit.putLong(j, ((Integer) list.get(i)).intValue());
+                int i3 = (int) max;
+                if (i2 > tm5.b(tg8Var.g2, i3, 2) || k0.length() > tm5.b(tg8Var.g2, i3, 1)) {
+                    tg8Var.B0();
+                    return false;
+                }
             }
-            ArrayList arrayList = this.b;
-            arrayList.clear();
-            arrayList.addAll(this.d);
-            this.d.clear();
+            tg8Var.p0.n(textWithEntities, max);
+            this.I0.setText("");
+            nm.x1(this);
+            tg8Var.o3 = 0L;
+            tg8Var.b0(true);
+            Q(true);
+            return true;
         }
-        if (this.e) {
-            if (((Integer) this.c.get(Integer.valueOf(this.f))) != null) {
-                edit.putLong("brush_color_" + this.f, num.intValue());
-            }
-            this.e = false;
-        }
-        edit.apply();
+        return super.K1();
     }
 
-    public final void h(int i, boolean z) {
-        List list;
-        ArrayList arrayList = new ArrayList(n);
-        Collection collection = this.b;
-        arrayList.addAll(collection);
-        int indexOf = arrayList.indexOf(Integer.valueOf(i));
-        HashMap hashMap = this.c;
-        if (indexOf != -1) {
-            if (z) {
-                hashMap.put(Integer.valueOf(this.f), Integer.valueOf(b(indexOf)));
-                this.e = true;
-                return;
+    @Override
+    public final void K2(int i, boolean z) {
+        super.K2(i, z);
+        A3();
+    }
+
+    @Override
+    public final boolean L1(boolean z, int i, int i2, long j, boolean z2) {
+        tg8 tg8Var = this.E9;
+        if (mk7.w1(tg8Var.g2).B2()) {
+            csg.b(tg8Var.g2);
+            return false;
+        }
+        return super.L1(z, i, i2, j, z2);
+    }
+
+    @Override
+    public final void O2(boolean z) {
+        boolean z2;
+        tg8 tg8Var = this.E9;
+        if (!tg8Var.j1 && !tg8Var.k1) {
+            z2 = false;
+        } else {
+            z2 = true;
+        }
+        P2(z2, z);
+    }
+
+    @Override
+    public final void Y1(float f, float f2, float f3, boolean z) {
+        LinearLayout linearLayout = this.E9.K1;
+        if (linearLayout != null) {
+            linearLayout.setTranslationX((1.0f - f3) * f);
+        }
+        super.Y1(f, f2, f3, z);
+    }
+
+    @Override
+    public final void d1() {
+        A3();
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        float f;
+        TextView textView;
+        TextView textView2;
+        if (!isEnabled()) {
+            RectF rectF = nm.P;
+            float width = getWidth();
+            tg8 tg8Var = this.E9;
+            if (tg8Var.M1 != null) {
+                f = this.H * 1.5f;
+            } else {
+                f = 0.0f;
             }
-            return;
-        }
-        if (!this.d.isEmpty()) {
-            collection = this.d;
-        }
-        ArrayList arrayList2 = new ArrayList(collection);
-        this.d.clear();
-        this.d.add(Integer.valueOf(i));
-        int i2 = 0;
-        while (true) {
-            int size = arrayList2.size() - 1;
-            list = this.d;
-            if (i2 >= size) {
-                break;
+            rectF.set(0.0f, 0.0f, width + f, getHeight());
+            boolean contains = rectF.contains(motionEvent.getX(), motionEvent.getY());
+            if (motionEvent.getAction() == 0) {
+                if (contains && (textView2 = tg8Var.M1) != null) {
+                    textView2.setPressed(true);
+                }
+            } else if (motionEvent.getAction() == 1) {
+                TextView textView3 = tg8Var.M1;
+                if (textView3 != null) {
+                    if (contains && textView3.isPressed()) {
+                        tg8Var.S0();
+                    }
+                    tg8Var.M1.setPressed(false);
+                }
+            } else if (motionEvent.getAction() == 3 && (textView = tg8Var.M1) != null) {
+                textView.setPressed(false);
             }
-            list.add((Integer) arrayList2.get(i2));
-            i2++;
-        }
-        int size2 = list.size();
-        List list2 = m;
-        int size3 = list2.size();
-        List list3 = this.d;
-        if (size2 < size3) {
-            for (int size4 = list3.size(); size4 < list2.size(); size4++) {
-                this.d.add((Integer) list2.get(size4));
+            TextView textView4 = tg8Var.M1;
+            if (textView4 == null || !textView4.isPressed()) {
+                return false;
             }
-        } else if (list3.size() > list2.size()) {
-            this.d = this.d.subList(0, list2.size());
+            return true;
         }
-        if (z) {
-            hashMap.put(Integer.valueOf(this.f), Integer.valueOf(i));
-            this.e = true;
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final int getMessagesCount() {
+        if (this.E9.s1.f) {
+            return 1;
+        }
+        return super.getMessagesCount();
+    }
+
+    @Override
+    public final long getStarsPrice() {
+        long messageMinPrice;
+        tg8 tg8Var = this.E9;
+        if (tg8Var.s1.f) {
+            messageMinPrice = tg8Var.getMessageMinPrice();
+            return Math.max(messageMinPrice, tg8Var.o3);
+        }
+        return super.getStarsPrice();
+    }
+
+    @Override
+    public final boolean m2(Runnable runnable) {
+        this.E9.X(runnable);
+        return true;
+    }
+
+    @Override
+    public final void n1(int i, int i2) {
+        tg8 tg8Var = this.E9;
+        if (tg8Var.F1 != null) {
+            this.f4 = true;
+            this.C9 = this.I0.getMeasuredHeight();
+            this.D9 = this.I0.getScrollY();
+            invalidate();
+            tg8Var.invalidate();
+            this.B9 = tg8Var.F1.getBackgroundTop();
         }
     }
 
-    public final void i(int i, boolean z) {
-        this.f = i;
-        if (z) {
-            this.a.edit().putInt("brush", i).apply();
-        }
-        Integer num = (Integer) this.c.get(Integer.valueOf(i));
-        if (num != null) {
-            h(num.intValue(), false);
-            g();
-        }
-    }
-
-    public final void j(float f) {
-        this.i = f;
-        this.a.edit().putFloat("weight", f).apply();
-    }
-
-    public final void k(String str, float f) {
-        SharedPreferences.Editor edit = this.a.edit();
-        edit.putFloat("weight_" + str, f).apply();
+    @Override
+    public final boolean x() {
+        return this.E9.p0(true);
     }
 }

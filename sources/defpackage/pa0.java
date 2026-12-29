@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.List;
-public final class pa0 extends w13 {
+public final class pa0 extends x13 {
     public final String a;
     public final String b;
     public final String c;
@@ -50,8 +50,8 @@ public final class pa0 extends w13 {
 
     public final boolean equals(Object obj) {
         if (obj != this) {
-            if (obj instanceof w13) {
-                pa0 pa0Var = (pa0) ((w13) obj);
+            if (obj instanceof x13) {
+                pa0 pa0Var = (pa0) ((x13) obj);
                 if (this.a.equals(pa0Var.a) && this.b.equals(pa0Var.b)) {
                     String str = pa0Var.c;
                     String str2 = this.c;
@@ -207,6 +207,6 @@ public final class pa0 extends w13 {
         sb.append(", events=");
         sb.append(this.k);
         sb.append(", generatorType=");
-        return emb.k(sb, this.l, "}");
+        return mob.k(sb, this.l, "}");
     }
 }

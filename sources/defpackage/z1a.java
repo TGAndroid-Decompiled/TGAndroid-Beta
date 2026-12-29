@@ -1,6 +1,10 @@
 package defpackage;
+public final class z1a {
+    public final String a;
+    public final String b;
 
-import android.os.Bundle;
-public interface z1a {
-    Bundle c();
+    public z1a(String str, String str2) {
+        this.a = str;
+        this.b = str2;
+    }
 }

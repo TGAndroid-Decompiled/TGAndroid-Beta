@@ -1,5 +1,5 @@
 package defpackage;
-public final class rk0 implements pz7 {
+public final class rk0 implements v08 {
     public final byte a;
     public final zk0 b;
 
@@ -19,12 +19,12 @@ public final class rk0 implements pz7 {
                 if (el0Var != null) {
                     zk0Var.W(el0Var);
                     kl0 kl0Var = zk0Var.p0;
-                    hq7 hq7Var = kl0Var.p;
-                    if (hq7Var == null) {
-                        hq7Var = new hq7();
-                        kl0Var.p = hq7Var;
+                    mr7 mr7Var = kl0Var.p;
+                    if (mr7Var == null) {
+                        mr7Var = new mr7();
+                        kl0Var.p = mr7Var;
                     }
-                    kl0.f(hq7Var, null);
+                    kl0.f(mr7Var, null);
                     return;
                 }
                 return;

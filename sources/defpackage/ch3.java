@@ -1,8 +1,4 @@
 package defpackage;
-public interface ch3 extends h26 {
-    Object await(uy2 uy2Var);
-
-    Object getCompleted();
-
-    Throwable getCompletionExceptionOrNull();
+public interface ch3 {
+    void g(f79 f79Var);
 }

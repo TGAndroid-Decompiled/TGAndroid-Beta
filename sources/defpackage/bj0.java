@@ -1,12 +1,12 @@
 package defpackage;
-public final class bj0 implements qe6 {
-    public final qe6 a;
+public final class bj0 implements ue6 {
+    public final ue6 a;
     public byte b = 0;
     public int c = -1;
     public int d = -1;
 
-    public bj0(qe6 qe6Var) {
-        this.a = qe6Var;
+    public bj0(ue6 ue6Var) {
+        this.a = ue6Var;
     }
 
     @Override
@@ -26,7 +26,7 @@ public final class bj0 implements qe6 {
     }
 
     @Override
-    public final void W(int i, int i2) {
+    public final void Z(int i, int i2) {
         int i3;
         if (this.b == 1 && i >= (i3 = this.c)) {
             int i4 = this.d;
@@ -47,17 +47,17 @@ public final class bj0 implements qe6 {
         if (b == 0) {
             return;
         }
-        qe6 qe6Var = this.a;
+        ue6 ue6Var = this.a;
         if (b != 1) {
             if (b != 2) {
                 if (b == 3) {
-                    qe6Var.O0(this.c, this.d);
+                    ue6Var.O0(this.c, this.d);
                 }
             } else {
-                qe6Var.q0(this.c, this.d);
+                ue6Var.z0(this.c, this.d);
             }
         } else {
-            qe6Var.W(this.c, this.d);
+            ue6Var.Z(this.c, this.d);
         }
         this.b = (byte) 0;
     }
@@ -69,7 +69,7 @@ public final class bj0 implements qe6 {
     }
 
     @Override
-    public final void q0(int i, int i2) {
+    public final void z0(int i, int i2) {
         int i3;
         if (this.b == 2 && (i3 = this.c) >= i && i3 <= i + i2) {
             this.d += i2;

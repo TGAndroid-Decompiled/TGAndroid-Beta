@@ -1,28 +1,17 @@
 package defpackage;
-public final class lse extends bgf {
-    public boolean a = false;
-    public final byte b;
-    public final mse c;
-
-    public lse(mse mseVar, int i) {
-        this.c = mseVar;
-        this.b = i;
+public enum lse extends wue {
+    public lse() {
+        super("RawtextLessthanSign", 13);
     }
 
     @Override
-    public final void a() {
-        this.a = true;
-    }
-
-    @Override
-    public final void b() {
-        this.c.a.setVisibility(0);
-    }
-
-    @Override
-    public final void c() {
-        if (!this.a) {
-            this.c.a.setVisibility(this.b);
+    public final void c(gse gseVar, yl1 yl1Var) {
+        if (yl1Var.m('/')) {
+            gseVar.e();
+            gseVar.a(wue.H);
+            return;
         }
+        gseVar.f('<');
+        gseVar.c = wue.e;
     }
 }

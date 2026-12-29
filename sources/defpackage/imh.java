@@ -1,17 +1,29 @@
 package defpackage;
-public final class imh implements mz7 {
-    public static final imh a = new Object();
 
-    static {
-        fhg.l(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, new ilg(1)), 2)));
+import java.util.concurrent.TimeUnit;
+public abstract class imh {
+    public static final long a(long j) {
+        long j2 = (j << 1) + 1;
+        int i = rv3.d;
+        int i2 = tv3.a;
+        return j2;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
+    public static final long b(long j) {
+        long j2 = j << 1;
+        int i = rv3.d;
+        int i2 = tv3.a;
+        return j2;
+    }
+
+    public static final long c(int i, vv3 vv3Var) {
+        if (vv3Var.compareTo(vv3.SECONDS) <= 0) {
+            return b(TimeUnit.NANOSECONDS.convert(i, vv3Var.a));
         }
-        throw new ClassCastException();
+        return d(i, vv3Var);
+    }
+
+    public static final long d(long r5, defpackage.vv3 r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.imh.d(long, vv3):long");
     }
 }

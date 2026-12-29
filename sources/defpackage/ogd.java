@@ -1,38 +1,22 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-public final class ogd extends TLObject {
-    public a1c call;
-    public ArrayList<tub> chats;
-    public ArrayList<d1c> participants;
-    public String participants_next_offset;
-    public ArrayList<qzc> users;
+public abstract class ogd extends TLObject {
+    public int date;
+    public d2c file;
 
-    @Override
-    public final String getName() {
-        return "phone.groupCall";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.call = a1c.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.participants = Vector.deserialize(inputSerializedData, new vsc((byte) 2), z);
-        this.participants_next_offset = inputSerializedData.readString(z);
-        this.chats = Vector.deserialize(inputSerializedData, new wbe((byte) 13), z);
-        this.users = Vector.deserialize(inputSerializedData, new wbe((byte) 6), z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1636664659);
-        this.call.serializeToStream(outputSerializedData);
-        Vector.serialize(outputSerializedData, this.participants);
-        outputSerializedData.writeString(this.participants_next_offset);
-        Vector.serialize(outputSerializedData, this.chats);
-        Vector.serialize(outputSerializedData, this.users);
+    public static ogd a(InputSerializedData inputSerializedData, int i, boolean z) {
+        pgd pgdVar;
+        if (i != -1802240206) {
+            if (i != 1443858741) {
+                pgdVar = null;
+            } else {
+                pgdVar = new pgd((byte) 1);
+            }
+        } else {
+            pgdVar = new pgd((byte) 0);
+        }
+        return (ogd) TLObject.TLdeserialize("messages.SentEncryptedMessage", pgdVar, inputSerializedData, i, z);
     }
 }

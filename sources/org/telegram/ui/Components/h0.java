@@ -50,16 +50,16 @@ public final class h0 implements TextWatcher {
         int length = obj.length();
         ThemeEditorView.EditorAlert editorAlert = this.a.c;
         if (length != 0) {
-            g64 g64Var = editorAlert.n1;
-            if (g64Var != null) {
-                g64Var.setText(ki6.M0(2131747736, null));
+            h64 h64Var = editorAlert.n1;
+            if (h64Var != null) {
+                h64Var.setText(fj6.M0(2131747703, null));
             }
         } else {
-            of9 adapter = editorAlert.l1.getAdapter();
+            gh9 adapter = editorAlert.l1.getAdapter();
             ThemeEditorView.EditorAlert editorAlert2 = this.a.c;
             if (adapter != editorAlert2.q1) {
                 int z0 = editorAlert2.z0();
-                this.a.c.n1.setText(ki6.M0(2131747799, null));
+                this.a.c.n1.setText(fj6.M0(2131747766, null));
                 this.a.c.n1.c();
                 ThemeEditorView.EditorAlert editorAlert3 = this.a.c;
                 editorAlert3.l1.setAdapter(editorAlert3.q1);
@@ -87,7 +87,7 @@ public final class h0 implements TextWatcher {
             }
             int i2 = e0Var.d + 1;
             e0Var.d = i2;
-            e0Var.h = new wz8(e0Var, obj, i2, (byte) 29);
+            e0Var.h = new n19(e0Var, obj, i2, (byte) 27);
             Utilities.g.c(e0Var.h, 300L);
         }
     }

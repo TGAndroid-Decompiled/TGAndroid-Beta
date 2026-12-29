@@ -1,215 +1,37 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.Arrays;
-public abstract class bbg {
-    public static final int[] a = {1, 2, 2, 2, 2, 3, 3, 4, 4, 5, 6, 6, 6, 7, 8, 8};
-    public static final int[] b = {-1, 8000, 16000, 32000, -1, -1, 11025, 22050, 44100, -1, -1, 12000, 24000, 48000, -1, -1};
-    public static final int[] c = {64, 112, 128, 192, 224, 256, 384, 448, 512, 640, 768, 896, 1024, 1152, 1280, 1536, 1920, 2048, 2304, 2560, 2688, 2816, 2823, 2944, 3072, 3840, 4096, 6144, 7680};
-    public static final int[] d = {8000, 16000, 32000, 64000, 128000, 22050, 44100, 88200, 176400, 352800, 12000, 24000, 48000, 96000, 192000, 384000};
-    public static final int[] e = {5, 8, 10, 12};
-    public static final int[] f = {6, 9, 12, 15};
-    public static final int[] g = {2, 4, 6, 8};
-    public static final int[] h = {9, 11, 13, 16};
-    public static final int[] i = {5, 8, 10, 12};
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class bbg extends c4 {
+    public static final Parcelable.Creator<bbg> CREATOR = new mfg((byte) 15);
+    public String a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public String f;
+    public String h;
+    public String n;
+    public String r;
+    public boolean s;
+    public String w;
 
-    public static int a(byte[] r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bbg.a(byte[]):int");
-    }
-
-    public static int b(int i2) {
-        if (i2 != 2147385345 && i2 != -25230976 && i2 != 536864768 && i2 != -14745368) {
-            if (i2 != 1683496997 && i2 != 622876772) {
-                if (i2 != 1078008818 && i2 != -233094848) {
-                    if (i2 != 1908687592 && i2 != -398277519) {
-                        return 0;
-                    }
-                    return 4;
-                }
-                return 3;
-            }
-            return 2;
-        }
-        return 1;
-    }
-
-    public static of1 c(byte[] bArr) {
-        byte[] bArr2;
-        byte b2 = bArr[0];
-        if (b2 != Byte.MAX_VALUE && b2 != 100 && b2 != 64 && b2 != 113) {
-            byte[] copyOf = Arrays.copyOf(bArr, bArr.length);
-            byte b3 = copyOf[0];
-            if (b3 == -2 || b3 == -1 || b3 == 37 || b3 == -14 || b3 == -24) {
-                for (int i2 = 0; i2 < copyOf.length - 1; i2 += 2) {
-                    byte b4 = copyOf[i2];
-                    int i3 = i2 + 1;
-                    copyOf[i2] = copyOf[i3];
-                    copyOf[i3] = b4;
-                }
-            }
-            of1 of1Var = new of1(copyOf.length, copyOf);
-            if (copyOf[0] == 31) {
-                of1 of1Var2 = new of1(copyOf.length, copyOf);
-                while (of1Var2.b() >= 16) {
-                    of1Var2.n(2);
-                    int f2 = of1Var2.f(14) & 16383;
-                    int min = Math.min(8 - of1Var.d, 14);
-                    int i4 = of1Var.d;
-                    int i5 = (8 - i4) - min;
-                    int i6 = (65280 >> i4) | ((1 << i5) - 1);
-                    byte[] bArr3 = of1Var.b;
-                    int i7 = of1Var.c;
-                    byte b5 = (byte) (bArr3[i7] & i6);
-                    bArr3[i7] = b5;
-                    int i8 = 14 - min;
-                    bArr3[i7] = (byte) (b5 | ((f2 >>> i8) << i5));
-                    int i9 = i7 + 1;
-                    while (true) {
-                        bArr2 = of1Var.b;
-                        if (i8 > 8) {
-                            bArr2[i9] = (byte) (f2 >>> (i8 - 8));
-                            i8 -= 8;
-                            i9++;
-                        }
-                    }
-                    int i10 = 8 - i8;
-                    byte b6 = (byte) (bArr2[i9] & ((1 << i10) - 1));
-                    bArr2[i9] = b6;
-                    bArr2[i9] = (byte) (b6 | ((f2 & ((1 << i8) - 1)) << i10));
-                    of1Var.n(14);
-                    of1Var.a();
-                }
-            }
-            of1Var.j(copyOf.length, copyOf);
-            return of1Var;
-        }
-        return new of1(bArr.length, bArr);
-    }
-
-    public static int d(int i2) {
-        int i3;
-        if ((i2 & 1) != 0) {
-            i3 = 1;
-        } else {
-            i3 = 0;
-        }
-        if ((i2 & 2) != 0) {
-            i3 += 2;
-        }
-        if ((i2 & 4) != 0) {
-            i3 += 2;
-        }
-        if ((i2 & 8) != 0) {
-            i3++;
-        }
-        if ((i2 & 16) != 0) {
-            i3++;
-        }
-        if ((i2 & 32) != 0) {
-            i3 += 2;
-        }
-        if ((i2 & 64) != 0) {
-            i3 += 2;
-        }
-        if ((i2 & 128) != 0) {
-            i3++;
-        }
-        if ((i2 & 256) != 0) {
-            i3++;
-        }
-        if ((i2 & 512) != 0) {
-            i3 += 2;
-        }
-        if ((i2 & 1024) != 0) {
-            i3 += 2;
-        }
-        if ((i2 & 2048) != 0) {
-            i3 += 2;
-        }
-        if ((i2 & 4096) != 0) {
-            i3++;
-        }
-        if ((i2 & 8192) != 0) {
-            i3 += 2;
-        }
-        if ((i2 & 16384) != 0) {
-            i3++;
-        }
-        if ((i2 & 32768) != 0) {
-            return i3 + 2;
-        }
-        return i3;
-    }
-
-    public static boolean e(String str) {
-        if (!Objects.equals(str, "audio/vnd.dts") && !Objects.equals(str, "audio/vnd.dts.hd")) {
-            return false;
-        }
-        return true;
-    }
-
-    public static defpackage.nv3 f(byte[] r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bbg.f(byte[]):nv3");
-    }
-
-    public static int g(of1 of1Var, int[] iArr) {
-        int i2 = 0;
-        for (int i3 = 0; i3 < 3 && of1Var.e(); i3++) {
-            i2++;
-        }
-        int i4 = 0;
-        for (int i5 = 0; i5 < i2; i5++) {
-            i4 += 1 << iArr[i5];
-        }
-        return of1Var.f(iArr[i2]) + i4;
-    }
-
-    public static dt4 h(xb4 xb4Var, int i2, dt4 dt4Var) {
-        int i3;
-        z68 z68Var = new z68(i2);
-        if (xb4Var.i(z68Var.a, 0, i2, true)) {
-            xb4Var.t();
-            int i4 = z68Var.i();
-            if (b(i4) == 1) {
-                if (z68Var.a() >= 10) {
-                    byte[] bArr = new byte[10];
-                    z68Var.k(0, 10, bArr);
-                    int a2 = a(bArr);
-                    if (a2 > 0 && z68Var.c >= a2 + 4) {
-                        z68Var.N(a2);
-                        i4 = z68Var.i();
-                    }
-                }
-            }
-            if (b(i4) == 2 && z68Var.a() >= 7) {
-                int i5 = z68Var.b;
-                byte[] bArr2 = new byte[7];
-                z68Var.k(0, 7, bArr2);
-                z68Var.N(i5);
-                of1 c2 = c(bArr2);
-                c2.n(42);
-                if (c2.e()) {
-                    i3 = 12;
-                } else {
-                    i3 = 8;
-                }
-                int f2 = c2.f(i3) + 1;
-                if (f2 > 0 && z68Var.a() >= f2) {
-                    byte[] bArr3 = new byte[f2];
-                    z68Var.k(0, f2, bArr3);
-                    String str = f(bArr3).a;
-                    if (str == null) {
-                        str = "audio/vnd.dts.hd";
-                    }
-                    if (Objects.equals(dt4Var.t, str)) {
-                        return dt4Var;
-                    }
-                    ct4 a3 = dt4Var.a();
-                    a3.s = sm7.n(str);
-                    return new dt4(a3);
-                }
-            }
-        }
-        return dt4Var;
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = n0i.r(parcel, 20293);
+        n0i.l(parcel, 2, this.a);
+        n0i.l(parcel, 3, this.b);
+        n0i.l(parcel, 4, this.c);
+        n0i.l(parcel, 5, this.d);
+        n0i.l(parcel, 6, this.e);
+        n0i.l(parcel, 7, this.f);
+        n0i.l(parcel, 8, this.h);
+        n0i.l(parcel, 9, this.n);
+        n0i.l(parcel, 10, this.r);
+        boolean z = this.s;
+        n0i.q(parcel, 11, 4);
+        parcel.writeInt(z ? 1 : 0);
+        n0i.l(parcel, 12, this.w);
+        n0i.s(parcel, r);
     }
 }

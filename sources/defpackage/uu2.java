@@ -1,50 +1,23 @@
 package defpackage;
 
-import android.os.Bundle;
+import java.util.ArrayDeque;
 public final class uu2 {
-    public static final String f;
-    public static final String g;
-    public static final String h;
-    public static final String i;
-    public static final String j;
-    public static final String k;
-    public final int a;
-    public final int b;
-    public final String c;
-    public final int d;
-    public final Bundle e;
+    public final Object a;
+    public final l01 b;
+    public ija d;
+    public dq8 e;
+    public boolean f;
+    public dqe h;
+    public l0f i;
+    public final ArrayDeque c = new ArrayDeque();
+    public dq8 g = dq8.b;
 
-    static {
-        String str = t7f.a;
-        f = "0";
-        g = "1";
-        h = "2";
-        i = "3";
-        j = "4";
-        k = "5";
-    }
-
-    public uu2(int i2, int i3, String str, int i4, Bundle bundle, int i5) {
-        this.a = i2;
-        this.b = i3;
-        this.c = str;
-        this.d = i4;
-        this.e = bundle;
-    }
-
-    public static uu2 a(Bundle bundle) {
-        int i2 = bundle.getInt(f, 0);
-        int i3 = bundle.getInt(j, 0);
-        String string = bundle.getString(g);
-        string.getClass();
-        String str = h;
-        evh.f(bundle.containsKey(str));
-        int i4 = bundle.getInt(str);
-        Bundle bundle2 = bundle.getBundle(i);
-        int i5 = bundle.getInt(k, 0);
-        if (bundle2 == null) {
-            bundle2 = Bundle.EMPTY;
-        }
-        return new uu2(i2, i3, string, i4, bundle2, i5);
+    public uu2(Object obj, l01 l01Var, ija ijaVar, dq8 dq8Var, dqe dqeVar, l0f l0fVar) {
+        this.a = obj;
+        this.b = l01Var;
+        this.d = ijaVar;
+        this.e = dq8Var;
+        this.h = dqeVar;
+        this.i = l0fVar;
     }
 }

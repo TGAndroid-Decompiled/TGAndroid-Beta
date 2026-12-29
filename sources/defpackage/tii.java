@@ -1,18 +1,26 @@
 package defpackage;
-public interface tii {
-    void a(Object obj);
+public final class tii extends phi implements Runnable {
+    public final Runnable n;
 
-    boolean b(vgi vgiVar, vgi vgiVar2);
+    public tii(Runnable runnable) {
+        runnable.getClass();
+        this.n = runnable;
+    }
 
-    void c(Object obj, Object obj2);
+    @Override
+    public final String a() {
+        return zt6.o("task=[", this.n.toString(), "]");
+    }
 
-    void d(Object obj, vrf vrfVar);
-
-    int e(vgi vgiVar);
-
-    int f(vgi vgiVar);
-
-    boolean g(Object obj);
-
-    vgi zzc();
+    @Override
+    public final void run() {
+        try {
+            this.n.run();
+        } catch (Error | RuntimeException e) {
+            if (phi.f.f(this, null, new ihi(e))) {
+                phi.g(this);
+            }
+            throw e;
+        }
+    }
 }

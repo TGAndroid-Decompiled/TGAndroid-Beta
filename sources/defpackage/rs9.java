@@ -1,3 +1,4 @@
 package defpackage;
-public final class rs9 extends xs9 {
+public interface rs9 {
+    void run(long j);
 }

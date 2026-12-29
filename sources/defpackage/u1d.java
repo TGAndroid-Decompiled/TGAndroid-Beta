@@ -3,69 +3,37 @@ package defpackage;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public class u1d extends t1d {
+public final class u1d extends rvc {
+    public boolean delete;
+    public c5d exception;
+    public int flags;
+    public boolean open_external_browser;
+
     @Override
     public final String getName() {
-        return "wallPaperSettings";
+        return "updateWebBrowserException";
     }
 
     @Override
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
         int readInt32 = inputSerializedData.readInt32(z);
         this.flags = readInt32;
-        this.blur = TLObject.hasFlag(readInt32, 2);
-        this.motion = TLObject.hasFlag(this.flags, 4);
+        this.delete = TLObject.hasFlag(readInt32, 2);
         if (TLObject.hasFlag(this.flags, 1)) {
-            this.background_color = inputSerializedData.readInt32(z);
+            this.open_external_browser = inputSerializedData.readBool(z);
         }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.second_background_color = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 32)) {
-            this.third_background_color = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 64)) {
-            this.fourth_background_color = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.intensity = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.rotation = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 128)) {
-            this.emoticon = inputSerializedData.readString(z);
-        }
+        this.exception = c5d.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(925826256);
-        int flag = TLObject.setFlag(this.flags, 2, this.blur);
+        outputSerializedData.writeInt32(335872721);
+        int flag = TLObject.setFlag(this.flags, 2, this.delete);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 4, this.motion);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeInt32(flag);
         if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.background_color);
+            outputSerializedData.writeBool(this.open_external_browser);
         }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            outputSerializedData.writeInt32(this.second_background_color);
-        }
-        if (TLObject.hasFlag(this.flags, 32)) {
-            outputSerializedData.writeInt32(this.third_background_color);
-        }
-        if (TLObject.hasFlag(this.flags, 64)) {
-            outputSerializedData.writeInt32(this.fourth_background_color);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            outputSerializedData.writeInt32(this.intensity);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            outputSerializedData.writeInt32(this.rotation);
-        }
-        if (TLObject.hasFlag(this.flags, 128)) {
-            outputSerializedData.writeString(this.emoticon);
-        }
+        this.exception.serializeToStream(outputSerializedData);
     }
 }

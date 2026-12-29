@@ -1,66 +1,28 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class z78 extends Drawable implements Drawable.Callback {
-    public final in0 a;
-    public final RectF b = new RectF();
-    public int c = 255;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class z78 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final a88 b;
 
-    public z78(in0 in0Var) {
-        this.a = in0Var;
-        in0Var.setCallback(this);
+    public z78(a88 a88Var, byte b) {
+        this.a = b;
+        this.b = a88Var;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        this.a.draw(canvas);
-        Rect bounds = getBounds();
-        RectF rectF = this.b;
-        rectF.set(bounds);
-        float min = Math.min(rectF.width(), rectF.height()) / 2.0f;
-        float f = this.c / 255.0f;
-        u79.c(canvas, rectF, min, f);
-        u79.a(min, f, 0, canvas, rectF);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override
-    public final void invalidateDrawable(Drawable drawable) {
-        invalidateSelf();
-    }
-
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        this.a.setBounds(rect);
-    }
-
-    @Override
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
-        scheduleSelf(runnable, j);
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.c = i;
-        this.a.setAlpha(i);
-        invalidateSelf();
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.getClass();
-    }
-
-    @Override
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-        unscheduleSelf(runnable);
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        a88 a88Var = this.b;
+        switch (b) {
+            case 0:
+                a88Var.K = null;
+                a88Var.f.f(new kv7(this, (byte) 13));
+                return;
+            default:
+                a88Var.f.f(new kv7(this, (byte) 14));
+                return;
+        }
     }
 }

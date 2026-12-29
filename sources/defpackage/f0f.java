@@ -1,119 +1,115 @@
 package defpackage;
+public final class f0f {
+    public final wze a;
+    public final int b;
+    public final long[] c;
+    public final int[] d;
+    public final int e;
+    public final long[] f;
+    public final int[] g;
+    public final int[] h;
+    public final long i;
+    public final boolean j;
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class f0f extends TLObject {
-    public TLRPC.TL_textWithEntities a;
-    public ArrayList b = new ArrayList();
-    public TLRPC.TL_textWithEntities c;
-
-    public static f0f a(TLRPC.TL_messageMediaPoll tL_messageMediaPoll) {
-        ojc ojcVar = tL_messageMediaPoll.poll;
-        f0f f0fVar = new f0f();
-        f0fVar.a = ojcVar.question;
-        for (int i = 0; i < ojcVar.answers.size(); i++) {
-            TLRPC.PollAnswer pollAnswer = ojcVar.answers.get(i);
-            TLRPC.TL_pollAnswer tL_pollAnswer = new TLRPC.TL_pollAnswer();
-            tL_pollAnswer.text = pollAnswer.text;
-            tL_pollAnswer.option = pollAnswer.option;
-            f0fVar.b.add(tL_pollAnswer);
-        }
-        rjc rjcVar = tL_messageMediaPoll.results;
-        if (rjcVar != null && !TextUtils.isEmpty(rjcVar.solution)) {
-            TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-            f0fVar.c = tL_textWithEntities;
-            rjc rjcVar2 = tL_messageMediaPoll.results;
-            tL_textWithEntities.text = rjcVar2.solution;
-            tL_textWithEntities.entities = rjcVar2.solution_entities;
-        }
-        return f0fVar;
-    }
-
-    public static boolean b(xa7 xa7Var, f0f f0fVar) {
-        TLRPC.TL_messageMediaPoll tL_messageMediaPoll;
-        ojc ojcVar;
-        boolean z;
+    public f0f(wze wzeVar, long[] jArr, int[] iArr, int i, long[] jArr2, int[] iArr2, int[] iArr3, boolean z, long j, int i2) {
         boolean z2;
         boolean z3;
-        boolean z4;
-        TLRPC.MessageMedia r1 = xa7.r1(xa7Var);
-        if (!(r1 instanceof TLRPC.TL_messageMediaPoll) || (ojcVar = (tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) r1).poll) == null) {
-            return true;
-        }
-        if (ojcVar.question != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (f0fVar.a != null) {
+        if (iArr.length == jArr2.length) {
             z2 = true;
         } else {
             z2 = false;
         }
-        if (z != z2) {
-            return false;
-        }
-        rjc rjcVar = tL_messageMediaPoll.results;
-        if (rjcVar != null && rjcVar.solution != null) {
+        wyh.f(z2);
+        if (jArr.length == jArr2.length) {
             z3 = true;
         } else {
             z3 = false;
         }
-        if (f0fVar.c != null) {
-            z4 = true;
-        } else {
-            z4 = false;
-        }
-        if (z3 == z4 && ojcVar.answers.size() == f0fVar.b.size()) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        if ((readInt32 & 1) != 0) {
-            this.a = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if ((readInt32 & 2) != 0) {
-            this.b = Vector.deserialize(inputSerializedData, new wte((byte) 6), z);
-        }
-        if ((readInt32 & 4) != 0) {
-            this.c = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        wyh.f(z3);
+        wyh.f(iArr2.length == jArr2.length);
+        this.a = wzeVar;
+        this.c = jArr;
+        this.d = iArr;
+        this.e = i;
+        this.f = jArr2;
+        this.g = iArr2;
+        this.h = iArr3;
+        this.j = z;
+        this.i = j;
+        this.b = i2;
+        if (iArr2.length > 0) {
+            int length = iArr2.length - 1;
+            iArr2[length] = iArr2[length] | 536870912;
         }
     }
 
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        int i;
-        outputSerializedData.writeInt32(613759672);
-        if (this.a != null) {
-            i = 1;
-        } else {
-            i = 0;
+    public final int a(long j) {
+        long[] jArr = this.f;
+        if (jArr.length <= 0) {
+            return -1;
         }
-        ArrayList arrayList = this.b;
-        if (arrayList != null && !arrayList.isEmpty()) {
-            i |= 2;
+        int i = 0;
+        if (this.j) {
+            return lbf.f(jArr, j, false);
         }
-        if (this.c != null) {
-            i |= 4;
+        int[] iArr = this.h;
+        int length = iArr.length - 1;
+        int i2 = -1;
+        while (i <= length) {
+            int h = nu8.h(length, i, 2, i);
+            if (jArr[iArr[h]] <= j) {
+                i = h + 1;
+                i2 = h;
+            } else {
+                length = h - 1;
+            }
         }
-        outputSerializedData.writeInt32(i);
-        if ((i & 1) != 0) {
-            this.a.serializeToStream(outputSerializedData);
+        if (i2 == -1) {
+            return -1;
         }
-        if ((i & 2) != 0) {
-            Vector.serialize(outputSerializedData, this.b);
+        long j2 = jArr[iArr[i2]];
+        if (j2 == j) {
+            while (i2 > 0 && jArr[iArr[i2 - 1]] == j2) {
+                i2--;
+            }
         }
-        if ((i & 4) != 0) {
-            this.c.serializeToStream(outputSerializedData);
+        return iArr[i2];
+    }
+
+    public final int b(long j) {
+        long[] jArr = this.f;
+        if (jArr.length <= 0) {
+            return -1;
         }
+        if (this.j) {
+            return lbf.b(jArr, j, true);
+        }
+        int[] iArr = this.h;
+        int length = iArr.length - 1;
+        int i = 0;
+        int i2 = -1;
+        while (i <= length) {
+            int h = nu8.h(length, i, 2, i);
+            if (jArr[iArr[h]] >= j) {
+                length = h - 1;
+                i2 = h;
+            } else {
+                i = h + 1;
+            }
+        }
+        if (i2 == -1) {
+            return -1;
+        }
+        long j2 = jArr[iArr[i2]];
+        if (j2 == j) {
+            while (i2 < iArr.length - 1) {
+                int i3 = i2 + 1;
+                if (jArr[iArr[i3]] != j2) {
+                    break;
+                }
+                i2 = i3;
+            }
+        }
+        return iArr[i2];
     }
 }

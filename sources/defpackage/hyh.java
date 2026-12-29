@@ -1,17 +1,34 @@
 package defpackage;
-public final class hyh implements mz7 {
-    public static final hyh a = new Object();
 
-    static {
-        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)), 11)), 12)));
+import j$.util.Objects;
+public abstract class hyh {
+    public static boolean a(gh8 gh8Var, gh8 gh8Var2) {
+        if (gh8Var == null) {
+            if (gh8Var2 == null) {
+                return true;
+            }
+        } else if (gh8Var2 != null) {
+            String str = gh8Var.d;
+            String str2 = gh8Var2.d;
+            if (str == null && str2 == null) {
+                if (!Objects.equals(Objects.toString(gh8Var.a), Objects.toString(gh8Var2.a)) || !Objects.equals(gh8Var.c, gh8Var2.c) || !Boolean.valueOf(gh8Var.e).equals(Boolean.valueOf(gh8Var2.e)) || !Boolean.valueOf(gh8Var.f).equals(Boolean.valueOf(gh8Var2.f))) {
+                    return false;
+                }
+                return true;
+            }
+            return Objects.equals(str, str2);
+        }
+        return false;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
+    public static int b(gh8 gh8Var) {
+        if (gh8Var == null) {
+            return 0;
         }
-        throw new ClassCastException();
+        String str = gh8Var.d;
+        if (str != null) {
+            return str.hashCode();
+        }
+        return Objects.hash(gh8Var.a, gh8Var.c, Boolean.valueOf(gh8Var.e), Boolean.valueOf(gh8Var.f));
     }
 }

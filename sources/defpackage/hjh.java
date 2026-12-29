@@ -1,63 +1,77 @@
 package defpackage;
 
-import java.io.ByteArrayOutputStream;
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.util.zip.Deflater;
-import java.util.zip.DeflaterOutputStream;
+import android.os.Bundle;
+import org.json.JSONObject;
 public abstract class hjh {
-    public static byte[] a(byte[] bArr) {
-        Deflater deflater = new Deflater(1);
-        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+    public static a43 a(String str, Bundle bundle) {
+        bundle.getClass();
         try {
-            DeflaterOutputStream deflaterOutputStream = new DeflaterOutputStream(byteArrayOutputStream, deflater);
-            deflaterOutputStream.write(bArr);
-            deflaterOutputStream.close();
-            deflater.end();
-            return byteArrayOutputStream.toByteArray();
-        } catch (Throwable th) {
-            deflater.end();
-            throw th;
-        }
-    }
-
-    public static byte[] b(int i, InputStream inputStream) {
-        byte[] bArr = new byte[i];
-        int i2 = 0;
-        while (i2 < i) {
-            int read = inputStream.read(bArr, i2, i - i2);
-            if (read >= 0) {
-                i2 += read;
-            } else {
-                vce.b(emb.j(i, "Not enough bytes to read: "));
-                return null;
+            switch (str.hashCode()) {
+                case -1678407252:
+                    if (str.equals("androidx.credentials.TYPE_DIGITAL_CREDENTIAL")) {
+                        try {
+                            String string = bundle.getString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON");
+                            string.getClass();
+                            a43 a43Var = new a43("androidx.credentials.TYPE_DIGITAL_CREDENTIAL", bundle);
+                            if (string.length() != 0) {
+                                try {
+                                    new JSONObject(string);
+                                    return a43Var;
+                                } catch (Exception unused) {
+                                }
+                            }
+                            throw new IllegalArgumentException("credentialJson must not be empty, and must be a valid JSON");
+                        } catch (Exception unused2) {
+                            throw new Exception();
+                        }
+                    }
+                    throw new Exception();
+                case -1072734346:
+                    if (str.equals("androidx.credentials.TYPE_RESTORE_CREDENTIAL")) {
+                        String string2 = bundle.getString("androidx.credentials.BUNDLE_KEY_GET_RESTORE_CREDENTIAL_RESPONSE");
+                        if (string2 != null) {
+                            a43 a43Var2 = new a43("androidx.credentials.TYPE_RESTORE_CREDENTIAL", bundle);
+                            if (string2.length() != 0) {
+                                try {
+                                    new JSONObject(string2);
+                                    return a43Var2;
+                                } catch (Exception unused3) {
+                                }
+                            }
+                            throw new IllegalArgumentException("authenticationResponseJson must not be empty, and must be a valid JSON");
+                        }
+                        throw new iw7("The device does not contain a restore credential.");
+                    }
+                    throw new Exception();
+                case -543568185:
+                    if (str.equals("android.credentials.TYPE_PASSWORD_CREDENTIAL")) {
+                        try {
+                            String string3 = bundle.getString("androidx.credentials.BUNDLE_KEY_ID");
+                            String string4 = bundle.getString("androidx.credentials.BUNDLE_KEY_PASSWORD");
+                            string3.getClass();
+                            string4.getClass();
+                            return new v63(string4, bundle, (byte) 2);
+                        } catch (Exception unused4) {
+                            throw new Exception();
+                        }
+                    }
+                    throw new Exception();
+                case -95037569:
+                    if (str.equals("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL")) {
+                        try {
+                            String string5 = bundle.getString("androidx.credentials.BUNDLE_KEY_AUTHENTICATION_RESPONSE_JSON");
+                            string5.getClass();
+                            return new v63(string5, bundle, (byte) 3);
+                        } catch (Exception unused5) {
+                            throw new Exception();
+                        }
+                    }
+                    throw new Exception();
+                default:
+                    throw new Exception();
             }
+        } catch (pw4 unused6) {
+            return new v63(str, bundle, (byte) 0);
         }
-        return bArr;
-    }
-
-    public static byte[] c(java.io.FileInputStream r8, int r9, int r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hjh.c(java.io.FileInputStream, int, int):byte[]");
-    }
-
-    public static long d(int i, InputStream inputStream) {
-        byte[] b = b(i, inputStream);
-        long j = 0;
-        for (int i2 = 0; i2 < i; i2++) {
-            j += (b[i2] & 255) << (i2 << 3);
-        }
-        return j;
-    }
-
-    public static void e(OutputStream outputStream, long j, int i) {
-        byte[] bArr = new byte[i];
-        for (int i2 = 0; i2 < i; i2++) {
-            bArr[i2] = (byte) ((j >> (i2 << 3)) & 255);
-        }
-        outputStream.write(bArr);
-    }
-
-    public static void f(ByteArrayOutputStream byteArrayOutputStream, int i) {
-        e(byteArrayOutputStream, i, 2);
     }
 }

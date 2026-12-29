@@ -1,34 +1,35 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
-public final class syc extends zsc {
-    public String first_name;
-    public String last_name;
-    public long user_id;
-    public ArrayList<g1d> usernames;
+import org.telegram.tgnet.TLObject;
+public final class syc extends rvc {
+    public long channel_id;
+    public boolean exception;
+    private int flags;
+    public ukc saved_peer_id;
 
     @Override
     public final String getName() {
-        return "updateUserName";
+        return "updateMonoForumNoPaidException";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.user_id = inputSerializedData.readInt64(z);
-        this.first_name = inputSerializedData.readString(z);
-        this.last_name = inputSerializedData.readString(z);
-        this.usernames = Vector.deserialize(inputSerializedData, new wbe((byte) 5), z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.exception = TLObject.hasFlag(readInt32, 1);
+        this.channel_id = inputSerializedData.readInt64(z);
+        this.saved_peer_id = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1484486364);
-        outputSerializedData.writeInt64(this.user_id);
-        outputSerializedData.writeString(this.first_name);
-        outputSerializedData.writeString(this.last_name);
-        Vector.serialize(outputSerializedData, this.usernames);
+        outputSerializedData.writeInt32(-1618924792);
+        int flag = TLObject.setFlag(this.flags, 1, this.exception);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt64(this.channel_id);
+        this.saved_peer_id.serializeToStream(outputSerializedData);
     }
 }

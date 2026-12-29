@@ -1,24 +1,20 @@
 package defpackage;
-public final class tr4 implements fr4 {
-    public final byte a;
-    public final ug9 b;
+public final class tr4 extends xy2 {
+    public pr4 a;
+    public Object b;
+    public int c;
+    public final pr4 d;
+    public Object e;
 
-    public tr4(ug9 ug9Var, byte b) {
-        this.a = b;
-        this.b = ug9Var;
+    public tr4(pr4 pr4Var, wy2 wy2Var) {
+        super(wy2Var);
+        this.d = pr4Var;
     }
 
     @Override
-    public final Object c(Object obj, uy2 uy2Var) {
-        byte b = this.a;
-        ug9 ug9Var = this.b;
-        switch (b) {
-            case 0:
-                ug9Var.a = obj;
-                throw new i1(this);
-            default:
-                ug9Var.a = obj;
-                throw new i1(this);
-        }
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.c |= Integer.MIN_VALUE;
+        return this.d.c(null, this);
     }
 }

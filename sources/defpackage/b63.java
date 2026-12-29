@@ -1,75 +1,72 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
-public final class b63 extends Drawable {
-    public final Drawable a;
-    public final Drawable b;
-    public float c;
-    public float d = 255.0f;
+public final class b63 implements Drawable.Callback {
+    public final byte a;
+    public final c63 b;
 
-    public b63(Drawable drawable, Drawable drawable2) {
-        this.a = drawable;
-        this.b = drawable2;
-        if (drawable != null) {
-            drawable.setCallback(new a63(this, (byte) 0));
-        }
-        if (drawable2 != null) {
-            drawable2.setCallback(new a63(this, (byte) 1));
-        }
-    }
-
-    public final void a(float f) {
-        this.c = f;
-        invalidateSelf();
+    public b63(c63 c63Var, byte b) {
+        this.a = b;
+        this.b = c63Var;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        int i = (int) ((1.0f - this.c) * this.d);
-        Drawable drawable = this.a;
-        drawable.setAlpha(i);
-        int i2 = (int) (this.d * this.c);
-        Drawable drawable2 = this.b;
-        drawable2.setAlpha(i2);
-        if (i > 0) {
-            drawable.draw(canvas);
-        }
-        if (i2 > 0) {
-            drawable2.draw(canvas);
+    public final void invalidateDrawable(Drawable drawable) {
+        byte b = this.a;
+        c63 c63Var = this.b;
+        switch (b) {
+            case 0:
+                if (c63Var.c < 1.0f) {
+                    c63Var.invalidateSelf();
+                    return;
+                }
+                return;
+            default:
+                if (c63Var.c > 0.0f) {
+                    c63Var.invalidateSelf();
+                    return;
+                }
+                return;
         }
     }
 
     @Override
-    public final int getIntrinsicHeight() {
-        return this.a.getIntrinsicHeight();
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
+        byte b = this.a;
+        c63 c63Var = this.b;
+        switch (b) {
+            case 0:
+                if (c63Var.c < 1.0f) {
+                    c63Var.scheduleSelf(runnable, j);
+                    return;
+                }
+                return;
+            default:
+                if (c63Var.c > 0.0f) {
+                    c63Var.scheduleSelf(runnable, j);
+                    return;
+                }
+                return;
+        }
     }
 
     @Override
-    public final int getIntrinsicWidth() {
-        return this.a.getIntrinsicWidth();
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        this.a.setBounds(rect);
-        this.b.setBounds(rect);
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.d = i;
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+        byte b = this.a;
+        c63 c63Var = this.b;
+        switch (b) {
+            case 0:
+                if (c63Var.c < 1.0f) {
+                    c63Var.unscheduleSelf(runnable);
+                    return;
+                }
+                return;
+            default:
+                if (c63Var.c > 0.0f) {
+                    c63Var.unscheduleSelf(runnable);
+                    return;
+                }
+                return;
+        }
     }
 }

@@ -1,83 +1,105 @@
 package defpackage;
 
-import android.os.Parcelable;
-import com.google.android.gms.vision.face.internal.client.LandmarkParcel;
-import com.google.android.gms.wallet.FullWallet;
-public final class sjh implements Parcelable.Creator {
-    public final byte a;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Iterator;
+public final class sjh extends nlh {
+    public final org a;
+    public final int b;
 
-    public sjh(byte b) {
-        this.a = b;
+    public sjh(org orgVar) {
+        orgVar.getClass();
+        this.a = orgVar;
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            org orgVar2 = this.a;
+            if (i >= orgVar2.s) {
+                break;
+            }
+            int a = ((nlh) orgVar2.get(i)).a();
+            if (i2 < a) {
+                i2 = a;
+            }
+            i++;
+        }
+        int i3 = i2 + 1;
+        this.b = i3;
+        if (i3 <= 8) {
+            return;
+        }
+        throw new IOException("Exceeded cutoff limit for max depth of cbor value");
     }
 
     @Override
-    public final java.lang.Object createFromParcel(android.os.Parcel r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sjh.createFromParcel(android.os.Parcel):java.lang.Object");
+    public final int a() {
+        return this.b;
     }
 
     @Override
-    public final Object[] newArray(int i) {
-        switch (this.a) {
-            case 0:
-                return new yr6[i];
-            case 1:
-                return new jeh[i];
-            case 2:
-                return new tg0[i];
-            case 3:
-                return new fp6[i];
-            case 4:
-                return new meh[i];
-            case 5:
-                return new auh[i];
-            case 6:
-                return new rjh[i];
-            case 7:
-                return new la8[i];
-            case 8:
-                return new i0a[i];
-            case 9:
-                return new sg0[i];
-            case 10:
-                return new ep6[i];
-            case 11:
-                return new ujh[i];
-            case 12:
-                return new c70[i];
-            case 13:
-                return new wjh[i];
-            case 14:
-                return new roh[i];
-            case 15:
-                return new vg0[i];
-            case 16:
-                return new mge[i];
-            case 17:
-                return new yoh[i];
-            case 18:
-                return new d70[i];
-            case 19:
-                return new cph[i];
-            case 20:
-                return new buh[i];
-            case 21:
-                return new ug0[i];
-            case 22:
-                return new FullWallet[i];
-            case 23:
-                return new qme[i];
-            case 24:
-                return new xu2[i];
-            case 25:
-                return new e70[i];
-            case 26:
-                return new guh[i];
-            case 27:
-                return new xg0[i];
-            case 28:
-                return new LandmarkParcel[i];
-            default:
-                return new v5f[i];
+    public final int compareTo(Object obj) {
+        org orgVar = this.a;
+        int i = orgVar.s;
+        nlh nlhVar = (nlh) obj;
+        int zza = nlhVar.zza();
+        int c = nlh.c(Byte.MIN_VALUE);
+        if (c != zza) {
+            return c - nlhVar.zza();
+        }
+        org orgVar2 = ((sjh) nlhVar).a;
+        int i2 = orgVar2.s;
+        if (i != i2) {
+            return i - i2;
+        }
+        for (int i3 = 0; i3 < i; i3++) {
+            int compareTo = ((nlh) orgVar.get(i3)).compareTo((nlh) orgVar2.get(i3));
+            if (compareTo != 0) {
+                return compareTo;
+            }
+        }
+        return 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || sjh.class != obj.getClass()) {
+            return false;
+        }
+        return this.a.equals(((sjh) obj).a);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(nlh.c(Byte.MIN_VALUE)), this.a});
+    }
+
+    public final String toString() {
+        org orgVar = this.a;
+        if (orgVar.isEmpty()) {
+            return "[]";
+        }
+        ArrayList arrayList = new ArrayList();
+        int i = orgVar.s;
+        for (int i2 = 0; i2 < i; i2++) {
+            arrayList.add(((nlh) orgVar.get(i2)).toString().replace("\n", "\n  "));
+        }
+        StringBuilder sb = new StringBuilder("[\n  ");
+        Iterator it = arrayList.iterator();
+        try {
+            if (it.hasNext()) {
+                sb.append(vgf.a(it.next()));
+                while (it.hasNext()) {
+                    sb.append((CharSequence) ",\n  ");
+                    sb.append(vgf.a(it.next()));
+                }
+            }
+            sb.append("\n]");
+            return sb.toString();
+        } catch (IOException e) {
+            dn7.j(e);
+            return null;
         }
     }
 }

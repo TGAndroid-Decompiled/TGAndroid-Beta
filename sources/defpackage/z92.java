@@ -4,107 +4,67 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 import android.view.MotionEvent;
-import android.view.ViewConfiguration;
-import j$.util.Objects;
+import android.view.View;
 import org.telegram.messenger.ImageReceiver;
-public abstract class z92 extends om1 {
-    public o8 B0;
-    public float C0;
-    public float D0;
-    public float E0;
-    public float F0;
-    public final RectF G0;
+import org.telegram.ui.ActionBar.a;
+public abstract class z92 extends aa2 {
+    public final View H0;
+    public p61 I0;
+    public final ImageReceiver J0;
+    public final sd0 K0;
+    public final jgb L0;
 
-    public z92(wie wieVar, Context context, boolean z) {
-        super(wieVar, context, z);
-        this.G0 = new RectF();
+    public z92(ule uleVar, Context context, boolean z) {
+        super(uleVar, context, z);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.J0 = imageReceiver;
+        this.K0 = new sd0((ule) null);
+        jgb jgbVar = new jgb(null, false);
+        this.L0 = jgbVar;
+        imageReceiver.o0(nm.u / 2);
+        jgbVar.a = false;
+        View view = new View(context);
+        this.H0 = view;
+        view.setBackground(yle.d0(yle.q1(0.1f, -16777216), 7, nm.M(16.0f)));
+        view.setVisibility(8);
+        addView(view);
     }
 
     @Override
-    public void E(Canvas canvas) {
-        if (this.B0 == null) {
-            return;
+    public final void K(Canvas canvas) {
+        super.K(canvas);
+        p61 n0 = n0();
+        if (n0 != null) {
+            l0();
+            canvas.save();
+            canvas.translate((this.M / 2.0f) + this.C0, getPaddingTop() + this.D0);
+            n0.o(canvas);
+            canvas.restore();
         }
-        l0();
-        canvas.save();
-        canvas.translate(this.C0, this.D0);
-        this.B0.b(canvas);
-        if (getDelegate() == null || getDelegate().j()) {
-            this.B0.e(canvas);
-        }
-        canvas.restore();
     }
 
     @Override
-    public final void F(Canvas canvas, Paint paint, boolean z) {
-        Paint paint2;
-        if (this.B0 == null) {
-            return;
+    public final boolean U() {
+        p61 n0 = n0();
+        if (n0 != null && n0.M != null) {
+            return true;
         }
-        l0();
-        o8 o8Var = this.B0;
-        RectF rectF = this.G0;
-        o8Var.d(rectF);
-        rectF.offset(this.C0, this.D0);
-        Paint paint3 = this.r0;
-        int alpha = paint3.getAlpha();
-        if (this.q0 > 0.0f && z) {
-            paint3.setAlpha((int) (getAlpha() * alpha));
-        }
-        o8 o8Var2 = this.B0;
-        if (this.q0 > 0.0f) {
-            paint2 = paint3;
-        } else {
-            paint2 = null;
-        }
-        o8Var2.k(canvas, rectF, paint, paint2);
-        paint3.setAlpha(alpha);
+        return false;
     }
 
     @Override
-    public final void I(Canvas canvas) {
-        if (this.B0 == null) {
-            return;
-        }
-        l0();
-        canvas.save();
-        canvas.translate(this.C0, this.D0);
-        this.B0.e(canvas);
-        canvas.restore();
+    public final int Z() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.z92.Z():int");
     }
 
     @Override
-    public int Y() {
-        o8 o8Var = this.B0;
-        if (o8Var == null) {
-            return -1;
-        }
-        float f = o8Var.f(getTextBottom());
-        return this.B0.j() + ((int) (this.B0.getHeight() + f));
-    }
-
-    @Override
-    public boolean Z(MotionEvent motionEvent, boolean z) {
-        o8 o8Var;
-        if (!z && (o8Var = this.B0) != null) {
-            if (o8Var.g((this.M / 2.0f) + this.C0, this.D0 + getPaddingTop(), motionEvent)) {
-                if (motionEvent.getAction() == 0) {
-                    this.E0 = motionEvent.getX();
-                    this.F0 = motionEvent.getY();
-                    t();
-                    return true;
-                } else if (motionEvent.getAction() == 2) {
-                    float scaledTouchSlop = ViewConfiguration.get(getContext()).getScaledTouchSlop();
-                    if (Math.abs(motionEvent.getX() - this.E0) > scaledTouchSlop || Math.abs(motionEvent.getY() - this.F0) > scaledTouchSlop) {
-                        m();
-                        return true;
-                    }
-                    return true;
-                } else {
-                    m();
-                    return true;
-                }
+    public final boolean a0(MotionEvent motionEvent, boolean z) {
+        p61 n0 = n0();
+        if (z && n0 != null) {
+            if (n0.g((this.M / 2.0f) + this.C0, this.D0 + getPaddingTop(), motionEvent)) {
+                return true;
             }
             return false;
         }
@@ -112,25 +72,37 @@ public abstract class z92 extends om1 {
     }
 
     @Override
-    public void didReceivedNotification(int i, int i2, Object... objArr) {
-        xa7 messageObject;
-        if (i == yv7.P3) {
-            invalidate();
-        } else if (i != yv7.Z2 && i != yv7.L3 && i != yv7.a3) {
-            if (i == yv7.A0) {
-                if (Objects.equals(objArr[0], b6f.h(getCurrentAccount()).f0) && (messageObject = getMessageObject()) != null) {
-                    e0(messageObject, true);
-                    return;
-                }
-                return;
+    public final void c0() {
+        float M;
+        p61 n0 = n0();
+        if (n0 != null) {
+            dc7 dc7Var = n0.i;
+            if (nm.S1()) {
+                M = nm.S0() * 0.6f;
+            } else {
+                M = (nm.q.x * 0.62f) - nm.M(34.0f);
             }
-            super.didReceivedNotification(i, i2, objArr);
-        } else {
-            xa7 messageObject2 = getMessageObject();
-            if (messageObject2 != null) {
-                e0(messageObject2, true);
-            }
+            int z = h50.z(64.0f, (nm.q.y - a.getCurrentActionBarHeight()) - nm.m, (int) M);
+            n0.n = z;
+            int w = (int) (n0.w(dc7Var) * z);
+            n0.n = w;
+            n0.o = w - nm.M(106.0f);
+            n0.T(dc7Var);
+            n0.e.o0(n0.u());
         }
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view == this.H0) {
+            float a = this.e.a(0.02f);
+            canvas.save();
+            canvas.scale(a, a, (view.getMeasuredWidth() / 2.0f) + view.getX(), (view.getMeasuredHeight() / 2.0f) + view.getY());
+            boolean drawChild = super.drawChild(canvas, view, j);
+            canvas.restore();
+            return drawChild;
+        }
+        return super.drawChild(canvas, view, j);
     }
 
     @Override
@@ -138,40 +110,8 @@ public abstract class z92 extends om1 {
         return null;
     }
 
-    @Override
-    public int getBoundsLeft() {
-        xa7 xa7Var;
-        if (this.B0 == null) {
-            return super.getBoundsLeft();
-        }
-        l0();
-        o8 o8Var = this.B0;
-        RectF rectF = this.G0;
-        o8Var.d(rectF);
-        int i = (int) (this.C0 + rectF.left);
-        int i2 = this.M / 2;
-        if (this.x.b != null && ((xa7Var = this.g0) == null || !xa7Var.k2)) {
-            i = Math.min(getPillLeft(), i);
-        }
-        return i2 + i;
-    }
-
-    @Override
-    public int getBoundsRight() {
-        xa7 xa7Var;
-        if (this.B0 == null) {
-            return super.getBoundsRight();
-        }
-        l0();
-        o8 o8Var = this.B0;
-        RectF rectF = this.G0;
-        o8Var.d(rectF);
-        int ceil = (int) Math.ceil(this.C0 + rectF.right);
-        int i = this.M / 2;
-        if (this.x.b != null && ((xa7Var = this.g0) == null || !xa7Var.k2)) {
-            ceil = Math.max(getPillRight(), ceil);
-        }
-        return i + ceil;
+    public m61 getBounce() {
+        return this.e;
     }
 
     @Override
@@ -180,7 +120,14 @@ public abstract class z92 extends om1 {
     }
 
     @Override
-    public oa7 getCurrentPosition() {
+    public ub7 getCurrentPosition() {
+        return null;
+    }
+
+    public Paint getDimPaint() {
+        if (this.q0 > 0.0f) {
+            return this.r0;
+        }
         return null;
     }
 
@@ -190,77 +137,128 @@ public abstract class z92 extends om1 {
     }
 
     @Override
+    public ImageReceiver getPhotoImage() {
+        return this.J0;
+    }
+
+    @Override
     public float getSlidingOffsetX() {
         return 0.0f;
     }
 
-    public abstract o8 k0(xa7 xa7Var, boolean z);
-
-    public void l0() {
-        if (this.B0 != null) {
-            this.C0 = (getWidth() - this.B0.getWidth()) / 2.0f;
-            this.D0 = this.B0.f(getTextBottom());
+    @Override
+    public final boolean i0() {
+        p61 n0 = n0();
+        if (n0 != null && n0.S()) {
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final o8 k0(dc7 dc7Var, boolean z) {
+        p61 p61Var = this.I0;
+        if (p61Var == null) {
+            p61 m0 = m0();
+            this.I0 = m0;
+            return m0;
+        }
+        return p61Var;
+    }
+
+    @Override
+    public final void l0() {
+        super.l0();
+        p61 n0 = n0();
+        if (n0 != null) {
+            float f = this.C0;
+            float f2 = this.D0;
+            n0.k = f;
+            n0.l = f2;
+        }
+    }
+
+    public abstract p61 m0();
+
+    public final p61 n0() {
+        if (this.B0 != null) {
+            return this.I0;
+        }
+        return null;
     }
 
     @Override
     public void onAttachedToWindow() {
         super.onAttachedToWindow();
-        int currentAccount = getCurrentAccount();
-        yv7.f(currentAccount).b(this, yv7.Z2);
-        yv7.f(currentAccount).b(this, yv7.a3);
-        yv7.f(currentAccount).b(this, yv7.L3);
-        yv7.f(currentAccount).b(this, yv7.A0);
-        yv7.e().b(this, yv7.P3);
-        o8 o8Var = this.B0;
-        if (o8Var != null) {
-            o8Var.h();
-        }
+        this.J0.H();
     }
 
     @Override
-    public void onDetachedFromWindow() {
+    public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        int currentAccount = getCurrentAccount();
-        yv7.f(currentAccount).n(this, yv7.Z2);
-        yv7.f(currentAccount).n(this, yv7.a3);
-        yv7.f(currentAccount).n(this, yv7.L3);
-        yv7.f(currentAccount).n(this, yv7.A0);
-        yv7.e().n(this, yv7.P3);
-        o8 o8Var = this.B0;
-        if (o8Var != null) {
-            o8Var.c();
-        }
+        this.J0.J();
+        this.L0.g();
     }
 
-    public final void setCard(o8 o8Var) {
-        o8 o8Var2 = this.B0;
-        if (o8Var2 != o8Var) {
-            if (o8Var2 != null && this.s0) {
-                o8Var2.c();
-            }
-            this.B0 = o8Var;
-            if (o8Var != null && this.s0) {
-                o8Var.h();
-            }
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        p61 n0 = n0();
+        if (n0 != null) {
+            l0();
+            RectF rectF = n0.t;
+            float f = (this.M / 2.0f) + this.C0;
+            float paddingTop = getPaddingTop() + this.D0;
+            this.H0.layout((int) (rectF.left + f), (int) (rectF.top + paddingTop), (int) (rectF.right + f), (int) (rectF.bottom + paddingTop));
         }
     }
 
     @Override
-    public void u(xa7 xa7Var, boolean z, boolean z2) {
-        o8 o8Var;
-        if (z) {
-            o8Var = k0(xa7Var, z2);
+    public final void u(dc7 dc7Var, boolean z, boolean z2) {
+        int i;
+        ImageReceiver imageReceiver = this.J0;
+        imageReceiver.M(0);
+        imageReceiver.e();
+        super.u(dc7Var, z, z2);
+        p61 n0 = n0();
+        if (n0 != null) {
+            i = 0;
         } else {
-            o8Var = null;
+            i = 8;
         }
-        setCard(o8Var);
+        this.H0.setVisibility(i);
+        if (n0 != null) {
+            if (n0.i != dc7Var) {
+                n0.a0 = null;
+            }
+            n0.i = dc7Var;
+            n0.j = n0.F(dc7Var);
+            n0.f0 = false;
+            o61 o61Var = n0.H;
+            if (o61Var != null && z2) {
+                nn.release(o61Var.i.a, o61Var.h);
+                n0.H = null;
+                n0.C = false;
+            }
+            n0.P(dc7Var, z2);
+            return;
+        }
+        imageReceiver.y0 = true;
+        imageReceiver.k1 = null;
+        imageReceiver.e0(null);
     }
 
     @Override
-    public final boolean x() {
-        o8 o8Var = this.B0;
-        if (o8Var != null && o8Var.i()) {
+    public final void v(CharSequence charSequence) {
+        p61 n0 = n0();
+        if (n0 != null) {
+            n0.l(charSequence);
+        }
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        p61 p61Var = this.I0;
+        if ((p61Var != null && p61Var.U(drawable)) || super.verifyDrawable(drawable)) {
             return true;
         }
         return false;

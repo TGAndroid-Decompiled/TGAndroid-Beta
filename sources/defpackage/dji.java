@@ -1,3 +1,6 @@
 package defpackage;
-public final class dji {
+public abstract class dji {
+    protected int zza;
+
+    public abstract int a(nmi nmiVar);
 }

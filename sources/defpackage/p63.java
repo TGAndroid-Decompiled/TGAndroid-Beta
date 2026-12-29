@@ -1,200 +1,103 @@
 package defpackage;
 
-import android.icu.util.ULocale;
-import android.os.Build;
-import android.text.TextUtils;
-import android.view.inputmethod.InputMethodSubtype;
-import java.util.Currency;
-import java.util.LinkedHashSet;
-import java.util.Locale;
+import java.io.InputStream;
+import java.util.ArrayList;
+import org.json.JSONObject;
 import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Wallet.c;
-public final class p63 {
-    public final int a;
-    public final c b;
-    public boolean c;
-    public ued d;
-    public String e = "en";
-    public String f;
+public final class p63 implements Runnable {
+    public final byte a;
+    public final q63 b;
+    public final ohd c;
 
-    public p63(c cVar) {
-        this.b = cVar;
-        this.a = cVar.a;
-        try {
-            this.f = a.b.getSharedPreferences("gram_wallet", 0).getString("currency", g());
-        } catch (Exception e) {
-            tg4.e("[gram-wallet] failed to load currency prefs", e);
-        }
-        if (!TextUtils.equals(g(), "USD")) {
-            f();
-        }
+    public p63(q63 q63Var, ohd ohdVar, byte b) {
+        this.a = b;
+        this.b = q63Var;
+        this.c = ohdVar;
     }
 
-    public static void a(LinkedHashSet linkedHashSet, String str) {
-        if (!TextUtils.isEmpty(str)) {
-            try {
-                Currency currency = Currency.getInstance(new Locale("", str.toUpperCase(Locale.US)));
-                if (currency != null) {
-                    linkedHashSet.add(currency.getCurrencyCode());
-                }
-            } catch (IllegalArgumentException unused) {
-            }
-        }
-    }
-
-    public static void b(LinkedHashSet linkedHashSet, InputMethodSubtype inputMethodSubtype) {
+    @Override
+    public final void run() {
+        byte b;
+        boolean z;
         String str;
-        if (inputMethodSubtype != null && "keyboard".equals(inputMethodSubtype.getMode())) {
-            if (Build.VERSION.SDK_INT >= 24) {
-                str = inputMethodSubtype.getLanguageTag();
-            } else {
-                str = null;
-            }
-            if (TextUtils.isEmpty(str)) {
-                str = inputMethodSubtype.getLocale();
-            }
-            if (!TextUtils.isEmpty(str)) {
-                c(linkedHashSet, Locale.forLanguageTag(str.replace('_', '-')));
-            }
-        }
-    }
-
-    public static void c(LinkedHashSet linkedHashSet, Locale locale) {
-        if (locale == null) {
-            return;
-        }
-        String country = locale.getCountry();
-        if (TextUtils.isEmpty(country) && Build.VERSION.SDK_INT >= 24) {
-            country = ULocale.addLikelySubtags(ULocale.forLocale(locale)).getCountry();
-        }
-        a(linkedHashSet, country);
-    }
-
-    public static String d(String str, Locale locale) {
-        if (TextUtils.isEmpty(str)) {
-            return str;
-        }
-        int i = 0;
-        while (i < str.length()) {
-            int codePointAt = str.codePointAt(i);
-            int charCount = Character.charCount(codePointAt) + i;
-            if (Character.isLetter(codePointAt)) {
-                return str.substring(0, i) + str.substring(i, charCount).toUpperCase(locale) + str.substring(charCount);
-            }
-            i = charCount;
-        }
-        return str;
-    }
-
-    public static uxb e() {
-        ?? tLObject = new TLObject();
-        tLObject.currency = "USD";
-        tLObject.rate = 1.0d;
-        tLObject.title = ki6.M0(2131742590, null);
-        tLObject.symbol = "$";
-        tLObject.thousandsSeparator = ",";
-        tLObject.decimalSeparator = ".";
-        tLObject.symbolLeft = true;
-        tLObject.spaceBetween = false;
-        tLObject.dropZeros = false;
-        tLObject.exp = 2;
-        return tLObject;
-    }
-
-    public final ued f() {
-        String str;
-        if (this.d == null) {
-            if (this.c) {
-                return null;
-            }
-            this.c = true;
-            ConnectionsManager.getInstance(this.a).sendRequestTyped(new wxd((byte) 4), new lc((byte) 0), new fa2(this, (byte) 16));
-        } else {
-            Locale locale = ki6.D0().y;
-            if (locale == null || TextUtils.isEmpty(locale.getLanguage())) {
-                str = "en";
-            } else {
-                str = locale.getLanguage();
-            }
-            if (!TextUtils.equals(this.e, str)) {
-                boolean equals = TextUtils.equals(str, "en");
-                for (int i = 0; i < this.d.rates.size(); i++) {
-                    uxb uxbVar = this.d.rates.get(i);
-                    if (uxbVar != null) {
-                        uxbVar.translatedTitle = null;
-                        if (!equals && !TextUtils.isEmpty(uxbVar.currency)) {
-                            try {
-                                uxbVar.translatedTitle = d(Currency.getInstance(uxbVar.currency).getDisplayName(locale), locale);
-                            } catch (IllegalArgumentException unused) {
+        switch (this.a) {
+            case 0:
+                q63 q63Var = this.b;
+                ohd ohdVar = this.c;
+                boolean z2 = true;
+                if (ohdVar != null && ohdVar.rates != null) {
+                    try {
+                        InputStream open = a.b.getAssets().open("currencies.json");
+                        String str2 = lbf.a;
+                        JSONObject jSONObject = new JSONObject(new String(d71.b(open), bm1.a));
+                        ArrayList<c0c> arrayList = ohdVar.rates;
+                        int size = arrayList.size();
+                        int i = 0;
+                        while (i < size) {
+                            c0c c0cVar = arrayList.get(i);
+                            i++;
+                            c0c c0cVar2 = c0cVar;
+                            if (c0cVar2 != null) {
+                                JSONObject optJSONObject = jSONObject.optJSONObject(c0cVar2.currency);
+                                if (optJSONObject == null) {
+                                    String str3 = c0cVar2.currency;
+                                    c0cVar2.title = str3;
+                                    c0cVar2.symbol = str3;
+                                    c0cVar2.thousandsSeparator = ",";
+                                    c0cVar2.decimalSeparator = ".";
+                                    c0cVar2.spaceBetween = z2;
+                                    c0cVar2.exp = 2;
+                                } else {
+                                    c0cVar2.title = optJSONObject.optString("title", c0cVar2.currency);
+                                    String optString = optJSONObject.optString("native", c0cVar2.currency);
+                                    String optString2 = optJSONObject.optString("symbol", c0cVar2.currency);
+                                    if (("$".equals(optString) && !"USD".equals(c0cVar2.currency)) || "kr".equals(optString)) {
+                                        z = true;
+                                    } else {
+                                        z = false;
+                                    }
+                                    if ("AED".equals(c0cVar2.currency)) {
+                                        str = "\u20c3";
+                                    } else if ("GEL".equals(c0cVar2.currency)) {
+                                        str = "₾";
+                                    } else if (z) {
+                                        str = optString2;
+                                    } else {
+                                        str = optString;
+                                    }
+                                    c0cVar2.symbol = str;
+                                    c0cVar2.thousandsSeparator = optJSONObject.optString("thousands_sep", ",");
+                                    c0cVar2.decimalSeparator = optJSONObject.optString("decimal_sep", ".");
+                                    c0cVar2.symbolLeft = optJSONObject.optBoolean("symbol_left");
+                                    c0cVar2.spaceBetween = optJSONObject.optBoolean("space_between");
+                                    c0cVar2.dropZeros = optJSONObject.optBoolean("drop_zeros");
+                                    c0cVar2.exp = optJSONObject.optInt("exp", 2);
+                                    if ("AED".equals(c0cVar2.currency)) {
+                                        c0cVar2.title = c0cVar2.title.replace("United Arab Emirates", "UAE");
+                                    } else if ("USD".equalsIgnoreCase(c0cVar2.currency)) {
+                                        c0cVar2.title = c0cVar2.title.replace("United States", "US");
+                                    }
+                                    z2 = true;
+                                }
                             }
                         }
+                        open.close();
+                        b = 1;
+                    } catch (Exception e) {
+                        b = 1;
+                        ug4.g(e, true);
                     }
+                } else {
+                    b = 1;
                 }
-                this.e = str;
-            }
+                nm.h3(new p63(q63Var, ohdVar, b));
+                return;
+            default:
+                q63 q63Var2 = this.b;
+                q63Var2.d = this.c;
+                q63Var2.c = false;
+                q63Var2.b.Z();
+                return;
         }
-        return this.d;
-    }
-
-    public final String g() {
-        String str = this.f;
-        if (str == null) {
-            return "USD";
-        }
-        return str;
-    }
-
-    public final double h() {
-        String g = g();
-        if (TextUtils.equals(g, "USD")) {
-            return 1.0d;
-        }
-        if (this.d != null) {
-            for (int i = 0; i < this.d.rates.size(); i++) {
-                uxb uxbVar = this.d.rates.get(i);
-                if (TextUtils.equals(uxbVar.currency, g)) {
-                    return uxbVar.rate;
-                }
-            }
-            return 0.0d;
-        }
-        return 0.0d;
-    }
-
-    public final String i() {
-        String g = g();
-        ued f = f();
-        if (f != null) {
-            for (int i = 0; i < f.rates.size(); i++) {
-                uxb uxbVar = f.rates.get(i);
-                if (TextUtils.equals(uxbVar.currency, g)) {
-                    if (TextUtils.isEmpty(uxbVar.translatedTitle)) {
-                        return uxbVar.title;
-                    }
-                    return uxbVar.translatedTitle;
-                }
-            }
-            return "";
-        }
-        return "";
-    }
-
-    public final uxb j() {
-        String g = g();
-        if (this.d == null) {
-            if (TextUtils.equals(g, "USD")) {
-                return e();
-            }
-            return null;
-        }
-        for (int i = 0; i < this.d.rates.size(); i++) {
-            uxb uxbVar = this.d.rates.get(i);
-            if (TextUtils.equals(uxbVar.currency, g)) {
-                return uxbVar;
-            }
-        }
-        return null;
     }
 }

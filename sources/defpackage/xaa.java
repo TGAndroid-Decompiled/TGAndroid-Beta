@@ -1,21 +1,32 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
-public final class xaa extends ReplacementSpan {
+import android.animation.ValueAnimator;
+public final class xaa implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
+    public final aba b;
 
-    public xaa(int i) {
-        this.a = i;
+    public xaa(aba abaVar, byte b) {
+        this.a = b;
+        this.b = abaVar;
     }
 
     @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return nm.M(this.a);
-    }
-
-    @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        aba abaVar = this.b;
+        switch (b) {
+            case 0:
+                abaVar.P = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                abaVar.a0.l0.invalidate();
+                return;
+            case 1:
+                abaVar.P = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                abaVar.a0.l0.invalidate();
+                return;
+            default:
+                abaVar.P = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                abaVar.a0.l0.invalidate();
+                return;
+        }
     }
 }

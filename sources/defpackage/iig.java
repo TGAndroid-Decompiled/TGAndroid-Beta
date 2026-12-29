@@ -1,20 +1,12 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class iig extends c4 {
-    public static final Parcelable.Creator<iig> CREATOR = new oig((byte) 0);
-    public final int a;
-
-    public iig(int i) {
-        this.a = i;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = wwh.r(parcel, 20293);
-        wwh.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        wwh.s(parcel, r);
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public abstract class iig {
+    public static Task a(BasePendingResult basePendingResult, xg8 xg8Var) {
+        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
+        basePendingResult.b(new l9g(basePendingResult, taskCompletionSource, xg8Var));
+        return taskCompletionSource.getTask();
     }
 }

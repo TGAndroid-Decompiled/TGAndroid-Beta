@@ -1,5 +1,5 @@
 package defpackage;
-public final class xy implements ai3 {
+public final class xy implements bi3 {
     public final char a;
 
     public xy(byte b) {
@@ -14,29 +14,29 @@ public final class xy implements ai3 {
     }
 
     @Override
-    public final void a(rfe rfeVar, rfe rfeVar2, int i) {
-        u54 u54Var;
+    public final void a(nie nieVar, nie nieVar2, int i) {
+        v54 v54Var;
         String.valueOf(this.a);
         if (i == 1) {
-            u54Var = new u54((byte) 0);
+            v54Var = new v54((byte) 0);
         } else {
-            u54Var = new u54((byte) 3);
+            v54Var = new v54((byte) 3);
         }
-        for (wp6 wp6Var = (wp6) rfeVar.f; wp6Var != null && wp6Var != rfeVar2; wp6Var = (wp6) wp6Var.f) {
-            u54Var.b(wp6Var);
+        for (rq6 rq6Var = (rq6) nieVar.f; rq6Var != null && rq6Var != nieVar2; rq6Var = (rq6) rq6Var.f) {
+            v54Var.b(rq6Var);
         }
-        u54Var.g();
-        wp6 wp6Var2 = (wp6) rfeVar.f;
-        u54Var.f = wp6Var2;
-        if (wp6Var2 != null) {
-            wp6Var2.e = u54Var;
+        v54Var.g();
+        rq6 rq6Var2 = (rq6) nieVar.f;
+        v54Var.f = rq6Var2;
+        if (rq6Var2 != null) {
+            rq6Var2.e = v54Var;
         }
-        u54Var.e = rfeVar;
-        rfeVar.f = u54Var;
-        wp6 wp6Var3 = (wp6) rfeVar.b;
-        u54Var.b = wp6Var3;
-        if (((wp6) u54Var.f) == null) {
-            wp6Var3.d = u54Var;
+        v54Var.e = nieVar;
+        nieVar.f = v54Var;
+        rq6 rq6Var3 = (rq6) nieVar.b;
+        v54Var.b = rq6Var3;
+        if (((rq6) v54Var.f) == null) {
+            rq6Var3.d = v54Var;
         }
     }
 
@@ -51,14 +51,14 @@ public final class xy implements ai3 {
     }
 
     @Override
-    public final int d(zh3 zh3Var, zh3 zh3Var2) {
-        if (zh3Var.d || zh3Var2.c) {
-            int i = zh3Var2.h;
-            if (i % 3 != 0 && (zh3Var.h + i) % 3 == 0) {
+    public final int d(ai3 ai3Var, ai3 ai3Var2) {
+        if (ai3Var.d || ai3Var2.c) {
+            int i = ai3Var2.h;
+            if (i % 3 != 0 && (ai3Var.h + i) % 3 == 0) {
                 return 0;
             }
         }
-        if (zh3Var.g >= 2 && zh3Var2.g >= 2) {
+        if (ai3Var.g >= 2 && ai3Var2.g >= 2) {
             return 2;
         }
         return 1;

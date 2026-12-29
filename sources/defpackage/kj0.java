@@ -59,7 +59,7 @@ public abstract class kj0 {
             }
             return storageVolume.getDescription(a.b);
         } catch (Exception e) {
-            tg4.g(e, true);
+            ug4.g(e, true);
             return null;
         }
     }
@@ -412,15 +412,15 @@ public abstract class kj0 {
         builder.setRemoteInputHistory(null);
     }
 
-    public static void p(Window window, wx5 wx5Var) {
-        window.removeOnFrameMetricsAvailableListener(wx5Var);
+    public static void p(Window window, xx5 xx5Var) {
+        window.removeOnFrameMetricsAvailableListener(xx5Var);
     }
 
-    public static wx5 q(Window window, final en3 en3Var) {
+    public static xx5 q(Window window, final fn3 fn3Var) {
         ?? r0 = new Window.OnFrameMetricsAvailableListener() {
             @Override
             public final void onFrameMetricsAvailable(Window window2, FrameMetrics frameMetrics, int i) {
-                en3.this.a(Long.valueOf(frameMetrics.getMetric(8)));
+                fn3.this.a(Long.valueOf(frameMetrics.getMetric(8)));
             }
         };
         window.addOnFrameMetricsAvailableListener(r0, new Handler(Looper.getMainLooper()));

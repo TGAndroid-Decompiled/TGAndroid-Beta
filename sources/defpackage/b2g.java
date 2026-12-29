@@ -1,3 +1,4 @@
 package defpackage;
-public interface b2g extends e2g {
+public interface b2g {
+    Object run();
 }

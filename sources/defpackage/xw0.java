@@ -1,32 +1,38 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.webkit.JsPromptResult;
-import android.widget.TextView;
-public final class xw0 implements TextView.OnEditorActionListener {
-    public final boolean[] a;
-    public final JsPromptResult b;
-    public final nx3 c;
-    public final ze d;
+import android.content.DialogInterface;
+import android.webkit.JsResult;
+public final class xw0 implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final boolean[] b;
+    public final JsResult c;
 
-    public xw0(boolean[] zArr, JsPromptResult jsPromptResult, nx3 nx3Var, ze zeVar) {
-        this.a = zArr;
-        this.b = jsPromptResult;
-        this.c = nx3Var;
-        this.d = zeVar;
+    public xw0(boolean[] zArr, JsResult jsResult, byte b) {
+        this.a = b;
+        this.b = zArr;
+        this.c = jsResult;
     }
 
     @Override
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        if (i != 6) {
-            return false;
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        JsResult jsResult = this.c;
+        boolean[] zArr = this.b;
+        switch (b) {
+            case 0:
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    jsResult.cancel();
+                    return;
+                }
+                return;
+            default:
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    jsResult.cancel();
+                    return;
+                }
+                return;
         }
-        boolean[] zArr = this.a;
-        if (!zArr[0]) {
-            zArr[0] = true;
-            this.b.confirm(this.c.getText().toString());
-            this.d.dismiss();
-        }
-        return true;
     }
 }

@@ -4,7 +4,7 @@ import android.graphics.Bitmap;
 import android.graphics.drawable.BitmapDrawable;
 import java.io.File;
 import org.telegram.ui.Components.ThemeEditorView;
-public final class u implements ktf {
+public final class u implements fxf {
     public final ThemeEditorView a;
 
     public u(ThemeEditorView themeEditorView) {
@@ -17,9 +17,9 @@ public final class u implements ktf {
         while (true) {
             ThemeEditorView themeEditorView = this.a;
             if (i < themeEditorView.e.size()) {
-                eke ekeVar = (eke) themeEditorView.e.get(i);
-                int v0 = aje.v0(ekeVar.i, ekeVar.e, false);
-                ekeVar.h = v0;
+                cne cneVar = (cne) themeEditorView.e.get(i);
+                int v0 = yle.v0(cneVar.i, cneVar.e, false);
+                cneVar.h = v0;
                 if (i == 0) {
                     themeEditorView.n.k1.c(v0);
                 }
@@ -35,32 +35,32 @@ public final class u implements ktf {
 
     @Override
     public final void b(File file, Bitmap bitmap, boolean z) {
-        zie zieVar = this.a.o;
-        aje.dm.delete(aje.ye);
-        aje.dm.delete(aje.ze);
-        aje.dm.delete(aje.Ae);
-        aje.dm.delete(aje.Be);
-        aje.dm.delete(aje.Ce);
-        aje.e0 = null;
-        zieVar.v(null);
+        xle xleVar = this.a.o;
+        yle.dm.delete(yle.ye);
+        yle.dm.delete(yle.ze);
+        yle.dm.delete(yle.Ae);
+        yle.dm.delete(yle.Be);
+        yle.dm.delete(yle.Ce);
+        yle.e0 = null;
+        xleVar.v(null);
         if (bitmap != null) {
-            aje.c0 = new BitmapDrawable(bitmap);
-            aje.w1(zieVar, false, false, false);
-            int[] q = nm.q(aje.c0);
+            yle.c0 = new BitmapDrawable(bitmap);
+            yle.w1(xleVar, false, false, false);
+            int[] q = nm.q(yle.c0);
             int i = q[0];
-            aje.Z = i;
-            aje.W = i;
+            yle.Z = i;
+            yle.W = i;
             int i2 = q[1];
-            aje.a0 = i2;
-            aje.Y = i2;
-            aje.h();
-            aje.g(aje.b0);
-            yv7.e().k(yv7.I4, new Object[0]);
+            yle.a0 = i2;
+            yle.Y = i2;
+            yle.h();
+            yle.g(yle.b0);
+            ex7.e().k(ex7.I4, new Object[0]);
             return;
         }
-        aje.c0 = null;
-        aje.b0 = null;
-        aje.w1(zieVar, false, false, false);
-        aje.t1(true);
+        yle.c0 = null;
+        yle.b0 = null;
+        yle.w1(xleVar, false, false, false);
+        yle.t1(true);
     }
 }

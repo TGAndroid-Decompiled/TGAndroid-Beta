@@ -1,28 +1,17 @@
 package defpackage;
+public final class kzh implements s08 {
+    public static final kzh a = new Object();
 
-import java.util.concurrent.Callable;
-public final class kzh implements Callable {
-    public final byte a;
-    public final zqa b;
-
-    public kzh(zqa zqaVar, byte b) {
-        this.a = b;
-        this.b = zqaVar;
+    static {
+        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)), 3)));
     }
 
     @Override
-    public final Object call() {
-        switch (this.a) {
-            case 0:
-                return this.b.a();
-            case 1:
-                return this.b.a();
-            case 2:
-                return this.b.a();
-            case 3:
-                return this.b.a();
-            default:
-                return this.b.a();
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

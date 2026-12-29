@@ -1,35 +1,30 @@
 package defpackage;
 
-import android.text.TextUtils;
-public final class uy4 extends bz4 {
-    public final cz4 y;
+import androidx.recyclerview.widget.RecyclerView;
+public final class uy4 extends sh9 {
+    public final byte a;
+    public final dz4 b;
 
-    public uy4(cz4 cz4Var) {
-        super(cz4Var);
-        this.y = cz4Var;
+    public uy4(dz4 dz4Var, byte b) {
+        this.a = b;
+        this.b = dz4Var;
     }
 
     @Override
-    public final void F(boolean z) {
-        cz4 cz4Var = this.y;
-        r7 r7Var = cz4Var.K;
-        if (r7Var != null) {
-            r7Var.setShowSearchProgress(z);
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        byte b = this.a;
+        dz4 dz4Var = this.b;
+        switch (b) {
+            case 0:
+                dz4Var.invalidate();
+                return;
+            default:
+                r7 r7Var = dz4Var.K;
+                if (dz4Var.n.M1 && r7Var != null && r7Var.getSearchField() != null) {
+                    nm.x1(r7Var.getSearchContainer());
+                    return;
+                }
+                return;
         }
-        cz4Var.s.e(z, true);
-    }
-
-    @Override
-    public final void f() {
-        super.f();
-        boolean isEmpty = TextUtils.isEmpty(this.f);
-        zab zabVar = this.y.s;
-        if (isEmpty) {
-            zabVar.setStickerType(11);
-            zabVar.d.setText(ki6.M0(2131745322, null));
-            return;
-        }
-        zabVar.setStickerType(1);
-        zabVar.d.setText(ki6.a0(null, null, 2131747735, this.f));
     }
 }

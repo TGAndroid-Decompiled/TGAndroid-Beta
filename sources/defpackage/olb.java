@@ -1,3 +1,6 @@
 package defpackage;
-public abstract class olb extends nlb {
+
+import android.view.MotionEvent;
+public interface olb {
+    boolean h(MotionEvent motionEvent);
 }

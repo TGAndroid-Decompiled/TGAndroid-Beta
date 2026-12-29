@@ -1,12 +1,19 @@
 package defpackage;
 public abstract class tth {
-    public static boolean a(Object obj, Object obj2) {
-        if (obj == obj2) {
-            return true;
+    public static hif a(Class cls) {
+        try {
+            Object newInstance = cls.getDeclaredConstructor(null).newInstance(null);
+            newInstance.getClass();
+            return (hif) newInstance;
+        } catch (IllegalAccessException e) {
+            yu9.d("Cannot create an instance of ", cls, e);
+            return null;
+        } catch (InstantiationException e2) {
+            yu9.d("Cannot create an instance of ", cls, e2);
+            return null;
+        } catch (NoSuchMethodException e3) {
+            yu9.d("Cannot create an instance of ", cls, e3);
+            return null;
         }
-        if (obj != null && obj.equals(obj2)) {
-            return true;
-        }
-        return false;
     }
 }

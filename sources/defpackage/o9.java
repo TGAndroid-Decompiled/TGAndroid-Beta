@@ -15,7 +15,7 @@ public abstract class o9 extends pe {
                     hashSet.add(Integer.valueOf(i2));
                 }
             } else {
-                ji6.l(h50.k(new StringBuilder("Permission request for permissions "), Arrays.toString(strArr), " must not contain null or empty values"));
+                ej6.j(h50.k(new StringBuilder("Permission request for permissions "), Arrays.toString(strArr), " must not contain null or empty values"));
                 return;
             }
         }

@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class dnh {
-    public static boolean a(defpackage.sd3 r12, boolean r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dnh.a(sd3, boolean):boolean");
+public final class dnh implements s08 {
+    public static final dnh a = new Object();
+
+    static {
+        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

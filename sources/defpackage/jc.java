@@ -20,7 +20,7 @@ public final class jc extends FrameLayout {
             i = nm.q.x;
         }
         float f2 = i;
-        if (ki6.a0) {
+        if (fj6.a0) {
             f = -1.0f;
         } else {
             f = 1.0f;
@@ -66,7 +66,7 @@ public final class jc extends FrameLayout {
         ofFloat.addUpdateListener(new f0(this, (byte) 5));
         this.d.addListener(new g0(this, (byte) 6));
         this.d.setDuration(320L);
-        this.d.setInterpolator(h63.h);
+        this.d.setInterpolator(i63.h);
         this.d.start();
     }
 

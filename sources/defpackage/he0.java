@@ -28,7 +28,7 @@ public final class he0 {
     public int s;
     public boolean w;
     public boolean x;
-    public eeb y;
+    public yfb y;
     public final Random z;
     public final ge0[] b = new ge0[3];
     public final ge0[] c = new ge0[3];
@@ -41,7 +41,7 @@ public final class he0 {
     public short v = 220;
 
     public he0(View view, boolean z) {
-        h63 h63Var = h63.f;
+        i63 i63Var = i63.f;
         this.z = new Random();
         this.r = view;
         for (int i = 0; i < 3; i++) {
@@ -52,7 +52,7 @@ public final class he0 {
             ImageReceiver imageReceiver = this.b[i].e;
             imageReceiver.N0 = true;
             imageReceiver.o0(nm.M(12.0f));
-            this.b[i].a = new sd0((wie) null);
+            this.b[i].a = new sd0((ule) null);
             this.b[i].a.s(nm.M(12.0f));
             ge0[] ge0VarArr2 = this.c;
             ?? obj2 = new Object();
@@ -61,7 +61,7 @@ public final class he0 {
             ImageReceiver imageReceiver2 = this.c[i].e;
             imageReceiver2.N0 = true;
             imageReceiver2.o0(nm.M(12.0f));
-            this.c[i].a = new sd0((wie) null);
+            this.c[i].a = new sd0((ule) null);
             this.c[i].a.s(nm.M(12.0f));
         }
         this.m = z;
@@ -106,10 +106,10 @@ public final class he0 {
                             if (i2 == i3) {
                                 ge0 ge0Var3 = ge0VarArr2[i2];
                                 ge0Var3.i = -1;
-                                ri5 ri5Var = ge0Var3.b;
+                                ti5 ti5Var = ge0Var3.b;
                                 ge0 ge0Var4 = ge0VarArr[i2];
                                 ge0Var3.b = ge0Var4.b;
-                                ge0Var4.b = ri5Var;
+                                ge0Var4.b = ti5Var;
                             } else {
                                 ge0 ge0Var5 = ge0VarArr2[i2];
                                 ge0Var5.i = 2;
@@ -146,7 +146,7 @@ public final class he0 {
                 ofFloat.addUpdateListener(new f0(this, (byte) 14));
                 this.f.addListener(new g0(this, (byte) 21));
                 this.f.setDuration(this.v);
-                this.f.setInterpolator(h63.f);
+                this.f.setInterpolator(i63.f);
                 this.f.start();
             } else {
                 this.w = true;
@@ -238,7 +238,7 @@ public final class he0 {
                 this.c[i].e.J();
             }
             if (this.k == 3) {
-                aje.E0().a(0.0f);
+                yle.E0().a(0.0f);
             }
         }
     }
@@ -271,8 +271,8 @@ public final class he0 {
     }
 
     public final void j(int i, int i2, TLObject tLObject) {
-        qzc qzcVar;
-        tub tubVar;
+        k2d k2dVar;
+        bxb bxbVar;
         ge0[] ge0VarArr = this.c;
         ge0 ge0Var = ge0VarArr[i];
         ge0Var.g = 0L;
@@ -284,57 +284,57 @@ public final class he0 {
         }
         ge0Var.d = -1L;
         ge0Var.h = tLObject;
-        if (tLObject instanceof d1c) {
-            d1c d1cVar = (d1c) tLObject;
-            ge0Var.f = d1cVar;
-            long G1 = xa7.G1(d1cVar.peer);
-            if (fj3.D(G1)) {
-                qzcVar = gj7.w1(i2).b2(Long.valueOf(G1));
-                ge0VarArr[i].a.p(qzcVar);
-                tubVar = null;
+        if (tLObject instanceof u3c) {
+            u3c u3cVar = (u3c) tLObject;
+            ge0Var.f = u3cVar;
+            long G1 = dc7.G1(u3cVar.peer);
+            if (gj3.D(G1)) {
+                k2dVar = mk7.w1(i2).b2(Long.valueOf(G1));
+                ge0VarArr[i].a.p(k2dVar);
+                bxbVar = null;
             } else {
-                tub O0 = gj7.w1(i2).O0(Long.valueOf(-G1));
+                bxb O0 = mk7.w1(i2).O0(Long.valueOf(-G1));
                 ge0VarArr[i].a.o(O0);
-                tubVar = O0;
-                qzcVar = null;
+                bxbVar = O0;
+                k2dVar = null;
             }
             if (this.k == 4) {
-                if (G1 == b6f.h(j5.a(i2).a).e()) {
+                if (G1 == t9f.h(j5.a(i2).a).e()) {
                     ge0VarArr[i].d = 0L;
                 } else if (this.m) {
-                    ge0VarArr[i].d = d1cVar.lastActiveDate;
+                    ge0VarArr[i].d = u3cVar.lastActiveDate;
                 } else {
-                    ge0VarArr[i].d = d1cVar.active_date;
+                    ge0VarArr[i].d = u3cVar.active_date;
                 }
             } else {
-                ge0VarArr[i].d = d1cVar.active_date;
+                ge0VarArr[i].d = u3cVar.active_date;
             }
             ge0VarArr[i].g = G1;
-        } else if (tLObject instanceof qzc) {
-            qzc qzcVar2 = (qzc) tLObject;
-            if (qzcVar2.self && this.a) {
+        } else if (tLObject instanceof k2d) {
+            k2d k2dVar2 = (k2d) tLObject;
+            if (k2dVar2.self && this.a) {
                 ge0Var.a.f(1);
                 ge0VarArr[i].a.p = 0.6f;
             } else {
                 ge0Var.a.f(0);
                 sd0 sd0Var = ge0VarArr[i].a;
                 sd0Var.p = 1.0f;
-                sd0Var.p(qzcVar2);
+                sd0Var.p(k2dVar2);
             }
-            ge0VarArr[i].g = qzcVar2.id;
-            qzcVar = qzcVar2;
-            tubVar = null;
-        } else if (tLObject instanceof tub) {
-            tubVar = (tub) tLObject;
+            ge0VarArr[i].g = k2dVar2.id;
+            k2dVar = k2dVar2;
+            bxbVar = null;
+        } else if (tLObject instanceof bxb) {
+            bxbVar = (bxb) tLObject;
             ge0Var.a.f(0);
             sd0 sd0Var2 = ge0VarArr[i].a;
             sd0Var2.p = 1.0f;
-            sd0Var2.o(tubVar);
-            ge0VarArr[i].g = -tubVar.id;
-            qzcVar = null;
+            sd0Var2.o(bxbVar);
+            ge0VarArr[i].g = -bxbVar.id;
+            k2dVar = null;
         } else {
-            qzcVar = null;
-            tubVar = null;
+            k2dVar = null;
+            bxbVar = null;
         }
         int b = b();
         if (tLObject instanceof TL_stories.StoryItem) {
@@ -343,26 +343,26 @@ public final class he0 {
             TLRPC.MessageMedia messageMedia = storyItem.media;
             TLRPC.Document document = messageMedia.document;
             if (document != null) {
-                TLRPC.PhotoSize y = og4.y(document.thumbs, 50, true, null, false);
-                ge0VarArr[i].e.X(yt5.c(og4.y(storyItem.media.document.thumbs, 50, true, y, true), storyItem.media.document), rh4.o(b, b, "_"), yt5.c(y, storyItem.media.document), rh4.o(b, b, "_"), null, 0L, null, storyItem, 0);
+                TLRPC.PhotoSize y = pg4.y(document.thumbs, 50, true, null, false);
+                ge0VarArr[i].e.X(au5.c(pg4.y(storyItem.media.document.thumbs, 50, true, y, true), storyItem.media.document), sh4.o(b, b, "_"), au5.c(y, storyItem.media.document), sh4.o(b, b, "_"), null, 0L, null, storyItem, 0);
             } else {
                 TLRPC.Photo photo = messageMedia.photo;
                 if (photo != null) {
-                    TLRPC.PhotoSize y2 = og4.y(photo.sizes, 50, true, null, false);
-                    ge0VarArr[i].e.X(yt5.i(og4.y(storyItem.media.photo.sizes, 50, true, y2, true), storyItem.media.photo), rh4.o(b, b, "_"), yt5.i(y2, storyItem.media.photo), rh4.o(b, b, "_"), null, 0L, null, storyItem, 0);
+                    TLRPC.PhotoSize y2 = pg4.y(photo.sizes, 50, true, null, false);
+                    ge0VarArr[i].e.X(au5.i(pg4.y(storyItem.media.photo.sizes, 50, true, y2, true), storyItem.media.photo), sh4.o(b, b, "_"), au5.i(y2, storyItem.media.photo), sh4.o(b, b, "_"), null, 0L, null, storyItem, 0);
                 }
             }
-        } else if (qzcVar != null) {
-            if (qzcVar.self && this.a) {
+        } else if (k2dVar != null) {
+            if (k2dVar.self && this.a) {
                 ge0 ge0Var2 = ge0VarArr[i];
                 ge0Var2.e.e0(ge0Var2.a);
             } else {
                 ge0 ge0Var3 = ge0VarArr[i];
-                ge0Var3.e.S(qzcVar, ge0Var3.a, null);
+                ge0Var3.e.S(k2dVar, ge0Var3.a, null);
             }
         } else {
             ge0 ge0Var4 = ge0VarArr[i];
-            ge0Var4.e.S(tubVar, ge0Var4.a, null);
+            ge0Var4.e.S(bxbVar, ge0Var4.a, null);
         }
         ge0VarArr[i].e.o0(b / 2);
         float f = b;

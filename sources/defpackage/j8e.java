@@ -5,23 +5,31 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class j8e extends TLMethod {
-    public h4c call;
-    public int source;
+    public int flags;
+    public int limit;
+    public int offset_date;
+    public String offset_link;
+    public g8c peer;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
+        return nhd.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "phone.leaveGroupCall";
+        return "payments.getConnectedStarRefBots";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1342404601);
-        this.call.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.source);
+        outputSerializedData.writeInt32(1483318611);
+        outputSerializedData.writeInt32(this.flags);
+        this.peer.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeInt32(this.offset_date);
+            outputSerializedData.writeString(this.offset_link);
+        }
+        outputSerializedData.writeInt32(this.limit);
     }
 }

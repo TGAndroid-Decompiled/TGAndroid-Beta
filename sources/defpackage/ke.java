@@ -12,34 +12,34 @@ public final class ke extends FrameLayout {
     public final TextView a;
     public final ImageView b;
 
-    public ke(Context context, wie wieVar) {
+    public ke(Context context, ule uleVar) {
         super(context);
         int i;
-        int i2 = aje.C5;
-        Drawable d0 = aje.d0(aje.u0(i2, wieVar), 2, -1);
-        yje M = cke.M(i2);
+        int i2 = yle.C5;
+        Drawable d0 = yle.d0(yle.u0(i2, uleVar), 2, -1);
+        wme M = ane.M(i2);
         setBackground(d0);
-        cke.j(this, d0, null, M, wieVar);
+        ane.j(this, d0, null, M, uleVar);
         setPadding(nm.M(23.0f), 0, nm.M(23.0f), 0);
         ImageView imageView = new ImageView(context);
         this.b = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        cke.s(imageView, aje.D5, wieVar, PorterDuff.Mode.MULTIPLY);
-        if (ki6.a0) {
+        ane.s(imageView, yle.D5, uleVar, PorterDuff.Mode.MULTIPLY);
+        if (fj6.a0) {
             i = 5;
         } else {
             i = 3;
         }
-        addView(imageView, nqh.e(-2, 40, i | 16));
+        addView(imageView, euh.e(-2, 40, i | 16));
         TextView textView = new TextView(context);
         this.a = textView;
         textView.setLines(1);
         textView.setSingleLine(true);
         textView.setGravity(1);
         textView.setEllipsize(TextUtils.TruncateAt.END);
-        cke.X(textView, aje.d5, wieVar);
+        ane.X(textView, yle.d5, uleVar);
         textView.setTextSize(1, 16.0f);
-        addView(textView, nqh.e(-2, -2, (ki6.a0 ? 5 : 3) | 16));
+        addView(textView, euh.e(-2, -2, (fj6.a0 ? 5 : 3) | 16));
     }
 
     public final void a(int i, CharSequence charSequence) {
@@ -51,12 +51,12 @@ public final class ke extends FrameLayout {
         if (i != 0) {
             imageView.setImageResource(i);
             imageView.setVisibility(0);
-            if (ki6.a0) {
+            if (fj6.a0) {
                 M = 0;
             } else {
                 M = nm.M(56.0f);
             }
-            if (ki6.a0) {
+            if (fj6.a0) {
                 i2 = nm.M(56.0f);
             } else {
                 i2 = 0;

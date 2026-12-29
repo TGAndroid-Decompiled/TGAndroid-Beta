@@ -1,23 +1,26 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class b3c extends z2c {
-    public String username;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class b3c extends y2c {
+    public ArrayList<TLRPC.Message> messages;
 
     @Override
     public final String getName() {
-        return "inputCollectibleUsername";
+        return "feedItemMessageGroup";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.username = inputSerializedData.readString(z);
+        this.messages = Vector.deserialize(inputSerializedData, new nfe((byte) 22), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-476815191);
-        outputSerializedData.writeString(this.username);
+        outputSerializedData.writeInt32(1697598577);
+        Vector.serialize(outputSerializedData, this.messages);
     }
 }

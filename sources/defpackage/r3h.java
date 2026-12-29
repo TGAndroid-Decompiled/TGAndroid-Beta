@@ -1,3 +1,17 @@
 package defpackage;
-public final class r3h extends kph {
+public final class r3h implements s08 {
+    public static final r3h a = new Object();
+
+    static {
+        zkg.l(mob.q(leg.class, mob.s(mob.q(leg.class, new edg(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

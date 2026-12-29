@@ -25,7 +25,7 @@ public final class kx0 implements ValueAnimator.AnimatorUpdateListener {
         switch (b) {
             case 0:
                 Paint paint = ny0Var.U;
-                paint.setColor(ro2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i));
+                paint.setColor(so2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i));
                 ny0Var.F();
                 ny0Var.f.invalidate();
                 lx lxVar = ny0Var.c1;
@@ -41,7 +41,7 @@ public final class kx0 implements ValueAnimator.AnimatorUpdateListener {
                 ny0Var.K();
                 return;
             default:
-                ny0Var.W = ro2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i);
+                ny0Var.W = so2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i);
                 ny0Var.h();
                 return;
         }

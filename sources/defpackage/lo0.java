@@ -19,19 +19,19 @@ public final class lo0 extends ReplacementSpan {
     public final TextPaint f;
     public final int h;
 
-    public lo0(od2 od2Var, TextPaint textPaint, int i) {
+    public lo0(pd2 pd2Var, TextPaint textPaint, int i) {
         this.f = textPaint;
         uo uoVar = new uo(false, false, true);
         this.e = uoVar;
-        uoVar.n(0.3f, 250L, h63.h);
-        uoVar.setCallback(od2Var);
+        uoVar.n(0.3f, 250L, i63.h);
+        uoVar.setCallback(pd2Var);
         uoVar.w(nm.M(11.5f));
         uoVar.x(nm.o());
         uoVar.t("", true, true);
         uoVar.b = 17;
-        Drawable mutate = od2Var.getContext().getDrawable(2131231943).mutate();
+        Drawable mutate = pd2Var.getContext().getDrawable(2131231943).mutate();
         this.a = mutate;
-        Drawable mutate2 = od2Var.getContext().getDrawable(2131231944).mutate();
+        Drawable mutate2 = pd2Var.getContext().getDrawable(2131231944).mutate();
         this.b = mutate2;
         mutate.setBounds(0, 0, mutate.getIntrinsicWidth(), mutate.getIntrinsicHeight());
         mutate2.setBounds(0, 0, mutate2.getIntrinsicWidth(), mutate2.getIntrinsicHeight());
@@ -39,9 +39,9 @@ public final class lo0 extends ReplacementSpan {
         uoVar.t(i > 1 ? String.valueOf(i) : "", false, true);
     }
 
-    public static Pair a(od2 od2Var, TextPaint textPaint, int i) {
+    public static Pair a(pd2 pd2Var, TextPaint textPaint, int i) {
         SpannableString spannableString = new SpannableString("d");
-        lo0 lo0Var = new lo0(od2Var, textPaint, i);
+        lo0 lo0Var = new lo0(pd2Var, textPaint, i);
         spannableString.setSpan(lo0Var, 0, 1, 33);
         return new Pair(spannableString, lo0Var);
     }

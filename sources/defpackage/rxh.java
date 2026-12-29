@@ -1,15 +1,17 @@
 package defpackage;
-public abstract class rxh {
-    public static final vxh a;
-    public static final vxh b;
+public final class rxh implements s08 {
+    public static final rxh a = new Object();
 
     static {
-        vxh vxhVar = null;
-        try {
-            vxhVar = (vxh) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+        zkg.l(zkg.h(gog.class, new bmg(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
         }
-        a = vxhVar;
-        b = new Object();
+        throw new ClassCastException();
     }
 }

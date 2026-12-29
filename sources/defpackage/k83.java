@@ -1,11 +1,22 @@
 package defpackage;
-public final class k83 extends n8b {
-    public final Object b;
-    public final int c;
+public interface k83 {
+    long C(long j, long j2);
 
-    public k83(int i, int i2, Object obj) {
-        super(i2);
-        this.b = obj;
-        this.c = i;
-    }
+    vc9 D(long j);
+
+    boolean K0();
+
+    long M0();
+
+    long N0(long j);
+
+    long b(long j);
+
+    long i1(long j, long j2);
+
+    long p0(long j, long j2);
+
+    long q(long j, long j2);
+
+    long x(long j, long j2);
 }

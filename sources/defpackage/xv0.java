@@ -5,22 +5,22 @@ public final class xv0 implements Runnable {
     public final byte a;
     public final String[] b;
     public final int c;
-    public final cx0 d;
-    public final ex0 e;
+    public final dx0 d;
+    public final fx0 e;
 
-    public xv0(String[] strArr, int i, cx0 cx0Var, ex0 ex0Var, byte b) {
+    public xv0(String[] strArr, int i, dx0 dx0Var, fx0 fx0Var, byte b) {
         this.a = b;
         this.b = strArr;
         this.c = i;
-        this.d = cx0Var;
-        this.e = ex0Var;
+        this.d = dx0Var;
+        this.e = fx0Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        ex0 ex0Var = this.e;
-        cx0 cx0Var = this.d;
+        fx0 fx0Var = this.e;
+        dx0 dx0Var = this.d;
         int i = this.c;
         String[] strArr = this.b;
         switch (b) {
@@ -29,10 +29,10 @@ public final class xv0 implements Runnable {
                     try {
                         JSONObject jSONObject = new JSONObject();
                         jSONObject.put("status", strArr[0]);
-                        hx0.t(i, cx0Var, ex0Var, "phone_requested", jSONObject);
+                        hx0.t(i, dx0Var, fx0Var, "phone_requested", jSONObject);
                         return;
                     } catch (Exception e) {
-                        tg4.g(e, true);
+                        ug4.g(e, true);
                         return;
                     }
                 }
@@ -41,10 +41,10 @@ public final class xv0 implements Runnable {
                 try {
                     JSONObject jSONObject2 = new JSONObject();
                     jSONObject2.put("status", strArr[0]);
-                    hx0.t(i, cx0Var, ex0Var, "write_access_requested", jSONObject2);
+                    hx0.t(i, dx0Var, fx0Var, "write_access_requested", jSONObject2);
                     return;
                 } catch (Exception e2) {
-                    tg4.g(e2, true);
+                    ug4.g(e2, true);
                     return;
                 }
         }

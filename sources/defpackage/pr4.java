@@ -1,20 +1,23 @@
 package defpackage;
-public final class pr4 extends vy2 {
-    public qr4 a;
-    public Object b;
-    public Object c;
-    public final qr4 d;
-    public int e;
 
-    public pr4(qr4 qr4Var, uy2 uy2Var) {
-        super(uy2Var);
-        this.d = qr4Var;
+import java.io.Serializable;
+public final class pr4 implements gr4 {
+    public final byte a = 0;
+    public final gr4 b;
+    public final Serializable c;
+
+    public pr4(gr4 gr4Var, mi9 mi9Var) {
+        this.b = gr4Var;
+        this.c = mi9Var;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= Integer.MIN_VALUE;
-        return this.d.c(null, this);
+    public final java.lang.Object c(java.lang.Object r10, defpackage.wy2 r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pr4.c(java.lang.Object, wy2):java.lang.Object");
+    }
+
+    public pr4(w93 w93Var, gr4 gr4Var) {
+        this.c = w93Var;
+        this.b = gr4Var;
     }
 }

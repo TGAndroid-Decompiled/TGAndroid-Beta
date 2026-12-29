@@ -1,60 +1,28 @@
 package defpackage;
 
-import android.content.Context;
+import android.view.View;
 import org.telegram.ui.LaunchActivity;
-public final class gg5 extends sg5 {
-    public final byte h = 0;
-    public final jf9 n;
+public final class gg5 extends ui5 {
+    public final jg5 k0;
 
-    public gg5(li5 li5Var, Context context) {
-        super(context, true);
-        this.n = li5Var;
+    public gg5(jg5 jg5Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.k0 = jg5Var;
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        byte b = this.h;
-        jf9 jf9Var = this.n;
-        switch (b) {
-            case 0:
-                super.onAttachedToWindow();
-                mg5 mg5Var = ((hg5) jf9Var).Q;
-                if (mg5Var.I1.getVisibility() == 0 && mg5Var.E4) {
-                    mg5Var.A0(this, true);
-                    return;
-                }
-                return;
-            default:
-                super.onAttachedToWindow();
-                li5 li5Var = (li5) jf9Var;
-                if (li5Var.r && getParticipant() != null) {
-                    li5Var.E(this, true);
-                    return;
-                }
-                return;
-        }
+    public final void d(ui5 ui5Var) {
+        og5 og5Var = this.k0.Q;
+        og5 og5Var2 = og5.r5;
+        og5Var.w1(ui5Var);
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        byte b = this.h;
-        jf9 jf9Var = this.n;
-        switch (b) {
-            case 0:
-                super.onDetachedFromWindow();
-                mg5 mg5Var = ((hg5) jf9Var).Q;
-                mg5 mg5Var2 = mg5.r5;
-                mg5Var.A0(this, false);
-                return;
-            default:
-                super.onDetachedFromWindow();
-                ((li5) jf9Var).E(this, false);
-                return;
+    public final void onMeasure(int i, int i2) {
+        if (nm.S1()) {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(nm.M(420.0f), View.MeasureSpec.getSize(i)), 1073741824), i2);
+        } else {
+            super.onMeasure(i, i2);
         }
-    }
-
-    public gg5(hg5 hg5Var, LaunchActivity launchActivity) {
-        super(launchActivity, false);
-        this.n = hg5Var;
     }
 }

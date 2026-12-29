@@ -1,26 +1,23 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-public final class tsb extends esb {
-    public String new_value;
-    public String prev_value;
+import org.telegram.tgnet.TLObject;
+public abstract class tsb extends TLObject {
+    public String command;
+    public String description;
+    public boolean ephemeral;
 
-    @Override
-    public final String getName() {
-        return "channelAdminLogEventActionChangeUsername";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.prev_value = inputSerializedData.readString(z);
-        this.new_value = inputSerializedData.readString(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1783299128);
-        outputSerializedData.writeString(this.prev_value);
-        outputSerializedData.writeString(this.new_value);
+    public static tsb a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -1739401518) {
+            if (i != -1032140601) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            tLObject = new TLObject();
+        }
+        return (tsb) TLObject.TLdeserialize("BotCommand", tLObject, inputSerializedData, i, z);
     }
 }

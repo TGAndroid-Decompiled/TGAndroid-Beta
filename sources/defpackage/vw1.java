@@ -14,7 +14,7 @@ public final class vw1 implements Runnable {
 
     @Override
     public final void run() {
-        vc7 vc7Var;
+        be7 be7Var;
         byte b = this.a;
         ChatActivityEnterView chatActivityEnterView = this.b;
         boolean z = this.c;
@@ -43,8 +43,8 @@ public final class vw1 implements Runnable {
                 lw1 lw1Var = chatActivityEnterView2.r6;
                 chatActivityEnterView2.Q0 = System.currentTimeMillis();
                 boolean L1 = chatActivityEnterView2.L1(false, 0, 0, 0L, true);
-                if (!z && (vc7Var = chatActivityEnterView2.P0) != null) {
-                    vc7Var.f(!L1);
+                if (!z && (be7Var = chatActivityEnterView2.P0) != null) {
+                    be7Var.f(!L1);
                     chatActivityEnterView2.P0 = null;
                     return;
                 }

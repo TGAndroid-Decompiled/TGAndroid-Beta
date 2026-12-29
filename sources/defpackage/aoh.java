@@ -1,53 +1,67 @@
 package defpackage;
+public final class aoh extends a8h {
+    private static final aoh zzb;
+    private int zzd;
+    private int zze = 0;
+    private Object zzf;
+    private int zzg;
+    private int zzh;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-import java.util.Locale;
-public final class aoh extends c4 {
-    public static final Parcelable.Creator<aoh> CREATOR = new u0h((byte) 4);
-    public final String a;
-    public final int b;
-    public final int c;
-
-    public aoh(String str, int i, int i2) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
+    static {
+        aoh aohVar = new aoh();
+        zzb = aohVar;
+        a8h.k(aoh.class, aohVar);
     }
 
-    public final boolean equals(Object obj) {
-        String str;
-        String str2;
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && aoh.class == obj.getClass()) {
-            aoh aohVar = (aoh) obj;
-            if (this.b == aohVar.b && this.c == aohVar.c && ((str2 = this.a) == (str = aohVar.a) || (str2 != null && str2.equals(str)))) {
-                return true;
-            }
-        }
-        return false;
+    public static void o(aoh aohVar, yph yphVar) {
+        aohVar.zzh = yphVar.a;
+        aohVar.zzd |= 2;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, Integer.valueOf(this.b), Integer.valueOf(this.c)});
+    public static void p(aoh aohVar, auh auhVar) {
+        aohVar.zzf = auhVar;
+        aohVar.zze = 4;
     }
 
-    public final String toString() {
-        Locale locale = Locale.US;
-        return h50.k(du2.p("WebIconParcelable{", this.b, "x", this.c, " - "), this.a, "}");
+    public static void q(aoh aohVar, ywh ywhVar) {
+        aohVar.zzf = ywhVar;
+        aohVar.zze = 3;
+    }
+
+    public static void r(aoh aohVar, int i) {
+        aohVar.zzg = i - 1;
+        aohVar.zzd |= 1;
+    }
+
+    public static inh s() {
+        return (inh) zzb.f();
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = wwh.r(parcel, 20293);
-        wwh.l(parcel, 1, this.a);
-        wwh.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        wwh.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        wwh.s(parcel, r);
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new c6h(zzb);
+                }
+                return new aoh();
+            }
+            return new qgh(zzb, "\u0004\u0005\u0001\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001᠌\u0000\u0002<\u0000\u0003<\u0000\u0004<\u0000\u0005᠌\u0001", new Object[]{"zzf", "zze", "zzd", "zzg", wwg.c, gsh.class, ywh.class, auh.class, "zzh", wwg.e});
+        }
+        return (byte) 1;
+    }
+
+    public final auh n() {
+        if (this.zze == 4) {
+            return (auh) this.zzf;
+        }
+        return auh.o();
     }
 }

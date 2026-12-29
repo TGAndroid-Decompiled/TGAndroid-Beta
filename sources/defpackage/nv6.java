@@ -1,19 +1,20 @@
 package defpackage;
 
-import android.os.Binder;
-import android.os.IBinder;
-import android.os.IInterface;
-public abstract class nv6 extends Binder implements tq5 {
-    public static tq5 a(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+import org.telegram.messenger.MediaController;
+public final class nv6 implements Runnable {
+    public final MediaController a;
+
+    public nv6(MediaController mediaController) {
+        this.a = mediaController;
+    }
+
+    @Override
+    public final void run() {
+        MediaController mediaController = this.a;
+        dc7 dc7Var = mediaController.y0;
+        if (dc7Var == null) {
+            return;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("androidx.media3.session.IMediaController");
-        if (queryLocalInterface != null && (queryLocalInterface instanceof tq5)) {
-            return (tq5) queryLocalInterface;
-        }
-        ?? obj = new Object();
-        obj.a = iBinder;
-        return obj;
+        pg4.I(dc7Var.K1).e0(mediaController.y0.I0(), true, false);
     }
 }

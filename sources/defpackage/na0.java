@@ -1,5 +1,5 @@
 package defpackage;
-public final class na0 extends b13 {
+public final class na0 extends c13 {
     public final int a;
 
     public na0(int i) {
@@ -10,8 +10,8 @@ public final class na0 extends b13 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof b13) {
-            if (this.a == ((na0) ((b13) obj)).a) {
+        if (obj instanceof c13) {
+            if (this.a == ((na0) ((c13) obj)).a) {
                 return true;
             }
         }
@@ -23,6 +23,6 @@ public final class na0 extends b13 {
     }
 
     public final String toString() {
-        return emb.k(new StringBuilder("ProfilingTrigger{trigger="), this.a, "}");
+        return mob.k(new StringBuilder("ProfilingTrigger{trigger="), this.a, "}");
     }
 }

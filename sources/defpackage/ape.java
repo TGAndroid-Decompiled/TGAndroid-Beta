@@ -1,176 +1,63 @@
 package defpackage;
 
-import java.util.Locale;
-public abstract class ape extends j16 {
-    public String e;
-    public String f;
-    public String g;
-    public final StringBuilder h;
-    public String i;
-    public boolean j;
-    public boolean k;
-    public boolean l;
-    public f00 m;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+public final class ape extends FrameLayout {
+    public TextView a;
+    public ImageView b;
+    public boolean c;
 
-    public ape(int i) {
-        super(i, (byte) 2);
-        this.h = new StringBuilder();
-        this.j = false;
-        this.k = false;
-        this.l = false;
-    }
-
-    public final void A() {
-        String str;
-        if (this.m == null) {
-            this.m = new f00();
+    public final void a(String str, boolean z, boolean z2) {
+        int i;
+        this.a.setText(str);
+        ImageView imageView = this.b;
+        if (z) {
+            i = 0;
+        } else {
+            i = 4;
         }
-        String str2 = this.g;
-        StringBuilder sb = this.h;
-        if (str2 != null) {
-            String trim = str2.trim();
-            this.g = trim;
-            if (trim.length() > 0) {
-                if (this.k) {
-                    if (sb.length() > 0) {
-                        str = sb.toString();
-                    } else {
-                        str = this.i;
-                    }
-                } else if (this.j) {
-                    str = "";
-                } else {
-                    str = null;
-                }
-                f00 f00Var = this.m;
-                String str3 = this.g;
-                int c = f00Var.c(str3);
-                if (c != -1) {
-                    f00Var.c[c] = str;
-                } else {
-                    int i = f00Var.a;
-                    int i2 = i + 1;
-                    if (i2 >= i) {
-                        String[] strArr = f00Var.b;
-                        int length = strArr.length;
-                        if (length < i2) {
-                            int i3 = 4;
-                            if (length >= 4) {
-                                i3 = i << 1;
-                            }
-                            if (i2 <= i3) {
-                                i2 = i3;
-                            }
-                            String[] strArr2 = new String[i2];
-                            System.arraycopy(strArr, 0, strArr2, 0, Math.min(strArr.length, i2));
-                            f00Var.b = strArr2;
-                            String[] strArr3 = f00Var.c;
-                            String[] strArr4 = new String[i2];
-                            System.arraycopy(strArr3, 0, strArr4, 0, Math.min(strArr3.length, i2));
-                            f00Var.c = strArr4;
-                        }
-                        String[] strArr5 = f00Var.b;
-                        int i4 = f00Var.a;
-                        strArr5[i4] = str3;
-                        f00Var.c[i4] = str;
-                        f00Var.a = i4 + 1;
-                    } else {
-                        ji6.l("Must be true");
-                        return;
-                    }
-                }
-            }
-        }
-        this.g = null;
-        this.j = false;
-        this.k = false;
-        j16.t(sb);
-        this.i = null;
+        imageView.setVisibility(i);
+        this.c = z2;
     }
 
     @Override
-    public ape s() {
-        this.e = null;
-        this.f = null;
-        this.g = null;
-        j16.t(this.h);
-        this.i = null;
-        this.j = false;
-        this.k = false;
-        this.l = false;
-        this.m = null;
-        return this;
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        if (this.c) {
+            if (fj6.a0) {
+                M = 0.0f;
+            } else {
+                M = nm.M(20.0f);
+            }
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (fj6.a0) {
+                i = nm.M(20.0f);
+            } else {
+                i = 0;
+            }
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, yle.h0);
+        }
     }
 
-    public final void u(char c) {
-        String valueOf = String.valueOf(c);
-        String str = this.g;
-        if (str != null) {
-            valueOf = str.concat(valueOf);
-        }
-        this.g = valueOf;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(50.0f) + (this.c ? 1 : 0), 1073741824));
     }
 
-    public final void v(char c) {
-        this.k = true;
-        String str = this.i;
-        StringBuilder sb = this.h;
-        if (str != null) {
-            sb.append(str);
-            this.i = null;
-        }
-        sb.append(c);
-    }
-
-    public final void w(String str) {
-        this.k = true;
-        String str2 = this.i;
-        StringBuilder sb = this.h;
-        if (str2 != null) {
-            sb.append(str2);
-            this.i = null;
-        }
-        if (sb.length() == 0) {
-            this.i = str;
+    public void setTypeChecked(boolean z) {
+        int i;
+        ImageView imageView = this.b;
+        if (z) {
+            i = 0;
         } else {
-            sb.append(str);
+            i = 4;
         }
-    }
-
-    public final void x(int[] iArr) {
-        this.k = true;
-        String str = this.i;
-        StringBuilder sb = this.h;
-        if (str != null) {
-            sb.append(str);
-            this.i = null;
-        }
-        for (int i : iArr) {
-            sb.appendCodePoint(i);
-        }
-    }
-
-    public final void y(String str) {
-        String str2;
-        String str3 = this.e;
-        if (str3 != null) {
-            str = str3.concat(str);
-        }
-        this.e = str;
-        if (str != null) {
-            str2 = str.toLowerCase(Locale.ENGLISH);
-        } else {
-            str2 = "";
-        }
-        this.f = str2;
-    }
-
-    public final String z() {
-        String str = this.e;
-        if (str != null && str.length() != 0) {
-            return this.e;
-        }
-        ji6.l("Must be false");
-        return null;
+        imageView.setVisibility(i);
     }
 }

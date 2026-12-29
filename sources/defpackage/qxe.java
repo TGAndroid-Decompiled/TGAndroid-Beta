@@ -1,33 +1,25 @@
 package defpackage;
-public final class qxe implements Runnable {
-    public final byte a;
-    public final xa7 b;
-    public final long c;
-    public final String d;
 
-    public qxe(xa7 xa7Var, long j, String str, byte b) {
-        this.a = b;
-        this.b = xa7Var;
-        this.c = j;
-        this.d = str;
+import org.telegram.tgnet.TLRPC;
+public final class qxe extends la {
+    public final TLRPC.TL_forumTopic c;
+
+    public qxe(int i, TLRPC.TL_forumTopic tL_forumTopic) {
+        super(i, true);
+        this.c = tL_forumTopic;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        String str = this.d;
-        long j = this.c;
-        xa7 xa7Var = this.b;
-        switch (b) {
-            case 0:
-                yv7 f = yv7.f(xa7Var.K1);
-                Long valueOf = Long.valueOf(j);
-                Boolean bool = Boolean.TRUE;
-                f.k(118, xa7Var, valueOf, str, bool, bool);
-                return;
-            default:
-                xxe.h(xa7Var, j, str);
-                return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj != null && qxe.class == obj.getClass()) {
+            qxe qxeVar = (qxe) obj;
+            int i = this.a;
+            if (i == qxeVar.a && i == 0 && this.c.id == qxeVar.c.id) {
+                return true;
+            }
+        }
+        return false;
     }
 }

@@ -1,22 +1,31 @@
 package defpackage;
 
-import android.content.Context;
-public final class ijf extends die {
-    public final jjf P;
-
-    public ijf(jjf jjfVar, Context context) {
-        super(context);
-        this.P = jjfVar;
+import android.view.View;
+import java.util.ArrayList;
+public abstract class ijf {
+    public boolean c(int i) {
+        return false;
     }
 
-    @Override
-    public final void onFirstFrameRendered() {
-        super.onFirstFrameRendered();
-        this.P.b();
+    public abstract View d(int i);
+
+    public abstract int e();
+
+    public CharSequence g(int i) {
+        return "";
     }
 
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
+    public int h(int i) {
+        return 0;
+    }
+
+    public void a(ArrayList arrayList) {
+    }
+
+    public int f(int i) {
+        return i;
+    }
+
+    public void b(View view, int i, int i2) {
     }
 }

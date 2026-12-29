@@ -2,25 +2,33 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class ktb extends esb {
-    public long approved_by;
-    public xzb invite;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class ktb extends btb {
+    private int flags;
 
     @Override
     public final String getName() {
-        return "channelAdminLogEventActionParticipantJoinByRequest";
+        return "botInlineMessageRichMessage";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.invite = xzb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.approved_by = inputSerializedData.readInt64(z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        if (TLObject.hasFlag(readInt32, 4)) {
+            this.reply_markup = TLRPC.ReplyMarkup.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        this.rich_message = qoc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1347021750);
-        this.invite.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt64(this.approved_by);
+        outputSerializedData.writeInt32(174161531);
+        outputSerializedData.writeInt32(this.flags);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.reply_markup.serializeToStream(outputSerializedData);
+        }
+        this.rich_message.serializeToStream(outputSerializedData);
     }
 }

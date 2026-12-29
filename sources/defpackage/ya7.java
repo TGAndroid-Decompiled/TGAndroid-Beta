@@ -1,29 +1,22 @@
 package defpackage;
 
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import org.telegram.tgnet.TLRPC;
-public final class ya7 extends xa7 {
-    public final byte C3;
-    public final bb7 D3;
+public final class ya7 extends nn {
+    public final za7 a;
 
-    public ya7(bb7 bb7Var, int i, TLRPC.TL_message tL_message, int i2) {
-        super(i, tL_message, true, false);
-        this.D3 = bb7Var;
-        this.C3 = i2;
+    public ya7(za7 za7Var, TLRPC.Document document, Paint.FontMetricsInt fontMetricsInt) {
+        super(document, fontMetricsInt);
+        this.a = za7Var;
     }
 
     @Override
-    public final boolean C5() {
-        if (this.D3.k) {
-            return false;
-        }
-        return super.C5();
-    }
-
-    @Override
-    public final void o0(qzc qzcVar) {
-        super.o0(qzcVar);
-        if (this.C3 == 2) {
-            this.D3.b(this);
-        }
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        za7 za7Var = this.a;
+        int i6 = za7Var.H;
+        int i7 = i5 + i3;
+        int i8 = this.measuredSize;
+        za7Var.c.set((int) f, nu8.h(i7, i8, 2, i6), (int) (f + i8), ((i7 + i8) / 2) + i6);
     }
 }

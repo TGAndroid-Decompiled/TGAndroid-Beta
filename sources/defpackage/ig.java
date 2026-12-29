@@ -16,14 +16,14 @@ public final class ig implements Runnable {
     public final Object h;
     public final Object n;
 
-    public ig(int i, long j, wie wieVar, d8f d8fVar, Activity activity, ArrayList arrayList, HashMap hashMap) {
+    public ig(int i, long j, ule uleVar, ubf ubfVar, Activity activity, ArrayList arrayList, HashMap hashMap) {
         this.a = (byte) 0;
         this.c = i;
         this.b = j;
         this.d = activity;
         this.e = arrayList;
-        this.f = wieVar;
-        this.h = d8fVar;
+        this.f = uleVar;
+        this.h = ubfVar;
         this.n = hashMap;
     }
 
@@ -42,83 +42,83 @@ public final class ig implements Runnable {
             case 0:
                 Activity activity = (Activity) obj5;
                 ArrayList arrayList = (ArrayList) obj3;
-                wie wieVar = (wie) obj2;
-                d8f d8fVar = (d8f) obj;
+                ule uleVar = (ule) obj2;
+                ubf ubfVar = (ubf) obj;
                 HashMap hashMap = (HashMap) obj4;
-                long j2 = o5b.v(i, false).m().amount;
+                long j2 = h7b.v(i, false).m().amount;
                 long j3 = this.b;
                 if (j2 < j3) {
                     if (activity != null) {
                         long longValue = ((Long) arrayList.get(0)).longValue();
-                        new h7b(activity, wieVar, j3, 13, fj3.r(i, longValue), new qh(d8fVar, hashMap, (byte) 0), longValue).show();
+                        new a9b(activity, uleVar, j3, 13, gj3.r(i, longValue), new qh(ubfVar, hashMap, (byte) 0), longValue).show();
                         return;
                     }
                     return;
                 }
-                d8fVar.a(hashMap);
+                ubfVar.a(hashMap);
                 return;
             case 1:
-                final sc5 sc5Var = (sc5) obj5;
-                final pc5 pc5Var = (pc5) obj3;
-                final jg2 jg2Var = (jg2) obj2;
+                final uc5 uc5Var = (uc5) obj5;
+                final rc5 rc5Var = (rc5) obj3;
+                final kg2 kg2Var = (kg2) obj2;
                 String str = (String) obj;
-                oa5 oa5Var = (oa5) obj4;
-                sc5Var.h = false;
-                if (pc5Var == null) {
-                    jg2Var.a(null, str);
+                pa5 pa5Var = (pa5) obj4;
+                uc5Var.h = false;
+                if (rc5Var == null) {
+                    kg2Var.a(null, str);
                     return;
                 }
-                String str2 = pc5Var.e;
-                if (sc5Var.A(pc5Var) && !sc5Var.i(pc5Var)) {
-                    sc5Var.g = pc5Var;
-                    if ("sendTransaction".equals(str2) && pc5Var.f != null && gj7.w1(sc5Var.a).d4.contains(sc5.k(j, i).concat(".transfer"))) {
-                        pc5Var.m = true;
-                        sc5Var.B(pc5Var, oa5Var, new d8f() {
+                String str2 = rc5Var.e;
+                if (uc5Var.A(rc5Var) && !uc5Var.i(rc5Var)) {
+                    uc5Var.g = rc5Var;
+                    if ("sendTransaction".equals(str2) && rc5Var.f != null && mk7.w1(uc5Var.a).d4.contains(uc5.k(j, i).concat(".transfer"))) {
+                        rc5Var.m = true;
+                        uc5Var.B(rc5Var, pa5Var, new ubf() {
                             @Override
                             public final void a(Object obj6) {
                                 byte b2 = r4;
-                                jg2 jg2Var2 = jg2Var;
-                                pc5 pc5Var2 = pc5Var;
-                                sc5 sc5Var2 = sc5Var;
+                                kg2 kg2Var2 = kg2Var;
+                                rc5 rc5Var2 = rc5Var;
+                                uc5 uc5Var2 = uc5Var;
                                 String str3 = (String) obj6;
                                 switch (b2) {
                                     case 0:
-                                        sc5Var2.getClass();
-                                        pc5Var2.m = false;
-                                        sc5Var2.u(pc5Var2);
-                                        jg2Var2.a(null, str3);
+                                        uc5Var2.getClass();
+                                        rc5Var2.m = false;
+                                        uc5Var2.u(rc5Var2);
+                                        kg2Var2.a(null, str3);
                                         return;
                                     default:
-                                        sc5Var2.u(pc5Var2);
-                                        jg2Var2.a(null, str3);
+                                        uc5Var2.u(rc5Var2);
+                                        kg2Var2.a(null, str3);
                                         return;
                                 }
                             }
                         });
                         return;
-                    } else if (pc5Var.l < 0 && !"disconnect".equals(str2)) {
-                        jg2Var.a(pc5Var, null);
+                    } else if (rc5Var.l < 0 && !"disconnect".equals(str2)) {
+                        kg2Var.a(rc5Var, null);
                         return;
                     } else {
-                        oa5Var.close();
-                        sc5Var.e(pc5Var, false, new d8f() {
+                        pa5Var.close();
+                        uc5Var.e(rc5Var, false, new ubf() {
                             @Override
                             public final void a(Object obj6) {
                                 byte b2 = r4;
-                                jg2 jg2Var2 = jg2Var;
-                                pc5 pc5Var2 = pc5Var;
-                                sc5 sc5Var2 = sc5Var;
+                                kg2 kg2Var2 = kg2Var;
+                                rc5 rc5Var2 = rc5Var;
+                                uc5 uc5Var2 = uc5Var;
                                 String str3 = (String) obj6;
                                 switch (b2) {
                                     case 0:
-                                        sc5Var2.getClass();
-                                        pc5Var2.m = false;
-                                        sc5Var2.u(pc5Var2);
-                                        jg2Var2.a(null, str3);
+                                        uc5Var2.getClass();
+                                        rc5Var2.m = false;
+                                        uc5Var2.u(rc5Var2);
+                                        kg2Var2.a(null, str3);
                                         return;
                                     default:
-                                        sc5Var2.u(pc5Var2);
-                                        jg2Var2.a(null, str3);
+                                        uc5Var2.u(rc5Var2);
+                                        kg2Var2.a(null, str3);
                                         return;
                                 }
                             }
@@ -126,23 +126,23 @@ public final class ig implements Runnable {
                         return;
                     }
                 }
-                jg2Var.a(null, "Request expired or wallet changed");
+                kg2Var.a(null, "Request expired or wallet changed");
                 return;
             case 2:
-                yv7.f(i).k(141, (String) obj5, (p3c) obj3, (k3c) obj2, (byte[]) obj, (byte[]) obj4, Long.valueOf(j));
+                ex7.f(i).k(141, (String) obj5, (g6c) obj3, (b6c) obj2, (byte[]) obj, (byte[]) obj4, Long.valueOf(j));
                 return;
             case 3:
-                gj7 gj7Var = (gj7) obj5;
-                tub tubVar = (tub) obj2;
+                mk7 mk7Var = (mk7) obj5;
+                bxb bxbVar = (bxb) obj2;
                 Runnable[] runnableArr = (Runnable[]) obj;
-                wi7 wi7Var = (wi7) obj4;
+                bk7 bk7Var = (bk7) obj4;
                 if (!((boolean[]) obj3)[0]) {
-                    if (tubVar != null) {
-                        gj7Var.getMessagesController().h4(tubVar, true);
-                        runnableArr[0] = gj7Var.s0(j, i, wi7Var);
+                    if (bxbVar != null) {
+                        mk7Var.getMessagesController().f4(bxbVar, true);
+                        runnableArr[0] = mk7Var.s0(j, i, bk7Var);
                         return;
-                    } else if (wi7Var != null) {
-                        wi7Var.a();
+                    } else if (bk7Var != null) {
+                        bk7Var.a();
                         return;
                     } else {
                         return;
@@ -150,46 +150,46 @@ public final class ig implements Runnable {
                 }
                 return;
             default:
-                gj7 gj7Var2 = (gj7) obj5;
+                mk7 mk7Var2 = (mk7) obj5;
                 TLObject tLObject = (TLObject) obj2;
-                xo6 xo6Var = (xo6) obj;
+                sp6 sp6Var = (sp6) obj;
                 ArrayList arrayList2 = (ArrayList) ((HashMap) obj4).remove((String) obj3);
                 if (arrayList2 != null) {
-                    rcd rcdVar = new rcd();
-                    if (tLObject instanceof led) {
-                        led ledVar = (led) tLObject;
-                        gj7Var2.q4(ledVar.users, false);
-                        gj7Var2.j4(ledVar.chats, false);
-                        TLRPC.MessageMedia messageMedia = ledVar.media;
+                    kfd kfdVar = new kfd();
+                    if (tLObject instanceof fhd) {
+                        fhd fhdVar = (fhd) tLObject;
+                        mk7Var2.o4(fhdVar.users, false);
+                        mk7Var2.h4(fhdVar.chats, false);
+                        TLRPC.MessageMedia messageMedia = fhdVar.media;
                         if (messageMedia instanceof TLRPC.TL_messageMediaWebPage) {
                             tL_messageMediaWebPage = (TLRPC.TL_messageMediaWebPage) messageMedia;
                         }
                     }
                     if (tL_messageMediaWebPage == null) {
                         for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                            ((xa7) arrayList2.get(i2)).k.media.webpage = new j2d();
-                            rcdVar.messages.add(((xa7) arrayList2.get(i2)).k);
+                            ((dc7) arrayList2.get(i2)).k.media.webpage = new d5d();
+                            kfdVar.messages.add(((dc7) arrayList2.get(i2)).k);
                         }
                     } else {
-                        j2d j2dVar = tL_messageMediaWebPage.webpage;
-                        if (!(j2dVar instanceof k2d) && !(j2dVar instanceof l2d)) {
-                            xo6Var.k(j2dVar.id, arrayList2);
+                        d5d d5dVar = tL_messageMediaWebPage.webpage;
+                        if (!(d5dVar instanceof e5d) && !(d5dVar instanceof f5d)) {
+                            sp6Var.k(d5dVar.id, arrayList2);
                         } else {
                             for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-                                ((xa7) arrayList2.get(i3)).k.media.webpage = tL_messageMediaWebPage.webpage;
+                                ((dc7) arrayList2.get(i3)).k.media.webpage = tL_messageMediaWebPage.webpage;
                                 if (i3 == 0) {
-                                    xt5.S(((xa7) arrayList2.get(i3)).k);
+                                    zt5.S(((dc7) arrayList2.get(i3)).k);
                                 }
-                                rcdVar.messages.add(((xa7) arrayList2.get(i3)).k);
+                                kfdVar.messages.add(((dc7) arrayList2.get(i3)).k);
                             }
                         }
                     }
-                    if (!rcdVar.messages.isEmpty()) {
-                        xl7 messagesStorage = gj7Var2.getMessagesStorage();
+                    if (!kfdVar.messages.isEmpty()) {
+                        cn7 messagesStorage = mk7Var2.getMessagesStorage();
                         int i4 = this.c;
                         long j4 = this.b;
-                        messagesStorage.m1(-2, 0, i4, j4, 0L, rcdVar, false);
-                        gj7Var2.getNotificationCenter().k(52, Long.valueOf(j4), arrayList2);
+                        messagesStorage.n1(-2, 0, i4, j4, 0L, kfdVar, false);
+                        mk7Var2.getNotificationCenter().k(52, Long.valueOf(j4), arrayList2);
                         return;
                     }
                     return;
@@ -198,24 +198,24 @@ public final class ig implements Runnable {
         }
     }
 
-    public ig(int i, String str, p3c p3cVar, k3c k3cVar, byte[] bArr, byte[] bArr2, long j) {
+    public ig(int i, String str, g6c g6cVar, b6c b6cVar, byte[] bArr, byte[] bArr2, long j) {
         this.a = (byte) 2;
         this.c = i;
         this.d = str;
-        this.e = p3cVar;
-        this.f = k3cVar;
+        this.e = g6cVar;
+        this.f = b6cVar;
         this.h = bArr;
         this.n = bArr2;
         this.b = j;
     }
 
-    public ig(gj7 gj7Var, HashMap hashMap, String str, TLObject tLObject, xo6 xo6Var, long j, int i) {
+    public ig(mk7 mk7Var, HashMap hashMap, String str, TLObject tLObject, sp6 sp6Var, long j, int i) {
         this.a = (byte) 4;
-        this.d = gj7Var;
+        this.d = mk7Var;
         this.n = hashMap;
         this.e = str;
         this.f = tLObject;
-        this.h = xo6Var;
+        this.h = sp6Var;
         this.b = j;
         this.c = i;
     }

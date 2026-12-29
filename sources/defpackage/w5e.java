@@ -4,59 +4,44 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stars;
 public final class w5e extends TLMethod {
-    public int collection_id;
-    public boolean exclude_hosted;
-    public boolean exclude_saved;
-    public boolean exclude_unique;
-    public boolean exclude_unlimited;
-    public boolean exclude_unsaved;
-    public boolean exclude_unupgradable;
-    public boolean exclude_upgradable;
-    public int flags;
-    public int limit;
-    public String offset;
-    public p5c peer;
-    public boolean peer_color_available;
-    public boolean sort_by_value;
+    public int count;
+    private int flags;
+    public TL_stars.PaidReactionPrivacy isPrivate;
+    public int msg_id;
+    public g8c peer;
+    public long random_id;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ifd.a(inputSerializedData, i, z);
+        return y1d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "payments.getSavedStarGifts";
+        return "messages.sendPaidReaction";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1558583959);
-        int flag = TLObject.setFlag(this.flags, 1, this.exclude_unsaved);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.exclude_saved);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 4, this.exclude_unlimited);
-        this.flags = flag3;
-        int flag4 = TLObject.setFlag(flag3, 16, this.exclude_unique);
-        this.flags = flag4;
-        int flag5 = TLObject.setFlag(flag4, 32, this.sort_by_value);
-        this.flags = flag5;
-        int flag6 = TLObject.setFlag(flag5, 128, this.exclude_upgradable);
-        this.flags = flag6;
-        int flag7 = TLObject.setFlag(flag6, 256, this.exclude_unupgradable);
-        this.flags = flag7;
-        int flag8 = TLObject.setFlag(flag7, 512, this.peer_color_available);
-        this.flags = flag8;
-        int flag9 = TLObject.setFlag(flag8, 1024, this.exclude_hosted);
-        this.flags = flag9;
-        outputSerializedData.writeInt32(flag9);
-        this.peer.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 64)) {
-            outputSerializedData.writeInt32(this.collection_id);
+        boolean z;
+        outputSerializedData.writeInt32(1488702288);
+        int i = this.flags;
+        if (this.isPrivate != null) {
+            z = true;
+        } else {
+            z = false;
         }
-        outputSerializedData.writeString(this.offset);
-        outputSerializedData.writeInt32(this.limit);
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.msg_id);
+        outputSerializedData.writeInt32(this.count);
+        outputSerializedData.writeInt64(this.random_id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.isPrivate.serializeToStream(outputSerializedData);
+        }
     }
 }

@@ -1,286 +1,247 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.ColorFilter;
-import android.graphics.ComposeShader;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.os.Build;
-import android.util.SparseArray;
-import android.view.View;
-import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.HashMap;
-import org.telegram.messenger.ImageReceiver;
-public final class lob extends Drawable {
-    public static float u;
-    public static float v;
-    public static long w;
-    public static u0b x;
-    public static WeakReference y;
-    public Paint c;
-    public int d;
-    public int e;
-    public Bitmap f;
-    public Canvas g;
-    public LinearGradient h;
-    public Matrix i;
-    public ImageReceiver j;
-    public int k;
-    public int l;
-    public Integer m;
-    public wie n;
-    public float o;
-    public static final int[] t = new int[2];
-    public static boolean z = crh.e(32);
-    public final ArrayList a = new ArrayList();
-    public final HashMap b = new HashMap();
-    public float p = 1.0f;
-    public final SparseArray q = new SparseArray();
-    public boolean r = true;
-    public boolean s = false;
+import org.json.JSONArray;
+import org.json.JSONObject;
+public abstract class lob {
+    public static final HashMap a = new HashMap();
+    public static final HashMap b;
 
-    public final void a(Object obj, Paint paint) {
-        this.a.add(obj);
-        this.b.put(obj, new Paint(paint));
+    static {
+        String[] strArr = {"get", "has", "literal", "match", "case", "coalesce", "interpolate", "step", "zoom", "geometry-type", "in", "boolean", "number", "string", "to-string", "to-number", "to-boolean", "!", "==", "!=", "<", "<=", ">", ">=", "all", "any", "+", "-", "*", "/", "%", "min", "max", "upcase", "downcase", "concat", "to-color", "id"};
+        for (int i = 0; i < 38; i++) {
+            a.put(strArr[i], 0);
+        }
+        b = new HashMap();
     }
 
-    public final lob clone() {
-        lob lobVar = new lob();
+    public static lob a(Object obj) {
+        fob d;
+        int length;
+        double d2 = 1.0d;
         int i = 0;
-        while (true) {
-            ArrayList arrayList = this.a;
-            if (i < arrayList.size()) {
-                lobVar.a.add(arrayList.get(i));
-                Paint paint = (Paint) this.b.get(arrayList.get(i));
-                if (paint != null) {
-                    Paint paint2 = new Paint();
-                    paint2.setColor(paint.getColor());
-                    paint2.setStrokeCap(paint.getStrokeCap());
-                    paint2.setStrokeJoin(paint.getStrokeJoin());
-                    paint2.setStrokeWidth(paint.getStrokeWidth());
-                    paint2.setStyle(paint.getStyle());
-                    lobVar.b.put(arrayList.get(i), paint2);
-                }
-                i++;
-            } else {
-                lobVar.d = this.d;
-                lobVar.e = this.e;
-                return lobVar;
-            }
-        }
-    }
-
-    public final void c(int i, wie wieVar) {
-        this.l = i;
-        this.n = wieVar;
-    }
-
-    public final void d(float f, int i, wie wieVar) {
-        int intValue;
-        Shader bitmapShader;
-        Integer num = this.m;
-        if (num == null) {
-            intValue = aje.u0(i, wieVar);
-        } else {
-            intValue = num.intValue();
-        }
-        this.n = wieVar;
-        if (this.k != intValue) {
-            this.o = f;
-            this.l = i;
-            this.k = intValue;
-            v = nm.q.x << 1;
-            boolean z2 = z;
-            HashMap hashMap = this.b;
-            if (!z2) {
-                int p = ro2.p(intValue, 70);
-                for (Paint paint : hashMap.values()) {
-                    paint.setShader(null);
-                    paint.setColor(p);
-                }
-                return;
-            }
-            float M = nm.M(180.0f) / v;
-            int argb = Color.argb((int) ((Color.alpha(intValue) / 2) * this.o), Color.red(intValue), Color.green(intValue), Color.blue(intValue));
-            float f2 = (1.0f - M) / 2.0f;
-            float f3 = M / 2.0f;
-            Shader.TileMode tileMode = Shader.TileMode.REPEAT;
-            this.h = new LinearGradient(0.0f, 0.0f, v, 0.0f, new int[]{0, 0, argb, 0, 0}, new float[]{0.0f, f2 - f3, f2, f3 + f2, 1.0f}, tileMode);
-            if (Build.VERSION.SDK_INT >= 28) {
-                bitmapShader = new LinearGradient(0.0f, 0.0f, v, 0.0f, new int[]{argb, argb}, (float[]) null, tileMode);
-            } else {
-                if (this.f == null) {
-                    this.f = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888);
-                    this.g = new Canvas(this.f);
-                }
-                this.g.drawColor(argb);
-                bitmapShader = new BitmapShader(this.f, tileMode, tileMode);
-            }
-            Matrix matrix = new Matrix();
-            this.i = matrix;
-            this.h.setLocalMatrix(matrix);
-            for (Paint paint2 : hashMap.values()) {
-                paint2.setShader(new ComposeShader(this.h, bitmapShader, PorterDuff.Mode.ADD));
-            }
-        }
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        float min;
-        int i;
-        long currentTimeMillis = System.currentTimeMillis();
-        float f = getBounds().left;
-        float f2 = getBounds().top;
-        float width = getBounds().width();
-        float height = getBounds().height();
-        int i2 = this.l;
-        if (i2 >= 0) {
-            d(this.o, i2, this.n);
-        }
-        float f3 = ((int) width) / this.d;
-        float f4 = ((int) height) / this.e;
-        if (this.r) {
-            min = Math.max(f3, f4);
-        } else {
-            min = Math.min(f3, f4);
-        }
-        if (this.h != null && v > 0.0f && z) {
-            if (x == null || y.get() == this) {
-                long j = currentTimeMillis - w;
-                if (j > 64) {
-                    j = 64;
-                }
-                if (j < 0) {
-                    j = 0;
-                }
-                w = currentTimeMillis;
-                u = ss6.d((float) j, v, 1800.0f, u);
-                while (true) {
-                    float f5 = u;
-                    float f6 = v;
-                    if (f5 < f6 / 2.0f) {
+        if (obj instanceof JSONArray) {
+            JSONArray jSONArray = (JSONArray) obj;
+            if (jSONArray.length() > 0 && (jSONArray.opt(0) instanceof String) && a.containsKey(jSONArray.optString(0))) {
+                String optString = jSONArray.optString(0);
+                optString.getClass();
+                char c = 65535;
+                switch (optString.hashCode()) {
+                    case -2010588927:
+                        if (optString.equals("interpolate")) {
+                            c = 0;
+                            break;
+                        }
                         break;
-                    }
-                    u = f5 - f6;
+                    case 3540684:
+                        if (optString.equals("step")) {
+                            c = 1;
+                            break;
+                        }
+                        break;
+                    case 3744723:
+                        if (optString.equals("zoom")) {
+                            c = 2;
+                            break;
+                        }
+                        break;
+                    case 103668165:
+                        if (optString.equals("match")) {
+                            c = 3;
+                            break;
+                        }
+                        break;
+                    case 182460591:
+                        if (optString.equals("literal")) {
+                            c = 4;
+                            break;
+                        }
+                        break;
                 }
-                y = new WeakReference(this);
-                u0b u0bVar = x;
-                if (u0bVar != null) {
-                    nm.r(u0bVar);
+                switch (c) {
+                    case 0:
+                        JSONArray optJSONArray = jSONArray.optJSONArray(1);
+                        if (optJSONArray != null && "exponential".equals(optJSONArray.optString(0))) {
+                            d2 = optJSONArray.optDouble(1, 1.0d);
+                        }
+                        double d3 = d2;
+                        lob a2 = a(jSONArray.opt(2));
+                        int length2 = (jSONArray.length() - 3) / 2;
+                        double[] dArr = new double[length2];
+                        lob[] lobVarArr = new lob[length2];
+                        while (i < length2) {
+                            int i2 = i << 1;
+                            dArr[i] = jSONArray.optDouble(i2 + 3);
+                            lobVarArr[i] = a(jSONArray.opt(i2 + 4));
+                            i++;
+                        }
+                        return new gob(a2, d3, dArr, lobVarArr);
+                    case 1:
+                        lob a3 = a(jSONArray.opt(1));
+                        lob a4 = a(jSONArray.opt(2));
+                        int length3 = (jSONArray.length() - 3) / 2;
+                        double[] dArr2 = new double[length3];
+                        lob[] lobVarArr2 = new lob[length3];
+                        while (i < length3) {
+                            int i3 = i << 1;
+                            dArr2[i] = jSONArray.optDouble(i3 + 3);
+                            lobVarArr2[i] = a(jSONArray.opt(i3 + 4));
+                            i++;
+                        }
+                        return new job(a3, a4, dArr2, lobVarArr2);
+                    case 2:
+                        return new Object();
+                    case 3:
+                        lob a5 = a(jSONArray.opt(1));
+                        int length4 = (jSONArray.length() - 3) / 2;
+                        Object[][] objArr = new Object[length4];
+                        lob[] lobVarArr3 = new lob[length4];
+                        for (int i4 = 0; i4 < length4; i4++) {
+                            int i5 = i4 << 1;
+                            Object opt = jSONArray.opt(i5 + 2);
+                            if (opt instanceof JSONArray) {
+                                JSONArray jSONArray2 = (JSONArray) opt;
+                                objArr[i4] = new Object[jSONArray2.length()];
+                                for (int i6 = 0; i6 < jSONArray2.length(); i6++) {
+                                    objArr[i4][i6] = e(jSONArray2.opt(i6));
+                                }
+                            } else {
+                                Object[] objArr2 = new Object[1];
+                                objArr2[0] = e(opt);
+                                objArr[i4] = objArr2;
+                            }
+                            lobVarArr3[i4] = a(jSONArray.opt(i5 + 3));
+                        }
+                        return new iob(a5, objArr, lobVarArr3, a(jSONArray.opt(jSONArray.length() - 1)));
+                    case 4:
+                        return new hob(e(jSONArray.opt(1)));
+                    default:
+                        lob[] lobVarArr4 = new lob[jSONArray.length() - 1];
+                        for (int i7 = 1; i7 < jSONArray.length(); i7++) {
+                            lobVarArr4[i7 - 1] = a(jSONArray.opt(i7));
+                        }
+                        return new eob(optString, lobVarArr4);
                 }
-                u0b u0bVar2 = new u0b((byte) 5);
-                x = u0bVar2;
-                nm.i3(u0bVar2, ((int) (1000.0f / nm.r)) - 1);
             }
-            ImageReceiver imageReceiver = this.j;
-            if (imageReceiver != null) {
-                View view = imageReceiver.e;
-                int[] iArr = t;
-                if (view != null) {
-                    view.getLocationInWindow(iArr);
+            return new hob(e(jSONArray));
+        }
+        if (obj instanceof JSONObject) {
+            JSONObject jSONObject = (JSONObject) obj;
+            if (jSONObject.has("stops")) {
+                JSONArray optJSONArray2 = jSONObject.optJSONArray("stops");
+                if (optJSONArray2 == null) {
+                    length = 0;
+                } else {
+                    length = optJSONArray2.length();
                 }
-                i = iArr[0];
+                double[] dArr3 = new double[length];
+                lob[] lobVarArr5 = new lob[length];
+                for (int i8 = 0; i8 < length; i8++) {
+                    JSONArray optJSONArray3 = optJSONArray2.optJSONArray(i8);
+                    dArr3[i8] = optJSONArray3.optDouble(0);
+                    lobVarArr5[i8] = a(optJSONArray3.opt(1));
+                }
+                return new gob(new Object(), jSONObject.optDouble("base", 1.0d), dArr3, lobVarArr5);
+            }
+        }
+        if (obj instanceof String) {
+            String str = (String) obj;
+            if (!str.startsWith("#") && !str.startsWith("rgb") && !str.startsWith("hsl")) {
+                d = null;
             } else {
-                i = 0;
+                d = d(str);
             }
-            Matrix matrix = this.i;
-            if (matrix != null) {
-                matrix.reset();
-                this.i.postTranslate(((-i) + u) - f, 0.0f);
-                float f7 = 1.0f / min;
-                this.i.postScale(f7, f7);
-                this.h.setLocalMatrix(this.i);
-                ImageReceiver imageReceiver2 = this.j;
-                if (imageReceiver2 != null) {
-                    imageReceiver2.invalidate();
-                }
+            if (d != null) {
+                obj = d;
             }
+            return new hob(obj);
         }
-        canvas.save();
-        canvas.translate(f, f2);
-        if (!this.r || this.s) {
-            canvas.translate(h50.c(this.d, min, width, 2.0f), h50.c(this.e, min, height, 2.0f));
-        }
-        canvas.scale(min, min);
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        for (int i3 = 0; i3 < size; i3++) {
-            Object obj = arrayList.get(i3);
-            if (obj instanceof Matrix) {
-                canvas.save();
-                canvas.concat((Matrix) obj);
-            } else if (obj == null) {
-                canvas.restore();
-            } else {
-                Paint paint = (Paint) this.q.get(i3);
-                if (paint == null) {
-                    paint = this.c;
+        return new hob(e(obj));
+    }
+
+    public static boolean b(Object obj, Object obj2) {
+        if (obj != null && obj2 != null) {
+            if ((obj instanceof Double) && (obj2 instanceof Double)) {
+                if (((Double) obj).doubleValue() != ((Double) obj2).doubleValue()) {
+                    return false;
                 }
-                if (paint == null) {
-                    paint = (Paint) this.b.get(obj);
-                }
-                Paint paint2 = paint;
-                int alpha = paint2.getAlpha();
-                paint2.setAlpha((int) (this.p * alpha));
-                if (obj instanceof Path) {
-                    canvas.drawPath((Path) obj, paint2);
-                } else if (obj instanceof Rect) {
-                    canvas.drawRect((Rect) obj, paint2);
-                } else if (obj instanceof RectF) {
-                    canvas.drawRect((RectF) obj, paint2);
-                } else if (obj instanceof fob) {
-                    fob fobVar = (fob) obj;
-                    canvas.drawLine(fobVar.a, fobVar.b, fobVar.c, fobVar.d, paint2);
-                } else if (obj instanceof eob) {
-                    eob eobVar = (eob) obj;
-                    canvas.drawCircle(eobVar.a, eobVar.b, eobVar.c, paint2);
-                } else if (obj instanceof gob) {
-                    canvas.drawOval(((gob) obj).a, paint2);
-                } else if (obj instanceof iob) {
-                    iob iobVar = (iob) obj;
-                    RectF rectF = iobVar.a;
-                    float f8 = iobVar.b;
-                    canvas.drawRoundRect(rectF, f8, f8, paint2);
-                }
-                paint2.setAlpha(alpha);
+                return true;
             }
+            return obj.equals(obj2);
+        } else if (obj != obj2) {
+            return false;
+        } else {
+            return true;
         }
-        canvas.restore();
     }
 
-    @Override
-    public final int getIntrinsicHeight() {
-        return this.d;
+    public static defpackage.fob d(java.lang.String r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lob.d(java.lang.String):fob");
     }
 
-    @Override
-    public final int getIntrinsicWidth() {
-        return this.e;
+    public static Object e(Object obj) {
+        if (obj != null && obj != JSONObject.NULL) {
+            if (obj instanceof Number) {
+                return Double.valueOf(((Number) obj).doubleValue());
+            }
+            if (obj instanceof JSONArray) {
+                JSONArray jSONArray = (JSONArray) obj;
+                ArrayList arrayList = new ArrayList(jSONArray.length());
+                for (int i = 0; i < jSONArray.length(); i++) {
+                    arrayList.add(e(jSONArray.opt(i)));
+                }
+                return arrayList;
+            }
+            return obj;
+        }
+        return null;
     }
 
-    @Override
-    public final int getOpacity() {
-        return -2;
+    public static float f(Object obj, float f) {
+        if (obj instanceof Double) {
+            return ((Double) obj).floatValue();
+        }
+        if (obj instanceof Boolean) {
+            if (((Boolean) obj).booleanValue()) {
+                return 1.0f;
+            }
+            return 0.0f;
+        }
+        return f;
     }
 
-    @Override
-    public final void setAlpha(int i) {
-        this.p = i / 255.0f;
+    public static String g(Object obj) {
+        if (obj instanceof Double) {
+            double doubleValue = ((Double) obj).doubleValue();
+            if (doubleValue == Math.rint(doubleValue) && Math.abs(doubleValue) < 1.0E15d) {
+                return Long.toString((long) doubleValue);
+            }
+            return Double.toString(doubleValue);
+        }
+        return String.valueOf(obj);
     }
 
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public static boolean h(Object obj) {
+        if (obj instanceof Boolean) {
+            return ((Boolean) obj).booleanValue();
+        }
+        if (obj instanceof Double) {
+            if (((Double) obj).doubleValue() == 0.0d) {
+                return false;
+            }
+            return true;
+        } else if (obj instanceof String) {
+            return !((String) obj).isEmpty();
+        } else {
+            if (obj == null) {
+                return false;
+            }
+            return true;
+        }
+    }
+
+    public Object c(m25 m25Var) {
+        return Double.valueOf(m25Var.a);
     }
 }

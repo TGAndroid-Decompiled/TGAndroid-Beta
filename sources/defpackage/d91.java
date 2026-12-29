@@ -1,48 +1,53 @@
 package defpackage;
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class d91 extends hl8 {
-    public kf9 a;
-    public final p91 b;
+import java.util.ArrayList;
+public abstract class d91 extends c91 {
+    public final ArrayList f;
+    public final q91 h;
 
-    public d91(p91 p91Var) {
-        this.b = p91Var;
+    public d91(q91 q91Var, int i) {
+        super(i);
+        this.h = q91Var;
+        this.f = new ArrayList();
     }
 
     @Override
-    public final ol8 M(xa7 xa7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        xqa xqaVar;
-        kf9 listView = this.b.getListView();
-        int i2 = 0;
-        while (true) {
-            if (i2 < listView.getChildCount()) {
-                View childAt = listView.getChildAt(i2);
-                if (RecyclerView.U(childAt) == i && (childAt instanceof xqa)) {
-                    xqaVar = (xqa) childAt;
-                    break;
-                }
-                i2++;
+    public final boolean D(ci9 ci9Var) {
+        return !(this instanceof l91);
+    }
+
+    @Override
+    public void F() {
+        ArrayList arrayList;
+        ArrayList arrayList2 = this.f;
+        arrayList2.clear();
+        ArrayList arrayList3 = this.e;
+        arrayList2.addAll(arrayList3);
+        arrayList3.clear();
+        x81 x81Var = this.h.h;
+        if (x81Var != null) {
+            byte b = this.d;
+            if (b == 1) {
+                arrayList = x81Var.d;
+            } else if (b == 2) {
+                arrayList = x81Var.e;
+            } else if (b == 3) {
+                arrayList = x81Var.f;
+            } else if (b == 5) {
+                arrayList = x81Var.g;
+            } else if (b == 4) {
+                arrayList = x81Var.h;
             } else {
-                xqaVar = null;
-                break;
+                arrayList = null;
+            }
+            if (arrayList != null) {
+                for (int i = 0; i < arrayList.size(); i++) {
+                    ?? laVar = new la(2, true);
+                    laVar.d = (w81) arrayList.get(i);
+                    arrayList3.add(laVar);
+                }
             }
         }
-        if (xqaVar == null) {
-            return null;
-        }
-        int[] iArr = new int[2];
-        xqaVar.getLocationInWindow(iArr);
-        ol8 ol8Var = new ol8();
-        ol8Var.b = iArr[0];
-        ol8Var.c = iArr[1];
-        ol8Var.d = this.a;
-        ImageReceiver imageReceiver = xqaVar.c;
-        ol8Var.a = imageReceiver;
-        ol8Var.e = imageReceiver.o();
-        ol8Var.k = xqaVar.getScaleX();
-        return ol8Var;
+        E(arrayList2, arrayList3);
     }
 }

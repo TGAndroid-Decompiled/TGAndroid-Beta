@@ -1,21 +1,17 @@
 package defpackage;
+public final class b0i implements s08 {
+    public static final b0i a = new Object();
 
-import android.content.Context;
-import java.util.concurrent.atomic.AtomicLong;
-public final class b0i {
-    public final hf4 a;
-    public final AtomicLong b;
+    static {
+        zkg.l(zkg.h(gog.class, new bmg(1)));
+    }
 
-    public b0i(Context context, byte b) {
-        switch (b) {
-            case 1:
-                this.b = new AtomicLong(-1L);
-                this.a = new t75(context, hf4.o, new ife("mlkit:vision"), s75.c);
-                return;
-            default:
-                this.b = new AtomicLong(-1L);
-                this.a = new t75(context, hf4.o, new ife("mlkit:natural_language"), s75.c);
-                return;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

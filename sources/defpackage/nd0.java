@@ -9,7 +9,7 @@ public final class nd0 extends View {
     public final sn b;
     public boolean c;
     public boolean d;
-    public final a95 e;
+    public final b95 e;
     public Drawable f;
     public Drawable h;
     public boolean n;
@@ -23,7 +23,7 @@ public final class nd0 extends View {
         this.x = qd0Var;
         sn snVar = new sn(400L, nm.H);
         this.b = snVar;
-        this.e = new a95();
+        this.e = new b95();
         snVar.a = this;
     }
 

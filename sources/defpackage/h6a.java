@@ -1,65 +1,71 @@
 package defpackage;
 
-import org.telegram.messenger.MediaController;
-public final class h6a implements Runnable {
-    public final byte a;
-    public final n6a b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class h6a extends EditTextBoldCursor {
+    public final rm Q1;
+    public int R1;
+    public final uo S1;
+    public final ule T1;
 
-    public h6a(n6a n6aVar, byte b) {
-        this.a = b;
-        this.b = n6aVar;
+    public h6a(Context context, ule uleVar) {
+        super(context);
+        this.T1 = uleVar;
+        this.Q1 = new rm(this);
+        uo uoVar = new uo(false, true, true);
+        this.S1 = uoVar;
+        uoVar.n(0.2f, 160L, i63.h);
+        uoVar.w(nm.M(15.33f));
+        uoVar.setCallback(this);
+        uoVar.b = 5;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        n6a n6aVar = this.b;
-        switch (b) {
-            case 0:
-                h6a h6aVar = n6aVar.e0;
-                ccf ccfVar = n6aVar.x;
-                if (ccfVar != null) {
-                    n6aVar.f0 = ((float) ccfVar.S()) / ((float) n6aVar.x.U());
-                    m6a m6aVar = n6aVar.R;
-                    if (m6aVar != null) {
-                        m6aVar.Zc = (n6aVar.x.U() - n6aVar.x.S()) / 1000;
-                        n6aVar.R.o4();
-                        d7a seekBarWaveform = n6aVar.R.getSeekBarWaveform();
-                        if (seekBarWaveform != null) {
-                            float f = n6aVar.f0;
-                            seekBarWaveform.J = true;
-                            seekBarWaveform.K = f;
-                            od2 od2Var = seekBarWaveform.n;
-                            if (od2Var != null) {
-                                od2Var.invalidate();
-                            }
-                        }
-                    }
-                    if (n6aVar.x.c0()) {
-                        nm.r(h6aVar);
-                        nm.i3(h6aVar, 16L);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 1:
-                n6aVar.c();
-                return;
-            case 2:
-                n6aVar.b();
-                return;
-            default:
-                if (n6aVar.d == null) {
-                    nm.h3(new h6a(n6aVar, (byte) 2));
-                    od2 od2Var2 = n6aVar.S;
-                    if (od2Var2 != null) {
-                        od2Var2.setVisibility(0);
-                        n6aVar.S.invalidate();
-                    }
-                }
-                MediaController.x().D0();
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        int i;
+        super.dispatchDraw(canvas);
+        if (this.R1 < 0) {
+            i = yle.j7;
+        } else {
+            i = yle.J5;
         }
+        int a = this.Q1.a(yle.u0(i, this.T1), false);
+        uo uoVar = this.S1;
+        uoVar.u(a);
+        uoVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
+        uoVar.draw(canvas);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(36.0f), 1073741824));
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        String valueOf;
+        super.onTextChanged(charSequence, i, i2, i3);
+        uo uoVar = this.S1;
+        if (uoVar != null) {
+            this.R1 = 12 - charSequence.length();
+            uoVar.a();
+            if (this.R1 > 4) {
+                valueOf = "";
+            } else {
+                valueOf = String.valueOf(this.R1);
+            }
+            uoVar.t(valueOf, true, true);
+        }
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.S1 && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
     }
 }

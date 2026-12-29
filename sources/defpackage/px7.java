@@ -1,9 +1,10 @@
 package defpackage;
 
-import android.graphics.ImageDecoder;
-public final class px7 implements ImageDecoder.OnHeaderDecodedListener {
-    @Override
-    public final void onHeaderDecoded(ImageDecoder imageDecoder, ImageDecoder.ImageInfo imageInfo, ImageDecoder.Source source) {
-        imageDecoder.setPostProcessor(new Object());
-    }
+import android.app.PendingIntent;
+import androidx.core.graphics.drawable.IconCompat;
+public final class px7 {
+    public PendingIntent a;
+    public IconCompat b;
+    public int c;
+    public int d;
 }

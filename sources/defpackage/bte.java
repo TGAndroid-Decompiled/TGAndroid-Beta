@@ -1,44 +1,33 @@
 package defpackage;
+public enum bte extends wue {
+    public bte() {
+        super("ScriptDataDoubleEscaped", 28);
+    }
 
-import android.util.Log;
-import j$.util.Objects;
-import java.util.regex.Pattern;
-public final class bte {
-    public static final Pattern d = Pattern.compile("[a-zA-Z0-9-_.~%]{1,900}");
-    public final String a;
-    public final String b;
-    public final String c;
-
-    public bte(String str, String str2) {
-        String str3;
-        if (str2 != null && str2.startsWith("/topics/")) {
-            Log.w("FirebaseMessaging", "Format /topics/topic-name is deprecated. Only 'topic-name' should be used in " + str + ".");
-            str3 = str2.substring(8);
-        } else {
-            str3 = str2;
-        }
-        if (str3 != null && d.matcher(str3).matches()) {
-            this.a = str3;
-            this.b = str;
-            this.c = rh4.r(str, "!", str2);
+    @Override
+    public final void c(gse gseVar, yl1 yl1Var) {
+        char i = yl1Var.i();
+        if (i != 0) {
+            if (i != '-') {
+                if (i != '<') {
+                    if (i != 65535) {
+                        gseVar.h(yl1Var.g('-', '<', 0));
+                        return;
+                    }
+                    gseVar.l(this);
+                    gseVar.c = wue.a;
+                    return;
+                }
+                gseVar.f(i);
+                gseVar.a(wue.Y);
+                return;
+            }
+            gseVar.f(i);
+            gseVar.a(wue.W);
             return;
         }
-        ji6.l(ss6.o("Invalid topic name: ", str3, " does not match the allowed format [a-zA-Z0-9-_.~%]{1,900}."));
-        throw null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof bte) {
-            bte bteVar = (bte) obj;
-            if (this.a.equals(bteVar.a) && this.b.equals(bteVar.b)) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.b, this.a);
+        gseVar.m(this);
+        yl1Var.a();
+        gseVar.f((char) 65533);
     }
 }

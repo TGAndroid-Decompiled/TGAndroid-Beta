@@ -1,64 +1,94 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-public final class t5g extends p75 {
-    public final ife F;
+import java.util.Iterator;
+import java.util.Set;
+public final class t5g extends o5g implements Set, j$.util.Set {
+    public static final Object[] w;
+    public static final t5g x;
+    public transient s5g n;
+    public final transient Object[] r;
+    public final transient Object[] s;
 
-    public t5g(Context context, Looper looper, ai4 ai4Var, ife ifeVar, w75 w75Var, x75 x75Var) {
-        super(270, ai4Var, w75Var, x75Var, context, looper);
-        this.F = ifeVar;
+    static {
+        Object[] objArr = new Object[0];
+        w = objArr;
+        x = new t5g(objArr, objArr);
+    }
+
+    public t5g(Object[] objArr, Object[] objArr2) {
+        super((byte) 0);
+        this.r = objArr;
+        this.s = objArr2;
     }
 
     @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public final int c(Object[] objArr) {
+        System.arraycopy(this.r, 0, objArr, 0, 0);
+        return 0;
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        if (obj != null) {
+            int length = this.s.length;
+            return false;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.service.IClientTelemetryService");
-        if (queryLocalInterface instanceof k5g) {
-            return (k5g) queryLocalInterface;
+        return false;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        return new o1g(iBinder, "com.google.android.gms.common.internal.service.IClientTelemetryService", (byte) 1);
-    }
-
-    @Override
-    public final sc4[] f() {
-        return kgg.c;
-    }
-
-    @Override
-    public final Bundle h() {
-        ife ifeVar = this.F;
-        ifeVar.getClass();
-        Bundle bundle = new Bundle();
-        String str = ifeVar.a;
-        if (str != null) {
-            bundle.putString("api", str);
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (set.size() == 0) {
+                    if (containsAll(set)) {
+                        return true;
+                    }
+                    return false;
+                }
+            } catch (ClassCastException | NullPointerException unused) {
+            }
         }
-        return bundle;
+        return false;
     }
 
     @Override
-    public final int i() {
-        return 203400000;
+    public final int g() {
+        return 0;
     }
 
     @Override
-    public final String l() {
-        return "com.google.android.gms.common.internal.service.IClientTelemetryService";
+    public final int h() {
+        return 0;
     }
 
     @Override
-    public final String n() {
-        return "com.google.android.gms.common.telemetry.service.START";
+    public final int hashCode() {
+        return 0;
     }
 
     @Override
-    public final boolean p() {
-        return true;
+    public final Iterator iterator() {
+        s5g s5gVar = this.n;
+        if (s5gVar == null) {
+            p5g p5gVar = r5g.n;
+            s5gVar = s5g.s;
+            this.n = s5gVar;
+        }
+        return s5gVar.listIterator(0);
+    }
+
+    @Override
+    public final Object[] k() {
+        return this.r;
+    }
+
+    @Override
+    public final int size() {
+        return 0;
     }
 }

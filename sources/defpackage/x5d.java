@@ -1,21 +1,14 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class x5d extends s5d {
+public final class x5d extends v5d {
     @Override
     public final String getName() {
-        return "auth.sentCodeTypeFlashCall";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.pattern = inputSerializedData.readString(z);
+        return "account.chatThemesNotModified";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1425815847);
-        outputSerializedData.writeString(this.pattern);
+        outputSerializedData.writeInt32(-535699004);
     }
 }

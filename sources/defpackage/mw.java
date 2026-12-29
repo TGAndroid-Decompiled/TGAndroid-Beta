@@ -17,26 +17,26 @@ public final class mw implements View.OnScrollChangeListener {
         Object obj = this.b;
         switch (b) {
             case 0:
-                che cheVar = ((l) ((kp5) obj)).T0;
-                if (cheVar != null && cheVar.w()) {
-                    cheVar.v();
+                yje yjeVar = ((l) ((mp5) obj)).T0;
+                if (yjeVar != null && yjeVar.w()) {
+                    yjeVar.v();
                     return;
                 }
                 return;
             default:
-                xd4 xd4Var = (xd4) obj;
-                float f = xd4Var.h0;
+                yd4 yd4Var = (yd4) obj;
+                float f = yd4Var.h0;
                 if (f <= 0.0f || f >= 1.0f) {
                     if (f >= 1.0f) {
-                        for (int i5 = 0; i5 < xd4Var.e0; i5++) {
-                            if (xd4Var.p(i5)) {
+                        for (int i5 = 0; i5 < yd4Var.e0; i5++) {
+                            if (yd4Var.p(i5)) {
                             }
                         }
                         return;
                     }
                     return;
                 }
-                xd4Var.requestLayout();
+                yd4Var.requestLayout();
                 return;
         }
     }

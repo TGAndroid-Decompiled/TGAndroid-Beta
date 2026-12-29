@@ -1,17 +1,11 @@
 package defpackage;
-public final class ekg implements mz7 {
-    public static final ekg a = new Object();
+public abstract class ekg {
+    public static final tc4 a;
+    public static final tc4[] b;
 
     static {
-        fhg.l(emb.q(rag.class, emb.s(emb.q(rag.class, emb.s(emb.q(rag.class, new k9g(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        tc4 tc4Var = new tc4("moduleinstall", 7L);
+        a = tc4Var;
+        b = new tc4[]{tc4Var};
     }
 }

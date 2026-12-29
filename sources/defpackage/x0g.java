@@ -1,96 +1,74 @@
 package defpackage;
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.ServiceConnection;
-import android.os.IBinder;
-import android.util.Log;
-import com.google.android.gms.tasks.Task;
-import java.util.ArrayDeque;
-import java.util.concurrent.ScheduledThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-public final class x0g implements ServiceConnection {
-    public final Context a;
-    public final Intent b;
-    public final ScheduledThreadPoolExecutor c;
-    public final ArrayDeque d;
-    public v0g e;
-    public boolean f;
+import java.util.regex.Pattern;
+public final class x0g {
+    public static final Pattern c = Pattern.compile("\\[voice=\"([^\"]*)\"\\]");
+    public static final Pattern d = Pattern.compile("^((?:[0-9]*\\.)?[0-9]+)(px|em|%)$");
+    public final r88 a = new r88();
+    public final StringBuilder b = new StringBuilder();
 
-    public x0g(Context context) {
-        ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = new ScheduledThreadPoolExecutor(1, new zy7("Firebase-FirebaseInstanceIdServiceConnection"));
-        scheduledThreadPoolExecutor.setKeepAliveTime(40L, TimeUnit.SECONDS);
-        scheduledThreadPoolExecutor.allowCoreThreadTimeOut(true);
-        this.d = new ArrayDeque();
-        this.f = false;
-        Context applicationContext = context.getApplicationContext();
-        this.a = applicationContext;
-        this.b = new Intent("com.google.firebase.MESSAGING_EVENT").setPackage(applicationContext.getPackageName());
-        this.c = scheduledThreadPoolExecutor;
-    }
-
-    public final synchronized void a() {
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "flush queue called");
-        }
-        while (!this.d.isEmpty()) {
-            if (Log.isLoggable("FirebaseMessaging", 3)) {
-                Log.d("FirebaseMessaging", "found intent to be delivered");
-            }
-            v0g v0gVar = this.e;
-            if (v0gVar != null && v0gVar.isBinderAlive()) {
-                if (Log.isLoggable("FirebaseMessaging", 3)) {
-                    Log.d("FirebaseMessaging", "binder is alive, sending the intent.");
-                }
-                this.e.a((w0g) this.d.poll());
+    public static String a(r88 r88Var, StringBuilder sb) {
+        boolean z = false;
+        sb.setLength(0);
+        int i = r88Var.b;
+        int i2 = r88Var.c;
+        while (i < i2 && !z) {
+            char c2 = (char) r88Var.a[i];
+            if ((c2 < 'A' || c2 > 'Z') && ((c2 < 'a' || c2 > 'z') && ((c2 < '0' || c2 > '9') && c2 != '#' && c2 != '-' && c2 != '.' && c2 != '_'))) {
+                z = true;
             } else {
-                c();
-                return;
+                i++;
+                sb.append(c2);
             }
         }
+        r88Var.O(i - r88Var.b);
+        return sb.toString();
     }
 
-    public final synchronized Task b(Intent intent) {
-        w0g w0gVar;
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "new intent queued in the bind-strategy delivery");
+    public static String b(r88 r88Var, StringBuilder sb) {
+        c(r88Var);
+        if (r88Var.a() == 0) {
+            return null;
         }
-        w0gVar = new w0g(intent);
-        ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = this.c;
-        w0gVar.b.getTask().addOnCompleteListener(scheduledThreadPoolExecutor, new fqf(scheduledThreadPoolExecutor.schedule(new uvf(w0gVar, (byte) 5), 20L, TimeUnit.SECONDS), (byte) 9));
-        this.d.add(w0gVar);
-        a();
-        return w0gVar.b.getTask();
-    }
-
-    public final void c() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.x0g.c():void");
-    }
-
-    @Override
-    public final synchronized void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "onServiceConnected: " + componentName);
+        String a = a(r88Var, sb);
+        if (!a.isEmpty()) {
+            return a;
         }
-        this.f = false;
-        if (!(iBinder instanceof v0g)) {
-            Log.e("FirebaseMessaging", "Invalid service connection: " + iBinder);
-            ArrayDeque arrayDeque = this.d;
-            while (!arrayDeque.isEmpty()) {
-                ((w0g) arrayDeque.poll()).b.trySetResult(null);
+        return String.valueOf((char) r88Var.A());
+    }
+
+    public static void c(r88 r88Var) {
+        while (true) {
+            for (boolean z = true; r88Var.a() > 0 && z; z = false) {
+                int i = r88Var.b;
+                byte[] bArr = r88Var.a;
+                byte b = bArr[i];
+                char c2 = (char) b;
+                if (c2 != '\t' && c2 != '\n' && c2 != '\f' && c2 != '\r' && c2 != ' ') {
+                    int i2 = r88Var.c;
+                    int i3 = i + 2;
+                    if (i3 <= i2) {
+                        int i4 = i + 1;
+                        if (b == 47 && bArr[i4] == 42) {
+                            while (true) {
+                                int i5 = i3 + 1;
+                                if (i5 >= i2) {
+                                    break;
+                                } else if (((char) bArr[i3]) == '*' && ((char) bArr[i5]) == '/') {
+                                    i3 += 2;
+                                    i2 = i3;
+                                } else {
+                                    i3 = i5;
+                                }
+                            }
+                            r88Var.O(i2 - r88Var.b);
+                        }
+                    }
+                } else {
+                    r88Var.O(1);
+                }
             }
             return;
         }
-        this.e = (v0g) iBinder;
-        a();
-    }
-
-    @Override
-    public final void onServiceDisconnected(ComponentName componentName) {
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "onServiceDisconnected: " + componentName);
-        }
-        a();
     }
 }

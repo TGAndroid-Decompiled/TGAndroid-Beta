@@ -1,53 +1,53 @@
 package defpackage;
 
-import android.view.View;
-import java.io.Serializable;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class jl5 implements b8f, c8f {
-    public final kl5 a;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class jl5 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final boolean b;
+    public final kl5 c;
 
-    public jl5(kl5 kl5Var) {
-        this.a = kl5Var;
+    public jl5(kl5 kl5Var, boolean z, byte b) {
+        this.a = b;
+        this.c = kl5Var;
+        this.b = z;
     }
 
     @Override
-    public final Boolean f(d3f d3fVar, View view, Integer num, Float f, Float f2) {
-        int i = d3fVar.d;
-        boolean z = false;
-        if (i != 0) {
-            kl5 kl5Var = this.a;
-            String str = (String) kl5Var.c.get(i - 1);
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, kl5Var.b, kl5Var.getContext());
-            String M0 = ki6.M0(2131751977, null);
-            ze zeVar = alertDialog$Builder.a;
-            zeVar.V = M0;
-            zeVar.X = ki6.a0(null, null, 2131751975, str);
-            alertDialog$Builder.j(ki6.M0(2131751978, null), new ix3(kl5Var, str, (byte) 11));
-            alertDialog$Builder.g(ki6.M0(2131752532, null), null);
-            zeVar.show();
-            z = true;
-        }
-        return Boolean.valueOf(z);
-    }
-
-    @Override
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        View view = (View) obj2;
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        int i = ((d3f) obj).d;
-        kl5 kl5Var = this.a;
-        if (i == 0) {
-            rl5 a = rl5.a(kl5Var.a);
-            a.f.clear();
-            a.d();
-            kl5Var.f.O(true);
-            return;
-        }
-        d8f d8fVar = kl5Var.h;
-        if (d8fVar != null) {
-            d8fVar.a((String) kl5Var.c.get(i - 1));
+    public final void onAnimationEnd(Animator animator) {
+        wh1 wh1Var;
+        ov ovVar;
+        byte b = this.a;
+        float f = 0.0f;
+        boolean z = this.b;
+        kl5 kl5Var = this.c;
+        switch (b) {
+            case 0:
+                if (z) {
+                    f = 1.0f;
+                }
+                kl5Var.x = f;
+                kl5Var.e.setTranslationY(f * nm.M(48.0f));
+                kl5Var.e.setPadding(0, 0, 0, (int) (kl5Var.x * nm.M(48.0f)));
+                return;
+            default:
+                if (z) {
+                    f = 1.0f;
+                }
+                kl5Var.I = f;
+                kl5Var.n.setScaleX(nm.V1(0.95f, 1.0f, f));
+                kl5Var.n.setScaleY(nm.V1(0.95f, 1.0f, kl5Var.I));
+                ps1 ps1Var = kl5Var.f;
+                if (ps1Var != null && (wh1Var = ps1Var.a) != null && (ovVar = wh1Var.e4) != null) {
+                    ovVar.setScaleX(nm.V1(1.0f, 0.95f, kl5Var.I));
+                    kl5Var.f.a.e4.setScaleY(nm.V1(1.0f, 0.95f, kl5Var.I));
+                }
+                kl5Var.h.setAlpha(kl5Var.I);
+                if (!z) {
+                    kl5Var.h.setVisibility(8);
+                    return;
+                }
+                return;
         }
     }
 }

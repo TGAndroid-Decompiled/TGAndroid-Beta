@@ -1,3 +1,3 @@
 package org.telegram.messenger;
-public class GoogleVoiceClientActivity extends k3a {
+public class GoogleVoiceClientActivity extends f5a {
 }

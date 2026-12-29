@@ -5,32 +5,48 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_chatlists;
 public final class cvd extends TLMethod {
-    public String referer;
+    public m5c chatlist;
+    public int flags;
+    public ArrayList<g8c> peers = new ArrayList<>();
+    public boolean revoked;
+    public String slug;
+    public String title;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (235081943 != i) {
-            tLObject = null;
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.urls = new ArrayList<>();
-            tLObject2.chats = new ArrayList<>();
-            tLObject2.users = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (m9d) TLObject.TLdeserialize("help.recentMeUrls", tLObject, inputSerializedData, i, z);
+        return TL_chatlists.TL_exportedChatlistInvite.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "help.getRecentMeUrls";
+        return "chatlists.editExportedInvite";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1036054804);
-        outputSerializedData.writeString(this.referer);
+        boolean z;
+        outputSerializedData.writeInt32(1698543165);
+        int i = this.flags;
+        if (this.title != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 2, z);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 1, this.revoked);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        this.chatlist.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.slug);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.title);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            Vector.serialize(outputSerializedData, this.peers);
+        }
     }
 }

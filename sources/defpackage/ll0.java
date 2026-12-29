@@ -27,7 +27,7 @@ public final class ll0 extends TLObject {
             } else {
                 tLObject = new TLObject();
             }
-            arrayList.add((sxb) TLObject.TLdeserialize("contactBirthday", tLObject, inputSerializedData, readInt323, z));
+            arrayList.add((a0c) TLObject.TLdeserialize("contactBirthday", tLObject, inputSerializedData, readInt323, z));
         }
     }
 
@@ -38,7 +38,7 @@ public final class ll0 extends TLObject {
         int size = this.a.size();
         outputSerializedData.writeInt32(size);
         for (int i = 0; i < size; i++) {
-            ((sxb) this.a.get(i)).serializeToStream(outputSerializedData);
+            ((a0c) this.a.get(i)).serializeToStream(outputSerializedData);
         }
     }
 }

@@ -1,25 +1,42 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class r9b extends lf2 {
-    public final boolean[] g1;
-    public final z9b h1;
-    public final t9b i1;
+import android.content.Context;
+public final class r9b extends z9b {
+    public final boolean q0;
+    public final int r0;
+    public final cab s0;
 
-    public r9b(t9b t9bVar, long j, long j2, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str, boolean z, boolean[] zArr, z9b z9bVar) {
-        super(j, j2, tL_chatAdminRights, null, tL_chatBannedRights, str, 0, true, z, null);
-        this.i1 = t9bVar;
-        this.g1 = zArr;
-        this.h1 = z9bVar;
+    public r9b(cab cabVar, Context context, ule uleVar, boolean z, int i) {
+        super(context, uleVar);
+        this.s0 = cabVar;
+        this.q0 = z;
+        this.r0 = i;
     }
 
     @Override
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        if (!z && z2 && this.g1[0]) {
-            z9b z9bVar = this.h1;
-            if (u41.a(z9bVar)) {
-                u41.C(this.i1.a.first_name, z9bVar).j();
-            }
+    public final void e(int i) {
+        long j = i;
+        cab cabVar = this.s0;
+        cabVar.E0(j);
+        w61 w61Var = cabVar.v1;
+        if (w61Var != null) {
+            w61Var.i(l9b.h1(false, fj6.a0(null, null, 2131744467, fj6.E(j, ',')), cabVar.L1), true, true);
+        }
+        if (this.q0) {
+            mg6 mg6Var = cabVar.z1;
+            mg6Var.g = j;
+            cabVar.A1.set(mg6Var);
+            int i2 = this.r0;
+            f(tm5.b(i2, i, 3), tm5.b(i2, i, 4), true);
+        }
+    }
+
+    @Override
+    public final void setValue(int i) {
+        super.setValue(i);
+        if (this.q0) {
+            int i2 = this.r0;
+            f(tm5.b(i2, i, 3), tm5.b(i2, i, 4), true);
         }
     }
 }

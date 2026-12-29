@@ -1,29 +1,39 @@
 package defpackage;
+public final class czf implements ubf {
+    public final byte a;
+    public final dzf b;
 
-import android.content.Context;
-public final class czf implements ps2, jw3 {
-    public czf(Context context) {
+    public czf(dzf dzfVar, byte b) {
+        this.a = b;
+        this.b = dzfVar;
     }
 
     @Override
-    public final qe0 a(Context context, String str, iw3 iw3Var) {
-        qe0 qe0Var = new qe0();
-        int a = iw3Var.a(context, str, true);
-        qe0Var.b = a;
-        if (a != 0) {
-            qe0Var.c = 1;
-            return qe0Var;
+    public final void a(Object obj) {
+        byte b = this.a;
+        dzf dzfVar = this.b;
+        fzf fzfVar = (fzf) obj;
+        switch (b) {
+            case 0:
+                dzfVar.l = null;
+                dzfVar.i = true;
+                e5d e5dVar = dzfVar.j;
+                if (e5dVar != null) {
+                    fzf.o(e5dVar);
+                }
+                dzfVar.j = fzfVar.c;
+                dzfVar.c();
+                return;
+            default:
+                dzfVar.l = null;
+                dzfVar.i = true;
+                e5d e5dVar2 = dzfVar.j;
+                if (e5dVar2 != null) {
+                    fzf.o(e5dVar2);
+                }
+                dzfVar.j = fzfVar.c;
+                dzfVar.c();
+                return;
         }
-        int b = iw3Var.b(context, str);
-        qe0Var.a = b;
-        if (b != 0) {
-            qe0Var.c = -1;
-        }
-        return qe0Var;
-    }
-
-    @Override
-    public final Object r0(un2 un2Var) {
-        return new w84(un2Var.e(an7.class));
     }
 }

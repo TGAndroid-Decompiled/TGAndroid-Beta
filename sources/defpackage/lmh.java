@@ -1,17 +1,20 @@
 package defpackage;
-public final class lmh implements mz7 {
-    public static final lmh a = new Object();
 
-    static {
-        fhg.l(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, new ilg(1)), 2)));
+import android.os.Build;
+import android.widget.EdgeEffect;
+public abstract class lmh {
+    public static float a(EdgeEffect edgeEffect) {
+        if (Build.VERSION.SDK_INT >= 31) {
+            return vw3.b(edgeEffect);
+        }
+        return 0.0f;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
+    public static float b(EdgeEffect edgeEffect, float f, float f2) {
+        if (Build.VERSION.SDK_INT >= 31) {
+            return vw3.c(edgeEffect, f, f2);
         }
-        throw new ClassCastException();
+        uw3.a(edgeEffect, f, f2);
+        return f;
     }
 }

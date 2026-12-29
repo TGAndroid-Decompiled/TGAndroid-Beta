@@ -1,54 +1,50 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 public final class q5e extends TLMethod {
-    private int flags;
-    public l4c invoice;
-    public vxb theme_params;
+    public int button_id;
+    public int flags;
+    public int msg_id;
+    public g8c peer;
+    public ArrayList<g8c> requested_peers = new ArrayList<>();
+    public String webapp_req_id;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        yed yedVar;
-        if (i != -1610250415) {
-            if (i != -1272590367) {
-                if (i != 2079764828) {
-                    yedVar = null;
-                } else {
-                    yedVar = new yed();
-                }
-            } else {
-                yedVar = new yed();
-            }
-        } else {
-            yedVar = new yed();
-        }
-        return (yed) TLObject.TLdeserialize("payments.PaymentForm", yedVar, inputSerializedData, i, z);
+        return y1d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "payments.getPaymentForm";
+        return "messages.sendBotRequestedPeer";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
         boolean z;
-        outputSerializedData.writeInt32(924093883);
+        outputSerializedData.writeInt32(1818030759);
         int i = this.flags;
-        if (this.theme_params != null) {
+        if (this.webapp_req_id != null) {
             z = true;
         } else {
             z = false;
         }
-        int flag = TLObject.setFlag(i, 1, z);
+        int flag = TLObject.setFlag(i, 2, z);
         this.flags = flag;
         outputSerializedData.writeInt32(flag);
-        this.invoice.serializeToStream(outputSerializedData);
+        this.peer.serializeToStream(outputSerializedData);
         if (TLObject.hasFlag(this.flags, 1)) {
-            this.theme_params.serializeToStream(outputSerializedData);
+            outputSerializedData.writeInt32(this.msg_id);
         }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.webapp_req_id);
+        }
+        outputSerializedData.writeInt32(this.button_id);
+        Vector.serialize(outputSerializedData, this.requested_peers);
     }
 }

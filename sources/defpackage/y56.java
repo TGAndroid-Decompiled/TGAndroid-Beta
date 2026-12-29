@@ -1,12 +1,20 @@
 package defpackage;
 
-import android.graphics.PointF;
-public final class y56 {
-    public final PointF a;
-    public final int b;
+import java.io.Serializable;
+public abstract class y56 implements vx4, Serializable {
+    public final byte a;
 
-    public y56(PointF pointF, int i) {
-        this.a = pointF;
-        this.b = i;
+    public y56(int i) {
+        this.a = i;
+    }
+
+    @Override
+    public final int getArity() {
+        return this.a;
+    }
+
+    public final String toString() {
+        pi9.a.getClass();
+        return qi9.a(this);
     }
 }

@@ -1,11 +1,15 @@
 package defpackage;
-public enum gpe extends vre {
-    public gpe() {
-        super("TagName", 9);
-    }
 
-    @Override
-    public final void c(defpackage.fpe r13, defpackage.xl1 r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gpe.c(fpe, xl1):void");
+import android.os.Handler;
+import android.os.Looper;
+public abstract class gpe {
+    public static final Handler a = new Handler(Looper.getMainLooper());
+
+    public static void a(Runnable runnable) {
+        if (Looper.getMainLooper() == Looper.myLooper()) {
+            runnable.run();
+        } else {
+            a.post(runnable);
+        }
     }
 }

@@ -1,26 +1,22 @@
 package defpackage;
-public final class zei extends vdi implements Runnable {
-    public final Runnable n;
 
-    public zei(Runnable runnable) {
-        runnable.getClass();
-        this.n = runnable;
-    }
-
-    @Override
-    public final String a() {
-        return ss6.o("task=[", this.n.toString(), "]");
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.widget.RemoteViews;
+public final class zei extends c4 {
+    public static final Parcelable.Creator<zei> CREATOR = new w5i((byte) 17);
+    public String[] a;
+    public int[] b;
+    public RemoteViews c;
+    public byte[] d;
 
     @Override
-    public final void run() {
-        try {
-            this.n.run();
-        } catch (Error | RuntimeException e) {
-            if (vdi.f.f(this, null, new odi(e))) {
-                vdi.g(this);
-            }
-            throw e;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = n0i.r(parcel, 20293);
+        n0i.m(parcel, 1, this.a);
+        n0i.g(parcel, 2, this.b);
+        n0i.k(parcel, 3, this.c, i);
+        n0i.c(parcel, 4, this.d);
+        n0i.s(parcel, r);
     }
 }

@@ -1,7 +1,46 @@
 package defpackage;
 
-import android.graphics.RectF;
-import android.view.View;
-public interface uff {
-    void a(View view, RectF rectF);
+import android.net.Uri;
+import java.util.Map;
+import org.telegram.messenger.secretmedia.ExtendedDefaultDataSource;
+public final class uff implements i93 {
+    public final ExtendedDefaultDataSource a;
+    public final long b;
+
+    public uff(ExtendedDefaultDataSource extendedDefaultDataSource, long j) {
+        this.a = extendedDefaultDataSource;
+        this.b = j;
+    }
+
+    @Override
+    public final void addTransferListener(b1f b1fVar) {
+        this.a.addTransferListener(b1fVar);
+    }
+
+    @Override
+    public final void close() {
+        this.a.close();
+    }
+
+    @Override
+    public final Map getResponseHeaders() {
+        return this.a.getResponseHeaders();
+    }
+
+    @Override
+    public final Uri getUri() {
+        return this.a.getUri();
+    }
+
+    @Override
+    public final long open(o93 o93Var) {
+        n93 a = o93Var.a();
+        a.e = o93Var.e + this.b;
+        return this.a.open(a.a());
+    }
+
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        return this.a.read(bArr, i, i2);
+    }
 }

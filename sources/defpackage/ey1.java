@@ -1,108 +1,55 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.os.SystemClock;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import android.widget.ImageView;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class ey1 implements Runnable {
-    public final byte a;
+public final class ey1 extends ImageView {
+    public float a;
     public final ChatActivityEnterView b;
 
-    public ey1(ChatActivityEnterView chatActivityEnterView, byte b) {
-        this.a = b;
+    public ey1(ChatActivityEnterView chatActivityEnterView, Context context) {
+        super(context);
         this.b = chatActivityEnterView;
     }
 
     @Override
-    public final void run() {
-        long j;
-        long j2;
-        long j3;
-        byte b = this.a;
+    public final float getTranslationX() {
+        return this.a;
+    }
+
+    @Override
+    public final void setTranslationX(float f) {
+        float f2;
+        float alpha;
+        this.a = f;
+        float f3 = -44.0f;
+        float M = nm.M(-44.0f) + this.a;
         ChatActivityEnterView chatActivityEnterView = this.b;
-        switch (b) {
-            case 0:
-                ey1 ey1Var = chatActivityEnterView.j4;
-                if ((!chatActivityEnterView.N0() || !chatActivityEnterView.B()) && !e.hasSheets(chatActivityEnterView.H3) && !chatActivityEnterView.Q2 && chatActivityEnterView.I0 != null && chatActivityEnterView.c4 && !chatActivityEnterView.r3 && !nm.D && !nm.E) {
-                    yz1 yz1Var = chatActivityEnterView.R3;
-                    if (yz1Var != null) {
-                        yz1Var.A0();
-                    }
-                    chatActivityEnterView.I0.requestFocus();
-                    nm.J3(chatActivityEnterView.I0);
-                    nm.r(ey1Var);
-                    nm.i3(ey1Var, 100L);
-                    return;
-                }
-                return;
-            case 1:
-                er3 er3Var = chatActivityEnterView.B6;
-                if (er3Var != null && er3Var.d) {
-                    long j4 = er3Var.e;
-                    if (j4 == 0) {
-                        j3 = 0;
-                    } else {
-                        long j5 = j4 + er3Var.a;
-                        if (er3Var.C) {
-                            j2 = 180;
-                        } else {
-                            j2 = 0;
-                        }
-                        j3 = j5 + j2;
-                    }
-                    j = j3 - SystemClock.uptimeMillis();
-                } else {
-                    j = 0;
-                }
-                if (j > 0) {
-                    nm.i3(this, j + 16);
-                    return;
-                }
-                chatActivityEnterView.F6 = null;
-                chatActivityEnterView.D6 = false;
-                chatActivityEnterView.E6 = true;
-                chatActivityEnterView.G6 = SystemClock.uptimeMillis();
-                er3 er3Var2 = chatActivityEnterView.B6;
-                if (er3Var2 != null) {
-                    er3Var2.c();
-                }
-                try {
-                    chatActivityEnterView.K1();
-                    return;
-                } finally {
-                    chatActivityEnterView.E6 = false;
-                    nm.i3(new hx1(chatActivityEnterView, (byte) 28), 450L);
-                }
-            case 2:
-                cy1 cy1Var = chatActivityEnterView.N0;
-                if (!chatActivityEnterView.Q2 && !chatActivityEnterView.x3 && chatActivityEnterView.I0 != null && cy1Var != null) {
-                    mq3 mq3Var = chatActivityEnterView.m1;
-                    if (mq3Var == null || !mq3Var.q()) {
-                        if (chatActivityEnterView.I0.length() != 0) {
-                            if (cy1Var.getVisibility() == 0 && cy1Var.getAlpha() >= 0.99f && chatActivityEnterView.s2.getVisibility() == 0 && chatActivityEnterView.j3 == null) {
-                                chatActivityEnterView.q1(cy1Var);
-                                return;
-                            }
-                        } else {
-                            return;
-                        }
-                    }
-                    int i = chatActivityEnterView.Y6 + 1;
-                    chatActivityEnterView.Y6 = i;
-                    if (i < 40) {
-                        nm.i3(this, 50L);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                AnimatorSet animatorSet = chatActivityEnterView.Z0;
-                if (animatorSet != null && !animatorSet.isRunning()) {
-                    chatActivityEnterView.Z0.start();
-                    return;
-                }
-                return;
+        float f4 = M + chatActivityEnterView.H + chatActivityEnterView.y;
+        wx1 wx1Var = chatActivityEnterView.C2;
+        float f5 = 0.0f;
+        if (wx1Var != null && wx1Var.getVisibility() == 0) {
+            f2 = -44.0f;
+        } else {
+            f2 = 0.0f;
         }
+        float M2 = nm.M(f2);
+        wx1 wx1Var2 = chatActivityEnterView.C2;
+        if (wx1Var2 == null) {
+            alpha = 0.0f;
+        } else {
+            alpha = wx1Var2.getAlpha();
+        }
+        float f6 = (M2 * alpha) + f4;
+        wx1 wx1Var3 = chatActivityEnterView.p2;
+        if (wx1Var3 == null || wx1Var3.getVisibility() != 0) {
+            f3 = 0.0f;
+        }
+        float M3 = nm.M(f3);
+        wx1 wx1Var4 = chatActivityEnterView.p2;
+        if (wx1Var4 != null) {
+            f5 = wx1Var4.getAlpha();
+        }
+        super.setTranslationX((M3 * f5) + f6);
     }
 }

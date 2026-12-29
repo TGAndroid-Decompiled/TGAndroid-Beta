@@ -1,69 +1,35 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-public final class it1 extends vc9 {
-    public final int[] q1;
-    public ValueAnimator r1;
-    public boolean s1;
-    public final yv1 t1;
+import android.animation.LayoutTransition;
+import android.view.View;
+import android.view.ViewGroup;
+public final class it1 implements LayoutTransition.TransitionListener {
+    public ec a;
+    public int b;
+    public final r6 c;
+    public final yv1 d;
 
-    public it1(yv1 yv1Var, yv1 yv1Var2, Activity activity, int i, wie wieVar) {
-        super(3, i, wieVar, activity, yv1Var2);
-        this.t1 = yv1Var;
-        this.q1 = new int[2];
-        this.s1 = true;
+    public it1(yv1 yv1Var, r6 r6Var) {
+        this.d = yv1Var;
+        this.c = r6Var;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        a aVar;
-        int i5;
-        super.onLayout(z, i, i2, i3, i4);
-        aVar = ((e) this.t1).actionBar;
-        r7 i6 = aVar.v(null).i(28);
-        if (i6 != null) {
-            int[] iArr = this.q1;
-            getLocationInWindow(iArr);
-            float x = getX();
-            float width = getWidth() + x;
-            i6.getLocationInWindow(iArr);
-            float width2 = (i6.getWidth() / 2.0f) + iArr[0];
-            int M = nm.M(20.0f);
-            boolean z2 = ki6.a0;
-            if (z2) {
-                i5 = -1;
-            } else {
-                i5 = 1;
-            }
-            float f = width2 + (M * i5);
-            boolean z3 = this.s1;
-            if (z2) {
-                q(!z3, f - x);
-            } else {
-                q(!z3, f - width);
-            }
-            this.s1 = false;
+    public final void endTransition(LayoutTransition layoutTransition, ViewGroup viewGroup, View view, int i) {
+        int i2 = this.b - 1;
+        this.b = i2;
+        if (i2 == 0 && this.a != null) {
+            this.c.getViewTreeObserver().removeOnPreDrawListener(this.a);
+            this.a = null;
         }
     }
 
-    public final void q(boolean z, float f) {
-        ValueAnimator valueAnimator = this.r1;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.r1 = null;
+    @Override
+    public final void startTransition(LayoutTransition layoutTransition, ViewGroup viewGroup, View view, int i) {
+        if (this.b == 0 && this.a == null) {
+            this.a = new ec(this, (byte) 3);
+            this.c.getViewTreeObserver().addOnPreDrawListener(this.a);
         }
-        if (!z) {
-            setBubbleOffset(f);
-            return;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.Y0, f);
-        this.r1 = ofFloat;
-        ofFloat.addUpdateListener(new ht1(this, (byte) 0));
-        this.r1.setInterpolator(h63.h);
-        this.r1.setDuration(420L);
-        this.r1.start();
+        this.b++;
     }
 }

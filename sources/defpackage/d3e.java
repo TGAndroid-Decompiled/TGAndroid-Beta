@@ -5,25 +5,27 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class d3e extends TLMethod {
-    public p5c peer;
-    public long random_id;
-    public t6c reply_to;
+    public int flags;
+    public int msg_id;
+    public g8c peer;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
+        return qgd.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.sendScreenshotNotification";
+        return "messages.getSponsoredMessages";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1589618665);
+        outputSerializedData.writeInt32(1030547536);
+        outputSerializedData.writeInt32(this.flags);
         this.peer.serializeToStream(outputSerializedData);
-        this.reply_to.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt64(this.random_id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.msg_id);
+        }
     }
 }

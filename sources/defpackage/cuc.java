@@ -2,28 +2,33 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class cuc extends zsc {
-    public tnc action;
-    public long chat_id;
-    public cic from_id;
+import org.telegram.tgnet.TLObject;
+public final class cuc extends TLObject {
+    public static final int a = 0;
+    public int banned;
+    public int deleted;
+    public int kicked;
+    public long user_id;
 
     @Override
     public final String getName() {
-        return "updateChatUserTyping";
+        return "statsGroupTopAdmin";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.chat_id = inputSerializedData.readInt64(z);
-        this.from_id = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.action = tnc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.user_id = inputSerializedData.readInt64(z);
+        this.deleted = inputSerializedData.readInt32(z);
+        this.kicked = inputSerializedData.readInt32(z);
+        this.banned = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2092401936);
-        outputSerializedData.writeInt64(this.chat_id);
-        this.from_id.serializeToStream(outputSerializedData);
-        this.action.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-682079097);
+        outputSerializedData.writeInt64(this.user_id);
+        outputSerializedData.writeInt32(this.deleted);
+        outputSerializedData.writeInt32(this.kicked);
+        outputSerializedData.writeInt32(this.banned);
     }
 }

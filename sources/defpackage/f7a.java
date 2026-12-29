@@ -1,10 +1,13 @@
 package defpackage;
-public interface f7a {
-    boolean d();
+public final class f7a extends re3 {
+    public final im3 F;
 
-    boolean e();
+    public f7a(im3 im3Var) {
+        this.F = im3Var;
+    }
 
-    e7a f(long j);
-
-    long h();
+    @Override
+    public final void P(ci9 ci9Var) {
+        this.F.invalidate();
+    }
 }

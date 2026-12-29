@@ -1,7 +1,18 @@
 package defpackage;
 
-import java.util.Collection;
-import java.util.Set;
-public interface dhg extends Collection {
-    Set zza();
+import android.os.SystemClock;
+public abstract class dhg {
+    public static final pgg a;
+
+    static {
+        pgg pggVar;
+        try {
+            SystemClock.elapsedRealtimeNanos();
+            pggVar = new pgg((byte) 0);
+        } catch (Throwable unused) {
+            SystemClock.elapsedRealtime();
+            pggVar = new pgg((byte) 1);
+        }
+        a = pggVar;
+    }
 }

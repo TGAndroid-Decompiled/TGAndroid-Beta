@@ -1,28 +1,53 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class rk4 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final yk4 b;
+import android.graphics.RectF;
+import android.view.View;
+public final class rk4 implements rg9, sg9 {
+    public final cl4 a;
 
-    public rk4(yk4 yk4Var, byte b) {
-        this.a = b;
-        this.b = yk4Var;
+    public rk4(cl4 cl4Var) {
+        this.a = cl4Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        yk4 yk4Var = this.b;
-        switch (b) {
-            case 0:
-                yk4Var.y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                yk4Var.invalidate();
-                return;
-            default:
-                yk4Var.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                yk4Var.invalidate();
-                return;
+    public final void e(float f, float f2, int i, View view) {
+        wk4 wk4Var;
+        cl4 cl4Var = this.a;
+        if (cl4Var.N.c()) {
+            zk4 zk4Var = (zk4) view;
+            if (cl4Var.n) {
+                if (i != 0) {
+                    int M = nm.M(6.0f);
+                    RectF rectF = zk4Var.f;
+                    float f3 = M;
+                    if (rectF.left - f3 < f && rectF.right + f3 > f) {
+                        cl4Var.N.i(zk4Var.b.a);
+                    }
+                }
+            } else if (i == cl4Var.O && (wk4Var = cl4Var.N) != null) {
+                wk4Var.f();
+            } else {
+                cl4Var.i(zk4Var.b, i);
+            }
         }
+    }
+
+    @Override
+    public final boolean f(int i, View view) {
+        cl4 cl4Var = this.a;
+        if (cl4Var.N.c() && !cl4Var.n && cl4Var.N.g((zk4) view)) {
+            cl4Var.J.j1(true);
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean z(View view) {
+        return false;
+    }
+
+    @Override
+    public final void r(View view, float f, float f2) {
     }
 }

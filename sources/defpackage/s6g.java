@@ -1,45 +1,22 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class s6g extends q6g {
-    public static final s6g w = new s6g(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient boolean s;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.List;
+public final class s6g extends c4 {
+    public static final Parcelable.Creator<s6g> CREATOR = new y47((byte) 26);
+    public final List a;
 
-    public s6g(int i, Object[] objArr) {
-        super((byte) 1);
-        this.r = objArr;
-        this.s = i;
+    public s6g(List list) {
+        list.getClass();
+        this.a = list;
     }
 
     @Override
-    public final Object get(int i) {
-        e3i.a(i, this.s ? 1 : 0);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override
-    public final int l(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        boolean z = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, z ? 1 : 0);
-        return z ? 1 : 0;
-    }
-
-    @Override
-    public final int m() {
-        return this.s ? 1 : 0;
-    }
-
-    @Override
-    public final Object[] o() {
-        return this.r;
-    }
-
-    @Override
-    public final int size() {
-        return this.s ? 1 : 0;
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = n0i.r(parcel, 20293);
+        n0i.h(parcel, 1, this.a);
+        n0i.s(parcel, r);
     }
 }

@@ -1,159 +1,109 @@
 package defpackage;
 
-import android.net.Uri;
-import j$.util.concurrent.ConcurrentHashMap;
-import j$.util.concurrent.ConcurrentMap$EL;
+import android.util.Log;
+import j$.util.DesugarCollections;
 import java.io.File;
-import java.io.RandomAccessFile;
-import java.io.UnsupportedEncodingException;
-import java.net.URLEncoder;
-import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
-import java.util.Map;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-public final class bi4 implements h93, ag4 {
-    public static final ConcurrentHashMap L = new ConcurrentHashMap();
-    public static final ConcurrentHashMap M = new ConcurrentHashMap();
-    public boolean H = true;
-    public final ArrayList I = new ArrayList(1);
-    public int J;
-    public n93 K;
-    public zf4 a;
-    public Uri b;
-    public long c;
-    public long d;
-    public long e;
-    public boolean f;
-    public long h;
-    public CountDownLatch n;
-    public RandomAccessFile r;
-    public TLRPC.TL_document s;
-    public Object w;
-    public int x;
-    public File y;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Set;
+import java.util.concurrent.atomic.AtomicMarkableReference;
+public final class bi4 implements d79 {
+    public Object a;
+    public Object b;
+    public Object c;
+    public Object d;
+    public Object e;
+    public Object f;
+    public Object h;
 
-    public static Uri d(int i, Object obj, TLRPC.Document document) {
-        String t = og4.t(null, document);
-        og4.I(i);
-        File L2 = og4.L(document);
-        if (L2 != null && L2.exists()) {
-            return Uri.fromFile(L2);
+    public bi4(Set set, bu buVar, String str, String str2, iua iuaVar) {
+        Set unmodifiableSet;
+        if (set == null) {
+            unmodifiableSet = Collections.EMPTY_SET;
+        } else {
+            unmodifiableSet = DesugarCollections.unmodifiableSet(set);
         }
-        try {
-            StringBuilder sb = new StringBuilder("?account=");
-            sb.append(i);
-            sb.append("&id=");
-            sb.append(document.id);
-            sb.append("&hash=");
-            sb.append(document.access_hash);
-            sb.append("&dc=");
-            sb.append(document.dc_id);
-            sb.append("&size=");
-            sb.append(document.size);
-            sb.append("&mime=");
-            sb.append(URLEncoder.encode(document.mime_type, "UTF-8"));
-            sb.append("&rid=");
-            sb.append(og4.I(i).H(obj));
-            sb.append("&name=");
-            sb.append(URLEncoder.encode(og4.D(document), "UTF-8"));
-            sb.append("&reference=");
-            byte[] bArr = document.file_reference;
-            if (bArr == null) {
-                bArr = new byte[0];
+        this.b = unmodifiableSet;
+        bu buVar2 = buVar == null ? Collections.EMPTY_MAP : buVar;
+        this.d = buVar2;
+        this.a = str;
+        this.e = str2;
+        this.f = iuaVar == null ? iua.a : iuaVar;
+        HashSet hashSet = new HashSet(unmodifiableSet);
+        Iterator it = buVar2.values().iterator();
+        if (!it.hasNext()) {
+            this.c = DesugarCollections.unmodifiableSet(hashSet);
+            return;
+        }
+        throw zt6.l(it);
+    }
+
+    public static synchronized void c(File file) {
+        synchronized (bi4.class) {
+            if (file.exists()) {
+                if (file.isDirectory()) {
+                    return;
+                }
+                String str = "Unexpected non-directory file: " + file + "; deleting file and creating new directory.";
+                if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+                    Log.d("FirebaseCrashlytics", str, null);
+                }
+                file.delete();
             }
-            sb.append(Utilities.f(bArr));
-            String sb2 = sb.toString();
-            return Uri.parse("tg://" + t + sb2);
-        } catch (UnsupportedEncodingException e) {
-            tg4.g(e, true);
-            return null;
-        }
-    }
-
-    @Override
-    public final void a() {
-        CountDownLatch countDownLatch = this.n;
-        this.n = null;
-        if (countDownLatch != null) {
-            countDownLatch.countDown();
-        }
-    }
-
-    @Override
-    public final void addTransferListener(yxe yxeVar) {
-        yxeVar.getClass();
-        ArrayList arrayList = this.I;
-        if (!arrayList.contains(yxeVar)) {
-            arrayList.add(yxeVar);
-            this.J++;
-        }
-    }
-
-    public final void b(int r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bi4.b(int):void");
-    }
-
-    public final int c() {
-        Integer num = (Integer) ConcurrentMap$EL.getOrDefault(M, Long.valueOf(this.s.id), null);
-        if (num != null) {
-            return num.intValue();
-        }
-        return 3;
-    }
-
-    @Override
-    public final void close() {
-        tg4.d("FileStreamLoadOperation " + this.s.id + " close me=" + this);
-        zf4 zf4Var = this.a;
-        if (zf4Var != null) {
-            Utilities.d.b(new qf4(zf4Var, this, (byte) 1));
-        }
-        RandomAccessFile randomAccessFile = this.r;
-        if (randomAccessFile != null) {
-            try {
-                randomAccessFile.close();
-            } catch (Exception e) {
-                tg4.g(e, true);
+            if (!file.mkdirs()) {
+                Log.e("FirebaseCrashlytics", "Could not create Crashlytics-specific directory: " + file, null);
             }
-            this.r = null;
         }
-        this.b = null;
-        L.remove(Long.valueOf(this.s.id));
-        if (this.f) {
-            this.f = false;
-            n93 n93Var = this.K;
-            String str = t7f.a;
-            for (int i = 0; i < this.J; i++) {
-                ((tc3) ((yxe) this.I.get(i))).g(n93Var, this.H);
+    }
+
+    public static boolean d(File file) {
+        File[] listFiles = file.listFiles();
+        if (listFiles != null) {
+            for (File file2 : listFiles) {
+                d(file2);
             }
-            this.K = null;
         }
-        CountDownLatch countDownLatch = this.n;
-        if (countDownLatch != null) {
-            countDownLatch.countDown();
-            this.n = null;
+        return file.delete();
+    }
+
+    public static List e(Object[] objArr) {
+        if (objArr == null) {
+            return Collections.EMPTY_LIST;
+        }
+        return Arrays.asList(objArr);
+    }
+
+    public final void a(String str) {
+        File file = new File((File) this.b, str);
+        if (file.exists() && d(file)) {
+            String str2 = "Deleted previous Crashlytics file system: " + file.getPath();
+            if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+                Log.d("FirebaseCrashlytics", str2, null);
+            }
         }
     }
 
-    @Override
-    public final Map getResponseHeaders() {
-        return Collections.EMPTY_MAP;
+    public final File b(String str, String str2) {
+        File file = new File((File) this.d, str);
+        file.mkdirs();
+        return new File(file, str2);
     }
 
     @Override
-    public final Uri getUri() {
-        return this.b;
+    public final Object mo6get() {
+        return new fta((cla) ((d79) this.a).mo6get(), (zja) ((d79) this.b).mo6get(), (yja) ((d79) this.c).mo6get(), (upe) ((d79) this.d).mo6get(), (p93) ((d79) this.e).mo6get(), (ny8) ((d79) this.f).mo6get(), (jz2) ((zd3) this.h).b);
     }
 
-    @Override
-    public final long open(defpackage.n93 r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bi4.open(n93):long");
-    }
-
-    @Override
-    public final int read(byte[] r27, int r28, int r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bi4.read(byte[], int, int):int");
+    public bi4(String str, bi4 bi4Var, d57 d57Var) {
+        this.d = new tm4(this, false);
+        this.e = new tm4(this, true);
+        this.f = new lj2((byte) 3);
+        this.h = new AtomicMarkableReference(null, false);
+        this.a = str;
+        this.b = new kn7(bi4Var);
+        this.c = d57Var;
     }
 }

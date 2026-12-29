@@ -1,27 +1,42 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public class r74 {
-    public final ArrayList a = new ArrayList();
-    public final xo6 b = new xo6();
-    public final xo6 c = new xo6();
+import android.content.SharedPreferences;
+public final class r74 {
+    public final String a;
+    public final Enum b;
+    public volatile boolean c;
+    public volatile Enum d;
 
-    public final void a(tzb tzbVar, TLRPC.TL_message tL_message, xa7 xa7Var) {
-        long E0 = xa7.E0(tL_message);
-        this.a.add(tzbVar);
-        xo6 xo6Var = this.b;
-        rcd rcdVar = (rcd) xo6Var.f(E0);
-        if (rcdVar == null) {
-            rcdVar = new rcd();
-            xo6Var.k(E0, rcdVar);
+    public r74(String str, Enum r2) {
+        this.a = str;
+        this.b = r2;
+    }
+
+    public final Enum a() {
+        if (!this.c) {
+            synchronized (this) {
+                if (!this.c) {
+                    SharedPreferences sharedPreferences = ama.a;
+                    String str = this.a;
+                    Enum r2 = this.b;
+                    String string = sharedPreferences.getString(str, r2.name());
+                    if (string != null) {
+                        try {
+                            r2 = Enum.valueOf(r2.getDeclaringClass(), string);
+                        } catch (IllegalArgumentException unused) {
+                        }
+                    }
+                    this.d = r2;
+                    this.c = true;
+                }
+            }
         }
-        rcdVar.messages.add(tL_message);
-        xo6 xo6Var2 = this.c;
-        ArrayList arrayList = (ArrayList) xo6Var2.f(E0);
-        if (arrayList == null) {
-            arrayList = ss6.s(xo6Var2, E0);
-        }
-        arrayList.add(xa7Var);
+        return this.d;
+    }
+
+    public final synchronized void b(Enum r3) {
+        this.d = r3;
+        this.c = true;
+        ama.a.edit().putString(this.a, r3.name()).apply();
     }
 }

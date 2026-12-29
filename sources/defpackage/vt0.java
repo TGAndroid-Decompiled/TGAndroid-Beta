@@ -23,7 +23,7 @@ public final class vt0 implements DialogInterface.OnCancelListener {
         Object obj = this.b;
         switch (b) {
             case 0:
-                ((ll7) obj).run();
+                ((qm7) obj).run();
                 return;
             case 1:
                 ((HttpGetFileTask) obj).cancel(true);
@@ -35,40 +35,40 @@ public final class vt0 implements DialogInterface.OnCancelListener {
                 yv1Var.Ac = 0;
                 yv1Var.g5 = 0;
                 yv1Var.Y7();
-                yv1Var.Ec(false);
+                yv1Var.Gc(false);
                 return;
             case 3:
-                ((v22) obj).D0();
+                ((w22) obj).D0();
                 return;
             case 4:
                 ((View) obj).setTag(null);
                 return;
             case 5:
-                ((o82) obj).d.D0();
+                ((p82) obj).d.D0();
                 return;
             case 6:
-                ab2 ab2Var = (ab2) obj;
-                ab2Var.R0 = false;
-                ab2Var.b = null;
-                ab2Var.S0 = false;
+                bb2 bb2Var = (bb2) obj;
+                bb2Var.R0 = false;
+                bb2Var.b = null;
+                bb2Var.S0 = false;
                 return;
             case 7:
-                ((dc2) obj).n = null;
+                ((ec2) obj).n = null;
                 return;
             case 8:
-                br2 br2Var = (br2) obj;
-                ConnectionsManager.getInstance(br2Var.d).cancelRequest(br2Var.r, true);
-                br2Var.q = null;
-                br2Var.r = 0;
+                cr2 cr2Var = (cr2) obj;
+                ConnectionsManager.getInstance(cr2Var.d).cancelRequest(cr2Var.r, true);
+                cr2Var.q = null;
+                cr2Var.r = 0;
                 return;
             case 9:
-                ((y53) obj).M = false;
+                ((z53) obj).M = false;
                 return;
             case 10:
-                ((ib5) obj).c("AUTH_CANCELED");
+                ((kb5) obj).c("AUTH_CANCELED");
                 return;
             case 11:
-                ((zc6) obj).b();
+                ((dd6) obj).b();
                 return;
             case 12:
                 ((CancellationTokenSource) obj).cancel();
@@ -78,12 +78,12 @@ public final class vt0 implements DialogInterface.OnCancelListener {
                 ((AtomicBoolean) obj).set(true);
                 return;
             case 14:
-                ru6 ru6Var = (ru6) obj;
-                ru6Var.f = true;
-                ru6Var.x.set(true);
+                xv6 xv6Var = (xv6) obj;
+                xv6Var.f = true;
+                xv6Var.x.set(true);
                 return;
             default:
-                ((qkf) obj).run();
+                ((jxf) obj).run();
                 return;
         }
     }

@@ -4,27 +4,24 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 public final class cpd extends TLMethod {
-    public b9c bot;
-    public String lang_code;
-    public TLRPC.InputMedia media;
+    public String hash;
+    public tzb settings;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return mrb.a(inputSerializedData, i, z);
+        return l8d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "bots.addPreviewMedia";
+        return "account.sendConfirmPhoneCode";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(397326170);
-        this.bot.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.lang_code);
-        this.media.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(457157256);
+        outputSerializedData.writeString(this.hash);
+        this.settings.serializeToStream(outputSerializedData);
     }
 }

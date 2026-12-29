@@ -1,73 +1,78 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.content.ContextWrapper;
-import android.content.res.XmlResourceParser;
-import android.util.Xml;
-import android.view.InflateException;
-import android.view.Menu;
-import android.view.MenuInflater;
-import java.io.IOException;
-import org.xmlpull.v1.XmlPullParserException;
-public final class xnb extends MenuInflater {
-    public static final Class[] e;
-    public static final Class[] f;
-    public final Object[] a;
-    public final Object[] b;
-    public final Context c;
-    public Object d;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import java.util.Arrays;
+public final class xnb extends Drawable {
+    public bn0 a;
+    public int b;
+    public int c;
+    public int f;
+    public q65 j;
+    public boolean l;
+    public float m;
+    public float d = 1.0f;
+    public final RectF e = new RectF();
+    public final Paint g = new Paint(1);
+    public final t65 h = new t65();
+    public final float[] i = new float[8];
+    public int k = ane.b;
 
-    static {
-        Class[] clsArr = {Context.class};
-        e = clsArr;
-        f = clsArr;
-    }
-
-    public xnb(Context context) {
-        super(context);
-        this.c = context;
-        Object[] objArr = {context};
-        this.a = objArr;
-        this.b = objArr;
-    }
-
-    public static Object a(Object obj) {
-        if (obj instanceof Activity) {
-            return obj;
+    public final void a() {
+        this.k = ane.b;
+        bn0 bn0Var = this.a;
+        if (bn0Var == null) {
+            return;
         }
-        if (obj instanceof ContextWrapper) {
-            return a(((ContextWrapper) obj).getBaseContext());
-        }
-        return obj;
-    }
-
-    public final void b(android.content.res.XmlResourceParser r17, android.util.AttributeSet r18, android.view.Menu r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xnb.b(android.content.res.XmlResourceParser, android.util.AttributeSet, android.view.Menu):void");
+        this.b = yle.q1(this.d, bn0Var.k0());
+        this.c = yle.q1(this.d, this.a.O0());
+        this.j = new q65(nm.O(1.0f), this.b, nm.O(0.6666667f), this.c, 0.0f, 0, 1.0f, 1.0f, 1.0f, 0.0f);
     }
 
     @Override
-    public final void inflate(int i, Menu menu) {
-        if (!(menu instanceof j87)) {
-            super.inflate(i, menu);
-            return;
-        }
-        XmlResourceParser xmlResourceParser = null;
-        try {
+    public final void draw(Canvas canvas) {
+        if (this.k != ane.b) {
             try {
-                xmlResourceParser = this.c.getResources().getLayout(i);
-                b(xmlResourceParser, Xml.asAttributeSet(xmlResourceParser), menu);
-                xmlResourceParser.close();
-            } catch (IOException e2) {
-                throw new InflateException("Error inflating menu XML", e2);
-            } catch (XmlPullParserException e3) {
-                throw new InflateException("Error inflating menu XML", e3);
+                a();
+            } catch (Exception e) {
+                ug4.g(e, true);
             }
-        } catch (Throwable th) {
-            if (xmlResourceParser != null) {
-                xmlResourceParser.close();
-            }
-            throw th;
         }
+        float centerX = getBounds().centerX();
+        float centerY = getBounds().centerY();
+        float min = (Math.min(getBounds().width(), getBounds().height()) / 2.0f) - this.f;
+        RectF rectF = this.e;
+        rectF.set(centerX - min, centerY - min, centerX + min, centerY + min);
+        if (this.l) {
+            rectF.set(getBounds());
+            min = this.m;
+        }
+        Paint paint = this.g;
+        if (Color.alpha(paint.getColor()) > 0) {
+            canvas.drawCircle(centerX, centerY, min, paint);
+        }
+        if (this.j != null) {
+            Arrays.fill(this.i, min);
+            this.h.a(canvas, rectF.left, rectF.top, rectF.right, rectF.bottom, this.i, this.j, 1.0f);
+        }
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.d = i / 255.0f;
+        a();
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

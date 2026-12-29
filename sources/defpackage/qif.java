@@ -1,39 +1,38 @@
 package defpackage;
 
+import android.view.View;
 import java.util.ArrayList;
-import org.telegram.messenger.voip.VoIPService;
-public final class qif implements Runnable {
-    public final byte a;
-    public final VoIPService b;
-    public final ArrayList c;
-    public final ArrayList d;
-    public final ArrayList e;
-    public final String f;
-
-    public qif(VoIPService voIPService, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, String str, byte b) {
-        this.a = b;
-        this.b = voIPService;
-        this.c = arrayList;
-        this.d = arrayList2;
-        this.e = arrayList3;
-        this.f = str;
+public final class qif implements View.OnAttachStateChangeListener {
+    @Override
+    public final void onViewAttachedToWindow(View view) {
+        pif a;
+        rif rifVar = (rif) view.getTag(2131296699);
+        if (rifVar != null && (a = m5i.a(view, rifVar)) != null) {
+            ArrayList arrayList = rifVar.a;
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                ((oi9) a.a.c).add((v55) obj);
+            }
+        }
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        String str = this.f;
-        ArrayList arrayList = this.e;
-        ArrayList arrayList2 = this.d;
-        ArrayList arrayList3 = this.c;
-        VoIPService voIPService = this.b;
-        switch (b) {
-            case 0:
-                voIPService.lambda$startConferenceGroupCall$50(arrayList3, arrayList2, arrayList, str);
-                return;
-            default:
-                voIPService.lambda$startConferenceGroupCall$42(arrayList3, arrayList2, arrayList, str);
-                return;
+    public final void onViewDetachedFromWindow(View view) {
+        pif pifVar;
+        rif rifVar = (rif) view.getTag(2131296699);
+        if (rifVar != null && (pifVar = rifVar.b) != null) {
+            ArrayList arrayList = rifVar.a;
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                ((oi9) pifVar.a.c).remove((v55) obj);
+            }
+            rifVar.b = null;
         }
     }
 }

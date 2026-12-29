@@ -64,18 +64,18 @@ public final class k1 implements ValueAnimator.AnimatorUpdateListener {
                 break;
             default:
                 float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ((HorizontalScrollView) frameLayout).setScrollX((int) rh4.z(f, f2, floatValue, f2));
-                ((fc9) obj2).setOutlineProgress(1.0f - floatValue);
-                ((fc9) obj).setOutlineProgress(floatValue);
+                ((HorizontalScrollView) frameLayout).setScrollX((int) sh4.z(f, f2, floatValue, f2));
+                ((xd9) obj2).setOutlineProgress(1.0f - floatValue);
+                ((xd9) obj).setOutlineProgress(floatValue);
                 return;
         }
     }
 
-    public k1(HorizontalScrollView horizontalScrollView, float f, float f2, fc9 fc9Var, fc9 fc9Var2) {
+    public k1(HorizontalScrollView horizontalScrollView, float f, float f2, xd9 xd9Var, xd9 xd9Var2) {
         this.d = horizontalScrollView;
         this.b = f;
         this.c = f2;
-        this.e = fc9Var;
-        this.f = fc9Var2;
+        this.e = xd9Var;
+        this.f = xd9Var2;
     }
 }

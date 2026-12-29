@@ -2,22 +2,20 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class hlc extends flc {
+public class hlc extends ukc {
     @Override
     public final String getName() {
-        return "recentMeUrlChatInvite";
+        return "peerChannel";
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.url = inputSerializedData.readString(z);
-        this.chat_invite = dwb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.channel_id = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-347535331);
-        outputSerializedData.writeString(this.url);
-        this.chat_invite.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-1566230754);
+        outputSerializedData.writeInt64(this.channel_id);
     }
 }

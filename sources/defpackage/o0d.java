@@ -1,14 +1,14 @@
 package defpackage;
 
 import org.telegram.tgnet.OutputSerializedData;
-public final class o0d extends n0d {
+public final class o0d extends rvc {
     @Override
     public final String getName() {
-        return "userStatusEmpty";
+        return "updateSavedGifs";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(164646985);
+        outputSerializedData.writeInt32(-1821035490);
     }
 }

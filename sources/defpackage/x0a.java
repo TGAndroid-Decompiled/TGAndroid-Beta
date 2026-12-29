@@ -1,19 +1,30 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.view.Surface;
-public interface x0a {
-    Surface a();
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class x0a extends AnimatorListenerAdapter {
+    public final byte a;
+    public final d1a b;
 
-    wb3 b();
+    public x0a(d1a d1aVar, byte b) {
+        this.a = b;
+        this.b = d1aVar;
+    }
 
-    int d();
-
-    int e(Bitmap bitmap, jv2 jv2Var);
-
-    void f();
-
-    boolean g();
-
-    boolean h(long j);
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        d1a d1aVar = this.b;
+        switch (b) {
+            case 0:
+                d1aVar.b0 = null;
+                return;
+            case 1:
+                d1aVar.Y = null;
+                return;
+            default:
+                d1aVar.s0 = null;
+                return;
+        }
+    }
 }

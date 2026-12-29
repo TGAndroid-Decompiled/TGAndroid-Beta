@@ -1,36 +1,60 @@
 package defpackage;
-
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class mj1 implements RequestDelegate {
+public final class mj1 implements Runnable {
     public final byte a;
-    public final uj1 b;
+    public final vj1 b;
 
-    public mj1(uj1 uj1Var, byte b) {
+    public mj1(vj1 vj1Var, byte b) {
         this.a = b;
-        this.b = uj1Var;
+        this.b = vj1Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void run() {
         byte b = this.a;
-        uj1 uj1Var = this.b;
+        vj1 vj1Var = this.b;
         switch (b) {
             case 0:
-                nm.h3(new z11(uj1Var, tLObject, (byte) 29));
+                vj1Var.y = null;
+                vj1Var.H = null;
+                vj1Var.p0 = null;
+                vj1Var.q0 = null;
+                vj1Var.s0 = null;
+                vj1Var.r0 = null;
+                vj1Var.t0 = 0.0d;
+                vj1Var.q0(false, true);
+                vj1Var.e.m(null, null, vj1Var.s, null);
+                vj1Var.h.setAnimation(vj1Var.N);
+                vj1Var.N.I(0);
                 return;
             case 1:
-                if (emb.d(hqb.boolTrue, tLObject)) {
-                    nm.h3(new lj1(uj1Var, (byte) 5));
+                vj1Var.n0 = true;
+                vj1Var.u0();
+                return;
+            case 2:
+                vj1Var.t0(false);
+                nbf nbfVar = vj1Var.x0;
+                if (nbfVar != null) {
+                    nbfVar.a(vj1Var, Long.valueOf(vj1Var.m0));
                     return;
                 }
                 return;
-            case 2:
-                nm.h3(new z11(uj1Var, tL_error, (byte) 28));
+            case 3:
+                vj1Var.t0(false);
+                nbf nbfVar2 = vj1Var.x0;
+                if (nbfVar2 != null) {
+                    nbfVar2.a(vj1Var, Long.valueOf(vj1Var.m0));
+                    return;
+                }
+                return;
+            case 4:
+                vj1Var.t0(true);
                 return;
             default:
-                nm.h3(new fx0(uj1Var, tL_error, tLObject, (byte) 19));
+                vj1Var.n0 = true;
+                if (vj1Var.x.length() > 0) {
+                    vj1Var.k0(vj1Var.x.getText().toString());
+                }
+                vj1Var.u0();
                 return;
         }
     }

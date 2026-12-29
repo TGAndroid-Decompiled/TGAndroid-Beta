@@ -1,22 +1,52 @@
 package defpackage;
+public final class qp7 implements mn7 {
+    public final float a;
+    public final float b;
 
-import android.os.FileObserver;
-import java.util.LinkedHashMap;
-import java.util.concurrent.CopyOnWriteArrayList;
-public final class qp7 extends FileObserver {
-    public static final Object b = new Object();
-    public static final LinkedHashMap c = new LinkedHashMap();
-    public final CopyOnWriteArrayList a;
-
-    public qp7(String str) {
-        super(str, 128);
-        this.a = new CopyOnWriteArrayList();
+    public qp7(float f, float f2) {
+        boolean z;
+        if (f >= -90.0f && f <= 90.0f && f2 >= -180.0f && f2 <= 180.0f) {
+            z = true;
+        } else {
+            z = false;
+        }
+        wyh.e("Invalid latitude or longitude", z);
+        this.a = f;
+        this.b = f2;
     }
 
     @Override
-    public final void onEvent(int i, String str) {
-        for (ww4 ww4Var : this.a) {
-            ww4Var.invoke(str);
+    public final et4 a() {
+        return null;
+    }
+
+    @Override
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj != null && qp7.class == obj.getClass()) {
+            qp7 qp7Var = (qp7) obj;
+            if (this.a == qp7Var.a && this.b == qp7Var.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Float.valueOf(this.b).hashCode() + ((Float.valueOf(this.a).hashCode() + 527) * 31);
+    }
+
+    public final String toString() {
+        return "xyz: latitude=" + this.a + ", longitude=" + this.b;
+    }
+
+    @Override
+    public final void b(a17 a17Var) {
     }
 }

@@ -1,24 +1,33 @@
 package defpackage;
-public final class wr8 implements Runnable {
-    public final byte a;
-    public final zr8 b;
 
-    public wr8(zr8 zr8Var, byte b) {
-        this.a = b;
-        this.b = zr8Var;
+import android.content.Context;
+import android.view.ActionMode;
+import android.view.Menu;
+public final class wr8 extends ds8 {
+    public final yr8 J;
+
+    public wr8(yr8 yr8Var, Context context, int i) {
+        super(context, i, null, null);
+        this.J = yr8Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        zr8 zr8Var = this.b;
-        switch (b) {
-            case 0:
-                zr8Var.a(true);
-                return;
-            default:
-                zr8Var.d();
-                return;
+    public final void h(p00 p00Var, ActionMode actionMode) {
+        if (p00Var.isFocused() && p00Var.hasSelection()) {
+            Menu menu = actionMode.getMenu();
+            if (menu.findItem(16908321) != null) {
+                yv1.M6(menu, this.J.d.f.h, false, true, true, true);
+            }
         }
+    }
+
+    @Override
+    public final void j(boolean z) {
+        this.J.d.w0(this, z);
+    }
+
+    @Override
+    public final void k(ds8 ds8Var) {
+        this.J.d.x0(ds8Var);
     }
 }

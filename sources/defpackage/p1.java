@@ -4,8 +4,8 @@ import android.graphics.RectF;
 import android.text.Layout;
 import android.text.style.ClickableSpan;
 import org.telegram.ui.ProfileActivity;
-public final class p1 extends d21 {
-    public qh6 d;
+public final class p1 extends e21 {
+    public uh6 d;
     public final Layout e;
     public final ClickableSpan f;
     public final float g;
@@ -33,18 +33,18 @@ public final class p1 extends d21 {
     @Override
     public final void d() {
         s1 s1Var = this.h;
-        hd6 hd6Var = s1Var.I;
-        qh6 qh6Var = s1Var.K;
-        if (qh6Var != null) {
-            hd6Var.m(qh6Var, true);
+        ld6 ld6Var = s1Var.I;
+        uh6 uh6Var = s1Var.K;
+        if (uh6Var != null) {
+            ld6Var.m(uh6Var, true);
         }
-        qh6 j = hd6.j(this.e, this.f, this.g);
+        uh6 j = ld6.j(this.e, this.f, this.g);
         this.d = j;
         s1Var.K = j;
-        int u0 = aje.u0(aje.we, s1Var.M);
+        int u0 = yle.u0(yle.we, s1Var.M);
         RectF rectF = ProfileActivity.o7;
-        this.d.h(aje.q1(0.8f, u0), aje.q1(1.3f, u0), aje.q1(1.0f, u0), aje.q1(4.0f, u0));
+        this.d.g(yle.q1(0.8f, u0), yle.q1(1.3f, u0), yle.q1(1.0f, u0), yle.q1(4.0f, u0));
         this.d.x.setStrokeWidth(nm.O(1.25f));
-        hd6Var.b(this.d, null);
+        ld6Var.b(this.d, null);
     }
 }

@@ -1,7 +1,8 @@
 package defpackage;
 
-import java.util.Collection;
-import java.util.Set;
-public interface hng extends Collection {
-    Set zza();
+import android.os.StrictMode;
+public abstract class hng {
+    public static StrictMode.VmPolicy.Builder a(StrictMode.VmPolicy.Builder builder) {
+        return builder.permitUnsafeIntentLaunch();
+    }
 }

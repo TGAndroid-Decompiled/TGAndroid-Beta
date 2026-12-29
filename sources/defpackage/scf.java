@@ -1,34 +1,45 @@
 package defpackage;
+public abstract class scf extends rcf {
+    public bc8[] a;
+    public String b;
+    public int c;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-public final class scf extends ry {
-    private final Path h;
-    public final ucf n;
-
-    public scf(ucf ucfVar, Context context) {
-        super(context);
-        this.n = ucfVar;
-        this.h = new Path();
+    public scf(scf scfVar) {
+        this.a = null;
+        this.c = 0;
+        this.b = scfVar.b;
+        this.a = dyh.e(scfVar.a);
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.h);
-        super.dispatchDraw(canvas);
-        canvas.restore();
+    public bc8[] getPathData() {
+        return this.a;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        RectF rectF = nm.P;
-        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        Path path = this.h;
-        ucf ucfVar = this.n;
-        ucf.a(path, rectF, ucfVar.U, 0.6f, ucfVar.n);
+    public String getPathName() {
+        return this.b;
+    }
+
+    public void setPathData(bc8[] bc8VarArr) {
+        if (!dyh.a(this.a, bc8VarArr)) {
+            this.a = dyh.e(bc8VarArr);
+            return;
+        }
+        bc8[] bc8VarArr2 = this.a;
+        for (int i = 0; i < bc8VarArr.length; i++) {
+            bc8VarArr2[i].a = bc8VarArr[i].a;
+            int i2 = 0;
+            while (true) {
+                float[] fArr = bc8VarArr[i].b;
+                if (i2 < fArr.length) {
+                    bc8VarArr2[i].b[i2] = fArr[i2];
+                    i2++;
+                }
+            }
+        }
+    }
+
+    public scf() {
+        this.a = null;
+        this.c = 0;
     }
 }

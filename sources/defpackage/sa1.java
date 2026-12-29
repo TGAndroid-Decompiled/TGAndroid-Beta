@@ -1,39 +1,58 @@
 package defpackage;
 
 import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-public final class sa1 extends rma {
-    public final dz0 T2;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.FragmentContextView;
+public final class sa1 extends FragmentContextView {
+    public final byte a1;
+    public final ax7 b1;
 
-    public sa1(Context context, String str, String str2, wie wieVar, dz0 dz0Var) {
-        super(context, null, str, false, str2, false, wieVar);
-        this.T2 = dz0Var;
+    public sa1(xxe xxeVar, Context context, xxe xxeVar2) {
+        super(context, xxeVar2, null, false, null);
+        this.a1 = (byte) 2;
+        this.b1 = xxeVar;
     }
 
     @Override
-    public final void H0(xo6 xo6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        int m;
-        String a0;
-        if (!z) {
-            return;
+    public final void setVisibility(int i) {
+        byte b = this.a1;
+        boolean z = false;
+        ax7 ax7Var = this.b1;
+        switch (b) {
+            case 0:
+                ab1 ab1Var = (ab1) ax7Var;
+                dn3 dn3Var = ab1Var.L;
+                FrameLayout frameLayout = ab1Var.M;
+                if (i == 0) {
+                    z = true;
+                }
+                dn3Var.j(frameLayout, z, true);
+                return;
+            case 1:
+                nsa nsaVar = (nsa) ax7Var;
+                dn3 dn3Var2 = nsaVar.G0;
+                FrameLayout frameLayout2 = nsaVar.H0;
+                if (i == 0) {
+                    z = true;
+                }
+                dn3Var2.j(frameLayout2, z, true);
+                return;
+            default:
+                xxe xxeVar = (xxe) ax7Var;
+                dn3 dn3Var3 = xxeVar.Y0;
+                FrameLayout frameLayout3 = xxeVar.J0;
+                if (i == 0) {
+                    z = true;
+                }
+                dn3Var3.j(frameLayout3, z, true);
+                return;
         }
-        if (xo6Var != null && xo6Var.m() == 1) {
-            long j = ((yxb) xo6Var.n(0)).id;
-            if (j != 0 && j != b6f.h(this.a).e()) {
-                a0 = ki6.a0(null, null, 2131748826, gj7.w1(this.a).E1(j, true));
-            } else {
-                a0 = ki6.M0(2131748827, null);
-            }
-        } else {
-            if (xo6Var == null) {
-                m = 1;
-            } else {
-                m = xo6Var.m();
-            }
-            a0 = ki6.a0(null, null, 2131748829, ki6.G(m, "Chats", new Object[0]));
-        }
-        n41 Q = new u41(this.T2.H, this.K0).Q(2131624029, 36, nm.X2(a0));
-        Q.s = false;
-        Q.j();
+    }
+
+    public sa1(ax7 ax7Var, Context context, e eVar, FrameLayout frameLayout, ule uleVar, byte b) {
+        super(context, eVar, frameLayout, false, uleVar);
+        this.a1 = b;
+        this.b1 = ax7Var;
     }
 }

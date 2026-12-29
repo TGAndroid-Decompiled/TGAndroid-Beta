@@ -1,68 +1,69 @@
 package defpackage;
 
-import org.telegram.messenger.support.SparseLongArray;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class y31 extends u31 implements uv7 {
-    public final v31 d;
-    public SparseLongArray e;
-    public final e f;
-    public final int h;
-    public n41 n;
+public final class y31 implements me9 {
+    public final z31 a;
 
-    public y31(int i, e eVar) {
-        super(eVar.getContext(), eVar.getResourceProvider());
-        this.f = eVar;
-        this.h = i;
-        this.b.setLayoutParams(nqh.i(-2.0f, -2.0f, 8388659, 56.0f, 6.0f, 8.0f, 0.0f));
-        this.a.setLayoutParams(nqh.h(56.0f, 48.0f, 8388659));
-        v31 v31Var = new v31(this, eVar, getContext(), eVar.getCurrentAccount(), eVar.getResourceProvider());
-        this.d = v31Var;
-        v31Var.setPadding(nm.M(4.0f), nm.M(24.0f), nm.M(4.0f), nm.M(0.0f));
-        this.d.setDelegate(new x31(this));
-        this.d.setTop(true);
-        this.d.setClipChildren(false);
-        this.d.setClipToPadding(false);
-        this.d.setVisibility(0);
-        this.d.setBubbleOffset(-nm.M(80.0f));
-        this.d.setHint(ki6.M0(2131745437, null));
-        addView(this.d, nqh.d(-2, 92.5f, 1, 0.0f, 36.0f, 0.0f, 0.0f));
-        this.d.m(null, null, true);
+    public y31(z31 z31Var) {
+        this.a = z31Var;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == yv7.q3) {
-            this.e = (SparseLongArray) objArr[0];
+    public final void B(View view, af9 af9Var, boolean z, boolean z2) {
+        boolean z3;
+        z31 z31Var = this.a;
+        e eVar = z31Var.f;
+        if (z31Var.e == null) {
+            return;
         }
-    }
-
-    @Override
-    public int getMeasuredBackgroundHeight() {
-        return nm.M(30.0f) + this.b.getMeasuredHeight();
-    }
-
-    public final void j() {
-        if (this.d.getReactionsWindow() != null) {
-            this.d.b();
-            if (this.d.getReactionsWindow().a != null) {
-                this.d.getReactionsWindow().a.animate().alpha(0.0f).setDuration(180L).start();
-            }
+        long e = t9f.h(eVar.getCurrentAccount()).e();
+        if ((eVar instanceof yv1) && ((yv1) eVar).a() == e) {
+            z3 = true;
+        } else {
+            z3 = false;
         }
+        int i = 0;
+        for (int i2 = 0; i2 < z31Var.e.size(); i2++) {
+            int keyAt = z31Var.e.keyAt(i2);
+            TLRPC.Message message = new TLRPC.Message();
+            message.dialog_id = eVar.getUserConfig().e();
+            message.id = keyAt;
+            dc7 dc7Var = new dc7(eVar.getCurrentAccount(), message, false, false);
+            ArrayList arrayList = new ArrayList();
+            arrayList.add(af9Var);
+            eVar.getSendMessagesHelper().r0(dc7Var, arrayList, af9Var, false, false, z31Var.f, null);
+            i = message.id;
+        }
+        z31Var.j();
+        o41.e();
+        nm.i3(new x31(this, af9Var, !z3, eVar.getCurrentAccount(), i), 300L);
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        yv7.f(b6f.w0).b(this, yv7.q3);
+    public final boolean J() {
+        return true;
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        yv7.f(b6f.w0).n(this, yv7.q3);
+    public final boolean L() {
+        return false;
     }
 
-    public void setBulletin(n41 n41Var) {
-        this.n = n41Var;
+    @Override
+    public final boolean n0() {
+        return false;
+    }
+
+    @Override
+    public final void b0() {
+    }
+
+    @Override
+    public final void a0(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
     }
 }

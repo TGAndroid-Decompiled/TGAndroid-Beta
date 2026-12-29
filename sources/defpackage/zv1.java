@@ -9,34 +9,34 @@ import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 public final class zv1 extends LinearLayout {
-    public final wie a;
+    public final ule a;
     public final qq b;
     public final qq c;
     public Boolean d;
     public boolean e;
     public float f;
 
-    public zv1(kn0 kn0Var, sr1 sr1Var, wie wieVar, Context context) {
+    public zv1(kn0 kn0Var, ur1 ur1Var, ule uleVar, Context context) {
         super(context);
         qq qqVar = new qq(this);
         this.b = qqVar;
         qq qqVar2 = new qq(this);
         this.c = qqVar2;
-        this.a = wieVar;
-        bw1 c = bw1.c(kn0Var, sr1Var, wieVar, context);
+        this.a = uleVar;
+        bw1 c = bw1.c(kn0Var, ur1Var, uleVar, context);
         qqVar.a = c;
         c.setOnClickListener(new z20((byte) 1));
-        cxh.b((bw1) qqVar.a, 0.065f, 2.0f);
-        bw1 c2 = bw1.c(kn0Var, sr1Var, wieVar, context);
+        u0i.b((bw1) qqVar.a, 0.065f, 2.0f);
+        bw1 c2 = bw1.c(kn0Var, ur1Var, uleVar, context);
         qqVar2.a = c2;
         c2.setOnClickListener(new z20((byte) 1));
-        cxh.b((bw1) qqVar2.a, 0.065f, 2.0f);
-        a(qqVar, ki6.M0(2131745825, null), 2131231520, false);
-        a(qqVar2, ki6.M0(2131750505, null), 2131231512, true);
+        u0i.b((bw1) qqVar2.a, 0.065f, 2.0f);
+        a(qqVar, fj6.M0(2131745792, null), 2131231520, false);
+        a(qqVar2, fj6.M0(2131750505, null), 2131231512, true);
         setOrientation(0);
         setClipChildren(false);
-        addView((bw1) qqVar.a, nqh.m(1.0f, 0, 56, 1, -1, 0));
-        addView((bw1) qqVar2.a, nqh.m(1.0f, 0, 56, -1, 1, 0));
+        addView((bw1) qqVar.a, euh.m(1.0f, 0, 56, 1, -1, 0));
+        addView((bw1) qqVar2.a, euh.m(1.0f, 0, 56, -1, 1, 0));
     }
 
     public final void a(qq qqVar, String str, int i, boolean z) {
@@ -61,26 +61,26 @@ public final class zv1 extends LinearLayout {
         qqVar.b = textView;
         qqVar.c = mutate;
         b(qqVar);
-        ((bw1) qqVar.a).addView(textView, nqh.e(-2, -2, 17));
+        ((bw1) qqVar.a).addView(textView, euh.e(-2, -2, 17));
     }
 
     public final void b(qq qqVar) {
         int i;
         int i2;
-        wie wieVar = this.a;
-        boolean h1 = aje.h1(wieVar);
+        ule uleVar = this.a;
+        boolean h1 = yle.h1(uleVar);
         if (h1) {
-            i = aje.A6;
+            i = yle.A6;
         } else {
-            i = aje.Gl;
+            i = yle.Gl;
         }
-        int u0 = aje.u0(i, wieVar);
+        int u0 = yle.u0(i, uleVar);
         if (h1) {
-            i2 = aje.A6;
+            i2 = yle.A6;
         } else {
-            i2 = aje.Fl;
+            i2 = yle.Fl;
         }
-        int u02 = aje.u0(i2, wieVar);
+        int u02 = yle.u0(i2, uleVar);
         ((TextView) qqVar.b).setTextColor(u0);
         ((Drawable) qqVar.c).setColorFilter(new PorterDuffColorFilter(u02, PorterDuff.Mode.MULTIPLY));
     }
@@ -108,15 +108,15 @@ public final class zv1 extends LinearLayout {
     @Override
     public final void dispatchDraw(Canvas canvas) {
         boolean o;
-        wie wieVar = this.a;
-        if (wieVar != null) {
-            o = wieVar.a();
+        ule uleVar = this.a;
+        if (uleVar != null) {
+            o = uleVar.a();
         } else {
-            o = aje.I.o();
+            o = yle.I.o();
         }
         Boolean bool = this.d;
-        if (bool == null || o != bool.booleanValue() || aje.h1(wieVar) != this.e) {
-            this.e = aje.h1(wieVar);
+        if (bool == null || o != bool.booleanValue() || yle.h1(uleVar) != this.e) {
+            this.e = yle.h1(uleVar);
             this.d = Boolean.valueOf(o);
             b(this.b);
             b(this.c);

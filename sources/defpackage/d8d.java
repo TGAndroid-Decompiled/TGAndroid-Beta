@@ -1,28 +1,53 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
-public final class d8d extends c8d {
-    public ArrayList<f8d> categories;
-    public ArrayList<Integer> selected;
+import org.telegram.tgnet.TLObject;
+public class d8d extends c8d {
+    int flags;
+    public byte[] future_auth_token;
+    public int otherwise_relogin_days;
+    public boolean setup_password_required;
+    public int tmp_sessions;
+    public k2d user;
 
     @Override
     public final String getName() {
-        return "feed.interestCategories";
+        return "auth.authorization";
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.categories = Vector.deserialize(inputSerializedData, new y6d((byte) 11), z);
-        this.selected = Vector.deserializeInt(inputSerializedData, z);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.setup_password_required = TLObject.hasFlag(readInt32, 2);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.otherwise_relogin_days = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.tmp_sessions = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.future_auth_token = inputSerializedData.readByteArray(z);
+        }
+        this.user = k2d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-323604576);
-        Vector.serialize(outputSerializedData, this.categories);
-        Vector.serializeInt(outputSerializedData, this.selected);
+        outputSerializedData.writeInt32(782418132);
+        int flag = TLObject.setFlag(this.flags, 2, this.setup_password_required);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt32(this.otherwise_relogin_days);
+        }
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.tmp_sessions);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeByteArray(this.future_auth_token);
+        }
+        this.user.serializeToStream(outputSerializedData);
     }
 }

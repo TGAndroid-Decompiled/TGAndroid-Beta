@@ -7,7 +7,7 @@ import android.view.View;
 import android.widget.FrameLayout;
 import org.telegram.ui.l;
 public final class ky extends FrameLayout {
-    public final a7a a;
+    public final w8a a;
     public final byte b;
     public final byte c;
     public int d;
@@ -23,12 +23,12 @@ public final class ky extends FrameLayout {
         TextPaint textPaint = new TextPaint(1);
         this.e = textPaint;
         textPaint.setTextSize(nm.M(16.0f));
-        a7a a7aVar = new a7a(null, context, false);
-        this.a = a7aVar;
-        a7aVar.setReportChanges(true);
-        a7aVar.setSeparatorsCount(19);
-        a7aVar.setDelegate(new pp6(this, (byte) 5));
-        addView(a7aVar, nqh.d(-1, 38.0f, 51, 5.0f, 5.0f, 39.0f, 0.0f));
+        w8a w8aVar = new w8a(null, context, false);
+        this.a = w8aVar;
+        w8aVar.setReportChanges(true);
+        w8aVar.setSeparatorsCount(19);
+        w8aVar.setDelegate(new kq6(this, (byte) 5));
+        addView(w8aVar, euh.d(-1, 38.0f, 51, 5.0f, 5.0f, 39.0f, 0.0f));
     }
 
     @Override
@@ -39,10 +39,10 @@ public final class ky extends FrameLayout {
 
     @Override
     public final void onDraw(Canvas canvas) {
-        int v0 = aje.v0(null, aje.C6, false);
+        int v0 = yle.v0(null, yle.C6, false);
         TextPaint textPaint = this.e;
         textPaint.setColor(v0);
-        canvas.drawText(String.valueOf(fna.V0), getMeasuredWidth() - nm.M(39.0f), nm.M(28.0f), textPaint);
+        canvas.drawText(String.valueOf(apa.V0), getMeasuredWidth() - nm.M(39.0f), nm.M(28.0f), textPaint);
     }
 
     @Override
@@ -50,7 +50,7 @@ public final class ky extends FrameLayout {
         super.onMeasure(i, i2);
         int size = View.MeasureSpec.getSize(i);
         if (this.d != size) {
-            int i3 = fna.V0;
+            int i3 = apa.V0;
             byte b = this.b;
             this.a.setProgress((i3 - b) / (this.c - b));
             this.d = size;

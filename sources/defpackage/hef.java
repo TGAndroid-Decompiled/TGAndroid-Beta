@@ -1,8 +1,21 @@
 package defpackage;
-public abstract class hef {
-    public static final int a = 0;
+public final class hef extends Exception {
+    public hef(java.lang.Throwable r3, long r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hef.<init>(java.lang.Throwable, long):void");
+    }
 
-    static {
-        g0g.b.g();
+    public static hef a(Exception exc, long j) {
+        if (exc instanceof hef) {
+            return (hef) exc;
+        }
+        return new hef(exc, j);
+    }
+
+    public hef(String str) {
+        super(str.concat(" @UNSET"));
+    }
+
+    public hef(Throwable th) {
+        this(th, -9223372036854775807L);
     }
 }

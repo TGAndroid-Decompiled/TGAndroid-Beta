@@ -2,22 +2,27 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class xtb extends esb {
-    public boolean new_value;
+import org.telegram.tgnet.TLRPC;
+public class xtb extends wtb {
+    public static final int constructor = -147976487;
 
     @Override
-    public final String getName() {
-        return "channelAdminLogEventActionToggleAutotranslation";
+    public String getName() {
+        return "botVerification";
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.new_value = inputSerializedData.readBool(z);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.bot_id = inputSerializedData.readInt64(z);
+        this.icon = inputSerializedData.readInt64(z);
+        this.description = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-988285058);
-        outputSerializedData.writeBool(this.new_value);
+    public void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-147976487);
+        outputSerializedData.writeInt64(this.bot_id);
+        outputSerializedData.writeInt64(this.icon);
+        this.description.serializeToStream(outputSerializedData);
     }
 }

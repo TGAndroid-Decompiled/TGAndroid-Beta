@@ -5,28 +5,33 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class t0e extends TLMethod {
-    public boolean approved;
-    private int flags;
-    public p5c peer;
-    public b9c user_id;
+    public int random_length;
+    public int version;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
+        TLObject tLObject;
+        if (i != -1058912715) {
+            if (i != 740433629) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            tLObject = new TLObject();
+        }
+        return (udd) TLObject.TLdeserialize("messages.DhConfig", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.hideChatJoinRequest";
+        return "messages.getDhConfig";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2145904661);
-        int flag = TLObject.setFlag(this.flags, 1, this.approved);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.peer.serializeToStream(outputSerializedData);
-        this.user_id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(651135312);
+        outputSerializedData.writeInt32(this.version);
+        outputSerializedData.writeInt32(this.random_length);
     }
 }

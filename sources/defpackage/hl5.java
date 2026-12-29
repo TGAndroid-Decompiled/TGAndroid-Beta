@@ -1,53 +1,48 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class hl5 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final boolean b;
-    public final il5 c;
+import android.content.Context;
+import android.util.SparseArray;
+public final class hl5 extends nsa {
+    public final kl5 n2;
 
-    public hl5(il5 il5Var, boolean z, byte b) {
-        this.a = b;
-        this.c = il5Var;
-        this.b = z;
+    public hl5(kl5 kl5Var, Context context, gsa gsaVar, kl5 kl5Var2, gl5 gl5Var, ule uleVar) {
+        super(context, 0L, gsaVar, 0, null, null, null, 8, 0, kl5Var2, gl5Var, 0, uleVar, null);
+        this.n2 = kl5Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        vh1 vh1Var;
-        ov ovVar;
-        byte b = this.a;
-        float f = 0.0f;
-        boolean z = this.b;
-        il5 il5Var = this.c;
-        switch (b) {
-            case 0:
-                if (z) {
-                    f = 1.0f;
-                }
-                il5Var.x = f;
-                il5Var.e.setTranslationY(f * nm.M(48.0f));
-                il5Var.e.setPadding(0, 0, 0, (int) (il5Var.x * nm.M(48.0f)));
-                return;
-            default:
-                if (z) {
-                    f = 1.0f;
-                }
-                il5Var.I = f;
-                il5Var.n.setScaleX(nm.V1(0.95f, 1.0f, f));
-                il5Var.n.setScaleY(nm.V1(0.95f, 1.0f, il5Var.I));
-                ns1 ns1Var = il5Var.f;
-                if (ns1Var != null && (vh1Var = ns1Var.a) != null && (ovVar = vh1Var.e4) != null) {
-                    ovVar.setScaleX(nm.V1(1.0f, 0.95f, il5Var.I));
-                    il5Var.f.a.e4.setScaleY(nm.V1(1.0f, 0.95f, il5Var.I));
-                }
-                il5Var.h.setAlpha(il5Var.I);
-                if (!z) {
-                    il5Var.h.setVisibility(8);
-                    return;
-                }
-                return;
-        }
+    public final int getInitialTab() {
+        return 8;
+    }
+
+    @Override
+    public final String getStoriesHashtag() {
+        return this.n2.b;
+    }
+
+    @Override
+    public final String getStoriesHashtagUsername() {
+        return this.n2.c;
+    }
+
+    @Override
+    public final boolean x0() {
+        return true;
+    }
+
+    @Override
+    public final void Q0(SparseArray sparseArray) {
+    }
+
+    @Override
+    public final void Y0(boolean z) {
+    }
+
+    @Override
+    public final void a1(float f) {
+    }
+
+    @Override
+    public final void s1(boolean z) {
     }
 }

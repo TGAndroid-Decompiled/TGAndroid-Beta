@@ -1,43 +1,64 @@
 package defpackage;
 
-import android.view.Surface;
+import android.os.SystemClock;
+import j$.util.Objects;
 public final class aob {
-    public final Surface a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final boolean e;
+    public final int a;
+    public Object b;
+    public int c;
+    public int d;
+    public long e;
+    public boolean f;
+    public long g;
+    public final sb0 h;
 
-    public aob(Surface surface, int i, int i2, int i3, boolean z) {
-        boolean z2;
-        if (i3 != 0 && i3 != 90 && i3 != 180 && i3 != 270) {
-            z2 = false;
-        } else {
-            z2 = true;
-        }
-        evh.e("orientationDegrees must be 0, 90, 180, or 270", z2);
-        this.a = surface;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = z;
+    public aob(sb0 sb0Var, int i) {
+        this.h = sb0Var;
+        this.a = i;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof aob) {
-                aob aobVar = (aob) obj;
-                if (this.b == aobVar.b && this.c == aobVar.c && this.d == aobVar.d && this.e == aobVar.e && this.a.equals(aobVar.a)) {
-                    return true;
-                }
-                return false;
+    public final void a() {
+        Object l;
+        sb0 sb0Var = this.h;
+        krb krbVar = (krb) sb0Var.f;
+        fa4 fa4Var = (fa4) sb0Var.a;
+        if (!fa4Var.g()) {
+            if (this.f) {
+                krbVar.i(2);
             }
-            return false;
+            this.f = false;
+            return;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return (((((((this.a.hashCode() * 31) + this.b) * 31) + this.c) * 31) + this.d) * 31) + (this.e ? 1 : 0);
+        dqe y0 = fa4Var.y0();
+        if (y0.p()) {
+            l = null;
+        } else {
+            l = y0.l(fa4Var.A());
+        }
+        int k0 = fa4Var.k0();
+        int L = fa4Var.L();
+        long k = fa4Var.k();
+        if (l != null && k0 == -1) {
+            k -= lbf.n0(y0.g(l, (aqe) sb0Var.e).e);
+        }
+        ((irb) sb0Var.d).getClass();
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        boolean z = this.f;
+        int i = this.a;
+        if (z && Objects.equals(l, this.b) && k0 == this.c && L == this.d && k == this.e) {
+            if (elapsedRealtime - this.g >= i) {
+                ((z94) sb0Var.c).a.w1(new o94(2, new dob(2, i), 1003));
+                return;
+            }
+            return;
+        }
+        this.f = true;
+        this.g = elapsedRealtime;
+        this.b = l;
+        this.c = k0;
+        this.d = L;
+        this.e = k;
+        krbVar.i(2);
+        krbVar.k(2, i);
     }
 }

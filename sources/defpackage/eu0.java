@@ -30,21 +30,21 @@ public final class eu0 implements Runnable {
                 int i = ru0Var.T;
                 vb vbVar2 = ru0Var.e0;
                 if (currentTime < i) {
-                    vbVar2.i(ki6.M0(2131752911, null), true, true);
+                    vbVar2.i(fj6.M0(2131752911, null), true, true);
                     if (ru0Var.v0 == null) {
                         ru0Var.v0 = new SpannableStringBuilder("l");
-                        so2 so2Var = new so2(2131231990, 0);
-                        so2Var.n = 1;
-                        ru0Var.v0.setSpan(so2Var, 0, 1, 33);
+                        to2 to2Var = new to2(2131231990, 0);
+                        to2Var.n = 1;
+                        ru0Var.v0.setSpan(to2Var, 0, 1, 33);
                     }
                     SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
                     spannableStringBuilder.append((CharSequence) ru0Var.v0).append((CharSequence) ru0.F0(ru0Var.T - currentTime));
                     ru0Var.e0.g(spannableStringBuilder, true);
-                    n41 n41Var = ru0Var.n0;
-                    if (n41Var != null) {
-                        s31 s31Var = n41Var.e;
-                        if ((s31Var instanceof u31) && s31Var.isAttachedToWindow()) {
-                            g59.q(null, null, 2131752895, new Object[]{ru0.F0(ru0Var.T - currentTime)}, ((u31) ru0Var.n0.e).b);
+                    o41 o41Var = ru0Var.n0;
+                    if (o41Var != null) {
+                        t31 t31Var = o41Var.e;
+                        if ((t31Var instanceof v31) && t31Var.isAttachedToWindow()) {
+                            y69.q(null, null, 2131752895, new Object[]{ru0.F0(ru0Var.T - currentTime)}, ((v31) ru0Var.n0.e).b);
                         }
                     }
                     nm.r(eu0Var);
@@ -54,26 +54,26 @@ public final class eu0 implements Runnable {
                 vbVar2.g(null, true);
                 vb vbVar3 = ru0Var.e0;
                 if (ru0Var.b0) {
-                    H = ki6.M0(2131752912, null);
+                    H = fj6.M0(2131752912, null);
                 } else {
-                    H = ki6.H(' ', "BotStarsButtonWithdrawShort", (int) ru0Var.c0);
+                    H = fj6.H(' ', "BotStarsButtonWithdrawShort", (int) ru0Var.c0);
                 }
-                vbVar3.i(s7b.h1(false, H, ru0Var.g0), true, true);
+                vbVar3.i(l9b.h1(false, H, ru0Var.g0), true, true);
                 return;
             case 1:
                 ru0Var.C0();
                 return;
             case 2:
-                e21.u(ru0Var.getParentActivity(), ki6.M0(2131752899, null));
+                f21.u(ru0Var.getParentActivity(), fj6.M0(2131752899, null));
                 return;
             case 3:
                 ru0Var.A0();
                 return;
             case 4:
-                e21.u(ru0Var.getParentActivity(), ki6.M0(2131752975, null));
+                f21.u(ru0Var.getParentActivity(), fj6.M0(2131752975, null));
                 return;
             case 5:
-                e21.u(ru0Var.getParentActivity(), ki6.M0(2131752995, null));
+                f21.u(ru0Var.getParentActivity(), fj6.M0(2131752995, null));
                 return;
             default:
                 ru0Var.f0.setLoading(false);

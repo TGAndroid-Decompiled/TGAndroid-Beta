@@ -1,101 +1,117 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.Configuration;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.messenger.Utilities;
-public final class e7f extends d01 {
-    public final d7f R1;
-    public o4f S1;
-    public final mta T1;
-    public final i65 U1;
-    public boolean V1;
+import android.net.Uri;
+import java.io.IOException;
+import java.net.DatagramPacket;
+import java.net.DatagramSocket;
+import java.net.InetAddress;
+import java.net.InetSocketAddress;
+import java.net.MulticastSocket;
+import java.net.SocketTimeoutException;
+public final class e7f extends qh0 {
+    public final byte[] a;
+    public final DatagramPacket b;
+    public Uri c;
+    public DatagramSocket d;
+    public MulticastSocket e;
+    public InetAddress f;
+    public boolean h;
+    public int n;
 
-    public e7f(d7f d7fVar) {
-        super(1, 0, d7fVar.f, (Context) d7fVar.a, false);
-        this.R1 = d7fVar;
-        this.t1 = 0.3f;
-        q0(aje.U6);
-        nm.F2(this.n1);
-        this.u1 = false;
-        di0 di0Var = new di0(this.Y0, new uce(this, (byte) 18));
-        kf9 kf9Var = this.m1;
-        int i = this.v0;
-        kf9Var.setPadding(i, 0, i, nm.n);
-        this.m1.setClipToPadding(false);
-        this.m1.z1();
-        this.m1.setOnScrollListener(new hsa(this, (byte) 18));
-        this.m1.addOnLayoutChangeListener(new em1(this, (byte) 13));
-        this.m1.setOnItemClickListener(new k0(this, d7fVar, (byte) 24));
-        mta mtaVar = new mta(d7fVar.a, this.K0);
-        this.T1 = mtaVar;
-        mtaVar.setBackButtonImage(2131231249);
-        mtaVar.setTitle(ki6.M0(2131750429, null));
-        mtaVar.setActionBarMenuOnItemClick(new y4f(this, (byte) 2));
-        di0Var.j((FrameLayout) this.b, this.m1, mtaVar, this.K0);
-        int i2 = this.v0;
-        nm.A3(mtaVar, i2, 0, i2, 0);
-        i65 b = di0Var.b(mtaVar);
-        this.U1 = b;
-        mtaVar.setBackground(b);
-        this.Y0.i(this.b);
-        this.S1.O(false);
+    public e7f() {
+        super(true);
+        byte[] bArr = new byte[2000];
+        this.a = bArr;
+        this.b = new DatagramPacket(bArr, 0, 2000);
     }
 
     @Override
-    public final jf9 C0(kf9 kf9Var) {
-        o4f o4fVar = new o4f(kf9Var, getContext(), this.a, 0, false, new o7b(this, (byte) 13), this.K0);
-        this.S1 = o4fVar;
-        o4fVar.r = false;
-        return o4fVar;
-    }
-
-    @Override
-    public final CharSequence F0() {
-        return ki6.M0(2131750429, null);
-    }
-
-    @Override
-    public final int K() {
-        return nm.n;
-    }
-
-    @Override
-    public final void N0(Canvas canvas, View view) {
-        U0();
-        super.N0(canvas, view);
-    }
-
-    public final void U0() {
-        float f;
-        kf9 kf9Var = this.m1;
-        if (kf9Var.getChildCount() == 0) {
-            f = kf9Var.getHeight();
-        } else {
-            f = 0.0f;
-        }
-        int i = 0;
-        while (true) {
-            if (i >= kf9Var.getChildCount()) {
-                break;
+    public final void close() {
+        this.c = null;
+        MulticastSocket multicastSocket = this.e;
+        if (multicastSocket != null) {
+            try {
+                InetAddress inetAddress = this.f;
+                inetAddress.getClass();
+                multicastSocket.leaveGroup(inetAddress);
+            } catch (IOException unused) {
             }
-            View childAt = kf9Var.getChildAt(i);
-            if (RecyclerView.U(childAt) == 1) {
-                f = childAt.getY() + kf9Var.getY();
-                break;
-            }
-            i++;
+            this.e = null;
         }
-        float max = Math.max(0.0f, f - nm.m);
-        this.T1.setTranslationY(max);
-        this.U1.setAlpha((int) (Utilities.l(1.0f - (max / nm.M(24.0f))) * 255.0f));
+        DatagramSocket datagramSocket = this.d;
+        if (datagramSocket != null) {
+            datagramSocket.close();
+            this.d = null;
+        }
+        this.f = null;
+        this.n = 0;
+        if (this.h) {
+            this.h = false;
+            transferEnded();
+        }
     }
 
     @Override
-    public final void W(Configuration configuration) {
-        this.S1.O(false);
+    public final Uri getUri() {
+        return this.c;
+    }
+
+    @Override
+    public final long open(o93 o93Var) {
+        Uri uri = o93Var.a;
+        this.c = uri;
+        String host = uri.getHost();
+        host.getClass();
+        int port = this.c.getPort();
+        transferInitializing(o93Var);
+        try {
+            this.f = InetAddress.getByName(host);
+            InetSocketAddress inetSocketAddress = new InetSocketAddress(this.f, port);
+            if (this.f.isMulticastAddress()) {
+                MulticastSocket multicastSocket = new MulticastSocket(inetSocketAddress);
+                this.e = multicastSocket;
+                multicastSocket.joinGroup(this.f);
+                this.d = this.e;
+            } else {
+                this.d = new DatagramSocket(inetSocketAddress);
+            }
+            this.d.setSoTimeout(8000);
+            this.h = true;
+            transferStarted(o93Var);
+            return -1L;
+        } catch (IOException e) {
+            throw new l93(e, 2001);
+        } catch (SecurityException e2) {
+            throw new l93(e2, 2006);
+        }
+    }
+
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        if (i2 == 0) {
+            return 0;
+        }
+        int i3 = this.n;
+        DatagramPacket datagramPacket = this.b;
+        if (i3 == 0) {
+            try {
+                DatagramSocket datagramSocket = this.d;
+                datagramSocket.getClass();
+                datagramSocket.receive(datagramPacket);
+                int length = datagramPacket.getLength();
+                this.n = length;
+                bytesTransferred(length);
+            } catch (SocketTimeoutException e) {
+                throw new l93(e, 2002);
+            } catch (IOException e2) {
+                throw new l93(e2, 2001);
+            }
+        }
+        int length2 = datagramPacket.getLength();
+        int i4 = this.n;
+        int min = Math.min(i4, i2);
+        System.arraycopy(this.a, length2 - i4, bArr, i, min);
+        this.n -= min;
+        return min;
     }
 }

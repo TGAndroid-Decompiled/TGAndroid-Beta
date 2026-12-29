@@ -1,49 +1,77 @@
 package defpackage;
 
-import org.telegram.ui.Components.RadialProgressView;
-public final class no6 implements Runnable {
-    public final byte a;
-    public final ae3 b;
-    public final eo6 c;
+import android.content.Context;
+public final class no6 extends lm6 {
+    public final byte e;
+    public final axa f;
 
-    public no6(byte b, ae3 ae3Var, eo6 eo6Var) {
-        this.a = b;
-        this.b = ae3Var;
-        this.c = eo6Var;
+    public no6(po6 po6Var, Context context, byte b) {
+        super(po6Var.y0, context);
+        this.e = b;
+        switch (b) {
+            case 1:
+                this.f = po6Var;
+                super(po6Var.y0, context);
+                return;
+            default:
+                this.f = po6Var;
+                return;
+        }
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        eo6 eo6Var = this.c;
-        ae3 ae3Var = this.b;
+    public final boolean a() {
+        byte b = this.e;
+        axa axaVar = this.f;
         switch (b) {
             case 0:
-                int i = eo6.J;
-                eo6Var.a();
-                nm.i3(new no6((byte) 1, ae3Var, eo6Var), 150L);
-                return;
+                return ((po6) axaVar).o0;
+            case 1:
+                return ((po6) axaVar).o0;
             default:
-                oo6 oo6Var = (oo6) ae3Var.b;
-                oo6Var.h(null);
-                RadialProgressView radialProgressView = oo6Var.m0.R.d;
-                RadialProgressView radialProgressView2 = eo6Var.h.d;
-                radialProgressView.getClass();
-                radialProgressView.a = radialProgressView2.a;
-                radialProgressView.b = radialProgressView2.b;
-                radialProgressView.L = radialProgressView2.L;
-                radialProgressView.M = radialProgressView2.M;
-                radialProgressView.N = radialProgressView2.N;
-                radialProgressView.c = radialProgressView2.c;
-                radialProgressView.n = radialProgressView2.n;
-                radialProgressView.e = radialProgressView2.e;
-                radialProgressView.H = radialProgressView2.H;
-                radialProgressView.J = radialProgressView2.J;
-                radialProgressView.K = radialProgressView2.K;
-                radialProgressView.d = radialProgressView2.d;
-                radialProgressView.I = radialProgressView2.I;
-                radialProgressView.b(85L);
-                return;
+                return ((mn6) axaVar).Q;
         }
+    }
+
+    @Override
+    public final boolean b() {
+        byte b = this.e;
+        axa axaVar = this.f;
+        switch (b) {
+            case 0:
+                if (getVisibility() != 0) {
+                    return false;
+                }
+                po6 po6Var = (po6) axaVar;
+                if (po6Var.e0 > 0 && po6Var.a0 != null) {
+                    return false;
+                }
+                return true;
+            case 1:
+                po6 po6Var2 = (po6) axaVar;
+                if (!isClickable() || getVisibility() != 0 || po6Var2.j0) {
+                    return false;
+                }
+                no6 no6Var = po6Var2.w;
+                if ((no6Var != null && no6Var.getVisibility() != 8) || po6Var2.o0) {
+                    return false;
+                }
+                return true;
+            default:
+                if (getVisibility() != 0) {
+                    return false;
+                }
+                mn6 mn6Var = (mn6) axaVar;
+                if (mn6Var.T > 0 && mn6Var.R != null) {
+                    return false;
+                }
+                return true;
+        }
+    }
+
+    public no6(mn6 mn6Var, Context context) {
+        super(mn6Var.e0, context);
+        this.e = (byte) 2;
+        this.f = mn6Var;
     }
 }

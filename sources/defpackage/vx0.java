@@ -26,21 +26,21 @@ public final class vx0 implements RequestDelegate {
                 return;
             case 1:
                 String str = LaunchActivity.I1;
-                nm.h3(new x76(tLObject, i, (byte) 1));
+                nm.h3(new a86(tLObject, i, (byte) 1));
                 return;
             case 2:
                 String str2 = LaunchActivity.I1;
-                nm.h3(new x76(tLObject, i, (byte) 0));
+                nm.h3(new a86(tLObject, i, (byte) 0));
                 return;
             case 3:
-                if (tLObject instanceof m0c) {
-                    ju7.a(i, (m0c) tLObject);
+                if (tLObject instanceof d3c) {
+                    rv7.a(i, (d3c) tLObject);
                     return;
                 }
                 return;
             case 4:
-                if (tLObject instanceof m0c) {
-                    ju7.a(i, (m0c) tLObject);
+                if (tLObject instanceof d3c) {
+                    rv7.a(i, (d3c) tLObject);
                     return;
                 }
                 return;
@@ -48,14 +48,14 @@ public final class vx0 implements RequestDelegate {
                 OpusDred.lambda$download$8(i, tLObject, tL_error);
                 return;
             case 6:
-                nm.h3(new x76(i, tLObject));
+                nm.h3(new a86(i, tLObject));
                 return;
             case 7:
                 VoIPGroupNotification.lambda$decline$3(i, tLObject, tL_error);
                 return;
             case 8:
-                if (tLObject instanceof jzc) {
-                    gj7.w1(i).f4((jzc) tLObject, false);
+                if (tLObject instanceof d2d) {
+                    mk7.w1(i).d4((d2d) tLObject, false);
                     return;
                 }
                 return;

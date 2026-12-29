@@ -4,29 +4,20 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 public final class dwd extends TLMethod {
-    public long chat_id;
-    private int flags;
-    public boolean revoke_history;
-    public b9c user_id;
-
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
+        return Vector.TLDeserialize(inputSerializedData, i, z, new akd((byte) 14));
     }
 
     @Override
     public final String getName() {
-        return "messages.deleteChatUser";
+        return "contacts.getStatuses";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1575461717);
-        int flag = TLObject.setFlag(this.flags, 1, this.revoke_history);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt64(this.chat_id);
-        this.user_id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-995929106);
     }
 }

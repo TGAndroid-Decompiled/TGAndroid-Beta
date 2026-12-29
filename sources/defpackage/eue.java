@@ -1,23 +1,40 @@
 package defpackage;
-
-import android.content.Context;
-import org.telegram.ui.ActionBar.e;
-public final class eue extends k06 {
-    public final long t2;
-    public final gue u2;
-
-    public eue(gue gueVar, Context context, int i, xo6 xo6Var, long j, e eVar, long j2) {
-        super(context, i, xo6Var, j, eVar, null);
-        this.u2 = gueVar;
-        this.t2 = j2;
+public enum eue extends wue {
+    public eue() {
+        super("AfterDoctypePublicKeyword", 54);
     }
 
     @Override
-    public final boolean I0() {
-        tub O0 = this.u2.b.getMessagesController().O0(Long.valueOf(this.t2));
-        if (O0 != null && pe2.y(3, O0)) {
-            return true;
+    public final void c(gse gseVar, yl1 yl1Var) {
+        char d = yl1Var.d();
+        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
+            if (d != '\"') {
+                if (d != '\'') {
+                    rse rseVar = wue.a;
+                    if (d != '>') {
+                        if (d != 65535) {
+                            gseVar.m(this);
+                            gseVar.c = wue.G0;
+                            return;
+                        }
+                        gseVar.l(this);
+                        gseVar.j();
+                        gseVar.c = rseVar;
+                        return;
+                    }
+                    gseVar.m(this);
+                    gseVar.j();
+                    gseVar.c = rseVar;
+                    return;
+                }
+                gseVar.m(this);
+                gseVar.c = wue.y0;
+                return;
+            }
+            gseVar.m(this);
+            gseVar.c = wue.x0;
+            return;
         }
-        return false;
+        gseVar.c = wue.w0;
     }
 }

@@ -1,81 +1,59 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public final class e1a extends g2 {
-    public static final ae3 n;
-    public static final ae3 r;
-    public static final ae3 s;
-    public static final ae3 w;
-    public long e;
-    public long[] f;
-    public int h;
+import android.os.SystemClock;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
+public final class e1a implements VideoSink {
+    public volatile no8 a;
+    public volatile dnf b;
+    public volatile int c;
+    public volatile int d;
+    public volatile long e;
+    public final um9 f = new um9(this, (byte) 20);
+    public final h1a h;
 
-    static {
-        mc4 mc4Var = new mc4(e1a.class, "SampleSizeBox.java");
-        n = mc4Var.e(mc4Var.d("getSampleSize", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "long"));
-        mc4Var.e(mc4Var.d("setSampleSize", "com.coremedia.iso.boxes.SampleSizeBox", "long", "sampleSize", "void"));
-        mc4Var.e(mc4Var.d("getSampleSizeAtIndex", "com.coremedia.iso.boxes.SampleSizeBox", "int", "index", "long"));
-        r = mc4Var.e(mc4Var.d("getSampleCount", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "long"));
-        mc4Var.e(mc4Var.d("getSampleSizes", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "[J"));
-        s = mc4Var.e(mc4Var.d("setSampleSizes", "com.coremedia.iso.boxes.SampleSizeBox", "[J", "sampleSizes", "void"));
-        w = mc4Var.e(mc4Var.d("toString", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "java.lang.String"));
+    public e1a(h1a h1aVar) {
+        this.h = h1aVar;
     }
 
-    @Override
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        this.e = lph.g(byteBuffer);
-        int a = hug.a(lph.g(byteBuffer));
-        this.h = a;
-        if (this.e == 0) {
-            this.f = new long[a];
-            for (int i = 0; i < this.h; i++) {
-                this.f[i] = lph.g(byteBuffer);
+    public final boolean a(long j) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (this.e < j) {
+            if (elapsedRealtime - j >= 700) {
+                return false;
             }
+            return true;
+        } else if (elapsedRealtime - this.e >= 5000) {
+            return false;
+        } else {
+            return true;
         }
     }
 
     @Override
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        byteBuffer.putInt((int) this.e);
-        if (this.e == 0) {
-            byteBuffer.putInt(this.f.length);
-            long[] jArr = this.f;
-            for (long j : jArr) {
-                byteBuffer.putInt((int) j);
-            }
-            return;
-        }
-        byteBuffer.putInt(this.h);
-    }
-
-    @Override
-    public final long getContentSize() {
-        int i;
-        if (this.e == 0) {
-            i = this.f.length << 2;
+    public final void onFrame(VideoFrame videoFrame) {
+        boolean z;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (elapsedRealtime - this.e > 5000) {
+            z = true;
         } else {
-            i = 0;
+            z = false;
         }
-        return i + 12;
-    }
-
-    public final String toString() {
-        int length;
-        fha b = mc4.b(w, this, this);
-        hk9.a().getClass();
-        hk9.b(b);
-        StringBuilder sb = new StringBuilder("SampleSizeBox[sampleSize=");
-        mq1.q(mc4.b(n, this, this));
-        sb.append(this.e);
-        sb.append(";sampleCount=");
-        mq1.q(mc4.b(r, this, this));
-        if (this.e > 0) {
-            length = this.h;
-        } else {
-            length = this.f.length;
+        this.e = elapsedRealtime;
+        int rotatedWidth = videoFrame.getRotatedWidth();
+        int rotatedHeight = videoFrame.getRotatedHeight();
+        if (rotatedWidth != this.c || rotatedHeight != this.d || z) {
+            this.c = rotatedWidth;
+            this.d = rotatedHeight;
+            nm.h3(this.f);
         }
-        return ss6.r(sb, length, "]");
+        no8 no8Var = this.a;
+        dnf dnfVar = this.b;
+        if (no8Var != null) {
+            no8Var.onFrame(videoFrame);
+        }
+        if (dnfVar != null) {
+            dnfVar.onFrame(videoFrame);
+        }
     }
 }

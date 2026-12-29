@@ -1,52 +1,80 @@
 package defpackage;
 
+import android.animation.AnimatorSet;
 import android.app.Activity;
 import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-public final class qt1 extends cg0 {
-    public final pxa K;
-    private Path L;
-    public final float[] M;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class qt1 extends FrameLayout {
+    public float a;
+    public float b;
+    public final yv1 c;
 
-    public qt1(Activity activity) {
+    public qt1(yv1 yv1Var, Activity activity) {
         super(activity);
-        this.K = new pxa();
-        this.L = new Path();
-        this.M = new float[8];
+        this.c = yv1Var;
+        setOnLongClickListener(new ku(this, (byte) 2));
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.r) {
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        yv1 yv1Var = this.c;
+        if (view == yv1Var.S2) {
             canvas.save();
-            RectF rectF = nm.P;
-            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-            int[] iArr = this.a.a1;
-            float f = iArr[0];
-            float[] fArr = this.M;
-            fArr[1] = f;
-            fArr[0] = f;
-            float f2 = iArr[1];
-            fArr[3] = f2;
-            fArr[2] = f2;
-            float f3 = iArr[2];
-            fArr[5] = f3;
-            fArr[4] = f3;
-            float f4 = iArr[3];
-            fArr[7] = f4;
-            fArr[6] = f4;
-            this.L.rewind();
-            this.L.addRoundRect(rectF, fArr, Path.Direction.CW);
-            canvas.clipPath(this.L);
-            int p = ro2.p(-1, 82);
-            pxa pxaVar = this.K;
-            pxaVar.h(p);
-            pxaVar.setBounds(0, 0, getWidth(), getHeight());
-            pxaVar.draw(canvas);
-            canvas.restore();
-            invalidate();
+            canvas.clipRect(0, 0, getMeasuredWidth(), nm.M(48.0f));
         }
+        bwa[] bwaVarArr = yv1Var.W2;
+        if (view != bwaVarArr[0] && view != bwaVarArr[1]) {
+            boolean drawChild = super.drawChild(canvas, view, j);
+            if (view == yv1Var.S2) {
+                canvas.restore();
+            }
+            return drawChild;
+        }
+        canvas.save();
+        canvas.clipRect(0, 0, getMeasuredWidth() - nm.M(38.0f), getMeasuredHeight());
+        boolean drawChild2 = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild2;
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        yv1 yv1Var = this.c;
+        if (yv1Var.T2) {
+            int i3 = 0;
+            while (true) {
+                AnimatorSet[] animatorSetArr = yv1Var.a3;
+                if (i3 < animatorSetArr.length) {
+                    AnimatorSet animatorSet = animatorSetArr[i3];
+                    if (animatorSet != null) {
+                        animatorSet.start();
+                    }
+                    i3++;
+                } else {
+                    yv1Var.T2 = false;
+                    return;
+                }
+            }
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        this.a = motionEvent.getY();
+        int action = motionEvent.getAction();
+        yv1 yv1Var = this.c;
+        if (action == 1) {
+            yv1Var.finishPreviewFragment();
+        } else if (motionEvent.getAction() == 2) {
+            float f = this.b - this.a;
+            yv1Var.movePreviewFragment(f);
+            if (f < 0.0f) {
+                this.b = this.a;
+            }
+        }
+        return super.onTouchEvent(motionEvent);
     }
 }

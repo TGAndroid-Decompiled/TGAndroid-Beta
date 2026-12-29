@@ -1,12 +1,13 @@
 package defpackage;
-public interface pyf {
-    void b(boolean z);
+public final class pyf extends qyf {
+    public final fv d;
 
-    void c();
+    public pyf(fv fvVar) {
+        this.d = fvVar;
+    }
 
-    void d();
-
-    void h();
-
-    void setCursor(String str);
+    public final void a() {
+        invalidateSelf();
+        this.d.S.setContentDescription(fj6.M0(2131750505, null));
+    }
 }

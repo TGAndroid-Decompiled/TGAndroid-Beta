@@ -4,7 +4,7 @@ import android.media.AudioTrack;
 public final class e60 {
     public final d60 a;
     public final int b;
-    public final pp6 c;
+    public final kq6 c;
     public byte d;
     public long e;
     public int f;
@@ -12,10 +12,10 @@ public final class e60 {
     public long h;
     public long i;
 
-    public e60(AudioTrack audioTrack, pp6 pp6Var) {
+    public e60(AudioTrack audioTrack, kq6 kq6Var) {
         this.a = new d60(audioTrack);
         this.b = audioTrack.getSampleRate();
-        this.c = pp6Var;
+        this.c = kq6Var;
         a(0);
     }
 
@@ -28,7 +28,7 @@ public final class e60 {
                         this.f = 500000;
                         return;
                     } else {
-                        vce.a();
+                        rfe.a();
                         return;
                     }
                 }

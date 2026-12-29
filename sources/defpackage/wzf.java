@@ -1,77 +1,57 @@
 package defpackage;
-public abstract class wzf {
-    public final g0g a;
-    public dx5[] b;
 
-    public wzf() {
-        this(new g0g());
+import org.telegram.tgnet.ConnectionsManager;
+public final class wzf implements Runnable {
+    public final byte a;
+    public final zzf b;
+    public final yzf c;
+
+    public wzf(zzf zzfVar, yzf yzfVar, byte b) {
+        this.a = b;
+        this.b = zzfVar;
+        this.c = yzfVar;
     }
 
-    public final void a() {
-        dx5[] dx5VarArr = this.b;
-        if (dx5VarArr != null) {
-            dx5 dx5Var = dx5VarArr[0];
-            dx5 dx5Var2 = dx5VarArr[1];
-            g0g g0gVar = this.a;
-            if (dx5Var2 == null) {
-                dx5Var2 = g0gVar.a.f(2);
-            }
-            if (dx5Var == null) {
-                dx5Var = g0gVar.a.f(1);
-            }
-            h(dx5.a(dx5Var, dx5Var2));
-            dx5 dx5Var3 = this.b[r2i.a(16)];
-            if (dx5Var3 != null) {
-                g(dx5Var3);
-            }
-            dx5 dx5Var4 = this.b[r2i.a(32)];
-            if (dx5Var4 != null) {
-                e(dx5Var4);
-            }
-            dx5 dx5Var5 = this.b[r2i.a(64)];
-            if (dx5Var5 != null) {
-                i(dx5Var5);
-            }
+    @Override
+    public final void run() {
+        byte b = this.a;
+        yzf yzfVar = this.c;
+        zzf zzfVar = this.b;
+        switch (b) {
+            case 0:
+                if (((yzf) zzfVar.c) == yzfVar) {
+                    zzfVar.d = null;
+                    zzfVar.l(yzfVar);
+                    return;
+                }
+                return;
+            case 1:
+                if (((yzf) zzfVar.c) == yzfVar) {
+                    wzf wzfVar = (wzf) zzfVar.d;
+                    if (wzfVar != null) {
+                        nm.r(wzfVar);
+                        zzfVar.d = null;
+                    }
+                    int i = yzfVar.d;
+                    if (i == 0) {
+                        zzfVar.l(yzfVar);
+                        return;
+                    }
+                    wzf wzfVar2 = new wzf(zzfVar, yzfVar, (byte) 2);
+                    zzfVar.e = wzfVar2;
+                    nm.i3(wzfVar2, 20000L);
+                    ao2 ao2Var = yzfVar.a;
+                    ((ConnectionsManager) ao2Var.b).checkWebProxyInternal(yzfVar.b, i, new xzf(zzfVar, yzfVar));
+                    return;
+                }
+                return;
+            default:
+                if (((yzf) zzfVar.c) == yzfVar) {
+                    zzfVar.e = null;
+                    zzfVar.l(yzfVar);
+                    return;
+                }
+                return;
         }
-    }
-
-    public abstract g0g b();
-
-    public void c(int i, dx5 dx5Var) {
-        if (this.b == null) {
-            this.b = new dx5[10];
-        }
-        for (int i2 = 1; i2 <= 512; i2 <<= 1) {
-            if ((i & i2) != 0) {
-                this.b[r2i.a(i2)] = dx5Var;
-            }
-        }
-    }
-
-    public void d(int i, dx5 dx5Var) {
-        if (i != 8) {
-            return;
-        }
-        ji6.l("Ignoring visibility inset not available for IME");
-    }
-
-    public abstract void f(dx5 dx5Var);
-
-    public abstract void h(dx5 dx5Var);
-
-    public wzf(g0g g0gVar) {
-        this.a = g0gVar;
-    }
-
-    public void e(dx5 dx5Var) {
-    }
-
-    public void g(dx5 dx5Var) {
-    }
-
-    public void i(dx5 dx5Var) {
-    }
-
-    public void j(int i, boolean z) {
     }
 }

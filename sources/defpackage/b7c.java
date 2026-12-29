@@ -2,20 +2,20 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class b7c extends t6c {
+public final class b7c extends y6c {
     @Override
     public final String getName() {
-        return "inputReplyToMonoForum";
+        return "inputGroupCallSlug";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.monoforum_peer_id = p5c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.slug = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1775660101);
-        this.monoforum_peer_id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-33127873);
+        outputSerializedData.writeString(this.slug);
     }
 }

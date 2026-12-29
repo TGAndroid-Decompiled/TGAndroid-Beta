@@ -1,28 +1,27 @@
 package defpackage;
-public final class p6f implements d8f {
-    public final byte a;
-    public final u6f b;
 
-    public p6f(u6f u6fVar, byte b) {
-        this.a = b;
-        this.b = u6fVar;
+import android.graphics.Typeface;
+import java.lang.reflect.Array;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+public final class p6f extends o6f {
+    @Override
+    public final Typeface i(Object obj) {
+        try {
+            Object newInstance = Array.newInstance(this.f, 1);
+            Array.set(newInstance, 0, obj);
+            return (Typeface) this.l.invoke(null, newInstance, "sans-serif", -1, -1);
+        } catch (IllegalAccessException | InvocationTargetException e) {
+            cze.i(e);
+            return null;
+        }
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        u6f u6fVar = this.b;
-        switch (b) {
-            case 0:
-                ((Boolean) obj).getClass();
-                u6fVar.dismiss();
-                return;
-            default:
-                u6fVar.h2 = (String) obj;
-                uaa uaaVar = u6fVar.o2;
-                nm.r(uaaVar);
-                nm.i3(uaaVar, 350L);
-                return;
-        }
+    public final Method l(Class cls) {
+        Class cls2 = Integer.TYPE;
+        Method declaredMethod = Typeface.class.getDeclaredMethod("createFromFamiliesWithDefault", Array.newInstance(cls, 1).getClass(), String.class, cls2, cls2);
+        declaredMethod.setAccessible(true);
+        return declaredMethod;
     }
 }

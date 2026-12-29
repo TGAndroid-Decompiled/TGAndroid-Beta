@@ -1,104 +1,142 @@
 package defpackage;
 
-import android.content.ContentValues;
-import android.net.Uri;
-import java.io.OutputStreamWriter;
-import org.telegram.messenger.GcmPushListenerService;
-import org.telegram.messenger.PushListenerController;
-import org.telegram.messenger.SmsReceiver;
+import android.accounts.Account;
+import android.accounts.AccountManager;
+import android.provider.ContactsContract;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
 import org.telegram.messenger.a;
-import org.telegram.ui.LaunchActivity;
 public final class nw2 implements Runnable {
     public final byte a;
-    public final String b;
+    public final jx2 b;
 
-    public nw2(nxf nxfVar, String str) {
-        this.a = (byte) 9;
-        this.b = str;
+    public nw2(jx2 jx2Var, byte b) {
+        this.a = b;
+        this.b = jx2Var;
+    }
+
+    private final void a() {
+        jx2 jx2Var = this.b;
+        if (jx2Var.i0.isEmpty() && !jx2Var.h) {
+            jx2Var.A(0L, true);
+            return;
+        }
+        synchronized (jx2Var.c) {
+            jx2Var.b = false;
+        }
+    }
+
+    private final void b() {
+        jx2 jx2Var = this.b;
+        synchronized (jx2Var.c) {
+            jx2Var.b = false;
+        }
+        jx2Var.getNotificationCenter().k(ex7.N, new Object[0]);
     }
 
     @Override
     public final void run() {
+        k2d f;
         switch (this.a) {
             case 0:
-                Uri parse = Uri.parse(this.b);
-                ContentValues contentValues = new ContentValues();
-                contentValues.put("last_time_contacted", Long.valueOf(System.currentTimeMillis()));
-                a.b.getContentResolver().update(parse, contentValues, null, null);
-                return;
-            case 1:
-                ue4.h(this.b).e(0L);
-                return;
-            case 2:
-                String str = this.b;
+                jx2 jx2Var = this.b;
+                AccountManager accountManager = AccountManager.get(a.b);
                 try {
-                    OutputStreamWriter outputStreamWriter = tg4.j().a;
-                    outputStreamWriter.write(tg4.j().b.format(System.currentTimeMillis()) + " W/tmessages: " + str + "\n");
-                    tg4.j().a.flush();
-                    return;
-                } catch (Exception e) {
-                    e.printStackTrace();
-                    return;
+                    Account[] accountsByType = accountManager.getAccountsByType("org.telegram.messenger");
+                    for (int i = 0; i < accountsByType.length; i++) {
+                        Account account = accountsByType[i];
+                        int i2 = 0;
+                        while (true) {
+                            if (i2 < 4) {
+                                if (t9f.h(i2).f() != null) {
+                                    if (account.name.equals("" + f.id)) {
+                                        if (i2 == jx2Var.currentAccount) {
+                                            jx2Var.a = account;
+                                        }
+                                    }
+                                }
+                                i2++;
+                            } else {
+                                try {
+                                    accountManager.removeAccount(accountsByType[i], null, null);
+                                } catch (Exception unused) {
+                                }
+                            }
+                        }
+                    }
+                } catch (Throwable unused2) {
                 }
-            case 3:
-                String str2 = this.b;
-                try {
-                    OutputStreamWriter outputStreamWriter2 = tg4.j().a;
-                    outputStreamWriter2.write(tg4.j().b.format(System.currentTimeMillis()) + " E/tmessages: " + str2 + "\n");
-                    tg4.j().a.flush();
-                    return;
-                } catch (Exception e2) {
-                    e2.printStackTrace();
-                    return;
-                }
-            case 4:
-                String str3 = this.b;
-                try {
-                    OutputStreamWriter outputStreamWriter3 = tg4.j().a;
-                    outputStreamWriter3.write(tg4.j().b.format(System.currentTimeMillis()) + " D/tmessages: " + str3 + "\n");
-                    tg4.j().a.flush();
-                    return;
-                } catch (Exception e3) {
-                    e3.printStackTrace();
-                    if (nm.H1(e3)) {
-                        LaunchActivity.E(1);
-                        return;
+                if (jx2Var.getUserConfig().o()) {
+                    synchronized (jx2Var.c) {
+                        if (!jx2Var.b) {
+                            jx2Var.b = true;
+                            Utilities.d.b(new nw2(jx2Var, (byte) 5));
+                        }
+                    }
+                    if (jx2Var.a == null) {
+                        try {
+                            Account account2 = new Account("" + jx2Var.getUserConfig().e(), "org.telegram.messenger");
+                            jx2Var.a = account2;
+                            accountManager.addAccountExplicitly(account2, "", null);
+                            return;
+                        } catch (Exception unused3) {
+                            return;
+                        }
                     }
                     return;
                 }
-            case 5:
-                String str4 = this.b;
-                int i = GcmPushListenerService.n;
-                if (y21.a) {
-                    tg4.b("Refreshed FCM token: " + str4);
-                }
-                a.v();
-                PushListenerController.sendRegistrationToServer(2, str4);
                 return;
-            case 6:
-                String str5 = this.b;
-                ib5 ib5Var = zmh.b;
-                if (ib5Var != null && str5.equals(ib5Var.d)) {
-                    zmh.b.c("STORAGE_CANCELED");
-                    zmh.b.e();
+            case 1:
+                jx2 jx2Var2 = this.b;
+                if (z21.a) {
+                    ug4.b("force import contacts");
+                }
+                jx2Var2.F(new HashMap(), true, true, true, true, false, false);
+                return;
+            case 2:
+                this.b.A(0L, false);
+                return;
+            case 3:
+                jx2 jx2Var3 = this.b;
+                if (jx2Var3.e()) {
+                    if (z21.a) {
+                        ug4.b("detected contacts change");
+                    }
+                    jx2Var3.F(jx2.q(jx2Var3.c0), true, false, true, false, true, false);
                     return;
                 }
                 return;
+            case 4:
+                jx2 jx2Var4 = this.b;
+                jx2Var4.s = false;
+                jx2Var4.q0 = 0;
+                return;
+            case 5:
+                a();
+                return;
+            case 6:
+                jx2 jx2Var5 = this.b;
+                try {
+                    if (jx2.w()) {
+                        a.b.getContentResolver().registerContentObserver(ContactsContract.Contacts.CONTENT_URI, true, new hx2(jx2Var5));
+                        return;
+                    }
+                    return;
+                } catch (Throwable unused4) {
+                    return;
+                }
             case 7:
-                String str6 = this.b;
-                int i2 = SmsReceiver.a;
-                yv7.e().k(267, str6);
+                b();
                 return;
             case 8:
-                nm.g(this.b);
+                cn7 messagesStorage = this.b.getMessagesStorage();
+                messagesStorage.a.b(new zl7(messagesStorage, true, (byte) 0));
                 return;
             default:
-                throw null;
+                jx2 jx2Var6 = this.b;
+                jx2Var6.n = true;
+                jx2Var6.getNotificationCenter().k(25, new Object[0]);
+                return;
         }
-    }
-
-    public nw2(String str, byte b) {
-        this.a = b;
-        this.b = str;
     }
 }

@@ -5,21 +5,21 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class mod extends TLMethod {
-    public w2c password;
+    public jac status;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return i5d.a(inputSerializedData, i, z);
+        return y1d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "auth.checkPassword";
+        return "account.reportSimStatus";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-779399914);
-        this.password.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(579297278);
+        this.status.serializeToStream(outputSerializedData);
     }
 }

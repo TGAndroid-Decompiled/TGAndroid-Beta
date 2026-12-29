@@ -1,35 +1,20 @@
 package defpackage;
 
-import org.telegram.ui.Components.s;
-public final class fx9 implements Runnable {
-    public final byte a;
-    public final mk4 b;
+import android.util.Size;
+public final class fx9 {
+    public final cz9 a;
+    public final dz9 b;
+    public final ez9 c;
+    public final Size d;
+    public final float e;
+    public final boolean f;
 
-    public fx9(mk4 mk4Var, byte b) {
-        this.a = b;
-        this.b = mk4Var;
-    }
-
-    @Override
-    public final void run() {
-        long cameraFlipElapsedMs;
-        byte b = this.a;
-        mk4 mk4Var = this.b;
-        switch (b) {
-            case 0:
-                s sVar = (s) mk4Var.a;
-                sVar.u0 = true;
-                StringBuilder sb = new StringBuilder("RoundVideo camera flip first frame: elapsedMs=");
-                cameraFlipElapsedMs = sVar.getCameraFlipElapsedMs();
-                sb.append(cameraFlipElapsedMs);
-                tg4.b(sb.toString());
-                sVar.B();
-                return;
-            default:
-                s sVar2 = (s) mk4Var.a;
-                sVar2.w();
-                sVar2.x(true);
-                return;
-        }
+    public fx9(cz9 cz9Var, dz9 dz9Var, ez9 ez9Var, Size size, float f, boolean z) {
+        this.a = cz9Var;
+        this.b = dz9Var;
+        this.c = ez9Var;
+        this.d = size;
+        this.e = f;
+        this.f = z;
     }
 }

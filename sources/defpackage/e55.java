@@ -1,8 +1,8 @@
 package defpackage;
+public final class e55 {
+    public final n55 a;
 
-import android.content.Context;
-public interface e55 extends py3 {
-    boolean d(int i, int i2);
-
-    l55 f(Context context, boolean z);
+    public e55(n55 n55Var, rdf rdfVar) {
+        this.a = n55Var;
+    }
 }

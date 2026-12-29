@@ -1,46 +1,39 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class fce extends TLMethod {
-    public byte[] data_gasless;
-    public byte[] data_normal;
+    public y4c channel;
+    public boolean dark;
     private int flags;
-    public String gaslessMessageBodyHash;
-    public String normalMessageBodyHash;
-    public long random_id;
-    public b9c user_id;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
+        TLObject tLObject;
+        if (963421692 != i) {
+            tLObject = null;
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.recent_posts_interactions = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (wjd) TLObject.TLdeserialize("stats.broadcastStats", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "wallet.sendTransfer";
+        return "stats.getBroadcastStats";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(-639247902);
-        int i = this.flags;
-        if (this.data_gasless != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 1, z);
+        outputSerializedData.writeInt32(-1421720550);
+        int flag = TLObject.setFlag(this.flags, 1, this.dark);
         this.flags = flag;
         outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeByteArray(this.data_normal);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeByteArray(this.data_gasless);
-        }
-        this.user_id.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt64(this.random_id);
+        this.channel.serializeToStream(outputSerializedData);
     }
 }

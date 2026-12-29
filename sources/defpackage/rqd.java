@@ -5,60 +5,57 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class rqd extends TLMethod {
-    public ArrayList<b9c> admins = new ArrayList<>();
-    public h2c channel;
-    public hub events_filter;
-    public int flags;
+    private int flags;
     public int limit;
-    public long max_id;
-    public long min_id;
-    public String q;
+    public String offset;
+    public String provider;
+    public String query;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
         TLObject tLObject;
-        if (-309659827 != i) {
+        if (852822840 != i) {
             tLObject = null;
         } else {
             ?? tLObject2 = new TLObject();
-            tLObject2.events = new ArrayList<>();
-            tLObject2.chats = new ArrayList<>();
-            tLObject2.users = new ArrayList<>();
+            tLObject2.models = new ArrayList<>();
             tLObject = tLObject2;
         }
-        return (j6d) TLObject.TLdeserialize("channels.adminLogResults", tLObject, inputSerializedData, i, z);
+        return (s7d) TLObject.TLdeserialize("agent.models", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "channels.getAdminLog";
+        return "agent.getModels";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
         boolean z;
-        outputSerializedData.writeInt32(870184064);
+        outputSerializedData.writeInt32(-388683502);
         int i = this.flags;
-        if (this.events_filter != null) {
+        boolean z2 = false;
+        if (this.query != null) {
             z = true;
         } else {
             z = false;
         }
         int flag = TLObject.setFlag(i, 1, z);
         this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.channel.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.q);
+        if (this.offset != null) {
+            z2 = true;
+        }
+        int flag2 = TLObject.setFlag(flag, 2, z2);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeString(this.provider);
         if (TLObject.hasFlag(this.flags, 1)) {
-            this.events_filter.serializeToStream(outputSerializedData);
+            outputSerializedData.writeString(this.query);
         }
         if (TLObject.hasFlag(this.flags, 2)) {
-            Vector.serialize(outputSerializedData, this.admins);
+            outputSerializedData.writeString(this.offset);
         }
-        outputSerializedData.writeInt64(this.max_id);
-        outputSerializedData.writeInt64(this.min_id);
         outputSerializedData.writeInt32(this.limit);
     }
 }

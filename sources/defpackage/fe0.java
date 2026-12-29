@@ -28,7 +28,7 @@ public final class fe0 extends ReplacementSpan {
         ImageReceiver imageReceiver = new ImageReceiver(view);
         this.b = imageReceiver;
         imageReceiver.N0 = true;
-        this.c = new sd0((wie) null);
+        this.c = new sd0((ule) null);
         imageReceiver.o0(nm.M(f));
         this.d = f;
         Paint paint = new Paint(1);
@@ -37,28 +37,28 @@ public final class fe0 extends ReplacementSpan {
         d(view);
     }
 
-    public static void a(CharSequence charSequence, xfe xfeVar) {
+    public static void a(CharSequence charSequence, tie tieVar) {
         if (charSequence != null && (charSequence instanceof Spannable)) {
             Spannable spannable = (Spannable) charSequence;
             for (fe0 fe0Var : (fe0[]) spannable.getSpans(0, spannable.length(), fe0.class)) {
-                fe0Var.d(xfeVar);
+                fe0Var.d(tieVar);
             }
         }
     }
 
-    public final void b(tub tubVar) {
+    public final void b(bxb bxbVar) {
         sd0 sd0Var = this.c;
-        sd0Var.o(tubVar);
-        this.b.S(tubVar, sd0Var, null);
+        sd0Var.o(bxbVar);
+        this.b.S(bxbVar, sd0Var, null);
     }
 
     public final void c(long j) {
         int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
         int i2 = this.e;
         if (i >= 0) {
-            e(gj7.w1(i2).b2(Long.valueOf(j)));
+            e(mk7.w1(i2).b2(Long.valueOf(j)));
         } else {
-            b(gj7.w1(i2).O0(Long.valueOf(-j)));
+            b(mk7.w1(i2).O0(Long.valueOf(-j)));
         }
     }
 
@@ -96,7 +96,7 @@ public final class fe0 extends ReplacementSpan {
                 int alpha2 = paint.getAlpha();
                 this.s = alpha2;
                 paint2.setAlpha(alpha2);
-                paint2.setShadowLayer(nm.M(1.0f), 0.0f, nm.M(0.66f), aje.q1(this.s / 255.0f, 855638016));
+                paint2.setShadowLayer(nm.M(1.0f), 0.0f, nm.M(0.66f), yle.q1(this.s / 255.0f, 855638016));
             }
             canvas.drawCircle((nm.M(this.d) / 2.0f) + 0.0f + f, ((i3 + i5) / 2.0f) + this.r, nm.M(this.d) / 2.0f, paint2);
         }
@@ -111,10 +111,10 @@ public final class fe0 extends ReplacementSpan {
         imageReceiver.g(canvas);
     }
 
-    public final void e(qzc qzcVar) {
+    public final void e(k2d k2dVar) {
         sd0 sd0Var = this.c;
-        sd0Var.p(qzcVar);
-        this.b.S(qzcVar, sd0Var, null);
+        sd0Var.p(k2dVar);
+        this.b.S(k2dVar, sd0Var, null);
     }
 
     @Override

@@ -6,69 +6,102 @@ import android.view.View;
 import android.view.ViewPropertyAnimator;
 public final class ne3 extends AnimatorListenerAdapter {
     public final byte a;
-    public final oe3 b;
-    public final ViewPropertyAnimator c;
+    public final ci9 b;
+    public final int c;
     public final View d;
-    public final qe3 e;
+    public final int e;
+    public final ViewPropertyAnimator f;
+    public final zva h;
 
-    public ne3(qe3 qe3Var, oe3 oe3Var, ViewPropertyAnimator viewPropertyAnimator, View view, byte b) {
+    public ne3(zva zvaVar, ci9 ci9Var, int i, View view, int i2, ViewPropertyAnimator viewPropertyAnimator, byte b) {
         this.a = b;
-        this.e = qe3Var;
-        this.b = oe3Var;
-        this.c = viewPropertyAnimator;
+        this.h = zvaVar;
+        this.b = ci9Var;
+        this.c = i;
         this.d = view;
+        this.e = i2;
+        this.f = viewPropertyAnimator;
+    }
+
+    @Override
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        int i = this.e;
+        int i2 = this.c;
+        View view = this.d;
+        switch (b) {
+            case 0:
+                if (i2 != 0) {
+                    view.setTranslationX(0.0f);
+                }
+                if (i != 0) {
+                    view.setTranslationY(0.0f);
+                    return;
+                }
+                return;
+            default:
+                if (i2 != 0) {
+                    view.setTranslationX(0.0f);
+                }
+                if (i != 0) {
+                    view.setTranslationY(0.0f);
+                }
+                View view2 = this.b.a;
+                if (view2 instanceof yi3) {
+                    ((yi3) view2).setMoving(false);
+                    return;
+                } else if (view2 instanceof kn3) {
+                    ((kn3) view2).a = false;
+                    return;
+                } else {
+                    return;
+                }
+        }
     }
 
     @Override
     public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        qe3 qe3Var = this.e;
-        View view = this.d;
-        ViewPropertyAnimator viewPropertyAnimator = this.c;
-        oe3 oe3Var = this.b;
+        ci9 ci9Var = this.b;
+        zva zvaVar = this.h;
+        ViewPropertyAnimator viewPropertyAnimator = this.f;
         switch (b) {
             case 0:
                 viewPropertyAnimator.setListener(null);
-                view.setAlpha(1.0f);
-                if (qe3Var.A(view) > 0.0f) {
-                    view.setScaleX(1.0f);
-                    view.setScaleY(1.0f);
-                }
-                view.setTranslationX(0.0f);
-                view.setTranslationY(0.0f);
-                kg9 kg9Var = oe3Var.a;
-                qe3Var.O();
-                qe3Var.d(oe3Var.a);
-                qe3Var.B.remove(oe3Var.a);
-                qe3Var.G();
+                re3 re3Var = (re3) zvaVar;
+                re3Var.P(ci9Var);
+                re3Var.v(ci9Var);
+                re3Var.z.remove(ci9Var);
+                re3Var.G();
+                re3Var.z(ci9Var);
                 return;
             default:
                 viewPropertyAnimator.setListener(null);
-                view.setAlpha(1.0f);
-                if (qe3Var.A(view) > 0.0f) {
-                    view.setScaleX(1.0f);
-                    view.setScaleY(1.0f);
+                bl3 bl3Var = (bl3) zvaVar;
+                bl3Var.v(ci9Var);
+                bl3Var.w.remove(ci9Var);
+                bl3Var.A();
+                View view = ci9Var.a;
+                if (view instanceof yi3) {
+                    ((yi3) view).setMoving(false);
+                } else if (view instanceof kn3) {
+                    ((kn3) view).a = false;
                 }
-                view.setTranslationX(0.0f);
-                view.setTranslationY(0.0f);
-                kg9 kg9Var2 = oe3Var.b;
-                qe3Var.O();
-                qe3Var.d(oe3Var.b);
-                qe3Var.B.remove(oe3Var.b);
-                qe3Var.G();
+                View view2 = this.d;
+                view2.setTranslationX(0.0f);
+                view2.setTranslationY(0.0f);
                 return;
         }
     }
 
     @Override
     public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                kg9 kg9Var = this.b.a;
-                return;
-            default:
-                kg9 kg9Var2 = this.b.b;
-                return;
-        }
+        byte b = this.a;
+    }
+
+    private final void a(Animator animator) {
+    }
+
+    private final void b(Animator animator) {
     }
 }

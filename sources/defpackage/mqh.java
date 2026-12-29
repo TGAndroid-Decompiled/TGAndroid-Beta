@@ -1,7 +1,25 @@
 package defpackage;
-public final class mqh extends i2h {
-    public final void c(mnh mnhVar) {
-        b();
-        vqh.q((vqh) this.b, mnhVar);
+
+import java.util.Collections;
+import java.util.Map;
+public final class mqh {
+    public static volatile mqh a;
+    public static volatile mqh b;
+    public static final mqh c;
+
+    static {
+        ?? obj = new Object();
+        Map map = Collections.EMPTY_MAP;
+        c = obj;
+    }
+
+    public static void a() {
+        if (a == null) {
+            synchronized (mqh.class) {
+                if (a == null) {
+                    a = c;
+                }
+            }
+        }
     }
 }

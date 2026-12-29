@@ -1,26 +1,9 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-public final class rgc extends pgc {
-    public String data;
-    public String title;
-
-    @Override
-    public final String getName() {
-        return "notificationSoundLocal";
-    }
-
+public final class rgc extends qgc {
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.title = inputSerializedData.readString(z);
-        this.data = inputSerializedData.readString(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2096391452);
-        outputSerializedData.writeString(this.title);
-        outputSerializedData.writeString(this.data);
+        this.wallpaper = m4d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 }

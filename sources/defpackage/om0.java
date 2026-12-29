@@ -8,8 +8,8 @@ public final class om0 {
     public int c;
     public final Object d;
 
-    public om0(View view, ArrayList arrayList, txa txaVar) {
-        this.d = new bf3(view.getContext(), new sxa(this, view, arrayList, txaVar));
+    public om0(View view, ArrayList arrayList, oza ozaVar) {
+        this.d = new cf3(view.getContext(), new nza(this, view, arrayList, ozaVar));
     }
 
     public om0(x1... x1VarArr) {

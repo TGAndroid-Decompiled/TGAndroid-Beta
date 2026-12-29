@@ -1,53 +1,90 @@
 package defpackage;
 
-import android.text.SpannableString;
-import android.text.TextUtils;
-import org.telegram.tgnet.tl.TL_iv;
-public final class ep9 implements Runnable {
-    public final byte a;
-    public final hu9 b;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+public final class ep9 {
+    public static ArrayList d;
+    public final int a;
+    public final String b;
+    public final List c;
 
-    public ep9(hu9 hu9Var, byte b) {
-        this.a = b;
-        this.b = hu9Var;
+    public ep9(int i, String str, String... strArr) {
+        this.a = i;
+        this.b = str;
+        this.c = Arrays.asList(strArr);
     }
 
-    @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                this.b.w();
-                return;
-            default:
-                hu9 hu9Var = this.b;
-                hu9Var.K = null;
-                nm0 nm0Var = hu9Var.y;
-                if (nm0Var != null) {
-                    TL_iv.PageBlock pageBlock = nm0Var.b;
-                    if ((pageBlock instanceof TL_iv.pageBlockPreformatted) && !TextUtils.isEmpty(((TL_iv.pageBlockPreformatted) pageBlock).language)) {
-                        String obj = hu9Var.f.getText().toString();
-                        if (!obj.equals(hu9Var.L)) {
-                            nm0 nm0Var2 = hu9Var.y;
-                            String str = ((TL_iv.pageBlockPreformatted) nm0Var2.b).language;
-                            int i = hu9Var.M + 1;
-                            hu9Var.M = i;
-                            vq2 vq2Var = new vq2(hu9Var, i, nm0Var2, obj, (byte) 6);
-                            kv8 kv8Var = fm2.a;
-                            SpannableString spannableString = new SpannableString(obj);
-                            String b = kv8.b(str);
-                            if (!b.isEmpty() && spannableString.length() != 0) {
-                                fm2.a.e(spannableString.toString(), b, new e92(spannableString, vq2Var, (byte) 8));
-                                return;
-                            } else {
-                                nm.h3(new zb2(vq2Var, spannableString, (byte) 20));
-                                return;
+    public static ArrayList a(String str) {
+        String trim;
+        if (str == null) {
+            trim = "";
+        } else {
+            trim = str.trim();
+        }
+        if (trim.startsWith("/")) {
+            trim = trim.substring(1);
+        }
+        String lowerCase = trim.toLowerCase();
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = d;
+        if (arrayList2 == null) {
+            ArrayList arrayList3 = new ArrayList();
+            d = arrayList3;
+            arrayList3.add(new ep9(2131231568, fj6.M0(2131753983, null), "#", "/h1", "/header", "/title", "/heading"));
+            d.add(new ep9(2131231569, fj6.M0(2131753982, null), "##", "/h2"));
+            d.add(new ep9(2131231570, fj6.M0(2131753981, null), "###", "/h3"));
+            d.add(new ep9(2131231571, fj6.M0(2131753980, null), "####", "/h4"));
+            d.add(new ep9(2131231572, fj6.M0(2131753979, null), "#####", "/h5"));
+            d.add(new ep9(2131231573, fj6.M0(2131753978, null), "######", "/h6"));
+            d.add(new ep9(2131231590, fj6.M0(2131753949, null), "|", "/quote"));
+            d.add(new ep9(2131231589, fj6.M0(2131753950, null), "/pullquote"));
+            d.add(new ep9(2131231561, fj6.M0(2131754008, null), "```", "/code", "/pre", "/preformatted"));
+            d.add(new ep9(2131231564, fj6.M0(2131753985, null), "/footer"));
+            d.add(new ep9(2131231574, fj6.M0(2131754004, null), "-", "/list"));
+            d.add(new ep9(2131231586, fj6.M0(2131754001, null), "1."));
+            d.add(new ep9(2131231607, fj6.M0(2131753957, null), "[]", "/todo", "/checklist"));
+            d.add(new ep9(2131231562, fj6.M0(2131753999, null), ">", "/toggle", "/details"));
+            d.add(new ep9(2131231558, fj6.M0(2131745539, null), "/button"));
+            d.add(new ep9(2131231594, fj6.M0(2131754000, null), "/table"));
+            d.add(new ep9(2131231579, fj6.M0(2131754002, null), "/math", "/latex", "/expression"));
+            d.add(new ep9(2131231563, fj6.M0(2131754006, null), "---"));
+            d.add(new ep9(2131231580, fj6.M0(2131754005, null), "/image", "/pic", "/picture", "/photo", "/img", "/media"));
+            d.add(new ep9(2131231580, fj6.M0(2131753998, null), "/video", "/vid", "/media"));
+            d.add(new ep9(2131231556, fj6.M0(2131754007, null), "/audio", "/music", "/media"));
+            d.add(new ep9(2131231578, fj6.M0(2131754003, null), "/map", "/location", "/venue"));
+            arrayList2 = d;
+        }
+        int size = arrayList2.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList2.get(i);
+            i++;
+            ep9 ep9Var = (ep9) obj;
+            if (!lowerCase.isEmpty()) {
+                String[] split = ep9Var.b.toLowerCase().split(" ");
+                int length = split.length;
+                int i2 = 0;
+                while (true) {
+                    if (i2 < length) {
+                        if (split[i2].startsWith(lowerCase)) {
+                            break;
+                        }
+                        i2++;
+                    } else {
+                        for (String str2 : ep9Var.c) {
+                            String lowerCase2 = str2.toLowerCase();
+                            if (lowerCase2.startsWith("/")) {
+                                lowerCase2 = lowerCase2.substring(1);
+                            }
+                            if (lowerCase2.startsWith(lowerCase)) {
                             }
                         }
-                        return;
                     }
-                    return;
                 }
-                return;
+            }
+            arrayList.add(ep9Var);
         }
+        return arrayList;
     }
 }

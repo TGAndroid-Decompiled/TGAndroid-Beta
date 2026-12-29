@@ -1,69 +1,25 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.ui.LaunchActivity;
-public final class hpb extends ViewGroup {
-    public final LaunchActivity a;
-    public final Rect b;
-    public View c;
-    public int d;
-    public int e;
-    public boolean f;
+import android.content.Context;
+public final class hpb extends bm5 {
+    public final vo r;
 
-    public hpb(LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.b = new Rect();
-        this.a = launchActivity;
-        setWillNotDraw(false);
-    }
-
-    public final void a(View view, Rect rect) {
-        View view2 = this.c;
-        if (view2 != null && view2 != view) {
-            removeView(view2);
-        }
-        this.c = view;
-        Rect rect2 = this.b;
-        if (rect != null) {
-            rect2.set(rect);
+    public hpb(Context context, ule uleVar) {
+        super(context, uleVar);
+        int i;
+        vo voVar = new vo(context, true, true, true);
+        this.r = voVar;
+        voVar.b(0.45f, 240L, i63.h);
+        if (fj6.a0) {
+            i = 3;
         } else {
-            rect2.setEmpty();
+            i = 5;
         }
-        if (view != null && view.getParent() != this) {
-            nm.F2(view);
-            addView(view);
-        }
-        requestLayout();
-        invalidate();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        if (this.c != null && this.f) {
-            canvas.drawColor(-16777216);
-        }
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        if (this.c == null) {
-            return;
-        }
-        if (!this.f) {
-            Rect rect = this.b;
-            if (!rect.isEmpty()) {
-                this.c.layout(rect.left, rect.top, rect.right, rect.bottom);
-                return;
-            }
-        }
-        this.c.layout(0, 0, i3 - i, i4 - i2);
-    }
-
-    @Override
-    public final void onMeasure(int r5, int r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hpb.onMeasure(int, int):void");
+        voVar.setGravity(i);
+        voVar.setTextSize(nm.M(15.0f));
+        voVar.setTypeface(nm.o());
+        ane.U(voVar, yle.F6, uleVar);
+        addView(voVar, euh.d(-2, 24.0f, (fj6.a0 ? 3 : 5) | 80, 24.0f, 0.0f, 24.0f, 0.0f));
+        ane.h(yle.b5, uleVar, this);
     }
 }

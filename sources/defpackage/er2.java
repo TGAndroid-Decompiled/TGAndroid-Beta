@@ -1,132 +1,25 @@
 package defpackage;
+public final class er2 extends gr2 {
+    public final byte f;
+    public final ir2 h;
 
-import j$.util.Objects;
-import java.util.AbstractSet;
-import java.util.Iterator;
-import java.util.Map;
-public final class er2 extends AbstractSet {
-    public final byte a;
-    public final hr2 b;
-
-    public er2(hr2 hr2Var, byte b) {
-        this.a = b;
-        this.b = hr2Var;
+    public er2(ir2 ir2Var, byte b) {
+        super(ir2Var);
+        this.f = b;
+        this.h = ir2Var;
     }
 
     @Override
-    public final void clear() {
-        byte b = this.a;
-        hr2 hr2Var = this.b;
+    public final Object a(int i) {
+        byte b = this.f;
+        ir2 ir2Var = this.h;
         switch (b) {
             case 0:
-                hr2Var.clear();
-                return;
+                return ir2Var.g(i);
+            case 1:
+                return new hr2(ir2Var, i);
             default:
-                hr2Var.clear();
-                return;
-        }
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        byte b = this.a;
-        hr2 hr2Var = this.b;
-        switch (b) {
-            case 0:
-                Map d = hr2Var.d();
-                if (d != null) {
-                    return d.entrySet().contains(obj);
-                }
-                if (obj instanceof Map.Entry) {
-                    Map.Entry entry = (Map.Entry) obj;
-                    int f = hr2Var.f(entry.getKey());
-                    if (f != -1 && qth.a(hr2Var.l(f), entry.getValue())) {
-                        return true;
-                    }
-                }
-                return false;
-            default:
-                return hr2Var.containsKey(obj);
-        }
-    }
-
-    @Override
-    public final Iterator iterator() {
-        byte b = this.a;
-        hr2 hr2Var = this.b;
-        switch (b) {
-            case 0:
-                Map d = hr2Var.d();
-                if (d != null) {
-                    return d.entrySet().iterator();
-                }
-                return new dr2(hr2Var, (byte) 1);
-            default:
-                Map d2 = hr2Var.d();
-                if (d2 != null) {
-                    return d2.keySet().iterator();
-                }
-                return new dr2(hr2Var, (byte) 0);
-        }
-    }
-
-    @Override
-    public final boolean remove(Object obj) {
-        byte b = this.a;
-        hr2 hr2Var = this.b;
-        switch (b) {
-            case 0:
-                Map d = hr2Var.d();
-                if (d != null) {
-                    return d.entrySet().remove(obj);
-                }
-                if (!(obj instanceof Map.Entry)) {
-                    return false;
-                }
-                Map.Entry entry = (Map.Entry) obj;
-                if (hr2Var.i()) {
-                    return false;
-                }
-                int e = hr2Var.e();
-                Object key = entry.getKey();
-                Object value = entry.getValue();
-                Object obj2 = hr2Var.b;
-                Objects.requireNonNull(obj2);
-                int[] iArr = hr2Var.c;
-                Objects.requireNonNull(iArr);
-                Object[] objArr = hr2Var.d;
-                Objects.requireNonNull(objArr);
-                Object[] objArr2 = hr2Var.e;
-                Objects.requireNonNull(objArr2);
-                int c = gch.c(key, value, e, obj2, iArr, objArr, objArr2);
-                if (c == -1) {
-                    return false;
-                }
-                hr2Var.h(c, e);
-                hr2Var.h--;
-                hr2Var.f += 32;
-                return true;
-            default:
-                Map d2 = hr2Var.d();
-                if (d2 != null) {
-                    return d2.keySet().remove(obj);
-                }
-                if (hr2Var.j(obj) == hr2.w) {
-                    return false;
-                }
-                return true;
-        }
-    }
-
-    @Override
-    public final int size() {
-        byte b = this.a;
-        hr2 hr2Var = this.b;
-        switch (b) {
-            case 0:
-                return hr2Var.size();
-            default:
-                return hr2Var.size();
+                return ir2Var.l(i);
         }
     }
 }

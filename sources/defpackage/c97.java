@@ -1,6 +1,12 @@
 package defpackage;
-public interface c97 {
-    boolean A0(j87 j87Var);
 
-    void e(j87 j87Var, boolean z);
+import org.telegram.tgnet.TLRPC;
+public final class c97 {
+    public final TLRPC.Document a;
+    public final Object b;
+
+    public c97(Object obj, TLRPC.Document document) {
+        this.a = document;
+        this.b = obj;
+    }
 }

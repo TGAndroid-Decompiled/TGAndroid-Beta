@@ -1,26 +1,10 @@
 package defpackage;
+public interface ju6 {
+    void c(rp8 rp8Var);
 
-import org.telegram.messenger.a;
-public final class ju6 implements Runnable {
-    public final byte a;
-    public final String b;
-    public final float c;
+    rp8 j();
 
-    public ju6(String str, float f, byte b) {
-        this.a = b;
-        this.b = str;
-        this.c = f;
-    }
+    long o();
 
-    @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                a.b.getSharedPreferences("media_saved_pos", 0).edit().putFloat(this.b, this.c).commit();
-                return;
-            default:
-                a.b.getSharedPreferences("media_saved_pos", 0).edit().putFloat(this.b, this.c).commit();
-                return;
-        }
-    }
+    boolean s();
 }

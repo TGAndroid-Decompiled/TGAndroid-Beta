@@ -3,137 +3,77 @@ package defpackage;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class o56 extends FrameLayout {
-    public final byte a;
-    public final rk8 b;
+public final class o56 extends h74 {
+    public final Paint h;
+    public long n;
+    public float r;
+    public float s;
+    public final jm8 w;
 
-    public o56(rk8 rk8Var, Context context, byte b) {
-        super(context);
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = rk8Var;
-                super(context);
-                setWillNotDraw(false);
-                return;
-            default:
-                this.b = rk8Var;
-                return;
-        }
+    public o56(jm8 jm8Var, Context context, zd3 zd3Var) {
+        super(context, zd3Var);
+        this.w = jm8Var;
+        Paint paint = new Paint();
+        this.h = paint;
+        setWillNotDraw(false);
+        paint.setStrokeWidth(nm.M(2.0f));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setColor(-1);
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 1:
-                super.onDraw(canvas);
-                rk8 rk8Var = this.b;
-                Paint paint = rk8Var.g1;
-                g48 g48Var = rk8Var.Y0;
-                paint.setAlpha((int) ((1.0f - rk8Var.i1) * g48Var.getAlpha() * 102.0f));
-                RectF rectF = nm.P;
-                g48Var.b(rectF);
-                p56 p56Var = rk8Var.G0;
-                int top = p56Var.getTop();
-                float translationY = g48Var.getTranslationY() + p56Var.getTranslationY() + g48Var.getTop() + top;
-                float f = rectF.left;
-                r48 r48Var = rk8Var.Z0;
-                rectF.set(nm.V1(f, r48Var.getLeft(), rk8Var.i1), nm.V1(rectF.top + translationY, r48Var.getTop() - r48Var.getTranslationY(), rk8Var.i1), nm.V1(rectF.right, r48Var.getRight(), rk8Var.i1), nm.V1(translationY + rectF.bottom, r48Var.getBottom() - r48Var.getTranslationY(), rk8Var.i1));
-                float M = nm.M(nm.Y1(rk8Var.i1, 32, 16));
-                Paint paint2 = rk8Var.h1;
-                int alpha = paint2.getAlpha();
-                paint2.setAlpha((int) (alpha * rk8Var.i1));
-                canvas.drawRoundRect(rectF, M, M, paint2);
-                paint2.setAlpha(alpha);
-                canvas.drawRoundRect(rectF, M, M, paint);
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
+        int i;
+        int i2;
+        Canvas canvas2;
+        super.onDraw(canvas);
+        long min = Math.min(16L, System.currentTimeMillis() - this.n);
+        this.n = System.currentTimeMillis();
+        jm8 jm8Var = this.w;
+        o74 o74Var = jm8Var.w0;
+        if (o74Var != null && !o74Var.r && o74Var.n) {
+            i = o74Var.getStickyX();
+            i2 = jm8Var.w0.getStickyY();
+        } else {
+            i = 0;
+            i2 = 0;
         }
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 0:
-                super.onLayout(z, i, i2, i3, i4);
-                rk8 rk8Var = this.b;
-                LinearLayout linearLayout = rk8Var.b1;
-                if (((ViewGroup.MarginLayoutParams) linearLayout.getLayoutParams()).topMargin == 0) {
-                    int M = nm.M(52.0f) + getPaddingLeft();
-                    int width = ((getWidth() - getPaddingRight()) - nm.M(12.0f)) - rk8Var.d1.getMeasuredWidth();
-                    int measuredWidth = linearLayout.getMeasuredWidth();
-                    int left = linearLayout.getLeft();
-                    if (left + measuredWidth > width) {
-                        left = width - measuredWidth;
-                    }
-                    if (left >= M) {
-                        M = left;
-                    }
-                    if (M != linearLayout.getLeft()) {
-                        linearLayout.layout(M, linearLayout.getTop(), measuredWidth + M, linearLayout.getBottom());
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                return;
+        float f = this.r;
+        if (i != 0) {
+            if (f != 1.0f) {
+                this.r = zt6.B((float) min, 150.0f, f, 1.0f);
+                invalidate();
+            }
+        } else if (f != 0.0f) {
+            this.r = oq1.v((float) min, 150.0f, f, 0.0f);
+            invalidate();
         }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int M;
-        switch (this.a) {
-            case 0:
-                super.onMeasure(i, i2);
-                int measuredWidth = ((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - nm.M(52.0f);
-                rk8 rk8Var = this.b;
-                int measuredWidth2 = (measuredWidth - rk8Var.d1.getMeasuredWidth()) - nm.M(12.0f);
-                int M2 = nm.M(48.0f);
-                TextView textView = rk8Var.c1;
-                int ceil = M2 + ((int) Math.ceil(vs8.e(textView, textView.getPaint())));
-                ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) rk8Var.b1.getLayoutParams();
-                if (ceil <= measuredWidth2) {
-                    M = 0;
-                } else {
-                    M = nm.M(40.0f);
-                }
-                if (marginLayoutParams.topMargin != M) {
-                    marginLayoutParams.topMargin = M;
-                    super.onMeasure(i, i2);
-                    return;
-                }
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
+        float f2 = this.s;
+        if (i2 != 0) {
+            if (f2 != 1.0f) {
+                this.s = zt6.B((float) min, 150.0f, f2, 1.0f);
+                invalidate();
+            }
+        } else if (f2 != 0.0f) {
+            this.s = oq1.v((float) min, 150.0f, f2, 0.0f);
+            invalidate();
         }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 1:
-                if (motionEvent.getActionMasked() == 0) {
-                    rk8 rk8Var = this.b;
-                    if (rk8Var.j1) {
-                        rk8Var.v0(false);
-                        return true;
-                    }
-                }
-                return super.onTouchEvent(motionEvent);
-            default:
-                return super.onTouchEvent(motionEvent);
+        float f3 = this.s;
+        int i3 = (f3 > 0.0f ? 1 : (f3 == 0.0f ? 0 : -1));
+        Paint paint = this.h;
+        if (i3 != 0) {
+            paint.setAlpha((int) (f3 * 255.0f));
+            float measuredHeight = getMeasuredHeight() / 2.0f;
+            canvas2 = canvas;
+            canvas2.drawLine(0.0f, measuredHeight, getMeasuredWidth(), measuredHeight, paint);
+        } else {
+            canvas2 = canvas;
+        }
+        float f4 = this.r;
+        if (f4 != 0.0f) {
+            paint.setAlpha((int) (f4 * 255.0f));
+            float measuredWidth = getMeasuredWidth() / 2.0f;
+            canvas2.drawLine(measuredWidth, 0.0f, measuredWidth, getMeasuredHeight(), paint);
         }
     }
 }

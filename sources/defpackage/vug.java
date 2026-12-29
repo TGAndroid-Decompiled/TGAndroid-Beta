@@ -1,17 +1,32 @@
 package defpackage;
-public final class vug implements mz7 {
-    public static final vug a = new Object();
+public final class vug implements nwg {
+    public nwg[] a;
 
-    static {
-        fhg.l(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, new ilg(1)), 2)), 3)));
+    @Override
+    public final boolean zza(Class cls) {
+        for (nwg nwgVar : this.a) {
+            if (nwgVar.zza(cls)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
+    public final d0h zzb(Class cls) {
+        nwg[] nwgVarArr;
+        String str;
+        for (nwg nwgVar : this.a) {
+            if (nwgVar.zza(cls)) {
+                return nwgVar.zzb(cls);
+            }
         }
-        throw new ClassCastException();
+        String name = cls.getName();
+        if (name.length() != 0) {
+            str = "No factory is available for message type: ".concat(name);
+        } else {
+            str = new String("No factory is available for message type: ");
+        }
+        throw new UnsupportedOperationException(str);
     }
 }

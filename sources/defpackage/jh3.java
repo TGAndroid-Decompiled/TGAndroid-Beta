@@ -1,138 +1,34 @@
 package defpackage;
-public final class jh3 implements Runnable {
-    public final byte a;
-    public final lh3 b;
-    public final Runnable c;
-    public final ae3 d;
 
-    public jh3(lh3 lh3Var, Runnable runnable, ae3 ae3Var, byte b) {
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
+public final class jh3 implements nh3 {
+    public final byte a;
+    public final mh3 b;
+    public final Runnable c;
+    public final long d;
+    public final long e;
+    public final TimeUnit f;
+
+    public jh3(mh3 mh3Var, Runnable runnable, long j, long j2, TimeUnit timeUnit, byte b) {
         this.a = b;
-        this.b = lh3Var;
+        this.b = mh3Var;
         this.c = runnable;
-        this.d = ae3Var;
+        this.d = j;
+        this.e = j2;
+        this.f = timeUnit;
     }
 
     @Override
-    public final void run() {
+    public final ScheduledFuture a(be3 be3Var) {
         byte b = this.a;
-        final ae3 ae3Var = this.d;
-        final Runnable runnable = this.c;
-        lh3 lh3Var = this.b;
+        Runnable runnable = this.c;
+        mh3 mh3Var = this.b;
         switch (b) {
             case 0:
-                lh3Var.a.execute(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        ae3 ae3Var2 = ae3Var;
-                        Runnable runnable2 = runnable;
-                        switch (b2) {
-                            case 0:
-                                try {
-                                    runnable2.run();
-                                    return;
-                                } catch (Exception e) {
-                                    ((nh3) ae3Var2.b).l(e);
-                                    throw e;
-                                }
-                            case 1:
-                                try {
-                                    runnable2.run();
-                                    return;
-                                } catch (Exception e2) {
-                                    ((nh3) ae3Var2.b).l(e2);
-                                    return;
-                                }
-                            default:
-                                nh3 nh3Var = (nh3) ae3Var2.b;
-                                try {
-                                    runnable2.run();
-                                    nh3Var.k(null);
-                                    return;
-                                } catch (Exception e3) {
-                                    nh3Var.l(e3);
-                                    return;
-                                }
-                        }
-                    }
-                });
-                return;
-            case 1:
-                lh3Var.a.execute(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        ae3 ae3Var2 = ae3Var;
-                        Runnable runnable2 = runnable;
-                        switch (b2) {
-                            case 0:
-                                try {
-                                    runnable2.run();
-                                    return;
-                                } catch (Exception e) {
-                                    ((nh3) ae3Var2.b).l(e);
-                                    throw e;
-                                }
-                            case 1:
-                                try {
-                                    runnable2.run();
-                                    return;
-                                } catch (Exception e2) {
-                                    ((nh3) ae3Var2.b).l(e2);
-                                    return;
-                                }
-                            default:
-                                nh3 nh3Var = (nh3) ae3Var2.b;
-                                try {
-                                    runnable2.run();
-                                    nh3Var.k(null);
-                                    return;
-                                } catch (Exception e3) {
-                                    nh3Var.l(e3);
-                                    return;
-                                }
-                        }
-                    }
-                });
-                return;
+                return mh3Var.b.scheduleAtFixedRate(new kh3(mh3Var, runnable, be3Var, (byte) 0), this.d, this.e, this.f);
             default:
-                lh3Var.a.execute(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        ae3 ae3Var2 = ae3Var;
-                        Runnable runnable2 = runnable;
-                        switch (b2) {
-                            case 0:
-                                try {
-                                    runnable2.run();
-                                    return;
-                                } catch (Exception e) {
-                                    ((nh3) ae3Var2.b).l(e);
-                                    throw e;
-                                }
-                            case 1:
-                                try {
-                                    runnable2.run();
-                                    return;
-                                } catch (Exception e2) {
-                                    ((nh3) ae3Var2.b).l(e2);
-                                    return;
-                                }
-                            default:
-                                nh3 nh3Var = (nh3) ae3Var2.b;
-                                try {
-                                    runnable2.run();
-                                    nh3Var.k(null);
-                                    return;
-                                } catch (Exception e3) {
-                                    nh3Var.l(e3);
-                                    return;
-                                }
-                        }
-                    }
-                });
-                return;
+                return mh3Var.b.scheduleWithFixedDelay(new kh3(mh3Var, runnable, be3Var, (byte) 2), this.d, this.e, this.f);
         }
     }
 }

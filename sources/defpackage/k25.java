@@ -1,106 +1,97 @@
 package defpackage;
 
-import android.content.Context;
+import android.animation.ValueAnimator;
 import android.graphics.Canvas;
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-public final class k25 extends FrameLayout {
-    public final byte a = 0;
-    public float b;
-    public final KeyEvent.Callback c;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class k25 extends Drawable {
+    public final Paint a;
+    private final Path b;
+    public float c;
+    public ValueAnimator d;
+    public boolean e;
 
-    public k25(Context context, LinearLayout linearLayout) {
-        super(context);
-        this.b = 1.0f;
-        this.c = linearLayout;
-        addView(linearLayout);
+    public k25() {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Path();
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeWidth(nm.M(1.33f));
     }
 
-    public final void a(float f) {
-        this.b = f;
-        setAlpha(Math.max(0.0f, Math.min(1.0f, (Math.max(0.0f, Math.min(1.0f, f)) - 0.15f) / 0.7f)));
-        requestLayout();
-        invalidate();
+    public final void a(float f, float f2, float f3, float f4, Canvas canvas) {
+        this.b.rewind();
+        float f5 = f3 * 4.0f;
+        float f6 = (f2 - f5) * f;
+        this.b.moveTo((27.0f - f4) * f, f6);
+        this.b.lineTo(27.0f * f, (f2 + f5) * f);
+        this.b.lineTo((27.0f + f4) * f, f6);
+        canvas.drawPath(this.b, this.a);
+    }
+
+    public final void b(boolean z) {
+        float f;
+        if (this.e == z) {
+            return;
+        }
+        this.e = z;
+        ValueAnimator valueAnimator = this.d;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        float f2 = this.c;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+        this.d = ofFloat;
+        ofFloat.addUpdateListener(new od4(this, (byte) 15));
+        this.d.setDuration(200L);
+        this.d.setInterpolator(i63.g);
+        this.d.start();
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        switch (this.a) {
-            case 0:
-                float f = this.b;
-                if (f >= 1.0f) {
-                    return super.drawChild(canvas, view, j);
-                }
-                float max = Math.max(0.01f, f);
-                canvas.save();
-                canvas.scale(max, max, view.getLeft(), getHeight() / 2.0f);
-                boolean drawChild = super.drawChild(canvas, view, j);
-                canvas.restore();
-                return drawChild;
-            default:
-                return super.drawChild(canvas, view, j);
-        }
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        canvas.save();
+        canvas.translate(bounds.left, bounds.top);
+        float width = bounds.width() / 54.0f;
+        float f = this.c;
+        float V1 = nm.V1(8.75f, 7.75f, f);
+        a(width, nm.V1(15.5f, 18.5f, f), nm.V1(-1.0f, 1.0f, f), V1, canvas);
+        a(width, nm.V1(38.5f, 35.5f, f), nm.V1(1.0f, -1.0f, f), V1, canvas);
+        canvas.restore();
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        switch (this.a) {
-            case 1:
-                super.onAttachedToWindow();
-                n41.a(((gab) this.c).c, new tz(this, (byte) 22));
-                return;
-            default:
-                super.onAttachedToWindow();
-                return;
-        }
+    public final int getIntrinsicHeight() {
+        return nm.M(18.0f);
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        switch (this.a) {
-            case 1:
-                super.onDetachedFromWindow();
-                n41.h(((gab) this.c).c);
-                return;
-            default:
-                super.onDetachedFromWindow();
-                return;
-        }
+    public final int getIntrinsicWidth() {
+        return nm.M(18.0f);
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 0:
-                int round = Math.round(nm.M(4.0f) * this.b);
-                LinearLayout linearLayout = (LinearLayout) this.c;
-                linearLayout.layout(round, 0, linearLayout.getMeasuredWidth() + round, linearLayout.getMeasuredHeight());
-                return;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                return;
-        }
+    public final int getOpacity() {
+        return -3;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                LinearLayout linearLayout = (LinearLayout) this.c;
-                linearLayout.measure(0, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 1073741824));
-                setMeasuredDimension(Math.round((nm.M(4.0f) + linearLayout.getMeasuredWidth()) * this.b), View.MeasureSpec.getSize(i2));
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
     }
 
-    public k25(gab gabVar, Context context, float f) {
-        super(context);
-        this.c = gabVar;
-        this.b = f;
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

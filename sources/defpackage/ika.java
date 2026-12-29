@@ -1,27 +1,22 @@
 package defpackage;
-
-import android.content.Context;
-import android.view.View;
-public final class ika extends c3f {
-    public static final int b = 0;
+public final class ika {
+    public static final ika a;
+    public static final ika b;
+    public static final ika[] c;
 
     static {
-        c3f.h(new c3f());
+        ?? r0 = new Enum("CRASHLYTICS", 0);
+        a = r0;
+        ?? r1 = new Enum("PERFORMANCE", 1);
+        b = r1;
+        c = new ika[]{r0, r1, new Enum("MATT_SAYS_HI", 2)};
     }
 
-    @Override
-    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
-        Object obj = d3fVar.H;
-        if (obj instanceof r09) {
-            r09 r09Var = (r09) obj;
-            ((kka) view).b(d3fVar.m, r09Var.d, r09Var.e, z);
-        } else if (obj instanceof ui7) {
-            ((kka) view).a(d3fVar.m, ((ui7) obj).b, true, z);
-        }
+    public static ika valueOf(String str) {
+        return (ika) Enum.valueOf(ika.class, str);
     }
 
-    @Override
-    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
-        return new kka(context);
+    public static ika[] values() {
+        return (ika[]) c.clone();
     }
 }

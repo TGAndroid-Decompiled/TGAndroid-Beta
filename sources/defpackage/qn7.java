@@ -1,24 +1,8 @@
 package defpackage;
-public final class qn7 extends p2 implements Runnable {
-    public final Runnable n;
+public final class qn7 extends xb3 {
+    public long r;
 
-    public qn7(Runnable runnable) {
-        runnable.getClass();
-        this.n = runnable;
-    }
-
-    @Override
-    public final String j() {
-        return "task=[" + this.n + "]";
-    }
-
-    @Override
-    public final void run() {
-        try {
-            this.n.run();
-        } catch (Throwable th) {
-            m(th);
-            throw th;
-        }
+    public qn7() {
+        super(1, 0);
     }
 }

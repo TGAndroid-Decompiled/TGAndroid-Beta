@@ -1,3 +1,7 @@
 package defpackage;
-public interface c44 {
+
+import org.telegram.tgnet.TLRPC;
+public final class c44 {
+    public TLRPC.TL_messages_stickerSet a;
+    public long b;
 }

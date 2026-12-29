@@ -1,34 +1,37 @@
 package defpackage;
 public final class p43 implements Runnable {
     public final byte a;
-    public final r43 b;
+    public final s43 b;
+    public final Throwable c;
 
-    public p43(r43 r43Var, byte b) {
+    public p43(s43 s43Var, Throwable th, byte b) {
         this.a = b;
-        this.b = r43Var;
+        this.b = s43Var;
+        this.c = th;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        r43 r43Var = this.b;
+        Throwable th = this.c;
+        s43 s43Var = this.b;
         switch (b) {
             case 0:
-                c43 c43Var = r43Var.f;
-                if (c43Var != null) {
-                    c43Var.r(new r23("Failed to launch the selector UI. Hint: ensure the `context` parameter is an Activity-based context.", (byte) 2));
+                d43 d43Var = s43Var.f;
+                if (d43Var != null) {
+                    d43Var.r(new o33(new h1((byte) 26), th.getMessage()));
                     return;
                 } else {
-                    uy5.f("callback");
+                    vy5.f("callback");
                     throw null;
                 }
             default:
-                c43 c43Var2 = r43Var.f;
-                if (c43Var2 != null) {
-                    c43Var2.r(new n33(new h1((byte) 26), "Upon handling create public key credential response, fido module giving null bytes indicating internal error"));
+                d43 d43Var2 = s43Var.f;
+                if (d43Var2 != null) {
+                    d43Var2.r(new s23(th.getMessage(), (byte) 2));
                     return;
                 } else {
-                    uy5.f("callback");
+                    vy5.f("callback");
                     throw null;
                 }
         }

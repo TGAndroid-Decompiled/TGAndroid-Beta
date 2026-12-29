@@ -1,64 +1,65 @@
 package defpackage;
+public final class lh8 {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public String e;
 
-import android.view.KeyEvent;
-import android.view.View;
-public final class lh8 implements re, ok, af9, k8 {
-    public final byte a;
-    public final sh8 b;
-
-    public lh8(sh8 sh8Var, byte b) {
-        this.a = b;
-        this.b = sh8Var;
-    }
-
-    @Override
-    public final void C(int i, int i2, boolean z) {
-        byte b = this.a;
-        sh8 sh8Var = this.b;
-        switch (b) {
-            case 1:
-                sh8Var.r0(i, z);
-                return;
-            default:
-                sh8Var.r0(i, z);
-                return;
+    public final String a(String str, String str2, String str3) {
+        StringBuilder sb = new StringBuilder(20);
+        boolean z = false;
+        int i = 0;
+        boolean z2 = false;
+        boolean z3 = false;
+        for (int i2 = 0; i2 < this.e.length(); i2++) {
+            char charAt = this.e.charAt(i2);
+            if (charAt != '#') {
+                if (charAt != '(') {
+                    if (charAt != 'c') {
+                        if (charAt == 'n') {
+                            if (str3 != null) {
+                                sb.append(str3);
+                            }
+                            z2 = true;
+                        }
+                    } else {
+                        if (str2 != null) {
+                            sb.append(str2);
+                        }
+                        z = true;
+                    }
+                } else if (i < str.length()) {
+                    z3 = true;
+                }
+                if (charAt == ' ' && i2 > 0) {
+                    int i3 = i2 - 1;
+                    if (this.e.charAt(i3) == 'n') {
+                        if (str3 == null) {
+                        }
+                    }
+                    if (this.e.charAt(i3) == 'c' && str2 == null) {
+                    }
+                }
+                if (i < str.length() || (z3 && charAt == ')')) {
+                    sb.append(this.e.substring(i2, i2 + 1));
+                    if (charAt == ')') {
+                        z3 = false;
+                    }
+                }
+            } else if (i < str.length()) {
+                int i4 = i + 1;
+                sb.append(str.substring(i, i4));
+                i = i4;
+            } else if (z3) {
+                sb.append(" ");
+            }
         }
-    }
-
-    @Override
-    public final boolean f(int i, View view) {
-        sh8 sh8Var = this.b;
-        if (sh8Var.c0) {
-            sh8Var.n0(view, sh8Var.N.e.get(i));
-            return true;
-        } else if (view instanceof lg8) {
-            og9 og9Var = sh8Var.Z;
-            boolean z = !((lg8) view).d();
-            sh8Var.b0 = z;
-            og9Var.d(i, view, z);
-            return false;
-        } else {
-            return false;
+        if (str2 != null && !z) {
+            sb.insert(0, str2.concat(" "));
+        } else if (str3 != null && !z2) {
+            sb.insert(0, str3);
         }
-    }
-
-    @Override
-    public final void n(KeyEvent keyEvent) {
-        sh8 sh8Var;
-        m8 m8Var;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (m8Var = (sh8Var = this.b).q0) != null && m8Var.isShowing()) {
-            sh8Var.q0.d(true);
-        }
-    }
-
-    @Override
-    public final void u(ze zeVar, int i) {
-        sh8 sh8Var = this.b;
-        rh8 rh8Var = sh8Var.x0;
-        if (rh8Var != null) {
-            rh8Var.b();
-        } else {
-            sh8Var.k0();
-        }
+        return sb.toString();
     }
 }

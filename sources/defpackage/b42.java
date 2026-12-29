@@ -1,32 +1,32 @@
 package defpackage;
-public final class b42 implements g42 {
-    public final byte a;
-    public final qzc b;
 
-    public b42(qzc qzcVar, byte b) {
+import java.util.ArrayList;
+public final class b42 implements h42 {
+    public final byte a;
+    public final gx2 b;
+
+    public b42(gx2 gx2Var, byte b) {
         this.a = b;
-        this.b = qzcVar;
+        this.b = gx2Var;
     }
 
     @Override
     public final String run() {
-        sf8 g;
-        StringBuilder sb;
-        String str;
         byte b = this.a;
-        qzc qzcVar = this.b;
+        gx2 gx2Var = this.b;
         switch (b) {
             case 0:
-                g = sf8.g();
-                sb = new StringBuilder("+");
-                str = qzcVar.phone;
-                break;
+                ArrayList arrayList = gx2Var.e;
+                if (arrayList.isEmpty()) {
+                    return "";
+                }
+                return kh8.g().f((String) arrayList.get(0));
             default:
-                g = sf8.g();
-                sb = new StringBuilder("+");
-                str = qzcVar.phone;
-                break;
+                ArrayList arrayList2 = gx2Var.e;
+                if (arrayList2.isEmpty()) {
+                    return "";
+                }
+                return kh8.g().f((String) arrayList2.get(0));
         }
-        return emb.l(sb, str, g);
     }
 }

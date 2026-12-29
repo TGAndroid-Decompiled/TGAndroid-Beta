@@ -1,3 +1,3 @@
 package defpackage;
-public final class ox2 extends k93 {
+public interface ox2 {
 }

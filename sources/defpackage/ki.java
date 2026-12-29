@@ -49,9 +49,9 @@ public final class ki implements View.OnClickListener {
                         j = 180;
                     }
                     animatorSet2.setDuration(j);
-                    dz0Var.B0.setInterpolator(h63.g);
+                    dz0Var.B0.setInterpolator(i63.g);
                     dz0Var.B0.addListener(new qo(dz0Var, intValue, (byte) 2));
-                    yv7.e().k(101, 512);
+                    ex7.e().k(101, 512);
                     dz0Var.B0.start();
                     if (dz0Var.Z == 4 && (num = dz0Var.a0) != null) {
                         int currentTextColor = ((xy0) arrayList.get(num.intValue())).getTextView().getCurrentTextColor();
@@ -59,13 +59,13 @@ public final class ki implements View.OnClickListener {
                         ValueAnimator ofArgb = ValueAnimator.ofArgb(currentTextColor, currentTextColor2);
                         ofArgb.addUpdateListener(new ry0(dz0Var, (byte) 6));
                         ofArgb.setDuration(130L);
-                        h63 h63Var = h63.f;
-                        ofArgb.setInterpolator(h63Var);
+                        i63 i63Var = i63.f;
+                        ofArgb.setInterpolator(i63Var);
                         ofArgb.start();
                         ValueAnimator ofArgb2 = ValueAnimator.ofArgb(currentTextColor2, currentTextColor);
                         ofArgb2.addUpdateListener(new ty0(dz0Var, intValue, (byte) 0));
                         ofArgb2.setDuration(130L);
-                        ofArgb2.setInterpolator(h63Var);
+                        ofArgb2.setInterpolator(i63Var);
                         ofArgb2.start();
                         return;
                     }

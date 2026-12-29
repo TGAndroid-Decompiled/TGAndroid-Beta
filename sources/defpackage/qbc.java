@@ -1,10 +1,23 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-public final class qbc extends pbc {
+import org.telegram.tgnet.OutputSerializedData;
+public final class qbc extends nbc {
+    public String slug;
+
+    @Override
+    public final String getName() {
+        return "inputThemeSlug";
+    }
+
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.title = inputSerializedData.readString(z);
-        this.chat_id = inputSerializedData.readInt32(z);
+        this.slug = inputSerializedData.readString(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-175567375);
+        outputSerializedData.writeString(this.slug);
     }
 }

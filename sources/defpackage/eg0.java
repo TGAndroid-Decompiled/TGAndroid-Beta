@@ -23,7 +23,7 @@ public final class eg0 extends Drawable implements Drawable.Callback {
         uo uoVar = new uo(false, false, false);
         this.b = uoVar;
         uoVar.x(nm.r1("fonts/rcondensedbold.ttf"));
-        uoVar.n(0.2f, 160L, h63.h);
+        uoVar.n(0.2f, 160L, i63.h);
         uoVar.w(nm.M(10.0f));
         uoVar.b = 17;
         uoVar.setCallback(this);
@@ -86,7 +86,7 @@ public final class eg0 extends Drawable implements Drawable.Callback {
 
     @Override
     public final void setAlpha(int i) {
-        int p = ro2.p(this.e, i);
+        int p = so2.p(this.e, i);
         if (this.e != p) {
             this.e = p;
             Drawable drawable = this.c;
@@ -95,7 +95,7 @@ public final class eg0 extends Drawable implements Drawable.Callback {
                 invalidateSelf();
             }
         }
-        int p2 = ro2.p(this.f, i);
+        int p2 = so2.p(this.f, i);
         if (this.f != p2) {
             this.f = p2;
             if (this.c != null) {
@@ -103,7 +103,7 @@ public final class eg0 extends Drawable implements Drawable.Callback {
                 invalidateSelf();
             }
         }
-        int p3 = ro2.p(this.h, i);
+        int p3 = so2.p(this.h, i);
         if (this.h != p3) {
             this.h = p3;
             this.b.v(p3, false);

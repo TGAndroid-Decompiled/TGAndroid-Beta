@@ -1,8 +1,17 @@
 package defpackage;
+public final class amh implements s08 {
+    public static final amh a = new Object();
 
-import android.view.View;
-public abstract class amh {
-    public abstract View b(int i);
+    static {
+        zkg.l(zkg.i(kqg.class, new cpg(1)));
+    }
 
-    public abstract boolean c();
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

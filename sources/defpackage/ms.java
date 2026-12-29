@@ -7,17 +7,17 @@ import android.graphics.drawable.Drawable;
 import android.text.InputFilter;
 import android.util.AttributeSet;
 import android.widget.ToggleButton;
-public final class ms extends ToggleButton implements foe {
-    public final sz4 a;
+public final class ms extends ToggleButton implements gre {
+    public final tz4 a;
     public final bs b;
     public uq c;
 
     public ms(Context context, AttributeSet attributeSet) {
         super(context, attributeSet, 16842827);
-        dme.a(getContext(), this);
-        sz4 sz4Var = new sz4(this);
-        this.a = sz4Var;
-        sz4Var.h(attributeSet, 16842827);
+        bpe.a(getContext(), this);
+        tz4 tz4Var = new tz4(this);
+        this.a = tz4Var;
+        tz4Var.h(attributeSet, 16842827);
         bs bsVar = new bs(this);
         this.b = bsVar;
         bsVar.f(attributeSet, 16842827);
@@ -37,9 +37,9 @@ public final class ms extends ToggleButton implements foe {
     @Override
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        sz4 sz4Var = this.a;
-        if (sz4Var != null) {
-            sz4Var.b();
+        tz4 tz4Var = this.a;
+        if (tz4Var != null) {
+            tz4Var.b();
         }
         bs bsVar = this.b;
         if (bsVar != null) {
@@ -48,17 +48,17 @@ public final class ms extends ToggleButton implements foe {
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        sz4 sz4Var = this.a;
-        if (sz4Var != null) {
-            return sz4Var.f();
+        tz4 tz4Var = this.a;
+        if (tz4Var != null) {
+            return tz4Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        sz4 sz4Var = this.a;
-        if (sz4Var != null) {
-            return sz4Var.g();
+        tz4 tz4Var = this.a;
+        if (tz4Var != null) {
+            return tz4Var.g();
         }
         return null;
     }
@@ -80,18 +80,18 @@ public final class ms extends ToggleButton implements foe {
     @Override
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        sz4 sz4Var = this.a;
-        if (sz4Var != null) {
-            sz4Var.i();
+        tz4 tz4Var = this.a;
+        if (tz4Var != null) {
+            tz4Var.i();
         }
     }
 
     @Override
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        sz4 sz4Var = this.a;
-        if (sz4Var != null) {
-            sz4Var.j(i);
+        tz4 tz4Var = this.a;
+        if (tz4Var != null) {
+            tz4Var.j(i);
         }
     }
 
@@ -119,20 +119,20 @@ public final class ms extends ToggleButton implements foe {
 
     @Override
     public void setFilters(InputFilter[] inputFilterArr) {
-        super.setFilters(((djh) getEmojiTextViewHelper().b.b).a(inputFilterArr));
+        super.setFilters(((rmh) getEmojiTextViewHelper().b.b).a(inputFilterArr));
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        sz4 sz4Var = this.a;
-        if (sz4Var != null) {
-            sz4Var.p(colorStateList);
+        tz4 tz4Var = this.a;
+        if (tz4Var != null) {
+            tz4Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        sz4 sz4Var = this.a;
-        if (sz4Var != null) {
-            sz4Var.q(mode);
+        tz4 tz4Var = this.a;
+        if (tz4Var != null) {
+            tz4Var.q(mode);
         }
     }
 

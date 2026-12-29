@@ -5,23 +5,27 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class urd extends TLMethod {
-    public h2c channel;
-    public boolean enabled;
+    public String api_hash;
+    public int api_id;
+    public String phone_number;
+    public tzb settings;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
+        return l8d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "channels.toggleJoinToSend";
+        return "auth.sendCode";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-456419968);
-        this.channel.serializeToStream(outputSerializedData);
-        outputSerializedData.writeBool(this.enabled);
+        outputSerializedData.writeInt32(-1502141361);
+        outputSerializedData.writeString(this.phone_number);
+        outputSerializedData.writeInt32(this.api_id);
+        outputSerializedData.writeString(this.api_hash);
+        this.settings.serializeToStream(outputSerializedData);
     }
 }

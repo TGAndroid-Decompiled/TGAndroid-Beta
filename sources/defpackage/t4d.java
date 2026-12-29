@@ -1,29 +1,26 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnum;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-public final class t4d extends TLObject {
-    public ArrayList<e2d> authorizations;
-    public ArrayList<qzc> users;
+public enum t4d implements TLEnum {
+    walletStakingActionDeposit(1438248251),
+    walletStakingActionWithdraw(253279603),
+    walletStakingActionWithdrawPending(887385256);
+    
+    private final int constructor;
 
-    @Override
-    public final String getName() {
-        return "account.webAuthorizations";
+    t4d(int i) {
+        this.constructor = i;
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.authorizations = Vector.deserialize(inputSerializedData, new vsc((byte) 19), z);
-        this.users = Vector.deserialize(inputSerializedData, new wbe((byte) 6), z);
+    public final boolean is(TLObject tLObject) {
+        return mob.d(this, tLObject);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-313079300);
-        Vector.serialize(outputSerializedData, this.authorizations);
-        Vector.serialize(outputSerializedData, this.users);
+        outputSerializedData.writeInt32(this.constructor);
     }
 }

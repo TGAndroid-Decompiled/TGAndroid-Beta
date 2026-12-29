@@ -1,60 +1,45 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class epg extends skg {
-    public final transient Object s;
+import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+public abstract class epg {
+    public static final Charset a = Charset.forName("UTF-8");
+    public static final byte[] b;
 
-    public epg(Object obj) {
-        super((byte) 4);
-        this.s = obj;
-    }
-
-    @Override
-    public final dkg A() {
-        Object[] objArr = {this.s};
-        for (int i = 0; i < 1; i++) {
-            jig jigVar = dkg.n;
-            if (objArr[i] == null) {
-                i1g.h(emb.j(i, "at index "));
-                return null;
+    static {
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
+        int length = bArr.length;
+        try {
+            if (length >= 0) {
+                if ((0 - 0) + length <= Integer.MAX_VALUE) {
+                    return;
+                }
+                throw vqg.a();
             }
+            throw new IOException("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
+        } catch (vqg e) {
+            throw new IllegalArgumentException(e);
         }
-        return dkg.A(1, objArr);
     }
 
-    @Override
-    public final boolean contains(Object obj) {
-        return this.s.equals(obj);
+    public static vog a(Object obj, Object obj2) {
+        vog vogVar = (vog) ((jfg) obj);
+        tog togVar = (tog) vogVar.a(5);
+        togVar.a(vogVar);
+        jfg jfgVar = (jfg) obj2;
+        if (togVar.a.getClass().isInstance(jfgVar)) {
+            togVar.a((vog) jfgVar);
+            return togVar.c();
+        }
+        ej6.j("mergeFrom(MessageLite) can only merge messages of the same type.");
+        return null;
     }
 
-    @Override
-    public final int hashCode() {
-        return this.s.hashCode();
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return new mmg(this.s);
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        objArr[0] = this.s;
-        return 1;
-    }
-
-    @Override
-    public final int size() {
-        return 1;
-    }
-
-    @Override
-    public final String toString() {
-        return ss6.o("[", this.s.toString(), "]");
-    }
-
-    @Override
-    public final b5f u() {
-        return new mmg(this.s);
+    public static int b(long j) {
+        return (int) (j ^ (j >>> 32));
     }
 }

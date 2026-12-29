@@ -1,34 +1,200 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
-public final class x15 extends View {
-    public final b25 a;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class x15 extends Drawable {
+    public final Paint a;
+    private final Path b;
+    public boolean c;
+    public float d;
+    public float e;
+    public ValueAnimator f;
+    public ValueAnimator g;
 
-    public x15(b25 b25Var, Context context) {
-        super(context);
-        this.a = b25Var;
+    public x15(int i) {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Path();
+        this.c = false;
+        this.d = 0.0f;
+        paint.setColor(i);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(nm.M(1.33f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+    }
+
+    public final void a(Canvas canvas, float f, float f2, float f3) {
+        this.b.rewind();
+        float f4 = f3 * 4.0f;
+        float f5 = (f2 - f4) * f;
+        this.b.moveTo(18.25f * f, f5);
+        this.b.lineTo(27.0f * f, (f2 + f4) * f);
+        this.b.lineTo(f * 35.75f, f5);
+        canvas.drawPath(this.b, this.a);
+    }
+
+    public final void b(int i, boolean z) {
+        float f;
+        boolean z2;
+        boolean z3;
+        ValueAnimator valueAnimator;
+        float f2 = 0.0f;
+        if (i == 0) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        if (i != 0) {
+            if (i == 2) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            if (z && this.e < 0.5f) {
+                z3 = true;
+            } else {
+                z3 = false;
+            }
+            if (this.c != z2 || ((valueAnimator = this.g) != null && valueAnimator.isRunning())) {
+                this.c = z2;
+                ValueAnimator valueAnimator2 = this.g;
+                if (valueAnimator2 != null) {
+                    valueAnimator2.cancel();
+                }
+                if (!z3) {
+                    if (z2) {
+                        f2 = 1.0f;
+                    }
+                    this.d = f2;
+                    invalidateSelf();
+                } else {
+                    float f3 = this.d;
+                    if (z2) {
+                        f2 = 1.0f;
+                    }
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(f3, f2);
+                    this.g = ofFloat;
+                    ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
+                        public final x15 b;
+
+                        {
+                            this.b = this;
+                        }
+
+                        @Override
+                        public final void onAnimationUpdate(ValueAnimator valueAnimator3) {
+                            byte b = r2;
+                            x15 x15Var = this.b;
+                            switch (b) {
+                                case 0:
+                                    x15Var.e = ((Float) valueAnimator3.getAnimatedValue()).floatValue();
+                                    x15Var.invalidateSelf();
+                                    return;
+                                default:
+                                    x15Var.d = ((Float) valueAnimator3.getAnimatedValue()).floatValue();
+                                    x15Var.invalidateSelf();
+                                    return;
+                            }
+                        }
+                    });
+                    this.g.setDuration(260L);
+                    this.g.setInterpolator(i63.h);
+                    this.g.start();
+                }
+            }
+        }
+        ValueAnimator valueAnimator3 = this.f;
+        if (valueAnimator3 != null) {
+            valueAnimator3.cancel();
+        }
+        if (!z) {
+            this.e = f;
+            invalidateSelf();
+            return;
+        }
+        ValueAnimator ofFloat2 = ValueAnimator.ofFloat(this.e, f);
+        this.f = ofFloat2;
+        ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
+            public final x15 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onAnimationUpdate(ValueAnimator valueAnimator32) {
+                byte b = r2;
+                x15 x15Var = this.b;
+                switch (b) {
+                    case 0:
+                        x15Var.e = ((Float) valueAnimator32.getAnimatedValue()).floatValue();
+                        x15Var.invalidateSelf();
+                        return;
+                    default:
+                        x15Var.d = ((Float) valueAnimator32.getAnimatedValue()).floatValue();
+                        x15Var.invalidateSelf();
+                        return;
+                }
+            }
+        });
+        this.f.setDuration(220L);
+        this.f.setInterpolator(i63.h);
+        this.f.start();
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int M;
-        int size = View.MeasureSpec.getSize(i);
-        int i3 = b25.U1;
-        b25 b25Var = this.a;
-        ArrayList arrayList = b25Var.m1;
-        ov ovVar = b25Var.q1;
-        int measuredHeight = ovVar.getMeasuredHeight();
-        int i4 = 0;
-        if (measuredHeight > 0) {
-            if (arrayList.isEmpty()) {
-                M = 0;
-            } else {
-                M = nm.M(44.0f) * (arrayList.size() + 1);
-            }
-            i4 = Math.max(0, (((measuredHeight + b25Var.C1) - ovVar.getPaddingTop()) - M) - ovVar.getPaddingBottom());
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        float width = bounds.width() / 54.0f;
+        float f = this.e;
+        float f2 = this.d;
+        float f3 = ((1.0f - f) * f2) + f;
+        float z = sh4.z(1.0f, f2, 1.0f - f, f);
+        float f4 = 1.0f - f;
+        Paint paint = this.a;
+        int alpha = paint.getAlpha();
+        canvas.save();
+        canvas.translate(bounds.left, bounds.top);
+        if (f3 > 0.0f) {
+            paint.setAlpha(Math.round(alpha * f3));
+            a(canvas, width, nm.V1(15.5f, 27.0f, f4), -1.0f);
         }
-        setMeasuredDimension(size, i4);
+        if (z > 0.0f) {
+            paint.setAlpha(Math.round(alpha * z));
+            a(canvas, width, nm.V1(38.5f, 27.0f, f4), 1.0f);
+        }
+        paint.setAlpha(alpha);
+        canvas.restore();
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return nm.M(14.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return nm.M(14.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

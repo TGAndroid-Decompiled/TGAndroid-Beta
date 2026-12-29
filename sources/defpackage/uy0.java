@@ -23,7 +23,7 @@ public final class uy0 extends bz0 {
         try {
             return super.drawChild(canvas, view, j);
         } catch (Exception e) {
-            tg4.g(e, true);
+            ug4.g(e, true);
             return true;
         }
     }

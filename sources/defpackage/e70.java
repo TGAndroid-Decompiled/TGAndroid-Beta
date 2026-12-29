@@ -4,17 +4,17 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.Arrays;
 public final class e70 extends f70 {
-    public static final Parcelable.Creator<e70> CREATOR = new sjh((byte) 25);
-    public final w74 a;
+    public static final Parcelable.Creator<e70> CREATOR = new mnh((byte) 25);
+    public final x74 a;
     public final String b;
     public final int c;
 
     public e70(int i, int i2, String str) {
         try {
-            this.a = w74.a(i);
+            this.a = x74.a(i);
             this.b = str;
             this.c = i2;
-        } catch (v74 e) {
+        } catch (w74 e) {
             throw new IllegalArgumentException(e);
         }
     }
@@ -24,7 +24,7 @@ public final class e70 extends f70 {
             return false;
         }
         e70 e70Var = (e70) obj;
-        if (!tth.a(this.a, e70Var.a) || !tth.a(this.b, e70Var.b) || !tth.a(Integer.valueOf(this.c), Integer.valueOf(e70Var.c))) {
+        if (!kxh.a(this.a, e70Var.a) || !kxh.a(this.b, e70Var.b) || !kxh.a(Integer.valueOf(this.c), Integer.valueOf(e70Var.c))) {
             return false;
         }
         return true;
@@ -35,29 +35,29 @@ public final class e70 extends f70 {
     }
 
     public final String toString() {
-        y7g y7gVar = new y7g(getClass().getSimpleName(), (byte) 7);
+        sbg sbgVar = new sbg(getClass().getSimpleName(), (byte) 7);
         String valueOf = String.valueOf((int) this.a.a);
-        y7g y7gVar2 = new y7g((byte) 6);
-        ((y7g) y7gVar.d).d = y7gVar2;
-        y7gVar.d = y7gVar2;
-        y7gVar2.b = valueOf;
-        y7gVar2.c = "errorCode";
+        sbg sbgVar2 = new sbg((byte) 6);
+        ((sbg) sbgVar.d).d = sbgVar2;
+        sbgVar.d = sbgVar2;
+        sbgVar2.b = valueOf;
+        sbgVar2.c = "errorCode";
         String str = this.b;
         if (str != null) {
-            y7gVar.c(str, "errorMessage");
+            sbgVar.c(str, "errorMessage");
         }
-        return y7gVar.toString();
+        return sbgVar.toString();
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = wwh.r(parcel, 20293);
+        int r = n0i.r(parcel, 20293);
         byte b = this.a.a;
-        wwh.q(parcel, 2, 4);
+        n0i.q(parcel, 2, 4);
         parcel.writeInt(b);
-        wwh.l(parcel, 3, this.b);
-        wwh.q(parcel, 4, 4);
+        n0i.l(parcel, 3, this.b);
+        n0i.q(parcel, 4, 4);
         parcel.writeInt(this.c);
-        wwh.s(parcel, r);
+        n0i.s(parcel, r);
     }
 }

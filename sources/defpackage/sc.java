@@ -24,9 +24,9 @@ import org.telegram.tgnet.TLMethod;
 public final class sc extends View {
     public static final int[] r0 = {-9648385, -13660938, -8758017};
     public static final int[] s0 = {-6650113, -11127568, -9815041};
-    public static final h63 t0 = new h63(0.23d, 1.0d, 0.32d, 1.0d);
-    public static final h63 u0 = new h63(0.4d, 0.0d, 0.2d, 1.0d);
-    public static final h63 v0 = new h63(0.42d, 0.0d, 0.58d, 1.0d);
+    public static final i63 t0 = new i63(0.23d, 1.0d, 0.32d, 1.0d);
+    public static final i63 u0 = new i63(0.4d, 0.0d, 0.2d, 1.0d);
+    public static final i63 v0 = new i63(0.42d, 0.0d, 0.58d, 1.0d);
     public boolean H;
     public boolean I;
     public float J;
@@ -43,7 +43,7 @@ public final class sc extends View {
     public float U;
     public float V;
     public float W;
-    public final wie a;
+    public final ule a;
     public float a0;
     public final byte b;
     public float b0;
@@ -74,7 +74,7 @@ public final class sc extends View {
     public ValueAnimator x;
     public ValueAnimator y;
 
-    public sc(Context context, wie wieVar) {
+    public sc(Context context, ule uleVar) {
         super(context);
         this.c = nm.M(14.0f);
         this.N = new float[64];
@@ -94,7 +94,7 @@ public final class sc extends View {
         this.j0 = new PathMeasure();
         this.k0 = new float[2];
         this.b = (byte) 4;
-        this.a = wieVar;
+        this.a = uleVar;
         this.M = ViewConfiguration.get(context).getScaledTouchSlop();
         paint.setDither(true);
         if (Build.VERSION.SDK_INT >= 29) {
@@ -107,7 +107,7 @@ public final class sc extends View {
             this.N[i] = random.nextFloat();
             this.O[i] = (random.nextFloat() * 2.0f) - 1.0f;
             this.P[i] = random.nextFloat() + 0.5f;
-            this.Q[i] = vs8.f(random, 0.8f, 0.6f);
+            this.Q[i] = nu8.f(random, 0.8f, 0.6f);
             this.R[i] = random.nextFloat() * 3.1415927f * 2.0f;
             random.nextFloat();
         }
@@ -122,7 +122,7 @@ public final class sc extends View {
     }
 
     public static int g(float f, int i, int i2) {
-        return ro2.f(Utilities.i(f, 1.0f, 0.0f), i, i2);
+        return so2.f(Utilities.i(f, 1.0f, 0.0f), i, i2);
     }
 
     private void setPos(float f) {
@@ -277,9 +277,9 @@ public final class sc extends View {
             String str = nc.i[i];
             nc ncVar = bdVar.y;
             if (!TextUtils.equals(ncVar.b(), str)) {
-                e5d e5dVar = ncVar.d;
-                if (e5dVar != null) {
-                    e5dVar.effort = str;
+                y7d y7dVar = ncVar.d;
+                if (y7dVar != null) {
+                    y7dVar.effort = str;
                     ncVar.i();
                 }
                 ?? tLMethod = new TLMethod();

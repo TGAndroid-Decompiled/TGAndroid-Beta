@@ -1,34 +1,72 @@
 package defpackage;
+public final class puh extends a8h {
+    private static final puh zzb;
+    private int zzd;
+    private int zze = 0;
+    private Object zzf;
+    private grh zzg;
+    private srh zzh;
 
-import j$.util.Objects;
-public abstract class puh {
-    public static boolean a(of8 of8Var, of8 of8Var2) {
-        if (of8Var == null) {
-            if (of8Var2 == null) {
-                return true;
-            }
-        } else if (of8Var2 != null) {
-            String str = of8Var.d;
-            String str2 = of8Var2.d;
-            if (str == null && str2 == null) {
-                if (!Objects.equals(Objects.toString(of8Var.a), Objects.toString(of8Var2.a)) || !Objects.equals(of8Var.c, of8Var2.c) || !Boolean.valueOf(of8Var.e).equals(Boolean.valueOf(of8Var2.e)) || !Boolean.valueOf(of8Var.f).equals(Boolean.valueOf(of8Var2.f))) {
-                    return false;
-                }
-                return true;
-            }
-            return Objects.equals(str, str2);
-        }
-        return false;
+    static {
+        puh puhVar = new puh();
+        zzb = puhVar;
+        a8h.k(puh.class, puhVar);
     }
 
-    public static int b(of8 of8Var) {
-        if (of8Var == null) {
-            return 0;
+    public static void n(puh puhVar, anh anhVar) {
+        puhVar.zzf = anhVar;
+        puhVar.zze = 2;
+    }
+
+    public static void o(puh puhVar, aoh aohVar) {
+        puhVar.zzf = aohVar;
+        puhVar.zze = 3;
+    }
+
+    public static void p(puh puhVar, qph qphVar) {
+        qphVar.getClass();
+        puhVar.zzf = qphVar;
+        puhVar.zze = 7;
+    }
+
+    public static void q(puh puhVar, grh grhVar) {
+        grhVar.getClass();
+        puhVar.zzg = grhVar;
+        puhVar.zzd |= 1;
+    }
+
+    public static void r(puh puhVar, uvh uvhVar) {
+        puhVar.zzf = uvhVar;
+        puhVar.zze = 8;
+    }
+
+    public static void s(puh puhVar, jwh jwhVar) {
+        puhVar.zzf = jwhVar;
+        puhVar.zze = 4;
+    }
+
+    public static guh t() {
+        return (guh) zzb.f();
+    }
+
+    @Override
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new c6h(zzb);
+                }
+                return new puh();
+            }
+            return new qgh(zzb, "\u0004\b\u0001\u0001\u0001\b\b\u0000\u0000\u0000\u0001ဉ\u0000\u0002<\u0000\u0003<\u0000\u0004<\u0000\u0005<\u0000\u0006ဉ\u0001\u0007<\u0000\b<\u0000", new Object[]{"zzf", "zze", "zzd", "zzg", anh.class, aoh.class, jwh.class, qqh.class, "zzh", qph.class, uvh.class});
         }
-        String str = of8Var.d;
-        if (str != null) {
-            return str.hashCode();
-        }
-        return Objects.hash(of8Var.a, of8Var.c, Boolean.valueOf(of8Var.e), Boolean.valueOf(of8Var.f));
+        return (byte) 1;
     }
 }

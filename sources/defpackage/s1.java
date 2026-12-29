@@ -28,17 +28,17 @@ import java.util.HashSet;
 import java.util.concurrent.atomic.AtomicReference;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
-public abstract class s1 extends FrameLayout implements tie {
+public abstract class s1 extends FrameLayout implements rle {
     public static final int g0 = nm.M(76.0f);
     public static final int h0 = -2146483649;
     public StaticLayout H;
-    public final hd6 I;
+    public final ld6 I;
     public p1 J;
-    public qh6 K;
+    public uh6 K;
     public final e L;
-    public final wie M;
+    public final ule M;
     public final FrameLayout N;
-    public final wu9 O;
+    public final qw9 O;
     public StaticLayout P;
     public StaticLayout[] Q;
     public int R;
@@ -64,13 +64,13 @@ public abstract class s1 extends FrameLayout implements tie {
     public final FrameLayout r;
     public final FrameLayout s;
     public final Drawable w;
-    public ld6 x;
+    public pd6 x;
     public float y;
 
-    public s1(Context context, e eVar, wie wieVar) {
+    public s1(Context context, e eVar, ule uleVar) {
         super(context);
         int i;
-        new ad6(true);
+        new ed6(true);
         this.Q = null;
         this.R = -1;
         this.T = false;
@@ -81,20 +81,20 @@ public abstract class s1 extends FrameLayout implements tie {
         this.c0 = 0.0f;
         this.e0 = 0;
         this.f0 = false;
-        this.M = wieVar;
+        this.M = uleVar;
         this.L = eVar;
         FrameLayout frameLayout = new FrameLayout(context);
         this.N = frameLayout;
         frameLayout.setImportantForAccessibility(2);
-        this.I = new hd6(frameLayout);
-        this.O = aje.W(aje.u0(aje.c6, wieVar), 0, 0);
+        this.I = new ld6(frameLayout);
+        this.O = yle.W(yle.u0(yle.c6, uleVar), 0, 0);
         TextView textView = new TextView(context);
         this.h = textView;
         textView.setVisibility(8);
-        cke.X(textView, aje.t6, wieVar);
-        vs8.x(textView, 1, 13.0f, 1, 1);
+        ane.X(textView, yle.t6, uleVar);
+        nu8.x(textView, 1, 13.0f, 1, 1);
         textView.setSingleLine(true);
-        if (ki6.a0) {
+        if (fj6.a0) {
             i = 5;
         } else {
             i = 3;
@@ -102,47 +102,47 @@ public abstract class s1 extends FrameLayout implements tie {
         textView.setGravity(i);
         textView.setImportantForAccessibility(2);
         textView.setFocusable(false);
-        frameLayout.addView(textView, nqh.d(-2, -2.0f, (ki6.a0 ? 5 : 3) | 80, 18.0f, 0.0f, 18.0f, 10.0f));
+        frameLayout.addView(textView, euh.d(-2, -2.0f, (fj6.a0 ? 5 : 3) | 80, 18.0f, 0.0f, 18.0f, 10.0f));
         FrameLayout frameLayout2 = new FrameLayout(context);
         this.s = frameLayout2;
         Drawable e = h50.e(context, 2131231234);
-        int i2 = aje.X5;
-        cke.x(this, e, i2, wieVar, PorterDuff.Mode.SRC_ATOP);
+        int i2 = yle.X5;
+        ane.x(this, e, i2, uleVar, PorterDuff.Mode.SRC_ATOP);
         frameLayout2.setBackground(e);
-        addView(frameLayout2, nqh.d(-1, 12.0f, 87, 16.0f, 0.0f, 16.0f, 0.0f));
-        addView(frameLayout, nqh.e(-1, -1, 55));
+        addView(frameLayout2, euh.d(-1, 12.0f, 87, 16.0f, 0.0f, 16.0f, 0.0f));
+        addView(frameLayout, euh.e(-1, -1, 55));
         ?? textView2 = new TextView(context);
         textView2.a = false;
         this.n = textView2;
-        cke.X(textView2, aje.h6, wieVar);
+        ane.X(textView2, yle.h6, uleVar);
         textView2.setTextSize(1, 16.0f);
         textView2.setLines(1);
         textView2.setMaxLines(1);
         textView2.setSingleLine(true);
-        textView2.setText(ki6.M0(2131751384, null));
+        textView2.setText(fj6.M0(2131751384, null));
         textView2.setOnClickListener(new j1(this, (byte) 0));
         textView2.setPadding(nm.M(2.0f), 0, nm.M(2.0f), 0);
         FrameLayout frameLayout3 = new FrameLayout(context);
         this.r = frameLayout3;
         Drawable e2 = h50.e(context, 2131231235);
         this.w = e2;
-        cke.x(this, e2, i2, wieVar, PorterDuff.Mode.MULTIPLY);
+        ane.x(this, e2, i2, uleVar, PorterDuff.Mode.MULTIPLY);
         frameLayout3.setBackground(e2);
         frameLayout3.setPadding(nm.M(4.0f) + frameLayout3.getPaddingLeft(), nm.M(1.0f), 0, nm.M(3.0f));
-        frameLayout3.addView((View) textView2, nqh.c(-2.0f, -2));
-        addView(frameLayout3, nqh.d(-2, -2.0f, 85, 18.0f - (frameLayout3.getPaddingLeft() / nm.p), 0.0f, 18.0f - (frameLayout3.getPaddingRight() / nm.p), 6.0f));
-        paint.setColor(aje.u0(i2, wieVar));
+        frameLayout3.addView((View) textView2, euh.c(-2.0f, -2));
+        addView(frameLayout3, euh.d(-2, -2.0f, 85, 18.0f - (frameLayout3.getPaddingLeft() / nm.p), 0.0f, 18.0f - (frameLayout3.getPaddingRight() / nm.p), 6.0f));
+        paint.setColor(yle.u0(i2, uleVar));
         setWillNotDraw(false);
     }
 
     public static StaticLayout c(int i, CharSequence charSequence) {
         Layout.Alignment alignment;
         if (Build.VERSION.SDK_INT >= 24) {
-            StaticLayout.Builder hyphenationFrequency = StaticLayout.Builder.obtain(charSequence, 0, charSequence.length(), aje.N1, Math.max(1, i)).setBreakStrategy(0).setHyphenationFrequency(0);
-            if (ki6.a0) {
-                alignment = t8b.a();
+            StaticLayout.Builder hyphenationFrequency = StaticLayout.Builder.obtain(charSequence, 0, charSequence.length(), yle.N1, Math.max(1, i)).setBreakStrategy(0).setHyphenationFrequency(0);
+            if (fj6.a0) {
+                alignment = mab.a();
             } else {
-                Layout.Alignment[] alignmentArr = t8b.a;
+                Layout.Alignment[] alignmentArr = mab.a;
                 if (alignmentArr.length >= 5) {
                     alignment = alignmentArr[3];
                 } else {
@@ -151,27 +151,27 @@ public abstract class s1 extends FrameLayout implements tie {
             }
             return hyphenationFrequency.setAlignment(alignment).build();
         }
-        return new StaticLayout(charSequence, aje.N1, i, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        return new StaticLayout(charSequence, yle.N1, i, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
     }
 
     private void setHeight(int i) {
-        wf9 wf9Var = (wf9) getLayoutParams();
+        oh9 oh9Var = (oh9) getLayoutParams();
         boolean z = true;
-        if (wf9Var == null) {
+        if (oh9Var == null) {
             if (getMinimumHeight() == 0) {
                 getHeight();
             } else {
                 getMinimumHeight();
             }
-            wf9Var = new wf9(-1, i);
+            oh9Var = new oh9(-1, i);
         } else {
-            if (((ViewGroup.MarginLayoutParams) wf9Var).height == i) {
+            if (((ViewGroup.MarginLayoutParams) oh9Var).height == i) {
                 z = false;
             }
-            ((ViewGroup.MarginLayoutParams) wf9Var).height = i;
+            ((ViewGroup.MarginLayoutParams) oh9Var).height = i;
         }
         if (z) {
-            setLayoutParams(wf9Var);
+            setLayoutParams(oh9Var);
         }
     }
 
@@ -290,7 +290,7 @@ public abstract class s1 extends FrameLayout implements tie {
         }
     }
 
-    public final ld6 b(StaticLayout staticLayout, int i, int i2, int i3, int i4) {
+    public final pd6 b(StaticLayout staticLayout, int i, int i2, int i3, int i4) {
         int i5 = i3 - i;
         int i6 = i4 - i2;
         try {
@@ -302,24 +302,24 @@ public abstract class s1 extends FrameLayout implements tie {
                 Spannable spannable = (Spannable) staticLayout.getText();
                 ClickableSpan[] clickableSpanArr = (ClickableSpan[]) spannable.getSpans(offsetForHorizontal, offsetForHorizontal, ClickableSpan.class);
                 if (clickableSpanArr.length != 0 && !nm.E1()) {
-                    ld6 ld6Var = new ld6(clickableSpanArr[0], this.M, i3, i4, 0);
-                    int u0 = aje.u0(aje.we, this.M);
+                    pd6 pd6Var = new pd6(clickableSpanArr[0], this.M, i3, i4, 0);
+                    int u0 = yle.u0(yle.we, this.M);
                     RectF rectF = ProfileActivity.o7;
-                    ld6Var.d(u0);
+                    pd6Var.d(u0);
                     int spanStart = spannable.getSpanStart(clickableSpanArr[0]);
                     int spanEnd = spannable.getSpanEnd(clickableSpanArr[0]);
-                    ad6 b = ld6Var.b();
+                    ed6 b = pd6Var.b();
                     float f2 = i2;
                     this.y = f2;
                     b.d(staticLayout, spanStart, f2);
                     staticLayout.getSelectionPath(spanStart, spanEnd, b);
-                    return ld6Var;
+                    return pd6Var;
                 }
                 return null;
             }
             return null;
         } catch (Exception e) {
-            tg4.g(e, true);
+            ug4.g(e, true);
             return null;
         }
     }
@@ -335,13 +335,13 @@ public abstract class s1 extends FrameLayout implements tie {
             p1Var2 = new p1(this, layout, clickableSpan, f);
         }
         this.J = p1Var2;
-        if (clickableSpan instanceof h3f) {
-            String url = ((h3f) clickableSpan).getURL();
+        if (clickableSpan instanceof z6f) {
+            String url = ((z6f) clickableSpan).getURL();
             if (!url.startsWith("@") && !url.startsWith("#") && !url.startsWith("$") && !url.startsWith("/")) {
                 return;
             }
             p1 p1Var3 = this.J;
-            ProfileActivity profileActivity = ((c09) this).i0.e;
+            ProfileActivity profileActivity = ((t19) this).i0.e;
             RectF rectF = ProfileActivity.o7;
             profileActivity.C3(url, p1Var3);
         } else if (clickableSpan instanceof URLSpan) {
@@ -350,7 +350,7 @@ public abstract class s1 extends FrameLayout implements tie {
                 qk.o0(this.L, url2, true, true, true, false, this.J, null, null);
                 return;
             }
-            e21.s(getContext(), Uri.parse(url2), true, true, this.J);
+            f21.s(getContext(), Uri.parse(url2), true, true, this.J);
         } else {
             clickableSpan.onClick(this);
         }
@@ -389,8 +389,8 @@ public abstract class s1 extends FrameLayout implements tie {
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.b);
             this.e = spannableStringBuilder;
             this.f = null;
-            xa7.e(false, spannableStringBuilder, false, false, !z);
-            nz3.l(this.e, aje.N1.getFontMetricsInt(), false);
+            dc7.e(false, spannableStringBuilder, false, false, !z);
+            oz3.l(this.e, yle.N1.getFontMetricsInt(), false);
             int i = this.e0;
             if (i <= 0) {
                 i = nm.q.x - nm.M(36.0f);
@@ -519,22 +519,22 @@ public abstract class s1 extends FrameLayout implements tie {
 
     @Override
     public final void updateColors() {
-        TextPaint textPaint = aje.N1;
-        int i = aje.Rc;
-        wie wieVar = this.M;
-        int u0 = aje.u0(i, wieVar);
+        TextPaint textPaint = yle.N1;
+        int i = yle.Rc;
+        ule uleVar = this.M;
+        int u0 = yle.u0(i, uleVar);
         RectF rectF = ProfileActivity.o7;
         textPaint.linkColor = u0;
         try {
-            int u02 = aje.u0(aje.c6, wieVar);
-            wu9 wu9Var = this.O;
-            if (wu9Var != null && u02 != this.V) {
+            int u02 = yle.u0(yle.c6, uleVar);
+            qw9 qw9Var = this.O;
+            if (qw9Var != null && u02 != this.V) {
                 this.V = u02;
-                aje.G1(wu9Var, u02, true);
+                yle.G1(qw9Var, u02, true);
             }
-            this.W.setColor(aje.u0(aje.X5, wieVar));
+            this.W.setColor(yle.u0(yle.X5, uleVar));
         } catch (Exception e) {
-            tg4.g(e, true);
+            ug4.g(e, true);
         }
     }
 

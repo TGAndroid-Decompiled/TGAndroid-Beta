@@ -1,25 +1,28 @@
 package defpackage;
 
-import android.util.Pair;
-import java.lang.reflect.Array;
-import java.util.ArrayList;
-public final class wde extends ArrayList {
-    public final Class a;
-    public final Class b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class wde extends TLMethod {
+    public boolean hidden;
+    public g8c peer;
 
-    public wde(Class cls, Class cls2) {
-        this.a = cls;
-        this.b = cls2;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
-    public final wa7 c() {
-        int size = size();
-        Object[] objArr = (Object[]) Array.newInstance(this.a, size);
-        Object[] objArr2 = (Object[]) Array.newInstance(this.b, size);
-        for (int i = 0; i < size; i++) {
-            objArr[i] = ((Pair) get(i)).first;
-            objArr2[i] = ((Pair) get(i)).second;
-        }
-        return new wa7(objArr, objArr2);
+    @Override
+    public final String getName() {
+        return "stories.togglePeerStoriesHidden";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1123805756);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeBool(this.hidden);
     }
 }

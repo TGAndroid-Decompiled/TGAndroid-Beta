@@ -38,9 +38,9 @@ public final class c7 extends ImageView {
         switch (this.a) {
             case 3:
                 super.invalidate();
-                we5 we5Var = (we5) this.b;
-                we5Var.j0.invalidate();
-                we5Var.invalidate();
+                ye5 ye5Var = (ye5) this.b;
+                ye5Var.j0.invalidate();
+                ye5Var.invalidate();
                 return;
             default:
                 super.invalidate();
@@ -83,7 +83,7 @@ public final class c7 extends ImageView {
                 super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
                 boolean z = true;
                 accessibilityNodeInfo.setCheckable(true);
-                if (((q2f) this.b).n.getTransformationMethod() != null) {
+                if (((i6f) this.b).n.getTransformationMethod() != null) {
                     z = false;
                 }
                 accessibilityNodeInfo.setChecked(z);
@@ -108,19 +108,19 @@ public final class c7 extends ImageView {
 
     @Override
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        v44 v44Var;
+        w44 w44Var;
         switch (this.a) {
             case 2:
-                t54 t54Var = (t54) this.b;
+                u54 u54Var = (u54) this.b;
                 if (motionEvent.getAction() == 0) {
-                    t54Var.T1 = true;
-                    t54Var.U1 = false;
-                    nm.i3(new k23(t54Var, 350, (byte) 6), 350L);
+                    u54Var.T1 = true;
+                    u54Var.U1 = false;
+                    nm.i3(new l23(u54Var, 350, (byte) 6), 350L);
                 } else if (motionEvent.getAction() == 3 || motionEvent.getAction() == 1) {
-                    t54Var.T1 = false;
-                    if (!t54Var.U1 && (v44Var = t54Var.x1) != null && v44Var.j()) {
+                    u54Var.T1 = false;
+                    if (!u54Var.U1 && (w44Var = u54Var.x1) != null && w44Var.j()) {
                         try {
-                            t54Var.y.performHapticFeedback(3);
+                            u54Var.y.performHapticFeedback(3);
                         } catch (Exception unused) {
                         }
                     }
@@ -158,16 +158,16 @@ public final class c7 extends ImageView {
                     while (i < size) {
                         Object obj = arrayList.get(i);
                         i++;
-                        ((ym5) obj).setTranslationY(f);
+                        ((an5) obj).setTranslationY(f);
                     }
                 }
-                wj8 wj8Var = photoViewer.k1;
-                if (wj8Var != null) {
-                    wj8Var.setTranslationY(f);
+                ol8 ol8Var = photoViewer.k1;
+                if (ol8Var != null) {
+                    ol8Var.setTranslationY(f);
                 }
-                og6 og6Var = photoViewer.j1;
-                if (og6Var != null) {
-                    og6Var.setTranslationY(f);
+                sg6 sg6Var = photoViewer.j1;
+                if (sg6Var != null) {
+                    sg6Var.setTranslationY(f);
                     return;
                 }
                 return;

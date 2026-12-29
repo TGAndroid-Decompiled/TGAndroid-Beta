@@ -58,44 +58,44 @@ public abstract class qk {
 
     public static ze A(Activity activity) {
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
-        SpannableStringBuilder X2 = nm.X2(ki6.M0(2131746869, null));
+        SpannableStringBuilder X2 = nm.X2(fj6.M0(2131746836, null));
         ze zeVar = alertDialog$Builder.a;
         zeVar.X = X2;
-        int i = aje.F5;
-        alertDialog$Builder.l(2131624140, 72, aje.v0(null, i, false), null);
+        int i = yle.F5;
+        alertDialog$Builder.l(2131624140, 72, yle.v0(null, i, false), null);
         alertDialog$Builder.m(i, null);
-        alertDialog$Builder.j(ki6.M0(2131746865, null), new hg(activity, (byte) 0));
-        alertDialog$Builder.g(ki6.M0(2131751695, null), null);
+        alertDialog$Builder.j(fj6.M0(2131746832, null), new hg(activity, (byte) 0));
+        alertDialog$Builder.g(fj6.M0(2131751695, null), null);
         return zeVar;
     }
 
-    public static ze B(Activity activity, boolean z, qzc qzcVar, ql7 ql7Var, wie wieVar) {
+    public static ze B(Activity activity, boolean z, k2d k2dVar, vm7 vm7Var, ule uleVar) {
         int i;
         int i2;
         int v0;
         boolean z2;
         int[] iArr = new int[1];
-        String[] strArr = {ki6.M0(2131745173, null), ki6.M0(2131745172, null), ki6.M0(2131745171, null), ki6.M0(2131745170, null)};
-        LinearLayout m = rh4.m(activity, 1);
+        String[] strArr = {fj6.M0(2131745140, null), fj6.M0(2131745139, null), fj6.M0(2131745138, null), fj6.M0(2131745137, null)};
+        LinearLayout m = sh4.m(activity, 1);
         m.setPadding(0, 0, 0, nm.M(4.0f));
         TextView textView = new TextView(activity);
         if (z) {
-            textView.setText(ki6.M0(2131748483, null));
-        } else if (qzcVar != null) {
-            textView.setText(ki6.a0(null, null, 2131748480, n6f.k(qzcVar, true)));
+            textView.setText(fj6.M0(2131748480, null));
+        } else if (k2dVar != null) {
+            textView.setText(fj6.a0(null, null, 2131748477, faf.k(k2dVar, true)));
         } else {
-            textView.setText(ki6.M0(2131748481, null));
+            textView.setText(fj6.M0(2131748478, null));
         }
-        cke.X(textView, aje.d5, wieVar);
+        ane.X(textView, yle.d5, uleVar);
         textView.setTextSize(1, 16.0f);
         int i3 = 3;
-        if (ki6.a0) {
+        if (fj6.a0) {
             i = 5;
         } else {
             i = 3;
         }
         textView.setGravity(i | 48);
-        if (ki6.a0) {
+        if (fj6.a0) {
             i3 = 5;
         }
         int i4 = i3 | 48;
@@ -104,55 +104,55 @@ public abstract class qk {
         } else {
             i2 = 0;
         }
-        m.addView(textView, nqh.t(-2, -2, i4, 24, i2, 24, 8));
+        m.addView(textView, euh.t(-2, -2, i4, 24, i2, 24, 8));
         for (int i5 = 0; i5 < 4; i5++) {
-            xa9 xa9Var = new xa9(activity, wieVar);
-            xa9Var.d = (byte) 42;
-            xa9Var.setPadding(nm.M(4.0f), 0, nm.M(4.0f), 0);
-            xa9Var.setTag(Integer.valueOf(i5));
-            a(xa9Var, aje.a7, aje.y5, wieVar);
+            qc9 qc9Var = new qc9(activity, uleVar);
+            qc9Var.d = (byte) 42;
+            qc9Var.setPadding(nm.M(4.0f), 0, nm.M(4.0f), 0);
+            qc9Var.setTag(Integer.valueOf(i5));
+            a(qc9Var, yle.a7, yle.y5, uleVar);
             String str = strArr[i5];
             if (iArr[0] == i5) {
                 z2 = true;
             } else {
                 z2 = false;
             }
-            xa9Var.b(str, z2);
-            m.addView(xa9Var);
-            xa9Var.setOnClickListener(new eh(iArr, m));
+            qc9Var.b(str, z2);
+            m.addView(qc9Var);
+            qc9Var.setOnClickListener(new eh(iArr, m));
         }
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, wieVar, activity);
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, uleVar, activity);
         ze zeVar = alertDialog$Builder.a;
         if (z) {
-            zeVar.V = ki6.M0(2131748482, null);
+            zeVar.V = fj6.M0(2131748479, null);
         } else {
-            int i6 = aje.F5;
-            if (wieVar != null) {
-                v0 = wieVar.f(i6);
+            int i6 = yle.F5;
+            if (uleVar != null) {
+                v0 = uleVar.f(i6);
             } else {
-                v0 = aje.v0(null, i6, false);
+                v0 = yle.v0(null, i6, false);
             }
-            zeVar.f0 = new vma(activity, 0);
+            zeVar.f0 = new roa(activity, 0);
             zeVar.g0 = v0;
             zeVar.h0 = -1;
-            if (wieVar == null) {
+            if (uleVar == null) {
                 alertDialog$Builder.m(i6, null);
             }
         }
         alertDialog$Builder.n(m);
-        alertDialog$Builder.j(ki6.M0(2131745015, null), new n(iArr, ql7Var, (byte) 4));
-        alertDialog$Builder.h(ki6.M0(2131752532, null), null);
+        alertDialog$Builder.j(fj6.M0(2131744982, null), new n(iArr, vm7Var, (byte) 4));
+        alertDialog$Builder.h(fj6.M0(2131752532, null), null);
         return zeVar;
     }
 
-    public static dz0 C(final long j, final long j2, final wie wieVar, final e eVar) {
+    public static dz0 C(final long j, final long j2, final ule uleVar, final e eVar) {
         if (eVar.getParentActivity() == null) {
             return null;
         }
-        dz0 j3 = vs8.j(eVar.getParentActivity(), false, 1, wieVar);
-        j3.R = ki6.M0(2131747489, null);
+        dz0 j3 = nu8.j(eVar.getParentActivity(), false, 1, uleVar);
+        j3.R = fj6.M0(2131747456, null);
         j3.S = true;
-        CharSequence[] charSequenceArr = {ki6.a0("MuteFor", null, 2131747946, ki6.G(1, "Hours", new Object[0])), ki6.a0("MuteFor", null, 2131747946, ki6.G(8, "Hours", new Object[0])), ki6.a0("MuteFor", null, 2131747946, ki6.G(2, "Days", new Object[0])), ki6.M0(2131747947, null)};
+        CharSequence[] charSequenceArr = {fj6.a0("MuteFor", null, 2131747913, fj6.G(1, "Hours", new Object[0])), fj6.a0("MuteFor", null, 2131747913, fj6.G(8, "Hours", new Object[0])), fj6.a0("MuteFor", null, 2131747913, fj6.G(2, "Days", new Object[0])), fj6.M0(2131747914, null)};
         DialogInterface.OnClickListener onClickListener = new DialogInterface.OnClickListener() {
             @Override
             public final void onClick(DialogInterface dialogInterface, int i) {
@@ -169,10 +169,10 @@ public abstract class qk {
                     }
                     i2 = i3;
                 }
-                xx7.n(b6f.w0).T(j, i2, j2);
+                dz7.n(t9f.w0).T(j, i2, j2);
                 e eVar2 = eVar;
-                if (u41.a(eVar2)) {
-                    u41.z(eVar2, i2, 0, wieVar).j();
+                if (v41.a(eVar2)) {
+                    v41.z(eVar2, i2, 0, uleVar).j();
                 }
             }
         };
@@ -181,7 +181,7 @@ public abstract class qk {
         return j3;
     }
 
-    public static void D(Context context, wie wieVar, ok okVar) {
+    public static void D(Context context, ule uleVar, ok okVar) {
         int v0;
         int v02;
         int v03;
@@ -190,36 +190,36 @@ public abstract class qk {
         if (context == null) {
             return;
         }
-        int i = aje.d5;
-        if (wieVar != null) {
-            v0 = wieVar.f(i);
-            v02 = wieVar.f(aje.b5);
-            wieVar.f(aje.sj);
-            wieVar.f(aje.wj);
-            wieVar.f(aje.y8);
-            wieVar.f(aje.A8);
-            wieVar.f(aje.c6);
-            v03 = wieVar.f(aje.Bi);
-            v04 = wieVar.f(aje.xi);
-            v05 = wieVar.f(aje.zi);
+        int i = yle.d5;
+        if (uleVar != null) {
+            v0 = uleVar.f(i);
+            v02 = uleVar.f(yle.b5);
+            uleVar.f(yle.sj);
+            uleVar.f(yle.wj);
+            uleVar.f(yle.y8);
+            uleVar.f(yle.A8);
+            uleVar.f(yle.c6);
+            v03 = uleVar.f(yle.Bi);
+            v04 = uleVar.f(yle.xi);
+            v05 = uleVar.f(yle.zi);
         } else {
-            v0 = aje.v0(null, i, false);
-            v02 = aje.v0(null, aje.b5, false);
-            aje.v0(null, aje.sj, false);
-            aje.v0(null, aje.wj, false);
-            aje.v0(null, aje.y8, false);
-            aje.v0(null, aje.A8, false);
-            aje.v0(null, aje.c6, false);
-            v03 = aje.v0(null, aje.Bi, false);
-            v04 = aje.v0(null, aje.xi, false);
-            v05 = aje.v0(null, aje.zi, false);
+            v0 = yle.v0(null, i, false);
+            v02 = yle.v0(null, yle.b5, false);
+            yle.v0(null, yle.sj, false);
+            yle.v0(null, yle.wj, false);
+            yle.v0(null, yle.y8, false);
+            yle.v0(null, yle.A8, false);
+            yle.v0(null, yle.c6, false);
+            v03 = yle.v0(null, yle.Bi, false);
+            v04 = yle.v0(null, yle.xi, false);
+            v05 = yle.v0(null, yle.zi, false);
         }
         int i2 = v04;
         int i3 = v05;
-        i75 i75Var = new i75(context, wieVar);
-        ((dz0) i75Var.b).x0 = false;
+        j75 j75Var = new j75(context, uleVar);
+        ((dz0) j75Var.b).x0 = false;
         int[] iArr = {30, 60, 120, 180, 480, 1440, 2880, 4320, 5760, 7200, 8640, 10080, 20160, 30240, 44640, 89280, 133920, 178560, 223200, 267840, 525600};
-        fk fkVar = new fk(context, wieVar, iArr);
+        fk fkVar = new fk(context, uleVar, iArr);
         fkVar.setMinValue(0);
         fkVar.setMaxValue(20);
         fkVar.setTextColor(v0);
@@ -228,19 +228,19 @@ public abstract class qk {
         bk bkVar = new bk(context, fkVar, (byte) 1);
         bkVar.setOrientation(1);
         FrameLayout frameLayout = new FrameLayout(context);
-        bkVar.addView(frameLayout, nqh.t(-1, -2, 51, 22, 0, 0, 4));
+        bkVar.addView(frameLayout, euh.t(-1, -2, 51, 22, 0, 0, 4));
         TextView textView = new TextView(context);
-        textView.setText(ki6.M0(2131747944, null));
+        textView.setText(fj6.M0(2131747911, null));
         textView.setTextColor(v0);
-        du2.t(textView, 1, 20.0f);
-        frameLayout.addView(textView, nqh.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
+        eu2.t(textView, 1, 20.0f);
+        frameLayout.addView(textView, euh.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
         textView.setOnTouchListener(new q8((byte) 12));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(0);
         linearLayout.setWeightSum(1.0f);
-        bkVar.addView(linearLayout, nqh.q(-1, -2, 1.0f, 0, 0, 12, 0, 12));
+        bkVar.addView(linearLayout, euh.q(-1, -2, 1.0f, 0, 0, 12, 0, 12));
         yb ybVar = new yb(context, (byte) 10);
-        linearLayout.addView(fkVar, nqh.l(1.0f, 0, 270));
+        linearLayout.addView(fkVar, euh.l(1.0f, 0, 270));
         fkVar.setOnValueChangedListener(new sh((byte) 19));
         ybVar.setPadding(nm.M(34.0f), 0, nm.M(34.0f), 0);
         ybVar.setGravity(17);
@@ -248,11 +248,11 @@ public abstract class qk {
         ybVar.setTextSize(1, 14.0f);
         ybVar.setTypeface(nm.o());
         int M = nm.M(8.0f);
-        ybVar.setBackgroundDrawable(aje.h0(M, M, M, M, i2, i3, i3));
-        ybVar.setText(ki6.M0(2131753820, null));
-        bkVar.addView(ybVar, nqh.t(-1, 48, 83, 16, 15, 16, 16));
-        ybVar.setOnClickListener(new th(iArr, fkVar, okVar, i75Var, (byte) 2));
-        dz0 dz0Var = (dz0) i75Var.b;
+        ybVar.setBackgroundDrawable(yle.h0(M, M, M, M, i2, i3, i3));
+        ybVar.setText(fj6.M0(2131753820, null));
+        bkVar.addView(ybVar, euh.t(-1, 48, 83, 16, 15, 16, 16));
+        ybVar.setOnClickListener(new th(iArr, fkVar, okVar, j75Var, (byte) 2));
+        dz0 dz0Var = (dz0) j75Var.b;
         dz0Var.Q = bkVar;
         dz0Var.show();
         dz0Var.p0(v02);
@@ -264,18 +264,18 @@ public abstract class qk {
         ze zeVar = alertDialog$Builder.a;
         zeVar.V = str;
         HashMap hashMap = new HashMap();
-        int i = aje.F5;
-        hashMap.put("info1", Integer.valueOf(aje.v0(null, i, false)));
-        hashMap.put("info2", Integer.valueOf(aje.v0(null, i, false)));
-        alertDialog$Builder.l(2131624128, 52, aje.v0(null, i, false), hashMap);
+        int i = yle.F5;
+        hashMap.put("info1", Integer.valueOf(yle.v0(null, i, false)));
+        hashMap.put("info2", Integer.valueOf(yle.v0(null, i, false)));
+        alertDialog$Builder.l(2131624128, 52, yle.v0(null, i, false), hashMap);
         alertDialog$Builder.m(i, null);
         zeVar.a0 = true;
-        alertDialog$Builder.j(ki6.M0(2131751964, null), null);
+        alertDialog$Builder.j(fj6.M0(2131751964, null), null);
         zeVar.X = str2;
         return alertDialog$Builder;
     }
 
-    public static ze F(Activity activity, long j, final long j2, int i, final Runnable runnable, wie wieVar) {
+    public static ze F(Activity activity, long j, final long j2, int i, final Runnable runnable, ule uleVar) {
         int i2;
         int i3;
         char c;
@@ -283,7 +283,7 @@ public abstract class qk {
         boolean z;
         final long j3 = j;
         final int i4 = i;
-        final SharedPreferences sharedPreferences = gj7.w1(b6f.w0).c4;
+        final SharedPreferences sharedPreferences = mk7.w1(t9f.w0).c4;
         final int[] iArr = new int[1];
         if (j3 != 0) {
             i3 = 0;
@@ -300,7 +300,7 @@ public abstract class qk {
             } else {
                 iArr[0] = 4;
             }
-            charSequenceArr = new String[]{ki6.M0(2131747445, null), ki6.M0(2131747447, null), ki6.M0(2131747446, null), ki6.M0(2131747448, null), ki6.M0(2131747444, null)};
+            charSequenceArr = new String[]{fj6.M0(2131747412, null), fj6.M0(2131747414, null), fj6.M0(2131747413, null), fj6.M0(2131747415, null), fj6.M0(2131747411, null)};
             i2 = 1;
         } else {
             i2 = 1;
@@ -329,38 +329,38 @@ public abstract class qk {
                     iArr[0] = 3;
                 }
                 CharSequence[] charSequenceArr2 = new String[4];
-                charSequenceArr2[0] = ki6.M0(2131747447, null);
-                charSequenceArr2[1] = ki6.M0(2131747446, null);
-                charSequenceArr2[c] = ki6.M0(2131747448, null);
-                charSequenceArr2[3] = ki6.M0(2131747444, null);
+                charSequenceArr2[0] = fj6.M0(2131747414, null);
+                charSequenceArr2[1] = fj6.M0(2131747413, null);
+                charSequenceArr2[c] = fj6.M0(2131747415, null);
+                charSequenceArr2[3] = fj6.M0(2131747411, null);
                 charSequenceArr = charSequenceArr2;
             }
             c = 2;
             CharSequence[] charSequenceArr22 = new String[4];
-            charSequenceArr22[0] = ki6.M0(2131747447, null);
-            charSequenceArr22[1] = ki6.M0(2131747446, null);
-            charSequenceArr22[c] = ki6.M0(2131747448, null);
-            charSequenceArr22[3] = ki6.M0(2131747444, null);
+            charSequenceArr22[0] = fj6.M0(2131747414, null);
+            charSequenceArr22[1] = fj6.M0(2131747413, null);
+            charSequenceArr22[c] = fj6.M0(2131747415, null);
+            charSequenceArr22[3] = fj6.M0(2131747411, null);
             charSequenceArr = charSequenceArr22;
         }
-        LinearLayout m = rh4.m(activity, i2);
+        LinearLayout m = sh4.m(activity, i2);
         int i7 = i3;
-        final AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(i7, wieVar, activity);
+        final AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(i7, uleVar, activity);
         int i8 = i7;
         while (i8 < charSequenceArr.length) {
-            xa9 xa9Var = new xa9(activity, wieVar);
-            xa9Var.setPadding(nm.M(4.0f), i7, nm.M(4.0f), i7);
-            xa9Var.setTag(Integer.valueOf(i8));
-            a(xa9Var, aje.a7, aje.y5, wieVar);
+            qc9 qc9Var = new qc9(activity, uleVar);
+            qc9Var.setPadding(nm.M(4.0f), i7, nm.M(4.0f), i7);
+            qc9Var.setTag(Integer.valueOf(i8));
+            a(qc9Var, yle.a7, yle.y5, uleVar);
             CharSequence charSequence = charSequenceArr[i8];
             if (iArr[i7] == i8) {
                 z = 1;
             } else {
                 z = i7;
             }
-            xa9Var.b(charSequence, z);
-            m.addView(xa9Var);
-            xa9Var.setOnClickListener(new View.OnClickListener() {
+            qc9Var.b(charSequence, z);
+            m.addView(qc9Var);
+            qc9Var.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public final void onClick(View view) {
                     int i9;
@@ -368,7 +368,7 @@ public abstract class qk {
                     int[] iArr2 = iArr;
                     int i10 = 0;
                     iArr2[0] = intValue;
-                    SharedPreferences.Editor edit = gj7.w1(b6f.w0).c4.edit();
+                    SharedPreferences.Editor edit = mk7.w1(t9f.w0).c4.edit();
                     long j4 = j3;
                     if (j4 != 0) {
                         int i11 = iArr2[0];
@@ -382,7 +382,7 @@ public abstract class qk {
                             i10 = 1;
                         }
                         edit.putInt("priority_" + j4, i10);
-                        xx7.n(b6f.w0).f(j4, j2);
+                        dz7.n(t9f.w0).f(j4, j2);
                     } else {
                         int i12 = iArr2[0];
                         if (i12 == 0) {
@@ -412,7 +412,7 @@ public abstract class qk {
                             edit.putInt("priority_react", i9);
                             iArr2[0] = sharedPreferences2.getInt("priority_react", 1);
                         }
-                        xx7.n(b6f.w0).g(i13);
+                        dz7.n(t9f.w0).g(i13);
                     }
                     edit.commit();
                     alertDialog$Builder.a.M0.run();
@@ -424,37 +424,37 @@ public abstract class qk {
             i4 = i;
             i7 = i7;
         }
-        String M0 = ki6.M0(2131747471, null);
+        String M0 = fj6.M0(2131747438, null);
         ze zeVar = alertDialog$Builder.a;
         zeVar.V = M0;
         alertDialog$Builder.n(m);
-        alertDialog$Builder.j(ki6.M0(2131752532, null), null);
+        alertDialog$Builder.j(fj6.M0(2131752532, null), null);
         return zeVar;
     }
 
-    public static void G(int i, long j, x73 x73Var, Context context, TLRPC.Photo photo) {
+    public static void G(int i, long j, y73 y73Var, Context context, TLRPC.Photo photo) {
         if (context != null) {
-            fi fiVar = new fi(i, j, x73Var, context, photo);
-            dz0 dz0Var = new dz0(1, (wie) x73Var, context, true);
+            fi fiVar = new fi(i, j, y73Var, context, photo);
+            dz0 dz0Var = new dz0(1, (ule) y73Var, context, true);
             dz0Var.D();
-            dz0Var.R = ki6.M0(2131745774, null);
+            dz0Var.R = fj6.M0(2131745741, null);
             dz0Var.S = true;
-            gi giVar = new gi(new int[]{0, 6, 1, 2, 3, 4, 5, 100}, context, x73Var, fiVar, (byte) 0);
-            dz0Var.O = new CharSequence[]{ki6.M0(2131745783, null), ki6.M0(2131745789, null), ki6.M0(2131745782, null), ki6.M0(2131745791, null), ki6.M0(2131745788, null), ki6.M0(2131745786, null), ki6.M0(2131745785, null), ki6.M0(2131745787, null)};
+            gi giVar = new gi(new int[]{0, 6, 1, 2, 3, 4, 5, 100}, context, y73Var, fiVar, (byte) 0);
+            dz0Var.O = new CharSequence[]{fj6.M0(2131745750, null), fj6.M0(2131745756, null), fj6.M0(2131745749, null), fj6.M0(2131745758, null), fj6.M0(2131745755, null), fj6.M0(2131745753, null), fj6.M0(2131745752, null), fj6.M0(2131745754, null)};
             dz0Var.P = new int[]{2131232110, 2131232350, 2131232353, 2131232083, 2131232349, 2131232352, 2131232354, 2131232351};
             dz0Var.N = giVar;
             dz0Var.show();
         }
     }
 
-    public static i75 H(final Context context, final long j, long j2, int i, boolean z, final ok okVar, Runnable runnable, nk nkVar, wie wieVar) {
+    public static j75 H(final Context context, final long j, long j2, int i, boolean z, final ok okVar, Runnable runnable, nk nkVar, ule uleVar) {
         int i2;
         ViewGroup viewGroup;
         Context context2;
         FrameLayout frameLayout;
         FrameLayout frameLayout2;
         boolean[] zArr;
-        wy7 wy7Var;
+        c08 c08Var;
         long j3;
         int i3;
         r7 r7Var;
@@ -474,77 +474,77 @@ public abstract class qk {
         String[] strArr2;
         FrameLayout frameLayout4;
         r7 r7Var2;
-        cf7 cf7Var;
+        jg7 jg7Var;
         final r7 r7Var3;
         dz0 dz0Var;
         int i6;
         View view;
-        qzc b2;
-        n0d n0dVar;
+        k2d b2;
+        h3d h3dVar;
         int i7;
         if (context == null) {
             return null;
         }
         final int[] iArr3 = {i};
-        long e = b6f.h(b6f.w0).e();
-        final i75 i75Var = new i75(context, wieVar);
-        ((dz0) i75Var.b).x0 = false;
-        wy7 wy7Var2 = new wy7(context, wieVar);
+        long e = t9f.h(t9f.w0).e();
+        final j75 j75Var = new j75(context, uleVar);
+        ((dz0) j75Var.b).x0 = false;
+        c08 c08Var2 = new c08(context, uleVar);
         int i8 = nkVar.a;
         int i9 = nkVar.c;
         int i10 = nkVar.b;
-        wy7Var2.setTextColor(i8);
-        wy7Var2.setTextOffset(nm.M(10.0f));
-        wy7Var2.setItemCount(5);
-        final ?? wy7Var3 = new wy7(context, wieVar);
-        wy7Var3.setWrapSelectorWheel(true);
-        wy7Var3.setAllItemsCount(24);
-        wy7Var3.setItemCount(5);
-        wy7Var3.setTextColor(i8);
-        wy7Var3.setTextOffset(-nm.M(10.0f));
-        final ?? wy7Var4 = new wy7(context, wieVar);
-        wy7Var4.setWrapSelectorWheel(true);
-        wy7Var4.setAllItemsCount(60);
-        wy7Var4.setItemCount(5);
-        wy7Var4.setTextColor(i8);
-        wy7Var4.setTextOffset(-nm.M(34.0f));
+        c08Var2.setTextColor(i8);
+        c08Var2.setTextOffset(nm.M(10.0f));
+        c08Var2.setItemCount(5);
+        final ?? c08Var3 = new c08(context, uleVar);
+        c08Var3.setWrapSelectorWheel(true);
+        c08Var3.setAllItemsCount(24);
+        c08Var3.setItemCount(5);
+        c08Var3.setTextColor(i8);
+        c08Var3.setTextOffset(-nm.M(10.0f));
+        final ?? c08Var4 = new c08(context, uleVar);
+        c08Var4.setWrapSelectorWheel(true);
+        c08Var4.setAllItemsCount(60);
+        c08Var4.setItemCount(5);
+        c08Var4.setTextColor(i8);
+        c08Var4.setTextOffset(-nm.M(34.0f));
         ?? frameLayout5 = new FrameLayout(context);
-        ?? ljVar = new lj(context, wy7Var2, wy7Var3, wy7Var4, (byte) 1);
+        ?? ljVar = new lj(context, c08Var2, c08Var3, c08Var4, (byte) 1);
         ljVar.setClipToPadding(false);
         ljVar.setClipChildren(false);
         ljVar.setOrientation(1);
-        frameLayout5.addView(ljVar, nqh.c(-1.0f, -1));
+        frameLayout5.addView(ljVar, euh.c(-1.0f, -1));
         FrameLayout frameLayout6 = new FrameLayout(context);
-        frameLayout5.addView(frameLayout6, nqh.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, 120.0f));
+        frameLayout5.addView(frameLayout6, euh.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, 120.0f));
         FrameLayout frameLayout7 = new FrameLayout(context);
-        ljVar.addView(frameLayout7, nqh.t(-1, -2, 51, 22, 0, 0, 4));
+        ljVar.addView(frameLayout7, euh.t(-1, -2, 51, 22, 0, 0, 4));
         TextView textView = new TextView(context);
         if (j == e) {
             i2 = 0;
-            textView.setText(ki6.M0(2131745070, null));
+            textView.setText(fj6.M0(2131745037, null));
         } else {
             i2 = 0;
-            textView.setText(ki6.M0(2131745421, null));
+            textView.setText(fj6.M0(2131745388, null));
         }
         textView.setTextColor(i8);
         textView.setTextSize(1, 20.0f);
         textView.setTypeface(nm.o());
-        frameLayout7.addView(textView, nqh.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
+        frameLayout7.addView(textView, euh.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
         textView.setOnTouchListener(new q8((byte) 13));
         boolean[] zArr4 = new boolean[1];
         zArr4[i2] = true;
-        if (!fj3.D(j) || j == e || (b2 = gj7.w1(b6f.w0).b2(Long.valueOf(j))) == null || b2.bot || (n0dVar = b2.status) == null || n0dVar.expires <= 0) {
+        if (!gj3.D(j) || j == e || (b2 = mk7.w1(t9f.w0).b2(Long.valueOf(j))) == null || b2.bot || (h3dVar = b2.status) == null || h3dVar.expires <= 0) {
             viewGroup = ljVar;
             context2 = context;
             frameLayout = frameLayout7;
             frameLayout2 = frameLayout6;
             zArr = zArr4;
-            wy7Var = wy7Var2;
+            c08Var = c08Var2;
             j3 = e;
             i3 = -1;
             r7Var = null;
         } else {
-            String k = n6f.k(b2, true);
+            String k = faf.k(b2, true);
             if (k.length() > 10) {
                 i7 = i2;
                 k = k.substring(i7, 10).concat("…");
@@ -555,78 +555,78 @@ public abstract class qk {
             frameLayout2 = frameLayout6;
             zArr = zArr4;
             viewGroup = ljVar;
-            wy7Var = wy7Var2;
+            c08Var = c08Var2;
             j3 = e;
             i3 = -1;
-            r7 r7Var4 = new r7(context, null, 0, nkVar.a, false, wieVar);
+            r7 r7Var4 = new r7(context, null, 0, nkVar.a, false, uleVar);
             context2 = context;
             r7Var4.setLongClickEnabled(i7);
             r7Var4.setSubMenuOpenSide(2);
             r7Var4.setIcon(2131231253);
-            r7Var4.setBackground(aje.d0(i9, 1, -1));
+            r7Var4.setBackground(yle.d0(i9, 1, -1));
             frameLayout = frameLayout7;
-            frameLayout.addView(r7Var4, nqh.d(40, 40.0f, 53, 0.0f, 8.0f, 5.0f, 0.0f));
-            r7Var4.g(1, ki6.a0(null, null, 2131745412, str));
-            r7Var4.setContentDescription(ki6.M0(2131754834, null));
+            frameLayout.addView(r7Var4, euh.d(40, 40.0f, 53, 0.0f, 8.0f, 5.0f, 0.0f));
+            r7Var4.g(1, fj6.a0(null, null, 2131745379, str));
+            r7Var4.setContentDescription(fj6.M0(2131754834, null));
             r7Var = r7Var4;
         }
         if (r7Var != null) {
             r7Var.setOnClickListener(new s(r7Var, nkVar, (byte) 12));
             zArr2 = zArr;
-            r7Var.setDelegate(new ag(okVar, zArr2, i75Var, (byte) 0));
+            r7Var.setDelegate(new ag(okVar, zArr2, j75Var, (byte) 0));
         } else {
             zArr2 = zArr;
         }
         ?? imageView = new ImageView(context2);
-        final pa9 pa9Var = new pa9(2131624129, nm.M(24.0f), nm.M(24.0f), true, null);
-        pa9Var.F(true);
-        pa9Var.h = true;
-        pa9Var.start();
-        pa9Var.I(40);
-        pa9Var.L(40);
+        final ic9 ic9Var = new ic9(2131624129, nm.M(24.0f), nm.M(24.0f), true, null);
+        ic9Var.F(true);
+        ic9Var.h = true;
+        ic9Var.start();
+        ic9Var.I(40);
+        ic9Var.L(40);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setAnimation(pa9Var);
+        imageView.setAnimation(ic9Var);
         imageView.setColorFilter(new PorterDuffColorFilter(i8, PorterDuff.Mode.SRC_IN));
-        imageView.setBackground(aje.d0(i9, 1, i3));
-        frameLayout.addView(imageView, nqh.d(40, 40.0f, 53, 0.0f, 8.0f, (r7Var != null ? 42 : 0) + 8, 0.0f));
+        imageView.setBackground(yle.d0(i9, 1, i3));
+        frameLayout.addView(imageView, euh.d(40, 40.0f, 53, 0.0f, 8.0f, (r7Var != null ? 42 : 0) + 8, 0.0f));
         ?? linearLayout = new LinearLayout(context2);
         linearLayout.setOrientation(0);
         linearLayout.setWeightSum(1.0f);
         ViewGroup viewGroup3 = viewGroup;
-        viewGroup3.addView((View) linearLayout, nqh.q(-1, -2, 1.0f, 0, 0, 12, 0, 12));
+        viewGroup3.addView((View) linearLayout, euh.q(-1, -2, 1.0f, 0, 0, 12, 0, 12));
         Calendar calendar2 = Calendar.getInstance();
         final yb ybVar = new yb(context2, (byte) 4);
-        linearLayout.addView(wy7Var, nqh.l(0.5f, 0, 270));
-        wy7Var.setMinValue(0);
-        wy7Var.setMaxValue(365);
-        wy7Var.setWrapSelectorWheel(false);
-        wy7Var.setFormatter(new ob3((byte) 19));
-        final wy7 wy7Var5 = wy7Var;
+        linearLayout.addView(c08Var, euh.l(0.5f, 0, 270));
+        c08Var.setMinValue(0);
+        c08Var.setMaxValue(365);
+        c08Var.setWrapSelectorWheel(false);
+        c08Var.setFormatter(new pb3((byte) 19));
+        final c08 c08Var5 = c08Var;
         final long j5 = j3;
-        uy7 uy7Var = new uy7() {
+        a08 a08Var = new a08() {
             @Override
-            public final void f(wy7 wy7Var6, int i11) {
+            public final void f(c08 c08Var6, int i11) {
                 int i12;
                 if (j5 == j) {
                     i12 = 1;
                 } else {
                     i12 = 0;
                 }
-                qk.g(yb.this, null, 0L, 0L, i12, wy7Var5, wy7Var3, wy7Var4);
+                qk.g(yb.this, null, 0L, 0L, i12, c08Var5, c08Var3, c08Var4);
             }
         };
-        wy7Var5.setOnValueChangedListener(uy7Var);
-        wy7Var3.setMinValue(0);
-        wy7Var3.setMaxValue(23);
-        linearLayout.addView(wy7Var3, nqh.l(0.2f, 0, 270));
-        wy7Var3.setFormatter(new ob3((byte) 21));
-        wy7Var3.setOnValueChangedListener(uy7Var);
-        wy7Var4.setMinValue(0);
-        wy7Var4.setMaxValue(59);
-        wy7Var4.setValue(0);
-        wy7Var4.setFormatter(new ob3((byte) 22));
-        linearLayout.addView(wy7Var4, nqh.l(0.3f, 0, 270));
-        wy7Var4.setOnValueChangedListener(uy7Var);
+        c08Var5.setOnValueChangedListener(a08Var);
+        c08Var3.setMinValue(0);
+        c08Var3.setMaxValue(23);
+        linearLayout.addView(c08Var3, euh.l(0.2f, 0, 270));
+        c08Var3.setFormatter(new pb3((byte) 21));
+        c08Var3.setOnValueChangedListener(a08Var);
+        c08Var4.setMinValue(0);
+        c08Var4.setMaxValue(59);
+        c08Var4.setValue(0);
+        c08Var4.setFormatter(new pb3((byte) 22));
+        linearLayout.addView(c08Var4, euh.l(0.3f, 0, 270));
+        c08Var4.setOnValueChangedListener(a08Var);
         if (j2 <= 0 || j2 == 2147483646) {
             j4 = j5;
         } else {
@@ -640,21 +640,21 @@ public abstract class qk {
             int timeInMillis = (int) ((j6 - calendar2.getTimeInMillis()) / 86400000);
             calendar2.setTimeInMillis(j6);
             if (timeInMillis >= 0) {
-                wy7Var4.setValue(calendar2.get(12));
-                wy7Var3.setValue(calendar2.get(11));
-                wy7Var5.setValue(timeInMillis);
+                c08Var4.setValue(calendar2.get(12));
+                c08Var3.setValue(calendar2.get(11));
+                c08Var5.setValue(timeInMillis);
             }
         }
         final boolean[] zArr5 = {true};
-        g(ybVar, null, 0L, 0L, j4 == j ? 1 : 0, wy7Var5, wy7Var3, wy7Var4);
-        if (ConnectionsManager.getInstance(b6f.w0).isTestBackend()) {
+        g(ybVar, null, 0L, 0L, j4 == j ? 1 : 0, c08Var5, c08Var3, c08Var4);
+        if (ConnectionsManager.getInstance(t9f.w0).isTestBackend()) {
             iArr = new int[]{0, 60, 300, 86400, 604800, 1209600, 2592000, 7862400, 15724800, 31536000};
-            strArr = new String[]{ki6.M0(2131748139, null), "Every minute", "Every 5 minutes", ki6.M0(2131748141, null), ki6.M0(2131748138, null), ki6.M0(2131748142, null), ki6.M0(2131748140, null), ki6.M0(2131748144, null), ki6.M0(2131748143, null), ki6.M0(2131748137, null)};
+            strArr = new String[]{fj6.M0(2131748106, null), "Every minute", "Every 5 minutes", fj6.M0(2131748108, null), fj6.M0(2131748105, null), fj6.M0(2131748109, null), fj6.M0(2131748107, null), fj6.M0(2131748111, null), fj6.M0(2131748110, null), fj6.M0(2131748104, null)};
             frameLayout3 = null;
         } else {
             iArr = new int[]{0, 86400, 604800, 1209600, 2592000, 7862400, 15724800, 31536000};
             frameLayout3 = null;
-            strArr = new String[]{ki6.M0(2131748139, null), ki6.M0(2131748141, null), ki6.M0(2131748138, null), ki6.M0(2131748142, null), ki6.M0(2131748140, null), ki6.M0(2131748144, null), ki6.M0(2131748143, null), ki6.M0(2131748137, null)};
+            strArr = new String[]{fj6.M0(2131748106, null), fj6.M0(2131748108, null), fj6.M0(2131748105, null), fj6.M0(2131748109, null), fj6.M0(2131748107, null), fj6.M0(2131748111, null), fj6.M0(2131748110, null), fj6.M0(2131748104, null)};
         }
         if (z) {
             zArr3 = zArr2;
@@ -668,20 +668,20 @@ public abstract class qk {
             strArr2 = strArr;
             frameLayout4 = frameLayout3;
             r7Var2 = r7Var;
-            cf7Var = frameLayout4;
+            jg7Var = frameLayout4;
         } else {
             FrameLayout frameLayout8 = new FrameLayout(context2);
             f2 = 14.0f;
-            int s = aje.s(i10, aje.q1(0.075f, i8));
-            int q1 = aje.q1(0.1f, i8);
+            int s = yle.s(i10, yle.q1(0.075f, i8));
+            int q1 = yle.q1(0.1f, i8);
             zArr3 = zArr2;
             ?? textView2 = new TextView(context2);
             textView2.setTextSize(1, 13.0f);
             textView2.setTextColor(i8);
             textView2.setPadding(nm.M(12.0f), 0, nm.M(12.0f), 0);
             int M = nm.M(14.0f);
-            int s2 = aje.s(s, q1);
-            textView2.setBackground(aje.h0(M, M, M, M, s, s2, s2));
+            int s2 = yle.s(s, q1);
+            textView2.setBackground(yle.h0(M, M, M, M, s, s2, s2));
             textView2.setGravity(17);
             strArr2 = strArr;
             f = 34.0f;
@@ -689,14 +689,14 @@ public abstract class qk {
             i4 = i10;
             int[] iArr4 = iArr;
             i5 = 0;
-            cf7 cf7Var2 = new cf7(iArr4, iArr3, strArr2, textView2, (byte) 6);
+            jg7 jg7Var2 = new jg7(iArr4, iArr3, strArr2, textView2, (byte) 6);
             iArr2 = iArr4;
-            cf7Var2.run();
-            frameLayout8.addView((View) textView2, nqh.d(-2, 28.0f, 1, 32.0f, 4.0f, 32.0f, 5.0f));
+            jg7Var2.run();
+            frameLayout8.addView((View) textView2, euh.d(-2, 28.0f, 1, 32.0f, 4.0f, 32.0f, 5.0f));
             viewGroup2 = viewGroup3;
-            viewGroup2.addView(frameLayout8, nqh.o(-1, -2));
+            viewGroup2.addView(frameLayout8, euh.o(-1, -2));
             r7 r7Var5 = r7Var;
-            cf7Var = cf7Var2;
+            jg7Var = jg7Var2;
             r7Var2 = r7Var5;
             frameLayout3 = textView2;
             frameLayout4 = frameLayout8;
@@ -710,8 +710,8 @@ public abstract class qk {
         int i11 = nkVar.h;
         float[] fArr = new float[1];
         fArr[i5] = 24.0f;
-        ybVar.setBackground(sie.e(i11, fArr));
-        viewGroup2.addView(ybVar, nqh.t(-1, 48, 83, 16, 15, 16, 16));
+        ybVar.setBackground(qle.e(i11, fArr));
+        viewGroup2.addView(ybVar, euh.t(-1, 48, 83, 16, 15, 16, 16));
         int i12 = i4;
         final long j7 = j4;
         final boolean[] zArr6 = zArr3;
@@ -725,14 +725,14 @@ public abstract class qk {
                 } else {
                     i13 = 0;
                 }
-                wy7 wy7Var6 = wy7Var5;
-                oj ojVar = wy7Var3;
-                pj pjVar = wy7Var4;
-                boolean g = qk.g(null, null, 0L, 0L, i13, wy7Var6, ojVar, pjVar);
+                c08 c08Var6 = c08Var5;
+                oj ojVar = c08Var3;
+                pj pjVar = c08Var4;
+                boolean g = qk.g(null, null, 0L, 0L, i13, c08Var6, ojVar, pjVar);
                 long currentTimeMillis = System.currentTimeMillis();
                 Calendar calendar3 = calendar;
                 calendar3.setTimeInMillis(currentTimeMillis);
-                calendar3.add(6, wy7Var6.getValue());
+                calendar3.add(6, c08Var6.getValue());
                 calendar3.set(11, ojVar.getValue());
                 calendar3.set(12, pjVar.getValue());
                 if (g) {
@@ -741,10 +741,10 @@ public abstract class qk {
                 }
                 boolean z2 = zArr6[0];
                 okVar.C((int) (calendar3.getTimeInMillis() / 1000), iArr3[0], z2);
-                ((dz0) i75Var.b).z0.run();
+                ((dz0) j75Var.b).z0.run();
             }
         });
-        dz0 dz0Var2 = (dz0) i75Var.b;
+        dz0 dz0Var2 = (dz0) j75Var.b;
         dz0Var2.Q = frameLayout5;
         dz0Var2.show();
         dz0Var2.setOnDismissListener(new nh(runnable, zArr5));
@@ -756,14 +756,14 @@ public abstract class qk {
             i6 = 1;
             view = imageView;
             dz0Var = dz0Var2;
-            frameLayout3.setOnClickListener(new ri(frameLayout2, wieVar, dz0Var, frameLayout4, iArr2, strArr3, iArr3, (cf7) cf7Var));
+            frameLayout3.setOnClickListener(new ri(frameLayout2, uleVar, dz0Var, frameLayout4, iArr2, strArr3, iArr3, (jg7) jg7Var));
         } else {
             r7Var3 = r7Var6;
             dz0Var = dz0Var2;
             i6 = 1;
             view = imageView;
         }
-        final ym5[] ym5VarArr = new ym5[i6];
+        final an5[] an5VarArr = new an5[i6];
         final dz0 dz0Var3 = dz0Var;
         final boolean[] zArr7 = zArr3;
         view.setOnClickListener(new View.OnClickListener() {
@@ -778,89 +778,89 @@ public abstract class qk {
                 boolean[] zArr8 = zArr7;
                 boolean z2 = zArr8[0];
                 zArr8[0] = !z2;
-                pa9 pa9Var2 = pa9Var;
-                int i18 = pa9Var2.e0;
+                ic9 ic9Var2 = ic9Var;
+                int i18 = ic9Var2.e0;
                 if (!z2) {
                     if (i18 >= 40) {
-                        pa9Var2.I(0);
+                        ic9Var2.I(0);
                     }
-                    pa9Var2.L(40);
-                    pa9Var2.start();
+                    ic9Var2.L(40);
+                    ic9Var2.start();
                 } else {
                     if (i18 < 40) {
-                        pa9Var2.I(40);
+                        ic9Var2.I(40);
                     }
-                    pa9Var2.L(80);
-                    pa9Var2.start();
+                    ic9Var2.L(80);
+                    ic9Var2.start();
                 }
-                ym5[] ym5VarArr2 = ym5VarArr;
-                ym5 ym5Var = ym5VarArr2[0];
-                if (ym5Var != null) {
-                    ym5Var.f(true);
-                    ym5VarArr2[0] = null;
+                an5[] an5VarArr2 = an5VarArr;
+                an5 an5Var = an5VarArr2[0];
+                if (an5Var != null) {
+                    an5Var.f(true);
+                    an5VarArr2[0] = null;
                 }
-                gj7 w1 = gj7.w1(b6f.w0);
+                mk7 w1 = mk7.w1(t9f.w0);
                 long j8 = j;
-                qzc b22 = w1.b2(Long.valueOf(j8));
-                tub O0 = gj7.w1(b6f.w0).O0(Long.valueOf(-j8));
-                ym5 ym5Var2 = new ym5(context, 3);
-                ym5VarArr2[0] = ym5Var2;
-                ym5Var2.t();
-                ym5Var2.setPadding(nm.M(8.0f), 0, nm.M(8.0f), 0);
-                ym5Var2.s(20.0f);
-                ym5Var2.u(nm.M(12.0f), nm.M(4.0f), aje.q1(0.25f, -16777216));
-                if (pe2.V(O0)) {
+                k2d b22 = w1.b2(Long.valueOf(j8));
+                bxb O0 = mk7.w1(t9f.w0).O0(Long.valueOf(-j8));
+                an5 an5Var2 = new an5(context, 3);
+                an5VarArr2[0] = an5Var2;
+                an5Var2.t();
+                an5Var2.setPadding(nm.M(8.0f), 0, nm.M(8.0f), 0);
+                an5Var2.s(20.0f);
+                an5Var2.u(nm.M(12.0f), nm.M(4.0f), yle.q1(0.25f, -16777216));
+                if (qe2.V(O0)) {
                     if (zArr8[0]) {
-                        i17 = 2131745416;
+                        i17 = 2131745383;
                     } else {
-                        i17 = 2131745420;
+                        i17 = 2131745387;
                     }
-                    M0 = ki6.M0(i17, null);
+                    M0 = fj6.M0(i17, null);
                 } else if (O0 == null && b22 != null) {
                     if (j8 == j7) {
                         if (zArr8[0]) {
-                            i15 = 2131745413;
+                            i15 = 2131745380;
                         } else {
-                            i15 = 2131745417;
+                            i15 = 2131745384;
                         }
-                        M0 = ki6.M0(i15, null);
+                        M0 = fj6.M0(i15, null);
                     } else {
                         if (zArr8[0]) {
-                            i14 = 2131745415;
+                            i14 = 2131745382;
                         } else {
-                            i14 = 2131745419;
+                            i14 = 2131745386;
                         }
-                        M0 = ki6.a0(null, null, i14, n6f.l(b22));
+                        M0 = fj6.a0(null, null, i14, faf.l(b22));
                     }
                 } else {
                     if (zArr8[0]) {
-                        i13 = 2131745414;
+                        i13 = 2131745381;
                     } else {
-                        i13 = 2131745418;
+                        i13 = 2131745385;
                     }
-                    M0 = ki6.M0(i13, null);
+                    M0 = fj6.M0(i13, null);
                 }
-                ym5Var2.v(M0);
-                ym5Var2.d = 5000L;
+                an5Var2.v(M0);
+                an5Var2.d = 5000L;
                 if (r7Var3 != null) {
                     i16 = 42;
                 } else {
                     i16 = -8;
                 }
-                ym5Var2.p(1.0f, -(i16 + 20));
-                ym5Var2.u0 = new ni(ym5Var2, (byte) 0);
+                an5Var2.p(1.0f, -(i16 + 20));
+                an5Var2.u0 = new ni(an5Var2, (byte) 0);
                 dz0 dz0Var4 = dz0Var3;
                 dz0Var4.b.setClipToPadding(false);
                 dz0Var4.b.setClipChildren(false);
-                dz0Var4.b.addView(ym5Var2, nqh.d(-1, 200.0f, 48, 0.0f, -194.0f, 0.0f, 0.0f));
-                ym5Var2.y();
+                dz0Var4.b.addView(an5Var2, euh.d(-1, 200.0f, 48, 0.0f, -194.0f, 0.0f, 0.0f));
+                an5Var2.y();
             }
         });
-        return i75Var;
+        return j75Var;
     }
 
-    public static i75 I(Context context, long j, ok okVar, wie wieVar) {
-        return H(context, j, -1L, 0, false, okVar, null, new nk(wieVar), wieVar);
+    public static j75 I(Context context, long j, ok okVar, ule uleVar) {
+        return H(context, j, -1L, 0, false, okVar, null, new nk(uleVar), uleVar);
     }
 
     public static void J(Context context, long j, ok okVar) {
@@ -871,33 +871,33 @@ public abstract class qk {
         return L(context, str, str2, null, null, null);
     }
 
-    public static AlertDialog$Builder L(Context context, String str, String str2, String str3, Runnable runnable, wie wieVar) {
+    public static AlertDialog$Builder L(Context context, String str, String str2, String str3, Runnable runnable, ule uleVar) {
         if (context == null || str2 == null) {
             return null;
         }
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, wieVar, context);
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, uleVar, context);
         if (str == null) {
-            str = ki6.M0(2131689472, null);
+            str = fj6.M0(2131689472, null);
         }
         ze zeVar = alertDialog$Builder.a;
         zeVar.V = str;
         zeVar.X = str2;
         if (str3 == null) {
-            alertDialog$Builder.j(ki6.M0(2131747396, null), null);
+            alertDialog$Builder.j(fj6.M0(2131747363, null), null);
             return alertDialog$Builder;
         }
-        alertDialog$Builder.g(ki6.M0(2131752532, null), null);
+        alertDialog$Builder.g(fj6.M0(2131752532, null), null);
         alertDialog$Builder.j(str3, new cg(runnable, (byte) 3));
         return alertDialog$Builder;
     }
 
-    public static ze M(Context context, wie wieVar, String str, CharSequence charSequence, String str2, Runnable runnable) {
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, wieVar, context);
+    public static ze M(Context context, ule uleVar, String str, CharSequence charSequence, String str2, Runnable runnable) {
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, uleVar, context);
         ze zeVar = alertDialog$Builder.a;
         zeVar.V = str;
         zeVar.X = charSequence;
         alertDialog$Builder.j(str2, new cg(runnable, (byte) 4));
-        alertDialog$Builder.g(ki6.M0(2131752532, null), null);
+        alertDialog$Builder.g(fj6.M0(2131752532, null), null);
         return zeVar;
     }
 
@@ -931,7 +931,7 @@ public abstract class qk {
         return null;
     }
 
-    public static void O(Context context, e eVar, String str, String str2, String str3, String str4, int i, String str5, wie wieVar, vl7 vl7Var) {
+    public static void O(Context context, e eVar, String str, String str2, String str3, String str4, int i, String str5, ule uleVar, an7 an7Var) {
         View view;
         Activity X = nm.X(context);
         if (X != null) {
@@ -940,15 +940,15 @@ public abstract class qk {
             view = null;
         }
         ze[] zeVarArr = new ze[1];
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, wieVar, context);
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, uleVar, context);
         ze zeVar = alertDialog$Builder.a;
         zeVar.V = str;
         zeVar.X = str2;
         ?? editTextBoldCursor = new EditTextBoldCursor(context);
         editTextBoldCursor.setTextSize(1, 16.0f);
-        int i2 = aje.d5;
-        cke.X(editTextBoldCursor, i2, wieVar);
-        cke.D(editTextBoldCursor, aje.Gi, wieVar);
+        int i2 = yle.d5;
+        ane.X(editTextBoldCursor, i2, uleVar);
+        ane.D(editTextBoldCursor, yle.Gi, uleVar);
         editTextBoldCursor.setHint(str3);
         editTextBoldCursor.setFocusable(true);
         editTextBoldCursor.setInputType(147457);
@@ -956,23 +956,23 @@ public abstract class qk {
         editTextBoldCursor.setMaxLines(10);
         editTextBoldCursor.setPadding(nm.M(16.0f), nm.M(11.0f), nm.M(16.0f), nm.M(11.0f));
         editTextBoldCursor.setCursorWidth(1.5f);
-        editTextBoldCursor.B(aje.k6, wieVar);
+        editTextBoldCursor.B(yle.k6, uleVar);
         if (str4 != null) {
             editTextBoldCursor.setText(str4);
         }
-        editTextBoldCursor.setOnEditorActionListener(new sg(editTextBoldCursor, i, vl7Var, zeVarArr, view, (byte) 0));
+        editTextBoldCursor.setOnEditorActionListener(new sg(editTextBoldCursor, i, an7Var, zeVarArr, view, (byte) 0));
         editTextBoldCursor.addTextChangedListener(new rj(i, (pk) editTextBoldCursor));
-        ShapeDrawable Z = aje.Z(nm.M(22.0f), aje.q1(0.06f, aje.u0(i2, wieVar)));
-        yje K = cke.K(0.06f, i2);
+        ShapeDrawable Z = yle.Z(nm.M(22.0f), yle.q1(0.06f, yle.u0(i2, uleVar)));
+        wme K = ane.K(0.06f, i2);
         editTextBoldCursor.setBackground(Z);
-        cke.j(editTextBoldCursor, Z, K, null, wieVar);
-        LinearLayout j = g59.j(context, 1);
-        j.addView((View) editTextBoldCursor, nqh.k(20.0f, 9.0f, 20.0f, 9.0f, -1, -2));
+        ane.j(editTextBoldCursor, Z, K, null, uleVar);
+        LinearLayout j = y69.j(context, 1);
+        j.addView((View) editTextBoldCursor, euh.k(20.0f, 9.0f, 20.0f, 9.0f, -1, -2));
         alertDialog$Builder.b();
         alertDialog$Builder.n(j);
         zeVar.a = Math.min(nm.M(320.0f), (nm.q.x * 85) / 100);
-        alertDialog$Builder.j(str5, new tg((Object) editTextBoldCursor, i, vl7Var, (byte) 0));
-        alertDialog$Builder.g(ki6.M0(2131752532, null), new ob3((byte) 20));
+        alertDialog$Builder.j(str5, new tg((Object) editTextBoldCursor, i, an7Var, (byte) 0));
+        alertDialog$Builder.g(fj6.M0(2131752532, null), new pb3((byte) 20));
         zeVarArr[0] = zeVar;
         if (eVar != null) {
             nm.Z2(X, eVar.getClassGuid());
@@ -985,108 +985,108 @@ public abstract class qk {
         editTextBoldCursor.setSelection(editTextBoldCursor.getText().length());
     }
 
-    public static void P(Context context, e eVar, wie wieVar, vl7 vl7Var) {
-        O(context, eVar, ki6.M0(2131744252, null), ki6.M0(2131744259, null), ki6.M0(2131744233, null), null, 12, ki6.M0(2131751676, null), wieVar, vl7Var);
+    public static void P(Context context, e eVar, ule uleVar, an7 an7Var) {
+        O(context, eVar, fj6.M0(2131744219, null), fj6.M0(2131744226, null), fj6.M0(2131744200, null), null, 12, fj6.M0(2131751676, null), uleVar, an7Var);
     }
 
-    public static i75 Q(Context context, long j, final ok okVar, wie wieVar, int i) {
+    public static j75 Q(Context context, long j, final ok okVar, ule uleVar, int i) {
         int i2;
         final int i3;
         kk kkVar;
         int i4;
-        int v0 = aje.v0(null, aje.d5, false);
-        int v02 = aje.v0(null, aje.b5, false);
-        aje.v0(null, aje.sj, false);
-        aje.v0(null, aje.wj, false);
-        aje.v0(null, aje.y8, false);
-        aje.v0(null, aje.A8, false);
-        int i5 = aje.c6;
-        aje.v0(null, i5, false);
-        int v03 = aje.v0(null, aje.Bi, false);
-        int v04 = aje.v0(null, aje.xi, false);
-        aje.v0(null, aje.zi, false);
+        int v0 = yle.v0(null, yle.d5, false);
+        int v02 = yle.v0(null, yle.b5, false);
+        yle.v0(null, yle.sj, false);
+        yle.v0(null, yle.wj, false);
+        yle.v0(null, yle.y8, false);
+        yle.v0(null, yle.A8, false);
+        int i5 = yle.c6;
+        yle.v0(null, i5, false);
+        int v03 = yle.v0(null, yle.Bi, false);
+        int v04 = yle.v0(null, yle.xi, false);
+        yle.v0(null, yle.zi, false);
         if (context == null) {
             return null;
         }
-        final i75 i75Var = new i75(context, wieVar);
-        ((dz0) i75Var.b).x0 = false;
-        final wy7 wy7Var = new wy7(context, wieVar);
-        wy7Var.setTextColor(v0);
-        wy7Var.setTextOffset(nm.M(10.0f));
-        wy7Var.setItemCount(5);
-        final ?? wy7Var2 = new wy7(context, wieVar);
-        wy7Var2.setWrapSelectorWheel(true);
-        wy7Var2.setAllItemsCount(24);
-        wy7Var2.setItemCount(5);
-        wy7Var2.setTextColor(v0);
-        wy7Var2.setTextOffset(-nm.M(10.0f));
-        final ?? wy7Var3 = new wy7(context, wieVar);
-        wy7Var3.setWrapSelectorWheel(true);
-        wy7Var3.setAllItemsCount(60);
-        wy7Var3.setItemCount(5);
-        wy7Var3.setTextColor(v0);
-        wy7Var3.setTextOffset(-nm.M(34.0f));
-        lj ljVar = new lj(context, wy7Var, wy7Var2, wy7Var3, (byte) 6);
+        final j75 j75Var = new j75(context, uleVar);
+        ((dz0) j75Var.b).x0 = false;
+        final c08 c08Var = new c08(context, uleVar);
+        c08Var.setTextColor(v0);
+        c08Var.setTextOffset(nm.M(10.0f));
+        c08Var.setItemCount(5);
+        final ?? c08Var2 = new c08(context, uleVar);
+        c08Var2.setWrapSelectorWheel(true);
+        c08Var2.setAllItemsCount(24);
+        c08Var2.setItemCount(5);
+        c08Var2.setTextColor(v0);
+        c08Var2.setTextOffset(-nm.M(10.0f));
+        final ?? c08Var3 = new c08(context, uleVar);
+        c08Var3.setWrapSelectorWheel(true);
+        c08Var3.setAllItemsCount(60);
+        c08Var3.setItemCount(5);
+        c08Var3.setTextColor(v0);
+        c08Var3.setTextOffset(-nm.M(34.0f));
+        lj ljVar = new lj(context, c08Var, c08Var2, c08Var3, (byte) 6);
         ljVar.setOrientation(1);
-        LinearLayout j2 = g59.j(context, 1);
-        ljVar.addView(j2, nqh.t(-1, -2, 51, 22, 0, 22, 4));
+        LinearLayout j2 = y69.j(context, 1);
+        ljVar.addView(j2, euh.t(-1, -2, 51, 22, 0, 22, 4));
         TextView textView = new TextView(context);
         if (i == 1) {
-            i2 = 2131743823;
+            i2 = 2131743789;
         } else {
-            i2 = 2131746659;
+            i2 = 2131746626;
         }
-        textView.setText(ki6.M0(i2, null));
+        textView.setText(fj6.M0(i2, null));
         textView.setTextColor(v0);
-        du2.t(textView, 1, 20.0f);
-        j2.addView(textView, nqh.t(-2, -2, 51, 0, 12, 0, 0));
+        eu2.t(textView, 1, 20.0f);
+        j2.addView(textView, euh.t(-2, -2, 51, 0, 12, 0, 0));
         textView.setOnTouchListener(new q8((byte) 2));
         TextView textView2 = new TextView(context);
-        cke.X(textView2, aje.t6, wieVar);
-        du2.q(14.0f, 1, 2131746658, textView2, null);
-        j2.addView(textView2, nqh.t(-2, -2, 51, 0, 2, 0, 0));
+        ane.X(textView2, yle.t6, uleVar);
+        eu2.q(14.0f, 1, 2131746625, textView2, null);
+        j2.addView(textView2, euh.t(-2, -2, 51, 0, 2, 0, 0));
         textView2.setOnTouchListener(new q8((byte) 3));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(0);
         linearLayout.setWeightSum(1.0f);
-        ljVar.addView(linearLayout, nqh.q(-1, -2, 1.0f, 0, 0, 12, 0, 12));
+        ljVar.addView(linearLayout, euh.q(-1, -2, 1.0f, 0, 0, 12, 0, 12));
         long currentTimeMillis = System.currentTimeMillis();
         final Calendar calendar = Calendar.getInstance();
         calendar.setTimeInMillis(currentTimeMillis);
         int i6 = calendar.get(1);
-        nu2 nu2Var = gj7.w1(b6f.w0).r4.i;
+        ou2 ou2Var = mk7.w1(t9f.w0).r4.i;
         TimeUnit timeUnit = TimeUnit.SECONDS;
-        final long g = nu2Var.g(timeUnit) << 1;
-        final long g2 = gj7.w1(b6f.w0).r4.j.g(timeUnit) - 86400;
+        final long g = ou2Var.g(timeUnit) << 1;
+        final long g2 = mk7.w1(t9f.w0).r4.j.g(timeUnit) - 86400;
         final yb ybVar = new yb(context, (byte) 12);
-        linearLayout.addView(wy7Var, nqh.l(0.5f, 0, 270));
-        wy7Var.setMinValue(0);
-        wy7Var.setMaxValue(365);
-        wy7Var.setWrapSelectorWheel(false);
-        wy7Var.setFormatter(new xf(i6, (byte) 1));
+        linearLayout.addView(c08Var, euh.l(0.5f, 0, 270));
+        c08Var.setMinValue(0);
+        c08Var.setMaxValue(365);
+        c08Var.setWrapSelectorWheel(false);
+        c08Var.setFormatter(new xf(i6, (byte) 1));
         if (i == 1) {
             i3 = 5;
         } else {
             i3 = 3;
         }
-        uy7 uy7Var = new uy7() {
+        a08 a08Var = new a08() {
             @Override
-            public final void f(wy7 wy7Var4, int i7) {
-                qk.g(yb.this, null, g, g2, i3, wy7Var, wy7Var2, wy7Var3);
+            public final void f(c08 c08Var4, int i7) {
+                qk.g(yb.this, null, g, g2, i3, c08Var, c08Var2, c08Var3);
             }
         };
-        wy7Var.setOnValueChangedListener(uy7Var);
-        wy7Var2.setMinValue(0);
-        wy7Var2.setMaxValue(23);
-        linearLayout.addView((View) wy7Var2, nqh.l(0.2f, 0, 270));
-        wy7Var2.setFormatter(new ob3((byte) 24));
-        wy7Var2.setOnValueChangedListener(uy7Var);
-        wy7Var3.setMinValue(0);
-        wy7Var3.setMaxValue(59);
-        wy7Var3.setValue(0);
-        wy7Var3.setFormatter(new ob3((byte) 25));
-        linearLayout.addView((View) wy7Var3, nqh.l(0.3f, 0, 270));
-        wy7Var3.setOnValueChangedListener(uy7Var);
+        c08Var.setOnValueChangedListener(a08Var);
+        c08Var2.setMinValue(0);
+        c08Var2.setMaxValue(23);
+        linearLayout.addView((View) c08Var2, euh.l(0.2f, 0, 270));
+        c08Var2.setFormatter(new pb3((byte) 24));
+        c08Var2.setOnValueChangedListener(a08Var);
+        c08Var3.setMinValue(0);
+        c08Var3.setMaxValue(59);
+        c08Var3.setValue(0);
+        c08Var3.setFormatter(new pb3((byte) 25));
+        linearLayout.addView((View) c08Var3, euh.l(0.3f, 0, 270));
+        c08Var3.setOnValueChangedListener(a08Var);
         if (j > 0 && j != 2147483646) {
             long j3 = 1000 * j;
             calendar.setTimeInMillis(System.currentTimeMillis());
@@ -1094,27 +1094,27 @@ public abstract class qk {
             calendar.set(13, 0);
             calendar.set(14, 0);
             calendar.set(11, 0);
-            kkVar = wy7Var2;
+            kkVar = c08Var2;
             int timeInMillis = (int) ((j3 - calendar.getTimeInMillis()) / 86400000);
             calendar.setTimeInMillis(j3);
             if (timeInMillis >= 0) {
-                wy7Var3.setValue(calendar.get(12));
+                c08Var3.setValue(calendar.get(12));
                 kkVar.setValue(calendar.get(11));
-                wy7Var.setValue(timeInMillis);
+                c08Var.setValue(timeInMillis);
             }
         } else {
-            kkVar = wy7Var2;
+            kkVar = c08Var2;
         }
         final boolean[] zArr = {true};
         final kk kkVar2 = kkVar;
-        g(ybVar, null, g, g2, i3, wy7Var, kkVar2, wy7Var3);
+        g(ybVar, null, g, g2, i3, c08Var, kkVar2, c08Var3);
         ybVar.setPadding(nm.M(34.0f), 0, nm.M(34.0f), 0);
         ybVar.setGravity(17);
         ybVar.setTextColor(v03);
         ybVar.setTextSize(1, 14.0f);
         ybVar.setTypeface(nm.o());
-        ybVar.setBackground(sie.e(v04, 8.0f));
-        ljVar.addView(ybVar, nqh.t(-1, 48, 83, 16, 15, 16, 4));
+        ybVar.setBackground(qle.e(v04, 8.0f));
+        ljVar.addView(ybVar, euh.t(-1, 48, 83, 16, 15, 16, 4));
         final int i7 = i3;
         ybVar.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -1123,11 +1123,11 @@ public abstract class qk {
                 long j4 = g;
                 long j5 = g2;
                 byte b = i7;
-                wy7 wy7Var4 = wy7Var;
+                c08 c08Var4 = c08Var;
                 kk kkVar3 = kkVar2;
-                lk lkVar = wy7Var3;
-                boolean g3 = qk.g(null, null, j4, j5, b, wy7Var4, kkVar3, lkVar);
-                long epochMilli = LocalDate.now().plusDays(wy7Var4.getValue()).atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli();
+                lk lkVar = c08Var3;
+                boolean g3 = qk.g(null, null, j4, j5, b, c08Var4, kkVar3, lkVar);
+                long epochMilli = LocalDate.now().plusDays(c08Var4.getValue()).atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli();
                 Calendar calendar2 = calendar;
                 calendar2.setTimeInMillis(epochMilli);
                 calendar2.set(11, kkVar3.getValue());
@@ -1136,102 +1136,102 @@ public abstract class qk {
                     calendar2.set(13, 0);
                 }
                 okVar.C((int) (calendar2.getTimeInMillis() / 1000), 0, true);
-                ((dz0) i75Var.b).z0.run();
+                ((dz0) j75Var.b).z0.run();
             }
         });
-        cxh.b(ybVar, 0.02f, 1.2f);
+        u0i.b(ybVar, 0.02f, 1.2f);
         yb ybVar2 = new yb(context, (byte) 13);
         ybVar2.setPadding(nm.M(34.0f), 0, nm.M(34.0f), 0);
         ybVar2.setGravity(17);
         if (i == 1) {
-            i4 = 2131748105;
+            i4 = 2131748072;
         } else {
-            i4 = 2131746656;
+            i4 = 2131746623;
         }
-        ybVar2.setText(ki6.M0(i4, null));
+        ybVar2.setText(fj6.M0(i4, null));
         ybVar2.setTextColor(v04);
         ybVar2.setTextSize(1, 14.0f);
         int M = nm.M(8.0f);
-        int i8 = aje.X5;
-        int v05 = aje.v0(null, i8, false);
-        int v06 = aje.v0(null, i5, false);
-        wu9 h0 = aje.h0(M, M, M, M, v05, v06, v06);
-        yje M2 = cke.M(i8);
-        yje M3 = cke.M(i5);
+        int i8 = yle.X5;
+        int v05 = yle.v0(null, i8, false);
+        int v06 = yle.v0(null, i5, false);
+        qw9 h0 = yle.h0(M, M, M, M, v05, v06, v06);
+        wme M2 = ane.M(i8);
+        wme M3 = ane.M(i5);
         ybVar2.setBackground(h0);
-        cke.j(ybVar2, h0, M2, M3, null);
-        ljVar.addView(ybVar2, nqh.t(-1, 48, 83, 16, 0, 16, 16));
-        ybVar2.setOnClickListener(new b0(zArr, okVar, i75Var, (byte) 3));
-        cxh.b(ybVar2, 0.02f, 1.2f);
-        dz0 dz0Var = (dz0) i75Var.b;
+        ane.j(ybVar2, h0, M2, M3, null);
+        ljVar.addView(ybVar2, euh.t(-1, 48, 83, 16, 0, 16, 16));
+        ybVar2.setOnClickListener(new b0(zArr, okVar, j75Var, (byte) 3));
+        u0i.b(ybVar2, 0.02f, 1.2f);
+        dz0 dz0Var = (dz0) j75Var.b;
         dz0Var.Q = ljVar;
         dz0Var.show();
         dz0Var.setOnDismissListener(new h5(zArr));
         dz0Var.p0(v02);
         dz0Var.E(v02);
-        return i75Var;
+        return j75Var;
     }
 
-    public static ze R(e eVar, wie wieVar) {
+    public static ze R(e eVar, ule uleVar) {
         URLSpan[] uRLSpanArr;
         if (eVar == null || eVar.getParentActivity() == null) {
             return null;
         }
-        kd6 kd6Var = new kd6(eVar.getParentActivity(), eVar.getResourceProvider());
-        SpannableString spannableString = new SpannableString(Html.fromHtml(ki6.M0(2131753938, null).replace("\n", "<br>")));
+        od6 od6Var = new od6(eVar.getParentActivity(), eVar.getResourceProvider());
+        SpannableString spannableString = new SpannableString(Html.fromHtml(fj6.M0(2131753938, null).replace("\n", "<br>")));
         for (URLSpan uRLSpan : (URLSpan[]) spannableString.getSpans(0, spannableString.length(), URLSpan.class)) {
             int spanStart = spannableString.getSpanStart(uRLSpan);
             int spanEnd = spannableString.getSpanEnd(uRLSpan);
             spannableString.removeSpan(uRLSpan);
             spannableString.setSpan(new jj(uRLSpan.getURL(), eVar, (byte) 1), spanStart, spanEnd, 0);
         }
-        kd6Var.setText(spannableString);
-        kd6Var.setTextSize(1, 16.0f);
-        cke.G(kd6Var, aje.e5, wieVar);
-        cke.C(kd6Var, aje.f5, wieVar);
-        kd6Var.setPadding(nm.M(23.0f), 0, nm.M(23.0f), 0);
-        kd6Var.setMovementMethod(new jm((byte) 0));
-        cke.X(kd6Var, aje.d5, wieVar);
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, wieVar, eVar.getParentActivity());
-        alertDialog$Builder.n(kd6Var);
-        String M0 = ki6.M0(2131753939, null);
+        od6Var.setText(spannableString);
+        od6Var.setTextSize(1, 16.0f);
+        ane.G(od6Var, yle.e5, uleVar);
+        ane.C(od6Var, yle.f5, uleVar);
+        od6Var.setPadding(nm.M(23.0f), 0, nm.M(23.0f), 0);
+        od6Var.setMovementMethod(new jm((byte) 0));
+        ane.X(od6Var, yle.d5, uleVar);
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, uleVar, eVar.getParentActivity());
+        alertDialog$Builder.n(od6Var);
+        String M0 = fj6.M0(2131753939, null);
         ze zeVar = alertDialog$Builder.a;
         zeVar.V = M0;
-        alertDialog$Builder.j(ki6.M0(2131753937, null), new h6(eVar, (byte) 2));
-        alertDialog$Builder.g(ki6.M0(2131752532, null), null);
+        alertDialog$Builder.j(fj6.M0(2131753937, null), new h6(eVar, (byte) 2));
+        alertDialog$Builder.g(fj6.M0(2131752532, null), null);
         return zeVar;
     }
 
-    public static AlertDialog$Builder S(Context context, TLRPC.EncryptedChat encryptedChat, wie wieVar) {
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, wieVar, context);
-        alertDialog$Builder.a.V = ki6.M0(2131748226, null);
-        wy7 wy7Var = new wy7(context, null);
-        wy7Var.setMinValue(0);
-        wy7Var.setMaxValue(20);
+    public static AlertDialog$Builder S(Context context, TLRPC.EncryptedChat encryptedChat, ule uleVar) {
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, uleVar, context);
+        alertDialog$Builder.a.V = fj6.M0(2131748193, null);
+        c08 c08Var = new c08(context, null);
+        c08Var.setMinValue(0);
+        c08Var.setMaxValue(20);
         int i = encryptedChat.ttl;
         if (i > 0 && i < 16) {
-            wy7Var.setValue(i);
+            c08Var.setValue(i);
         } else if (i == 30) {
-            wy7Var.setValue(16);
+            c08Var.setValue(16);
         } else if (i == 60) {
-            wy7Var.setValue(17);
+            c08Var.setValue(17);
         } else if (i == 3600) {
-            wy7Var.setValue(18);
+            c08Var.setValue(18);
         } else if (i == 86400) {
-            wy7Var.setValue(19);
+            c08Var.setValue(19);
         } else if (i == 604800) {
-            wy7Var.setValue(20);
+            c08Var.setValue(20);
         } else if (i == 0) {
-            wy7Var.setValue(0);
+            c08Var.setValue(0);
         }
-        wy7Var.setFormatter(new sh((byte) 10));
-        alertDialog$Builder.n(wy7Var);
-        alertDialog$Builder.g(ki6.M0(2131751277, null), new n(encryptedChat, wy7Var, (byte) 6));
+        c08Var.setFormatter(new sh((byte) 10));
+        alertDialog$Builder.n(c08Var);
+        alertDialog$Builder.g(fj6.M0(2131751277, null), new n(encryptedChat, c08Var, (byte) 6));
         return alertDialog$Builder;
     }
 
-    public static void T(e eVar, int i, zie zieVar, yie yieVar) {
-        yie yieVar2;
+    public static void T(e eVar, int i, xle xleVar, wle wleVar) {
+        wle wleVar2;
         int i2;
         String str;
         if (eVar.getParentActivity() == null) {
@@ -1241,39 +1241,38 @@ public abstract class qk {
         ?? editTextBoldCursor = new EditTextBoldCursor(parentActivity);
         String str2 = null;
         editTextBoldCursor.setBackground(null);
-        cke.F(editTextBoldCursor, aje.o5, aje.p5, aje.k7, null);
+        ane.F(editTextBoldCursor, yle.o5, yle.p5, yle.k7, null);
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(parentActivity);
-        alertDialog$Builder.a.V = ki6.M0(2131747892, null);
-        alertDialog$Builder.g(ki6.M0(2131752532, null), null);
-        char c = '\b';
-        alertDialog$Builder.j(ki6.M0(2131751676, null), new t6a((byte) 8));
+        alertDialog$Builder.a.V = fj6.M0(2131747859, null);
+        alertDialog$Builder.g(fj6.M0(2131752532, null), null);
+        alertDialog$Builder.j(fj6.M0(2131751676, null), new xha((byte) 7));
         LinearLayout linearLayout = new LinearLayout(parentActivity);
         linearLayout.setOrientation(1);
         alertDialog$Builder.n(linearLayout);
         TextView textView = new TextView(parentActivity);
         if (i != 0) {
-            textView.setText(nm.X2(ki6.M0(2131751037, null)));
+            textView.setText(nm.X2(fj6.M0(2131751037, null)));
         } else {
-            textView.setText(ki6.M0(2131751038, null));
+            textView.setText(fj6.M0(2131751038, null));
         }
         textView.setTextSize(1, 16.0f);
         textView.setPadding(nm.M(23.0f), nm.M(12.0f), nm.M(23.0f), nm.M(6.0f));
-        int i3 = aje.d5;
-        cke.X(textView, i3, null);
-        linearLayout.addView(textView, nqh.o(-1, -2));
+        int i3 = yle.d5;
+        ane.X(textView, i3, null);
+        linearLayout.addView(textView, euh.o(-1, -2));
         editTextBoldCursor.setTextSize(1, 16.0f);
-        cke.X(editTextBoldCursor, i3, null);
+        ane.X(editTextBoldCursor, i3, null);
         editTextBoldCursor.setMaxLines(1);
         editTextBoldCursor.setLines(1);
         editTextBoldCursor.setInputType(16385);
         editTextBoldCursor.setGravity(51);
         editTextBoldCursor.setSingleLine(true);
         editTextBoldCursor.setImeOptions(6);
-        editTextBoldCursor.B(aje.A6, null);
+        editTextBoldCursor.B(yle.A6, null);
         editTextBoldCursor.setCursorSize(nm.M(20.0f));
         editTextBoldCursor.setCursorWidth(1.5f);
         editTextBoldCursor.setPadding(0, nm.M(4.0f), 0, 0);
-        linearLayout.addView((View) editTextBoldCursor, nqh.t(-1, 36, 51, 24, 6, 24, 0));
+        linearLayout.addView((View) editTextBoldCursor, euh.t(-1, 36, 51, 24, 6, 24, 0));
         editTextBoldCursor.setOnEditorActionListener(new xi((byte) 0));
         List asList = Arrays.asList("Ancient", "Antique", "Autumn", "Baby", "Barely", "Baroque", "Blazing", "Blushing", "Bohemian", "Bubbly", "Burning", "Buttered", "Classic", "Clear", "Cool", "Cosmic", "Cotton", "Cozy", "Crystal", "Dark", "Daring", "Darling", "Dawn", "Dazzling", "Deep", "Deepest", "Delicate", "Delightful", "Divine", "Double", "Downtown", "Dreamy", "Dusky", "Dusty", "Electric", "Enchanted", "Endless", "Evening", "Fantastic", "Flirty", "Forever", "Frigid", "Frosty", "Frozen", "Gentle", "Heavenly", "Hyper", "Icy", "Infinite", "Innocent", "Instant", "Luscious", "Lunar", "Lustrous", "Magic", "Majestic", "Mambo", "Midnight", "Millenium", "Morning", "Mystic", "Natural", "Neon", "Night", "Opaque", "Paradise", "Perfect", "Perky", "Polished", "Powerful", "Rich", "Royal", "Sheer", "Simply", "Sizzling", "Solar", "Sparkling", "Splendid", "Spicy", "Spring", "Stellar", "Sugared", "Summer", "Sunny", "Super", "Sweet", "Tender", "Tenacious", "Tidal", "Toasted", "Totally", "Tranquil", "Tropical", "True", "Twilight", "Twinkling", "Ultimate", "Ultra", "Velvety", "Vibrant", "Vintage", "Virtual", "Warm", "Warmest", "Whipped", "Wild", "Winsome");
         List asList2 = Arrays.asList("Ambrosia", "Attack", "Avalanche", "Blast", "Bliss", "Blossom", "Blush", "Burst", "Butter", "Candy", "Carnival", "Charm", "Chiffon", "Cloud", "Comet", "Delight", "Dream", "Dust", "Fantasy", "Flame", "Flash", "Fire", "Freeze", "Frost", "Glade", "Glaze", "Gleam", "Glimmer", "Glitter", "Glow", "Grande", "Haze", "Highlight", "Ice", "Illusion", "Intrigue", "Jewel", "Jubilee", "Kiss", "Lights", "Lollypop", "Love", "Luster", "Madness", "Matte", "Mirage", "Mist", "Moon", "Muse", "Myth", "Nectar", "Nova", "Parfait", "Passion", "Pop", "Rain", "Reflection", "Rhapsody", "Romance", "Satin", "Sensation", "Silk", "Shine", "Shadow", "Shimmer", "Sky", "Spice", "Star", "Sugar", "Sunrise", "Sunset", "Sun", "Twist", "Unbound", "Velvet", "Vibrant", "Waters", "Wine", "Wink", "Wonder", "Zone");
@@ -1328,13 +1327,13 @@ public abstract class qk {
         h50.s(8434628, hashMap, "Glacier", 16693933, "Melon");
         h50.s(12929932, hashMap, "Mulberry", 11126466, "Opal");
         hashMap.put(5547512, "Blue");
-        if (yieVar == null) {
-            yieVar2 = aje.B0().i(false);
+        if (wleVar == null) {
+            wleVar2 = yle.B0().i(false);
         } else {
-            yieVar2 = yieVar;
+            wleVar2 = wleVar;
         }
-        if (yieVar2 == null || (i2 = yieVar2.c) == 0) {
-            i2 = nm.q(aje.q0())[0];
+        if (wleVar2 == null || (i2 = wleVar2.c) == 0) {
+            i2 = nm.q(yle.q0())[0];
         }
         int red = Color.red(i2);
         int green = Color.green(i2);
@@ -1347,17 +1346,15 @@ public abstract class qk {
             int i6 = red - red2;
             int green2 = green - Color.green(num.intValue());
             int blue2 = blue - Color.blue(num.intValue());
-            char c2 = c;
             int i7 = ((green2 << 2) * green2) + ((((i5 + 512) * i6) * i6) >> 8) + ((((767 - i5) * blue2) * blue2) >> 8);
             if (i7 < i4) {
                 str2 = (String) entry.getValue();
                 i4 = i7;
             }
-            c = c2;
         }
         SecureRandom secureRandom = Utilities.b;
         if (secureRandom.nextInt() % 2 == 0) {
-            str = ss6.q((String) asList.get(secureRandom.nextInt(asList.size())), " ", str2, new StringBuilder());
+            str = zt6.q((String) asList.get(secureRandom.nextInt(asList.size())), " ", str2, new StringBuilder());
         } else {
             str = str2 + " " + ((String) asList2.get(secureRandom.nextInt(asList2.size())));
         }
@@ -1368,47 +1365,47 @@ public abstract class qk {
         zeVar.setOnShowListener(vgVar);
         eVar.showDialog(zeVar);
         editTextBoldCursor.requestFocus();
-        zeVar.d(-1).setOnClickListener(new yi(eVar, editTextBoldCursor, yieVar, zieVar, zeVar, (byte) 0));
+        zeVar.d(-1).setOnClickListener(new yi(eVar, editTextBoldCursor, wleVar, xleVar, zeVar, (byte) 0));
     }
 
-    public static void U(Activity activity, String str, int i, int i2, int i3, d8f d8fVar) {
+    public static void U(Activity activity, String str, int i, int i2, int i3, ubf ubfVar) {
         if (activity == null) {
             return;
         }
-        int v0 = aje.v0(null, aje.d5, false);
-        int v02 = aje.v0(null, aje.b5, false);
-        aje.v0(null, aje.sj, false);
-        aje.v0(null, aje.wj, false);
-        aje.v0(null, aje.y8, false);
-        aje.v0(null, aje.A8, false);
-        aje.v0(null, aje.c6, false);
-        aje.v0(null, aje.Bi, false);
-        aje.v0(null, aje.xi, false);
-        aje.v0(null, aje.zi, false);
-        dz0 j = vs8.j(activity, false, 1, null);
+        int v0 = yle.v0(null, yle.d5, false);
+        int v02 = yle.v0(null, yle.b5, false);
+        yle.v0(null, yle.sj, false);
+        yle.v0(null, yle.wj, false);
+        yle.v0(null, yle.y8, false);
+        yle.v0(null, yle.A8, false);
+        yle.v0(null, yle.c6, false);
+        yle.v0(null, yle.Bi, false);
+        yle.v0(null, yle.xi, false);
+        yle.v0(null, yle.zi, false);
+        dz0 j = nu8.j(activity, false, 1, null);
         j.x0 = false;
-        ?? wy7Var = new wy7(activity, null);
-        lj ljVar = new lj(activity, wy7Var);
+        ?? c08Var = new c08(activity, null);
+        lj ljVar = new lj(activity, c08Var);
         ljVar.setOrientation(0);
         ljVar.setWeightSum(1.0f);
-        wy7Var.setAllItemsCount(24);
-        wy7Var.setItemCount(5);
-        wy7Var.setTextColor(v0);
-        wy7Var.setGravity(5);
-        wy7Var.setTextOffset(-nm.M(12.0f));
-        ?? wy7Var2 = new wy7(activity, null);
-        wy7Var2.setWrapSelectorWheel(true);
-        wy7Var2.setAllItemsCount(60);
-        wy7Var2.setItemCount(5);
-        wy7Var2.setTextColor(v0);
-        wy7Var2.setGravity(3);
-        wy7Var2.setTextOffset(nm.M(12.0f));
-        final zh zhVar = new zh(i2, i3, (kj) wy7Var, (mj) wy7Var2, i, ljVar);
-        ljVar.addView((View) wy7Var, nqh.l(0.5f, 0, 270));
-        wy7Var.setFormatter(new sh((byte) 8));
-        wy7Var.setOnValueChangedListener(new uy7() {
+        c08Var.setAllItemsCount(24);
+        c08Var.setItemCount(5);
+        c08Var.setTextColor(v0);
+        c08Var.setGravity(5);
+        c08Var.setTextOffset(-nm.M(12.0f));
+        ?? c08Var2 = new c08(activity, null);
+        c08Var2.setWrapSelectorWheel(true);
+        c08Var2.setAllItemsCount(60);
+        c08Var2.setItemCount(5);
+        c08Var2.setTextColor(v0);
+        c08Var2.setGravity(3);
+        c08Var2.setTextOffset(nm.M(12.0f));
+        final zh zhVar = new zh(i2, i3, (kj) c08Var, (mj) c08Var2, i, ljVar);
+        ljVar.addView((View) c08Var, euh.l(0.5f, 0, 270));
+        c08Var.setFormatter(new sh((byte) 8));
+        c08Var.setOnValueChangedListener(new a08() {
             @Override
-            public final void f(wy7 wy7Var3, int i4) {
+            public final void f(c08 c08Var3, int i4) {
                 byte b = r2;
                 zh zhVar2 = zhVar;
                 switch (b) {
@@ -1421,11 +1418,11 @@ public abstract class qk {
                 }
             }
         });
-        ljVar.addView((View) wy7Var2, nqh.l(0.5f, 0, 270));
-        wy7Var2.setFormatter(new sh((byte) 9));
-        wy7Var2.setOnValueChangedListener(new uy7() {
+        ljVar.addView((View) c08Var2, euh.l(0.5f, 0, 270));
+        c08Var2.setFormatter(new sh((byte) 9));
+        c08Var2.setOnValueChangedListener(new a08() {
             @Override
-            public final void f(wy7 wy7Var3, int i4) {
+            public final void f(c08 c08Var3, int i4) {
                 byte b = r2;
                 zh zhVar2 = zhVar;
                 switch (b) {
@@ -1439,7 +1436,7 @@ public abstract class qk {
             }
         });
         zhVar.a(Boolean.FALSE);
-        nj njVar = new nj(activity, wy7Var, wy7Var2);
+        nj njVar = new nj(activity, c08Var, c08Var2);
         njVar.setOrientation(1);
         FrameLayout frameLayout = new FrameLayout(activity);
         TextView textView = new TextView(activity);
@@ -1447,28 +1444,28 @@ public abstract class qk {
         textView.setTextColor(v0);
         textView.setTextSize(1, 20.0f);
         textView.setTypeface(nm.o());
-        frameLayout.addView(textView, nqh.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
+        frameLayout.addView(textView, euh.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
         textView.setOnTouchListener(new q8((byte) 8));
-        njVar.addView(frameLayout, nqh.t(-1, -2, 51, 22, 0, 0, 4));
-        njVar.addView(ljVar, nqh.q(-1, -2, 1.0f, 0, 0, 12, 0, 12));
-        v61 v61Var = new v61(null, activity, true);
-        v61Var.setRoundRadius(24);
-        v61Var.i(ki6.M0(2131745228, null), false, true);
-        v61Var.setOnClickListener(new g5(r1, (byte) 1));
-        njVar.addView(v61Var, nqh.t(-1, 48, 0, 16, 12, 16, 12));
+        njVar.addView(frameLayout, euh.t(-1, -2, 51, 22, 0, 0, 4));
+        njVar.addView(ljVar, euh.q(-1, -2, 1.0f, 0, 0, 12, 0, 12));
+        w61 w61Var = new w61(null, activity, true);
+        w61Var.setRoundRadius(24);
+        w61Var.i(fj6.M0(2131745195, null), false, true);
+        w61Var.setOnClickListener(new g5(r1, (byte) 1));
+        njVar.addView(w61Var, euh.t(-1, 48, 0, 16, 12, 16, 12));
         j.Q = njVar;
         j.show();
-        j.setOnDismissListener(new ug(d8fVar, wy7Var, wy7Var2, (byte) 1));
+        j.setOnDismissListener(new ug(ubfVar, c08Var, c08Var2, (byte) 1));
         j.p0(v02);
         j.E(v02);
         dz0[] dz0VarArr = {j};
     }
 
-    public static ze V(Activity activity, final long j, final long j2, String str, final Runnable runnable, wie wieVar) {
+    public static ze V(Activity activity, final long j, final long j2, String str, final Runnable runnable, ule uleVar) {
         String[] strArr;
         boolean z;
         final String str2 = str;
-        SharedPreferences sharedPreferences = gj7.w1(b6f.w0).c4;
+        SharedPreferences sharedPreferences = mk7.w1(t9f.w0).c4;
         boolean z2 = true;
         final int[] iArr = new int[1];
         if (j != 0) {
@@ -1479,7 +1476,7 @@ public abstract class qk {
             } else if (i == 2) {
                 iArr[0] = 3;
             }
-            strArr = new String[]{ki6.M0(2131743062, null), ki6.M0(2131744922, null), ki6.M0(2131748362, null), ki6.M0(2131743061, null)};
+            strArr = new String[]{fj6.M0(2131743028, null), fj6.M0(2131744889, null), fj6.M0(2131748329, null), fj6.M0(2131743027, null)};
         } else {
             int i2 = sharedPreferences.getInt(str2, 0);
             iArr[0] = i2;
@@ -1490,32 +1487,32 @@ public abstract class qk {
             } else if (i2 == 2) {
                 iArr[0] = 0;
             }
-            strArr = new String[]{ki6.M0(2131743061, null), ki6.M0(2131743062, null), ki6.M0(2131744922, null), ki6.M0(2131748362, null), ki6.M0(2131747386, null)};
+            strArr = new String[]{fj6.M0(2131743027, null), fj6.M0(2131743028, null), fj6.M0(2131744889, null), fj6.M0(2131748329, null), fj6.M0(2131747353, null)};
         }
         String[] strArr2 = strArr;
-        LinearLayout m = rh4.m(activity, 1);
-        final AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, wieVar, activity);
+        LinearLayout m = sh4.m(activity, 1);
+        final AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, uleVar, activity);
         int i3 = 0;
         while (i3 < strArr2.length) {
-            xa9 xa9Var = new xa9(activity, wieVar);
-            xa9Var.setPadding(nm.M(4.0f), 0, nm.M(4.0f), 0);
-            xa9Var.setTag(Integer.valueOf(i3));
-            a(xa9Var, aje.a7, aje.y5, wieVar);
+            qc9 qc9Var = new qc9(activity, uleVar);
+            qc9Var.setPadding(nm.M(4.0f), 0, nm.M(4.0f), 0);
+            qc9Var.setTag(Integer.valueOf(i3));
+            a(qc9Var, yle.a7, yle.y5, uleVar);
             String str3 = strArr2[i3];
             if (iArr[0] == i3) {
                 z = z2;
             } else {
                 z = false;
             }
-            xa9Var.b(str3, z);
-            m.addView(xa9Var);
-            xa9Var.setOnClickListener(new View.OnClickListener() {
+            qc9Var.b(str3, z);
+            m.addView(qc9Var);
+            qc9Var.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public final void onClick(View view) {
                     int intValue = ((Integer) view.getTag()).intValue();
                     int[] iArr2 = iArr;
                     iArr2[0] = intValue;
-                    SharedPreferences.Editor edit = gj7.w1(b6f.w0).c4.edit();
+                    SharedPreferences.Editor edit = mk7.w1(t9f.w0).c4.edit();
                     long j3 = j;
                     int i4 = (j3 > 0L ? 1 : (j3 == 0L ? 0 : -1));
                     String str4 = str2;
@@ -1530,7 +1527,7 @@ public abstract class qk {
                         } else if (i5 == 3) {
                             edit.putInt(str4, 2);
                         }
-                        xx7.n(b6f.w0).f(j3, j2);
+                        dz7.n(t9f.w0).f(j3, j2);
                     } else {
                         int i6 = iArr2[0];
                         if (i6 == 0) {
@@ -1545,16 +1542,16 @@ public abstract class qk {
                             edit.putInt(str4, 4);
                         }
                         if (str4.equals("vibrate_channel")) {
-                            xx7.n(b6f.w0).g(2);
+                            dz7.n(t9f.w0).g(2);
                         } else if (str4.equals("vibrate_group")) {
-                            xx7.n(b6f.w0).g(0);
+                            dz7.n(t9f.w0).g(0);
                         } else {
                             boolean equals = str4.equals("vibrate_react");
-                            int i7 = b6f.w0;
+                            int i7 = t9f.w0;
                             if (equals) {
-                                xx7.n(i7).g(4);
+                                dz7.n(i7).g(4);
                             } else {
-                                xx7.n(i7).g(1);
+                                dz7.n(i7).g(1);
                             }
                         }
                     }
@@ -1567,34 +1564,34 @@ public abstract class qk {
             str2 = str;
             z2 = true;
         }
-        String M0 = ki6.M0(2131743063, null);
+        String M0 = fj6.M0(2131743029, null);
         ze zeVar = alertDialog$Builder.a;
         zeVar.V = M0;
         alertDialog$Builder.n(m);
-        alertDialog$Builder.j(ki6.M0(2131752532, null), null);
+        alertDialog$Builder.j(fj6.M0(2131752532, null), null);
         return zeVar;
     }
 
-    public static ze W(Context context, wie wieVar, String[] strArr, int i, String str, String str2, ov2 ov2Var) {
-        wie wieVar2;
+    public static ze W(Context context, ule uleVar, String[] strArr, int i, String str, String str2, pv2 pv2Var) {
+        ule uleVar2;
         boolean z;
         int i2;
         if (context instanceof Activity) {
             Activity activity = (Activity) context;
             for (String str3 : strArr) {
                 if (activity.checkSelfPermission(str3) != 0 && activity.shouldShowRequestPermissionRationale(str3)) {
-                    wieVar2 = wieVar;
+                    uleVar2 = uleVar;
                     z = true;
                     break;
                 }
             }
         }
-        wieVar2 = wieVar;
+        uleVar2 = uleVar;
         z = false;
         AtomicBoolean atomicBoolean = new AtomicBoolean();
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, wieVar2, context);
-        int i3 = aje.F5;
-        alertDialog$Builder.l(i, 72, aje.v0(null, i3, false), null);
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, uleVar2, context);
+        int i3 = yle.F5;
+        alertDialog$Builder.l(i, 72, yle.v0(null, i3, false), null);
         alertDialog$Builder.m(i3, null);
         if (z) {
             str = str2;
@@ -1603,29 +1600,29 @@ public abstract class qk {
         ze zeVar = alertDialog$Builder.a;
         zeVar.X = X2;
         if (z) {
-            i2 = 2131746865;
+            i2 = 2131746832;
         } else {
             i2 = 2131752852;
         }
-        alertDialog$Builder.j(ki6.M0(i2, null), new rh(z, context, atomicBoolean, ov2Var, (byte) 0));
-        alertDialog$Builder.g(ki6.M0(2131752847, null), new n(atomicBoolean, ov2Var, (byte) 3));
-        zeVar.setOnDismissListener(new yg(atomicBoolean, ov2Var, (byte) 1));
+        alertDialog$Builder.j(fj6.M0(i2, null), new rh(z, context, atomicBoolean, pv2Var, (byte) 0));
+        alertDialog$Builder.g(fj6.M0(2131752847, null), new n(atomicBoolean, pv2Var, (byte) 3));
+        zeVar.setOnDismissListener(new yg(atomicBoolean, pv2Var, (byte) 1));
         return zeVar;
     }
 
-    public static void X(int i, long j, int i2, d8f d8fVar) {
-        Y(i, j, i2, d8fVar, 0L);
+    public static void X(int i, long j, int i2, ubf ubfVar) {
+        Y(i, j, i2, ubfVar, 0L);
     }
 
-    public static boolean Y(final int r24, final long r25, int r27, defpackage.d8f r28, long r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qk.Y(int, long, int, d8f, long):boolean");
+    public static boolean Y(final int r24, final long r25, int r27, defpackage.ubf r28, long r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qk.Y(int, long, int, ubf, long):boolean");
     }
 
-    public static boolean Z(int i, ArrayList arrayList, int i2, d8f d8fVar) {
-        wie x73Var;
-        wie wieVar;
+    public static boolean Z(int i, ArrayList arrayList, int i2, ubf ubfVar) {
+        ule y73Var;
+        ule uleVar;
         if (arrayList.isEmpty()) {
-            d8fVar.a(new HashMap());
+            ubfVar.a(new HashMap());
             return false;
         }
         HashMap hashMap = new HashMap();
@@ -1641,19 +1638,19 @@ public abstract class qk {
             Long l = (Long) obj;
             int i5 = i3;
             long longValue = l.longValue();
-            long Q1 = gj7.w1(i).Q1(longValue);
+            long Q1 = mk7.w1(i).Q1(longValue);
             if (Q1 <= j && longValue > j) {
-                Q1 = fj3.j(gj7.w1(i).T2(longValue));
+                Q1 = gj3.j(mk7.w1(i).R2(longValue));
             }
             hashMap.put(l, Long.valueOf(Q1));
             j2 += Q1;
             long j3 = j;
-            o5b.v(i, false).P.put(l, Integer.valueOf(i2));
+            h7b.v(i, false).P.put(l, Integer.valueOf(i2));
             int i6 = (Q1 > j3 ? 1 : (Q1 == j3 ? 0 : -1));
             if (i6 > 0) {
                 i5++;
             }
-            if (i6 > 0 && z && gj7.w1(i).d4.getLong(vs8.n(longValue, "ask_paid_message_", "_price"), j3) < Q1) {
+            if (i6 > 0 && z && mk7.w1(i).d4.getLong(nu8.n(longValue, "ask_paid_message_", "_price"), j3) < Q1) {
                 z = false;
             }
             i3 = i5;
@@ -1667,61 +1664,61 @@ public abstract class qk {
             if (!PhotoViewer.s0().W0()) {
                 if (T != null) {
                     if (!T.hasShownSheet()) {
-                        x73Var = T.getResourceProvider();
-                        wieVar = x73Var;
+                        y73Var = T.getResourceProvider();
+                        uleVar = y73Var;
                         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-                        spannableStringBuilder.append((CharSequence) nm.X2(ki6.H(',', "MessageLockedStarsConfirmMessageMulti1", i7)));
+                        spannableStringBuilder.append((CharSequence) nm.X2(fj6.H(',', "MessageLockedStarsConfirmMessageMulti1", i7)));
                         spannableStringBuilder.append((CharSequence) " ");
-                        spannableStringBuilder.append((CharSequence) nm.X2(ki6.K("MessageLockedStarsConfirmMessageMulti2", (int) max, ',', ki6.H(',', "MessageLockedStarsConfirmMessageMulti2Messages", Math.max(1, i7) * i2))));
-                        f0(v0, ki6.M0(2131748193, null), spannableStringBuilder, ki6.M0(2131748206, null), ki6.H(',', "MessageLockedStarsConfirmMessagePay", i2), new uf(i, max, wieVar, d8fVar, v0, arrayList, hashMap), wieVar, true);
+                        spannableStringBuilder.append((CharSequence) nm.X2(fj6.K("MessageLockedStarsConfirmMessageMulti2", (int) max, ',', fj6.H(',', "MessageLockedStarsConfirmMessageMulti2Messages", Math.max(1, i7) * i2))));
+                        f0(v0, fj6.M0(2131748160, null), spannableStringBuilder, fj6.M0(2131748173, null), fj6.H(',', "MessageLockedStarsConfirmMessagePay", i2), new uf(i, max, uleVar, ubfVar, v0, arrayList, hashMap), uleVar, true);
                         return true;
                     }
                 } else {
-                    wieVar = null;
+                    uleVar = null;
                     SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
-                    spannableStringBuilder2.append((CharSequence) nm.X2(ki6.H(',', "MessageLockedStarsConfirmMessageMulti1", i7)));
+                    spannableStringBuilder2.append((CharSequence) nm.X2(fj6.H(',', "MessageLockedStarsConfirmMessageMulti1", i7)));
                     spannableStringBuilder2.append((CharSequence) " ");
-                    spannableStringBuilder2.append((CharSequence) nm.X2(ki6.K("MessageLockedStarsConfirmMessageMulti2", (int) max, ',', ki6.H(',', "MessageLockedStarsConfirmMessageMulti2Messages", Math.max(1, i7) * i2))));
-                    f0(v0, ki6.M0(2131748193, null), spannableStringBuilder2, ki6.M0(2131748206, null), ki6.H(',', "MessageLockedStarsConfirmMessagePay", i2), new uf(i, max, wieVar, d8fVar, v0, arrayList, hashMap), wieVar, true);
+                    spannableStringBuilder2.append((CharSequence) nm.X2(fj6.K("MessageLockedStarsConfirmMessageMulti2", (int) max, ',', fj6.H(',', "MessageLockedStarsConfirmMessageMulti2Messages", Math.max(1, i7) * i2))));
+                    f0(v0, fj6.M0(2131748160, null), spannableStringBuilder2, fj6.M0(2131748173, null), fj6.H(',', "MessageLockedStarsConfirmMessagePay", i2), new uf(i, max, uleVar, ubfVar, v0, arrayList, hashMap), uleVar, true);
                     return true;
                 }
             }
-            x73Var = new x73();
-            wieVar = x73Var;
+            y73Var = new y73();
+            uleVar = y73Var;
             SpannableStringBuilder spannableStringBuilder22 = new SpannableStringBuilder();
-            spannableStringBuilder22.append((CharSequence) nm.X2(ki6.H(',', "MessageLockedStarsConfirmMessageMulti1", i7)));
+            spannableStringBuilder22.append((CharSequence) nm.X2(fj6.H(',', "MessageLockedStarsConfirmMessageMulti1", i7)));
             spannableStringBuilder22.append((CharSequence) " ");
-            spannableStringBuilder22.append((CharSequence) nm.X2(ki6.K("MessageLockedStarsConfirmMessageMulti2", (int) max, ',', ki6.H(',', "MessageLockedStarsConfirmMessageMulti2Messages", Math.max(1, i7) * i2))));
-            f0(v0, ki6.M0(2131748193, null), spannableStringBuilder22, ki6.M0(2131748206, null), ki6.H(',', "MessageLockedStarsConfirmMessagePay", i2), new uf(i, max, wieVar, d8fVar, v0, arrayList, hashMap), wieVar, true);
+            spannableStringBuilder22.append((CharSequence) nm.X2(fj6.K("MessageLockedStarsConfirmMessageMulti2", (int) max, ',', fj6.H(',', "MessageLockedStarsConfirmMessageMulti2Messages", Math.max(1, i7) * i2))));
+            f0(v0, fj6.M0(2131748160, null), spannableStringBuilder22, fj6.M0(2131748173, null), fj6.H(',', "MessageLockedStarsConfirmMessagePay", i2), new uf(i, max, uleVar, ubfVar, v0, arrayList, hashMap), uleVar, true);
             return true;
         }
-        d8fVar.a(hashMap);
+        ubfVar.a(hashMap);
         return false;
     }
 
-    public static void a(xa9 xa9Var, int i, int i2, wie wieVar) {
-        for (int i3 = 0; i3 < xa9Var.getChildCount(); i3++) {
-            View childAt = xa9Var.getChildAt(i3);
+    public static void a(qc9 qc9Var, int i, int i2, ule uleVar) {
+        for (int i3 = 0; i3 < qc9Var.getChildCount(); i3++) {
+            View childAt = qc9Var.getChildAt(i3);
             if (childAt instanceof RadioButton) {
-                cke.O((RadioButton) childAt, i, i2, wieVar);
+                ane.O((RadioButton) childAt, i, i2, uleVar);
                 return;
             }
         }
-        xa9Var.a(aje.u0(i, wieVar), aje.u0(i2, wieVar));
+        qc9Var.a(yle.u0(i, uleVar), yle.u0(i2, uleVar));
     }
 
     public static boolean a0(int i, long j) {
-        long Q1 = gj7.w1(i).Q1(j);
+        long Q1 = mk7.w1(i).Q1(j);
         if (Q1 <= 0 && j > 0) {
-            Q1 = fj3.j(gj7.w1(i).T2(j));
+            Q1 = gj3.j(mk7.w1(i).R2(j));
         }
-        if (Q1 > 0 && Q1 > gj7.w1(i).d4.getLong(vs8.n(j, "ask_paid_message_", "_price"), 0L)) {
+        if (Q1 > 0 && Q1 > mk7.w1(i).d4.getLong(nu8.n(j, "ask_paid_message_", "_price"), 0L)) {
             return true;
         }
         return false;
     }
 
-    public static void b(wy7 wy7Var, wy7 wy7Var2, wy7 wy7Var3) {
+    public static void b(c08 c08Var, c08 c08Var2, c08 c08Var3) {
         int i;
         int i2;
         Calendar calendar = Calendar.getInstance();
@@ -1734,90 +1731,90 @@ public abstract class qk {
         int i7 = calendar.get(1);
         int i8 = calendar.get(2);
         int i9 = calendar.get(5);
-        wy7Var3.setMaxValue(i7);
-        wy7Var3.setMinValue(i4);
-        int value = wy7Var3.getValue();
+        c08Var3.setMaxValue(i7);
+        c08Var3.setMinValue(i4);
+        int value = c08Var3.getValue();
         if (value == i7) {
             i = i8;
         } else {
             i = 11;
         }
-        wy7Var2.setMaxValue(i);
+        c08Var2.setMaxValue(i);
         if (value == i4) {
             i2 = i5;
         } else {
             i2 = 0;
         }
-        wy7Var2.setMinValue(i2);
-        int value2 = wy7Var2.getValue();
+        c08Var2.setMinValue(i2);
+        int value2 = c08Var2.getValue();
         calendar.set(1, value);
         calendar.set(2, value2);
         int actualMaximum = calendar.getActualMaximum(5);
         if (value == i7 && value2 == i8) {
             actualMaximum = Math.min(i9, actualMaximum);
         }
-        wy7Var.setMaxValue(actualMaximum);
+        c08Var.setMaxValue(actualMaximum);
         if (value == i4 && value2 == i5) {
             i3 = i6;
         }
-        wy7Var.setMinValue(i3);
+        c08Var.setMinValue(i3);
     }
 
     public static void b0(pk pkVar, ze zeVar, e eVar) {
         if (eVar.getParentActivity() != null) {
             nm.x1(pkVar);
             String obj = pkVar.getText().toString();
-            int i = aje.a;
-            zie zieVar = new zie();
+            int i = yle.a;
+            xle xleVar = new xle();
             File h = a.h();
-            zieVar.b = new File(h, "theme" + Utilities.b.nextLong() + ".attheme").getAbsolutePath();
-            zieVar.a = obj;
-            aje.e0 = aje.b1(aje.I.m0);
-            zieVar.I = b6f.w0;
-            aje.w1(zieVar, true, true, false);
-            yv7.e().k(yv7.x4, new Object[0]);
-            new ThemeEditorView().d(eVar.getParentActivity(), zieVar);
+            xleVar.b = new File(h, "theme" + Utilities.b.nextLong() + ".attheme").getAbsolutePath();
+            xleVar.a = obj;
+            yle.e0 = yle.b1(yle.I.m0);
+            xleVar.I = t9f.w0;
+            yle.w1(xleVar, true, true, false);
+            ex7.e().k(ex7.x4, new Object[0]);
+            new ThemeEditorView().d(eVar.getParentActivity(), xleVar);
             zeVar.dismiss();
-            SharedPreferences g1 = gj7.g1();
+            SharedPreferences g1 = mk7.g1();
             if (g1.getBoolean("themehint", false)) {
                 return;
             }
             g1.edit().putBoolean("themehint", true).commit();
             try {
-                Toast.makeText(eVar.getParentActivity(), ki6.M0(2131751633, null), 1).show();
+                Toast.makeText(eVar.getParentActivity(), fj6.M0(2131751633, null), 1).show();
             } catch (Exception e) {
-                tg4.g(e, true);
+                ug4.g(e, true);
             }
         }
     }
 
-    public static long c(v61 v61Var, wy7 wy7Var, wy7 wy7Var2, wy7 wy7Var3, wy7 wy7Var4) {
+    public static long c(w61 w61Var, c08 c08Var, c08 c08Var2, c08 c08Var3, c08 c08Var4) {
         long currentTimeMillis = System.currentTimeMillis();
         Calendar calendar = Calendar.getInstance();
         calendar.setTimeInMillis(currentTimeMillis);
         int i = 1;
         int i2 = calendar.get(1);
-        int value = ((wy7Var2.getValue() - 120) / 12) + i2;
+        int value = ((c08Var2.getValue() - 120) / 12) + i2;
         calendar.clear();
         calendar.set(1, value);
-        calendar.set(2, (wy7Var2.getValue() - 120) % 12);
-        wy7Var.setMinValue(1);
-        wy7Var.setMaxValue(calendar.getActualMaximum(5));
-        int value2 = wy7Var.getValue();
-        int value3 = wy7Var3.getValue();
-        int value4 = wy7Var4.getValue();
+        calendar.set(2, (c08Var2.getValue() - 120) % 12);
+        c08Var.setMinValue(1);
+        c08Var.setMaxValue(calendar.getActualMaximum(5));
+        int value2 = c08Var.getValue();
+        int value3 = c08Var3.getValue();
+        int value4 = c08Var4.getValue();
         calendar.set(5, value2);
         calendar.set(11, value3);
         calendar.set(12, value4);
         long timeInMillis = calendar.getTimeInMillis();
         calendar.setTimeInMillis(timeInMillis);
-        if (v61Var != null) {
+        if (w61Var != null) {
             if (value2 == 0) {
                 i = 0;
             } else if (i2 != value) {
                 i = 2;
             }
-            v61Var.setText(ki6.D0().w0(i + 9).format(timeInMillis));
+            w61Var.setText(fj6.D0().w0(i + 9).format(timeInMillis));
         }
         return timeInMillis;
     }
@@ -1826,7 +1823,7 @@ public abstract class qk {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.qk.c0(int, org.telegram.tgnet.TLRPC$TL_error, org.telegram.ui.ActionBar.e, org.telegram.tgnet.TLObject, java.lang.Object[]):android.app.Dialog");
     }
 
-    public static void d(wy7 wy7Var, wy7 wy7Var2, wy7 wy7Var3) {
+    public static void d(c08 c08Var, c08 c08Var2, c08 c08Var3) {
         int i;
         Calendar calendar = Calendar.getInstance();
         calendar.setTimeInMillis(System.currentTimeMillis());
@@ -1834,22 +1831,22 @@ public abstract class qk {
         int i3 = calendar.get(1);
         int i4 = calendar.get(2);
         int i5 = calendar.get(5);
-        wy7Var3.setMinValue(i3);
-        int value = wy7Var3.getValue();
+        c08Var3.setMinValue(i3);
+        int value = c08Var3.getValue();
         if (value == i3) {
             i = i4;
         } else {
             i = 0;
         }
-        wy7Var2.setMinValue(i);
-        int value2 = wy7Var2.getValue();
+        c08Var2.setMinValue(i);
+        int value2 = c08Var2.getValue();
         if (value == i3 && value2 == i4) {
             i2 = i5;
         }
-        wy7Var.setMinValue(i2);
+        c08Var.setMinValue(i2);
     }
 
-    public static void d0(Context context, wie wieVar, String str, j2d j2dVar, final d8f d8fVar, r72 r72Var) {
+    public static void d0(Context context, ule uleVar, String str, d5d d5dVar, final ubf ubfVar, s72 s72Var) {
         final View view;
         Activity X = nm.X(context);
         if (X != null) {
@@ -1858,24 +1855,24 @@ public abstract class qk {
             view = null;
         }
         final ze[] zeVarArr = new ze[1];
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, wieVar, context);
-        String M0 = ki6.M0(2131746717, null);
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, uleVar, context);
+        String M0 = fj6.M0(2131746684, null);
         ze zeVar = alertDialog$Builder.a;
         zeVar.V = M0;
-        zeVar.X = ki6.M0(2131746718, null);
+        zeVar.X = fj6.M0(2131746685, null);
         final ?? editTextBoldCursor = new EditTextBoldCursor(context);
         editTextBoldCursor.setTextSize(1, 16.0f);
-        int i = aje.d5;
-        cke.X(editTextBoldCursor, i, wieVar);
-        cke.D(editTextBoldCursor, aje.Gi, wieVar);
-        editTextBoldCursor.setHint(ki6.M0(2131746716, null));
+        int i = yle.d5;
+        ane.X(editTextBoldCursor, i, uleVar);
+        ane.D(editTextBoldCursor, yle.Gi, uleVar);
+        editTextBoldCursor.setHint(fj6.M0(2131746683, null));
         editTextBoldCursor.setInputType(17);
         editTextBoldCursor.setImeOptions(6);
         editTextBoldCursor.setMaxLines(10);
         editTextBoldCursor.setSingleLine(false);
         editTextBoldCursor.setPadding(nm.M(16.0f), nm.M(13.0f), nm.M(16.0f), nm.M(13.0f));
         editTextBoldCursor.setCursorWidth(1.5f);
-        editTextBoldCursor.B(aje.k6, wieVar);
+        editTextBoldCursor.B(yle.k6, uleVar);
         if (str != null) {
             editTextBoldCursor.setText(str);
             editTextBoldCursor.setSelection(str.length());
@@ -1898,7 +1895,7 @@ public abstract class qk {
                     nm.E3(xjVar);
                     return true;
                 }
-                d8fVar.a(trim);
+                ubfVar.a(trim);
                 ze zeVar2 = zeVarArr[0];
                 if (zeVar2 != null) {
                     zeVar2.dismiss();
@@ -1910,25 +1907,25 @@ public abstract class qk {
                 return true;
             }
         });
-        ShapeDrawable Z = aje.Z(nm.M(22.0f), aje.q1(0.06f, aje.u0(i, wieVar)));
-        yje K = cke.K(0.06f, i);
+        ShapeDrawable Z = yle.Z(nm.M(22.0f), yle.q1(0.06f, yle.u0(i, uleVar)));
+        wme K = ane.K(0.06f, i);
         editTextBoldCursor.setBackground(Z);
-        cke.j(editTextBoldCursor, Z, K, null, wieVar);
-        LinearLayout j = g59.j(context, 1);
-        j.addView((View) editTextBoldCursor, nqh.k(24.0f, 4.0f, 24.0f, 9.0f, -1, -2));
-        int i2 = qvf.f;
-        if (j2dVar != null && (j2dVar.site_name != null || j2dVar.title != null || j2dVar.description != null || j2dVar.photo != null || j2dVar.document != null)) {
-            qvf qvfVar = new qvf(context, wieVar);
-            qvfVar.setWebPage(j2dVar);
-            j.addView(qvfVar, nqh.k(22.0f, 3.0f, 22.0f, 7.0f, -1, -2));
+        ane.j(editTextBoldCursor, Z, K, null, uleVar);
+        LinearLayout j = y69.j(context, 1);
+        j.addView((View) editTextBoldCursor, euh.k(24.0f, 4.0f, 24.0f, 9.0f, -1, -2));
+        int i2 = mzf.f;
+        if (d5dVar != null && (d5dVar.site_name != null || d5dVar.title != null || d5dVar.description != null || d5dVar.photo != null || d5dVar.document != null)) {
+            mzf mzfVar = new mzf(context, uleVar);
+            mzfVar.setWebPage(d5dVar);
+            j.addView(mzfVar, euh.k(22.0f, 3.0f, 22.0f, 7.0f, -1, -2));
         }
         alertDialog$Builder.b();
         alertDialog$Builder.n(j);
         zeVar.a = Math.min(nm.M(320.0f), (nm.q.x * 85) / 100);
-        alertDialog$Builder.j(ki6.M0(2131751277, null), new n(editTextBoldCursor, d8fVar, (byte) 5));
-        alertDialog$Builder.g(ki6.M0(2131752532, null), new sh((byte) 11));
-        if (r72Var != null) {
-            alertDialog$Builder.h(ki6.M0(2131751521, null), new l0(r72Var, (byte) 16));
+        alertDialog$Builder.j(fj6.M0(2131751277, null), new n(editTextBoldCursor, ubfVar, (byte) 5));
+        alertDialog$Builder.g(fj6.M0(2131752532, null), new sh((byte) 11));
+        if (s72Var != null) {
+            alertDialog$Builder.h(fj6.M0(2131751521, null), new l0(s72Var, (byte) 16));
         }
         zeVarArr[0] = zeVar;
         zeVar.n0 = false;
@@ -1937,14 +1934,14 @@ public abstract class qk {
         zeVarArr[0].show();
         TextView textView = (TextView) zeVarArr[0].d(-3);
         if (textView != null) {
-            cke.X(textView, aje.k7, null);
+            ane.X(textView, yle.k7, null);
         }
     }
 
-    public static void e(TextView textView, wy7 wy7Var, vj vjVar, wj wjVar) {
+    public static void e(TextView textView, c08 c08Var, vj vjVar, wj wjVar) {
         String str;
         String str2;
-        int value = wy7Var.getValue();
+        int value = c08Var.getValue();
         int value2 = vjVar.getValue();
         int value3 = wjVar.getValue();
         Calendar calendar = Calendar.getInstance();
@@ -1963,23 +1960,23 @@ public abstract class qk {
         if (i <= 0) {
             str = "";
         } else {
-            str = ki6.G(i, "Days", new Object[0]);
+            str = fj6.G(i, "Days", new Object[0]);
         }
         if (i2 <= 0) {
             str2 = "";
         } else {
-            str2 = ki6.G(i2, "Hours", new Object[0]);
+            str2 = fj6.G(i2, "Hours", new Object[0]);
         }
         if (i3 > 0) {
-            str3 = ki6.G(i3, "Minutes", new Object[0]);
+            str3 = fj6.G(i3, "Minutes", new Object[0]);
         }
-        textView.setText(ki6.a0(null, null, 2131746738, ki6.a0(null, null, 2131746737, str, str2, str3).trim()));
+        textView.setText(fj6.a0(null, null, 2131746705, fj6.a0(null, null, 2131746704, str, str2, str3).trim()));
     }
 
     public static void e0(TLRPC.TL_error tL_error, e eVar, boolean z, boolean z2, TLObject tLObject) {
         if (tL_error != null && tL_error.code != 406 && tL_error.text != null && eVar != null && eVar.getParentActivity() != null) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(eVar.getParentActivity());
-            String M0 = ki6.M0(2131689472, null);
+            String M0 = fj6.M0(2131689472, null);
             ze zeVar = alertDialog$Builder.a;
             zeVar.V = M0;
             String str = tL_error.text;
@@ -2115,159 +2112,159 @@ public abstract class qk {
             }
             switch (c) {
                 case 0:
-                    zeVar.X = ki6.M0(2131748397, null);
+                    zeVar.X = fj6.M0(2131748364, null);
                     break;
                 case 1:
-                    zeVar.X = ki6.M0(2131746156, null);
+                    zeVar.X = fj6.M0(2131746123, null);
                     break;
                 case 2:
-                    zeVar.X = ki6.M0(2131751671, null);
+                    zeVar.X = fj6.M0(2131751671, null);
                     break;
                 case 3:
                 case '\b':
                 case '\r':
                     if (z) {
-                        zeVar.X = ki6.M0(2131752195, null);
+                        zeVar.X = fj6.M0(2131752195, null);
                         break;
                     } else {
-                        zeVar.X = ki6.M0(2131749031, null);
+                        zeVar.X = fj6.M0(2131749031, null);
                         break;
                     }
                 case 4:
-                    zeVar.X = ki6.M0(2131743177, null);
+                    zeVar.X = fj6.M0(2131743143, null);
                     break;
                 case 5:
-                    zeVar.X = ki6.M0(2131747695, null);
-                    alertDialog$Builder.g(ki6.M0(2131747965, null), new h6(eVar, (byte) 1));
+                    zeVar.X = fj6.M0(2131747662, null);
+                    alertDialog$Builder.g(fj6.M0(2131747932, null), new h6(eVar, (byte) 1));
                     break;
                 case 6:
                     if (z) {
-                        zeVar.X = ki6.M0(2131752193, null);
+                        zeVar.X = fj6.M0(2131752193, null);
                         break;
                     } else {
-                        zeVar.X = ki6.M0(2131749029, null);
+                        zeVar.X = fj6.M0(2131749029, null);
                         break;
                     }
                 case 7:
                 case 11:
-                    if (tLObject instanceof brd) {
-                        zeVar.X = ki6.M0(2131754357, null);
+                    if (tLObject instanceof wtd) {
+                        zeVar.X = fj6.M0(2131754357, null);
                         break;
                     } else {
-                        zeVar.X = ki6.M0(2131754470, null);
+                        zeVar.X = fj6.M0(2131754470, null);
                         break;
                     }
                 case '\t':
-                    zeVar.X = ki6.M0(2131742188, null);
+                    zeVar.X = fj6.M0(2131742153, null);
                     break;
                 case '\n':
-                    zeVar.X = ki6.M0(2131754458, null);
+                    zeVar.X = fj6.M0(2131754458, null);
                     break;
                 case '\f':
                     if (z) {
-                        zeVar.X = ki6.M0(2131752196, null);
+                        zeVar.X = fj6.M0(2131752196, null);
                         break;
                     } else {
-                        zeVar.X = ki6.M0(2131749032, null);
+                        zeVar.X = fj6.M0(2131749032, null);
                         break;
                     }
                 case 14:
                     if (z) {
-                        zeVar.X = ki6.M0(2131752194, null);
+                        zeVar.X = fj6.M0(2131752194, null);
                         break;
                     } else {
-                        zeVar.X = ki6.M0(2131749030, null);
+                        zeVar.X = fj6.M0(2131749030, null);
                         break;
                     }
                 case 15:
-                    zeVar.V = ki6.M0(2131752207, null);
-                    if (tLObject instanceof dqd) {
-                        zeVar.X = ki6.M0(2131752209, null);
+                    zeVar.V = fj6.M0(2131752207, null);
+                    if (tLObject instanceof ysd) {
+                        zeVar.X = fj6.M0(2131752209, null);
                         break;
                     } else {
-                        zeVar.X = ki6.M0(2131752208, null);
+                        zeVar.X = fj6.M0(2131752208, null);
                         break;
                     }
                 case 16:
-                    zeVar.V = ki6.M0(2131752207, null);
-                    zeVar.X = ki6.M0(2131743206, null);
+                    zeVar.V = fj6.M0(2131752207, null);
+                    zeVar.X = fj6.M0(2131743172, null);
                     break;
                 case 17:
                     if (z) {
-                        zeVar.X = ki6.M0(2131752192, null);
+                        zeVar.X = fj6.M0(2131752192, null);
                         break;
                     } else {
-                        zeVar.X = ki6.M0(2131749028, null);
+                        zeVar.X = fj6.M0(2131749028, null);
                         break;
                     }
                 case 18:
-                    zeVar.X = ki6.M0(2131754469, null);
+                    zeVar.X = fj6.M0(2131754469, null);
                     break;
                 case 19:
                     if (z2) {
-                        zeVar.X = ki6.M0(2131748753, null);
+                        zeVar.X = fj6.M0(2131748753, null);
                         break;
                     } else if (z) {
-                        zeVar.X = ki6.M0(2131748754, null);
+                        zeVar.X = fj6.M0(2131748754, null);
                         break;
                     } else {
-                        zeVar.X = ki6.M0(2131748751, null);
+                        zeVar.X = fj6.M0(2131748751, null);
                         break;
                     }
                 case 20:
-                    zeVar.V = ki6.M0(2131742751, null);
-                    zeVar.X = ki6.M0(2131742821, null);
+                    zeVar.V = fj6.M0(2131742716, null);
+                    zeVar.X = fj6.M0(2131742786, null);
                     break;
                 default:
-                    zeVar.X = ki6.M0(2131751028, null) + "\n" + tL_error.text;
+                    zeVar.X = fj6.M0(2131751028, null) + "\n" + tL_error.text;
                     break;
             }
-            h50.v(null, 2131747396, alertDialog$Builder, null);
+            h50.v(null, 2131747363, alertDialog$Builder, null);
         }
     }
 
-    public static void f(int i, tub tubVar, kcd kcdVar) {
-        qzc qzcVar;
-        if (kcdVar != null && !kcdVar.missing_invitees.isEmpty() && tubVar != null) {
+    public static void f(int i, bxb bxbVar, efd efdVar) {
+        k2d k2dVar;
+        if (efdVar != null && !efdVar.missing_invitees.isEmpty() && bxbVar != null) {
             ArrayList arrayList = new ArrayList();
             ArrayList arrayList2 = new ArrayList();
             ArrayList arrayList3 = new ArrayList();
-            ArrayList<mgc> arrayList4 = kcdVar.missing_invitees;
+            ArrayList<ejc> arrayList4 = efdVar.missing_invitees;
             int size = arrayList4.size();
             int i2 = 0;
             while (i2 < size) {
-                mgc mgcVar = arrayList4.get(i2);
+                ejc ejcVar = arrayList4.get(i2);
                 i2++;
-                mgc mgcVar2 = mgcVar;
-                if (kcdVar.updates != null) {
-                    for (int i3 = 0; i3 < kcdVar.updates.users.size(); i3++) {
-                        qzcVar = kcdVar.updates.users.get(i3);
-                        if (qzcVar.id == mgcVar2.user_id) {
+                ejc ejcVar2 = ejcVar;
+                if (efdVar.updates != null) {
+                    for (int i3 = 0; i3 < efdVar.updates.users.size(); i3++) {
+                        k2dVar = efdVar.updates.users.get(i3);
+                        if (k2dVar.id == ejcVar2.user_id) {
                             break;
                         }
                     }
                 }
-                qzcVar = null;
-                if (qzcVar == null) {
-                    qzcVar = gj7.w1(i).b2(Long.valueOf(mgcVar2.user_id));
+                k2dVar = null;
+                if (k2dVar == null) {
+                    k2dVar = mk7.w1(i).b2(Long.valueOf(ejcVar2.user_id));
                 }
-                if (qzcVar != null) {
-                    arrayList.add(qzcVar);
-                    if (mgcVar2.premium_required_for_pm) {
-                        arrayList2.add(Long.valueOf(qzcVar.id));
+                if (k2dVar != null) {
+                    arrayList.add(k2dVar);
+                    if (ejcVar2.premium_required_for_pm) {
+                        arrayList2.add(Long.valueOf(k2dVar.id));
                     }
-                    if (mgcVar2.premium_would_allow_invite) {
-                        arrayList3.add(Long.valueOf(qzcVar.id));
+                    if (ejcVar2.premium_would_allow_invite) {
+                        arrayList3.add(Long.valueOf(k2dVar.id));
                     }
                 }
             }
             if (!arrayList.isEmpty()) {
-                nm.i3(new qd7(i, tubVar, arrayList, arrayList2, arrayList3, (byte) 2), 200L);
+                nm.i3(new xe7(i, bxbVar, arrayList, arrayList2, arrayList3, (byte) 2), 200L);
             }
         }
     }
 
-    public static ze f0(Activity activity, String str, CharSequence charSequence, CharSequence charSequence2, String str2, d8f d8fVar, wie wieVar, boolean z) {
+    public static ze f0(Activity activity, String str, CharSequence charSequence, CharSequence charSequence2, String str2, ubf ubfVar, ule uleVar, boolean z) {
         int i;
         int i2;
         int i3;
@@ -2276,33 +2273,33 @@ public abstract class qk {
         int i6;
         int M;
         if (activity == null) {
-            d8fVar.a(Boolean.FALSE);
+            ubfVar.a(Boolean.FALSE);
             return null;
         }
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, wieVar, activity);
-        ni2[] ni2VarArr = new ni2[1];
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, uleVar, activity);
+        oi2[] oi2VarArr = new oi2[1];
         boolean[] zArr = {false};
         yb ybVar = new yb(activity, (byte) 14);
-        yv7.i(ybVar);
-        cke.X(ybVar, aje.d5, wieVar);
+        ex7.i(ybVar);
+        ane.X(ybVar, yle.d5, uleVar);
         ybVar.setTextSize(1, 16.0f);
-        if (ki6.a0) {
+        if (fj6.a0) {
             i = 5;
         } else {
             i = 3;
         }
         ybVar.setGravity(i | 48);
         ybVar.setText(charSequence);
-        fj fjVar = new fj(activity, ni2VarArr, (byte) 4);
+        fj fjVar = new fj(activity, oi2VarArr, (byte) 4);
         ze zeVar = alertDialog$Builder.a;
         zeVar.K = (byte) 6;
         alertDialog$Builder.n(fjVar);
         TextView textView = new TextView(activity);
-        rh4.w(textView, aje.y8, wieVar, 1, 20.0f);
+        sh4.w(textView, yle.y8, uleVar, 1, 20.0f);
         textView.setLines(1);
         textView.setMaxLines(1);
         textView.setSingleLine(true);
-        if (ki6.a0) {
+        if (fj6.a0) {
             i2 = 5;
         } else {
             i2 = 3;
@@ -2310,55 +2307,55 @@ public abstract class qk {
         textView.setGravity(i2 | 16);
         textView.setEllipsize(TextUtils.TruncateAt.END);
         textView.setText(str);
-        if (ki6.a0) {
+        if (fj6.a0) {
             i3 = 5;
         } else {
             i3 = 3;
         }
-        fjVar.addView(textView, nqh.d(-1, -2.0f, i3 | 48, 24.0f, 8.0f, 24.0f, 0.0f));
-        if (ki6.a0) {
+        fjVar.addView(textView, euh.d(-1, -2.0f, i3 | 48, 24.0f, 8.0f, 24.0f, 0.0f));
+        if (fj6.a0) {
             i4 = 5;
         } else {
             i4 = 3;
         }
-        fjVar.addView(ybVar, nqh.d(-2, -2.0f, i4 | 48, 24.0f, 48.0f, 24.0f, 6.0f));
+        fjVar.addView(ybVar, euh.d(-2, -2.0f, i4 | 48, 24.0f, 48.0f, 24.0f, 6.0f));
         if (!TextUtils.isEmpty(charSequence2)) {
-            ni2 ni2Var = new ni2(1, wieVar, activity);
-            ni2VarArr[0] = ni2Var;
-            int i7 = aje.c6;
-            wu9 d0 = aje.d0(aje.u0(i7, wieVar), 7, nm.M(12.0f));
-            yje M2 = cke.M(i7);
-            ni2Var.setBackground(d0);
-            cke.j(ni2Var, d0, null, M2, wieVar);
-            ni2VarArr[0].setMultiline(true);
-            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) ni2VarArr[0].getCheckBoxView().getLayoutParams();
+            oi2 oi2Var = new oi2(1, uleVar, activity);
+            oi2VarArr[0] = oi2Var;
+            int i7 = yle.c6;
+            qw9 d0 = yle.d0(yle.u0(i7, uleVar), 7, nm.M(12.0f));
+            wme M2 = ane.M(i7);
+            oi2Var.setBackground(d0);
+            ane.j(oi2Var, d0, null, M2, uleVar);
+            oi2VarArr[0].setMultiline(true);
+            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) oi2VarArr[0].getCheckBoxView().getLayoutParams();
             layoutParams.topMargin = 0;
-            if (ki6.a0) {
+            if (fj6.a0) {
                 i5 = 5;
             } else {
                 i5 = 3;
             }
             layoutParams.gravity = i5 | 16;
-            ni2VarArr[0].getCheckBoxView().setLayoutParams(layoutParams);
-            ni2VarArr[0].e(charSequence2, "", false, false, false);
-            ni2 ni2Var2 = ni2VarArr[0];
-            if (ki6.a0) {
+            oi2VarArr[0].getCheckBoxView().setLayoutParams(layoutParams);
+            oi2VarArr[0].e(charSequence2, "", false, false, false);
+            oi2 oi2Var2 = oi2VarArr[0];
+            if (fj6.a0) {
                 i6 = nm.M(4.0f);
             } else {
                 i6 = 0;
             }
             int M3 = nm.M(12.0f);
-            if (ki6.a0) {
+            if (fj6.a0) {
                 M = 0;
             } else {
                 M = nm.M(4.0f);
             }
-            ni2Var2.setPadding(i6, M3, M, nm.M(12.0f));
-            fjVar.addView(ni2VarArr[0], nqh.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 0.0f));
-            ni2VarArr[0].setOnClickListener(new kf(zArr, (byte) 5));
+            oi2Var2.setPadding(i6, M3, M, nm.M(12.0f));
+            fjVar.addView(oi2VarArr[0], euh.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 0.0f));
+            oi2VarArr[0].setOnClickListener(new kf(zArr, (byte) 5));
         }
-        alertDialog$Builder.j(str2, new ej((byte) 0, d8fVar, zArr));
-        alertDialog$Builder.g(ki6.M0(2131752532, null), null);
+        alertDialog$Builder.j(str2, new ej((byte) 0, ubfVar, zArr));
+        alertDialog$Builder.g(fj6.M0(2131752532, null), null);
         if (z) {
             zeVar.Y0 = true;
         }
@@ -2366,7 +2363,7 @@ public abstract class qk {
         return zeVar;
     }
 
-    public static boolean g(TextView textView, TextView textView2, long j, long j2, int i, wy7 wy7Var, wy7 wy7Var2, wy7 wy7Var3) {
+    public static boolean g(TextView textView, TextView textView2, long j, long j2, int i, c08 c08Var, c08 c08Var2, c08 c08Var3) {
         long j3;
         int i2;
         long j4;
@@ -2382,9 +2379,9 @@ public abstract class qk {
         int i8;
         int i9;
         int i10;
-        int value = wy7Var.getValue();
-        int value2 = wy7Var2.getValue();
-        int value3 = wy7Var3.getValue();
+        int value = c08Var.getValue();
+        int value2 = c08Var2.getValue();
+        int value3 = c08Var3.getValue();
         Calendar calendar = Calendar.getInstance();
         long currentTimeMillis = System.currentTimeMillis();
         calendar.setTimeInMillis(currentTimeMillis);
@@ -2429,42 +2426,42 @@ public abstract class qk {
         calendar.set(13, 0);
         calendar.set(14, 0);
         long timeInMillis = calendar.getTimeInMillis();
-        wy7Var.setMinValue(0);
+        c08Var.setMinValue(0);
         int i15 = (j8 > 0L ? 1 : (j8 == 0L ? 0 : -1));
         if (i15 > 0) {
-            wy7Var.setMaxValue(i3);
+            c08Var.setMaxValue(i3);
         }
-        int value4 = wy7Var.getValue();
+        int value4 = c08Var.getValue();
         if (value4 == 0) {
             i6 = i13;
         } else {
             i6 = 0;
         }
-        wy7Var2.setMinValue(i6);
+        c08Var2.setMinValue(i6);
         if (i15 > 0) {
             if (value4 == i3) {
                 i10 = i4;
             } else {
                 i10 = 23;
             }
-            wy7Var2.setMaxValue(i10);
+            c08Var2.setMaxValue(i10);
         }
-        int value5 = wy7Var2.getValue();
+        int value5 = c08Var2.getValue();
         if (value4 == 0 && value5 == i13) {
             i7 = i14;
         } else {
             i7 = 0;
         }
-        wy7Var3.setMinValue(i7);
+        c08Var3.setMinValue(i7);
         if (i15 > 0) {
             if (value4 == i3 && value5 == i4) {
                 i9 = i12;
             } else {
                 i9 = 59;
             }
-            wy7Var3.setMaxValue(i9);
+            c08Var3.setMaxValue(i9);
         }
-        int value6 = wy7Var3.getValue();
+        int value6 = c08Var3.getValue();
         if (timeInMillis <= j7) {
             calendar.setTimeInMillis(j7);
         } else if (i15 > 0 && timeInMillis > j8) {
@@ -2486,35 +2483,35 @@ public abstract class qk {
             } else {
                 i8 = 2;
             }
-            textView.setText(ki6.D0().w0((i * 3) + i8).format(timeInMillis2));
+            textView.setText(fj6.D0().w0((i * 3) + i8).format(timeInMillis2));
         }
         if (textView2 != null) {
             int i17 = (int) ((timeInMillis2 - j3) / 1000);
             if (i17 > 86400) {
                 z2 = false;
-                G = ki6.G(Math.round(i17 / 86400.0f), "DaysSchedule", new Object[0]);
+                G = fj6.G(Math.round(i17 / 86400.0f), "DaysSchedule", new Object[0]);
             } else {
                 z2 = false;
                 z2 = false;
                 z2 = false;
                 if (i17 >= 3600) {
-                    G = ki6.G(Math.round(i17 / 3600.0f), "HoursSchedule", new Object[0]);
+                    G = fj6.G(Math.round(i17 / 3600.0f), "HoursSchedule", new Object[0]);
                 } else if (i17 >= 60) {
-                    G = ki6.G(Math.round(i17 / 60.0f), "MinutesSchedule", new Object[0]);
+                    G = fj6.G(Math.round(i17 / 60.0f), "MinutesSchedule", new Object[0]);
                 } else {
-                    G = ki6.G(i17, "SecondsSchedule", new Object[0]);
+                    G = fj6.G(i17, "SecondsSchedule", new Object[0]);
                 }
             }
             if (textView2.getTag() != null) {
                 z = true;
                 Object[] objArr = new Object[1];
                 objArr[z2 ? 1 : 0] = G;
-                textView2.setText(ki6.a0("VoipChannelScheduleInfo", null, 2131742908, objArr));
+                textView2.setText(fj6.a0("VoipChannelScheduleInfo", null, 2131742873, objArr));
             } else {
                 z = true;
                 Object[] objArr2 = new Object[1];
                 objArr2[z2 ? 1 : 0] = G;
-                textView2.setText(ki6.a0("VoipGroupScheduleInfo", null, 2131742787, objArr2));
+                textView2.setText(fj6.a0("VoipGroupScheduleInfo", null, 2131742752, objArr2));
             }
         } else {
             z = true;
@@ -2526,24 +2523,24 @@ public abstract class qk {
         return z2;
     }
 
-    public static void g0(org.telegram.ui.ActionBar.e r29, long r30, final defpackage.qzc r32, final defpackage.tub r33, final org.telegram.tgnet.TLRPC.EncryptedChat r34, final boolean r35, defpackage.vub r36, final defpackage.ql7 r37, defpackage.wie r38) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qk.g0(org.telegram.ui.ActionBar.e, long, qzc, tub, org.telegram.tgnet.TLRPC$EncryptedChat, boolean, vub, ql7, wie):void");
+    public static void g0(org.telegram.ui.ActionBar.e r29, long r30, final defpackage.k2d r32, final defpackage.bxb r33, final org.telegram.tgnet.TLRPC.EncryptedChat r34, final boolean r35, defpackage.dxb r36, final defpackage.vm7 r37, defpackage.ule r38) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qk.g0(org.telegram.ui.ActionBar.e, long, k2d, bxb, org.telegram.tgnet.TLRPC$EncryptedChat, boolean, dxb, vm7, ule):void");
     }
 
     public static boolean h(Context context, int i, long j, boolean z) {
-        tub O0;
-        if (fj3.y(j) && (O0 = gj7.w1(i).O0(Long.valueOf(-j))) != null && O0.slowmode_enabled && !pe2.N(O0)) {
+        bxb O0;
+        if (gj3.y(j) && (O0 = mk7.w1(i).O0(Long.valueOf(-j))) != null && O0.slowmode_enabled && !qe2.N(O0)) {
             if (!z) {
-                vub P0 = gj7.w1(i).P0(O0.id);
+                dxb P0 = mk7.w1(i).P0(O0.id);
                 if (P0 == null) {
-                    P0 = xl7.b0(i).I0(O0.id, pe2.T(O0), new CountDownLatch(1), false, false, 0);
+                    P0 = cn7.c0(i).J0(O0.id, qe2.T(O0), new CountDownLatch(1), false, false, 0);
                 }
                 if (P0 != null && P0.slowmode_next_send_date >= ConnectionsManager.getInstance(i).getCurrentTime()) {
                     z = true;
                 }
             }
             if (z) {
-                K(context, O0.title, ki6.M0(2131744829, null)).o();
+                K(context, O0.title, fj6.M0(2131744796, null)).o();
                 return true;
             }
             return false;
@@ -2551,153 +2548,153 @@ public abstract class qk {
         return false;
     }
 
-    public static void h0(yv1 yv1Var, xa7 xa7Var, long j, wie wieVar, gn1 gn1Var) {
-        qzc qzcVar;
-        tub tubVar;
+    public static void h0(yv1 yv1Var, dc7 dc7Var, long j, ule uleVar, hn1 hn1Var) {
+        k2d k2dVar;
+        bxb bxbVar;
         int M;
         int M2;
-        if (yv1Var.getParentActivity() != null && xa7Var != null) {
+        if (yv1Var.getParentActivity() != null && dc7Var != null) {
             j5 accountInstance = yv1Var.getAccountInstance();
             int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
             if (i > 0) {
-                qzcVar = gj7.w1(accountInstance.a).b2(Long.valueOf(j));
+                k2dVar = mk7.w1(accountInstance.a).b2(Long.valueOf(j));
             } else {
-                qzcVar = null;
+                k2dVar = null;
             }
             if (i < 0) {
-                tubVar = gj7.w1(accountInstance.a).O0(Long.valueOf(-j));
+                bxbVar = mk7.w1(accountInstance.a).O0(Long.valueOf(-j));
             } else {
-                tubVar = null;
+                bxbVar = null;
             }
-            if (qzcVar != null || tubVar != null) {
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, wieVar, yv1Var.getParentActivity());
+            if (k2dVar != null || bxbVar != null) {
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, uleVar, yv1Var.getParentActivity());
                 ze zeVar = alertDialog$Builder.a;
                 zeVar.Q0 = false;
-                zeVar.R = new n1(gn1Var, (byte) 3);
-                zeVar.V = ki6.M0(2131753646, null);
-                if (qzcVar != null) {
-                    zeVar.X = nm.X2(ki6.a0("BlockUserReplyAlert", null, 2131753640, n6f.k(qzcVar, true)));
+                zeVar.R = new n1(hn1Var, (byte) 3);
+                zeVar.V = fj6.M0(2131753646, null);
+                if (k2dVar != null) {
+                    zeVar.X = nm.X2(fj6.a0("BlockUserReplyAlert", null, 2131753640, faf.k(k2dVar, true)));
                 } else {
-                    zeVar.X = nm.X2(ki6.a0("BlockUserReplyAlert", null, 2131753640, tubVar.title));
+                    zeVar.X = nm.X2(fj6.a0("BlockUserReplyAlert", null, 2131753640, bxbVar.title));
                 }
                 LinearLayout linearLayout = new LinearLayout(yv1Var.getParentActivity());
                 linearLayout.setOrientation(1);
-                ni2[] ni2VarArr = {new ni2(1, wieVar, yv1Var.getParentActivity())};
-                ni2VarArr[0].setBackgroundDrawable(aje.L0(false));
-                ni2VarArr[0].setTag(0);
-                ni2VarArr[0].e(ki6.M0(2131751425, null), "", true, false, false);
-                ni2 ni2Var = ni2VarArr[0];
-                if (ki6.a0) {
+                oi2[] oi2VarArr = {new oi2(1, uleVar, yv1Var.getParentActivity())};
+                oi2VarArr[0].setBackgroundDrawable(yle.L0(false));
+                oi2VarArr[0].setTag(0);
+                oi2VarArr[0].e(fj6.M0(2131751425, null), "", true, false, false);
+                oi2 oi2Var = oi2VarArr[0];
+                if (fj6.a0) {
                     M = nm.M(16.0f);
                 } else {
                     M = nm.M(8.0f);
                 }
-                if (ki6.a0) {
+                if (fj6.a0) {
                     M2 = nm.M(8.0f);
                 } else {
                     M2 = nm.M(16.0f);
                 }
-                ni2Var.setPadding(M, 0, M2, 0);
-                linearLayout.addView(ni2VarArr[0], nqh.o(-1, -2));
-                ni2VarArr[0].setOnClickListener(new si(ni2VarArr, (byte) 1));
+                oi2Var.setPadding(M, 0, M2, 0);
+                linearLayout.addView(oi2VarArr[0], euh.o(-1, -2));
+                oi2VarArr[0].setOnClickListener(new si(oi2VarArr, (byte) 1));
                 alertDialog$Builder.n(linearLayout);
-                alertDialog$Builder.j(ki6.M0(2131753649, null), new ui(qzcVar, accountInstance, yv1Var, tubVar, xa7Var, ni2VarArr, wieVar));
-                alertDialog$Builder.g(ki6.M0(2131752532, null), null);
+                alertDialog$Builder.j(fj6.M0(2131753649, null), new ui(k2dVar, accountInstance, yv1Var, bxbVar, dc7Var, oi2VarArr, uleVar));
+                alertDialog$Builder.g(fj6.M0(2131752532, null), null);
                 yv1Var.showDialog(zeVar);
                 TextView textView = (TextView) zeVar.d(-1);
                 if (textView != null) {
-                    cke.X(textView, aje.k7, null);
+                    ane.X(textView, yle.k7, null);
                 }
             }
         }
     }
 
     public static ze i(Activity activity, mk mkVar) {
-        if (b6f.c() < 2) {
+        if (t9f.c() < 2) {
             return null;
         }
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
         ze zeVar = alertDialog$Builder.a;
         ce ceVar = zeVar.M0;
         ze[] zeVarArr = new ze[1];
-        LinearLayout m = rh4.m(activity, 1);
+        LinearLayout m = sh4.m(activity, 1);
         for (int i = 0; i < 4; i++) {
-            if (b6f.h(i).f() != null) {
+            if (t9f.h(i).f() != null) {
                 k5 k5Var = new k5(activity, false);
                 k5Var.f = i;
-                qzc f = b6f.h(i).f();
+                k2d f = t9f.h(i).f();
                 sd0 sd0Var = k5Var.e;
                 sd0Var.p(f);
-                k5Var.a.l(hx2.m(0, f.first_name, f.last_name), false);
+                k5Var.a.l(jx2.m(0, f.first_name, f.last_name), false);
                 cg0 cg0Var = k5Var.c;
                 cg0Var.getImageReceiver().d = i;
                 cg0Var.g(f, sd0Var);
                 k5Var.d.setVisibility(4);
                 k5Var.setPadding(nm.M(14.0f), 0, nm.M(14.0f), 0);
-                k5Var.setBackgroundDrawable(aje.L0(false));
-                m.addView(k5Var, nqh.o(-1, 50));
+                k5Var.setBackgroundDrawable(yle.L0(false));
+                m.addView(k5Var, euh.o(-1, 50));
                 k5Var.setOnClickListener(new b0(zeVarArr, ceVar, mkVar, (byte) 4));
             }
         }
-        zeVar.V = ki6.M0(2131745227, null);
+        zeVar.V = fj6.M0(2131745194, null);
         alertDialog$Builder.n(m);
-        alertDialog$Builder.j(ki6.M0(2131752532, null), null);
+        alertDialog$Builder.j(fj6.M0(2131752532, null), null);
         zeVarArr[0] = zeVar;
         return zeVar;
     }
 
     public static void i0(Context context, int i, long j) {
-        dz0 h = g59.h(1, null, context, false);
-        LinearLayout j2 = g59.j(context, 1);
+        dz0 h = y69.h(1, null, context, false);
+        LinearLayout j2 = y69.j(context, 1);
         j2.setPadding(nm.M(16.0f), 0, nm.M(16.0f), nm.M(8.0f));
         FrameLayout frameLayout = new FrameLayout(context);
         frameLayout.setClipChildren(false);
         frameLayout.setClipToPadding(false);
-        j2.addView(frameLayout, nqh.t(-1, 92, 17, 0, 0, 0, 0));
+        j2.addView(frameLayout, euh.t(-1, 92, 17, 0, 0, 0, 0));
         FrameLayout frameLayout2 = new FrameLayout(context);
         ImageView imageView = new ImageView(context);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.setImageResource(2131232805);
         imageView.setScaleX(2.0f);
         imageView.setScaleY(2.0f);
-        frameLayout2.addView(imageView, nqh.e(-1, -1, 17));
+        frameLayout2.addView(imageView, euh.e(-1, -1, 17));
         int M = nm.M(80.0f);
-        int i2 = aje.xi;
-        ShapeDrawable I = aje.I(M, aje.v0(null, i2, false));
-        yje M2 = cke.M(i2);
+        int i2 = yle.xi;
+        ShapeDrawable I = yle.I(M, yle.v0(null, i2, false));
+        wme M2 = ane.M(i2);
         frameLayout2.setBackground(I);
-        cke.j(frameLayout2, I, M2, null, null);
-        frameLayout.addView(frameLayout2, nqh.d(80, 80.0f, 1, 0.0f, 12.0f, 0.0f, 0.0f));
+        ane.j(frameLayout2, I, M2, null, null);
+        frameLayout.addView(frameLayout2, euh.d(80, 80.0f, 1, 0.0f, 12.0f, 0.0f, 0.0f));
         TextView textView = new TextView(context);
-        int i3 = aje.A6;
-        rh4.w(textView, i3, null, 1, 20.0f);
-        textView.setText(ki6.M0(2131752567, null));
+        int i3 = yle.A6;
+        sh4.w(textView, i3, null, 1, 20.0f);
+        textView.setText(fj6.M0(2131752567, null));
         textView.setGravity(17);
-        TextView l = g59.l(j2, textView, nqh.k(32.0f, 16.0f, 32.0f, 8.0f, -1, -2), context);
-        cke.X(l, i3, null);
+        TextView l = y69.l(j2, textView, euh.k(32.0f, 16.0f, 32.0f, 8.0f, -1, -2), context);
+        ane.X(l, i3, null);
         l.setTextSize(1, 14.0f);
-        g59.q(null, null, 2131752568, new Object[]{fj3.k(i, j)}, l);
+        y69.q(null, null, 2131752568, new Object[]{gj3.k(i, j)}, l);
         l.setGravity(17);
-        j2.addView(l, nqh.k(32.0f, 0.0f, 32.0f, 18.0f, -1, -2));
-        v61 v61Var = new v61(null, context, true);
-        v61Var.i(ki6.M0(2131752569, null), false, true);
-        j2.addView(v61Var, nqh.k(0.0f, 0.0f, 0.0f, 0.0f, -1, 48));
+        j2.addView(l, euh.k(32.0f, 0.0f, 32.0f, 18.0f, -1, -2));
+        w61 w61Var = new w61(null, context, true);
+        w61Var.i(fj6.M0(2131752569, null), false, true);
+        j2.addView(w61Var, euh.k(0.0f, 0.0f, 0.0f, 0.0f, -1, 48));
         h.Q = j2;
-        v61Var.setOnClickListener(new wi(i, v61Var, h, j));
+        w61Var.setOnClickListener(new wi(i, w61Var, h, j));
         h.D();
         h.show();
     }
 
-    public static ze j(Context context, wie wieVar) {
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, wieVar, context);
-        String M0 = ki6.M0(2131754196, null);
+    public static ze j(Context context, ule uleVar) {
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, uleVar, context);
+        String M0 = fj6.M0(2131754196, null);
         ze zeVar = alertDialog$Builder.a;
         zeVar.X = M0;
-        int i = aje.F5;
-        alertDialog$Builder.l(2131624136, 72, aje.v0(null, i, false), null);
+        int i = yle.F5;
+        alertDialog$Builder.l(2131624136, 72, yle.v0(null, i, false), null);
         alertDialog$Builder.m(i, null);
-        alertDialog$Builder.j(ki6.M0(2131746865, null), new mi(context, (byte) 1));
-        alertDialog$Builder.g(ki6.M0(2131751695, null), null);
+        alertDialog$Builder.j(fj6.M0(2131746832, null), new mi(context, (byte) 1));
+        alertDialog$Builder.g(fj6.M0(2131751695, null), null);
         return zeVar;
     }
 
@@ -2706,21 +2703,21 @@ public abstract class qk {
         if (str != null && str.startsWith("FLOOD_WAIT") && eVar != null && eVar.getParentActivity() != null) {
             int intValue = Utilities.A(str).intValue();
             if (intValue < 60) {
-                G = ki6.G(intValue, "Seconds", new Object[0]);
+                G = fj6.G(intValue, "Seconds", new Object[0]);
             } else {
-                G = ki6.G(intValue / 60, "Minutes", new Object[0]);
+                G = fj6.G(intValue / 60, "Minutes", new Object[0]);
             }
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(eVar.getParentActivity());
-            String M0 = ki6.M0(2131689472, null);
+            String M0 = fj6.M0(2131689472, null);
             ze zeVar = alertDialog$Builder.a;
             zeVar.V = M0;
-            zeVar.X = ki6.a0("FloodWaitTime", null, 2131750604, G);
-            alertDialog$Builder.j(ki6.M0(2131747396, null), null);
+            zeVar.X = fj6.a0("FloodWaitTime", null, 2131750604, G);
+            alertDialog$Builder.j(fj6.M0(2131747363, null), null);
             eVar.showDialog(zeVar, true, null);
         }
     }
 
-    public static void k(Context context, wie wieVar, ok okVar) {
+    public static void k(Context context, ule uleVar, ok okVar) {
         int v0;
         int v02;
         int v03;
@@ -2729,38 +2726,38 @@ public abstract class qk {
         if (context == null) {
             return;
         }
-        int i = aje.d5;
-        if (wieVar != null) {
-            v0 = wieVar.f(i);
-            v02 = wieVar.f(aje.b5);
-            wieVar.f(aje.sj);
-            wieVar.f(aje.wj);
-            wieVar.f(aje.y8);
-            wieVar.f(aje.A8);
-            wieVar.f(aje.c6);
-            v03 = wieVar.f(aje.Bi);
-            v04 = wieVar.f(aje.xi);
-            v05 = wieVar.f(aje.zi);
+        int i = yle.d5;
+        if (uleVar != null) {
+            v0 = uleVar.f(i);
+            v02 = uleVar.f(yle.b5);
+            uleVar.f(yle.sj);
+            uleVar.f(yle.wj);
+            uleVar.f(yle.y8);
+            uleVar.f(yle.A8);
+            uleVar.f(yle.c6);
+            v03 = uleVar.f(yle.Bi);
+            v04 = uleVar.f(yle.xi);
+            v05 = uleVar.f(yle.zi);
         } else {
-            v0 = aje.v0(null, i, false);
-            v02 = aje.v0(null, aje.b5, false);
-            aje.v0(null, aje.sj, false);
-            aje.v0(null, aje.wj, false);
-            aje.v0(null, aje.y8, false);
-            aje.v0(null, aje.A8, false);
-            aje.v0(null, aje.c6, false);
-            v03 = aje.v0(null, aje.Bi, false);
-            v04 = aje.v0(null, aje.xi, false);
-            v05 = aje.v0(null, aje.zi, false);
+            v0 = yle.v0(null, i, false);
+            v02 = yle.v0(null, yle.b5, false);
+            yle.v0(null, yle.sj, false);
+            yle.v0(null, yle.wj, false);
+            yle.v0(null, yle.y8, false);
+            yle.v0(null, yle.A8, false);
+            yle.v0(null, yle.c6, false);
+            v03 = yle.v0(null, yle.Bi, false);
+            v04 = yle.v0(null, yle.xi, false);
+            v05 = yle.v0(null, yle.zi, false);
         }
         int i2 = v04;
         int i3 = v05;
         int i4 = v02;
         int i5 = v03;
-        i75 i75Var = new i75(context, wieVar);
-        ((dz0) i75Var.b).x0 = false;
+        j75 j75Var = new j75(context, uleVar);
+        ((dz0) j75Var.b).x0 = false;
         int[] iArr = {0, 1440, 2880, 4320, 5760, 7200, 8640, 10080, 20160, 30240, 44640, 89280, 133920, 178560, 223200, 267840, 525600};
-        ak akVar = new ak(context, wieVar, iArr);
+        ak akVar = new ak(context, uleVar, iArr);
         akVar.setMinValue(0);
         akVar.setMaxValue(16);
         akVar.setTextColor(v0);
@@ -2769,84 +2766,84 @@ public abstract class qk {
         bk bkVar = new bk(context, akVar, (byte) 0);
         bkVar.setOrientation(1);
         FrameLayout frameLayout = new FrameLayout(context);
-        bkVar.addView(frameLayout, nqh.t(-1, -2, 51, 22, 0, 0, 4));
+        bkVar.addView(frameLayout, euh.t(-1, -2, 51, 22, 0, 0, 4));
         TextView textView = new TextView(context);
-        textView.setText(ki6.M0(2131753831, null));
+        textView.setText(fj6.M0(2131753831, null));
         textView.setTextColor(v0);
-        du2.t(textView, 1, 20.0f);
-        frameLayout.addView(textView, nqh.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
+        eu2.t(textView, 1, 20.0f);
+        frameLayout.addView(textView, euh.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
         textView.setOnTouchListener(new q8((byte) 9));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(0);
         linearLayout.setWeightSum(1.0f);
-        bkVar.addView(linearLayout, nqh.q(-1, -2, 1.0f, 0, 0, 12, 0, 12));
+        bkVar.addView(linearLayout, euh.q(-1, -2, 1.0f, 0, 0, 12, 0, 12));
         ck ckVar = new ck(context, true, true, false, (byte) 0);
-        linearLayout.addView(akVar, nqh.l(1.0f, 0, 270));
+        linearLayout.addView(akVar, euh.l(1.0f, 0, 270));
         ckVar.setPadding(0, 0, 0, 0);
         ckVar.setGravity(17);
         ckVar.setTextColor(i5);
         ckVar.setTextSize(nm.M(14.0f));
         ckVar.setTypeface(nm.o());
         int M = nm.M(8.0f);
-        ckVar.setBackgroundDrawable(aje.h0(M, M, M, M, i2, i3, i3));
-        bkVar.addView(ckVar, nqh.t(-1, 48, 83, 16, 15, 16, 16));
-        ckVar.setText(ki6.M0(2131751357, null));
+        ckVar.setBackgroundDrawable(yle.h0(M, M, M, M, i2, i3, i3));
+        bkVar.addView(ckVar, euh.t(-1, 48, 83, 16, 15, 16, 16));
+        ckVar.setText(fj6.M0(2131751357, null));
         akVar.setOnValueChangedListener(new l0(ckVar, (byte) 17));
-        ckVar.setOnClickListener(new th(iArr, akVar, okVar, i75Var, (byte) 1));
-        dz0 dz0Var = (dz0) i75Var.b;
+        ckVar.setOnClickListener(new th(iArr, akVar, okVar, j75Var, (byte) 1));
+        dz0 dz0Var = (dz0) j75Var.b;
         dz0Var.Q = bkVar;
         dz0Var.show();
         dz0Var.p0(i4);
         dz0Var.E(i4);
     }
 
-    public static void k0(Context context, wie wieVar, int i, TL_stars.StarGift starGift, long j, Runnable runnable) {
-        TLObject f2 = gj7.w1(i).f2(j);
-        LinearLayout j2 = g59.j(context, 1);
-        j2.addView(new c2b(context, starGift, f2), nqh.t(-1, -2, 48, 0, -4, 0, 0));
+    public static void k0(Context context, ule uleVar, int i, TL_stars.StarGift starGift, long j, Runnable runnable) {
+        TLObject f2 = mk7.w1(i).f2(j);
+        LinearLayout j2 = y69.j(context, 1);
+        j2.addView(new v3b(context, starGift, f2), euh.t(-1, -2, 48, 0, -4, 0, 0));
         TextView textView = new TextView(context);
-        cke.X(textView, aje.d5, wieVar);
+        ane.X(textView, yle.d5, uleVar);
         textView.setTextSize(1, 16.0f);
-        g59.q(null, null, 2131749265, new Object[]{fj3.G(null, null, f2)}, textView);
-        j2.addView(textView, nqh.t(-1, -2, 48, 24, 0, 24, 4));
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, wieVar, context);
+        y69.q(null, null, 2131749265, new Object[]{gj3.G(null, null, f2)}, textView);
+        j2.addView(textView, euh.t(-1, -2, 48, 24, 0, 24, 4));
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, uleVar, context);
         alertDialog$Builder.n(j2);
-        alertDialog$Builder.j(ki6.M0(2131749266, null), new cg(runnable, (byte) 1));
-        alertDialog$Builder.g(ki6.M0(2131752532, null), null);
+        alertDialog$Builder.j(fj6.M0(2131749266, null), new cg(runnable, (byte) 1));
+        alertDialog$Builder.g(fj6.M0(2131752532, null), null);
         alertDialog$Builder.o();
     }
 
-    public static i75 l(Context context, String str, String str2, gqb gqbVar, d8f d8fVar, Runnable runnable, boolean z, boolean z2, wie wieVar) {
+    public static j75 l(Context context, String str, String str2, osb osbVar, ubf ubfVar, Runnable runnable, boolean z, boolean z2, ule uleVar) {
         int i;
         int i2;
         if (context == null) {
             return null;
         }
-        i75 i75Var = new i75(context, wieVar);
-        ((dz0) i75Var.b).x0 = false;
-        wy7 wy7Var = new wy7(context, wieVar);
-        wy7Var.setTextOffset(nm.M(10.0f));
-        wy7Var.setItemCount(5);
-        wy7 wy7Var2 = new wy7(context, wieVar);
-        wy7Var2.setItemCount(5);
-        wy7Var2.setTextOffset(-nm.M(10.0f));
-        wy7 wy7Var3 = new wy7(context, wieVar);
-        wy7Var3.setItemCount(5);
-        wy7Var3.setTextOffset(-nm.M(24.0f));
-        tj tjVar = new tj(context, wy7Var, wy7Var2, wy7Var3, (byte) 0);
+        j75 j75Var = new j75(context, uleVar);
+        ((dz0) j75Var.b).x0 = false;
+        c08 c08Var = new c08(context, uleVar);
+        c08Var.setTextOffset(nm.M(10.0f));
+        c08Var.setItemCount(5);
+        c08 c08Var2 = new c08(context, uleVar);
+        c08Var2.setItemCount(5);
+        c08Var2.setTextOffset(-nm.M(10.0f));
+        c08 c08Var3 = new c08(context, uleVar);
+        c08Var3.setItemCount(5);
+        c08Var3.setTextOffset(-nm.M(24.0f));
+        tj tjVar = new tj(context, c08Var, c08Var2, c08Var3, (byte) 0);
         tjVar.setOrientation(1);
         FrameLayout frameLayout = new FrameLayout(context);
-        tjVar.addView(frameLayout, nqh.t(-1, -2, 51, 22, 0, 0, 4));
+        tjVar.addView(frameLayout, euh.t(-1, -2, 51, 22, 0, 0, 4));
         TextView textView = new TextView(context);
         textView.setText(str);
-        rh4.w(textView, aje.d5, wieVar, 1, 20.0f);
-        frameLayout.addView(textView, nqh.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
+        sh4.w(textView, yle.d5, uleVar, 1, 20.0f);
+        frameLayout.addView(textView, euh.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
         textView.setOnTouchListener(new q8((byte) 1));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setGravity(17);
         linearLayout.setOrientation(0);
         linearLayout.setWeightSum(1.0f);
-        tjVar.addView(linearLayout, nqh.q(-1, -2, 1.0f, 0, 0, 12, 0, 12));
+        tjVar.addView(linearLayout, euh.q(-1, -2, 1.0f, 0, 0, 12, 0, 12));
         Calendar calendar = Calendar.getInstance();
         int i3 = calendar.get(1) - 149;
         calendar.setTimeInMillis(System.currentTimeMillis());
@@ -2854,81 +2851,81 @@ public abstract class qk {
         int i5 = calendar.get(2);
         int i6 = calendar.get(1);
         int i7 = i6 + 1;
-        wf wfVar = new wf(wy7Var3, i7, wy7Var, wy7Var2, i6, i5, i4);
+        wf wfVar = new wf(c08Var3, i7, c08Var, c08Var2, i6, i5, i4);
         System.currentTimeMillis();
         yb ybVar = new yb(context, (byte) 6);
-        linearLayout.addView(wy7Var, nqh.l(0.25f, 0, 270));
-        wy7Var.setMinValue(1);
-        wy7Var.setMaxValue(31);
-        wy7Var.setWrapSelectorWheel(false);
-        wy7Var.setFormatter(new ob3((byte) 17));
+        linearLayout.addView(c08Var, euh.l(0.25f, 0, 270));
+        c08Var.setMinValue(1);
+        c08Var.setMaxValue(31);
+        c08Var.setWrapSelectorWheel(false);
+        c08Var.setFormatter(new pb3((byte) 17));
         l0 l0Var = new l0(wfVar, (byte) 11);
-        wy7Var.setOnScrollListener(l0Var);
-        wy7Var2.setMinValue(0);
-        wy7Var2.setMaxValue(11);
-        wy7Var2.setWrapSelectorWheel(false);
-        linearLayout.addView(wy7Var2, nqh.l(0.5f, 0, 270));
-        wy7Var2.setFormatter(new ob3((byte) 18));
-        wy7Var2.setOnScrollListener(l0Var);
-        wy7Var3.setMinValue(i3);
-        wy7Var3.setMaxValue(i7);
-        wy7Var3.setWrapSelectorWheel(false);
-        wy7Var3.setFormatter(new xf(i7, (byte) 0));
-        linearLayout.addView(wy7Var3, nqh.l(0.25f, 0, 270));
-        wy7Var3.setOnScrollListener(l0Var);
-        if (gqbVar != null) {
-            wy7Var.setValue(gqbVar.day);
-            wy7Var2.setValue(gqbVar.month - 1);
-            if ((gqbVar.flags & 1) != 0) {
-                wy7Var3.setValue(gqbVar.year);
+        c08Var.setOnScrollListener(l0Var);
+        c08Var2.setMinValue(0);
+        c08Var2.setMaxValue(11);
+        c08Var2.setWrapSelectorWheel(false);
+        linearLayout.addView(c08Var2, euh.l(0.5f, 0, 270));
+        c08Var2.setFormatter(new pb3((byte) 18));
+        c08Var2.setOnScrollListener(l0Var);
+        c08Var3.setMinValue(i3);
+        c08Var3.setMaxValue(i7);
+        c08Var3.setWrapSelectorWheel(false);
+        c08Var3.setFormatter(new xf(i7, (byte) 0));
+        linearLayout.addView(c08Var3, euh.l(0.25f, 0, 270));
+        c08Var3.setOnScrollListener(l0Var);
+        if (osbVar != null) {
+            c08Var.setValue(osbVar.day);
+            c08Var2.setValue(osbVar.month - 1);
+            if ((osbVar.flags & 1) != 0) {
+                c08Var3.setValue(osbVar.year);
             } else {
-                wy7Var3.setValue(i7);
+                c08Var3.setValue(i7);
             }
         } else {
-            wy7Var.setValue(calendar.get(5));
-            wy7Var2.setValue(calendar.get(2));
-            wy7Var3.setValue(i7);
+            c08Var.setValue(calendar.get(5));
+            c08Var2.setValue(calendar.get(2));
+            c08Var3.setValue(i7);
         }
         wfVar.run();
         if (runnable != null) {
             FrameLayout frameLayout2 = new FrameLayout(context);
-            kd6 kd6Var = new kd6(context, null);
-            kd6Var.setPadding(nm.M(8.0f), 0, nm.M(8.0f), 0);
-            kd6Var.setTextSize(1, 13.0f);
-            cke.X(kd6Var, aje.k5, wieVar);
-            cke.G(kd6Var, aje.Rc, wieVar);
-            kd6Var.setGravity(17);
-            frameLayout2.addView(kd6Var, nqh.e(-2, -2, 17));
-            tjVar.addView(frameLayout2, nqh.o(-1, -2));
-            int i8 = b6f.w0;
-            xe xeVar = new xe(i8, kd6Var, (byte) 1);
+            od6 od6Var = new od6(context, null);
+            od6Var.setPadding(nm.M(8.0f), 0, nm.M(8.0f), 0);
+            od6Var.setTextSize(1, 13.0f);
+            ane.X(od6Var, yle.k5, uleVar);
+            ane.G(od6Var, yle.Rc, uleVar);
+            od6Var.setGravity(17);
+            frameLayout2.addView(od6Var, euh.e(-2, -2, 17));
+            tjVar.addView(frameLayout2, euh.o(-1, -2));
+            int i8 = t9f.w0;
+            xe xeVar = new xe(i8, od6Var, (byte) 1);
             xeVar.run();
-            yv7.f(i8).h(frameLayout2, yv7.m0, new mg2(xeVar, (byte) 2));
-            hx2.r(i8).D(false);
+            ex7.f(i8).h(frameLayout2, ex7.m0, new ng2(xeVar, (byte) 2));
+            jx2.r(i8).D(false);
         }
         if (z) {
-            v61 v61Var = new v61(wieVar, context, false);
-            v61Var.i(ki6.M0(2131751593, null), false, true);
-            v61Var.setOnClickListener(new yf(wy7Var3, i7, wfVar, (byte) 0));
-            tjVar.addView(v61Var, nqh.t(-1, 48, 83, 16, 15, 16, 4));
+            w61 w61Var = new w61(uleVar, context, false);
+            w61Var.i(fj6.M0(2131751593, null), false, true);
+            w61Var.setOnClickListener(new yf(c08Var3, i7, wfVar, (byte) 0));
+            tjVar.addView(w61Var, euh.t(-1, 48, 83, 16, 15, 16, 4));
         }
         ybVar.setPadding(nm.M(34.0f), 0, nm.M(34.0f), 0);
         ybVar.setGravity(17);
-        cke.X(ybVar, aje.Bi, wieVar);
+        ane.X(ybVar, yle.Bi, uleVar);
         ybVar.setTextSize(1, 14.0f);
         ybVar.setTypeface(nm.o());
         ybVar.setText(str2);
         int M = nm.M(24.0f);
-        int i9 = aje.xi;
-        int u0 = aje.u0(i9, wieVar);
-        int i10 = aje.zi;
-        int u02 = aje.u0(i10, wieVar);
-        wu9 h0 = aje.h0(M, M, M, M, u0, u02, u02);
-        yje M2 = cke.M(i9);
-        yje M3 = cke.M(i10);
+        int i9 = yle.xi;
+        int u0 = yle.u0(i9, uleVar);
+        int i10 = yle.zi;
+        int u02 = yle.u0(i10, uleVar);
+        qw9 h0 = yle.h0(M, M, M, M, u0, u02, u02);
+        wme M2 = ane.M(i9);
+        wme M3 = ane.M(i10);
         ybVar.setBackground(h0);
-        cke.j(ybVar, h0, M2, M3, wieVar);
-        cxh.b(ybVar, 0.02f, 1.2f);
+        ane.j(ybVar, h0, M2, M3, uleVar);
+        u0i.b(ybVar, 0.02f, 1.2f);
         if (z) {
             i = 0;
         } else {
@@ -2939,71 +2936,71 @@ public abstract class qk {
         } else {
             i2 = 16;
         }
-        tjVar.addView(ybVar, nqh.t(-1, 48, 83, 16, i, 16, i2));
-        ybVar.setOnClickListener(new zf(wy7Var, wy7Var2, wy7Var3, i7, i75Var, d8fVar));
+        tjVar.addView(ybVar, euh.t(-1, 48, 83, 16, i, 16, i2));
+        ybVar.setOnClickListener(new zf(c08Var, c08Var2, c08Var3, i7, j75Var, ubfVar));
         if (z2) {
-            v61 v61Var2 = new v61(wieVar, context, false);
-            v61Var2.i(ki6.M0(2131753669, null), false, true);
-            v61Var2.f();
-            v61Var2.setOnClickListener(new s(i75Var, d8fVar, (byte) 13));
-            tjVar.addView(v61Var2, nqh.t(-1, 48, 83, 16, 4, 16, 16));
+            w61 w61Var2 = new w61(uleVar, context, false);
+            w61Var2.i(fj6.M0(2131753669, null), false, true);
+            w61Var2.f();
+            w61Var2.setOnClickListener(new s(j75Var, ubfVar, (byte) 13));
+            tjVar.addView(w61Var2, euh.t(-1, 48, 83, 16, 4, 16, 16));
         }
-        ((dz0) i75Var.b).Q = tjVar;
-        return i75Var;
+        ((dz0) j75Var.b).Q = tjVar;
+        return j75Var;
     }
 
-    public static void l0(Context context, wie wieVar, String str, boolean z, final w7f w7fVar) {
+    public static void l0(Context context, ule uleVar, String str, boolean z, final nbf nbfVar) {
         int i;
         if (!nm.G1(context)) {
             return;
         }
         final ze[] zeVarArr = new ze[1];
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, wieVar, context);
-        String M0 = ki6.M0(2131747344, null);
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, uleVar, context);
+        String M0 = fj6.M0(2131747311, null);
         ze zeVar = alertDialog$Builder.a;
         zeVar.V = M0;
         TextView textView = new TextView(context);
         textView.setText(str);
         textView.setTextSize(1, 14.0f);
-        int i2 = aje.d5;
-        cke.X(textView, i2, wieVar);
+        int i2 = yle.d5;
+        ane.X(textView, i2, uleVar);
         textView.setGravity(17);
         textView.setMaxLines(5);
         textView.setEllipsize(TextUtils.TruncateAt.END);
         textView.setPadding(nm.M(14.0f), nm.M(12.0f), nm.M(14.0f), nm.M(12.0f));
-        ShapeDrawable Z = aje.Z(nm.M(22.0f), aje.q1(0.06f, aje.u0(i2, wieVar)));
-        yje K = cke.K(0.06f, i2);
+        ShapeDrawable Z = yle.Z(nm.M(22.0f), yle.q1(0.06f, yle.u0(i2, uleVar)));
+        wme K = ane.K(0.06f, i2);
         textView.setBackground(Z);
-        cke.j(textView, Z, K, null, wieVar);
-        final ni2 ni2Var = new ni2(1, wieVar, context);
-        ni2Var.setMultiline(true);
-        ni2Var.getTextView().getLayoutParams().width = -1;
-        ni2Var.getTextView().setSingleLine(false);
-        ni2Var.getTextView().setMaxLines(3);
-        ni2Var.getTextView().setTextSize(1, 16.0f);
+        ane.j(textView, Z, K, null, uleVar);
+        final oi2 oi2Var = new oi2(1, uleVar, context);
+        oi2Var.setMultiline(true);
+        oi2Var.getTextView().getLayoutParams().width = -1;
+        oi2Var.getTextView().setSingleLine(false);
+        oi2Var.getTextView().setMaxLines(3);
+        oi2Var.getTextView().setTextSize(1, 16.0f);
         if (z) {
             i = 2131752820;
         } else {
             i = 2131752819;
         }
-        ni2Var.e(ki6.M0(i, null), "", false, false, false);
-        ni2Var.setOnClickListener(new aj(ni2Var, (byte) 0));
+        oi2Var.e(fj6.M0(i, null), "", false, false, false);
+        oi2Var.setOnClickListener(new aj(oi2Var, (byte) 0));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
-        linearLayout.addView(textView, nqh.k(22.0f, 4.0f, 22.0f, 9.0f, -1, -2));
-        linearLayout.addView(ni2Var, nqh.t(-1, -2, 3, 8, 6, 8, 4));
+        linearLayout.addView(textView, euh.k(22.0f, 4.0f, 22.0f, 9.0f, -1, -2));
+        linearLayout.addView(oi2Var, euh.t(-1, -2, 3, 8, 6, 8, 4));
         alertDialog$Builder.n(linearLayout);
         zeVar.a = Math.min(nm.M(320.0f), (nm.q.x * 85) / 100);
-        alertDialog$Builder.j(ki6.M0(2131747382, null), new re() {
+        alertDialog$Builder.j(fj6.M0(2131747349, null), new re() {
             @Override
             public final void u(ze zeVar2, int i3) {
                 byte b = r4;
                 ze[] zeVarArr2 = zeVarArr;
-                ni2 ni2Var2 = ni2Var;
-                w7f w7fVar2 = w7fVar;
+                oi2 oi2Var2 = oi2Var;
+                nbf nbfVar2 = nbfVar;
                 switch (b) {
                     case 0:
-                        w7fVar2.a(Boolean.TRUE, Boolean.valueOf(ni2Var2.b()));
+                        nbfVar2.a(Boolean.TRUE, Boolean.valueOf(oi2Var2.b()));
                         ze zeVar3 = zeVarArr2[0];
                         if (zeVar3 != null) {
                             zeVar3.dismiss();
@@ -3011,7 +3008,7 @@ public abstract class qk {
                         }
                         return;
                     default:
-                        w7fVar2.a(Boolean.FALSE, Boolean.valueOf(ni2Var2.b()));
+                        nbfVar2.a(Boolean.FALSE, Boolean.valueOf(oi2Var2.b()));
                         ze zeVar4 = zeVarArr2[0];
                         if (zeVar4 != null) {
                             zeVar4.dismiss();
@@ -3021,16 +3018,16 @@ public abstract class qk {
                 }
             }
         });
-        alertDialog$Builder.g(ki6.M0(2131752532, null), new re() {
+        alertDialog$Builder.g(fj6.M0(2131752532, null), new re() {
             @Override
             public final void u(ze zeVar2, int i3) {
                 byte b = r4;
                 ze[] zeVarArr2 = zeVarArr;
-                ni2 ni2Var2 = ni2Var;
-                w7f w7fVar2 = w7fVar;
+                oi2 oi2Var2 = oi2Var;
+                nbf nbfVar2 = nbfVar;
                 switch (b) {
                     case 0:
-                        w7fVar2.a(Boolean.TRUE, Boolean.valueOf(ni2Var2.b()));
+                        nbfVar2.a(Boolean.TRUE, Boolean.valueOf(oi2Var2.b()));
                         ze zeVar3 = zeVarArr2[0];
                         if (zeVar3 != null) {
                             zeVar3.dismiss();
@@ -3038,7 +3035,7 @@ public abstract class qk {
                         }
                         return;
                     default:
-                        w7fVar2.a(Boolean.FALSE, Boolean.valueOf(ni2Var2.b()));
+                        nbfVar2.a(Boolean.FALSE, Boolean.valueOf(oi2Var2.b()));
                         ze zeVar4 = zeVarArr2[0];
                         if (zeVar4 != null) {
                             zeVar4.dismiss();
@@ -3051,7 +3048,7 @@ public abstract class qk {
         zeVarArr[0] = alertDialog$Builder.o();
     }
 
-    public static void m(e eVar, qzc qzcVar, Runnable runnable, Runnable runnable2) {
+    public static void m(e eVar, k2d k2dVar, Runnable runnable, Runnable runnable2) {
         int i;
         int i2;
         int i3;
@@ -3066,11 +3063,11 @@ public abstract class qk {
         Context context = eVar.getContext();
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(context);
         ik ikVar = new ik(context, null, (byte) 0);
-        yv7.i(ikVar);
-        cke.X(ikVar, aje.d5, null);
-        cke.G(ikVar, aje.Rc, null);
+        ex7.i(ikVar);
+        ane.X(ikVar, yle.d5, null);
+        ane.G(ikVar, yle.Rc, null);
         ikVar.setTextSize(1, 16.0f);
-        if (ki6.a0) {
+        if (fj6.a0) {
             i = 5;
         } else {
             i = 3;
@@ -3080,60 +3077,60 @@ public abstract class qk {
         ze zeVar = alertDialog$Builder.a;
         zeVar.K = (byte) 6;
         alertDialog$Builder.n(frameLayout);
-        sd0 sd0Var = new sd0((wie) null);
+        sd0 sd0Var = new sd0((ule) null);
         sd0Var.s(nm.M(18.0f));
         cg0 cg0Var = new cg0(context);
         cg0Var.setRoundRadius(nm.M(20.0f));
-        if (ki6.a0) {
+        if (fj6.a0) {
             i2 = 5;
         } else {
             i2 = 3;
         }
-        frameLayout.addView(cg0Var, nqh.d(40, 40.0f, i2 | 48, 22.0f, 5.0f, 22.0f, 0.0f));
-        hua huaVar = new hua(context);
-        cke.W(huaVar, aje.y8, null);
-        huaVar.setTextSize(20);
-        huaVar.setTypeface(nm.o());
-        if (ki6.a0) {
+        frameLayout.addView(cg0Var, euh.d(40, 40.0f, i2 | 48, 22.0f, 5.0f, 22.0f, 0.0f));
+        bwa bwaVar = new bwa(context);
+        ane.W(bwaVar, yle.y8, null);
+        bwaVar.setTextSize(20);
+        bwaVar.setTypeface(nm.o());
+        if (fj6.a0) {
             i3 = 5;
         } else {
             i3 = 3;
         }
-        huaVar.setGravity(i3 | 16);
-        huaVar.setEllipsizeByGradient(true);
-        huaVar.l(qzcVar.first_name, false);
-        if (qzcVar.scam) {
-            huaVar.i(aje.d1);
-        } else if (qzcVar.fake) {
-            huaVar.i(aje.e1);
-        } else if (qzcVar.verified) {
+        bwaVar.setGravity(i3 | 16);
+        bwaVar.setEllipsizeByGradient(true);
+        bwaVar.l(k2dVar.first_name, false);
+        if (k2dVar.scam) {
+            bwaVar.i(yle.d1);
+        } else if (k2dVar.fake) {
+            bwaVar.i(yle.e1);
+        } else if (k2dVar.verified) {
             Drawable e = h50.e(context, 2131232831);
-            int i11 = aje.t9;
+            int i11 = yle.t9;
             PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-            cke.x(huaVar, e, i11, null, mode);
+            ane.x(bwaVar, e, i11, null, mode);
             Drawable e2 = h50.e(context, 2131232832);
-            cke.x(huaVar, e2, aje.u9, null, mode);
-            huaVar.i(new vo2(e, e2));
+            ane.x(bwaVar, e2, yle.u9, null, mode);
+            bwaVar.i(new wo2(e, e2));
         }
         TextView textView = new TextView(context);
-        cke.X(textView, aje.g5, null);
-        vs8.x(textView, 1, 14.0f, 1, 1);
+        ane.X(textView, yle.g5, null);
+        nu8.x(textView, 1, 14.0f, 1, 1);
         textView.setSingleLine(true);
-        if (ki6.a0) {
+        if (fj6.a0) {
             i4 = 5;
         } else {
             i4 = 3;
         }
         textView.setGravity(i4 | 16);
         textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setOnClickListener(new bg(qzcVar, eVar, alertDialog$Builder, (byte) 0));
-        SpannableString valueOf = SpannableString.valueOf(ki6.M0(2131747969, null).concat("  "));
-        so2 so2Var = new so2(2131230879, 0);
-        so2Var.n = 1;
-        so2Var.c(nm.M(10.0f));
-        valueOf.setSpan(so2Var, valueOf.length() - 1, valueOf.length(), 33);
+        textView.setOnClickListener(new bg(k2dVar, eVar, alertDialog$Builder, (byte) 0));
+        SpannableString valueOf = SpannableString.valueOf(fj6.M0(2131747936, null).concat("  "));
+        to2 to2Var = new to2(2131230879, 0);
+        to2Var.n = 1;
+        to2Var.c(nm.M(10.0f));
+        valueOf.setSpan(to2Var, valueOf.length() - 1, valueOf.length(), 33);
         textView.setText(valueOf);
-        boolean z = ki6.a0;
+        boolean z = fj6.a0;
         if (z) {
             i5 = 5;
         } else {
@@ -3152,8 +3149,8 @@ public abstract class qk {
         } else {
             i7 = 21;
         }
-        frameLayout.addView(huaVar, nqh.d(-1, -2.0f, i12, f, 0.0f, i7, 0.0f));
-        boolean z2 = ki6.a0;
+        frameLayout.addView(bwaVar, euh.d(-1, -2.0f, i12, f, 0.0f, i7, 0.0f));
+        boolean z2 = fj6.a0;
         if (z2) {
             i8 = 5;
         } else {
@@ -3169,32 +3166,32 @@ public abstract class qk {
         if (!z2) {
             i13 = 21;
         }
-        frameLayout.addView(textView, nqh.d(-1, -2.0f, i14, f2, 24.0f, i13, 0.0f));
-        if (ki6.a0) {
+        frameLayout.addView(textView, euh.d(-1, -2.0f, i14, f2, 24.0f, i13, 0.0f));
+        if (fj6.a0) {
             i10 = 5;
         } else {
             i10 = 3;
         }
-        frameLayout.addView(ikVar, nqh.d(-2, -2.0f, i10 | 48, 24.0f, 57.0f, 24.0f, 1.0f));
-        if (n6f.B(qzcVar)) {
+        frameLayout.addView(ikVar, euh.d(-2, -2.0f, i10 | 48, 24.0f, 57.0f, 24.0f, 1.0f));
+        if (faf.B(k2dVar)) {
             sd0Var.p = 0.8f;
             sd0Var.f(12);
             r5 = 0;
-            cg0Var.m(null, null, sd0Var, qzcVar);
+            cg0Var.m(null, null, sd0Var, k2dVar);
         } else {
             r5 = 0;
             sd0Var.p = 1.0f;
             eVar.getCurrentAccount();
-            sd0Var.p(qzcVar);
-            cg0Var.g(qzcVar, sd0Var);
+            sd0Var.p(k2dVar);
+            cg0Var.g(k2dVar, sd0Var);
         }
-        alertDialog$Builder.j(ki6.M0(2131744368, r5), new cg(runnable, (byte) 0));
-        alertDialog$Builder.g(ki6.M0(2131752532, r5), r5);
+        alertDialog$Builder.j(fj6.M0(2131744335, r5), new cg(runnable, (byte) 0));
+        alertDialog$Builder.g(fj6.M0(2131752532, r5), r5);
         eVar.showDialog(zeVar, false, new dg(runnable2, (byte) 0));
-        ikVar.setText(nm.S2(ki6.M0(2131752839, r5), -1, 0, new eg(zeVar, context, (byte) 0), r5));
+        ikVar.setText(nm.S2(fj6.M0(2131752839, r5), -1, 0, new eg(zeVar, context, (byte) 0), r5));
     }
 
-    public static void m0(Context context, String str, boolean z, boolean z2, boolean z3, boolean z4, long j, d21 d21Var, j2d j2dVar, wie wieVar) {
+    public static void m0(Context context, String str, boolean z, boolean z2, boolean z3, boolean z4, long j, e21 e21Var, d5d d5dVar, ule uleVar) {
         String scheme;
         boolean z5;
         boolean z6;
@@ -3206,38 +3203,38 @@ public abstract class qk {
         } else {
             scheme = Uri.parse(str).getScheme();
         }
-        if (!e21.h(str) && z3 && !"mailto".equalsIgnoreCase(scheme)) {
-            String d = e21.d(str, z);
-            kg2 kg2Var = new kg2(context, str, j, z2, d21Var);
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, wieVar, context);
-            String M0 = ki6.M0(2131747344, null);
+        if (!f21.h(str) && z3 && !"mailto".equalsIgnoreCase(scheme)) {
+            String d = f21.d(str, z);
+            lg2 lg2Var = new lg2(context, str, j, z2, e21Var);
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, uleVar, context);
+            String M0 = fj6.M0(2131747311, null);
             ze zeVar = alertDialog$Builder.a;
             zeVar.V = M0;
             TextView textView = new TextView(context);
             textView.setText(d);
             textView.setTextSize(1, 14.0f);
-            int i = aje.d5;
-            cke.X(textView, i, wieVar);
+            int i = yle.d5;
+            ane.X(textView, i, uleVar);
             textView.setGravity(17);
             textView.setMaxLines(5);
             textView.setEllipsize(TextUtils.TruncateAt.END);
             textView.setPadding(nm.M(14.0f), nm.M(12.0f), nm.M(14.0f), nm.M(12.0f));
-            ShapeDrawable Z = aje.Z(nm.M(22.0f), aje.q1(0.06f, aje.u0(i, wieVar)));
-            yje K = cke.K(0.06f, i);
+            ShapeDrawable Z = yle.Z(nm.M(22.0f), yle.q1(0.06f, yle.u0(i, uleVar)));
+            wme K = ane.K(0.06f, i);
             textView.setBackground(Z);
-            cke.j(textView, Z, K, null, wieVar);
-            LinearLayout j2 = g59.j(context, 1);
-            j2.addView(textView, nqh.k(22.0f, 4.0f, 22.0f, 9.0f, -1, -2));
-            int i2 = qvf.f;
-            if (j2dVar != null && (j2dVar.site_name != null || j2dVar.title != null || j2dVar.description != null || j2dVar.photo != null || j2dVar.document != null)) {
-                qvf qvfVar = new qvf(context, wieVar);
-                qvfVar.setWebPage(j2dVar);
-                j2.addView(qvfVar, nqh.k(22.0f, 3.0f, 22.0f, 7.0f, -1, -2));
+            ane.j(textView, Z, K, null, uleVar);
+            LinearLayout j2 = y69.j(context, 1);
+            j2.addView(textView, euh.k(22.0f, 4.0f, 22.0f, 9.0f, -1, -2));
+            int i2 = mzf.f;
+            if (d5dVar != null && (d5dVar.site_name != null || d5dVar.title != null || d5dVar.description != null || d5dVar.photo != null || d5dVar.document != null)) {
+                mzf mzfVar = new mzf(context, uleVar);
+                mzfVar.setWebPage(d5dVar);
+                j2.addView(mzfVar, euh.k(22.0f, 3.0f, 22.0f, 7.0f, -1, -2));
             }
             alertDialog$Builder.n(j2);
             zeVar.a = Math.min(nm.M(320.0f), (nm.q.x * 85) / 100);
-            alertDialog$Builder.j(ki6.M0(2131747382, null), new l0(kg2Var, (byte) 18));
-            alertDialog$Builder.g(ki6.M0(2131752532, null), null);
+            alertDialog$Builder.j(fj6.M0(2131747349, null), new l0(lg2Var, (byte) 18));
+            alertDialog$Builder.g(fj6.M0(2131752532, null), null);
             alertDialog$Builder.o();
             return;
         }
@@ -3252,98 +3249,98 @@ public abstract class qk {
         } else {
             z6 = false;
         }
-        e21.t(context, parse, z5, z2, z6, d21Var, null, false, true, false, false);
+        f21.t(context, parse, z5, z2, z6, e21Var, null, false, true, false, false);
     }
 
-    public static void n(org.telegram.ui.ActionBar.e r30, java.util.concurrent.atomic.AtomicBoolean r31, defpackage.qzc r32, java.lang.Runnable r33) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qk.n(org.telegram.ui.ActionBar.e, java.util.concurrent.atomic.AtomicBoolean, qzc, java.lang.Runnable):void");
+    public static void n(org.telegram.ui.ActionBar.e r30, java.util.concurrent.atomic.AtomicBoolean r31, defpackage.k2d r32, java.lang.Runnable r33) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qk.n(org.telegram.ui.ActionBar.e, java.util.concurrent.atomic.AtomicBoolean, k2d, java.lang.Runnable):void");
     }
 
     public static void n0(e eVar, String str, boolean z, boolean z2) {
         o0(eVar, str, z, true, z2, false, null, null, null);
     }
 
-    public static i75 o(Activity activity, ql7 ql7Var, wie wieVar) {
+    public static j75 o(Activity activity, vm7 vm7Var, ule uleVar) {
         if (activity == null) {
             return null;
         }
-        i75 i75Var = new i75(activity, wieVar);
-        ((dz0) i75Var.b).x0 = false;
-        wy7 wy7Var = new wy7(activity, wieVar);
-        wy7Var.setTextOffset(nm.M(10.0f));
-        wy7Var.setItemCount(5);
-        wy7 wy7Var2 = new wy7(activity, wieVar);
-        wy7Var2.setItemCount(5);
-        wy7Var2.setTextOffset(-nm.M(10.0f));
-        wy7 wy7Var3 = new wy7(activity, wieVar);
-        wy7Var3.setItemCount(5);
-        wy7Var3.setTextOffset(-nm.M(24.0f));
-        tj tjVar = new tj(activity, wy7Var, wy7Var2, wy7Var3, (byte) 1);
+        j75 j75Var = new j75(activity, uleVar);
+        ((dz0) j75Var.b).x0 = false;
+        c08 c08Var = new c08(activity, uleVar);
+        c08Var.setTextOffset(nm.M(10.0f));
+        c08Var.setItemCount(5);
+        c08 c08Var2 = new c08(activity, uleVar);
+        c08Var2.setItemCount(5);
+        c08Var2.setTextOffset(-nm.M(10.0f));
+        c08 c08Var3 = new c08(activity, uleVar);
+        c08Var3.setItemCount(5);
+        c08Var3.setTextOffset(-nm.M(24.0f));
+        tj tjVar = new tj(activity, c08Var, c08Var2, c08Var3, (byte) 1);
         tjVar.setOrientation(1);
         FrameLayout frameLayout = new FrameLayout(activity);
-        tjVar.addView(frameLayout, nqh.t(-1, -2, 51, 22, 0, 0, 4));
+        tjVar.addView(frameLayout, euh.t(-1, -2, 51, 22, 0, 0, 4));
         TextView textView = new TextView(activity);
-        textView.setText(ki6.M0(2131752055, null));
-        rh4.w(textView, aje.d5, wieVar, 1, 20.0f);
-        frameLayout.addView(textView, nqh.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
+        textView.setText(fj6.M0(2131752055, null));
+        sh4.w(textView, yle.d5, uleVar, 1, 20.0f);
+        frameLayout.addView(textView, euh.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
         textView.setOnTouchListener(new q8((byte) 10));
         LinearLayout linearLayout = new LinearLayout(activity);
         linearLayout.setOrientation(0);
         linearLayout.setWeightSum(1.0f);
-        tjVar.addView(linearLayout, nqh.q(-1, -2, 1.0f, 0, 0, 12, 0, 12));
+        tjVar.addView(linearLayout, euh.q(-1, -2, 1.0f, 0, 0, 12, 0, 12));
         System.currentTimeMillis();
         yb ybVar = new yb(activity, (byte) 11);
-        linearLayout.addView(wy7Var, nqh.l(0.25f, 0, 270));
-        wy7Var.setMinValue(1);
-        wy7Var.setMaxValue(31);
-        wy7Var.setWrapSelectorWheel(false);
-        wy7Var.setFormatter(new sh((byte) 12));
-        ih ihVar = new ih(wy7Var, wy7Var2, wy7Var3, (byte) 2);
-        wy7Var.setOnValueChangedListener(ihVar);
-        wy7Var2.setMinValue(0);
-        wy7Var2.setMaxValue(11);
-        wy7Var2.setWrapSelectorWheel(false);
-        linearLayout.addView(wy7Var2, nqh.l(0.5f, 0, 270));
-        wy7Var2.setFormatter(new sh((byte) 13));
-        wy7Var2.setOnValueChangedListener(ihVar);
+        linearLayout.addView(c08Var, euh.l(0.25f, 0, 270));
+        c08Var.setMinValue(1);
+        c08Var.setMaxValue(31);
+        c08Var.setWrapSelectorWheel(false);
+        c08Var.setFormatter(new sh((byte) 12));
+        ih ihVar = new ih(c08Var, c08Var2, c08Var3, (byte) 2);
+        c08Var.setOnValueChangedListener(ihVar);
+        c08Var2.setMinValue(0);
+        c08Var2.setMaxValue(11);
+        c08Var2.setWrapSelectorWheel(false);
+        linearLayout.addView(c08Var2, euh.l(0.5f, 0, 270));
+        c08Var2.setFormatter(new sh((byte) 13));
+        c08Var2.setOnValueChangedListener(ihVar);
         Calendar calendar = Calendar.getInstance();
         calendar.setTimeInMillis(1375315200000L);
         int i = calendar.get(1);
         calendar.setTimeInMillis(System.currentTimeMillis());
         int i2 = calendar.get(1);
-        wy7Var3.setMinValue(i);
-        wy7Var3.setMaxValue(i2);
-        wy7Var3.setWrapSelectorWheel(false);
-        wy7Var3.setFormatter(new sh((byte) 14));
-        linearLayout.addView(wy7Var3, nqh.l(0.25f, 0, 270));
-        wy7Var3.setOnValueChangedListener(ihVar);
-        wy7Var.setValue(31);
-        wy7Var2.setValue(12);
-        wy7Var3.setValue(i2);
-        b(wy7Var, wy7Var2, wy7Var3);
+        c08Var3.setMinValue(i);
+        c08Var3.setMaxValue(i2);
+        c08Var3.setWrapSelectorWheel(false);
+        c08Var3.setFormatter(new sh((byte) 14));
+        linearLayout.addView(c08Var3, euh.l(0.25f, 0, 270));
+        c08Var3.setOnValueChangedListener(ihVar);
+        c08Var.setValue(31);
+        c08Var2.setValue(12);
+        c08Var3.setValue(i2);
+        b(c08Var, c08Var2, c08Var3);
         ybVar.setPadding(nm.M(34.0f), 0, nm.M(34.0f), 0);
         ybVar.setGravity(17);
-        cke.X(ybVar, aje.Bi, wieVar);
+        ane.X(ybVar, yle.Bi, uleVar);
         ybVar.setTextSize(1, 14.0f);
         ybVar.setTypeface(nm.o());
-        ybVar.setText(ki6.M0(2131748707, null));
+        ybVar.setText(fj6.M0(2131748707, null));
         int M = nm.M(8.0f);
-        int i3 = aje.xi;
-        int u0 = aje.u0(i3, wieVar);
-        int i4 = aje.zi;
-        int u02 = aje.u0(i4, wieVar);
-        wu9 h0 = aje.h0(M, M, M, M, u0, u02, u02);
-        yje M2 = cke.M(i3);
-        yje M3 = cke.M(i4);
+        int i3 = yle.xi;
+        int u0 = yle.u0(i3, uleVar);
+        int i4 = yle.zi;
+        int u02 = yle.u0(i4, uleVar);
+        qw9 h0 = yle.h0(M, M, M, M, u0, u02, u02);
+        wme M2 = ane.M(i3);
+        wme M3 = ane.M(i4);
         ybVar.setBackground(h0);
-        cke.j(ybVar, h0, M2, M3, wieVar);
-        tjVar.addView(ybVar, nqh.t(-1, 48, 83, 16, 15, 16, 16));
-        ybVar.setOnClickListener(new oh(wy7Var, wy7Var2, wy7Var3, calendar, ql7Var, i75Var, (byte) 2));
-        ((dz0) i75Var.b).Q = tjVar;
-        return i75Var;
+        ane.j(ybVar, h0, M2, M3, uleVar);
+        tjVar.addView(ybVar, euh.t(-1, 48, 83, 16, 15, 16, 16));
+        ybVar.setOnClickListener(new oh(c08Var, c08Var2, c08Var3, calendar, vm7Var, j75Var, (byte) 2));
+        ((dz0) j75Var.b).Q = tjVar;
+        return j75Var;
     }
 
-    public static void o0(e eVar, String str, boolean z, boolean z2, boolean z3, boolean z4, d21 d21Var, j2d j2dVar, wie wieVar) {
+    public static void o0(e eVar, String str, boolean z, boolean z2, boolean z3, boolean z4, e21 e21Var, d5d d5dVar, ule uleVar) {
         long j;
         if (eVar != null && eVar.getParentActivity() != null) {
             if (eVar instanceof yv1) {
@@ -3351,11 +3348,11 @@ public abstract class qk {
             } else {
                 j = 0;
             }
-            m0(eVar.getParentActivity(), str, z, z2, z3, z4, j, d21Var, j2dVar, wieVar);
+            m0(eVar.getParentActivity(), str, z, z2, z3, z4, j, e21Var, d5dVar, uleVar);
         }
     }
 
-    public static void p(e eVar, qzc qzcVar, boolean z) {
+    public static void p(e eVar, k2d k2dVar, boolean z) {
         String M0;
         String a0;
         int i;
@@ -3363,49 +3360,49 @@ public abstract class qk {
         int i3;
         int i4;
         int i5;
-        if (eVar.getParentActivity() != null && qzcVar != null && !n6f.z(qzcVar) && b6f.h(eVar.getCurrentAccount()).e() != qzcVar.id) {
+        if (eVar.getParentActivity() != null && k2dVar != null && !faf.z(k2dVar) && t9f.h(eVar.getCurrentAccount()).e() != k2dVar.id) {
             eVar.getCurrentAccount();
             Activity parentActivity = eVar.getParentActivity();
             FrameLayout frameLayout = new FrameLayout(parentActivity);
             if (z) {
-                M0 = ki6.M0(2131743058, null);
-                a0 = ki6.a0("VideoCallAlert", null, 2131743059, n6f.r(qzcVar));
+                M0 = fj6.M0(2131743024, null);
+                a0 = fj6.a0("VideoCallAlert", null, 2131743025, faf.r(k2dVar));
             } else {
-                M0 = ki6.M0(2131752574, null);
-                a0 = ki6.a0("CallAlert", null, 2131752575, n6f.r(qzcVar));
+                M0 = fj6.M0(2131752574, null);
+                a0 = fj6.a0("CallAlert", null, 2131752575, faf.r(k2dVar));
             }
             int i6 = 3;
             yb ybVar = new yb(parentActivity, (byte) 3);
-            yv7.i(ybVar);
-            cke.X(ybVar, aje.d5, null);
+            ex7.i(ybVar);
+            ane.X(ybVar, yle.d5, null);
             ybVar.setTextSize(1, 16.0f);
-            if (ki6.a0) {
+            if (fj6.a0) {
                 i = 5;
             } else {
                 i = 3;
             }
             ybVar.setGravity(i | 48);
             ybVar.setText(nm.X2(a0));
-            sd0 sd0Var = new sd0((wie) null);
+            sd0 sd0Var = new sd0((ule) null);
             sd0Var.s(nm.M(12.0f));
             sd0Var.p = 1.0f;
             eVar.getCurrentAccount();
-            sd0Var.p(qzcVar);
+            sd0Var.p(k2dVar);
             cg0 cg0Var = new cg0(parentActivity);
             cg0Var.setRoundRadius(nm.M(20.0f));
-            cg0Var.g(qzcVar, sd0Var);
-            if (ki6.a0) {
+            cg0Var.g(k2dVar, sd0Var);
+            if (fj6.a0) {
                 i2 = 5;
             } else {
                 i2 = 3;
             }
-            frameLayout.addView(cg0Var, nqh.d(40, 40.0f, i2 | 48, 22.0f, 5.0f, 22.0f, 0.0f));
+            frameLayout.addView(cg0Var, euh.d(40, 40.0f, i2 | 48, 22.0f, 5.0f, 22.0f, 0.0f));
             TextView textView = new TextView(parentActivity);
-            rh4.w(textView, aje.y8, null, 1, 20.0f);
+            sh4.w(textView, yle.y8, null, 1, 20.0f);
             textView.setLines(1);
             textView.setMaxLines(1);
             textView.setSingleLine(true);
-            if (ki6.a0) {
+            if (fj6.a0) {
                 i3 = 5;
             } else {
                 i3 = 3;
@@ -3413,7 +3410,7 @@ public abstract class qk {
             textView.setGravity(i3 | 16);
             textView.setEllipsize(TextUtils.TruncateAt.END);
             textView.setText(M0);
-            boolean z2 = ki6.a0;
+            boolean z2 = fj6.a0;
             if (z2) {
                 i4 = 5;
             } else {
@@ -3430,62 +3427,62 @@ public abstract class qk {
             if (!z2) {
                 i8 = 21;
             }
-            frameLayout.addView(textView, nqh.d(-1, -2.0f, i7, f, 11.0f, i8, 0.0f));
-            if (ki6.a0) {
+            frameLayout.addView(textView, euh.d(-1, -2.0f, i7, f, 11.0f, i8, 0.0f));
+            if (fj6.a0) {
                 i6 = 5;
             }
-            frameLayout.addView(ybVar, nqh.d(-2, -2.0f, i6 | 48, 24.0f, 57.0f, 24.0f, 9.0f));
+            frameLayout.addView(ybVar, euh.d(-2, -2.0f, i6 | 48, 24.0f, 57.0f, 24.0f, 9.0f));
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(parentActivity);
             alertDialog$Builder.n(frameLayout);
-            alertDialog$Builder.j(ki6.M0(2131752577, null), new ii(eVar, qzcVar, z, (byte) 0));
-            alertDialog$Builder.g(ki6.M0(2131752532, null), null);
+            alertDialog$Builder.j(fj6.M0(2131752577, null), new ii(eVar, k2dVar, z, (byte) 0));
+            alertDialog$Builder.g(fj6.M0(2131752532, null), null);
             eVar.showDialog(alertDialog$Builder.a);
         }
     }
 
-    public static void p0(Activity activity, int i, Runnable runnable, boolean z, wie wieVar) {
+    public static void p0(Activity activity, int i, Runnable runnable, boolean z, ule uleVar) {
         boolean z2;
         ArrayList arrayList = new ArrayList();
         ArrayList arrayList2 = new ArrayList();
-        int i2 = gj7.w1(i).l3;
+        int i2 = mk7.w1(i).l3;
         if ((i2 & 1) != 0) {
-            h50.t(null, 2131748325, arrayList, 0, arrayList2);
+            h50.t(null, 2131748292, arrayList, 0, arrayList2);
         }
         if ((i2 & 2) != 0) {
-            h50.t(null, 2131748327, arrayList, 1, arrayList2);
+            h50.t(null, 2131748294, arrayList, 1, arrayList2);
         }
         if ((i2 & 4) != 0) {
-            h50.t(null, 2131748323, arrayList, 3, arrayList2);
+            h50.t(null, 2131748290, arrayList, 3, arrayList2);
         }
-        arrayList.add(ki6.M0(2131748326, null));
+        arrayList.add(fj6.M0(2131748293, null));
         arrayList2.add(2);
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, wieVar, activity);
-        alertDialog$Builder.a.V = ki6.M0(2131748324, null);
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, uleVar, activity);
+        alertDialog$Builder.a.V = fj6.M0(2131748291, null);
         LinearLayout linearLayout = new LinearLayout(activity);
         linearLayout.setOrientation(1);
         alertDialog$Builder.n(linearLayout);
         for (int i3 = 0; i3 < arrayList.size(); i3++) {
-            xa9 xa9Var = new xa9(activity, wieVar);
-            xa9Var.setPadding(nm.M(4.0f), 0, nm.M(4.0f), 0);
-            xa9Var.setTag(Integer.valueOf(i3));
-            a(xa9Var, aje.a7, aje.y5, null);
+            qc9 qc9Var = new qc9(activity, uleVar);
+            qc9Var.setPadding(nm.M(4.0f), 0, nm.M(4.0f), 0);
+            qc9Var.setTag(Integer.valueOf(i3));
+            a(qc9Var, yle.a7, yle.y5, null);
             CharSequence charSequence = (CharSequence) arrayList.get(i3);
-            if (fna.j0 == ((Integer) arrayList2.get(i3)).intValue()) {
+            if (apa.j0 == ((Integer) arrayList2.get(i3)).intValue()) {
                 z2 = true;
             } else {
                 z2 = false;
             }
-            xa9Var.b(charSequence, z2);
-            int i4 = aje.c6;
-            wu9 d0 = aje.d0(aje.v0(null, i4, false), 2, -1);
-            yje M = cke.M(i4);
-            xa9Var.setBackground(d0);
-            cke.j(xa9Var, d0, null, M, null);
-            linearLayout.addView(xa9Var);
-            xa9Var.setOnClickListener(new b0(arrayList2, runnable, alertDialog$Builder, (byte) 2));
+            qc9Var.b(charSequence, z2);
+            int i4 = yle.c6;
+            qw9 d0 = yle.d0(yle.v0(null, i4, false), 2, -1);
+            wme M = ane.M(i4);
+            qc9Var.setBackground(d0);
+            ane.j(qc9Var, d0, null, M, null);
+            linearLayout.addView(qc9Var);
+            qc9Var.setOnClickListener(new b0(arrayList2, runnable, alertDialog$Builder, (byte) 2));
         }
         if (!z) {
-            alertDialog$Builder.g(ki6.M0(2131752532, null), null);
+            alertDialog$Builder.g(fj6.M0(2131752532, null), null);
         }
         ze o = alertDialog$Builder.o();
         if (z) {
@@ -3493,90 +3490,90 @@ public abstract class qk {
         }
     }
 
-    public static void q(org.telegram.ui.ActionBar.e r31, int r32, defpackage.qzc r33, defpackage.tub r34, boolean r35, defpackage.ol7 r36, defpackage.wie r37) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qk.q(org.telegram.ui.ActionBar.e, int, qzc, tub, boolean, ol7, wie):void");
+    public static void q(org.telegram.ui.ActionBar.e r31, int r32, defpackage.k2d r33, defpackage.bxb r34, boolean r35, defpackage.tm7 r36, defpackage.ule r37) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qk.q(org.telegram.ui.ActionBar.e, int, k2d, bxb, boolean, tm7, ule):void");
     }
 
-    public static void q0(int i, wie wieVar, e eVar) {
+    public static void q0(int i, ule uleVar, e eVar) {
         if (i != 0 && eVar != null && eVar.getParentActivity() != null) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, wieVar, eVar.getParentActivity());
-            String M0 = ki6.M0(2131743365, null);
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, uleVar, eVar.getParentActivity());
+            String M0 = fj6.M0(2131743331, null);
             ze zeVar = alertDialog$Builder.a;
             zeVar.V = M0;
             if (i == 1) {
-                zeVar.X = ki6.M0(2131751010, null);
+                zeVar.X = fj6.M0(2131751010, null);
             } else if (i == 2) {
-                zeVar.X = ki6.M0(2131751022, null);
+                zeVar.X = fj6.M0(2131751022, null);
             } else if (i == 3) {
-                zeVar.X = ki6.M0(2131751016, null);
+                zeVar.X = fj6.M0(2131751016, null);
             } else if (i == 4) {
-                zeVar.X = ki6.M0(2131751009, null);
+                zeVar.X = fj6.M0(2131751009, null);
             } else if (i == 5) {
-                zeVar.X = ki6.M0(2131751021, null);
+                zeVar.X = fj6.M0(2131751021, null);
             } else if (i == 6) {
-                zeVar.X = ki6.M0(2131751015, null);
+                zeVar.X = fj6.M0(2131751015, null);
             } else if (i == 7) {
-                zeVar.X = ki6.M0(2131751013, null);
+                zeVar.X = fj6.M0(2131751013, null);
             } else if (i == 8) {
-                zeVar.X = ki6.M0(2131751014, null);
+                zeVar.X = fj6.M0(2131751014, null);
             } else if (i == 9) {
-                zeVar.X = ki6.M0(2131751005, null);
+                zeVar.X = fj6.M0(2131751005, null);
             } else if (i == 10) {
-                zeVar.X = ki6.M0(2131751017, null);
+                zeVar.X = fj6.M0(2131751017, null);
             } else if (i == 11) {
-                zeVar.X = ki6.M0(2131751006, null);
+                zeVar.X = fj6.M0(2131751006, null);
             } else if (i == 12) {
-                zeVar.X = ki6.M0(2131751018, null);
+                zeVar.X = fj6.M0(2131751018, null);
             } else if (i == 13) {
-                zeVar.X = ki6.M0(2131751003, null);
+                zeVar.X = fj6.M0(2131751003, null);
             } else if (i == 14) {
-                zeVar.X = ki6.M0(2131751004, null);
+                zeVar.X = fj6.M0(2131751004, null);
             } else if (i == 15) {
-                zeVar.X = ki6.M0(2131751011, null);
+                zeVar.X = fj6.M0(2131751011, null);
             } else if (i == 16) {
-                zeVar.X = ki6.M0(2131751012, null);
+                zeVar.X = fj6.M0(2131751012, null);
             } else if (i == 17) {
-                zeVar.X = ki6.M0(2131751023, null);
+                zeVar.X = fj6.M0(2131751023, null);
             } else if (i == 18) {
-                zeVar.X = ki6.M0(2131751024, null);
+                zeVar.X = fj6.M0(2131751024, null);
             } else if (i == 19) {
-                zeVar.X = ki6.M0(2131751019, null);
+                zeVar.X = fj6.M0(2131751019, null);
             } else if (i == 20) {
-                zeVar.X = ki6.M0(2131751020, null);
+                zeVar.X = fj6.M0(2131751020, null);
             } else if (i == 21) {
-                zeVar.X = ki6.M0(2131751007, null);
+                zeVar.X = fj6.M0(2131751007, null);
             } else if (i == 22) {
-                zeVar.X = ki6.M0(2131751008, null);
+                zeVar.X = fj6.M0(2131751008, null);
             }
-            alertDialog$Builder.j(ki6.M0(2131747396, null), null);
+            alertDialog$Builder.j(fj6.M0(2131747363, null), null);
             eVar.showDialog(zeVar, true, null);
         }
     }
 
-    public static void r(e eVar, boolean z, tub tubVar, qzc qzcVar, boolean z2, boolean z3, boolean z4, boolean z5, ol7 ol7Var) {
-        wie wieVar;
+    public static void r(e eVar, boolean z, bxb bxbVar, k2d k2dVar, boolean z2, boolean z3, boolean z4, boolean z5, tm7 tm7Var) {
+        ule uleVar;
         if (eVar != null) {
-            wieVar = eVar.getResourceProvider();
+            uleVar = eVar.getResourceProvider();
         } else {
-            wieVar = null;
+            uleVar = null;
         }
-        s(eVar, z, false, tubVar, qzcVar, z2, z3, z4, z5, ol7Var, wieVar);
+        s(eVar, z, false, bxbVar, k2dVar, z2, z3, z4, z5, tm7Var, uleVar);
     }
 
-    public static ze r0(e eVar, String str, String str2, wie wieVar) {
+    public static ze r0(e eVar, String str, String str2, ule uleVar) {
         if (eVar == null) {
             eVar = LaunchActivity.T();
         }
         if (str2 != null && eVar != null && eVar.getParentActivity() != null) {
-            ze zeVar = L(eVar.getParentActivity(), str, str2, null, null, wieVar).a;
+            ze zeVar = L(eVar.getParentActivity(), str, str2, null, null, uleVar).a;
             eVar.showDialog(zeVar);
             return zeVar;
         }
         return null;
     }
 
-    public static void s(final org.telegram.ui.ActionBar.e r44, final boolean r45, final boolean r46, final defpackage.tub r47, final defpackage.qzc r48, final boolean r49, final boolean r50, boolean r51, final boolean r52, final defpackage.ol7 r53, final defpackage.wie r54) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qk.s(org.telegram.ui.ActionBar.e, boolean, boolean, tub, qzc, boolean, boolean, boolean, boolean, ol7, wie):void");
+    public static void s(final org.telegram.ui.ActionBar.e r44, final boolean r45, final boolean r46, final defpackage.bxb r47, final defpackage.k2d r48, final boolean r49, final boolean r50, boolean r51, final boolean r52, final defpackage.tm7 r53, final defpackage.ule r54) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qk.s(org.telegram.ui.ActionBar.e, boolean, boolean, bxb, k2d, boolean, boolean, boolean, boolean, tm7, ule):void");
     }
 
     public static ze s0(e eVar, String str, CharSequence charSequence, String str2, boolean z, Runnable runnable) {
@@ -3584,21 +3581,21 @@ public abstract class qk {
         ze M = M(eVar.getContext(), eVar.getResourceProvider(), str, charSequence, str2, runnable);
         eVar.showDialog(M);
         if (z && (textView = (TextView) M.d(-1)) != null) {
-            cke.X(textView, aje.k7, null);
+            ane.X(textView, yle.k7, null);
         }
         return M;
     }
 
-    public static ze t(Activity activity, final long j, final long j2, final int i, final Runnable runnable, wie wieVar) {
+    public static ze t(Activity activity, final long j, final long j2, final int i, final Runnable runnable, ule uleVar) {
         int i2;
         boolean z;
-        SharedPreferences sharedPreferences = gj7.w1(b6f.w0).c4;
-        final String p = xx7.p(j, j2, false);
+        SharedPreferences sharedPreferences = mk7.w1(t9f.w0).c4;
+        final String p = dz7.p(j, j2, false);
         int i3 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
         if (i3 != 0) {
             if (sharedPreferences.contains("color_" + p)) {
-                i2 = ss6.h("color_", p, sharedPreferences, -16776961);
-            } else if (fj3.y(j)) {
+                i2 = zt6.h("color_", p, sharedPreferences, -16776961);
+            } else if (gj3.y(j)) {
                 i2 = sharedPreferences.getInt("GroupLed", -16776961);
             } else {
                 i2 = sharedPreferences.getInt("MessagesLed", -16776961);
@@ -3614,40 +3611,40 @@ public abstract class qk {
         } else {
             i2 = sharedPreferences.getInt("ReactionsLed", -16776961);
         }
-        LinearLayout m = rh4.m(activity, 1);
-        String[] strArr = {ki6.M0(2131751935, null), ki6.M0(2131751940, null), ki6.M0(2131751929, null), ki6.M0(2131751941, null), ki6.M0(2131751942, null), ki6.M0(2131751943, null), ki6.M0(2131751931, null), ki6.M0(2131751936, null), ki6.M0(2131751930, null)};
+        LinearLayout m = sh4.m(activity, 1);
+        String[] strArr = {fj6.M0(2131751935, null), fj6.M0(2131751940, null), fj6.M0(2131751929, null), fj6.M0(2131751941, null), fj6.M0(2131751942, null), fj6.M0(2131751943, null), fj6.M0(2131751931, null), fj6.M0(2131751936, null), fj6.M0(2131751930, null)};
         final int[] iArr = {i2};
         for (int i4 = 0; i4 < 9; i4++) {
-            xa9 xa9Var = new xa9(activity, wieVar);
-            xa9Var.setPadding(nm.M(4.0f), 0, nm.M(4.0f), 0);
-            xa9Var.setTag(Integer.valueOf(i4));
-            int i5 = zfe.e[i4];
-            xa9Var.a(i5, i5);
+            qc9 qc9Var = new qc9(activity, uleVar);
+            qc9Var.setPadding(nm.M(4.0f), 0, nm.M(4.0f), 0);
+            qc9Var.setTag(Integer.valueOf(i4));
+            int i5 = vie.e[i4];
+            qc9Var.a(i5, i5);
             String str = strArr[i4];
-            if (i2 == zfe.f[i4]) {
+            if (i2 == vie.f[i4]) {
                 z = true;
             } else {
                 z = false;
             }
-            xa9Var.b(str, z);
-            m.addView(xa9Var);
-            xa9Var.setOnClickListener(new eh(m, iArr));
+            qc9Var.b(str, z);
+            m.addView(qc9Var);
+            qc9Var.setOnClickListener(new eh(m, iArr));
         }
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, wieVar, activity);
-        String M0 = ki6.M0(2131748628, null);
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, uleVar, activity);
+        String M0 = fj6.M0(2131748625, null);
         ze zeVar = alertDialog$Builder.a;
         zeVar.V = M0;
         alertDialog$Builder.n(m);
-        alertDialog$Builder.j(ki6.M0(2131745106, null), new re() {
+        alertDialog$Builder.j(fj6.M0(2131745073, null), new re() {
             @Override
             public final void u(ze zeVar2, int i6) {
-                SharedPreferences.Editor edit = gj7.w1(b6f.w0).c4.edit();
+                SharedPreferences.Editor edit = mk7.w1(t9f.w0).c4.edit();
                 long j3 = j;
                 int i7 = (j3 > 0L ? 1 : (j3 == 0L ? 0 : -1));
                 int[] iArr2 = iArr;
                 if (i7 != 0) {
                     edit.putInt(h50.i("color_", p), iArr2[0]);
-                    xx7.n(b6f.w0).f(j3, j2);
+                    dz7.n(t9f.w0).f(j3, j2);
                 } else {
                     int i8 = i;
                     if (i8 == 1) {
@@ -3661,15 +3658,15 @@ public abstract class qk {
                     } else {
                         edit.putInt("ReactionLed", iArr2[0]);
                     }
-                    xx7.n(b6f.w0).g(i8);
+                    dz7.n(t9f.w0).g(i8);
                 }
                 edit.commit();
                 runnable.run();
             }
         });
-        alertDialog$Builder.h(ki6.M0(2131748627, null), new ch(j, i, runnable, (byte) 1));
+        alertDialog$Builder.h(fj6.M0(2131748624, null), new ch(j, i, runnable, (byte) 1));
         if (i3 != 0) {
-            alertDialog$Builder.g(ki6.M0(2131751523, null), new n(p, runnable, (byte) 2));
+            alertDialog$Builder.g(fj6.M0(2131751523, null), new n(p, runnable, (byte) 2));
         }
         return zeVar;
     }
@@ -3689,12 +3686,12 @@ public abstract class qk {
 
     public static void u(e eVar, String str, String str2, String str3) {
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(eVar.getParentActivity());
-        String M0 = ki6.M0(2131751711, null);
+        String M0 = fj6.M0(2131751711, null);
         ze zeVar = alertDialog$Builder.a;
         zeVar.V = M0;
-        zeVar.X = ki6.a0("ContactNotRegistered", null, 2131751712, hx2.m(0, str, str2));
-        alertDialog$Builder.g(ki6.M0(2131752532, null), null);
-        alertDialog$Builder.j(ki6.M0(2131748816, null), new ng((byte) 0, str3, eVar));
+        zeVar.X = fj6.a0("ContactNotRegistered", null, 2131751712, jx2.m(0, str, str2));
+        alertDialog$Builder.g(fj6.M0(2131752532, null), null);
+        alertDialog$Builder.j(fj6.M0(2131748816, null), new ng((byte) 0, str3, eVar));
         eVar.showDialog(zeVar);
     }
 
@@ -3703,49 +3700,49 @@ public abstract class qk {
             return null;
         }
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(context);
-        String M0 = ki6.M0(2131689472, null);
+        String M0 = fj6.M0(2131689472, null);
         ze zeVar = alertDialog$Builder.a;
         zeVar.V = M0;
         zeVar.X = str;
-        alertDialog$Builder.j(ki6.M0(2131747396, null), null);
+        alertDialog$Builder.j(fj6.M0(2131747363, null), null);
         if (z) {
-            alertDialog$Builder.g(ki6.M0(2131743270, null), new mi(context, (byte) 0));
+            alertDialog$Builder.g(fj6.M0(2131743236, null), new mi(context, (byte) 0));
         }
         return alertDialog$Builder.o();
     }
 
-    public static AlertDialog$Builder v(Activity activity, final ql7 ql7Var) {
+    public static AlertDialog$Builder v(Activity activity, final vm7 vm7Var) {
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
-        int i = aje.F5;
-        alertDialog$Builder.l(2131624138, 72, aje.v0(null, i, false), null);
+        int i = yle.F5;
+        alertDialog$Builder.l(2131624138, 72, yle.v0(null, i, false), null);
         alertDialog$Builder.m(i, null);
-        alertDialog$Builder.a.X = nm.X2(ki6.M0(2131751697, null));
-        alertDialog$Builder.j(ki6.M0(2131751696, null), new re() {
+        alertDialog$Builder.a.X = nm.X2(fj6.M0(2131751697, null));
+        alertDialog$Builder.j(fj6.M0(2131751696, null), new re() {
             @Override
             public final void u(ze zeVar, int i2) {
                 byte b = r2;
-                ql7 ql7Var2 = ql7Var;
+                vm7 vm7Var2 = vm7Var;
                 switch (b) {
                     case 0:
-                        ql7Var2.a(1);
+                        vm7Var2.a(1);
                         return;
                     default:
-                        ql7Var2.a(0);
+                        vm7Var2.a(0);
                         return;
                 }
             }
         });
-        alertDialog$Builder.g(ki6.M0(2131751695, null), new re() {
+        alertDialog$Builder.g(fj6.M0(2131751695, null), new re() {
             @Override
             public final void u(ze zeVar, int i2) {
                 byte b = r2;
-                ql7 ql7Var2 = ql7Var;
+                vm7 vm7Var2 = vm7Var;
                 switch (b) {
                     case 0:
-                        ql7Var2.a(1);
+                        vm7Var2.a(1);
                         return;
                     default:
-                        ql7Var2.a(0);
+                        vm7Var2.a(0);
                         return;
                 }
             }
@@ -3753,12 +3750,12 @@ public abstract class qk {
         return alertDialog$Builder;
     }
 
-    public static void v0(wy7 wy7Var, wy7 wy7Var2, wy7 wy7Var3) {
+    public static void v0(c08 c08Var, c08 c08Var2, c08 c08Var3) {
         Calendar calendar = Calendar.getInstance();
-        calendar.set(2, wy7Var2.getValue());
-        calendar.set(1, wy7Var3.getValue());
-        wy7Var.setMinValue(1);
-        wy7Var.setMaxValue(calendar.getActualMaximum(5));
+        calendar.set(2, c08Var2.getValue());
+        calendar.set(1, c08Var3.getValue());
+        c08Var.setMinValue(1);
+        c08Var.setMaxValue(calendar.getActualMaximum(5));
     }
 
     public static AlertDialog$Builder w(Context context, int i, int i2, int i3, int i4, int i5, int i6, String str, final boolean z, tg tgVar) {
@@ -3768,69 +3765,69 @@ public abstract class qk {
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(0);
         linearLayout.setWeightSum(1.0f);
-        final wy7 wy7Var = new wy7(context, null);
-        final wy7 wy7Var2 = new wy7(context, null);
-        final wy7 wy7Var3 = new wy7(context, null);
-        linearLayout.addView(wy7Var2, nqh.l(0.3f, 0, -2));
-        wy7Var2.setOnScrollListener(new ty7() {
+        final c08 c08Var = new c08(context, null);
+        final c08 c08Var2 = new c08(context, null);
+        final c08 c08Var3 = new c08(context, null);
+        linearLayout.addView(c08Var2, euh.l(0.3f, 0, -2));
+        c08Var2.setOnScrollListener(new zz7() {
             @Override
             public final void c(int i7) {
                 byte b = r5;
-                wy7 wy7Var4 = wy7Var3;
-                wy7 wy7Var5 = wy7Var;
-                wy7 wy7Var6 = wy7Var2;
+                c08 c08Var4 = c08Var3;
+                c08 c08Var5 = c08Var;
+                c08 c08Var6 = c08Var2;
                 boolean z2 = z;
                 switch (b) {
                     case 0:
                         if (z2 && i7 == 0) {
-                            qk.d(wy7Var6, wy7Var5, wy7Var4);
+                            qk.d(c08Var6, c08Var5, c08Var4);
                             return;
                         }
                         return;
                     case 1:
                         if (z2 && i7 == 0) {
-                            qk.d(wy7Var6, wy7Var5, wy7Var4);
+                            qk.d(c08Var6, c08Var5, c08Var4);
                             return;
                         }
                         return;
                     default:
                         if (z2 && i7 == 0) {
-                            qk.d(wy7Var6, wy7Var5, wy7Var4);
+                            qk.d(c08Var6, c08Var5, c08Var4);
                             return;
                         }
                         return;
                 }
             }
         });
-        wy7Var.setMinValue(0);
-        wy7Var.setMaxValue(11);
-        linearLayout.addView(wy7Var, nqh.l(0.3f, 0, -2));
-        wy7Var.setFormatter(new ob3((byte) 23));
-        wy7Var.setOnValueChangedListener(new ih(wy7Var2, wy7Var, wy7Var3, (byte) 0));
-        wy7Var.setOnScrollListener(new ty7() {
+        c08Var.setMinValue(0);
+        c08Var.setMaxValue(11);
+        linearLayout.addView(c08Var, euh.l(0.3f, 0, -2));
+        c08Var.setFormatter(new pb3((byte) 23));
+        c08Var.setOnValueChangedListener(new ih(c08Var2, c08Var, c08Var3, (byte) 0));
+        c08Var.setOnScrollListener(new zz7() {
             @Override
             public final void c(int i7) {
                 byte b = r5;
-                wy7 wy7Var4 = wy7Var3;
-                wy7 wy7Var5 = wy7Var;
-                wy7 wy7Var6 = wy7Var2;
+                c08 c08Var4 = c08Var3;
+                c08 c08Var5 = c08Var;
+                c08 c08Var6 = c08Var2;
                 boolean z2 = z;
                 switch (b) {
                     case 0:
                         if (z2 && i7 == 0) {
-                            qk.d(wy7Var6, wy7Var5, wy7Var4);
+                            qk.d(c08Var6, c08Var5, c08Var4);
                             return;
                         }
                         return;
                     case 1:
                         if (z2 && i7 == 0) {
-                            qk.d(wy7Var6, wy7Var5, wy7Var4);
+                            qk.d(c08Var6, c08Var5, c08Var4);
                             return;
                         }
                         return;
                     default:
                         if (z2 && i7 == 0) {
-                            qk.d(wy7Var6, wy7Var5, wy7Var4);
+                            qk.d(c08Var6, c08Var5, c08Var4);
                             return;
                         }
                         return;
@@ -3840,55 +3837,55 @@ public abstract class qk {
         Calendar calendar = Calendar.getInstance();
         calendar.setTimeInMillis(System.currentTimeMillis());
         int i7 = calendar.get(1);
-        wy7Var3.setMinValue(i + i7);
-        wy7Var3.setMaxValue(i2 + i7);
-        wy7Var3.setValue(i7 + i3);
-        linearLayout.addView(wy7Var3, nqh.l(0.4f, 0, -2));
-        wy7Var3.setOnValueChangedListener(new ih(wy7Var2, wy7Var, wy7Var3, (byte) 1));
-        wy7Var3.setOnScrollListener(new ty7() {
+        c08Var3.setMinValue(i + i7);
+        c08Var3.setMaxValue(i2 + i7);
+        c08Var3.setValue(i7 + i3);
+        linearLayout.addView(c08Var3, euh.l(0.4f, 0, -2));
+        c08Var3.setOnValueChangedListener(new ih(c08Var2, c08Var, c08Var3, (byte) 1));
+        c08Var3.setOnScrollListener(new zz7() {
             @Override
             public final void c(int i72) {
                 byte b = r5;
-                wy7 wy7Var4 = wy7Var3;
-                wy7 wy7Var5 = wy7Var;
-                wy7 wy7Var6 = wy7Var2;
+                c08 c08Var4 = c08Var3;
+                c08 c08Var5 = c08Var;
+                c08 c08Var6 = c08Var2;
                 boolean z2 = z;
                 switch (b) {
                     case 0:
                         if (z2 && i72 == 0) {
-                            qk.d(wy7Var6, wy7Var5, wy7Var4);
+                            qk.d(c08Var6, c08Var5, c08Var4);
                             return;
                         }
                         return;
                     case 1:
                         if (z2 && i72 == 0) {
-                            qk.d(wy7Var6, wy7Var5, wy7Var4);
+                            qk.d(c08Var6, c08Var5, c08Var4);
                             return;
                         }
                         return;
                     default:
                         if (z2 && i72 == 0) {
-                            qk.d(wy7Var6, wy7Var5, wy7Var4);
+                            qk.d(c08Var6, c08Var5, c08Var4);
                             return;
                         }
                         return;
                 }
             }
         });
-        v0(wy7Var2, wy7Var, wy7Var3);
+        v0(c08Var2, c08Var, c08Var3);
         if (z) {
-            d(wy7Var2, wy7Var, wy7Var3);
+            d(c08Var2, c08Var, c08Var3);
         }
         if (i4 != -1) {
-            wy7Var2.setValue(i4);
-            wy7Var.setValue(i5);
-            wy7Var3.setValue(i6);
+            c08Var2.setValue(i4);
+            c08Var.setValue(i5);
+            c08Var3.setValue(i6);
         }
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(context);
         alertDialog$Builder.a.V = str;
         alertDialog$Builder.n(linearLayout);
-        alertDialog$Builder.j(ki6.M0(2131745106, null), new kh(z, wy7Var2, wy7Var, wy7Var3, tgVar));
-        alertDialog$Builder.g(ki6.M0(2131752532, null), null);
+        alertDialog$Builder.j(fj6.M0(2131745073, null), new kh(z, c08Var2, c08Var, c08Var3, tgVar));
+        alertDialog$Builder.g(fj6.M0(2131752532, null), null);
         return alertDialog$Builder;
     }
 
@@ -3896,66 +3893,66 @@ public abstract class qk {
         if (context == null) {
             return;
         }
-        int v0 = aje.v0(null, aje.d5, false);
-        int v02 = aje.v0(null, aje.b5, false);
-        aje.v0(null, aje.sj, false);
-        aje.v0(null, aje.wj, false);
-        aje.v0(null, aje.y8, false);
-        aje.v0(null, aje.A8, false);
-        aje.v0(null, aje.c6, false);
-        int v03 = aje.v0(null, aje.Bi, false);
-        int v04 = aje.v0(null, aje.xi, false);
-        int v05 = aje.v0(null, aje.zi, false);
-        i75 i75Var = new i75(context, (wie) null);
-        ((dz0) i75Var.b).x0 = false;
-        wy7 wy7Var = new wy7(context, null);
-        wy7Var.setTextColor(v0);
-        wy7Var.setTextOffset(nm.M(10.0f));
-        wy7Var.setItemCount(5);
-        wy7 wy7Var2 = new wy7(context, null);
-        wy7Var2.setItemCount(5);
-        wy7Var2.setTextColor(v0);
-        wy7Var2.setTextOffset(-nm.M(10.0f));
-        wy7 wy7Var3 = new wy7(context, null);
-        wy7Var3.setItemCount(5);
-        wy7Var3.setTextColor(v0);
-        wy7Var3.setTextOffset(-nm.M(34.0f));
-        wy7 wy7Var4 = wy7Var;
-        lj ljVar = new lj(context, wy7Var4, wy7Var2, wy7Var3, (byte) 2);
+        int v0 = yle.v0(null, yle.d5, false);
+        int v02 = yle.v0(null, yle.b5, false);
+        yle.v0(null, yle.sj, false);
+        yle.v0(null, yle.wj, false);
+        yle.v0(null, yle.y8, false);
+        yle.v0(null, yle.A8, false);
+        yle.v0(null, yle.c6, false);
+        int v03 = yle.v0(null, yle.Bi, false);
+        int v04 = yle.v0(null, yle.xi, false);
+        int v05 = yle.v0(null, yle.zi, false);
+        j75 j75Var = new j75(context, (ule) null);
+        ((dz0) j75Var.b).x0 = false;
+        c08 c08Var = new c08(context, null);
+        c08Var.setTextColor(v0);
+        c08Var.setTextOffset(nm.M(10.0f));
+        c08Var.setItemCount(5);
+        c08 c08Var2 = new c08(context, null);
+        c08Var2.setItemCount(5);
+        c08Var2.setTextColor(v0);
+        c08Var2.setTextOffset(-nm.M(10.0f));
+        c08 c08Var3 = new c08(context, null);
+        c08Var3.setItemCount(5);
+        c08Var3.setTextColor(v0);
+        c08Var3.setTextOffset(-nm.M(34.0f));
+        c08 c08Var4 = c08Var;
+        lj ljVar = new lj(context, c08Var4, c08Var2, c08Var3, (byte) 2);
         ljVar.setOrientation(1);
         FrameLayout frameLayout = new FrameLayout(context);
-        ljVar.addView(frameLayout, nqh.t(-1, -2, 51, 22, 0, 0, 4));
+        ljVar.addView(frameLayout, euh.t(-1, -2, 51, 22, 0, 0, 4));
         TextView textView = new TextView(context);
         textView.setText(str);
         textView.setTextColor(v0);
         textView.setTextSize(1, 20.0f);
         textView.setTypeface(nm.o());
-        frameLayout.addView(textView, nqh.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
+        frameLayout.addView(textView, euh.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
         textView.setOnTouchListener(new q8((byte) 4));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(0);
         linearLayout.setWeightSum(1.0f);
-        ljVar.addView(linearLayout, nqh.q(-1, -2, 1.0f, 0, 0, 12, 0, 12));
+        ljVar.addView(linearLayout, euh.q(-1, -2, 1.0f, 0, 0, 12, 0, 12));
         Calendar calendar = Calendar.getInstance();
         yb ybVar = new yb(context, (byte) 5);
-        linearLayout.addView(wy7Var4, nqh.l(0.5f, 0, 270));
-        wy7Var4.setMinValue(0);
-        wy7Var4.setMaxValue(365);
-        wy7Var4.setWrapSelectorWheel(false);
-        wy7Var4.setFormatter(new ob3((byte) 26));
-        ag agVar = new ag(wy7Var4, wy7Var2, wy7Var3, (byte) 1);
-        wy7Var4.setOnValueChangedListener(agVar);
-        wy7Var2.setMinValue(0);
-        wy7Var2.setMaxValue(23);
-        linearLayout.addView(wy7Var2, nqh.l(0.2f, 0, 270));
-        wy7Var2.setFormatter(new ob3((byte) 27));
-        wy7Var2.setOnValueChangedListener(agVar);
-        wy7Var3.setMinValue(0);
-        wy7Var3.setMaxValue(59);
-        wy7Var3.setValue(0);
-        wy7Var3.setFormatter(new ob3((byte) 28));
-        linearLayout.addView(wy7Var3, nqh.l(0.3f, 0, 270));
-        wy7Var3.setOnValueChangedListener(agVar);
+        linearLayout.addView(c08Var4, euh.l(0.5f, 0, 270));
+        c08Var4.setMinValue(0);
+        c08Var4.setMaxValue(365);
+        c08Var4.setWrapSelectorWheel(false);
+        c08Var4.setFormatter(new pb3((byte) 26));
+        ag agVar = new ag(c08Var4, c08Var2, c08Var3, (byte) 1);
+        c08Var4.setOnValueChangedListener(agVar);
+        c08Var2.setMinValue(0);
+        c08Var2.setMaxValue(23);
+        linearLayout.addView(c08Var2, euh.l(0.2f, 0, 270));
+        c08Var2.setFormatter(new pb3((byte) 27));
+        c08Var2.setOnValueChangedListener(agVar);
+        c08Var3.setMinValue(0);
+        c08Var3.setMaxValue(59);
+        c08Var3.setValue(0);
+        c08Var3.setFormatter(new pb3((byte) 28));
+        linearLayout.addView(c08Var3, euh.l(0.3f, 0, 270));
+        c08Var3.setOnValueChangedListener(agVar);
         if (j > 0 && j != 2147483646) {
             long j2 = j * 1000;
             calendar.setTimeInMillis(System.currentTimeMillis());
@@ -3966,44 +3963,44 @@ public abstract class qk {
             int timeInMillis = (int) ((j2 - calendar.getTimeInMillis()) / 86400000);
             calendar.setTimeInMillis(j2);
             if (timeInMillis >= 0) {
-                wy7Var3.setValue(calendar.get(12));
-                wy7Var2.setValue(calendar.get(11));
-                wy7Var4 = wy7Var4;
-                wy7Var4.setValue(timeInMillis);
+                c08Var3.setValue(calendar.get(12));
+                c08Var2.setValue(calendar.get(11));
+                c08Var4 = c08Var4;
+                c08Var4.setValue(timeInMillis);
             } else {
-                wy7Var4 = wy7Var4;
+                c08Var4 = c08Var4;
             }
         }
-        g(null, null, 0L, 0L, 0, wy7Var4, wy7Var2, wy7Var3);
+        g(null, null, 0L, 0L, 0, c08Var4, c08Var2, c08Var3);
         ybVar.setPadding(nm.M(34.0f), 0, nm.M(34.0f), 0);
         ybVar.setGravity(17);
         ybVar.setTextColor(v03);
         ybVar.setTextSize(1, 14.0f);
         ybVar.setTypeface(nm.o());
         int M = nm.M(8.0f);
-        ybVar.setBackgroundDrawable(aje.h0(M, M, M, M, v04, v05, v05));
+        ybVar.setBackgroundDrawable(yle.h0(M, M, M, M, v04, v05, v05));
         ybVar.setText(str2);
-        ljVar.addView(ybVar, nqh.t(-1, 48, 83, 16, 15, 16, 16));
-        ybVar.setOnClickListener(new oh(wy7Var4, wy7Var2, wy7Var3, calendar, okVar, i75Var, (byte) 0));
-        dz0 dz0Var = (dz0) i75Var.b;
+        ljVar.addView(ybVar, euh.t(-1, 48, 83, 16, 15, 16, 16));
+        ybVar.setOnClickListener(new oh(c08Var4, c08Var2, c08Var3, calendar, okVar, j75Var, (byte) 0));
+        dz0 dz0Var = (dz0) j75Var.b;
         dz0Var.Q = ljVar;
         dz0Var.show();
         dz0Var.p0(v02);
         dz0Var.E(v02);
     }
 
-    public static void y(final org.telegram.ui.ActionBar.e r51, final defpackage.qzc r52, final defpackage.tub r53, final org.telegram.tgnet.TLRPC.EncryptedChat r54, final defpackage.vub r55, final long r56, final defpackage.xa7 r58, final android.util.SparseArray[] r59, final defpackage.ra7 r60, final int r61, final int r62, org.telegram.tgnet.TLRPC.ChannelParticipant[] r63, final java.lang.Runnable r64, final defpackage.gn1 r65, final defpackage.wie r66) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qk.y(org.telegram.ui.ActionBar.e, qzc, tub, org.telegram.tgnet.TLRPC$EncryptedChat, vub, long, xa7, android.util.SparseArray[], ra7, int, int, org.telegram.tgnet.TLRPC$ChannelParticipant[], java.lang.Runnable, gn1, wie):void");
+    public static void y(final org.telegram.ui.ActionBar.e r51, final defpackage.k2d r52, final defpackage.bxb r53, final org.telegram.tgnet.TLRPC.EncryptedChat r54, final defpackage.dxb r55, final long r56, final defpackage.dc7 r58, final android.util.SparseArray[] r59, final defpackage.xb7 r60, final int r61, final int r62, org.telegram.tgnet.TLRPC.ChannelParticipant[] r63, final java.lang.Runnable r64, final defpackage.hn1 r65, final defpackage.ule r66) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qk.y(org.telegram.ui.ActionBar.e, k2d, bxb, org.telegram.tgnet.TLRPC$EncryptedChat, dxb, long, dc7, android.util.SparseArray[], xb7, int, int, org.telegram.tgnet.TLRPC$ChannelParticipant[], java.lang.Runnable, hn1, ule):void");
     }
 
     public static ze z(LaunchActivity launchActivity) {
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(launchActivity);
-        String M0 = ki6.M0(2131748356, null);
+        String M0 = fj6.M0(2131748323, null);
         ze zeVar = alertDialog$Builder.a;
         zeVar.V = M0;
-        zeVar.X = ki6.M0(2131748357, null);
-        alertDialog$Builder.g(ki6.M0(2131752532, null), null);
-        alertDialog$Builder.j(ki6.M0(2131748359, null), new gf(launchActivity, (byte) 1));
+        zeVar.X = fj6.M0(2131748324, null);
+        alertDialog$Builder.g(fj6.M0(2131752532, null), null);
+        alertDialog$Builder.j(fj6.M0(2131748326, null), new gf(launchActivity, (byte) 1));
         return zeVar;
     }
 }

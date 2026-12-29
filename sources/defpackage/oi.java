@@ -27,14 +27,14 @@ import org.telegram.ui.ContactsActivity;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PrivacyControlActivity;
 import org.telegram.ui.ProfileActivity;
-public final class oi implements sy7, du5, c11, ol7, ok, ze9, md3, we6, mj6, ve9, xq3, re, nv2, c8f {
+public final class oi implements yz7, fu5, d11, tm7, ok, rg9, nd3, af6, hk6, ng9, yq3, re, ov2, tbf {
     public final byte a;
     public final int b;
     public final Object c;
 
-    public oi(vr1 vr1Var, int i, boolean z) {
+    public oi(xr1 xr1Var, int i, boolean z) {
         this.a = (byte) 3;
-        this.c = vr1Var;
+        this.c = xr1Var;
         this.b = i;
     }
 
@@ -82,17 +82,17 @@ public final class oi implements sy7, du5, c11, ol7, ok, ze9, md3, we6, mj6, ve9
         int i3 = this.b;
         switch (b) {
             case 4:
-                nm.i3(new mu(i, i3, (ge2) obj, (byte) 3), 16L);
+                nm.i3(new mu(i, i3, (he2) obj, (byte) 3), 16L);
                 return;
             default:
-                nm.i3(new mu(i, i3, (ae2) obj, (byte) 4), 16L);
+                nm.i3(new mu(i, i3, (be2) obj, (byte) 4), 16L);
                 return;
         }
     }
 
     @Override
     public final int a(MediaCodecInfo mediaCodecInfo) {
-        wt wtVar = u64.a;
+        wt wtVar = v64.a;
         MediaCodecInfo.VideoCapabilities videoCapabilities = mediaCodecInfo.getCapabilitiesForType((String) this.c).getVideoCapabilities();
         videoCapabilities.getClass();
         Range<Integer> bitrateRange = videoCapabilities.getBitrateRange();
@@ -102,49 +102,49 @@ public final class oi implements sy7, du5, c11, ol7, ok, ze9, md3, we6, mj6, ve9
 
     @Override
     public final void accept(Object obj) {
-        p96 p96Var;
-        p96 p96Var2;
-        c37 c37Var = (c37) this.c;
+        t96 t96Var;
+        t96 t96Var2;
+        j47 j47Var = (j47) this.c;
         int i = this.b;
         try {
             try {
-                p96Var2 = (p96) ((se6) obj).get();
-                evh.l(p96Var2, "LibraryResult must not be null");
+                t96Var2 = (t96) ((we6) obj).get();
+                wyh.l(t96Var2, "LibraryResult must not be null");
             } catch (InterruptedException e) {
                 e = e;
-                cdg.h("MediaSessionStub", "Library operation failed", e);
-                String str = p96.d;
-                zha zhaVar = new zha("no error message provided", -1, Bundle.EMPTY);
-                p96Var = new p96(zhaVar.a, SystemClock.elapsedRealtime(), zhaVar);
-                p96Var2 = p96Var;
-                b37 b37Var = c37Var.e;
-                b37Var.getClass();
-                b37Var.d(i, p96Var2);
+                tgg.h("MediaSessionStub", "Library operation failed", e);
+                String str = t96.d;
+                tja tjaVar = new tja("no error message provided", -1, Bundle.EMPTY);
+                t96Var = new t96(tjaVar.a, SystemClock.elapsedRealtime(), tjaVar);
+                t96Var2 = t96Var;
+                i47 i47Var = j47Var.e;
+                i47Var.getClass();
+                i47Var.d(i, t96Var2);
             } catch (CancellationException e2) {
-                cdg.h("MediaSessionStub", "Library operation cancelled", e2);
-                String str2 = p96.d;
-                zha zhaVar2 = new zha("no error message provided", 1, Bundle.EMPTY);
-                p96Var = new p96(zhaVar2.a, SystemClock.elapsedRealtime(), zhaVar2);
-                p96Var2 = p96Var;
-                b37 b37Var2 = c37Var.e;
-                b37Var2.getClass();
-                b37Var2.d(i, p96Var2);
+                tgg.h("MediaSessionStub", "Library operation cancelled", e2);
+                String str2 = t96.d;
+                tja tjaVar2 = new tja("no error message provided", 1, Bundle.EMPTY);
+                t96Var = new t96(tjaVar2.a, SystemClock.elapsedRealtime(), tjaVar2);
+                t96Var2 = t96Var;
+                i47 i47Var2 = j47Var.e;
+                i47Var2.getClass();
+                i47Var2.d(i, t96Var2);
             } catch (ExecutionException e3) {
                 e = e3;
-                cdg.h("MediaSessionStub", "Library operation failed", e);
-                String str3 = p96.d;
-                zha zhaVar3 = new zha("no error message provided", -1, Bundle.EMPTY);
-                p96Var = new p96(zhaVar3.a, SystemClock.elapsedRealtime(), zhaVar3);
-                p96Var2 = p96Var;
-                b37 b37Var22 = c37Var.e;
-                b37Var22.getClass();
-                b37Var22.d(i, p96Var2);
+                tgg.h("MediaSessionStub", "Library operation failed", e);
+                String str3 = t96.d;
+                tja tjaVar3 = new tja("no error message provided", -1, Bundle.EMPTY);
+                t96Var = new t96(tjaVar3.a, SystemClock.elapsedRealtime(), tjaVar3);
+                t96Var2 = t96Var;
+                i47 i47Var22 = j47Var.e;
+                i47Var22.getClass();
+                i47Var22.d(i, t96Var2);
             }
-            b37 b37Var222 = c37Var.e;
-            b37Var222.getClass();
-            b37Var222.d(i, p96Var2);
+            i47 i47Var222 = j47Var.e;
+            i47Var222.getClass();
+            i47Var222.d(i, t96Var2);
         } catch (RemoteException e4) {
-            cdg.h("MediaSessionStub", "Failed to send result to browser " + c37Var, e4);
+            tgg.h("MediaSessionStub", "Failed to send result to browser " + j47Var, e4);
         }
     }
 
@@ -157,7 +157,7 @@ public final class oi implements sy7, du5, c11, ol7, ok, ze9, md3, we6, mj6, ve9
         calendar.set(2, 0);
         calendar.add(2, i - 120);
         if (calendar.get(1) == i2) {
-            ki6 D0 = ki6.D0();
+            fj6 D0 = fj6.D0();
             if (D0.r == null) {
                 synchronized (D0) {
                     if (D0.r == null) {
@@ -165,35 +165,35 @@ public final class oi implements sy7, du5, c11, ol7, ok, ze9, md3, we6, mj6, ve9
                         if (locale == null) {
                             locale = Locale.getDefault();
                         }
-                        D0.r = ki6.k(D0.O0(2131742112, "formatterMonthOnly", null), "MMMM", locale);
+                        D0.r = fj6.k(D0.O0(2131742077, "formatterMonthOnly", null), "MMMM", locale);
                     }
                 }
             }
             return D0.r.format(calendar.getTimeInMillis());
         }
-        return ki6.D0().u0().format(calendar.getTimeInMillis());
+        return fj6.D0().u0().format(calendar.getTimeInMillis());
     }
 
     @Override
     public final void c(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
         String str = LaunchActivity.I1;
         for (Map.Entry entry : ((HashMap) this.c).entrySet()) {
-            xa7 xa7Var = (xa7) entry.getValue();
+            dc7 dc7Var = (dc7) entry.getValue();
             TLRPC.MessageMedia messageMedia2 = messageMedia;
-            vfa.B(this.b).q0(tfa.e(messageMedia2, xa7.E0(xa7Var.k), xa7Var, null, null, null, true, 0));
+            oha.B(this.b).q0(mha.e(messageMedia2, dc7.E0(dc7Var.k), dc7Var, null, null, null, true, 0));
             messageMedia = messageMedia2;
         }
     }
 
     @Override
     public final void cancel() {
-        ConnectionsManager.getInstance(((a21) this.c).a).cancelRequest(this.b, true);
+        ConnectionsManager.getInstance(((b21) this.c).a).cancelRequest(this.b, true);
     }
 
     @Override
     public final void d(int i, long j, float[] fArr) {
-        nf6 nf6Var = (nf6) this.c;
-        nf6Var.x.b.add(new e90(nf6Var, this.b, fArr, i, j));
+        rf6 rf6Var = (rf6) this.c;
+        rf6Var.x.b.add(new e90(rf6Var, this.b, fArr, i, j));
     }
 
     @Override
@@ -206,23 +206,23 @@ public final class oi implements sy7, du5, c11, ol7, ok, ze9, md3, we6, mj6, ve9
                 ((ContactsActivity) obj).s0(view, i2, i);
                 return;
             default:
-                cp7 cp7Var = (cp7) obj;
-                zo7 zo7Var = cp7Var.S1;
-                HashSet hashSet = cp7Var.X1;
-                if (view instanceof hba) {
-                    qzc user = ((hba) view).getUser();
+                hq7 hq7Var = (hq7) obj;
+                eq7 eq7Var = hq7Var.S1;
+                HashSet hashSet = hq7Var.X1;
+                if (view instanceof bda) {
+                    k2d user = ((bda) view).getUser();
                     long j = user.id;
                     if (hashSet.contains(Long.valueOf(j))) {
                         hashSet.remove(Long.valueOf(j));
                     } else {
                         hashSet.add(Long.valueOf(j));
-                        cp7Var.c2.put(Long.valueOf(j), user);
+                        hq7Var.c2.put(Long.valueOf(j), user);
                     }
                     if (hashSet.size() == i2 + 1) {
                         hashSet.remove(Long.valueOf(j));
-                        String G = ki6.G(cp7Var.j2, "BotMultiContactsSelectorLimit", new Object[0]);
-                        uy0 uy0Var = cp7Var.c;
-                        new u41(uy0Var, cp7Var.K0).Q(2131623982, 36, G).k(true);
+                        String G = fj6.G(hq7Var.j2, "BotMultiContactsSelectorLimit", new Object[0]);
+                        uy0 uy0Var = hq7Var.c;
+                        new v41(uy0Var, hq7Var.K0).Q(2131623982, 36, G).k(true);
                         try {
                             uy0Var.performHapticFeedback(3, 2);
                             return;
@@ -230,13 +230,13 @@ public final class oi implements sy7, du5, c11, ol7, ok, ze9, md3, we6, mj6, ve9
                             return;
                         }
                     }
-                    zo7Var.b(true, hashSet, new wo7(cp7Var, (byte) 2), null);
-                    cp7Var.X0(true, false);
-                    if (!TextUtils.isEmpty(cp7Var.d2)) {
-                        cp7Var.d2 = null;
-                        zo7Var.setText("");
-                        nm.r(cp7Var.n2);
-                        cp7Var.W0(true, true);
+                    eq7Var.b(true, hashSet, new bq7(hq7Var, (byte) 2), null);
+                    hq7Var.X0(true, false);
+                    if (!TextUtils.isEmpty(hq7Var.d2)) {
+                        hq7Var.d2 = null;
+                        eq7Var.setText("");
+                        nm.r(hq7Var.n2);
+                        hq7Var.W0(true, true);
                         return;
                     }
                     return;
@@ -246,34 +246,34 @@ public final class oi implements sy7, du5, c11, ol7, ok, ze9, md3, we6, mj6, ve9
     }
 
     @Override
-    public final Boolean f(d3f d3fVar, View view, Integer num, Float f, Float f2) {
-        return ((st7) this.c).j1(this.b, d3fVar, view);
+    public final Boolean f(v6f v6fVar, View view, Integer num, Float f, Float f2) {
+        return ((xu7) this.c).j1(this.b, v6fVar, view);
     }
 
     @Override
     public final void invoke(Object obj) {
-        no8 no8Var = (no8) obj;
-        no8Var.r(this.b, (nz6) this.c);
+        fq8 fq8Var = (fq8) obj;
+        fq8Var.r(this.b, (u07) this.c);
     }
 
     @Override
     public final void n(boolean z) {
-        yv1 yv1Var = ((vr1) this.c).b;
+        yv1 yv1Var = ((xr1) this.c).b;
         int i = this.b;
-        if (i == 15 && pe2.T(yv1Var.e)) {
-            tub tubVar = yv1Var.e;
-            if (!tubVar.megagroup || pe2.t0(tubVar)) {
+        if (i == 15 && qe2.T(yv1Var.e)) {
+            bxb bxbVar = yv1Var.e;
+            if (!bxbVar.megagroup || qe2.t0(bxbVar)) {
                 yv1Var.getMessagesController().V(2, yv1Var.q6, z);
                 return;
             }
         }
         if (i != 15) {
-            yv7 notificationCenter = yv1Var.getNotificationCenter();
-            int i2 = yv7.s;
+            ex7 notificationCenter = yv1Var.getNotificationCenter();
+            int i2 = ex7.s;
             notificationCenter.n(yv1Var, i2);
             yv1Var.getNotificationCenter().k(i2, new Object[0]);
             yv1Var.finishFragment();
-            yv1Var.getNotificationCenter().k(yv7.L2, Long.valueOf(yv1Var.q6), yv1Var.f, yv1Var.e, Boolean.valueOf(z));
+            yv1Var.getNotificationCenter().k(ex7.L2, Long.valueOf(yv1Var.q6), yv1Var.f, yv1Var.e, Boolean.valueOf(z));
             return;
         }
         yv1Var.Sa(yv1Var.w4, z);
@@ -291,10 +291,14 @@ public final class oi implements sy7, du5, c11, ol7, ok, ze9, md3, we6, mj6, ve9
         Object obj = this.c;
         switch (b) {
             case 11:
-                ((kf6) obj).c.g1(i, nm.M(60.0f));
+                ((of6) obj).c.g1(i, nm.M(60.0f));
                 return i;
+            case 21:
+                return ((sya) obj).a.J1(i);
+            case 23:
+                return ((ske) obj).a.J1(i);
             default:
-                return ((xwa) obj).a.J1(i);
+                return ((a4f) obj).a.J1(i);
         }
     }
 
@@ -305,15 +309,15 @@ public final class oi implements sy7, du5, c11, ol7, ok, ze9, md3, we6, mj6, ve9
         Object obj = this.c;
         switch (b) {
             case 13:
-                po6 po6Var = ((oo6) obj).m0;
-                if (b6f.w0 != i2) {
-                    ((LaunchActivity) po6Var.getParentActivity()).P0(i2);
+                kp6 kp6Var = ((jp6) obj).m0;
+                if (t9f.w0 != i2) {
+                    ((LaunchActivity) kp6Var.getParentActivity()).P0(i2);
                 }
-                po6Var.finishFragment();
+                kp6Var.finishFragment();
                 return;
             case 18:
-                u98 u98Var = ((g98) obj).a;
-                u98Var.K1(u98Var.c0[i2]);
+                mb8 mb8Var = ((ya8) obj).a;
+                mb8Var.K1(mb8Var.c0[i2]);
                 return;
             case 19:
                 ((PrivacyControlActivity) obj).presentFragment(new PrivacyControlActivity(i2, false), true);
@@ -321,11 +325,11 @@ public final class oi implements sy7, du5, c11, ol7, ok, ze9, md3, we6, mj6, ve9
             case 20:
                 ProfileActivity profileActivity = (ProfileActivity) obj;
                 RectF rectF = ProfileActivity.o7;
-                rzc c2 = profileActivity.getMessagesController().c2(profileActivity.h1);
+                l2d c2 = profileActivity.getMessagesController().c2(profileActivity.h1);
                 if (c2 != null) {
                     c2.flags2 &= -4194305;
                     c2.note = null;
-                    profileActivity.getMessagesStorage().q2(c2, true);
+                    profileActivity.getMessagesStorage().r2(c2, true);
                 }
                 ?? tLMethod = new TLMethod();
                 tLMethod.id = profileActivity.getMessagesController().s1(profileActivity.h1);
@@ -335,8 +339,8 @@ public final class oi implements sy7, du5, c11, ol7, ok, ze9, md3, we6, mj6, ve9
                 profileActivity.d.s(i2);
                 return;
             default:
-                c3b c3bVar = (c3b) obj;
-                cof.Y0(i2, c3bVar.K0, c3bVar.getContext());
+                v4b v4bVar = (v4b) obj;
+                wrf.Y0(i2, v4bVar.K0, v4bVar.getContext());
                 return;
         }
     }

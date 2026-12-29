@@ -1,75 +1,65 @@
 package defpackage;
 
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public final class q97 extends Drawable {
-    public Paint a;
-    public Paint b;
-    public long c;
-    public float d;
-    public boolean e;
-    public boolean f;
-    public float g;
-    public float h;
-    public float i;
-    public float j;
-    public float k;
-    public long l;
-    public od2 m;
+import android.content.DialogInterface;
+import android.view.KeyEvent;
+import android.view.View;
+import android.view.Window;
+public final class q97 implements DialogInterface.OnKeyListener, DialogInterface.OnClickListener, DialogInterface.OnDismissListener, ia7 {
+    public p97 a;
+    public af b;
+    public le6 c;
 
-    public final void a() {
-        int i;
-        int i2;
-        Rect bounds = getBounds();
-        float centerX = bounds.centerX();
-        float centerY = bounds.centerY();
-        float f = bounds.left - centerX;
-        float f2 = bounds.top - centerY;
-        this.g = (float) Math.ceil(Math.sqrt(rh4.z(i2, centerY, f2, f * (i - centerX))));
-    }
-
-    public final float b() {
-        float f = this.d;
-        if (f > 0.0f && f < 1.0f) {
-            if (this.e) {
-                return h63.h.getInterpolation(f);
-            }
-            return 1.0f - h63.h.getInterpolation(1.0f - f);
+    @Override
+    public final void e(p97 p97Var, boolean z) {
+        af afVar;
+        if ((z || p97Var == this.a) && (afVar = this.b) != null) {
+            afVar.dismiss();
         }
-        return f;
     }
 
     @Override
-    public final void draw(android.graphics.Canvas r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.q97.draw(android.graphics.Canvas):void");
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        p97 p97Var = this.a;
+        le6 le6Var = this.c;
+        ke6 ke6Var = le6Var.f;
+        if (ke6Var == null) {
+            ke6Var = new ke6(le6Var);
+            le6Var.f = ke6Var;
+        }
+        p97Var.q(ke6Var.getItem(i), null, 0);
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
+    public final void onDismiss(DialogInterface dialogInterface) {
+        this.c.e(this.a, true);
     }
 
     @Override
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
+    public final boolean onKey(DialogInterface dialogInterface, int i, KeyEvent keyEvent) {
+        Window window;
+        View decorView;
+        KeyEvent.DispatcherState keyDispatcherState;
+        View decorView2;
+        KeyEvent.DispatcherState keyDispatcherState2;
+        p97 p97Var = this.a;
+        if (i == 82 || i == 4) {
+            if (keyEvent.getAction() == 0 && keyEvent.getRepeatCount() == 0) {
+                Window window2 = this.b.getWindow();
+                if (window2 != null && (decorView2 = window2.getDecorView()) != null && (keyDispatcherState2 = decorView2.getKeyDispatcherState()) != null) {
+                    keyDispatcherState2.startTracking(keyEvent, this);
+                    return true;
+                }
+            } else if (keyEvent.getAction() == 1 && !keyEvent.isCanceled() && (window = this.b.getWindow()) != null && (decorView = window.getDecorView()) != null && (keyDispatcherState = decorView.getKeyDispatcherState()) != null && keyDispatcherState.isTracking(keyEvent)) {
+                p97Var.c(true);
+                dialogInterface.dismiss();
+                return true;
+            }
+        }
+        return p97Var.performShortcut(i, keyEvent, 0);
     }
 
     @Override
-    public final void setBounds(int i, int i2, int i3, int i4) {
-        super.setBounds(i, i2, i3, i4);
-        a();
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
-    }
-
-    @Override
-    public final void setBounds(Rect rect) {
-        super.setBounds(rect);
-        a();
+    public final boolean z0(p97 p97Var) {
+        return false;
     }
 }

@@ -12,16 +12,16 @@ public final class fk0 {
     }
 
     public final String toString() {
-        odg odgVar;
+        ihg ihgVar;
         int i = this.a;
-        int i2 = djg.a;
-        wkg wkgVar = odg.c;
+        int i2 = xmg.a;
+        qog qogVar = ihg.c;
         Integer valueOf = Integer.valueOf(i);
-        if (!wkgVar.containsKey(valueOf)) {
-            odgVar = odg.RESPONSE_CODE_UNSPECIFIED;
+        if (!qogVar.containsKey(valueOf)) {
+            ihgVar = ihg.RESPONSE_CODE_UNSPECIFIED;
         } else {
-            odgVar = (odg) wkgVar.get(valueOf);
+            ihgVar = (ihg) qogVar.get(valueOf);
         }
-        return ss6.p("Response Code: ", odgVar.toString(), ", Debug Message: ", this.c);
+        return zt6.p("Response Code: ", ihgVar.toString(), ", Debug Message: ", this.c);
     }
 }

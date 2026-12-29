@@ -1,31 +1,28 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
-public final class mvc extends zsc {
-    public h4c call;
-    public ArrayList<d1c> participants;
-    public int version;
+import org.telegram.tgnet.TLObject;
+public final class mvc extends TLObject {
+    public static final int a = 0;
+    public ukc peer;
+    public double rating;
 
     @Override
     public final String getName() {
-        return "updateGroupCallParticipants";
+        return "topPeer";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.call = h4c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.participants = Vector.deserialize(inputSerializedData, new vsc((byte) 2), z);
-        this.version = inputSerializedData.readInt32(z);
+        this.peer = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.rating = inputSerializedData.readDouble(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-219423922);
-        this.call.serializeToStream(outputSerializedData);
-        Vector.serialize(outputSerializedData, this.participants);
-        outputSerializedData.writeInt32(this.version);
+        outputSerializedData.writeInt32(-305282981);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeDouble(this.rating);
     }
 }

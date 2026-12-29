@@ -31,8 +31,8 @@ public class TL_stats {
     public static class TL_broadcastRevenueStats extends TLObject {
         public static final int constructor = 1409802903;
         public TLRPC.BroadcastRevenueBalances balances;
-        public grc revenue_graph;
-        public grc top_hours_graph;
+        public ytc revenue_graph;
+        public ytc top_hours_graph;
         public double usd_rate;
 
         public static TL_broadcastRevenueStats TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
@@ -47,8 +47,8 @@ public class TL_stats {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.top_hours_graph = grc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.revenue_graph = grc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.top_hours_graph = ytc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.revenue_graph = ytc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.balances = TLRPC.BroadcastRevenueBalances.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.usd_rate = inputSerializedData.readDouble(z);
         }
@@ -180,7 +180,7 @@ public class TL_stats {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.count = inputSerializedData.readInt32(z);
-            this.transactions = Vector.deserialize(inputSerializedData, new vce((byte) 18), z);
+            this.transactions = Vector.deserialize(inputSerializedData, new rfe((byte) 17), z);
         }
 
         @Override

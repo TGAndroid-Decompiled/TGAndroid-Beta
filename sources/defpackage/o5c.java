@@ -1,23 +1,14 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class o5c extends l5c {
+public final class o5c extends n5c {
     @Override
     public final String getName() {
-        return "inputPaymentCredentialsSaved";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.id = inputSerializedData.readString(z);
-        this.tmp_password = inputSerializedData.readByteArray(z);
+        return "inputCheckPasswordEmpty";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1056001329);
-        outputSerializedData.writeString(this.id);
-        outputSerializedData.writeByteArray(this.tmp_password);
+        outputSerializedData.writeInt32(-1736378792);
     }
 }

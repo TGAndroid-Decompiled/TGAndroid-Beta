@@ -1,26 +1,46 @@
 package defpackage;
 
-import org.webrtc.MediaStreamTrack;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnectionFactory;
-public final class dd8 implements NativeLifecycleLock.NativePointerCallable {
-    public final byte a;
-    public final MediaStreamTrack.MediaType b;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import org.telegram.ui.m;
+public final class dd8 implements TextWatcher {
+    public int a = -1;
+    public boolean b;
+    public int c;
+    public final m d;
 
-    public dd8(MediaStreamTrack.MediaType mediaType, byte b) {
-        this.a = b;
-        this.b = mediaType;
+    public dd8(m mVar) {
+        this.d = mVar;
     }
 
     @Override
-    public final Object call(long j) {
-        byte b = this.a;
-        MediaStreamTrack.MediaType mediaType = this.b;
-        switch (b) {
-            case 0:
-                return PeerConnectionFactory.f(mediaType, j);
-            default:
-                return PeerConnectionFactory.b(mediaType, j);
+    public final void afterTextChanged(android.text.Editable r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dd8.afterTextChanged(android.text.Editable):void");
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        boolean z = false;
+        if (i2 == 0 && i3 == 1) {
+            if (TextUtils.indexOf((CharSequence) this.d.f[1].getText(), '/') != -1) {
+                z = true;
+            }
+            this.b = z;
+            this.a = 1;
+        } else if (i2 == 1 && i3 == 0) {
+            if (charSequence.charAt(i) == '/' && i > 0) {
+                this.b = false;
+                this.a = 3;
+                this.c = i - 1;
+                return;
+            }
+            this.a = 2;
+        } else {
+            this.a = -1;
         }
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

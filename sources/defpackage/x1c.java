@@ -1,5 +1,28 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-public abstract class x1c extends TLObject {
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.Vector;
+public final class x1c extends v1c {
+    public ArrayList<String> emoticons;
+    public String keyword;
+
+    @Override
+    public final String getName() {
+        return "emojiKeywordDeleted";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.keyword = inputSerializedData.readString(z);
+        this.emoticons = Vector.deserializeString(inputSerializedData, z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(594408994);
+        outputSerializedData.writeString(this.keyword);
+        Vector.serializeString(outputSerializedData, this.emoticons);
+    }
 }

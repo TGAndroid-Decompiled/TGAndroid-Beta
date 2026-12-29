@@ -1,11 +1,23 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.VectorLegacy;
-public final class adc extends zcc {
+import org.telegram.tgnet.OutputSerializedData;
+public final class adc extends wcc {
+    public String url;
+
+    @Override
+    public final String getName() {
+        return "joinChatBotResultWebView";
+    }
+
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.call = h4c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.users = VectorLegacy.deserialize_IntAsLong(inputSerializedData, z);
+        this.url = inputSerializedData.readString(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-689719277);
+        outputSerializedData.writeString(this.url);
     }
 }

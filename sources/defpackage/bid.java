@@ -1,16 +1,23 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public abstract class bid extends TLObject {
-    public int flags;
-    public boolean isFinal;
-    public int pts;
-    public int timeout;
-    public ArrayList<TLRPC.Message> new_messages = new ArrayList<>();
-    public ArrayList<zsc> other_updates = new ArrayList<>();
-    public ArrayList<tub> chats = new ArrayList<>();
-    public ArrayList<qzc> users = new ArrayList<>();
-    public ArrayList<TLRPC.Message> messages = new ArrayList<>();
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class bid extends zhd {
+    public String url;
+
+    @Override
+    public final String getName() {
+        return "payments.paymentVerificationNeeded";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.url = inputSerializedData.readString(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-666824391);
+        outputSerializedData.writeString(this.url);
+    }
 }

@@ -2,23 +2,23 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-public final class w6c extends v6c {
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z) & (-497);
-        this.reply_to_msg_id = inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.top_msg_id = inputSerializedData.readInt32(z);
+public abstract class w6c extends TLObject {
+    public double _long;
+    public int accuracy_radius;
+    public int flags;
+    public double lat;
+
+    public static w6c a(InputSerializedData inputSerializedData, int i, boolean z) {
+        x6c x6cVar;
+        if (i != -457104426) {
+            if (i != 1210199983) {
+                x6cVar = null;
+            } else {
+                x6cVar = new x6c((byte) 0);
+            }
+        } else {
+            x6cVar = new x6c((byte) 1);
         }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.reply_to_peer_id = p5c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.quote_text = inputSerializedData.readString(z);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.quote_entities = Vector.deserialize(inputSerializedData, new j57((byte) 28), z);
-        }
+        return (w6c) TLObject.TLdeserialize("InputGeoPoint", x6cVar, inputSerializedData, i, z);
     }
 }

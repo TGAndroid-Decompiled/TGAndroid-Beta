@@ -1,35 +1,31 @@
 package defpackage;
+public final class wl7 implements Runnable {
+    public final byte a;
+    public final cn7 b;
+    public final yxb c;
 
-import j$.util.Objects;
-public final class wl7 {
-    public long a;
-    public long b;
-
-    public static wl7 a(long j, long j2) {
-        ?? obj = new Object();
-        obj.a = j;
-        obj.b = j2;
-        return obj;
+    public wl7(cn7 cn7Var, yxb yxbVar, byte b) {
+        this.a = b;
+        this.b = cn7Var;
+        this.c = yxbVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        yxb yxbVar = this.c;
+        cn7 cn7Var = this.b;
+        switch (b) {
+            case 0:
+                ex7 notificationCenter = cn7Var.getNotificationCenter();
+                Boolean bool = Boolean.FALSE;
+                notificationCenter.k(33, yxbVar, 0, bool, bool);
+                return;
+            default:
+                ex7 notificationCenter2 = cn7Var.getNotificationCenter();
+                Boolean bool2 = Boolean.FALSE;
+                notificationCenter2.k(33, yxbVar, 0, bool2, bool2);
+                return;
         }
-        if (obj != null && wl7.class == obj.getClass()) {
-            wl7 wl7Var = (wl7) obj;
-            if (this.a == wl7Var.a && this.b == wl7Var.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b));
-    }
-
-    public final String toString() {
-        return "TopicKey{dialogId=" + this.a + ", topicId=" + this.b + '}';
     }
 }

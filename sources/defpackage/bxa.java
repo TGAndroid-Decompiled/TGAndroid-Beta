@@ -1,39 +1,25 @@
 package defpackage;
 
-import android.graphics.RectF;
-import org.telegram.messenger.Utilities;
-public final class bxa {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public long e;
-    public float f;
-    public final cxa g;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class bxa extends FrameLayout {
+    public final xwa a;
+    public final View b;
 
-    public bxa(cxa cxaVar) {
-        this.g = cxaVar;
+    public bxa(Context context, ule uleVar) {
+        super(context);
+        View view = new View(context);
+        this.b = view;
+        addView(view, euh.o(-1, -1));
+        ane.h(yle.b5, uleVar, view);
+        xwa xwaVar = new xwa(context, uleVar);
+        this.a = xwaVar;
+        addView(xwaVar, euh.d(-1, -1.0f, 48, 0.0f, 0.0f, 0.0f, 0.0f));
+        ane.Z(this, getContext(), 2131231240, yle.V6);
     }
 
-    public final void a(long j, boolean z) {
-        RectF rectF;
-        cxa cxaVar = this.g;
-        RectF rectF2 = cxaVar.a;
-        h1g h1gVar = Utilities.c;
-        this.e = j + 2000 + h1gVar.nextInt(1000);
-        if (z) {
-            rectF = cxaVar.b;
-        } else {
-            rectF = rectF2;
-        }
-        float abs = Math.abs(((int) h1gVar.nextLong()) % rectF.width()) + rectF.left;
-        float f = rectF.top;
-        this.a = abs;
-        this.b = Math.abs(((int) h1gVar.nextLong()) % rectF.height()) + f;
-        double atan2 = Math.atan2(abs - rectF2.centerX(), this.b - rectF2.centerY());
-        this.c = (float) Math.sin(atan2);
-        this.d = (float) Math.cos(atan2);
-        h1gVar.nextInt(50);
-        this.f = 0.0f;
+    public void setCallBack(wwa wwaVar) {
+        this.a.setCallback(wwaVar);
     }
 }

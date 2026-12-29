@@ -1,30 +1,95 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
+import java.util.ArrayList;
 public final class ki1 {
-    public final gj7 a;
-    public final ConnectionsManager b;
+    public boolean a;
+    public boolean b;
+    public long c;
+    public boolean d;
+    public boolean e;
+    public int f;
+    public int g;
+    public vjd h;
+    public int i = 0;
+    public long j;
+    public bxb k;
+    public boolean l;
+    public boolean m;
 
-    public ki1(int i) {
-        this.a = gj7.w1(i);
-        this.b = ConnectionsManager.getInstance(i);
-    }
-
-    public final void a(long j, d8f d8fVar) {
-        ?? tLMethod = new TLMethod();
-        tLMethod.peer = this.a.n1(j);
-        this.b.sendRequest(tLMethod, new hi1(d8fVar, (byte) 0));
-    }
-
-    public final void b(long j, ahd ahdVar, d8f d8fVar) {
-        ji1 ji1Var = new ji1();
-        gj7 gj7Var = this.a;
-        gj7Var.C1(j);
-        ji1Var.j = j;
-        ji1Var.k = gj7Var.O0(Long.valueOf(-j));
-        sh7 sh7Var = new sh7(ji1Var, ahdVar, d8fVar, (byte) 8);
-        x0 x0Var = new x0(ji1Var, d8fVar, (byte) 15);
-        ConnectionsManager.getInstance(b6f.w0).sendRequest(new wxd((byte) 6), new dp0((d8f) x0Var, gj7.w1(b6f.w0), (d8f) sh7Var, (byte) 1));
+    public final void a(vjd vjdVar) {
+        this.h = vjdVar;
+        this.i = 0;
+        this.g = 0;
+        this.d = false;
+        this.a = false;
+        this.e = false;
+        this.c = 0L;
+        if (vjdVar.my_boosts.isEmpty()) {
+            this.b = true;
+        }
+        ArrayList<fjc> arrayList = vjdVar.my_boosts;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            fjc fjcVar = arrayList.get(i);
+            i++;
+            if (this.j == gj3.n(fjcVar.peer)) {
+                this.i++;
+            }
+        }
+        if (this.i > 0) {
+            this.d = true;
+        }
+        ArrayList<fjc> arrayList2 = vjdVar.my_boosts;
+        int size2 = arrayList2.size();
+        int i2 = 0;
+        while (true) {
+            if (i2 >= size2) {
+                break;
+            }
+            fjc fjcVar2 = arrayList2.get(i2);
+            i2++;
+            fjc fjcVar3 = fjcVar2;
+            if (fjcVar3.peer == null) {
+                this.g = fjcVar3.slot;
+                break;
+            }
+        }
+        if (this.g == 0) {
+            ArrayList arrayList3 = new ArrayList();
+            ArrayList<fjc> arrayList4 = vjdVar.my_boosts;
+            int size3 = arrayList4.size();
+            int i3 = 0;
+            while (i3 < size3) {
+                fjc fjcVar4 = arrayList4.get(i3);
+                i3++;
+                fjc fjcVar5 = fjcVar4;
+                ukc ukcVar = fjcVar5.peer;
+                if (ukcVar != null && gj3.n(ukcVar) != (-this.k.id)) {
+                    arrayList3.add(fjcVar5);
+                }
+            }
+            if (arrayList3.size() == 1 && ((fjc) arrayList3.get(0)).cooldown_until_date == 0) {
+                fjc fjcVar6 = (fjc) arrayList3.get(0);
+                this.c = gj3.n(fjcVar6.peer);
+                this.g = fjcVar6.slot;
+                this.a = true;
+            } else if (arrayList3.size() >= 1) {
+                this.e = true;
+                if (!mp0.k()) {
+                    fjc fjcVar7 = (fjc) arrayList3.get(0);
+                    this.c = gj3.n(fjcVar7.peer);
+                    this.g = fjcVar7.slot;
+                }
+                this.a = true;
+            } else {
+                this.a = false;
+            }
+        } else {
+            this.a = true;
+        }
+        if (this.m) {
+            this.a = false;
+        }
     }
 }

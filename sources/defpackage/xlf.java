@@ -1,37 +1,33 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.util.Log;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.SuccessContinuation;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import java.util.Arrays;
-public final class xlf implements il2, SuccessContinuation, pjh, OnFailureListener {
-    public static final xlf a = new Object();
+import android.animation.ValueAnimator;
+import android.view.WindowManager;
+public final class xlf implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final amf b;
 
-    @Override
-    public final byte[] a(int i, int i2, byte[] bArr) {
-        return Arrays.copyOfRange(bArr, i, i2 + i);
+    public xlf(amf amfVar, byte b) {
+        this.a = b;
+        this.b = amfVar;
     }
 
     @Override
-    public final long f() {
-        return System.currentTimeMillis();
-    }
-
-    @Override
-    public final void onFailure(Exception exc) {
-        Log.e("OptionalModuleUtils", "Failed to check feature availability", exc);
-    }
-
-    @Override
-    public final Task then(Object obj) {
-        Bundle bundle = (Bundle) obj;
-        int i = gy9.h;
-        if (bundle != null && bundle.containsKey("google.messenger")) {
-            return Tasks.forResult(null);
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        amf amfVar = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                WindowManager.LayoutParams layoutParams = amfVar.d;
+                layoutParams.x = (int) floatValue;
+                nm.S3(amfVar.c, amfVar.a, layoutParams);
+                return;
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                WindowManager.LayoutParams layoutParams2 = amfVar.d;
+                layoutParams2.y = (int) floatValue2;
+                nm.S3(amfVar.c, amfVar.a, layoutParams2);
+                return;
         }
-        return Tasks.forResult(bundle);
     }
 }

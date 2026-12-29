@@ -1,3 +1,11 @@
 package defpackage;
-public final class kyh extends q4i {
+
+import android.os.Build;
+public abstract class kyh {
+    public static boolean a() {
+        if (Build.VERSION.SDK_INT >= 26) {
+            return true;
+        }
+        return false;
+    }
 }

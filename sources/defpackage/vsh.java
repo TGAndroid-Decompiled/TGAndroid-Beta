@@ -1,17 +1,22 @@
 package defpackage;
-public final class vsh implements mz7 {
-    public static final vsh a = new Object();
 
-    static {
-        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)));
+import android.os.Parcel;
+public abstract class vsh extends h5g implements byh {
+    public vsh() {
+        super("com.google.android.gms.location.internal.IFusedLocationProviderCallback", (byte) 8);
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
+    public final boolean e(Parcel parcel, int i) {
+        if (i != 1) {
+            if (i != 2) {
+                return false;
+            }
+            zze();
+            return true;
         }
-        throw new ClassCastException();
+        rmg.b(parcel);
+        t((ubh) rmg.a(parcel, ubh.CREATOR));
+        return true;
     }
 }

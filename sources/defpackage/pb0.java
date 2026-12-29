@@ -1,5 +1,5 @@
 package defpackage;
-public final class pb0 extends v13 {
+public final class pb0 extends w13 {
     public final String a;
 
     public pb0(String str) {
@@ -10,8 +10,8 @@ public final class pb0 extends v13 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof v13) {
-            return this.a.equals(((pb0) ((v13) obj)).a);
+        if (obj instanceof w13) {
+            return this.a.equals(((pb0) ((w13) obj)).a);
         }
         return false;
     }

@@ -1,514 +1,352 @@
 package defpackage;
 
 import android.os.Bundle;
-import j$.util.Objects;
+import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
 public final class xo2 {
-    public static final String h;
-    public static final String i;
-    public static final String j;
-    public static final String k;
-    public static final String l;
-    public static final String m;
-    public static final String n;
-    public final nha a;
+    public int a;
     public final int b;
-    public final int c;
-    public final Bundle d;
-    public final av5 e;
-    public final boolean f;
-    public final Object g;
+    public final boolean c;
+    public Object d;
+    public final Cloneable e;
+    public Serializable f;
+    public Object g;
 
-    static {
-        String str = t7f.a;
-        h = "0";
-        i = "1";
-        j = "2";
-        k = "4";
-        l = "5";
-        m = "8";
-        n = "9";
-    }
-
-    public xo2(nha nhaVar, int i2, int i3, Bundle bundle, boolean z, av5 av5Var, Object obj) {
-        this.a = nhaVar;
-        this.b = i2;
-        this.c = i3;
-        this.d = new Bundle(bundle);
-        this.f = z;
-        this.e = av5Var;
-        this.g = obj;
-    }
-
-    public static boolean b(int i2, List list) {
-        for (int i3 = 0; i3 < list.size(); i3++) {
-            if (((xo2) list.get(i3)).e.b(0) == i2) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public static xo2 c(nha nhaVar) {
+    public xo2(klh klhVar, ArrayList arrayList, int[] iArr, int[] iArr2, boolean z) {
+        as3 as3Var;
+        int i;
         int i2;
-        String str = nhaVar.b;
-        Bundle bundle = nhaVar.c;
-        boolean z = true;
-        int i3 = 0;
-        if (str.startsWith("androidx.media3.session.PLAYER_COMMAND_")) {
-            int parseInt = Integer.parseInt(str.substring(39));
-            Object g = g(h(parseInt), bundle);
-            wo2 wo2Var = new wo2();
-            if (((nha) wo2Var.d) != null) {
-                z = false;
-            }
-            evh.e("sessionCommand is already set. Only one of sessionCommand and playerCommand should be set.", z);
-            wo2Var.a = parseInt;
-            wo2Var.g = k(h(parseInt), g);
-            return wo2Var.a();
-        }
-        int parseInt2 = Integer.parseInt(str.substring(40));
-        if (parseInt2 == 40010) {
-            i2 = 5;
+        int i3;
+        this.d = arrayList;
+        this.e = iArr;
+        this.f = iArr2;
+        Arrays.fill(iArr, 0);
+        Arrays.fill(iArr2, 0);
+        this.g = klhVar;
+        int d = klhVar.d();
+        this.a = d;
+        int c = klhVar.c();
+        this.b = c;
+        this.c = z;
+        if (arrayList.isEmpty()) {
+            as3Var = null;
         } else {
-            i2 = 0;
+            as3Var = (as3) arrayList.get(0);
         }
-        Object g2 = g(i2, bundle);
-        wo2 wo2Var2 = new wo2();
-        nha nhaVar2 = new nha(parseInt2);
-        if (wo2Var2.a != -1) {
+        if (as3Var == null || as3Var.a != 0 || as3Var.b != 0) {
+            ?? obj = new Object();
+            obj.a = 0;
+            obj.b = 0;
+            obj.d = false;
+            obj.c = 0;
+            obj.e = false;
+            arrayList.add(0, obj);
+        }
+        int size = arrayList.size() - 1;
+        while (size >= 0) {
+            as3 as3Var2 = (as3) arrayList.get(size);
+            int i4 = as3Var2.a;
+            int i5 = as3Var2.c;
+            int i6 = i4 + i5;
+            int i7 = as3Var2.b + i5;
+            if (this.c) {
+                while (d > i6) {
+                    if (iArr[d - 1] == 0) {
+                        d(d, c, size, false);
+                    }
+                    d--;
+                }
+                while (c > i7) {
+                    if (iArr2[c - 1] == 0) {
+                        d(d, c, size, true);
+                    }
+                    c--;
+                }
+            }
+            int i8 = 0;
+            while (true) {
+                int i9 = as3Var2.c;
+                i = as3Var2.a;
+                i2 = as3Var2.b;
+                if (i8 < i9) {
+                    int i10 = i + i8;
+                    int i11 = i2 + i8;
+                    if (((klh) this.g).a(i10, i11)) {
+                        i3 = 1;
+                    } else {
+                        i3 = 2;
+                    }
+                    iArr[i10] = (i11 << 5) | i3;
+                    iArr2[i11] = (i10 << 5) | i3;
+                    i8++;
+                }
+            }
+            size--;
+            d = i;
+            c = i2;
+        }
+    }
+
+    public static yr3 e(int i, ArrayList arrayList, boolean z) {
+        int i2;
+        int size = arrayList.size() - 1;
+        while (size >= 0) {
+            yr3 yr3Var = (yr3) arrayList.get(size);
+            if (yr3Var.a == i && yr3Var.c == z) {
+                arrayList.remove(size);
+                while (size < arrayList.size()) {
+                    yr3 yr3Var2 = (yr3) arrayList.get(size);
+                    int i3 = yr3Var2.b;
+                    if (z) {
+                        i2 = 1;
+                    } else {
+                        i2 = -1;
+                    }
+                    yr3Var2.b = i3 + i2;
+                    size++;
+                }
+                return yr3Var;
+            }
+            size--;
+        }
+        return null;
+    }
+
+    public final yo2 a() {
+        boolean z;
+        boolean z2;
+        int i;
+        boolean z3 = false;
+        if (((hja) this.d) == null) {
+            z = true;
+        } else {
             z = false;
         }
-        evh.e("playerCommands is already set. Only one of sessionCommand and playerCommand should be set.", z);
-        wo2Var2.d = nhaVar2;
-        if (nhaVar2.a == 40010) {
-            i3 = 5;
-        }
-        wo2Var2.g = k(i3, g2);
-        return wo2Var2.a();
-    }
-
-    public static oh9 f(List list) {
-        int b;
-        if (list.isEmpty()) {
-            xr4 xr4Var = dv5.b;
-            return oh9.e;
-        }
-        int i2 = -1;
-        int i3 = -1;
-        for (int i4 = 0; i4 < list.size(); i4++) {
-            xo2 xo2Var = (xo2) list.get(i4);
-            boolean z = xo2Var.f;
-            av5 av5Var = xo2Var.e;
-            if (z && xo2Var.a()) {
-                int i5 = 0;
-                while (true) {
-                    if (i5 < av5Var.b && (b = av5Var.b(i5)) != 6) {
-                        if (i2 == -1 && b == 2) {
-                            i2 = i4;
-                            break;
-                        } else if (i3 == -1 && b == 3) {
-                            i3 = i4;
-                            break;
-                        } else {
-                            i5++;
-                        }
-                    }
-                }
-            }
-        }
-        bv5 p = dv5.p();
-        if (i2 != -1) {
-            p.c(((xo2) list.get(i2)).d(2));
-        }
-        if (i3 != -1) {
-            p.c(((xo2) list.get(i3)).d(3));
-        }
-        for (int i6 = 0; i6 < list.size(); i6++) {
-            xo2 xo2Var2 = (xo2) list.get(i6);
-            if (xo2Var2.f && xo2Var2.a() && i6 != i2 && i6 != i3 && xo2Var2.e.a(6)) {
-                p.c(xo2Var2.d(6));
-            }
-        }
-        return p.g();
-    }
-
-    public static Object g(int i2, Bundle bundle) {
-        if (!bundle.containsKey("androidx.media3.session.CUSTOM_COMMAND_PARAMETER")) {
-            return null;
-        }
-        switch (i2) {
-            case 1:
-                return Long.valueOf(bundle.getLong("androidx.media3.session.CUSTOM_COMMAND_PARAMETER"));
-            case 2:
-                return Integer.valueOf(bundle.getInt("androidx.media3.session.CUSTOM_COMMAND_PARAMETER"));
-            case 3:
-                return Boolean.valueOf(bundle.getBoolean("androidx.media3.session.CUSTOM_COMMAND_PARAMETER"));
-            case 4:
-                return Float.valueOf(bundle.getFloat("androidx.media3.session.CUSTOM_COMMAND_PARAMETER"));
-            case 5:
-                Bundle bundle2 = bundle.getBundle("androidx.media3.session.CUSTOM_COMMAND_PARAMETER");
-                bundle2.getClass();
-                return hb9.a(bundle2);
-            case 6:
-                Bundle bundle3 = bundle.getBundle("androidx.media3.session.CUSTOM_COMMAND_PARAMETER");
-                bundle3.getClass();
-                return nz6.a(10, bundle3);
-            case 7:
-                Bundle bundle4 = bundle.getBundle("androidx.media3.session.CUSTOM_COMMAND_PARAMETER");
-                bundle4.getClass();
-                return vz6.b(10, bundle4);
-            case 8:
-                Bundle bundle5 = bundle.getBundle("androidx.media3.session.CUSTOM_COMMAND_PARAMETER");
-                bundle5.getClass();
-                return fxe.b(bundle5);
-            default:
-                return null;
-        }
-    }
-
-    public static int h(int i2) {
-        if (i2 != 1) {
-            if (i2 == 5) {
-                return 1;
-            }
-            if (i2 != 10) {
-                if (i2 != 19) {
-                    if (i2 != 24) {
-                        if (i2 != 29) {
-                            if (i2 == 31) {
-                                return 6;
-                            }
-                            switch (i2) {
-                                case 13:
-                                    return 4;
-                                case 14:
-                                    return 3;
-                                case 15:
-                                    return 2;
-                                default:
-                                    return 0;
-                            }
-                        }
-                        return 8;
-                    }
-                    return 4;
-                }
-                return 7;
-            }
-            return 2;
-        }
-        return 3;
-    }
-
-    public static boolean i(String str) {
-        if (!str.startsWith("androidx.media3.session.PLAYER_COMMAND_") && !str.startsWith("androidx.media3.session.SESSION_COMMAND_")) {
-            return false;
-        }
-        return true;
-    }
-
-    public static Object k(int i2, Object obj) {
-        if (obj == null) {
-            return null;
-        }
-        switch (i2) {
-            case 1:
-                if (obj instanceof Integer) {
-                    obj = Long.valueOf(((Integer) obj).longValue());
-                }
-                evh.e("Parameter has incorrect type.", obj instanceof Long);
-                return obj;
-            case 2:
-                evh.e("Parameter has incorrect type.", obj instanceof Integer);
-                return obj;
-            case 3:
-                evh.e("Parameter has incorrect type.", obj instanceof Boolean);
-                return obj;
-            case 4:
-                if (obj instanceof Double) {
-                    obj = Float.valueOf(((Double) obj).floatValue());
-                }
-                evh.e("Parameter has incorrect type.", obj instanceof Float);
-                return obj;
-            case 5:
-                evh.e("Parameter has incorrect type.", obj instanceof hb9);
-                return obj;
-            case 6:
-                evh.e("Parameter has incorrect type.", obj instanceof nz6);
-                return obj;
-            case 7:
-                evh.e("Parameter has incorrect type.", obj instanceof vz6);
-                return obj;
-            case 8:
-                evh.e("Parameter has incorrect type.", obj instanceof fxe);
-                return obj;
-            default:
-                return null;
-        }
-    }
-
-    public final boolean a() {
-        Object obj = this.g;
-        nha nhaVar = this.a;
-        if (nhaVar != null) {
-            int i2 = nhaVar.a;
-            if (i2 == 0) {
-                return true;
-            }
-            if (i2 == 40010 && obj != null) {
-                return true;
-            }
-            return false;
-        }
-        int i3 = this.b;
-        if (i3 != 19) {
-            if (i3 != 24) {
-                if (i3 != 29 && i3 != 31) {
-                    switch (i3) {
-                        case 1:
-                        case 2:
-                        case 3:
-                        case 4:
-                        case 6:
-                        case 7:
-                        case 8:
-                        case 9:
-                        case 11:
-                        case 12:
-                        case 14:
-                            break;
-                        case 5:
-                        case 10:
-                        case 13:
-                        case 15:
-                            break;
-                        default:
-                            return false;
-                    }
-                }
-            }
-            return true;
-        }
-        if (obj != null) {
-            return true;
-        }
-        return false;
-    }
-
-    public final xo2 d(int i2) {
-        String str;
-        Bundle bundle = this.d;
-        nha nhaVar = this.a;
-        if (nhaVar != null && nhaVar.a == 0) {
-            av5 av5Var = new av5(new int[]{i2}, 1);
-            if (this.e.equals(av5Var)) {
-                return this;
-            }
-            return new xo2(this.a, this.b, this.c, new Bundle(bundle), this.f, av5Var, this.g);
-        }
-        Bundle bundle2 = Bundle.EMPTY;
-        if (this.g != null) {
-            bundle2 = new Bundle();
-            l("androidx.media3.session.CUSTOM_COMMAND_PARAMETER", 10, bundle2);
-        }
-        if (nhaVar != null) {
-            str = "androidx.media3.session.SESSION_COMMAND_" + nhaVar.a;
+        if (this.a == -1) {
+            z2 = true;
         } else {
-            str = "androidx.media3.session.PLAYER_COMMAND_" + this.b;
+            z2 = false;
         }
-        return new xo2(new nha(str, bundle2), -1, this.c, bundle, this.f, new av5(new int[]{i2}, 1), null);
-    }
-
-    public final void e(po8 po8Var) {
-        if (this.f) {
-            Object obj = this.g;
-            int i2 = this.b;
-            if (i2 != 19) {
-                if (i2 != 24) {
-                    if (i2 != 29) {
-                        if (i2 != 31) {
-                            switch (i2) {
-                                case 1:
-                                    if (obj != null) {
-                                        po8Var.V(((Boolean) obj).booleanValue());
-                                        return;
-                                    } else {
-                                        po8Var.V(!po8Var.s());
-                                        return;
-                                    }
-                                case 2:
-                                    po8Var.a();
-                                    return;
-                                case 3:
-                                    po8Var.stop();
-                                    return;
-                                case 4:
-                                    po8Var.E();
-                                    return;
-                                case 5:
-                                    if (obj != null) {
-                                        po8Var.d(((Long) obj).longValue());
-                                        return;
-                                    }
-                                    return;
-                                case 6:
-                                    po8Var.C();
-                                    return;
-                                case 7:
-                                    po8Var.S();
-                                    return;
-                                case 8:
-                                    po8Var.d0();
-                                    return;
-                                case 9:
-                                    po8Var.J0();
-                                    return;
-                                case 10:
-                                    if (obj != null) {
-                                        po8Var.W(((Integer) obj).intValue());
-                                        return;
-                                    }
-                                    return;
-                                case 11:
-                                    po8Var.L0();
-                                    return;
-                                case 12:
-                                    po8Var.K0();
-                                    return;
-                                case 13:
-                                    if (obj != null) {
-                                        po8Var.e(((Float) obj).floatValue());
-                                        return;
-                                    }
-                                    return;
-                                case 14:
-                                    if (obj != null) {
-                                        po8Var.v(((Boolean) obj).booleanValue());
-                                        return;
-                                    } else {
-                                        po8Var.v(!po8Var.F0());
-                                        return;
-                                    }
-                                case 15:
-                                    if (obj != null) {
-                                        po8Var.n0(((Integer) obj).intValue());
-                                        return;
-                                    }
-                                    return;
-                                default:
-                                    return;
-                            }
-                        } else if (obj != null) {
-                            po8Var.q0((nz6) obj);
+        if (z != z2) {
+            z3 = true;
+        }
+        wyh.p("Exactly one of sessionCommand and playerCommand should be set", z3);
+        if (((cv5) this.f) == null) {
+            int i2 = this.a;
+            if (i2 != 1) {
+                if (i2 != 11 && i2 != 7) {
+                    i = 6;
+                    if (i2 != 6) {
+                        if (i2 == 12 || i2 == 9 || i2 == 8) {
+                            i = 3;
                         }
-                    } else if (obj != null) {
-                        po8Var.M((fxe) obj);
                     }
-                } else if (obj != null) {
-                    po8Var.R(((Float) obj).floatValue());
-                } else if (po8Var.D() == 0.0f) {
-                    po8Var.a0();
-                } else {
-                    po8Var.C0();
                 }
-            } else if (obj != null) {
-                po8Var.j0((vz6) obj);
-            }
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof xo2) {
-                xo2 xo2Var = (xo2) obj;
-                if (Objects.equals(this.a, xo2Var.a) && this.b == xo2Var.b && this.c == xo2Var.c && this.f == xo2Var.f && this.e.equals(xo2Var.e) && Objects.equals(this.g, xo2Var.g)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a, Integer.valueOf(this.b), 0, Integer.valueOf(this.c), "", Boolean.valueOf(this.f), null, this.e, this.g);
-    }
-
-    public final Bundle j(int i2) {
-        Bundle bundle = new Bundle();
-        nha nhaVar = this.a;
-        if (nhaVar != null) {
-            bundle.putBundle(h, nhaVar.a());
-        }
-        int i3 = this.b;
-        if (i3 != -1) {
-            bundle.putInt(i, i3);
-        }
-        int i4 = this.c;
-        if (i4 != 0) {
-            bundle.putInt(j, i4);
-        }
-        Bundle bundle2 = this.d;
-        if (!bundle2.isEmpty()) {
-            bundle.putBundle(k, bundle2);
-        }
-        boolean z = this.f;
-        if (!z) {
-            bundle.putBoolean(l, z);
-        }
-        av5 av5Var = this.e;
-        if (av5Var.b != 1 || av5Var.b(0) != 6) {
-            bundle.putIntArray(m, Arrays.copyOfRange(av5Var.a, 0, av5Var.b));
-        }
-        if (this.g != null) {
-            l(n, i2, bundle);
-        }
-        return bundle;
-    }
-
-    public final void l(String str, int i2, Bundle bundle) {
-        int h2;
-        nha nhaVar = this.a;
-        if (nhaVar != null) {
-            if (nhaVar.a == 40010) {
-                h2 = 5;
+                i = 2;
             } else {
-                h2 = 0;
+                i = 1;
             }
+            this.f = new cv5(new int[]{i}, 1);
+        }
+        return new yo2((hja) this.d, this.a, this.b, (Bundle) this.e, this.c, (cv5) this.f, this.g);
+    }
+
+    public final void b(ue6 ue6Var) {
+        bj0 bj0Var;
+        int i;
+        int[] iArr = (int[]) this.e;
+        ArrayList arrayList = (ArrayList) this.d;
+        klh klhVar = (klh) this.g;
+        if (ue6Var instanceof bj0) {
+            bj0Var = (bj0) ue6Var;
         } else {
-            h2 = h(this.b);
+            bj0Var = new bj0(ue6Var);
         }
-        Object obj = this.g;
-        switch (h2) {
-            case 1:
-                bundle.putLong(str, ((Long) obj).longValue());
-                return;
-            case 2:
-                bundle.putInt(str, ((Integer) obj).intValue());
-                return;
-            case 3:
-                bundle.putBoolean(str, ((Boolean) obj).booleanValue());
-                return;
-            case 4:
-                bundle.putFloat(str, ((Float) obj).floatValue());
-                return;
-            case 5:
-                bundle.putBundle(str, ((hb9) obj).c());
-                return;
-            case 6:
-                bundle.putBundle(str, ((nz6) obj).b(i2, false));
-                return;
-            case 7:
-                bundle.putBundle(str, ((vz6) obj).c(i2));
-                return;
-            case 8:
-                bundle.putBundle(str, ((fxe) obj).c());
-                return;
-            default:
-                return;
+        ArrayList arrayList2 = new ArrayList();
+        int i2 = this.a;
+        int size = arrayList.size() - 1;
+        int i3 = this.b;
+        while (size >= 0) {
+            as3 as3Var = (as3) arrayList.get(size);
+            int i4 = as3Var.c;
+            int i5 = as3Var.a + i4;
+            int i6 = as3Var.b + i4;
+            boolean z = this.c;
+            int[] iArr2 = iArr;
+            if (i5 < i2) {
+                int i7 = i2 - i5;
+                if (!z) {
+                    bj0Var.z0(i5, i7);
+                } else {
+                    int i8 = i7 - 1;
+                    while (i8 >= 0) {
+                        int i9 = i5 + i8;
+                        int i10 = iArr2[i9];
+                        ArrayList arrayList3 = arrayList;
+                        int i11 = i10 & 31;
+                        klh klhVar2 = klhVar;
+                        if (i11 != 0) {
+                            if (i11 != 4 && i11 != 8) {
+                                if (i11 == 16) {
+                                    arrayList2.add(new yr3(i9, i9, true));
+                                    i = i8;
+                                } else {
+                                    cze.h(mob.m(i9, "unknown flag for pos ", " "), Long.toBinaryString(i11));
+                                    return;
+                                }
+                            } else {
+                                int i12 = i10 >> 5;
+                                i = i8;
+                                yr3 e = e(i12, arrayList2, false);
+                                bj0Var.f(i9, e.b - 1);
+                                if (i11 == 4) {
+                                    klhVar2.getClass();
+                                    bj0Var.O0(e.b - 1, 1);
+                                }
+                            }
+                        } else {
+                            i = i8;
+                            boolean z2 = true;
+                            bj0Var.z0(i9, 1);
+                            int size2 = arrayList2.size();
+                            int i13 = 0;
+                            while (i13 < size2) {
+                                Object obj = arrayList2.get(i13);
+                                i13++;
+                                yr3 yr3Var = (yr3) obj;
+                                yr3Var.b--;
+                                z2 = true;
+                            }
+                        }
+                        i8 = i - 1;
+                        arrayList = arrayList3;
+                        klhVar = klhVar2;
+                    }
+                }
+            }
+            ArrayList arrayList4 = arrayList;
+            klh klhVar3 = klhVar;
+            if (i6 < i3) {
+                int i14 = i3 - i6;
+                if (!z) {
+                    bj0Var.Z(i5, i14);
+                } else {
+                    for (int i15 = i14 - 1; i15 >= 0; i15--) {
+                        int i16 = i6 + i15;
+                        int i17 = ((int[]) this.f)[i16];
+                        int i18 = i17 & 31;
+                        if (i18 != 0) {
+                            if (i18 != 4 && i18 != 8) {
+                                if (i18 == 16) {
+                                    arrayList2.add(new yr3(i16, i5, false));
+                                } else {
+                                    cze.h(mob.m(i16, "unknown flag for pos ", " "), Long.toBinaryString(i18));
+                                    return;
+                                }
+                            } else {
+                                bj0Var.f(e(i17 >> 5, arrayList2, true).b, i5);
+                                if (i18 == 4) {
+                                    klhVar3.getClass();
+                                    bj0Var.O0(i5, 1);
+                                }
+                            }
+                        } else {
+                            boolean z3 = true;
+                            bj0Var.Z(i5, 1);
+                            int size3 = arrayList2.size();
+                            int i19 = 0;
+                            while (i19 < size3) {
+                                Object obj2 = arrayList2.get(i19);
+                                i19++;
+                                ((yr3) obj2).b++;
+                                z3 = true;
+                            }
+                        }
+                    }
+                }
+            }
+            while (true) {
+                i4--;
+                i2 = as3Var.a;
+                if (i4 >= 0) {
+                    int i20 = i2 + i4;
+                    if ((iArr2[i20] & 31) == 2) {
+                        klhVar3.getClass();
+                        bj0Var.O0(i20, 1);
+                    }
+                }
+            }
+            i3 = as3Var.b;
+            size--;
+            iArr = iArr2;
+            arrayList = arrayList4;
+            klhVar = klhVar3;
         }
+        bj0Var.a();
+    }
+
+    public final void c(gh9 gh9Var) {
+        b(new oag(gh9Var));
+    }
+
+    public final void d(int i, int i2, int i3, boolean z) {
+        int i4;
+        int i5;
+        int[] iArr = (int[]) this.e;
+        int[] iArr2 = (int[]) this.f;
+        klh klhVar = (klh) this.g;
+        if (z) {
+            i2--;
+            i5 = i;
+            i4 = i2;
+        } else {
+            i4 = i - 1;
+            i5 = i4;
+        }
+        while (i3 >= 0) {
+            as3 as3Var = (as3) ((ArrayList) this.d).get(i3);
+            int i6 = as3Var.a;
+            int i7 = as3Var.c;
+            int i8 = i6 + i7;
+            int i9 = as3Var.b + i7;
+            int i10 = 4;
+            if (z) {
+                for (int i11 = i5 - 1; i11 >= i8; i11--) {
+                    if (klhVar.b(i11, i4)) {
+                        if (klhVar.a(i11, i4)) {
+                            i10 = 8;
+                        }
+                        iArr2[i4] = (i11 << 5) | 16;
+                        iArr[i11] = (i4 << 5) | i10;
+                        return;
+                    }
+                }
+                continue;
+            } else {
+                for (int i12 = i2 - 1; i12 >= i9; i12--) {
+                    if (klhVar.b(i4, i12)) {
+                        if (klhVar.a(i4, i12)) {
+                            i10 = 8;
+                        }
+                        int i13 = i - 1;
+                        iArr[i13] = (i12 << 5) | 16;
+                        iArr2[i12] = (i13 << 5) | i10;
+                        return;
+                    }
+                }
+                continue;
+            }
+            i5 = as3Var.a;
+            i2 = as3Var.b;
+            i3--;
+        }
+    }
+
+    public xo2() {
+        this.b = 0;
+        this.e = Bundle.EMPTY;
+        this.a = -1;
+        this.c = true;
     }
 }

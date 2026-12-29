@@ -1,32 +1,100 @@
 package defpackage;
+public final class c9a {
+    public static final c9a c;
+    public static final c9a d;
+    public static final c9a e;
+    public static final c9a f;
+    public final long a;
+    public final long b;
 
-import android.animation.ValueAnimator;
-public final class c9a implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final f9a b;
-
-    public c9a(f9a f9aVar, byte b) {
-        this.a = b;
-        this.b = f9aVar;
+    static {
+        c9a c9aVar = new c9a(0L, 0L);
+        c = c9aVar;
+        d = new c9a(Long.MAX_VALUE, Long.MAX_VALUE);
+        e = new c9a(Long.MAX_VALUE, 0L);
+        new c9a(0L, Long.MAX_VALUE);
+        f = c9aVar;
     }
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        f9a f9aVar = this.b;
-        switch (b) {
-            case 0:
-                f9aVar.P = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                f9aVar.a0.l0.invalidate();
-                return;
-            case 1:
-                f9aVar.P = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                f9aVar.a0.l0.invalidate();
-                return;
-            default:
-                f9aVar.P = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                f9aVar.a0.l0.invalidate();
-                return;
+    public c9a(long j, long j2) {
+        boolean z;
+        if (j >= 0) {
+            z = true;
+        } else {
+            z = false;
         }
+        wyh.f(z);
+        wyh.f(j2 >= 0);
+        this.a = j;
+        this.b = j2;
+    }
+
+    public final long a(long j, long j2, long j3) {
+        boolean z;
+        boolean z2;
+        long j4;
+        boolean z3;
+        long j5 = this.a;
+        int i = (j5 > 0L ? 1 : (j5 == 0L ? 0 : -1));
+        long j6 = this.b;
+        if (i == 0 && j6 == 0) {
+            return j;
+        }
+        String str = lbf.a;
+        long j7 = j - j5;
+        int i2 = ((j5 ^ j) > 0L ? 1 : ((j5 ^ j) == 0L ? 0 : -1));
+        boolean z4 = true;
+        if (i2 >= 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if ((j ^ j7) >= 0) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (z | z2) {
+            j4 = j7;
+        } else {
+            j4 = ((j7 >>> 63) ^ 1) + Long.MAX_VALUE;
+        }
+        if ((j4 == Long.MIN_VALUE && j7 != Long.MIN_VALUE) || (j4 == Long.MAX_VALUE && j7 != Long.MAX_VALUE)) {
+            j4 = Long.MIN_VALUE;
+        }
+        long a = lbf.a(j, j6);
+        if (j4 <= j2 && j2 <= a) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        if (j4 > j3 || j3 > a) {
+            z4 = false;
+        }
+        if (z3) {
+            if (!z4 || Math.abs(j2 - j) <= Math.abs(j3 - j)) {
+                return j2;
+            }
+        } else if (!z4) {
+            return j4;
+        }
+        return j3;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && c9a.class == obj.getClass()) {
+            c9a c9aVar = (c9a) obj;
+            if (this.a == c9aVar.a && this.b == c9aVar.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return (((int) this.a) * 31) + ((int) this.b);
     }
 }

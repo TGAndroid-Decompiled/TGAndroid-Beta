@@ -1,17 +1,24 @@
 package defpackage;
-public final class bvg implements mz7 {
-    public static final bvg a = new Object();
 
-    static {
-        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
+import java.io.File;
+public abstract class bvg {
+    public static boolean a(File file) {
+        if (file.isDirectory()) {
+            File[] listFiles = file.listFiles();
+            if (listFiles == null) {
+                return false;
+            }
+            boolean z = true;
+            for (File file2 : listFiles) {
+                if (a(file2) && z) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+            }
+            return z;
         }
-        throw new ClassCastException();
+        file.delete();
+        return true;
     }
 }

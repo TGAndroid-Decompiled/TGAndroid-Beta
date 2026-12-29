@@ -1,41 +1,46 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-public final class lld extends TLMethod {
-    public boolean app_sandbox;
-    private int flags;
-    public boolean no_muted;
-    public ArrayList<Long> other_uids;
-    public byte[] secret;
-    public String token;
-    public int token_type;
+public final class lld extends TLObject {
+    public NativeByteBuffer bytes;
+    public ekd file_type;
+    public String mime_type;
+    public int mtime;
+    public int size;
 
     @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+    public final void freeResources() {
+        NativeByteBuffer nativeByteBuffer;
+        if (!this.disableFree && (nativeByteBuffer = this.bytes) != null) {
+            nativeByteBuffer.reuse();
+            this.bytes = null;
+        }
     }
 
     @Override
     public final String getName() {
-        return "account.registerDevice";
+        return "upload.webFile";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.size = inputSerializedData.readInt32(z);
+        this.mime_type = inputSerializedData.readString(z);
+        this.file_type = ekd.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.mtime = inputSerializedData.readInt32(z);
+        this.bytes = inputSerializedData.readByteBuffer(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-326762118);
-        int flag = TLObject.setFlag(this.flags, 1, this.no_muted);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt32(this.token_type);
-        outputSerializedData.writeString(this.token);
-        outputSerializedData.writeBool(this.app_sandbox);
-        outputSerializedData.writeByteArray(this.secret);
-        Vector.serializeLong(outputSerializedData, this.other_uids);
+        outputSerializedData.writeInt32(568808380);
+        outputSerializedData.writeInt32(this.size);
+        outputSerializedData.writeString(this.mime_type);
+        this.file_type.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.mtime);
+        outputSerializedData.writeByteBuffer(this.bytes);
     }
 }

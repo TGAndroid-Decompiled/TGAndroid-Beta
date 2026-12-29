@@ -1,73 +1,103 @@
 package defpackage;
 
-import android.os.SystemClock;
-import android.util.Log;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.concurrent.ArrayBlockingQueue;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-public final class yj9 {
-    public final double a;
-    public final double b;
-    public final long c;
-    public final long d;
-    public final int e;
-    public final ArrayBlockingQueue f;
-    public final ThreadPoolExecutor g;
-    public final o0f h;
-    public final dy3 i;
-    public int j;
-    public long k;
+import java.io.BufferedReader;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.net.URLConnection;
+import java.util.Map;
+import javax.net.ssl.HttpsURLConnection;
+import org.json.JSONObject;
+public final class yj9 extends lqb implements lx4 {
+    public byte a;
+    public final zj9 b;
+    public final Map c;
+    public final xj1 d;
+    public final w93 e;
 
-    public yj9(o0f o0fVar, nja njaVar, dy3 dy3Var) {
-        double d = njaVar.d;
-        double d2 = njaVar.e;
-        this.a = d;
-        this.b = d2;
-        this.c = njaVar.f * 1000;
-        this.h = o0fVar;
-        this.i = dy3Var;
-        this.d = SystemClock.elapsedRealtime();
-        int i = (int) d;
-        this.e = i;
-        ArrayBlockingQueue arrayBlockingQueue = new ArrayBlockingQueue(i);
-        this.f = arrayBlockingQueue;
-        this.g = new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS, arrayBlockingQueue);
-        this.j = 0;
-        this.k = 0L;
+    public yj9(zj9 zj9Var, Map map, xj1 xj1Var, w93 w93Var, wy2 wy2Var) {
+        super(2, wy2Var);
+        this.b = zj9Var;
+        this.c = map;
+        this.d = xj1Var;
+        this.e = w93Var;
     }
 
-    public final int a() {
-        int max;
-        if (this.k == 0) {
-            this.k = System.currentTimeMillis();
-        }
-        int currentTimeMillis = (int) ((System.currentTimeMillis() - this.k) / this.c);
-        int size = this.f.size();
-        int i = this.j;
-        if (size == this.e) {
-            max = Math.min(100, i + currentTimeMillis);
-        } else {
-            max = Math.max(0, i - currentTimeMillis);
-        }
-        if (this.j != max) {
-            this.j = max;
-            this.k = System.currentTimeMillis();
-        }
-        return max;
+    @Override
+    public final wy2 create(Object obj, wy2 wy2Var) {
+        return new yj9(this.b, this.c, this.d, this.e, wy2Var);
     }
 
-    public final void b(fa0 fa0Var, TaskCompletionSource taskCompletionSource) {
-        boolean z;
-        String str = "Sending report through Google DataTransport: " + fa0Var.b;
-        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-            Log.d("FirebaseCrashlytics", str, null);
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        return ((yj9) create((rz2) obj, (wy2) obj2)).invokeSuspend(a8f.a);
+    }
+
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        a8f a8fVar = a8f.a;
+        w93 w93Var = this.e;
+        sz2 sz2Var = sz2.a;
+        try {
+        } catch (Exception e) {
+            String message = e.getMessage();
+            if (message == null) {
+                message = e.toString();
+            }
+            this.a = (byte) 3;
+            w93Var.invoke(message, this);
+            if (a8fVar == sz2Var) {
+            }
         }
-        if (SystemClock.elapsedRealtime() - this.d < 2000) {
-            z = true;
+        if (b != 0) {
+            if (b != 1 && b != 2) {
+                if (b == 3) {
+                    wzh.b(obj);
+                } else {
+                    rfe.b("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+            } else {
+                wzh.b(obj);
+            }
         } else {
-            z = false;
+            wzh.b(obj);
+            URLConnection openConnection = this.b.a().openConnection();
+            openConnection.getClass();
+            HttpsURLConnection httpsURLConnection = (HttpsURLConnection) openConnection;
+            httpsURLConnection.setRequestMethod("GET");
+            httpsURLConnection.setRequestProperty("Accept", "application/json");
+            for (Map.Entry entry : this.c.entrySet()) {
+                httpsURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
+            }
+            int responseCode = httpsURLConnection.getResponseCode();
+            if (responseCode == 200) {
+                InputStream inputStream = httpsURLConnection.getInputStream();
+                BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(inputStream));
+                StringBuilder sb = new StringBuilder();
+                while (true) {
+                    String readLine = bufferedReader.readLine();
+                    if (readLine == null) {
+                        break;
+                    }
+                    sb.append(readLine);
+                }
+                bufferedReader.close();
+                inputStream.close();
+                JSONObject jSONObject = new JSONObject(sb.toString());
+                xj1 xj1Var = this.d;
+                this.a = (byte) 1;
+                if (xj1Var.invoke(jSONObject, this) == sz2Var) {
+                    return sz2Var;
+                }
+            } else {
+                this.a = (byte) 2;
+                w93Var.invoke("Bad response code: " + responseCode, this);
+                if (a8fVar == sz2Var) {
+                    return sz2Var;
+                }
+            }
         }
-        this.h.a(new rb0(null, fa0Var.a, dv8.c, null), new rh(this, taskCompletionSource, z, fa0Var, (byte) 6));
+        return a8fVar;
     }
 }

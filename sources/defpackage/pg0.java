@@ -3,7 +3,7 @@ package defpackage;
 import android.os.Parcel;
 import android.os.Parcelable;
 public final class pg0 extends c4 {
-    public static final Parcelable.Creator<pg0> CREATOR = new urg((byte) 16);
+    public static final Parcelable.Creator<pg0> CREATOR = new pvg((byte) 16);
     public tg0 a;
     public String b;
     public String c;
@@ -14,14 +14,14 @@ public final class pg0 extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = wwh.r(parcel, 20293);
-        wwh.k(parcel, 2, this.a, i);
-        wwh.l(parcel, 3, this.b);
-        wwh.l(parcel, 4, this.c);
-        wwh.o(parcel, 5, this.d, i);
-        wwh.o(parcel, 6, this.e, i);
-        wwh.m(parcel, 7, this.f);
-        wwh.o(parcel, 8, this.h, i);
-        wwh.s(parcel, r);
+        int r = n0i.r(parcel, 20293);
+        n0i.k(parcel, 2, this.a, i);
+        n0i.l(parcel, 3, this.b);
+        n0i.l(parcel, 4, this.c);
+        n0i.o(parcel, 5, this.d, i);
+        n0i.o(parcel, 6, this.e, i);
+        n0i.m(parcel, 7, this.f);
+        n0i.o(parcel, 8, this.h, i);
+        n0i.s(parcel, r);
     }
 }

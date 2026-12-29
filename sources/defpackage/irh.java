@@ -1,25 +1,12 @@
 package defpackage;
 
-import java.util.Map;
+import android.os.Parcel;
+import android.os.Parcelable;
 public abstract class irh {
-    public static int a(int i) {
-        if (i < 3) {
-            ebh.b(i, "expectedSize");
-            return i + 1;
-        } else if (i < 1073741824) {
-            return (int) Math.ceil(i / 0.75d);
-        } else {
-            return Integer.MAX_VALUE;
+    public static Object a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() != 0) {
+            return creator.createFromParcel(parcel);
         }
-    }
-
-    public static boolean b(Map map, Object obj) {
-        if (map == obj) {
-            return true;
-        }
-        if (obj instanceof Map) {
-            return map.entrySet().equals(((Map) obj).entrySet());
-        }
-        return false;
+        return null;
     }
 }

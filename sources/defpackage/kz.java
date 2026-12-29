@@ -62,10 +62,10 @@ public final class kz extends View {
         drawable.draw(canvas);
     }
 
-    public void setAttachBot(ppb ppbVar) {
-        qpb m0 = sy6.m0(ppbVar);
+    public void setAttachBot(wrb wrbVar) {
+        yrb m0 = zz6.m0(wrbVar);
         if (m0 != null) {
-            this.a.b0(yt5.b(m0.icon), "42_42", at3.f(m0.icon, aje.k5, 1.0f, null), "svg", ppbVar, 0);
+            this.a.b0(au5.b(m0.icon), "42_42", bt3.f(m0.icon, yle.k5, 1.0f, null), "svg", wrbVar, 0);
         }
     }
 

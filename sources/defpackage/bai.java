@@ -1,16 +1,13 @@
 package defpackage;
-
-import android.util.Log;
 public abstract class bai {
-    public static void a(String str) {
-        boolean isLoggable;
-        if (Log.isLoggable("FirebaseAppIndex", 3)) {
-            isLoggable = true;
-        } else {
-            isLoggable = Log.isLoggable("FirebaseAppIndex", 3);
-        }
-        if (isLoggable) {
-            Log.d("FirebaseAppIndex", str);
+    public final byte a = 1;
+
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                return ((jii) this).b.toString();
+            default:
+                return super.toString();
         }
     }
 }

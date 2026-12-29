@@ -1,28 +1,98 @@
 package defpackage;
 
+import android.graphics.Canvas;
 import android.graphics.Path;
-public class ghe extends Path {
-    public float a;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class ghe extends FrameLayout {
+    public final jhe a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
 
-    private ghe() {
-        this.a = 0.0f;
-    }
-
-    @Override
-    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
-        super.addRect(f, f2, f3, f4, direction);
-        if (f4 > this.a) {
-            this.a = f4;
+    public ghe(jhe jheVar, View view, boolean z) {
+        super(jheVar.getContext());
+        this.d = false;
+        this.e = true;
+        this.a = jheVar;
+        setWillNotDraw(false);
+        if (!z) {
+            setPadding(nm.M(12.66f), nm.M(9.33f), nm.M(12.66f), nm.M(9.33f));
         }
+        addView(view, euh.c(-1.0f, -1));
     }
 
     @Override
-    public final void reset() {
-        super.reset();
-        this.a = 0.0f;
-    }
-
-    public ghe(int i) {
-        this();
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float f;
+        float f2;
+        float f3;
+        Path path;
+        float f4;
+        Path path2;
+        Path path3;
+        boolean z = this.b;
+        jhe jheVar = this.a;
+        if (!z && !this.c) {
+            float f5 = jheVar.h;
+            float f6 = jheVar.h;
+            canvas2 = canvas;
+            canvas2.drawRect(f5, f5, getWidth() - f6, getHeight() + f6, jheVar.e);
+        } else {
+            canvas2 = canvas;
+            float M = nm.M(10.0f);
+            float[] fArr = jheVar.c;
+            float f7 = jheVar.h;
+            boolean z2 = this.b;
+            if (z2 && this.d) {
+                f = M;
+            } else {
+                f = 0.0f;
+            }
+            fArr[1] = f;
+            fArr[0] = f;
+            if (z2 && this.e) {
+                f2 = M;
+            } else {
+                f2 = 0.0f;
+            }
+            fArr[3] = f2;
+            fArr[2] = f2;
+            boolean z3 = this.c;
+            if (z3 && this.e) {
+                f3 = M;
+            } else {
+                f3 = 0.0f;
+            }
+            fArr[5] = f3;
+            fArr[4] = f3;
+            if (!z3 || !this.d) {
+                M = 0.0f;
+            }
+            fArr[7] = M;
+            fArr[6] = M;
+            path = jheVar.b;
+            path.rewind();
+            RectF rectF = nm.P;
+            float width = getWidth() - f7;
+            float height = getHeight();
+            if (this.c) {
+                f4 = -1.0f;
+            } else {
+                f4 = 1.0f;
+            }
+            rectF.set(f7, f7, width, (f4 * f7) + height);
+            if (!this.e) {
+                rectF.right += jheVar.f;
+            }
+            path2 = jheVar.b;
+            path2.addRoundRect(rectF, jheVar.c, Path.Direction.CW);
+            path3 = jheVar.b;
+            canvas2.drawPath(path3, jheVar.e);
+        }
+        super.onDraw(canvas2);
     }
 }

@@ -5,21 +5,23 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class gud extends TLMethod {
-    public long hash;
+    public int boosts;
+    public y4c channel;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return c8d.a(inputSerializedData, i, z);
+        return y1d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "feed.getInterestCategories";
+        return "channels.setBoostsToUnblockRestrictions";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1166402118);
-        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt32(-1388733202);
+        this.channel.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.boosts);
     }
 }

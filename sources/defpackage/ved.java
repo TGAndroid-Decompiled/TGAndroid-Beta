@@ -1,24 +1,22 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 public abstract class ved extends TLObject {
-    public static ved TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+    public static ved a(InputSerializedData inputSerializedData, int i, boolean z) {
         TLObject tLObject;
-        if (i != -512366993) {
-            if (i != 13456752) {
-                if (i != 1130879648) {
-                    tLObject = null;
-                } else {
-                    tLObject = new TLObject();
-                }
+        if (i != -1963942446) {
+            if (i != 223655517) {
+                tLObject = null;
             } else {
-                tLObject = new TLRPC.TL_payments_giveawayInfoResults_layer186();
+                tLObject = new TLObject();
             }
         } else {
-            tLObject = new TLObject();
+            ?? tLObject2 = new TLObject();
+            tLObject2.sets = new ArrayList<>();
+            tLObject = tLObject2;
         }
-        return (ved) TLObject.TLdeserialize("payments.GiveawayInfo", tLObject, inputSerializedData, i, z);
+        return (ved) TLObject.TLdeserialize("messages.FoundStickerSets", tLObject, inputSerializedData, i, z);
     }
 }

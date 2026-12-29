@@ -1,12 +1,19 @@
 package defpackage;
 
-import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 public abstract class ebd extends TLObject {
-    public int count;
-    public ArrayList<yxb> dialogs = new ArrayList<>();
-    public ArrayList<TLRPC.Message> messages = new ArrayList<>();
-    public ArrayList<tub> chats = new ArrayList<>();
-    public ArrayList<qzc> users = new ArrayList<>();
+    public static ebd a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -585598930) {
+            if (i != 2094949405) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            tLObject = new TLObject();
+        }
+        return (ebd) TLObject.TLdeserialize("help.AppConfig", tLObject, inputSerializedData, i, z);
+    }
 }

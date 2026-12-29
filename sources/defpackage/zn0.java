@@ -1,62 +1,62 @@
 package defpackage;
 
 import java.util.List;
-public final class zn0 implements wb4 {
+public final class zn0 implements xb4 {
     public final byte a;
-    public final pua b;
+    public final jwa b;
 
     public zn0(byte b) {
         this.a = b;
         switch (b) {
             case 1:
-                this.b = new pua(35152, 2, "image/png");
+                this.b = new jwa(35152, 2, "image/png");
                 return;
             default:
-                this.b = new pua(16973, 2, "image/bmp");
+                this.b = new jwa(16973, 2, "image/bmp");
                 return;
         }
     }
 
     @Override
-    public final wb4 a() {
+    public final xb4 a() {
         byte b = this.a;
         return this;
     }
 
     @Override
-    public final int b(xb4 xb4Var, o31 o31Var) {
+    public final int b(yb4 yb4Var, p31 p31Var) {
         byte b = this.a;
-        pua puaVar = this.b;
+        jwa jwaVar = this.b;
         switch (b) {
             case 0:
-                return puaVar.b(xb4Var, o31Var);
+                return jwaVar.b(yb4Var, p31Var);
             default:
-                return puaVar.b(xb4Var, o31Var);
+                return jwaVar.b(yb4Var, p31Var);
         }
     }
 
     @Override
-    public final boolean c(xb4 xb4Var) {
+    public final boolean c(yb4 yb4Var) {
         byte b = this.a;
-        pua puaVar = this.b;
+        jwa jwaVar = this.b;
         switch (b) {
             case 0:
-                return puaVar.c(xb4Var);
+                return jwaVar.c(yb4Var);
             default:
-                return puaVar.c(xb4Var);
+                return jwaVar.c(yb4Var);
         }
     }
 
     @Override
     public final void d(long j, long j2) {
         byte b = this.a;
-        pua puaVar = this.b;
+        jwa jwaVar = this.b;
         switch (b) {
             case 0:
-                puaVar.d(j, j2);
+                jwaVar.d(j, j2);
                 return;
             default:
-                puaVar.d(j, j2);
+                jwaVar.d(j, j2);
                 return;
         }
     }
@@ -64,20 +64,20 @@ public final class zn0 implements wb4 {
     @Override
     public final List e() {
         byte b = this.a;
-        xr4 xr4Var = dv5.b;
-        return oh9.e;
+        yr4 yr4Var = fv5.b;
+        return gj9.e;
     }
 
     @Override
-    public final void f(yb4 yb4Var) {
+    public final void f(zb4 zb4Var) {
         byte b = this.a;
-        pua puaVar = this.b;
+        jwa jwaVar = this.b;
         switch (b) {
             case 0:
-                puaVar.f(yb4Var);
+                jwaVar.f(zb4Var);
                 return;
             default:
-                puaVar.f(yb4Var);
+                jwaVar.f(zb4Var);
                 return;
         }
     }

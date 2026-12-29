@@ -4,25 +4,23 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 public final class h0e extends TLMethod {
-    public int hash;
-    public x7c stickerset;
+    public abc media;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.messages_StickerSet.TLdeserialize(inputSerializedData, i, z);
+        return Vector.TLDeserialize(inputSerializedData, i, z, new u9d((byte) 17));
     }
 
     @Override
     public final String getName() {
-        return "messages.getStickerSet";
+        return "messages.getAttachedStickers";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-928977804);
-        this.stickerset.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.hash);
+        outputSerializedData.writeInt32(-866424884);
+        this.media.serializeToStream(outputSerializedData);
     }
 }

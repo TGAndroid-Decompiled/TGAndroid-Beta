@@ -1,36 +1,70 @@
 package defpackage;
+public final class jy8 implements d05 {
+    public static final jy8 a;
+    private static final oia descriptor;
 
-import android.graphics.RectF;
-import java.util.ArrayList;
-import java.util.Arrays;
-import org.telegram.ui.ProfileActivity;
-public final class jy8 implements Runnable {
-    public final byte a;
-    public final qzc b;
-
-    public jy8(qzc qzcVar, byte b) {
-        this.a = b;
-        this.b = qzcVar;
+    static {
+        ?? obj = new Object();
+        a = obj;
+        yq8 yq8Var = new yq8("com.google.firebase.sessions.ProcessData", obj, 2);
+        yq8Var.j("pid", false);
+        yq8Var.j("uuid", false);
+        descriptor = yq8Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        qzc qzcVar = this.b;
-        switch (b) {
-            case 0:
-                RectF rectF = ProfileActivity.o7;
-                nm.g("@" + n6f.p(qzcVar));
-                return;
-            case 1:
-                mu8.c1(new ArrayList(Arrays.asList(qzcVar)));
-                return;
-            case 2:
-                mu8.c1(new ArrayList(Arrays.asList(qzcVar)));
-                return;
-            default:
-                mu8.c1(new ArrayList(Arrays.asList(qzcVar)));
-                return;
+    public final e46[] a() {
+        return new e46[]{ky5.a, fnb.a};
+    }
+
+    @Override
+    public final void b(d50 d50Var, Object obj) {
+        ly8 ly8Var = (ly8) obj;
+        ly8Var.getClass();
+        oia oiaVar = descriptor;
+        d50 a2 = d50Var.a(oiaVar);
+        int i = ly8Var.a;
+        a2.c(oiaVar, 0);
+        a2.d(i);
+        String str = ly8Var.b;
+        str.getClass();
+        a2.c(oiaVar, 1);
+        a2.k(str);
+        a2.l(oiaVar);
+    }
+
+    @Override
+    public final Object c(cmi cmiVar) {
+        oia oiaVar = descriptor;
+        cmi a2 = cmiVar.a(oiaVar);
+        String str = null;
+        boolean z = true;
+        int i = 0;
+        int i2 = 0;
+        while (z) {
+            int c = a2.c(oiaVar);
+            if (c != -1) {
+                if (c != 0) {
+                    if (c == 1) {
+                        str = a2.n(oiaVar, 1);
+                        i |= 2;
+                    } else {
+                        throw new v36(c);
+                    }
+                } else {
+                    i2 = a2.e(oiaVar, 0);
+                    i |= 1;
+                }
+            } else {
+                z = false;
+            }
         }
+        a2.o(oiaVar);
+        return new ly8(i, i2, str);
+    }
+
+    @Override
+    public final oia d() {
+        return descriptor;
     }
 }

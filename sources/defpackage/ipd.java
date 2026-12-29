@@ -1,33 +1,29 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
 public final class ipd extends TLMethod {
-    public b9c bot;
-    public String lang_code;
-    public ArrayList<TLRPC.InputMedia> media = new ArrayList<>();
+    private int flags;
+    public boolean sensitive_enabled;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override
     public final String getName() {
-        return "bots.deletePreviewMedia";
+        return "account.setContentSettings";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(755054003);
-        this.bot.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.lang_code);
-        Vector.serialize(outputSerializedData, this.media);
+        outputSerializedData.writeInt32(-1250643605);
+        int flag = TLObject.setFlag(this.flags, 1, this.sensitive_enabled);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
     }
 }

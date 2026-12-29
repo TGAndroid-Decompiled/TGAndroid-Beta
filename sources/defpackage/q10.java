@@ -4,22 +4,22 @@ import android.util.SparseArray;
 import j$.util.Objects;
 import java.util.List;
 public final class q10 {
-    public static final oh9 e;
+    public static final gj9 e;
     public static final q10 f;
-    public static final oh9 g;
-    public static final hv5 h;
+    public static final gj9 g;
+    public static final jv5 h;
     public final SparseArray a = new SparseArray();
     public final int b;
-    public final dv5 c;
-    public final dv5 d;
+    public final fv5 c;
+    public final fv5 d;
 
     static {
-        oh9 u = dv5.u(12);
+        gj9 u = fv5.u(12);
         e = u;
-        f = new q10(dv5.u(p10.d), u, oh9.e);
+        f = new q10(fv5.u(p10.d), u, gj9.e);
         Object[] objArr = {2, 5, 6};
-        oth.a(3, objArr);
-        g = dv5.o(3, objArr);
+        fxh.a(3, objArr);
+        g = fv5.o(3, objArr);
         wq wqVar = new wq(4);
         wqVar.x(5, 6);
         wqVar.x(17, 6);
@@ -32,9 +32,9 @@ public final class q10 {
         h = wqVar.d(true);
     }
 
-    public q10(oh9 oh9Var, dv5 dv5Var, List list) {
-        for (int i = 0; i < oh9Var.d; i++) {
-            p10 p10Var = (p10) oh9Var.get(i);
+    public q10(gj9 gj9Var, fv5 fv5Var, List list) {
+        for (int i = 0; i < gj9Var.d; i++) {
+            p10 p10Var = (p10) gj9Var.get(i);
             this.a.put(p10Var.a, p10Var);
         }
         int i2 = 0;
@@ -42,12 +42,12 @@ public final class q10 {
             i2 = Math.max(i2, ((p10) this.a.valueAt(i3)).b);
         }
         this.b = i2;
-        this.c = dv5.q(dv5Var);
-        this.d = dv5.q(list);
+        this.c = fv5.q(fv5Var);
+        this.d = fv5.q(list);
     }
 
-    public static oh9 a(int[] iArr, int i) {
-        bv5 p = dv5.p();
+    public static gj9 a(int[] iArr, int i) {
+        dv5 p = fv5.p();
         if (iArr == null) {
             iArr = new int[0];
         }
@@ -61,15 +61,15 @@ public final class q10 {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.q10.b(android.content.Context, android.content.Intent, n10, android.media.AudioDeviceInfo, java.util.List):q10");
     }
 
-    public final android.util.Pair c(defpackage.n10 r14, defpackage.dt4 r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.q10.c(n10, dt4):android.util.Pair");
+    public final android.util.Pair c(defpackage.n10 r14, defpackage.et4 r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.q10.c(n10, et4):android.util.Pair");
     }
 
     public final boolean equals(Object obj) {
         if (this != obj) {
             if (obj instanceof q10) {
                 q10 q10Var = (q10) obj;
-                if (t7f.n(this.a, q10Var.a) && this.b == q10Var.b && Objects.equals(this.c, q10Var.c) && Objects.equals(this.d, q10Var.d)) {
+                if (lbf.n(this.a, q10Var.a) && this.b == q10Var.b && Objects.equals(this.c, q10Var.c) && Objects.equals(this.d, q10Var.d)) {
                     return true;
                 }
                 return false;
@@ -80,7 +80,7 @@ public final class q10 {
     }
 
     public final int hashCode() {
-        int o = t7f.o(this.a);
+        int o = lbf.o(this.a);
         int hashCode = Objects.hashCode(this.c);
         return Objects.hashCode(this.d) + ((hashCode + ((o + (this.b * 31)) * 31)) * 31);
     }

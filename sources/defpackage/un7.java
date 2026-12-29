@@ -1,27 +1,26 @@
 package defpackage;
-public final class un7 implements Runnable {
-    public final byte a;
-    public final wn7 b;
 
-    public un7(wn7 wn7Var, byte b) {
-        this.a = b;
-        this.b = wn7Var;
+import android.util.SparseArray;
+public final class un7 {
+    public final SparseArray a;
+    public m14 b;
+
+    public un7(int i) {
+        this.a = new SparseArray(i);
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        wn7 wn7Var = this.b;
-        switch (b) {
-            case 0:
-                wn7Var.A();
-                return;
-            case 1:
-                wn7Var.a();
-                return;
-            default:
-                wn7Var.p(true);
-                return;
+    public final void a(m14 m14Var, int i, int i2) {
+        int a = m14Var.a(i);
+        SparseArray sparseArray = this.a;
+        un7 un7Var = (un7) sparseArray.get(a);
+        if (un7Var == null) {
+            un7Var = new un7(1);
+            sparseArray.put(m14Var.a(i), un7Var);
+        }
+        if (i2 > i) {
+            un7Var.a(m14Var, i + 1, i2);
+        } else {
+            un7Var.b = m14Var;
         }
     }
 }

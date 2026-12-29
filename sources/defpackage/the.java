@@ -1,57 +1,18 @@
 package defpackage;
+public final class the {
+    public pj9 a;
+    public boolean b;
+    public tc4[] c;
+    public char d;
 
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
-public final class the extends MetricAffectingSpan {
-    public final int a;
-    public final she b;
-
-    public the(she sheVar, int i) {
-        this.b = sheVar;
-        if (i > 0) {
-            this.a = i;
+    public final n8g a() {
+        boolean z;
+        if (this.a != null) {
+            z = true;
+        } else {
+            z = false;
         }
-    }
-
-    public final void a(TextPaint textPaint) {
-        she sheVar = this.b;
-        if (esg.a(sheVar.a, 49152)) {
-            float textSize = textPaint.getTextSize();
-            textPaint.setTextSize(0.75f * textSize);
-            if (esg.a(sheVar.a, 32768)) {
-                textPaint.baselineShift -= (int) (textSize * 0.35f);
-            } else if (esg.a(sheVar.a, 16384)) {
-                textPaint.baselineShift += (int) (textSize * 0.12f);
-            }
-        }
-    }
-
-    public final boolean b() {
-        if ((this.b.a & 256) > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        int i = this.a;
-        if (i != 0) {
-            textPaint.setTextSize(i);
-        }
-        a(textPaint);
-        textPaint.setFlags(textPaint.getFlags() | 128);
-        this.b.a(textPaint);
-    }
-
-    @Override
-    public final void updateMeasureState(TextPaint textPaint) {
-        int i = this.a;
-        if (i != 0) {
-            textPaint.setTextSize(i);
-        }
-        a(textPaint);
-        textPaint.setFlags(textPaint.getFlags() | 128);
-        this.b.a(textPaint);
+        ryh.a("execute parameter required", z);
+        return new n8g(this, this.c, this.b, this.d);
     }
 }

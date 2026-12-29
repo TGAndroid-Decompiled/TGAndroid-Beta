@@ -1,4 +1,4 @@
 package defpackage;
 public interface yy {
-    se6 apply(Object obj);
+    we6 apply(Object obj);
 }

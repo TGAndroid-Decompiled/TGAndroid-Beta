@@ -1,25 +1,29 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class qkd extends TLMethod {
-    public long hash;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return izb.a(inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.Vector;
+public final class qkd extends TLObject {
+    public ArrayList<k2d> users;
+    public ArrayList<vuc> views;
 
     @Override
     public final String getName() {
-        return "account.getDefaultBackgroundEmojis";
+        return "stories.storyViews";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.views = Vector.deserialize(inputSerializedData, new akd((byte) 5), z);
+        this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1509246514);
-        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt32(-560009955);
+        Vector.serialize(outputSerializedData, this.views);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

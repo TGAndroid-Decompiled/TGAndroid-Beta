@@ -1,5 +1,3 @@
 package defpackage;
-
-import java.util.RandomAccess;
-public abstract class dzg extends fug implements RandomAccess {
+public final class dzg extends i5g {
 }

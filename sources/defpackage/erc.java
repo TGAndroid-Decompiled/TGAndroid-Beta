@@ -2,36 +2,23 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class erc extends TLObject {
-    public double current;
-    public double previous;
+public class erc extends lqc {
+    public static final int constructor = 608050278;
+    public int progress;
 
-    public static erc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (-884757282 != i) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
-        }
-        return (erc) TLObject.TLdeserialize("statsAbsValueAndPrev", tLObject, inputSerializedData, i, z);
+    @Override
+    public String getName() {
+        return "sendMessageUploadRoundAction";
     }
 
     @Override
-    public final String getName() {
-        return "statsAbsValueAndPrev";
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.progress = inputSerializedData.readInt32(z);
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.current = inputSerializedData.readDouble(z);
-        this.previous = inputSerializedData.readDouble(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-884757282);
-        outputSerializedData.writeDouble(this.current);
-        outputSerializedData.writeDouble(this.previous);
+    public void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(608050278);
+        outputSerializedData.writeInt32(this.progress);
     }
 }

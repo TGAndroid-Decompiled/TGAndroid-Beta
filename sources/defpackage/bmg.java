@@ -1,131 +1,48 @@
 package defpackage;
+public final class bmg implements gog {
+    public final short a;
 
-import j$.util.SortedSet;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.NavigableSet;
-public abstract class bmg extends skg implements NavigableSet, Iterable, SortedSet {
-    public final transient Comparator s;
-    public transient bmg w;
-
-    public bmg(Comparator comparator) {
-        super((byte) 4);
-        this.s = comparator;
-    }
-
-    public static fog E(Comparator comparator) {
-        if (ing.b != comparator) {
-            jig jigVar = dkg.n;
-            return new fog(ung.w, comparator);
-        }
-        return fog.y;
+    public bmg(int i) {
+        this.a = i;
     }
 
     @Override
-    public final bmg descendingSet() {
-        fog fogVar = this.w;
-        if (fogVar == null) {
-            fog fogVar2 = (fog) this;
-            Comparator reverseOrder = Collections.reverseOrder(fogVar2.s);
-            if (fogVar2.isEmpty()) {
-                fogVar = E(reverseOrder);
-            } else {
-                fogVar = new fog(fogVar2.x.y(), reverseOrder);
+    public final Class annotationType() {
+        return gog.class;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof gog) {
+                gog gogVar = (gog) obj;
+                if (this.a == gogVar.zza() && aog.a.equals(gogVar.zzb())) {
+                    return true;
+                }
+                return false;
             }
-            this.w = fogVar;
-            fogVar.w = this;
+            return false;
         }
-        return fogVar;
+        return true;
     }
 
     @Override
-    public final fog subSet(Object obj, boolean z, Object obj2, boolean z2) {
-        obj.getClass();
-        obj2.getClass();
-        if (this.s.compare(obj, obj2) <= 0) {
-            fog fogVar = (fog) this;
-            fog H = fogVar.H(fogVar.G(obj, z), fogVar.x.size());
-            return H.H(0, H.F(obj2, z2));
-        }
-        q78.d();
-        return null;
-    }
-
-    public final void addFirst(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    public final void addLast(Object obj) {
-        throw new UnsupportedOperationException();
+    public final int hashCode() {
+        return (this.a ^ 14552422) + (aog.a.hashCode() ^ 2041407134);
     }
 
     @Override
-    public final Comparator comparator() {
-        return this.s;
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + aog.a + ')';
     }
 
     @Override
-    public abstract Object first();
-
-    public final Object getFirst() {
-        return first();
-    }
-
-    public final Object getLast() {
-        return last();
+    public final int zza() {
+        return this.a;
     }
 
     @Override
-    public final java.util.SortedSet headSet(Object obj) {
-        obj.getClass();
-        fog fogVar = (fog) this;
-        return fogVar.H(0, fogVar.F(obj, false));
-    }
-
-    @Override
-    public abstract Object last();
-
-    @Override
-    public final Object pollFirst() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final Object pollLast() {
-        throw new UnsupportedOperationException();
-    }
-
-    public final Object removeFirst() {
-        throw new UnsupportedOperationException();
-    }
-
-    public final Object removeLast() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final java.util.SortedSet subSet(Object obj, Object obj2) {
-        return subSet(obj, true, obj2, false);
-    }
-
-    @Override
-    public final java.util.SortedSet tailSet(Object obj) {
-        obj.getClass();
-        fog fogVar = (fog) this;
-        return fogVar.H(fogVar.G(obj, true), fogVar.x.size());
-    }
-
-    @Override
-    public final NavigableSet headSet(Object obj, boolean z) {
-        obj.getClass();
-        fog fogVar = (fog) this;
-        return fogVar.H(0, fogVar.F(obj, z));
-    }
-
-    @Override
-    public final NavigableSet tailSet(Object obj, boolean z) {
-        obj.getClass();
-        fog fogVar = (fog) this;
-        return fogVar.H(fogVar.G(obj, z), fogVar.x.size());
+    public final aog zzb() {
+        return aog.a;
     }
 }

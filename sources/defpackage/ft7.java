@@ -1,91 +1,76 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class ft7 extends hl8 {
-    public ImageReceiver a;
-    public final int b;
-    public final xa7 c;
-    public final st7 d;
+import android.util.SparseArray;
+public enum ft7 {
+    UNKNOWN_MOBILE_SUBTYPE(0),
+    GPRS(1),
+    EDGE(2),
+    UMTS(3),
+    CDMA(4),
+    EVDO_0(5),
+    EVDO_A(6),
+    RTT(7),
+    HSDPA(8),
+    HSUPA(9),
+    HSPA(10),
+    IDEN(11),
+    EVDO_B(12),
+    LTE_CA(13),
+    TD_SCDMA(14),
+    IWLAN(15),
+    LTE_CA(16),
+    TD_SCDMA(17),
+    IWLAN(18),
+    LTE_CA(19),
+    COMBINED(100);
+    
+    public static final SparseArray a;
 
-    public ft7(st7 st7Var, int i, xa7 xa7Var) {
-        this.d = st7Var;
-        this.b = i;
-        this.c = xa7Var;
+    static {
+        ft7 ft7Var;
+        ft7 ft7Var2;
+        ft7 ft7Var3;
+        ft7 ft7Var4;
+        ft7 ft7Var5;
+        ft7 ft7Var6;
+        ft7 ft7Var7;
+        ft7 ft7Var8;
+        ft7 ft7Var9;
+        ft7 ft7Var10;
+        ft7 ft7Var11;
+        ft7 ft7Var12;
+        ft7 ft7Var13;
+        ft7 ft7Var14;
+        ft7 ft7Var15;
+        ft7 ft7Var16;
+        ft7 ft7Var17;
+        ft7 ft7Var18;
+        ft7 ft7Var19;
+        ft7 ft7Var20;
+        SparseArray sparseArray = new SparseArray();
+        a = sparseArray;
+        sparseArray.put(0, ft7Var);
+        sparseArray.put(1, ft7Var2);
+        sparseArray.put(2, ft7Var3);
+        sparseArray.put(3, ft7Var4);
+        sparseArray.put(4, ft7Var5);
+        sparseArray.put(5, ft7Var6);
+        sparseArray.put(6, ft7Var7);
+        sparseArray.put(7, ft7Var8);
+        sparseArray.put(8, ft7Var9);
+        sparseArray.put(9, ft7Var10);
+        sparseArray.put(10, ft7Var11);
+        sparseArray.put(11, ft7Var12);
+        sparseArray.put(12, ft7Var13);
+        sparseArray.put(13, ft7Var14);
+        sparseArray.put(14, ft7Var15);
+        sparseArray.put(15, ft7Var16);
+        sparseArray.put(16, ft7Var17);
+        sparseArray.put(17, ft7Var18);
+        sparseArray.put(18, ft7Var19);
+        sparseArray.put(19, ft7Var20);
     }
 
-    @Override
-    public final void C() {
-        ImageReceiver imageReceiver = this.a;
-        if (imageReceiver != null) {
-            imageReceiver.t0(true, true);
-        }
-        this.a = null;
-    }
-
-    @Override
-    public final ol8 M(xa7 xa7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        cg0 cg0Var;
-        if (xa7Var != null) {
-            st7 st7Var = this.d;
-            ot7[] ot7VarArr = st7Var.b;
-            int length = ot7VarArr.length;
-            int i2 = 0;
-            while (true) {
-                if (i2 >= length) {
-                    break;
-                }
-                nt7 nt7Var = ot7VarArr[i2].h;
-                if (nt7Var != null && nt7Var.K) {
-                    for (int i3 = 0; i3 < nt7Var.getChildCount(); i3++) {
-                        View childAt = nt7Var.getChildAt(i3);
-                        if (childAt instanceof xd4) {
-                            xd4 xd4Var = (xd4) childAt;
-                            ArrayList<xa7> media = xd4Var.getMedia();
-                            for (int i4 = 0; i4 < media.size(); i4++) {
-                                xa7 xa7Var2 = media.get(i4);
-                                if (xa7Var2.j1() == xa7Var.j1() && xa7.E0(xa7Var2.k) == xa7.E0(xa7Var.k)) {
-                                    ArrayList arrayList = xd4Var.Q;
-                                    if (i4 >= 0 && i4 < arrayList.size()) {
-                                        cg0Var = (cg0) arrayList.get(i4);
-                                    } else {
-                                        cg0Var = null;
-                                    }
-                                    if (cg0Var != null && cg0Var.isAttachedToWindow() && cg0Var.getAlpha() > 0.0f) {
-                                        int[] iArr = new int[2];
-                                        cg0Var.getLocationInWindow(iArr);
-                                        ol8 ol8Var = new ol8();
-                                        ol8Var.b = iArr[0];
-                                        ol8Var.c = iArr[1];
-                                        ol8Var.d = nt7Var;
-                                        nt7Var.getLocationInWindow(iArr);
-                                        ol8Var.n = -iArr[1];
-                                        ImageReceiver imageReceiver = cg0Var.getImageReceiver();
-                                        ol8Var.a = imageReceiver;
-                                        ol8Var.e = imageReceiver.o();
-                                        ol8Var.h = ol8Var.a.y();
-                                        ol8Var.f = xa7.E0(xa7Var.k);
-                                        ol8Var.j = st7Var.R0();
-                                        this.a = ol8Var.a;
-                                        return ol8Var;
-                                    }
-                                }
-                            }
-                            continue;
-                        }
-                    }
-                    continue;
-                }
-                i2++;
-            }
-        }
-        return null;
-    }
-
-    @Override
-    public final void Y(yv1 yv1Var) {
-        this.d.K1(yv1Var, this.b, this.c);
+    ft7(int i) {
     }
 }

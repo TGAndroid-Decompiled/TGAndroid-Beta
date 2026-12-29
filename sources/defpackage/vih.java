@@ -1,20 +1,30 @@
 package defpackage;
-
-import android.os.Build;
-import android.widget.EdgeEffect;
 public abstract class vih {
-    public static float a(EdgeEffect edgeEffect) {
-        if (Build.VERSION.SDK_INT >= 31) {
-            return uw3.b(edgeEffect);
-        }
-        return 0.0f;
-    }
+    public static fta a;
 
-    public static float b(EdgeEffect edgeEffect, float f, float f2) {
-        if (Build.VERSION.SDK_INT >= 31) {
-            return uw3.c(edgeEffect, f, f2);
+    public static final void a() {
+        try {
+            fta ftaVar = a;
+            if (ftaVar == null) {
+                ftaVar = (fta) ((u73) ((eo4) en4.c().b(eo4.class))).o.mo6get();
+                ftaVar.getClass();
+                a = ftaVar;
+            }
+            if (ftaVar != null) {
+                if (ftaVar.i) {
+                    if (ftaVar != null) {
+                        ftaVar.a();
+                        return;
+                    } else {
+                        vy5.f("sharedSessionRepository");
+                        throw null;
+                    }
+                }
+                return;
+            }
+            vy5.f("sharedSessionRepository");
+            throw null;
+        } catch (Exception unused) {
         }
-        tw3.a(edgeEffect, f, f2);
-        return f;
     }
 }

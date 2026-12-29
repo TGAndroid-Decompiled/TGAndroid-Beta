@@ -1,27 +1,6 @@
 package defpackage;
-public final class gdb implements Runnable {
-    public final byte a;
-    public final deb b;
-
-    public gdb(deb debVar, byte b) {
-        this.a = b;
-        this.b = debVar;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        deb debVar = this.b;
-        switch (b) {
-            case 0:
-                debVar.s = true;
-                debVar.l.edit().putBoolean("read_loaded", true).apply();
-                return;
-            case 1:
-            default:
-                debVar.R = false;
-                debVar.S = null;
-                return;
-        }
+public final class gdb extends k41 {
+    public gdb(android.content.Context r15, org.telegram.tgnet.TLObject r16, int r17, int r18, org.telegram.tgnet.TLRPC.Document r19, defpackage.ule r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gdb.<init>(android.content.Context, org.telegram.tgnet.TLObject, int, int, org.telegram.tgnet.TLRPC$Document, ule):void");
     }
 }

@@ -6,25 +6,25 @@ import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 public final class kqd extends TLMethod {
-    public TLRPC.TL_chatBannedRights banned_rights;
-    public h2c channel;
-    public p5c participant;
+    public g6c file;
+    public String file_name;
+    public String mime_type;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
+        return TLRPC.Document.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "channels.editBanned";
+        return "account.uploadRingtone";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1763259007);
-        this.channel.serializeToStream(outputSerializedData);
-        this.participant.serializeToStream(outputSerializedData);
-        this.banned_rights.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-2095414366);
+        this.file.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.file_name);
+        outputSerializedData.writeString(this.mime_type);
     }
 }

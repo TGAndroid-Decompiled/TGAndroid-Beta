@@ -1,72 +1,57 @@
 package defpackage;
+public final class xc6 implements Runnable {
+    public final byte a;
+    public final dd6 b;
+    public final String c;
 
-import android.os.Bundle;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
-public final class xc6 extends jj5 {
-    public xc6(zc6 zc6Var, Bundle bundle) {
-        super(bundle);
-    }
-
-    public final void H0(TLObject tLObject, HashSet hashSet, TLRPC.TL_error tL_error) {
-        int i = 0;
-        if (tLObject instanceof ezc) {
-            ezc ezcVar = (ezc) tLObject;
-            gj7.w1(this.currentAccount).q4(ezcVar.users, false);
-            gj7.w1(this.currentAccount).j4(ezcVar.chats, false);
-            ArrayList A0 = gj7.A0(ezcVar, hvc.class);
-            int size = A0.size();
-            a1c a1cVar = null;
-            while (i < size) {
-                Object obj = A0.get(i);
-                i++;
-                a1cVar = ((hvc) obj).call;
-            }
-            if (LaunchActivity.N1 != null && a1cVar != null) {
-                ?? tLObject2 = new TLObject();
-                tLObject2.id = a1cVar.id;
-                tLObject2.access_hash = a1cVar.access_hash;
-                yhf.g(LaunchActivity.N1, this.currentAccount, tLObject2, false, a1cVar, hashSet);
-            }
-        } else if (tLObject instanceof ogd) {
-            ogd ogdVar = (ogd) tLObject;
-            gj7.w1(this.currentAccount).q4(ogdVar.users, false);
-            gj7.w1(this.currentAccount).j4(ogdVar.chats, false);
-            if (LaunchActivity.N1 != null) {
-                ?? tLObject3 = new TLObject();
-                a1c a1cVar2 = ogdVar.call;
-                tLObject3.id = a1cVar2.id;
-                tLObject3.access_hash = a1cVar2.access_hash;
-                yhf.g(LaunchActivity.N1, this.currentAccount, tLObject3, false, a1cVar2, hashSet);
-            }
-        } else if (tL_error != null) {
-            zc6.d().g0(tL_error, false);
-        }
+    public xc6(dd6 dd6Var, String str, byte b) {
+        this.a = b;
+        this.b = dd6Var;
+        this.c = str;
     }
 
     @Override
-    public final void z0(HashSet hashSet) {
-        if (hashSet.size() == 1) {
-            qzc b2 = getMessagesController().b2((Long) hashSet.iterator().next());
-            rzc c2 = getMessagesController().c2(b2.id);
-            if (c2 == null) {
-                ?? tLMethod = new TLMethod();
-                tLMethod.id = getMessagesController().s1(b2.id);
-                getConnectionsManager().sendRequest(tLMethod, new i04(this, b2, (byte) 18));
+    public final void run() {
+        byte b = this.a;
+        String str = this.c;
+        dd6 dd6Var = this.b;
+        switch (b) {
+            case 0:
+                if ("disable".equalsIgnoreCase(str)) {
+                    dd6Var.y("disablePasscodeRow");
+                }
+                if ("change".equalsIgnoreCase(str)) {
+                    dd6Var.y("changePasscodeRow");
+                }
+                if ("auto-lock".equalsIgnoreCase(str)) {
+                    dd6Var.y("autoLockRow");
+                }
+                if ("fingerprint".equalsIgnoreCase(str)) {
+                    dd6Var.y("fingerprintRow");
+                    return;
+                }
                 return;
-            }
-            yhf.m(b2, false, c2.video_calls_available, getParentActivity(), c2, getAccountInstance());
-        } else {
-            ?? tLMethod2 = new TLMethod();
-            tLMethod2.random_id = Utilities.b.nextInt();
-            ConnectionsManager.getInstance(this.currentAccount).sendRequest(tLMethod2, new i04(this, hashSet, (byte) 19));
+            case 1:
+                if ("disable".equalsIgnoreCase(str)) {
+                    dd6Var.y("turnPasswordOffRow");
+                }
+                if ("change".equalsIgnoreCase(str)) {
+                    dd6Var.y("changePasswordRow");
+                }
+                if ("change-email".equalsIgnoreCase(str)) {
+                    dd6Var.y("emailRow");
+                    return;
+                }
+                return;
+            case 2:
+                dd6Var.x(str);
+                return;
+            default:
+                if (dd6Var.a()) {
+                    dd6Var.x(str);
+                    return;
+                }
+                return;
         }
-        finishFragment();
     }
 }

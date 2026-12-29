@@ -1,50 +1,29 @@
 package defpackage;
-
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.InputStream;
-public final class hgb implements igb, dtf {
+public final class hgb implements Runnable {
     public final byte a;
-    public final File b;
+    public final igb b;
+    public final flc c;
 
-    public hgb(File file, byte b) {
+    public hgb(igb igbVar, flc flcVar, byte b) {
         this.a = b;
-        this.b = file;
+        this.b = igbVar;
+        this.c = flcVar;
     }
 
     @Override
-    public final InputStream a() {
+    public final void run() {
         byte b = this.a;
-        File file = this.b;
-        switch (b) {
-            case 2:
-                return new FileInputStream(file);
-            case 3:
-                if (!file.exists()) {
-                    return null;
-                }
-                return new FileInputStream(file);
-            case 4:
-                if (!file.exists()) {
-                    return null;
-                }
-                return new FileInputStream(file);
-            default:
-                return new FileInputStream(file);
-        }
-    }
-
-    @Override
-    public final Bitmap g(BitmapFactory.Options options) {
-        byte b = this.a;
-        File file = this.b;
+        flc flcVar = this.c;
+        igb igbVar = this.b;
         switch (b) {
             case 0:
-                return BitmapFactory.decodeFile(file.getPath(), options);
+                for (int i = 0; i < flcVar.stories.size(); i++) {
+                    igbVar.l(gj3.n(flcVar.peer), flcVar.stories.get(i));
+                }
+                return;
             default:
-                return BitmapFactory.decodeFile(file.getPath(), options);
+                igbVar.g(gj3.n(flcVar.peer), flcVar);
+                return;
         }
     }
 }

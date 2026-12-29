@@ -1,35 +1,35 @@
 package defpackage;
 public final class m50 implements Runnable {
     public final byte a;
-    public final v37 b;
-    public final tb3 c;
+    public final c57 b;
+    public final ub3 c;
 
-    public m50(v37 v37Var, tb3 tb3Var, byte b) {
+    public m50(c57 c57Var, ub3 ub3Var, byte b) {
         this.a = b;
-        this.b = v37Var;
-        this.c = tb3Var;
+        this.b = c57Var;
+        this.c = ub3Var;
     }
 
     @Override
     public final void run() {
         switch (this.a) {
             case 0:
-                v37 v37Var = this.b;
-                tb3 tb3Var = this.c;
-                synchronized (tb3Var) {
+                c57 c57Var = this.b;
+                ub3 ub3Var = this.c;
+                synchronized (ub3Var) {
                 }
-                String str = t7f.a;
-                ic3 ic3Var = ((y94) ((q50) v37Var.c)).a.s;
-                al R = ic3Var.R((a67) ic3Var.d.e);
-                ic3Var.V(R, 1013, new ec3(R, tb3Var, (byte) 19));
+                String str = lbf.a;
+                jc3 jc3Var = ((z94) ((q50) c57Var.c)).a.s;
+                al R = jc3Var.R((h77) jc3Var.d.e);
+                jc3Var.V(R, 1013, new fc3(R, ub3Var, (byte) 19));
                 return;
             default:
-                v37 v37Var2 = this.b;
-                tb3 tb3Var2 = this.c;
-                String str2 = t7f.a;
-                ic3 ic3Var2 = ((y94) ((q50) v37Var2.c)).a.s;
-                al U = ic3Var2.U();
-                ic3Var2.V(U, 1007, new ec3(U, tb3Var2, (byte) 14));
+                c57 c57Var2 = this.b;
+                ub3 ub3Var2 = this.c;
+                String str2 = lbf.a;
+                jc3 jc3Var2 = ((z94) ((q50) c57Var2.c)).a.s;
+                al U = jc3Var2.U();
+                jc3Var2.V(U, 1007, new fc3(U, ub3Var2, (byte) 14));
                 return;
         }
     }

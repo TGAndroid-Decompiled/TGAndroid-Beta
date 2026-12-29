@@ -1,186 +1,182 @@
 package defpackage;
 
-import java.io.BufferedInputStream;
-import java.io.FilterInputStream;
-import java.io.IOException;
-public final class np6 extends FilterInputStream {
-    public final byte a;
+import android.app.Dialog;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PasscodeActivity;
+import org.telegram.ui.Wallet.c;
+public final class np6 extends e {
+    public n82 a;
+    public ch9 b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int h;
+    public int n;
+    public int r;
+    public int s;
+    public int w;
 
-    public np6(BufferedInputStream bufferedInputStream, byte b) {
-        super(bufferedInputStream);
-        this.a = b;
+    @Override
+    public final void addThemeColorKeys(HashSet hashSet) {
+        super.addThemeColorKeys(hashSet);
+        hashSet.add(Integer.valueOf(yle.g6));
+        hashSet.add(Integer.valueOf(yle.t6));
+        hashSet.add(Integer.valueOf(yle.A6));
+        hashSet.add(Integer.valueOf(yle.v6));
+        hashSet.add(Integer.valueOf(yle.V6));
+        hashSet.add(Integer.valueOf(yle.F6));
+        hashSet.add(Integer.valueOf(yle.j7));
+        hashSet.add(Integer.valueOf(yle.X6));
+        hashSet.add(Integer.valueOf(yle.c6));
+        hashSet.add(Integer.valueOf(yle.n8));
+        hashSet.add(Integer.valueOf(yle.u8));
+        hashSet.add(Integer.valueOf(yle.p8));
+        hashSet.add(Integer.valueOf(yle.m8));
+        hashSet.add(Integer.valueOf(yle.X5));
     }
 
-    public static int a(int i) {
-        if (i >= 48 && i <= 57) {
-            return i - 48;
+    @Override
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(2131231249);
+        this.simpleActionBar.setTitle(fj6.M0(2131748347, null));
+        lr5 lr5Var = this.parentLayout;
+        if (lr5Var != null && ((ActionBarLayout) lr5Var).W0) {
+            this.simpleActionBar.setOccupyStatusBar(false);
         }
-        if (i >= 65 && i <= 70) {
-            return i - 55;
-        }
-        if (i >= 97 && i <= 102) {
-            return i - 87;
-        }
-        return 0;
+        this.simpleActionBar.setActionBarMenuOnItemClick(new gz5(this, (byte) 6));
+        this.a = new n82(this, context, (byte) 10);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.fragmentView = frameLayout;
+        ch9 ch9Var = new ch9(context, null);
+        this.b = ch9Var;
+        ch9Var.setVerticalScrollBarEnabled(false);
+        this.b.setLayoutManager(new xb6(1, false));
+        frameLayout.addView(this.b, euh.e(-1, -1, 51));
+        this.b.setAdapter(this.a);
+        this.b.setOnItemClickListener(new mp6(this));
+        this.b.z1();
+        this.b.setSectionsDrawBackground(true);
+        return this.fragmentView;
     }
 
-    public final void b(int i, byte[] bArr) {
-        int i2 = 0;
-        while (i2 < i) {
-            int read = read(bArr, i2, i - i2);
-            if (read > 0) {
-                i2 += read;
-            } else {
-                throw new ey5(i2);
-            }
-        }
+    @Override
+    public final ch9 getListViewForSimpleGlass() {
+        return this.b;
     }
 
-    public final nwf d() {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        boolean z5;
-        byte[] bArr;
-        byte[] bArr2 = new byte[8];
-        try {
-            b(2, bArr2);
-            byte b = bArr2[0];
-            if ((b & 128) != 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if ((b & 64) != 0) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            if ((b & 32) != 0) {
-                z3 = true;
-            } else {
-                z3 = false;
-            }
-            if ((b & 16) != 0) {
-                z4 = true;
-            } else {
-                z4 = false;
-            }
-            int i = b & 15;
-            byte b2 = bArr2[1];
-            if ((b2 & 128) != 0) {
-                z5 = true;
-            } else {
-                z5 = false;
-            }
-            long j = b2 & Byte.MAX_VALUE;
-            if (j == 126) {
-                b(2, bArr2);
-                j = ((bArr2[0] & 255) << 8) | (bArr2[1] & 255);
-            } else if (j == 127) {
-                b(8, bArr2);
-                byte b3 = bArr2[0];
-                if ((b3 & 128) == 0) {
-                    j = ((b3 & 255) << 56) | ((bArr2[1] & 255) << 48) | ((bArr2[2] & 255) << 40) | ((bArr2[3] & 255) << 32) | ((bArr2[4] & 255) << 24) | ((bArr2[5] & 255) << 16) | ((bArr2[6] & 255) << 8) | (bArr2[7] & 255);
-                } else {
-                    throw new kwf(21, "The payload length of a frame is invalid.");
-                }
-            }
-            byte[] bArr3 = null;
-            if (z5) {
-                bArr = new byte[4];
-                b(4, bArr);
-            } else {
-                bArr = null;
-            }
-            if (2147483647L >= j) {
-                if (j != 0) {
-                    int i2 = (int) j;
-                    try {
-                        byte[] bArr4 = new byte[i2];
-                        b(i2, bArr4);
-                        if (z5 && bArr != null && bArr.length >= 4) {
-                            for (int i3 = 0; i3 < i2; i3++) {
-                                bArr4[i3] = (byte) (bArr4[i3] ^ bArr[i3 % 4]);
-                            }
-                        }
-                        bArr3 = bArr4;
-                    } catch (OutOfMemoryError e) {
-                        try {
-                            skip(j);
-                        } catch (IOException unused) {
-                        }
-                        throw new kwf(23, "OutOfMemoryError occurred during a trial to allocate a memory area for a frame's payload: " + e.getMessage(), e);
+    @Override
+    public final ArrayList getThemeDescriptions() {
+        return new ArrayList();
+    }
+
+    public final void h0(int i) {
+        Integer num = null;
+        if (i == this.c) {
+            int i2 = 0;
+            for (int i3 = 3; i3 >= 0; i3--) {
+                if (!t9f.h(i3).o()) {
+                    i2++;
+                    if (num == null) {
+                        num = Integer.valueOf(i3);
                     }
                 }
-                ?? obj = new Object();
-                obj.a = z;
-                obj.b = z2;
-                obj.c = z3;
-                obj.d = z4;
-                obj.e = i;
-                obj.f = z5;
-                obj.c(bArr3);
-                return obj;
             }
-            try {
-                skip(j);
-            } catch (IOException unused2) {
+            if (!t9f.n()) {
+                i2--;
             }
-            throw new kwf(22, "The payload length of a frame exceeds the maximum array size in Java.");
-        } catch (ey5 e2) {
-            if (e2.b == 0) {
-                throw new kwf(48, "No more WebSocket frame from the server.");
+            if (i2 > 0 && num != null) {
+                presentFragment(new kp6(num.intValue()));
+            } else if (!t9f.n()) {
+                showDialog(new kb6(7, this.currentAccount, null, getParentActivity(), this));
             }
-            throw e2;
+        } else if (i == this.d) {
+            presentFragment(PasscodeActivity.v0());
+        } else if (i == this.e) {
+            presentFragment(new t81());
+        } else if (i == this.f) {
+            presentFragment(new v8(3));
+        } else if (i == this.h) {
+            showDialog(qk.R(this, null));
+        } else if (i == this.r && getParentActivity() != null) {
+            ze zeVar = new ze(3, null, getParentActivity());
+            zeVar.r(500L);
+            int i4 = this.currentAccount;
+            dn6 dn6Var = new dn6(this, zeVar, (byte) 11);
+            c[] cVarArr = c.U;
+            if (!mk7.w1(i4).r4.D0.f) {
+                dn6Var.run();
+            } else {
+                nm.h3(new l23(i4, dn6Var, (byte) 12));
+            }
+        }
+    }
+
+    public final void i0(defpackage.ze r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.np6.i0(ze):void");
+    }
+
+    @Override
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    public final void j0() {
+        mk7.w1(this.currentAccount).O3(1);
+    }
+
+    @Override
+    public final void onDialogDismiss(Dialog dialog) {
+        bu3.q(this.currentAccount).g();
+    }
+
+    @Override
+    public final boolean onFragmentCreate() {
+        super.onFragmentCreate();
+        this.w = 1;
+        if (t9f.c() < 4) {
+            int i = this.w;
+            this.w = i + 1;
+            this.c = i;
+        } else {
+            this.c = -1;
+        }
+        if (apa.q.length() <= 0) {
+            int i2 = this.w;
+            this.w = i2 + 1;
+            this.d = i2;
+        } else {
+            this.d = -1;
+        }
+        int i3 = this.w;
+        this.e = i3;
+        this.f = i3 + 1;
+        this.h = i3 + 2;
+        this.n = i3 + 3;
+        this.r = i3 + 4;
+        this.w = i3 + 6;
+        this.s = i3 + 5;
+        return true;
+    }
+
+    @Override
+    public final void onResume() {
+        super.onResume();
+        n82 n82Var = this.a;
+        if (n82Var != null) {
+            n82Var.f();
         }
     }
 
     @Override
-    public final int read() {
-        switch (this.a) {
-            case 0:
-                int read = ((FilterInputStream) this).in.read();
-                if (read == 61) {
-                    int read2 = ((FilterInputStream) this).in.read();
-                    int read3 = ((FilterInputStream) this).in.read();
-                    if (read2 == -1 || read3 == -1) {
-                        return -1;
-                    }
-                    if (read2 == 13 && read3 == 10) {
-                        return read();
-                    }
-                    if (read2 != 10 && read3 != 10) {
-                        return a(read3) | (a(read2) << 4);
-                    }
-                    return read3;
-                }
-                return read;
-            default:
-                return super.read();
-        }
-    }
-
-    @Override
-    public final int read(byte[] bArr, int i, int i2) {
-        switch (this.a) {
-            case 0:
-                int i3 = 0;
-                for (int i4 = 0; i4 < i2; i4++) {
-                    int read = read();
-                    if (read == -1) {
-                        if (i3 == 0) {
-                            return -1;
-                        }
-                        return i3;
-                    }
-                    bArr[i + i4] = (byte) read;
-                    i3++;
-                }
-                return i3;
-            default:
-                return super.read(bArr, i, i2);
-        }
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

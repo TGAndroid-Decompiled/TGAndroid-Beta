@@ -1,29 +1,14 @@
 package defpackage;
-public final class f8g extends fr2 {
-    public final byte f;
-    public final hr2 h;
+public final class f8g {
+    public final vn7 a;
+    public final int b;
+    public final long c;
+    public final int d;
 
-    public f8g(hr2 hr2Var, byte b) {
-        super(hr2Var, (byte) 0);
-        this.f = b;
-        this.h = hr2Var;
-    }
-
-    @Override
-    public final Object b(int i) {
-        byte b = this.f;
-        hr2 hr2Var = this.h;
-        switch (b) {
-            case 0:
-                Object[] objArr = hr2Var.d;
-                objArr.getClass();
-                return objArr[i];
-            case 1:
-                return new t9g(hr2Var, i);
-            default:
-                Object[] objArr2 = hr2Var.e;
-                objArr2.getClass();
-                return objArr2[i];
-        }
+    public f8g(vn7 vn7Var, int i, long j, int i2) {
+        this.a = vn7Var;
+        this.b = i;
+        this.c = j;
+        this.d = i2;
     }
 }

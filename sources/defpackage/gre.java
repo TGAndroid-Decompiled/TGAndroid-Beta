@@ -1,35 +1,9 @@
 package defpackage;
-public enum gre extends vre {
-    public gre() {
-        super("DoctypePublicIdentifier_singleQuoted", 57);
-    }
 
-    @Override
-    public final void c(fpe fpeVar, xl1 xl1Var) {
-        woe woeVar = fpeVar.m;
-        char d = xl1Var.d();
-        if (d != 0) {
-            if (d != '\'') {
-                qpe qpeVar = vre.a;
-                if (d != '>') {
-                    if (d != 65535) {
-                        woeVar.f.append(d);
-                        return;
-                    }
-                    fpeVar.l(this);
-                    fpeVar.j();
-                    fpeVar.c = qpeVar;
-                    return;
-                }
-                fpeVar.m(this);
-                fpeVar.j();
-                fpeVar.c = qpeVar;
-                return;
-            }
-            fpeVar.c = vre.z0;
-            return;
-        }
-        fpeVar.m(this);
-        woeVar.f.append((char) 65533);
-    }
+import android.content.res.ColorStateList;
+import android.graphics.PorterDuff;
+public interface gre {
+    void setSupportCompoundDrawablesTintList(ColorStateList colorStateList);
+
+    void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode);
 }

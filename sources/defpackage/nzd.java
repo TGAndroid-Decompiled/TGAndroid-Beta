@@ -1,37 +1,31 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class nzd extends TLMethod {
-    public b9c bot;
-    public String id;
+    public int chat_id;
+    public boolean delete_history;
+    private int flags;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (-11046771 != i) {
-            tLObject = null;
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.peer_types = new ArrayList<>();
-            tLObject2.users = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (xcd) TLObject.TLdeserialize("messages.preparedInlineMessage", tLObject, inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override
     public final String getName() {
-        return "messages.getPreparedInlineMessage";
+        return "messages.discardEncryption";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2055291464);
-        this.bot.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.id);
+        outputSerializedData.writeInt32(-208425312);
+        int flag = TLObject.setFlag(this.flags, 1, this.delete_history);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(this.chat_id);
     }
 }

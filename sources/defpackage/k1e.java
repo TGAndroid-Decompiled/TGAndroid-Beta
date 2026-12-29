@@ -5,40 +5,21 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class k1e extends TLMethod {
-    public int flags;
-    public p5c peer;
-    public p5c saved_peer_id;
-    public int top_msg_id;
+    public long hash;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return w9d.a(inputSerializedData, i, z);
+        return red.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.readReactions";
+        return "messages.getFeaturedEmojiStickers";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(-1631301741);
-        int i = this.flags;
-        if (this.saved_peer_id != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 2, z);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.peer.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.top_msg_id);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.saved_peer_id.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(248473398);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

@@ -1,38 +1,34 @@
 package defpackage;
-public final class nu7 implements d8f {
-    public final boolean[] a;
-    public final int[] b;
-    public final boolean c;
-    public final p77 d;
-    public final boolean e;
 
-    public nu7(boolean[] zArr, int[] iArr, boolean z, p77 p77Var, boolean z2) {
-        this.a = zArr;
-        this.b = iArr;
-        this.c = z;
-        this.d = p77Var;
-        this.e = z2;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Shader;
+import android.view.View;
+public final class nu7 extends View implements f16 {
+    public final Paint a;
+    public int b;
+    public int c;
+    public final xu7 d;
+
+    public nu7(xu7 xu7Var, Context context) {
+        super(context);
+        this.d = xu7Var;
+        this.a = new Paint();
     }
 
     @Override
-    public final void a(Object obj) {
-        p77 p77Var;
-        boolean booleanValue = ((Boolean) obj).booleanValue();
-        boolean[] zArr = this.a;
-        if (!booleanValue) {
-            zArr[0] = true;
+    public final void onDraw(Canvas canvas) {
+        int themedColor = this.d.getThemedColor(yle.X5);
+        Paint paint = this.a;
+        if (paint.getShader() == null || this.b != themedColor || this.c != getHeight()) {
+            this.b = themedColor;
+            this.c = getHeight();
+            int alpha = Color.alpha(themedColor);
+            paint.setShader(new LinearGradient(0.0f, h50.d(60.0f, getHeight(), 0), 0.0f, getHeight(), new int[]{so2.p(themedColor, (alpha * 232) / 285), so2.p(themedColor, (alpha * 176) / 285), so2.p(themedColor, (alpha * 96) / 285), so2.p(themedColor, 0)}, (float[]) null, Shader.TileMode.CLAMP));
         }
-        int[] iArr = this.b;
-        int i = iArr[0] - 1;
-        iArr[0] = i;
-        if (i == 0 && !zArr[0] && this.c && (p77Var = this.d) != null) {
-            st7 st7Var = (st7) p77Var.b;
-            if (!st7Var.h) {
-                if (this.e) {
-                    st7Var.y1(1, true);
-                }
-                nm.i3(new ss7(st7Var, (byte) 4), 150L);
-            }
-        }
+        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
     }
 }

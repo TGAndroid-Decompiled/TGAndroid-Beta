@@ -42,7 +42,7 @@ public final class oa0 {
         if ((this.m & 4) == 0) {
             sb.append(" generatorType");
         }
-        vce.b(du2.o("Missing required properties:", sb));
+        rfe.b(eu2.o("Missing required properties:", sb));
         return null;
     }
 }

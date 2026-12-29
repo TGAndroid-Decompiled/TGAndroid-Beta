@@ -1,17 +1,22 @@
 package defpackage;
-public final class gzg implements mz7 {
-    public static final gzg a = new Object();
+
+import java.util.concurrent.CancellationException;
+public final class gzg {
+    public static final gzg b;
+    public static final gzg c;
+    public final CancellationException a;
 
     static {
-        fhg.l(emb.q(rag.class, emb.s(emb.q(rag.class, new k9g(1)), 2)));
+        if (tai.d) {
+            c = null;
+            b = null;
+            return;
+        }
+        c = new gzg(null);
+        b = new gzg(null);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public gzg(CancellationException cancellationException) {
+        this.a = cancellationException;
     }
 }

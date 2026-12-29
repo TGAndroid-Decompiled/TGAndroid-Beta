@@ -1,11 +1,9 @@
 package defpackage;
 
-import java.util.Locale;
-public abstract class li6 {
-    public static final int a = 0;
-
-    static {
-        new Locale("en", "XA");
-        new Locale("ar", "XB");
-    }
+import org.telegram.tgnet.TLRPC;
+public final class li6 {
+    public TLRPC.TL_textWithEntities a;
+    public int b;
+    public int c;
+    public int d;
 }

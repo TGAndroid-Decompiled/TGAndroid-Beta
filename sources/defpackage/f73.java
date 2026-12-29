@@ -1,62 +1,54 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
+import android.view.KeyEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-public final class f73 extends ImageView {
+import android.widget.EditText;
+public final class f73 implements Runnable {
     public final byte a;
-    public Object b;
-    public final Object c;
+    public final i73 b;
 
-    public f73(Object obj, Context context, Object obj2, byte b) {
-        super(context);
+    public f73(i73 i73Var, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = obj2;
+        this.b = i73Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 1:
-                FrameLayout frameLayout = (FrameLayout) this.b;
-                int min = Math.min(View.MeasureSpec.getSize(i), nm.M(360.0f));
-                ns5 ns5Var = (ns5) this.c;
-                if (ns5Var.a.getHeight() > 0) {
-                    min = Math.min(min, Math.max(nm.M(120.0f), ((((ns5Var.a.getHeight() - ns5Var.a.getPaddingTop()) - ns5Var.a.getPaddingBottom()) - frameLayout.getPaddingTop()) - frameLayout.getPaddingBottom()) - nm.M(16.0f)));
-                }
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(min, 1073741824), View.MeasureSpec.makeMeasureSpec(min, 1073741824));
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
+    public final void run() {
+        View view;
+        byte b = this.a;
+        i73 i73Var = this.b;
+        switch (b) {
             case 0:
-                h73 h73Var = (h73) this.c;
-                if ((motionEvent.getAction() == 1 || motionEvent.getAction() == 3) && (h73Var.n || h73Var.f)) {
-                    h73Var.n = false;
-                    h73Var.f = false;
-                    removeCallbacks(h73Var.r);
-                    removeCallbacks(h73Var.h);
+                if (i73Var.b == null && (view = i73Var.d) != null) {
+                    View findFocus = view.findFocus();
+                    if (findFocus instanceof EditText) {
+                        i73Var.b = (EditText) findFocus;
+                    }
                 }
-                super.onTouchEvent(motionEvent);
-                return ((GestureDetector) ((bf3) this.b).b).onTouchEvent(motionEvent);
+                EditText editText = i73Var.b;
+                if (editText != null) {
+                    if (editText.length() != 0 || i73Var.e) {
+                        try {
+                            i73Var.performHapticFeedback(3, 2);
+                            i73Var.playSoundEffect(0);
+                        } catch (Exception unused) {
+                        }
+                        i73Var.b.dispatchKeyEvent(new KeyEvent(0, 67));
+                        i73Var.b.dispatchKeyEvent(new KeyEvent(1, 67));
+                        if (i73Var.f) {
+                            i73Var.postDelayed(i73Var.h, 50L);
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                }
+                return;
             default:
-                return super.onTouchEvent(motionEvent);
+                i73Var.n = false;
+                i73Var.f = true;
+                i73Var.h.run();
+                return;
         }
-    }
-
-    public f73(vc9 vc9Var, Context context) {
-        super(context);
-        this.a = (byte) 2;
-        this.c = vc9Var;
     }
 }

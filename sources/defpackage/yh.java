@@ -11,10 +11,10 @@ public final class yh implements RequestDelegate {
     public final Object d;
     public final Object e;
 
-    public yh(int i, v61 v61Var, dz0 dz0Var, long j) {
+    public yh(int i, w61 w61Var, dz0 dz0Var, long j) {
         this.a = (byte) 0;
         this.b = i;
-        this.d = v61Var;
+        this.d = w61Var;
         this.e = dz0Var;
         this.c = j;
     }
@@ -28,18 +28,18 @@ public final class yh implements RequestDelegate {
         Object obj2 = this.d;
         switch (b) {
             case 0:
-                nm.h3(new tf(tLObject, this.b, (v61) obj2, (dz0) obj, this.c, tL_error));
+                nm.h3(new tf(tLObject, this.b, (w61) obj2, (dz0) obj, this.c, tL_error));
                 return;
             case 1:
                 nm.h3(new v00((bv0) obj2, (av0) obj, this.b, tLObject, this.c, (byte) 2));
                 return;
             case 2:
-                yd2 yd2Var = (yd2) obj2;
-                xa7 xa7Var = (xa7) obj;
+                zd2 zd2Var = (zd2) obj2;
+                dc7 dc7Var = (dc7) obj;
                 if (tLObject != null) {
-                    uhd uhdVar = (uhd) tLObject;
-                    if (uhdVar.stories.size() > 0) {
-                        storyItem = uhdVar.stories.get(0);
+                    okd okdVar = (okd) tLObject;
+                    if (okdVar.stories.size() > 0) {
+                        storyItem = okdVar.stories.get(0);
                     } else {
                         storyItem = null;
                     }
@@ -49,53 +49,56 @@ public final class yh implements RequestDelegate {
                     TL_stories.StoryItem storyItem2 = storyItem;
                     storyItem2.lastUpdateTime = System.currentTimeMillis();
                     storyItem2.id = i;
-                    nm.h3(new kg7(yd2Var, xa7Var, this.c, storyItem2, (byte) 6));
+                    nm.h3(new qh7(zd2Var, dc7Var, this.c, storyItem2, (byte) 6));
                     return;
                 }
                 return;
             case 3:
-                nm.h3(new v00((sy6) obj2, tLObject, this.b, (d8f) obj, this.c, (byte) 5));
+                nm.h3(new v00((zz6) obj2, tLObject, this.b, (ubf) obj, this.c, (byte) 5));
                 return;
             case 4:
-                nm.h3(new tf((ec7) obj2, tL_error, tLObject, this.c, this.b, (tub) obj));
+                nm.h3(new tf((kd7) obj2, tL_error, tLObject, this.c, this.b, (bxb) obj));
                 return;
             case 5:
-                gj7 gj7Var = (gj7) obj2;
-                k9d k9dVar = (k9d) obj;
-                if (i == gj7Var.u2) {
-                    gj7Var.t2 = 0;
-                    vcd vcdVar = (vcd) tLObject;
-                    if (vcdVar != null && !vcdVar.dialogs.isEmpty()) {
-                        gj7Var.getMessagesStorage().r1(k9dVar.users, k9dVar.chats, true, true);
-                        ebd ebdVar = new ebd();
-                        ebdVar.chats = vcdVar.chats;
-                        ebdVar.users = vcdVar.users;
-                        ebdVar.dialogs = vcdVar.dialogs;
-                        ebdVar.messages = vcdVar.messages;
-                        gj7Var.getMessagesStorage().i1(ebdVar, 2);
-                        nm.h3(new kg7(gj7Var, k9dVar, vcdVar, this.c, (byte) 1));
+                mk7 mk7Var = (mk7) obj2;
+                ecd ecdVar = (ecd) obj;
+                if (i == mk7Var.u2) {
+                    mk7Var.t2 = 0;
+                    ofd ofdVar = (ofd) tLObject;
+                    if (ofdVar != null && !ofdVar.dialogs.isEmpty()) {
+                        mk7Var.getMessagesStorage().s1(ecdVar.users, ecdVar.chats, true, true);
+                        ydd yddVar = new ydd();
+                        yddVar.chats = ofdVar.chats;
+                        yddVar.users = ofdVar.users;
+                        yddVar.dialogs = ofdVar.dialogs;
+                        yddVar.messages = ofdVar.messages;
+                        mk7Var.getMessagesStorage().j1(yddVar, 2);
+                        nm.h3(new qh7(mk7Var, ecdVar, ofdVar, this.c, (byte) 1));
                     } else {
-                        nm.h3(new yg7(gj7Var, (byte) 0));
+                        nm.h3(new ei7(mk7Var, (byte) 0));
                     }
-                    gj7Var.s2 = false;
+                    mk7Var.s2 = false;
                     return;
                 }
                 return;
             case 6:
-                nm.h3(new xd7((v61) obj2, (dz0[]) obj, this.b, this.c, (byte) 18));
+                nm.h3(new v00((xm9) obj2, this.b, tLObject, (String) obj, this.c));
+                return;
+            case 7:
+                nm.h3(new ef7((w61) obj2, (dz0[]) obj, this.b, this.c, (byte) 18));
                 return;
             default:
-                nm.h3(new v00((deb) obj2, tLObject, this.b, (String) obj, this.c, (byte) 12));
+                nm.h3(new v00((xfb) obj2, tLObject, this.b, (String) obj, this.c, (byte) 13));
                 return;
         }
     }
 
-    public yh(ec7 ec7Var, long j, int i, tub tubVar) {
+    public yh(kd7 kd7Var, long j, int i, bxb bxbVar) {
         this.a = (byte) 4;
-        this.d = ec7Var;
+        this.d = kd7Var;
         this.c = j;
         this.b = i;
-        this.e = tubVar;
+        this.e = bxbVar;
     }
 
     public yh(Object obj, int i, Object obj2, long j, byte b) {

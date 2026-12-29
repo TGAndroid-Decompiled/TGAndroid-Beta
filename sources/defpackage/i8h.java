@@ -1,24 +1,17 @@
 package defpackage;
+public final class i8h implements s08 {
+    public static final i8h a = new Object();
 
-import android.os.Bundle;
-public final class i8h extends z6g {
-    public final hi0 g;
-
-    public i8h(hi0 hi0Var, int i, Bundle bundle) {
-        super(hi0Var, i, bundle);
-        this.g = hi0Var;
+    static {
+        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final boolean a() {
-        this.g.o.a(vu2.f);
-        return true;
-    }
-
-    @Override
-    public final void b(vu2 vu2Var) {
-        hi0 hi0Var = this.g;
-        hi0Var.o.a(vu2Var);
-        hi0Var.s(vu2Var);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

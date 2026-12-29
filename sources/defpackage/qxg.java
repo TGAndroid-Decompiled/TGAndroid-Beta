@@ -1,18 +1,30 @@
 package defpackage;
-public final class qxg implements mz7 {
-    public static final qxg a = new Object();
-    public static final kf4 b = new kf4("errorCode", h50.o(fhg.i(qmg.class, new ilg(1))));
-    public static final kf4 c = new kf4("isColdCall", h50.o(fhg.i(qmg.class, new ilg(2))));
-    public static final kf4 d = new kf4("imageInfo", h50.o(fhg.i(qmg.class, new ilg(3))));
-    public static final kf4 e = new kf4("detectorOptions", h50.o(fhg.i(qmg.class, new ilg(4))));
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        frg frgVar = (frg) obj;
-        nz7 nz7Var = (nz7) obj2;
-        nz7Var.a(b, frgVar.a);
-        nz7Var.a(c, frgVar.b);
-        nz7Var.a(d, null);
-        nz7Var.a(e, frgVar.c);
+import java.io.IOException;
+public abstract class qxg {
+    protected int zza;
+
+    public final byte[] a() {
+        try {
+            a8h a8hVar = (a8h) this;
+            int e = a8hVar.e();
+            byte[] bArr = new byte[e];
+            a2h a2hVar = new a2h(e, bArr);
+            wgh a = egh.c.a(a8hVar.getClass());
+            ovf ovfVar = a2hVar.a;
+            if (ovfVar == null) {
+                ovfVar = new ovf(a2hVar);
+            }
+            a.a(a8hVar, ovfVar);
+            if (e - a2hVar.d == 0) {
+                return bArr;
+            }
+            throw new IllegalStateException("Did not write as much data as expected.");
+        } catch (IOException e2) {
+            cze.g(zt6.o("Serializing ", getClass().getName(), " to a byte array threw an IOException (should never happen)."), e2);
+            return null;
+        }
     }
+
+    public abstract int b(wgh wghVar);
 }

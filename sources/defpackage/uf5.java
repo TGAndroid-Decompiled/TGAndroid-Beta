@@ -1,101 +1,84 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.os.Build;
+import android.content.Context;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class uf5 implements uc9 {
-    private final Path a = new Path();
-    public final Paint b;
-    public final mg5 c;
+import android.view.ViewGroup;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class uf5 extends LinearLayout {
+    public final byte a = 1;
+    public final LinearLayout b;
+    public final LinearLayout c;
 
-    public uf5(mg5 mg5Var) {
-        this.c = mg5Var;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setColor(-14603467);
+    public uf5(Context context) {
+        super(context);
+        setOrientation(0);
+        setGravity(17);
+        setPadding(nm.M(3.0f), nm.M(3.0f), nm.M(3.0f), nm.M(3.0f));
+        LinearLayout a = a(2131232346, fj6.M0(2131745800, null));
+        this.c = a;
+        addView(a, euh.o(-2, -1));
+        LinearLayout a2 = a(2131231741, fj6.M0(2131751258, null));
+        this.b = a2;
+        addView(a2, euh.o(-2, -1));
+    }
+
+    public final LinearLayout a(int i, String str) {
+        Context context = getContext();
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(0);
+        linearLayout.setGravity(17);
+        linearLayout.setPadding(nm.M(25.0f), nm.M(7.0f), nm.M(25.0f), nm.M(7.0f));
+        linearLayout.addView(sh4.l(context, i), euh.k(0.0f, 0.0f, 8.0f, 0.0f, 24, 24));
+        TextView textView = new TextView(context);
+        textView.setGravity(16);
+        textView.setText(str);
+        textView.setTextSize(2, 14.0f);
+        textView.setSingleLine(true);
+        textView.setTextColor(-1);
+        linearLayout.addView(textView, euh.o(-2, -2));
+        u0i.a(linearLayout);
+        return linearLayout;
     }
 
     @Override
-    public final void B(View view, id9 id9Var, boolean z, boolean z2) {
-        TLRPC.TL_messageEntityCustomEmoji tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntityCustomEmoji();
-        String str = id9Var.f;
-        if (str == null) {
-            str = "👍";
-        }
-        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-        tL_textWithEntities.text = str;
-        long j = id9Var.g;
-        if (j != 0) {
-            tL_messageEntityCustomEmoji.document_id = j;
-            tL_messageEntityCustomEmoji.offset = 0;
-            tL_messageEntityCustomEmoji.length = str.length();
-            tL_textWithEntities.entities.add(tL_messageEntityCustomEmoji);
-        }
-        mg5 mg5Var = this.c;
-        mg5Var.p1(tL_textWithEntities);
-        cf5 cf5Var = mg5Var.z1;
-        if (cf5Var.o()) {
-            cf5Var.k();
-        } else {
-            cf5Var.l();
-        }
-        b73 reactionsWindow = mg5Var.C1.getReactionsWindow();
-        if (reactionsWindow != null && !reactionsWindow.r) {
-            mg5Var.C1.getReactionsWindow().e();
-            mg5Var.C1.k();
-        }
-    }
-
-    @Override
-    public final boolean J() {
-        return false;
-    }
-
-    @Override
-    public final boolean L() {
-        return false;
-    }
-
-    @Override
-    public final void Z(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
-        int i2 = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
-        Paint paint = this.b;
-        if (i2 > 0) {
-            canvas.drawRoundRect(rectF, f, f, paint);
-        } else {
-            canvas.drawRect(rectF, paint);
-        }
-        if (Build.VERSION.SDK_INT >= 29 && canvas.isHardwareAccelerated()) {
-            mg5 mg5Var = this.c;
-            if (mg5Var.F4 != null) {
-                canvas.save();
-                if (i2 > 0) {
-                    this.a.rewind();
-                    this.a.addRoundRect(rectF, f, f, Path.Direction.CW);
-                    this.a.close();
-                    canvas.clipPath(this.a);
-                } else {
-                    canvas.clipRect(rectF);
+    public final void onMeasure(int i, int i2) {
+        byte b = this.a;
+        LinearLayout linearLayout = this.c;
+        LinearLayout linearLayout2 = this.b;
+        switch (b) {
+            case 0:
+                linearLayout2.measure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), Integer.MIN_VALUE), 0);
+                if (linearLayout != null) {
+                    linearLayout.measure(View.MeasureSpec.makeMeasureSpec(linearLayout2.getMeasuredWidth(), 1073741824), 0);
+                    setMeasuredDimension(linearLayout2.getMeasuredWidth(), linearLayout.getMeasuredHeight() + linearLayout2.getMeasuredHeight());
+                    return;
                 }
-                canvas.translate(-mg5Var.C1.getX(), -mg5Var.C1.getY());
-                float f4 = mg5Var.G4;
-                canvas.scale(f4, f4);
-                canvas.drawRenderNode(mg5Var.F4);
-                canvas.restore();
-            }
+                setMeasuredDimension(linearLayout2.getMeasuredWidth(), linearLayout2.getMeasuredHeight());
+                return;
+            default:
+                ViewGroup.LayoutParams layoutParams = linearLayout2.getLayoutParams();
+                ViewGroup.LayoutParams layoutParams2 = linearLayout2.getLayoutParams();
+                int size = View.MeasureSpec.getSize(i);
+                int size2 = View.MeasureSpec.getSize(i2);
+                int paddingRight = getPaddingRight() + getPaddingLeft();
+                int paddingTop = getPaddingTop();
+                int max = Math.max(0, size - paddingRight);
+                int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(Math.max(0, size2 - (getPaddingBottom() + paddingTop)), 1073741824);
+                int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(max, Integer.MIN_VALUE);
+                linearLayout2.measure(makeMeasureSpec2, makeMeasureSpec);
+                linearLayout.measure(makeMeasureSpec2, makeMeasureSpec);
+                int min = Math.min(Math.max(linearLayout2.getMeasuredWidth(), linearLayout.getMeasuredWidth()), max / 2);
+                layoutParams2.width = min;
+                layoutParams.width = min;
+                super.onMeasure(i, i2);
+                return;
         }
     }
 
-    @Override
-    public final boolean n0() {
-        return true;
-    }
-
-    @Override
-    public final void b0() {
+    public uf5(Context context, LinearLayout linearLayout, LinearLayout linearLayout2) {
+        super(context);
+        this.b = linearLayout;
+        this.c = linearLayout2;
     }
 }

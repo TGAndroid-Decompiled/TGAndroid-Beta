@@ -6,55 +6,60 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
-public final class ibd extends TLObject {
-    public ArrayList<tub> chats;
+public final class ibd extends hbd {
+    public boolean can_not_skip;
+    public TLRPC.Document document;
+    public ArrayList<TLRPC.MessageEntity> entities;
     private int flags;
-    public int max_id;
-    public ArrayList<TLRPC.Message> messages;
-    public int read_inbox_max_id;
-    public int read_outbox_max_id;
-    public int unread_count;
-    public ArrayList<qzc> users;
+    public int id;
+    public TLRPC.Document sticker;
+    public String text;
+    public String url;
+    public String version;
 
     @Override
     public final String getName() {
-        return "messages.discussionMessage";
+        return "help.appUpdate";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.messages = Vector.deserialize(inputSerializedData, new wbe((byte) 23), z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.max_id = inputSerializedData.readInt32(z);
-        }
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.can_not_skip = TLObject.hasFlag(readInt32, 1);
+        this.id = inputSerializedData.readInt32(z);
+        this.version = inputSerializedData.readString(z);
+        this.text = inputSerializedData.readString(z);
+        this.entities = Vector.deserialize(inputSerializedData, new r67((byte) 28), z);
         if (TLObject.hasFlag(this.flags, 2)) {
-            this.read_inbox_max_id = inputSerializedData.readInt32(z);
+            this.document = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
         if (TLObject.hasFlag(this.flags, 4)) {
-            this.read_outbox_max_id = inputSerializedData.readInt32(z);
+            this.url = inputSerializedData.readString(z);
         }
-        this.unread_count = inputSerializedData.readInt32(z);
-        this.chats = Vector.deserialize(inputSerializedData, new wbe((byte) 13), z);
-        this.users = Vector.deserialize(inputSerializedData, new wbe((byte) 6), z);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.sticker = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1506535550);
-        outputSerializedData.writeInt32(this.flags);
-        Vector.serialize(outputSerializedData, this.messages);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.max_id);
-        }
+        outputSerializedData.writeInt32(-860107216);
+        int flag = TLObject.setFlag(this.flags, 1, this.can_not_skip);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(this.id);
+        outputSerializedData.writeString(this.version);
+        outputSerializedData.writeString(this.text);
+        Vector.serialize(outputSerializedData, this.entities);
         if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeInt32(this.read_inbox_max_id);
+            this.document.serializeToStream(outputSerializedData);
         }
         if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeInt32(this.read_outbox_max_id);
+            outputSerializedData.writeString(this.url);
         }
-        outputSerializedData.writeInt32(this.unread_count);
-        Vector.serialize(outputSerializedData, this.chats);
-        Vector.serialize(outputSerializedData, this.users);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.sticker.serializeToStream(outputSerializedData);
+        }
     }
 }

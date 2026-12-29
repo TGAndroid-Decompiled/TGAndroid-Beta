@@ -1,22 +1,18 @@
 package defpackage;
-public interface xb4 extends z83 {
-    void e(int i, int i2, byte[] bArr);
 
-    boolean g(byte[] bArr, int i, int i2, boolean z);
+import java.util.List;
+public interface xb4 {
+    xb4 a();
 
-    long getLength();
+    int b(yb4 yb4Var, p31 p31Var);
 
-    long getPosition();
+    boolean c(yb4 yb4Var);
 
-    boolean i(byte[] bArr, int i, int i2, boolean z);
+    void d(long j, long j2);
 
-    long l();
+    List e();
 
-    void m(int i);
+    void f(zb4 zb4Var);
 
-    void readFully(byte[] bArr, int i, int i2);
-
-    void t();
-
-    void v(int i);
+    void release();
 }

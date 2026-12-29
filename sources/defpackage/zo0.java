@@ -6,22 +6,22 @@ import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.RectF;
 import android.view.MotionEvent;
-public final class zo0 extends tff {
+public final class zo0 extends qjf {
     private final Path c0;
     public final Paint d0;
     public boolean e0;
     public boolean f0;
     public final boolean g0;
-    public final waa h0;
-    public final wie i0;
+    public final qca h0;
+    public final ule i0;
     public final yp0 j0;
     public final bp0 k0;
 
-    public zo0(bp0 bp0Var, Context context, waa waaVar, wie wieVar, yp0 yp0Var) {
+    public zo0(bp0 bp0Var, Context context, qca qcaVar, ule uleVar, yp0 yp0Var) {
         super(context, null);
         this.k0 = bp0Var;
-        this.h0 = waaVar;
-        this.i0 = wieVar;
+        this.h0 = qcaVar;
+        this.i0 = uleVar;
         this.j0 = yp0Var;
         this.c0 = new Path();
         this.d0 = new Paint(1);
@@ -43,7 +43,7 @@ public final class zo0 extends tff {
         float f;
         bp0 bp0Var = this.k0;
         zo0 zo0Var = bp0Var.k1;
-        int u0 = aje.u0(aje.b5, this.i0);
+        int u0 = yle.u0(yle.b5, this.i0);
         Paint paint = this.d0;
         paint.setColor(u0);
         if (this.e0) {
@@ -56,9 +56,9 @@ public final class zo0 extends tff {
                 i = 0;
             }
             int M = nm.M(10.0f) + Math.max(i3, i4 - i);
-            waa waaVar = this.h0;
-            int i5 = waaVar.n2;
-            if (waaVar.g2.c == 1.0f) {
+            qca qcaVar = this.h0;
+            int i5 = qcaVar.n2;
+            if (qcaVar.g2.c == 1.0f) {
                 i2 = nm.m;
             } else {
                 i2 = 0;

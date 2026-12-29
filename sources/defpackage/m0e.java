@@ -5,37 +5,33 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class m0e extends TLMethod {
-    public int add_offset;
-    public int flags;
-    public int limit;
-    public int max_id;
-    public int min_id;
-    public int offset_id;
-    public p5c peer;
-    public int top_msg_id;
+    public byte[] data;
+    public int msg_id;
+    public g8c peer;
+    public n5d query_type;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return pcd.TLdeserialize(inputSerializedData, i, z);
+        TLObject tLObject;
+        if (-1783156701 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (hdd) TLObject.TLdeserialize("messages.botWidgetQueryAnswer", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.getUnreadMentions";
+        return "messages.getBotWidgetQueryAnswer";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-251140208);
-        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeInt32(1549075833);
         this.peer.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.top_msg_id);
-        }
-        outputSerializedData.writeInt32(this.offset_id);
-        outputSerializedData.writeInt32(this.add_offset);
-        outputSerializedData.writeInt32(this.limit);
-        outputSerializedData.writeInt32(this.max_id);
-        outputSerializedData.writeInt32(this.min_id);
+        outputSerializedData.writeInt32(this.msg_id);
+        this.query_type.serializeToStream(outputSerializedData);
+        outputSerializedData.writeByteArray(this.data);
     }
 }

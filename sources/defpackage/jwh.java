@@ -1,20 +1,37 @@
 package defpackage;
+public final class jwh extends a8h {
+    private static final jwh zzb;
+    private int zzd;
+    private int zze;
 
-import android.graphics.Rect;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-public abstract class jwh {
-    public static StaticLayout a;
+    static {
+        ?? a8hVar = new a8h();
+        zzb = a8hVar;
+        a8h.k(jwh.class, a8hVar);
+    }
 
-    public static bn9 a(int i, int i2, int i3, int i4) {
-        Rect rect = new Rect(i, i2, i3, i4);
-        StaticLayout staticLayout = a;
-        if (staticLayout == null) {
-            StaticLayout staticLayout2 = new StaticLayout(" ", new TextPaint(), 1, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-            a = staticLayout2;
-            staticLayout = staticLayout2;
+    public static jwh n() {
+        return zzb;
+    }
+
+    @Override
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new c6h(zzb);
+                }
+                return new a8h();
+            }
+            return new qgh(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", wwg.i});
         }
-        return new bn9(staticLayout, rect);
+        return (byte) 1;
     }
 }

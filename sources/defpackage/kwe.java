@@ -1,28 +1,27 @@
 package defpackage;
-
-import android.animation.ValueAnimator;
-public final class kwe implements ValueAnimator.AnimatorUpdateListener {
+public final class kwe implements Runnable {
     public final byte a;
-    public final mwe b;
+    public final wwe b;
+    public final long c;
 
-    public kwe(mwe mweVar, byte b) {
+    public kwe(wwe wweVar, long j, byte b) {
         this.a = b;
-        this.b = mweVar;
+        this.b = wweVar;
+        this.c = j;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void run() {
         byte b = this.a;
-        mwe mweVar = this.b;
+        long j = this.c;
+        wwe wweVar = this.b;
         switch (b) {
             case 0:
-                mweVar.b0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                mweVar.h();
-                mweVar.g();
+                wweVar.c.put(j, 0);
+                wweVar.getNotificationCenter().k(329, Long.valueOf(j), Boolean.FALSE);
                 return;
             default:
-                mweVar.P = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
-                mweVar.h.invalidate();
+                wweVar.o(0, j, false);
                 return;
         }
     }

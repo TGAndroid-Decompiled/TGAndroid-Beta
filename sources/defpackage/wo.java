@@ -21,32 +21,32 @@ public final class wo implements Drawable.Callback {
                 ((rn0) this.b).invalidateSelf();
                 return;
             case 2:
-                ((yi2) this.b).invalidateSelf();
+                ((zi2) this.b).invalidateSelf();
                 return;
             case 3:
-                ((cl2) this.b).invalidateSelf();
+                ((dl2) this.b).invalidateSelf();
                 return;
             case 4:
                 return;
             case 5:
-                ((a55) this.b).c.invalidate();
+                ((b55) this.b).c.invalidate();
                 return;
             case 6:
-                ((c55) this.b).c.invalidate();
+                ((d55) this.b).c.invalidate();
                 return;
             case 7:
-                om1 om1Var = ((t09) this.b).g;
-                if (om1Var != null) {
-                    om1Var.invalidate();
+                pm1 pm1Var = ((k29) this.b).g;
+                if (pm1Var != null) {
+                    pm1Var.invalidate();
                     return;
                 }
                 return;
             case 8:
-                gd9 gd9Var = (gd9) this.b;
-                View view = gd9Var.V;
+                ye9 ye9Var = (ye9) this.b;
+                View view = ye9Var.V;
                 if (view != null) {
                     view.invalidate();
-                    if (gd9Var.Q && view.getParent() != null && (view.getParent().getParent() instanceof View)) {
+                    if (ye9Var.Q && view.getParent() != null && (view.getParent().getParent() instanceof View)) {
                         ((View) view.getParent().getParent()).invalidate();
                         return;
                     }
@@ -54,16 +54,19 @@ public final class wo implements Drawable.Callback {
                 }
                 return;
             case 9:
-                ((rn9) this.b).b.invalidate();
+                ((kp9) this.b).b.invalidate();
                 return;
             case 10:
-                ((j7a) this.b).b.run();
+                ((e9a) this.b).b.run();
                 return;
             case 11:
-                ((q2b) this.b).h.invalidate();
+                ((j4b) this.b).h.invalidate();
+                return;
+            case 12:
+                ((View) this.b).invalidate();
                 return;
             default:
-                ((wxe) this.b).invalidateSelf();
+                ((z0f) this.b).invalidateSelf();
                 return;
         }
     }
@@ -78,10 +81,10 @@ public final class wo implements Drawable.Callback {
                 ((rn0) this.b).scheduleSelf(runnable, j);
                 return;
             case 2:
-                ((yi2) this.b).scheduleSelf(runnable, j);
+                ((zi2) this.b).scheduleSelf(runnable, j);
                 return;
             case 3:
-                ((cl2) this.b).scheduleSelf(runnable, j);
+                ((dl2) this.b).scheduleSelf(runnable, j);
                 return;
             case 4:
                 Drawable.Callback callback = (Drawable.Callback) this.b;
@@ -91,15 +94,15 @@ public final class wo implements Drawable.Callback {
                 }
                 return;
             case 5:
-                ((a55) this.b).c.invalidate();
+                ((b55) this.b).c.invalidate();
                 return;
             case 6:
-                ((c55) this.b).c.invalidate();
+                ((d55) this.b).c.invalidate();
                 return;
             case 7:
                 return;
             case 8:
-                View view = ((gd9) this.b).V;
+                View view = ((ye9) this.b).V;
                 if (view != null) {
                     view.scheduleDrawable(drawable, runnable, j);
                     return;
@@ -108,6 +111,7 @@ public final class wo implements Drawable.Callback {
             case 9:
             case 10:
             case 11:
+            case 12:
             default:
                 return;
         }
@@ -123,10 +127,10 @@ public final class wo implements Drawable.Callback {
                 ((rn0) this.b).unscheduleSelf(runnable);
                 return;
             case 2:
-                ((yi2) this.b).unscheduleSelf(runnable);
+                ((zi2) this.b).unscheduleSelf(runnable);
                 return;
             case 3:
-                ((cl2) this.b).unscheduleSelf(runnable);
+                ((dl2) this.b).unscheduleSelf(runnable);
                 return;
             case 4:
                 Drawable.Callback callback = (Drawable.Callback) this.b;
@@ -136,15 +140,15 @@ public final class wo implements Drawable.Callback {
                 }
                 return;
             case 5:
-                ((a55) this.b).c.invalidate();
+                ((b55) this.b).c.invalidate();
                 return;
             case 6:
-                ((c55) this.b).c.invalidate();
+                ((d55) this.b).c.invalidate();
                 return;
             case 7:
                 return;
             case 8:
-                View view = ((gd9) this.b).V;
+                View view = ((ye9) this.b).V;
                 if (view != null) {
                     view.unscheduleDrawable(drawable, runnable);
                     return;
@@ -153,15 +157,13 @@ public final class wo implements Drawable.Callback {
             case 9:
             case 10:
             case 11:
+            case 12:
             default:
                 return;
         }
     }
 
     private final void a(Drawable drawable) {
-    }
-
-    private final void g(Drawable drawable, Runnable runnable) {
     }
 
     private final void h(Drawable drawable, Runnable runnable) {
@@ -174,6 +176,12 @@ public final class wo implements Drawable.Callback {
     }
 
     private final void k(Drawable drawable, Runnable runnable) {
+    }
+
+    private final void l(Drawable drawable, Runnable runnable) {
+    }
+
+    private final void m(Drawable drawable, Runnable runnable) {
     }
 
     private final void b(Drawable drawable, Runnable runnable, long j) {
@@ -189,5 +197,8 @@ public final class wo implements Drawable.Callback {
     }
 
     private final void f(Drawable drawable, Runnable runnable, long j) {
+    }
+
+    private final void g(Drawable drawable, Runnable runnable, long j) {
     }
 }

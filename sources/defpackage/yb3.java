@@ -1,16 +1,4 @@
 package defpackage;
-public abstract class yb3 extends o21 {
-    public boolean shouldBeSkipped;
-    public int skippedOutputBufferCount;
-    public long timeUs;
-
-    @Override
-    public void clear() {
-        super.clear();
-        this.timeUs = 0L;
-        this.skippedOutputBufferCount = 0;
-        this.shouldBeSkipped = false;
-    }
-
-    public abstract void release();
+public interface yb3 {
+    void a(zb3 zb3Var);
 }

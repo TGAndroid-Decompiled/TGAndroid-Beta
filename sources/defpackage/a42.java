@@ -1,32 +1,9 @@
 package defpackage;
 
 import java.util.ArrayList;
-public final class a42 implements g42 {
-    public final byte a;
-    public final ex2 b;
+import org.telegram.tgnet.TLRPC;
+public interface a42 {
+    void R0(TLRPC.TL_userContact_old2 tL_userContact_old2, boolean z, int i, long j);
 
-    public a42(ex2 ex2Var, byte b) {
-        this.a = b;
-        this.b = ex2Var;
-    }
-
-    @Override
-    public final String run() {
-        byte b = this.a;
-        ex2 ex2Var = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = ex2Var.e;
-                if (arrayList.isEmpty()) {
-                    return "";
-                }
-                return sf8.g().f((String) arrayList.get(0));
-            default:
-                ArrayList arrayList2 = ex2Var.e;
-                if (arrayList2.isEmpty()) {
-                    return "";
-                }
-                return sf8.g().f((String) arrayList2.get(0));
-        }
-    }
+    void p0(ArrayList arrayList, String str, boolean z, int i, long j, boolean z2);
 }

@@ -1,5 +1,5 @@
 package defpackage;
-public final class tb implements e8f {
+public final class tb implements vbf {
     public final byte a;
 
     public tb(byte b) {

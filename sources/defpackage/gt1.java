@@ -1,35 +1,8 @@
 package defpackage;
+public final class gt1 {
+    public final yv1 a;
 
-import android.animation.LayoutTransition;
-import android.view.View;
-import android.view.ViewGroup;
-public final class gt1 implements LayoutTransition.TransitionListener {
-    public ec a;
-    public int b;
-    public final r6 c;
-    public final yv1 d;
-
-    public gt1(yv1 yv1Var, r6 r6Var) {
-        this.d = yv1Var;
-        this.c = r6Var;
-    }
-
-    @Override
-    public final void endTransition(LayoutTransition layoutTransition, ViewGroup viewGroup, View view, int i) {
-        int i2 = this.b - 1;
-        this.b = i2;
-        if (i2 == 0 && this.a != null) {
-            this.c.getViewTreeObserver().removeOnPreDrawListener(this.a);
-            this.a = null;
-        }
-    }
-
-    @Override
-    public final void startTransition(LayoutTransition layoutTransition, ViewGroup viewGroup, View view, int i) {
-        if (this.b == 0 && this.a == null) {
-            this.a = new ec(this, (byte) 3);
-            this.c.getViewTreeObserver().addOnPreDrawListener(this.a);
-        }
-        this.b++;
+    public gt1(yv1 yv1Var) {
+        this.a = yv1Var;
     }
 }

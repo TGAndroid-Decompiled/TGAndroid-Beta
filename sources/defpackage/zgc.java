@@ -1,23 +1,23 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-public final class zgc extends ugc {
-    public cic peer;
-
-    @Override
-    public final String getName() {
-        return "notifyPeer";
-    }
-
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stars;
+public final class zgc extends ygc {
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.peer = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1613493288);
-        this.peer.serializeToStream(outputSerializedData);
+        int readInt32 = inputSerializedData.readInt32(z) & (-524225);
+        this.flags = readInt32;
+        this.upgrade = TLObject.hasFlag(readInt32, 1);
+        this.transferred = TLObject.hasFlag(this.flags, 2);
+        this.saved = TLObject.hasFlag(this.flags, 4);
+        this.refunded = TLObject.hasFlag(this.flags, 32);
+        this.gift = TL_stars.StarGift.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.can_export_at = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.transfer_stars = inputSerializedData.readInt64(z);
+        }
     }
 }

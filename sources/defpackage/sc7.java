@@ -14,16 +14,19 @@ public final class sc7 implements Runnable {
         tc7 tc7Var = this.b;
         switch (b) {
             case 0:
-                tc7Var.W = null;
-                if (y21.a) {
-                    tg4.b("chatItemAnimator enable notifications");
+                if (tc7Var.W != -1) {
+                    ex7.f(tc7Var.Y.g0.x).j(tc7Var.W);
+                    tc7Var.W = -1;
                     return;
                 }
                 return;
+            case 1:
+                tc7Var.Y.i();
+                return;
             default:
-                tc7Var.W = null;
-                if (y21.a) {
-                    tg4.b("chatItemAnimator enable notifications");
+                if (tc7Var.W != -1) {
+                    ex7.f(tc7Var.Y.g0.x).j(tc7Var.W);
+                    tc7Var.W = -1;
                     return;
                 }
                 return;

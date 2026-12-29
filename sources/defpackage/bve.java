@@ -1,49 +1,30 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class bve implements ValueAnimator.AnimatorUpdateListener {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class bve extends AnimatorListenerAdapter {
     public final byte a;
-    public final nve b;
+    public final eve b;
 
-    public bve(nve nveVar, byte b) {
+    public bve(eve eveVar, byte b) {
         this.a = b;
-        this.b = nveVar;
+        this.b = eveVar;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        int i;
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        nve nveVar = this.b;
+        eve eveVar = this.b;
         switch (b) {
             case 0:
-                nveVar.b(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                eveVar.w = 0;
+                eveVar.n.setVisibility(8);
                 return;
             case 1:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nveVar.d0 = floatValue;
-                qje qjeVar = nveVar.V;
-                if (floatValue > 0.0f) {
-                    i = 0;
-                } else {
-                    i = 8;
-                }
-                qjeVar.setVisibility(i);
-                qjeVar.setAlpha(floatValue);
-                qjeVar.setTranslationY((1.0f - floatValue) * (-nm.M(8.0f)));
-                nveVar.b(floatValue);
-                int M = nm.M(100.0f) + nm.m + ((int) (nm.M(36.0f) * floatValue));
-                ((FrameLayout.LayoutParams) nveVar.r.getLayoutParams()).topMargin = M;
-                View view = nveVar.I;
-                if (view != null) {
-                    ((FrameLayout.LayoutParams) view.getLayoutParams()).topMargin = M;
-                }
-                nveVar.h.requestLayout();
+                eveVar.w = 0;
                 return;
             default:
-                nveVar.setProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                eveVar.J.setVisibility(8);
                 return;
         }
     }

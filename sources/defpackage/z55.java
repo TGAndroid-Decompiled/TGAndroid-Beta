@@ -1,4 +1,4 @@
 package defpackage;
 public interface z55 {
-    int k();
+    void l(int i);
 }

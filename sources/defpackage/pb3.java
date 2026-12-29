@@ -1,118 +1,108 @@
 package defpackage;
 
-import android.content.Context;
-import android.opengl.EGL14;
-import android.opengl.EGLDisplay;
-import java.util.Arrays;
-import java.util.concurrent.Executor;
-public final class pb3 implements l55 {
-    public final Context a;
-    public final ob3 b;
-    public mf3 c;
-    public final wn2 d;
-    public EGLDisplay i;
-    public int j = -1;
-    public int k = -1;
-    public j55 e = new q7i((byte) 17);
-    public k55 f = new egi((byte) 17);
-    public i55 g = new jp2((byte) 20);
-    public Executor h = bs3.a;
+import java.util.Calendar;
+import java.util.Locale;
+public final class pb3 implements c66, yz7, re {
+    public static final pb3 b = new pb3((byte) 0);
+    public final byte a;
 
-    public pb3(Context context, ob3 ob3Var, wn2 wn2Var) {
-        this.a = context;
-        this.b = ob3Var;
-        this.d = wn2Var;
+    public pb3(byte b2) {
+        this.a = b2;
     }
 
-    public final void a(int i, int i2) {
-        if (this.i == null) {
-            this.i = ncg.p();
+    @Override
+    public final String b(int i) {
+        switch (this.a) {
+            case 17:
+                return String.valueOf(i);
+            case 18:
+                switch (i) {
+                    case 0:
+                        return fj6.M0(2131748728, null);
+                    case 1:
+                        return fj6.M0(2131750752, null);
+                    case 2:
+                        return fj6.M0(2131748289, null);
+                    case 3:
+                        return fj6.M0(2131754126, null);
+                    case 4:
+                        return fj6.M0(2131748268, null);
+                    case 5:
+                        return fj6.M0(2131748706, null);
+                    case 6:
+                        return fj6.M0(2131748708, null);
+                    case 7:
+                        return fj6.M0(2131753849, null);
+                    case 8:
+                        return fj6.M0(2131745088, null);
+                    case 9:
+                        return fj6.M0(2131747362, null);
+                    case 10:
+                        return fj6.M0(2131747367, null);
+                    default:
+                        return fj6.M0(2131751528, null);
+                }
+            case 19:
+                if (i == 0) {
+                    return fj6.M0(2131748137, null);
+                }
+                Calendar calendar = Calendar.getInstance();
+                int i2 = calendar.get(1);
+                calendar.add(6, i);
+                long timeInMillis = calendar.getTimeInMillis();
+                if (calendar.get(1) == i2) {
+                    return fj6.D0().z0().format(timeInMillis) + ", " + fj6.D0().v0().format(timeInMillis);
+                }
+                return fj6.D0().x0().format(timeInMillis);
+            case 20:
+            default:
+                return fj6.G(i + 1, "Times", new Object[0]);
+            case 21:
+                return String.format("%02d", Integer.valueOf(i));
+            case 22:
+                return String.format("%02d", Integer.valueOf(i));
+            case 23:
+                Calendar calendar2 = Calendar.getInstance();
+                calendar2.set(5, 1);
+                calendar2.set(2, i);
+                return calendar2.getDisplayName(2, 1, Locale.getDefault());
+            case 24:
+                return String.format("%02d", Integer.valueOf(i));
+            case 25:
+                return String.format("%02d", Integer.valueOf(i));
+            case 26:
+                if (i == 0) {
+                    return fj6.M0(2131748137, null);
+                }
+                Calendar calendar3 = Calendar.getInstance();
+                int i3 = calendar3.get(1);
+                calendar3.add(6, i);
+                long timeInMillis2 = calendar3.getTimeInMillis();
+                if (calendar3.get(1) == i3) {
+                    return fj6.D0().v0().format(timeInMillis2);
+                }
+                return fj6.D0().x0().format(timeInMillis2);
+            case 27:
+                return String.format("%02d", Integer.valueOf(i));
+            case 28:
+                return String.format("%02d", Integer.valueOf(i));
         }
-        EGL14.eglGetCurrentContext();
-        if (this.j == -1 || this.k == -1) {
-            this.j = i;
-            this.k = i2;
-        }
-        this.b.getClass();
-        if (this.c == null) {
-            ebh.b(4, "initialCapacity");
-            Object[] objArr = new Object[4];
-            tu8 h = tu8.h(this.j, this.k);
-            int b = xu5.b(4, 1);
-            if (b > 4) {
-                objArr = Arrays.copyOf(objArr, b);
-            }
-            int i3 = 0;
-            objArr[0] = h;
-            oh9 o = dv5.o(1, objArr);
-            oh9 oh9Var = oh9.e;
-            wn2 wn2Var = this.d;
-            if (wn2Var.c == 1) {
-                i3 = 2;
-            }
-            this.c = mf3.j(this.a, o, oh9Var, wn2Var, i3);
+    }
+
+    @Override
+    public final void l(Exception exc) {
+        switch (this.a) {
+            case 1:
+                ug4.g(exc, true);
+                return;
+            default:
+                ug4.g(exc, true);
+                return;
         }
     }
 
     @Override
-    public final void b() {
-        this.f.s();
-    }
-
-    @Override
-    public final void c(f55 f55Var, m55 m55Var, long j) {
-        try {
-            a(m55Var.c, m55Var.d);
-            this.c.getClass();
-            throw null;
-        } catch (laf | o55 e) {
-            this.h.execute(new ng2(this, e, j, (byte) 20));
-        }
-    }
-
-    @Override
-    public final void d(m55 m55Var) {
-        this.e.I(m55Var);
-        this.e.C();
-    }
-
-    @Override
-    public final void e(Executor executor, og3 og3Var) {
-        this.g = og3Var;
-        this.h = executor;
-    }
-
-    @Override
-    public final void f(w37 w37Var) {
-        this.f = w37Var;
-    }
-
-    @Override
-    public final void flush() {
-        mf3 mf3Var = this.c;
-        if (mf3Var != null) {
-            mf3Var.flush();
-        }
-        this.e.E0();
-        this.e.C();
-    }
-
-    @Override
-    public final void g(j55 j55Var) {
-        this.e = j55Var;
-        j55Var.C();
-    }
-
-    @Override
-    public final void release() {
-        mf3 mf3Var = this.c;
-        if (mf3Var != null) {
-            mf3Var.release();
-        }
-        try {
-            ncg.d();
-        } catch (o55 e) {
-            throw new laf(e);
-        }
+    public final void u(ze zeVar, int i) {
+        zeVar.dismiss();
     }
 }

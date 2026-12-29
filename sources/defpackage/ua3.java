@@ -1,63 +1,66 @@
 package defpackage;
 
-import android.content.Context;
-public final class ua3 extends s71 {
-    public final va3 i0;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+public final class ua3 implements ng9, re {
+    public final ya3 a;
 
-    public ua3(va3 va3Var, Context context, int i, int[] iArr, int[] iArr2) {
-        super(context, i, iArr, 1, iArr2);
-        this.i0 = va3Var;
+    public ua3(ya3 ya3Var) {
+        this.a = ya3Var;
     }
 
     @Override
-    public final int b() {
-        return 216;
-    }
-
-    @Override
-    public final void c(int i, boolean z) {
-        int i2;
-        xa3 xa3Var = (xa3) this.i0.e;
-        if (!z) {
-            xa3Var.u1();
-        } else if (i >= 0 && i < xa3Var.r3.length) {
-            int i3 = 0;
-            while (true) {
-                wa3[] wa3VarArr = xa3Var.r3;
-                i2 = -1;
-                if (i3 < wa3VarArr.length) {
-                    if (wa3VarArr[i3].d == i) {
-                        break;
-                    }
-                    i3++;
-                } else {
-                    i3 = -1;
+    public final int run() {
+        ya3 ya3Var = this.a;
+        ArrayList arrayList = ya3Var.n3;
+        int i = 0;
+        while (true) {
+            if (i < arrayList.size()) {
+                if (((ta3) arrayList.get(i)).a == 5) {
                     break;
                 }
-            }
-            int i4 = 0;
-            while (true) {
-                if (i4 < xa3Var.n3.size()) {
-                    sa3 sa3Var = (sa3) xa3Var.n3.get(i4);
-                    if (sa3Var != null && sa3Var.a == 2 && sa3Var.h == i3) {
-                        i2 = i4;
-                        break;
-                    }
-                    i4++;
-                } else {
-                    break;
-                }
-            }
-            if (i2 >= 0) {
-                xa3Var.l1(new xf(i2, (byte) 3), 0, true);
+                i++;
             } else {
-                xa3Var.u1();
+                i = -1;
+                break;
             }
         }
+        if (i < 0) {
+            return -1;
+        }
+        ya3Var.k3.g1(i, nm.M(60.0f));
+        return i;
     }
 
     @Override
-    public final int d() {
-        return 10;
+    public final void u(ze zeVar, int i) {
+        int i2;
+        int i3;
+        int i4;
+        ya3 ya3Var = this.a;
+        bb3 bb3Var = ya3Var.z3;
+        ArrayList arrayList = ya3Var.q3;
+        arrayList.clear();
+        int i5 = 0;
+        while (true) {
+            xa3[] xa3VarArr = ya3Var.r3;
+            if (i5 >= xa3VarArr.length) {
+                i2 = ((e) bb3Var).currentAccount;
+                ubb.c(i2).l(0);
+                i3 = ((e) bb3Var).currentAccount;
+                ubb.c(i3).l(1);
+                i4 = ((e) bb3Var).currentAccount;
+                ubb.c(i4).l(2);
+                ya3Var.i3 = true;
+                ya3Var.L1();
+                ya3Var.M1(true);
+                return;
+            }
+            xa3 xa3Var = xa3VarArr[i5];
+            if (xa3Var.c > 0) {
+                arrayList.add(Integer.valueOf(xa3Var.d));
+            }
+            i5++;
+        }
     }
 }

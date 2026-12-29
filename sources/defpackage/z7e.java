@@ -1,31 +1,31 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 public final class z7e extends TLMethod {
-    public h4c call;
-    public int limit;
-    public int offset;
-    public int sub_chain_id;
+    public g8c peer;
+    public ArrayList<w9c> stargift;
+    public String title;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
+        return atc.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "phone.getGroupCallChainBlocks";
+        return "payments.createStarGiftCollection";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-291534682);
-        this.call.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.sub_chain_id);
-        outputSerializedData.writeInt32(this.offset);
-        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(524947079);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.title);
+        Vector.serialize(outputSerializedData, this.stargift);
     }
 }

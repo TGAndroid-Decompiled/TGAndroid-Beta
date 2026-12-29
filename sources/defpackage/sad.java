@@ -2,22 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class sad extends rad {
-    public ezc updates;
+public final class sad extends qad {
+    public d3c settings;
 
     @Override
     public final String getName() {
-        return "messages.chatInviteJoinResultOk";
+        return "feed.feedMessagesNotModified";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.updates = ezc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.settings = d3c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1146512295);
-        this.updates.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-945711390);
+        this.settings.serializeToStream(outputSerializedData);
     }
 }

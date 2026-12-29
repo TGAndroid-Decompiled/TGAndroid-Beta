@@ -1,3 +1,54 @@
 package defpackage;
-public abstract class dfi {
+
+import android.content.Context;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.Messenger;
+import android.os.RemoteException;
+import android.util.Log;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.Task;
+import j$.util.Objects;
+import java.util.concurrent.atomic.AtomicLong;
+public final class dfi implements Continuation {
+    public final Object a;
+    public final Object b;
+
+    public dfi(IBinder iBinder) {
+        String interfaceDescriptor = iBinder.getInterfaceDescriptor();
+        if (Objects.equals(interfaceDescriptor, "android.os.IMessenger")) {
+            this.a = new Messenger(iBinder);
+            this.b = null;
+        } else if (Objects.equals(interfaceDescriptor, "com.google.android.gms.iid.IMessengerCompat")) {
+            this.b = new gtg(iBinder);
+            this.a = null;
+        } else {
+            Log.w("MessengerIpcClient", "Invalid interface descriptor: ".concat(String.valueOf(interfaceDescriptor)));
+            throw new RemoteException();
+        }
+    }
+
+    @Override
+    public final Object then(Task task) {
+        zz9 zz9Var = (zz9) this.a;
+        Bundle bundle = (Bundle) this.b;
+        if (!task.isSuccessful()) {
+            return task;
+        }
+        Bundle bundle2 = (Bundle) task.getResult();
+        if (bundle2 != null && bundle2.containsKey("google.messenger")) {
+            return zz9Var.d(bundle).onSuccessTask(ds3.d, rpf.a);
+        }
+        return task;
+    }
+
+    public dfi(Context context) {
+        this.b = new AtomicLong(-1L);
+        this.a = new u75(context, if4.o, new eie("mlkit:vision"), t75.c);
+    }
+
+    public dfi(zz9 zz9Var, Bundle bundle) {
+        this.a = zz9Var;
+        this.b = bundle;
+    }
 }

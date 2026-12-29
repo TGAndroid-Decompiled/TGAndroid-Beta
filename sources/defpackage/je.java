@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.content.Context;
-public final class je extends yhe {
+public final class je extends wke {
     public final byte d;
 
     public je(Context context, byte b) {
@@ -60,19 +60,19 @@ public final class je extends yhe {
         switch (this.d) {
             case 0:
                 super.setTextColor(i);
-                setBackground(aje.H0(nm.M(20.0f), i));
+                setBackground(yle.H0(nm.M(20.0f), i));
                 return;
             case 1:
                 super.setTextColor(i);
-                setBackground(aje.H0(nm.M(20.0f), i));
+                setBackground(yle.H0(nm.M(20.0f), i));
                 return;
             case 2:
                 super.setTextColor(i);
-                setBackground(aje.H0(nm.M(20.0f), i));
+                setBackground(yle.H0(nm.M(20.0f), i));
                 return;
             default:
                 super.setTextColor(i);
-                setBackgroundDrawable(aje.H0(nm.M(20.0f), i));
+                setBackgroundDrawable(yle.H0(nm.M(20.0f), i));
                 return;
         }
     }

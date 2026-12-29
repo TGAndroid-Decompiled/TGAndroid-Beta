@@ -1,89 +1,69 @@
 package defpackage;
 
-import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
-public final class mn3 implements Runnable {
+import org.telegram.tgnet.TLRPC;
+public final class mn3 implements RequestDelegate {
     public final byte a;
     public final int b;
     public final Object c;
     public final boolean d;
     public final Object e;
-    public final Object f;
 
-    public mn3(int i, String str, boolean z, s1d s1dVar, z72 z72Var) {
-        this.a = (byte) 8;
+    public mn3(int i, String str, VoIPService voIPService, boolean z) {
+        this.a = (byte) 4;
+        this.e = voIPService;
         this.b = i;
-        this.f = str;
         this.d = z;
-        this.c = s1dVar;
-        this.e = z72Var;
+        this.c = str;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mn3.run():void");
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.e;
+        switch (b) {
+            case 0:
+                nm.h3(new nn3((sn3) obj2, this.b, (n5e) obj, this.d, tLObject, (byte) 0));
+                return;
+            case 1:
+                nm.h3(new nn3((un3) obj2, this.b, (n5e) obj, this.d, tLObject, (byte) 1));
+                return;
+            case 2:
+                nm.h3(new nn3((oha) obj2, tLObject, (aha) obj, this.d, this.b));
+                return;
+            case 3:
+                nm.h3(new nn3((y6b) obj2, (int[]) obj, tLObject, this.b, this.d));
+                return;
+            default:
+                ((VoIPService) obj2).lambda$startConferenceGroupCall$57(this.b, this.d, (String) obj, tLObject, tL_error);
+                return;
+        }
     }
 
-    public mn3(v47 v47Var, w47 w47Var, int i, u47 u47Var, boolean z) {
+    public mn3(oha ohaVar, aha ahaVar, boolean z, int i) {
         this.a = (byte) 2;
-        this.f = v47Var;
-        this.c = w47Var;
-        this.b = i;
-        this.e = u47Var;
+        this.e = ohaVar;
+        this.c = ahaVar;
         this.d = z;
+        this.b = i;
     }
 
-    public mn3(gj7 gj7Var, tub tubVar, boolean z, int i, co1 co1Var) {
+    public mn3(y6b y6bVar, int[] iArr, int i, boolean z) {
         this.a = (byte) 3;
-        this.f = gj7Var;
-        this.c = tubVar;
-        this.d = z;
-        this.b = i;
-        this.e = co1Var;
-    }
-
-    public mn3(i68 i68Var, ca8 ca8Var, int i, boolean z, ow5 ow5Var) {
-        this.a = (byte) 4;
-        this.f = i68Var;
-        this.c = ca8Var;
-        this.b = i;
-        this.d = z;
-        this.e = ow5Var;
-    }
-
-    public mn3(vfa vfaVar, TLObject tLObject, hfa hfaVar, boolean z, int i) {
-        this.a = (byte) 5;
-        this.f = vfaVar;
-        this.e = tLObject;
-        this.c = hfaVar;
-        this.d = z;
-        this.b = i;
-    }
-
-    public mn3(f5b f5bVar, int[] iArr, TLObject tLObject, int i, boolean z) {
-        this.a = (byte) 6;
-        this.f = f5bVar;
+        this.e = y6bVar;
         this.c = iArr;
-        this.e = tLObject;
         this.b = i;
         this.d = z;
     }
 
-    public mn3(o4f o4fVar, int i, q2e q2eVar, boolean z, TLObject tLObject, byte b) {
+    public mn3(f8f f8fVar, int i, n5e n5eVar, boolean z, byte b) {
         this.a = b;
-        this.f = o4fVar;
+        this.e = f8fVar;
         this.b = i;
-        this.c = q2eVar;
+        this.c = n5eVar;
         this.d = z;
-        this.e = tLObject;
-    }
-
-    public mn3(boolean z, int i, String str, ImageReceiver imageReceiver, boolean[] zArr) {
-        this.a = (byte) 7;
-        this.d = z;
-        this.b = i;
-        this.f = str;
-        this.c = imageReceiver;
-        this.e = zArr;
     }
 }

@@ -1,12 +1,20 @@
 package defpackage;
-public final class zk9 extends cn {
-    @Override
-    public final int getIntrinsicHeight() {
-        return nm.M(24.0f);
+public final class zk9 {
+    public final float a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public final boolean e;
+
+    public zk9(float f, float f2, float f3, float f4) {
+        this.a = f;
+        this.b = f2;
+        this.c = f3;
+        this.d = f4;
     }
 
-    @Override
-    public final int getIntrinsicWidth() {
-        return nm.M(24.0f);
+    public zk9(float f, float f2, float f3, float f4, int i) {
+        this(f, f2, f3, f4);
+        this.e = true;
     }
 }

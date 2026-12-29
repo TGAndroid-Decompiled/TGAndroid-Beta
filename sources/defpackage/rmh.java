@@ -1,17 +1,10 @@
 package defpackage;
-public final class rmh implements mz7 {
-    public static final rmh a = new Object();
 
-    static {
-        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)), 3)));
-    }
+import android.text.InputFilter;
+public abstract class rmh {
+    public abstract InputFilter[] a(InputFilter[] inputFilterArr);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+    public abstract void b(boolean z);
+
+    public abstract void c(boolean z);
 }

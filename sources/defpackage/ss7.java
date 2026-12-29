@@ -1,15 +1,20 @@
 package defpackage;
-public final class ss7 implements Runnable {
-    public final byte a;
-    public final st7 b;
 
-    public ss7(st7 st7Var, byte b) {
-        this.a = b;
-        this.b = st7Var;
+import android.content.Context;
+import android.widget.FrameLayout;
+public final class ss7 extends FrameLayout {
+    public final FrameLayout a;
+
+    public ss7(Context context) {
+        super(context);
+        setClipChildren(false);
+        setClipToPadding(false);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.a = frameLayout;
+        addView(frameLayout, euh.e(-1, -2, 80));
     }
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ss7.run():void");
+    public FrameLayout getContent() {
+        return this.a;
     }
 }

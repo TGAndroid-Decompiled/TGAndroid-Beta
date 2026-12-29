@@ -1,28 +1,37 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class lu9 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final ou9 b;
+import android.text.Layout;
+import android.view.View;
+public final class lu9 implements kq7 {
+    public final mu9 a;
+    public final wge b;
 
-    public lu9(ou9 ou9Var, byte b) {
-        this.a = b;
-        this.b = ou9Var;
+    public lu9(mu9 mu9Var, wge wgeVar) {
+        this.a = mu9Var;
+        this.b = wgeVar;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        ou9 ou9Var = this.b;
-        switch (b) {
-            case 0:
-                ou9Var.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ou9Var.g();
-                return;
-            default:
-                ou9Var.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ou9Var.g();
-                return;
+    public final Layout a() {
+        vge vgeVar = this.b.b;
+        if (vgeVar == null) {
+            return null;
         }
+        return vgeVar.a();
+    }
+
+    @Override
+    public final boolean e() {
+        return this.a.Q;
+    }
+
+    @Override
+    public final View f() {
+        return null;
+    }
+
+    @Override
+    public final String g() {
+        return this.a.P;
     }
 }

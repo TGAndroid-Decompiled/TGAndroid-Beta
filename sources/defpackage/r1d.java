@@ -2,28 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class r1d extends TLObject {
-    public static final int a = 0;
-    public TLRPC.Document document;
-    public int version;
+public final class r1d extends rvc {
+    public u4d state;
 
     @Override
     public final String getName() {
-        return "voipModel";
+        return "updateWalletState";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.document = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.version = inputSerializedData.readInt32(z);
+        this.state = u4d.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(389459662);
-        this.document.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.version);
+        outputSerializedData.writeInt32(1791226538);
+        this.state.serializeToStream(outputSerializedData);
     }
 }

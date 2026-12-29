@@ -1,38 +1,27 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-public final class tef implements View.OnAttachStateChangeListener {
+import android.hardware.display.DisplayManager;
+import android.view.Choreographer;
+public abstract class tef implements DisplayManager.DisplayListener {
+    public final Choreographer a;
+    public final DisplayManager b;
+    public volatile long c = -9223372036854775807L;
+    public volatile long d = -9223372036854775807L;
+
+    public tef(Choreographer choreographer, DisplayManager displayManager) {
+        this.a = choreographer;
+        this.b = displayManager;
+    }
+
+    public abstract void a();
+
+    public abstract void b();
+
     @Override
-    public final void onViewAttachedToWindow(View view) {
-        sef a;
-        uef uefVar = (uef) view.getTag(2131296699);
-        if (uefVar != null && (a = u1i.a(view, uefVar)) != null) {
-            ArrayList arrayList = uefVar.a;
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                ((wg9) a.a.c).add((u55) obj);
-            }
-        }
+    public final void onDisplayAdded(int i) {
     }
 
     @Override
-    public final void onViewDetachedFromWindow(View view) {
-        sef sefVar;
-        uef uefVar = (uef) view.getTag(2131296699);
-        if (uefVar != null && (sefVar = uefVar.b) != null) {
-            ArrayList arrayList = uefVar.a;
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                ((wg9) sefVar.a.c).remove((u55) obj);
-            }
-            uefVar.b = null;
-        }
+    public final void onDisplayRemoved(int i) {
     }
 }

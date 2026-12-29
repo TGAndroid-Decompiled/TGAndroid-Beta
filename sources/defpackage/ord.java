@@ -2,27 +2,39 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class ord extends TLMethod {
-    public h2c channel;
-    public xkc tab;
+    public String code;
+    private int flags;
+    public k6d new_settings;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+        return c8d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "channels.setMainProfileTab";
+        return "auth.recoverPassword";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(897842353);
-        this.channel.serializeToStream(outputSerializedData);
-        this.tab.serializeToStream(outputSerializedData);
+        boolean z;
+        outputSerializedData.writeInt32(923364464);
+        int i = this.flags;
+        if (this.new_settings != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeString(this.code);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.new_settings.serializeToStream(outputSerializedData);
+        }
     }
 }

@@ -1,101 +1,10 @@
 package defpackage;
+public final class tnb {
+    public final String a;
+    public final String b;
 
-import android.content.Context;
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.MenuInflater;
-import android.view.View;
-public final class tnb extends ActionMode {
-    public final Context a;
-    public final g9 b;
-
-    public tnb(Context context, g9 g9Var) {
-        this.a = context;
-        this.b = g9Var;
-    }
-
-    @Override
-    public final void finish() {
-        this.b.b();
-    }
-
-    @Override
-    public final View getCustomView() {
-        return this.b.c();
-    }
-
-    @Override
-    public final Menu getMenu() {
-        return new h97(this.a, this.b.d());
-    }
-
-    @Override
-    public final MenuInflater getMenuInflater() {
-        return this.b.e();
-    }
-
-    @Override
-    public final CharSequence getSubtitle() {
-        return this.b.f();
-    }
-
-    @Override
-    public final Object getTag() {
-        return this.b.b;
-    }
-
-    @Override
-    public final CharSequence getTitle() {
-        return this.b.g();
-    }
-
-    @Override
-    public final boolean getTitleOptionalHint() {
-        return this.b.a;
-    }
-
-    @Override
-    public final void invalidate() {
-        this.b.h();
-    }
-
-    @Override
-    public final boolean isTitleOptional() {
-        return this.b.i();
-    }
-
-    @Override
-    public final void setCustomView(View view) {
-        this.b.m(view);
-    }
-
-    @Override
-    public final void setSubtitle(CharSequence charSequence) {
-        this.b.p(charSequence);
-    }
-
-    @Override
-    public final void setTag(Object obj) {
-        this.b.b = obj;
-    }
-
-    @Override
-    public final void setTitle(CharSequence charSequence) {
-        this.b.r(charSequence);
-    }
-
-    @Override
-    public final void setTitleOptionalHint(boolean z) {
-        this.b.s(z);
-    }
-
-    @Override
-    public final void setSubtitle(int i) {
-        this.b.o(i);
-    }
-
-    @Override
-    public final void setTitle(int i) {
-        this.b.q(i);
+    public tnb(String str, String str2) {
+        this.a = str;
+        this.b = str2;
     }
 }

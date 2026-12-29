@@ -1,497 +1,257 @@
 package defpackage;
 
-import android.app.Activity;
 import android.content.Context;
-import android.view.View;
+import android.content.SharedPreferences;
+import android.os.Bundle;
+import android.os.IBinder;
+import com.google.android.gms.tasks.OnSuccessListener;
 import java.util.ArrayList;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.UsersSelectActivity;
-public final class k61 {
-    public final Context a;
-    public final int b;
-    public final wie c;
-    public final e d;
-    public final Runnable e;
-    public int f;
-    public int g;
-    public boolean h;
-    public boolean i;
-    public final ArrayList j;
-    public final ArrayList k;
-    public vrb l;
-    public int m;
-    public boolean n;
+import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.UndoView;
+public final class k61 implements ebf, re, xz2, egb, af6, yj7, c77, ov2, OnSuccessListener, oza {
+    public final byte a;
+    public final boolean b;
+    public final Object c;
 
-    public k61(e eVar, Runnable runnable) {
-        this.j = new ArrayList();
-        this.k = new ArrayList();
-        this.m = -4;
-        this.a = eVar.getContext();
-        this.b = eVar.getCurrentAccount();
-        this.d = eVar;
-        this.e = runnable;
-        this.c = eVar.getResourceProvider();
-    }
-
-    public final void a(java.util.ArrayList r18, defpackage.o4f r19, boolean r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.k61.a(java.util.ArrayList, o4f, boolean):void");
-    }
-
-    public final c2c b() {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        ArrayList arrayList;
-        c2c c2cVar = new c2c();
-        int d = d();
-        c2cVar.flags = d & (-49);
-        boolean z4 = true;
-        if ((d & 1) != 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        c2cVar.existing_chats = z;
-        if ((d & 2) != 0) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        c2cVar.new_chats = z2;
-        if ((d & 4) != 0) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        c2cVar.contacts = z3;
-        if ((d & 8) == 0) {
-            z4 = false;
-        }
-        c2cVar.non_contacts = z4;
-        boolean z5 = this.h;
-        c2cVar.exclude_selected = z5;
-        ArrayList arrayList2 = this.k;
-        if (z5) {
-            arrayList = arrayList2;
-        } else {
-            arrayList = this.j;
-        }
-        if (!arrayList.isEmpty()) {
-            gj7 w1 = gj7.w1(b6f.w0);
-            c2cVar.flags |= 16;
-            for (int i = 0; i < arrayList.size(); i++) {
-                Long l = (Long) arrayList.get(i);
-                l.getClass();
-                c2cVar.users.add(w1.u1(w1.b2(l)));
-            }
-        }
-        if (!this.h) {
-            gj7 w12 = gj7.w1(b6f.w0);
-            c2cVar.flags |= 64;
-            for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                Long l2 = (Long) arrayList2.get(i2);
-                l2.getClass();
-                c2cVar.exclude_users.add(w12.u1(w12.b2(l2)));
-            }
-        }
-        return c2cVar;
-    }
-
-    public final vrb c() {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        ArrayList arrayList;
-        vrb vrbVar = new vrb();
-        int d = d();
-        vrbVar.flags = d & (-49);
-        boolean z4 = true;
-        if ((d & 1) != 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        vrbVar.existing_chats = z;
-        if ((d & 2) != 0) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        vrbVar.new_chats = z2;
-        if ((d & 4) != 0) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        vrbVar.contacts = z3;
-        if ((d & 8) == 0) {
-            z4 = false;
-        }
-        vrbVar.non_contacts = z4;
-        boolean z5 = this.h;
-        vrbVar.exclude_selected = z5;
-        ArrayList arrayList2 = this.k;
-        if (z5) {
-            arrayList = arrayList2;
-        } else {
-            arrayList = this.j;
-        }
-        if (!arrayList.isEmpty()) {
-            gj7 w1 = gj7.w1(b6f.w0);
-            vrbVar.flags |= 16;
-            for (int i = 0; i < arrayList.size(); i++) {
-                Long l = (Long) arrayList.get(i);
-                l.getClass();
-                w1.u1(w1.b2(l));
-                vrbVar.users.add((Long) arrayList.get(i));
-            }
-        }
-        if (!this.h) {
-            gj7 w12 = gj7.w1(b6f.w0);
-            vrbVar.flags |= 64;
-            for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                Long l2 = (Long) arrayList2.get(i2);
-                l2.getClass();
-                w12.u1(w12.b2(l2));
-                vrbVar.users.add((Long) arrayList2.get(i2));
-            }
-        }
-        return vrbVar;
-    }
-
-    public final int d() {
-        if (this.h) {
-            return this.g;
-        }
-        return this.f;
-    }
-
-    public final g2c e() {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        ArrayList arrayList;
-        g2c g2cVar = new g2c();
-        int d = d();
-        g2cVar.flags = d & (-49);
-        boolean z4 = true;
-        if ((d & 1) != 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        g2cVar.existing_chats = z;
-        if ((d & 2) != 0) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        g2cVar.new_chats = z2;
-        if ((d & 4) != 0) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        g2cVar.contacts = z3;
-        if ((d & 8) == 0) {
-            z4 = false;
-        }
-        g2cVar.non_contacts = z4;
-        boolean z5 = this.h;
-        g2cVar.exclude_selected = z5;
-        if (z5) {
-            arrayList = this.k;
-        } else {
-            arrayList = this.j;
-        }
-        if (!arrayList.isEmpty()) {
-            gj7 w1 = gj7.w1(b6f.w0);
-            g2cVar.flags |= 16;
-            for (int i = 0; i < arrayList.size(); i++) {
-                Long l = (Long) arrayList.get(i);
-                l.getClass();
-                g2cVar.users.add(w1.u1(w1.b2(l)));
-            }
-        }
-        return g2cVar;
-    }
-
-    public final asb f() {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        ArrayList arrayList;
-        asb asbVar = new asb();
-        int d = d();
-        asbVar.flags = d & (-49);
-        boolean z4 = true;
-        if ((d & 1) != 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        asbVar.existing_chats = z;
-        if ((d & 2) != 0) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        asbVar.new_chats = z2;
-        if ((d & 4) != 0) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        asbVar.contacts = z3;
-        if ((d & 8) == 0) {
-            z4 = false;
-        }
-        asbVar.non_contacts = z4;
-        boolean z5 = this.h;
-        asbVar.exclude_selected = z5;
-        if (z5) {
-            arrayList = this.k;
-        } else {
-            arrayList = this.j;
-        }
-        if (!arrayList.isEmpty()) {
-            gj7 w1 = gj7.w1(b6f.w0);
-            asbVar.flags |= 16;
-            for (int i = 0; i < arrayList.size(); i++) {
-                Long l = (Long) arrayList.get(i);
-                l.getClass();
-                w1.u1(w1.b2(l));
-                asbVar.users.add((Long) arrayList.get(i));
-            }
-        }
-        return asbVar;
-    }
-
-    public final boolean g() {
-        ArrayList arrayList;
-        vrb vrbVar = this.l;
-        if (vrbVar != null && vrbVar.exclude_selected == this.h && (vrbVar.flags & (-49)) == d()) {
-            boolean z = this.h;
-            ArrayList arrayList2 = this.k;
-            if (z) {
-                arrayList = arrayList2;
-            } else {
-                arrayList = this.j;
-            }
-            if (arrayList.size() == this.l.users.size()) {
-                for (int i = 0; i < arrayList.size(); i++) {
-                    if (!this.l.users.contains(arrayList.get(i))) {
-                        return true;
-                    }
-                }
-                if (this.i && !this.h) {
-                    if (arrayList2.size() == this.l.exclude_users.size()) {
-                        for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                            if (!this.l.exclude_users.contains(arrayList2.get(i2))) {
-                                return true;
-                            }
-                        }
-                    } else {
-                        return true;
-                    }
-                }
-                return false;
-            }
-            return true;
-        }
-        return true;
-    }
-
-    public final boolean h(d3f d3fVar) {
-        boolean z;
-        ArrayList arrayList;
-        boolean z2;
-        boolean z3;
-        int i;
-        int i2;
-        int i3 = d3fVar.d;
-        e eVar = this.d;
-        if (i3 != 101) {
-            if (i3 == 103) {
-                z = false;
-            } else {
-                Runnable runnable = this.e;
-                if (i3 == 102) {
-                    runnable.run();
-                    return true;
-                } else if (i3 == 104) {
-                    runnable.run();
-                    return true;
-                } else if (d3fVar.a != 11) {
-                    return false;
-                } else {
-                    boolean z4 = d3fVar.x;
-                    String E1 = gj7.w1(this.b).E1(d3fVar.y, false);
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.c, this.a);
-                    if (!z4) {
-                        i = 2131752629;
-                    } else {
-                        i = 2131752627;
-                    }
-                    String M0 = ki6.M0(i, null);
-                    ze zeVar = alertDialog$Builder.a;
-                    zeVar.V = M0;
-                    if (!z4) {
-                        i2 = 2131752630;
-                    } else {
-                        i2 = 2131752628;
-                    }
-                    zeVar.X = ki6.a0(null, null, i2, E1);
-                    alertDialog$Builder.j(ki6.M0(2131745885, null), new ii(this, z4, d3fVar, (byte) 1));
-                    alertDialog$Builder.g(ki6.M0(2131752532, null), null);
-                    if (eVar != null) {
-                        eVar.showDialog(zeVar);
-                        return true;
-                    }
-                    zeVar.show();
-                    return true;
-                }
-            }
-        } else {
-            z = true;
-        }
-        if (z) {
-            arrayList = this.j;
-        } else {
-            arrayList = this.k;
-        }
-        UsersSelectActivity usersSelectActivity = new UsersSelectActivity(d(), arrayList, z);
-        usersSelectActivity.y = (byte) 2;
-        usersSelectActivity.K = false;
-        boolean z5 = this.i;
-        if (z5 && !this.h && !z) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        usersSelectActivity.J = z2;
-        usersSelectActivity.K = false;
-        usersSelectActivity.L = z5;
-        if (!z && this.n) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        usersSelectActivity.M = z3;
-        usersSelectActivity.n = new j61(this, z, (byte) 0);
-        if (eVar != null) {
-            eVar.presentFragment(usersSelectActivity);
-            return true;
-        }
-        e T = LaunchActivity.T();
-        if (T == 0) {
-            return true;
-        }
-        ?? obj = new Object();
-        obj.a = true;
-        T.showAsSheet(usersSelectActivity, obj);
-        return true;
-    }
-
-    public final void i(vrb vrbVar) {
-        this.i = true;
-        this.l = vrbVar;
-        ArrayList arrayList = this.j;
-        ArrayList arrayList2 = this.k;
-        if (vrbVar == null) {
-            this.h = true;
-            this.g = 0;
-            this.f = 0;
-            arrayList.clear();
-            arrayList2.clear();
-            return;
-        }
-        boolean z = vrbVar.exclude_selected;
-        this.h = z;
-        if (z) {
-            this.f = 0;
-            this.g = vrbVar.flags & (-49);
-            arrayList.clear();
-            arrayList2.clear();
-            arrayList2.addAll(this.l.users);
-            return;
-        }
-        this.f = vrbVar.flags & (-49);
-        this.g = 0;
-        arrayList.clear();
-        arrayList2.clear();
-        arrayList.addAll(this.l.users);
-        arrayList2.addAll(this.l.exclude_users);
-    }
-
-    public final void j(asb asbVar) {
-        vrb vrbVar;
-        this.i = false;
-        if (asbVar != null) {
-            vrbVar = new vrb();
-            this.l = vrbVar;
-            vrbVar.flags = asbVar.flags;
-            vrbVar.existing_chats = asbVar.existing_chats;
-            vrbVar.new_chats = asbVar.new_chats;
-            vrbVar.contacts = asbVar.contacts;
-            vrbVar.non_contacts = asbVar.non_contacts;
-            vrbVar.exclude_selected = asbVar.exclude_selected;
-            vrbVar.users = asbVar.users;
-        } else {
-            vrbVar = null;
-            this.l = null;
-        }
-        ArrayList arrayList = this.j;
-        ArrayList arrayList2 = this.k;
-        if (vrbVar == null) {
-            this.h = true;
-            this.g = 0;
-            this.f = 0;
-            arrayList.clear();
-            arrayList2.clear();
-            return;
-        }
-        boolean z = vrbVar.exclude_selected;
-        this.h = z;
-        if (z) {
-            this.f = 0;
-            this.g = vrbVar.flags & (-49);
-            arrayList.clear();
-            arrayList2.clear();
-            arrayList2.addAll(this.l.users);
-            return;
-        }
-        this.f = vrbVar.flags & (-49);
-        this.g = 0;
-        arrayList.clear();
-        arrayList2.clear();
-        arrayList.addAll(this.l.users);
-        arrayList2.addAll(this.l.exclude_users);
-    }
-
-    public final boolean k(t4f t4fVar) {
-        if (!this.h && this.j.isEmpty() && this.f == 0) {
-            oy0.APP_ERROR.a();
-            View K1 = t4fVar.K1(101);
-            int i = -this.m;
-            this.m = i;
-            nm.F3(i, K1, null);
-            t4fVar.E0(t4fVar.J1(101));
-            return false;
-        }
-        return true;
-    }
-
-    public k61(Activity activity, int i, va2 va2Var, wie wieVar) {
-        this.j = new ArrayList();
-        this.k = new ArrayList();
-        this.m = -4;
-        this.a = activity;
+    public k61(qp8 qp8Var, int i) {
+        this.a = (byte) 5;
+        this.c = qp8Var;
         this.b = i;
-        this.d = null;
-        this.e = va2Var;
-        this.c = wieVar;
+    }
+
+    @Override
+    public final void a(int i, ArrayList arrayList) {
+        byte b = this.a;
+        int i2 = 0;
+        boolean z = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                l61 l61Var = (l61) obj;
+                ArrayList arrayList2 = l61Var.k;
+                ArrayList arrayList3 = l61Var.j;
+                if (z) {
+                    l61Var.f = i;
+                    arrayList3.clear();
+                    arrayList3.addAll(arrayList);
+                    while (i2 < arrayList3.size()) {
+                        arrayList2.remove(arrayList3.get(i2));
+                        i2++;
+                    }
+                } else {
+                    l61Var.g = i;
+                    arrayList2.clear();
+                    arrayList2.addAll(arrayList);
+                    while (i2 < arrayList2.size()) {
+                        arrayList3.remove(arrayList2.get(i2));
+                        i2++;
+                    }
+                }
+                l61Var.e.run();
+                return;
+            default:
+                ik4 ik4Var = (ik4) obj;
+                LongSparseIntArray longSparseIntArray = ik4Var.L;
+                ik4Var.H = i;
+                if (z) {
+                    ik4Var.C0(ik4Var.J, arrayList, true);
+                    ik4Var.J = arrayList;
+                    for (int i3 = 0; i3 < ik4Var.J.size(); i3++) {
+                        ik4Var.K.remove(ik4Var.J.get(i3));
+                    }
+                    ArrayList arrayList4 = new ArrayList();
+                    int size = longSparseIntArray.size();
+                    for (int i4 = 0; i4 < size; i4++) {
+                        long keyAt = longSparseIntArray.keyAt(i4);
+                        Long valueOf = Long.valueOf(keyAt);
+                        if (!gj3.B(keyAt) && !ik4Var.J.contains(valueOf)) {
+                            arrayList4.add(valueOf);
+                        }
+                    }
+                    int size2 = arrayList4.size();
+                    for (int i5 = 0; i5 < size2; i5++) {
+                        longSparseIntArray.delete(((Long) arrayList4.get(i5)).longValue());
+                    }
+                } else {
+                    ik4Var.C0(ik4Var.K, arrayList, false);
+                    ik4Var.K = arrayList;
+                    for (int i6 = 0; i6 < ik4Var.K.size(); i6++) {
+                        Long l = (Long) ik4Var.K.get(i6);
+                        ik4Var.J.remove(l);
+                        longSparseIntArray.delete(l.longValue());
+                    }
+                }
+                ik4Var.u0();
+                ik4Var.t0(false);
+                ik4Var.K0();
+                return;
+        }
+    }
+
+    @Override
+    public final void accept(Object obj) {
+        ((sq8) obj).i0((n10) this.c, this.b);
+    }
+
+    @Override
+    public final boolean b(TLRPC.TL_error tL_error) {
+        h36 h36Var = (h36) this.c;
+        if (tL_error != null && "INVITE_REQUEST_SENT".equals(tL_error.text)) {
+            h36Var.setOnDismissListener(new d36(h36Var, this.b, (byte) 1));
+        }
+        h36Var.dismiss();
+        return false;
+    }
+
+    @Override
+    public final void c(boolean z) {
+        ak3 ak3Var = (ak3) this.c;
+        if (!this.b && z) {
+            boolean z2 = true;
+            if (ak3Var.b != 1) {
+                z2 = false;
+            }
+            xfb xfbVar = ak3Var.s;
+            if (z2) {
+                if (!xfbVar.z) {
+                    return;
+                }
+            } else if (!xfbVar.p) {
+                return;
+            }
+            xfbVar.S(z2);
+        }
+    }
+
+    @Override
+    public final void i(kza kzaVar, float f, float f2) {
+        qza qzaVar = (qza) this.c;
+        if (!qzaVar.d && !qzaVar.e && !qzaVar.f && this.b) {
+            qzaVar.c(f, f2);
+        }
+    }
+
+    @Override
+    public final void invoke(Object obj) {
+        ((fq8) obj).E(((qp8) this.c).a, this.b ? 1 : 0);
+    }
+
+    @Override
+    public final void m(long j) {
+        uo uoVar = ((vd2) this.c).a.F3;
+        if (uoVar != null) {
+            uoVar.t(fj6.M((int) j, this.b), true, true);
+        }
+    }
+
+    @Override
+    public final Object o(l57 l57Var, j47 j47Var, int i) {
+        long k;
+        int i2;
+        byte b = this.a;
+        long j = -9223372036854775807L;
+        int i3 = -1;
+        boolean z = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 9:
+                try {
+                    gj9 u = fv5.u(u07.a(j47Var.c, (Bundle) obj));
+                    if (z) {
+                        k = -9223372036854775807L;
+                        i2 = -1;
+                    } else {
+                        l57Var.t();
+                        int l0 = l57Var.t.l0();
+                        l57Var.t();
+                        k = l57Var.t.k();
+                        i2 = l0;
+                    }
+                    return l57Var.o(j47Var, u, i2, k);
+                } catch (RuntimeException e) {
+                    tgg.h("MediaSessionStub", "Ignoring malformed Bundle for MediaItem", e);
+                    return uph.b(e);
+                }
+            default:
+                try {
+                    fv5 a = x41.a((IBinder) obj);
+                    dv5 p = fv5.p();
+                    for (int i4 = 0; i4 < a.size(); i4++) {
+                        Bundle bundle = (Bundle) a.get(i4);
+                        bundle.getClass();
+                        p.c(u07.a(j47Var.c, bundle));
+                    }
+                    gj9 g = p.g();
+                    if (!z) {
+                        l57Var.t();
+                        i3 = l57Var.t.l0();
+                        l57Var.t();
+                        j = l57Var.t.k();
+                    }
+                    return l57Var.o(j47Var, g, i3, j);
+                } catch (RuntimeException e2) {
+                    tgg.h("MediaSessionStub", "Ignoring malformed Bundle for MediaItem", e2);
+                    return uph.b(e2);
+                }
+        }
+    }
+
+    @Override
+    public final void onSuccess(Object obj) {
+        Void r2 = (Void) obj;
+        SharedPreferences.Editor edit = hzh.a((Context) this.c).edit();
+        edit.putBoolean("proxy_retention", this.b);
+        edit.apply();
+    }
+
+    @Override
+    public final void u(ze zeVar, int i) {
+        byte b = this.a;
+        int i2 = 40;
+        boolean z = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 1:
+                ((t81) obj).z0(z);
+                return;
+            case 2:
+                yv1 yv1Var = (yv1) obj;
+                ts1 ts1Var = yv1Var.e0;
+                if (ts1Var != null) {
+                    if (z) {
+                        yv1Var.finishFragment();
+                        return;
+                    } else {
+                        ts1Var.I();
+                        return;
+                    }
+                }
+                return;
+            case 7:
+                og5 og5Var = ((tf5) obj).b;
+                og5Var.S2.C(0, null);
+                UndoView Y0 = og5Var.Y0();
+                if (z) {
+                    i2 = 101;
+                }
+                Y0.j(i2, 0L, null);
+                return;
+            default:
+                d1a d1aVar = (d1a) obj;
+                d1aVar.c.C(0, null);
+                UndoView undoView = d1aVar.M;
+                if (z) {
+                    i2 = 101;
+                }
+                undoView.j(i2, 0L, null);
+                return;
+        }
+    }
+
+    public k61(Object obj, boolean z, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = z;
     }
 }

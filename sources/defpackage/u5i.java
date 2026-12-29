@@ -1,33 +1,19 @@
 package defpackage;
-public final class u5i extends vgi {
-    private static final u5i zzb;
-    private int zzd;
-    private int zze;
 
-    static {
-        ?? vgiVar = new vgi();
-        zzb = vgiVar;
-        vgi.e(u5i.class, vgiVar);
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class u5i extends c4 {
+    public static final Parcelable.Creator<u5i> CREATOR = new w5i((byte) 4);
+    public final byte[] a;
+
+    public u5i(byte[] bArr) {
+        this.a = bArr;
     }
 
     @Override
-    public final Object h(int i, vgi vgiVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new ugi(zzb);
-                }
-                return new vgi();
-            }
-            return new sii(zzb, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", dm5.n});
-        }
-        return (byte) 1;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = n0i.r(parcel, 20293);
+        n0i.c(parcel, 1, this.a);
+        n0i.s(parcel, r);
     }
 }

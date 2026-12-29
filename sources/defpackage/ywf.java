@@ -1,12 +1,6 @@
 package defpackage;
 
-import android.webkit.WebView;
-import org.chromium.support_lib_boundary.StaticsBoundaryInterface;
-import org.chromium.support_lib_boundary.WebViewProviderBoundaryInterface;
+import java.io.InputStream;
 public interface ywf {
-    String[] U();
-
-    WebViewProviderBoundaryInterface createWebView(WebView webView);
-
-    StaticsBoundaryInterface getStatics();
+    InputStream a();
 }

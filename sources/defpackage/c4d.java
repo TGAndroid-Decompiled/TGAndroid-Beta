@@ -1,14 +1,31 @@
 package defpackage;
 
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class c4d extends a4d {
+import org.telegram.tgnet.TLObject;
+public final class c4d extends TLObject {
+    public eoc rect;
+
     @Override
     public final String getName() {
-        return "account.savedMusicIdsNotModified";
+        return "videoMessageMappedTrack";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        TLObject tLObject;
+        int readInt32 = inputSerializedData.readInt32(z);
+        if (767576119 != readInt32) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        this.rect = (eoc) TLObject.TLdeserialize("rect", tLObject, inputSerializedData, readInt32, z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1338514798);
+        outputSerializedData.writeInt32(-973837270);
+        this.rect.serializeToStream(outputSerializedData);
     }
 }

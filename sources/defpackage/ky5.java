@@ -1,17 +1,20 @@
 package defpackage;
-public final class ky5 {
-    public volatile boolean a;
-    public volatile int b;
+public final class ky5 implements e46 {
+    public static final ky5 a = new Object();
+    public static final vw8 b = new vw8("kotlin.Int", uw8.d);
 
-    public final int a() {
-        if (!this.a) {
-            synchronized (this) {
-                if (!this.a) {
-                    this.b = fka.a.getInt("round_video_video_bitrate", 1200000);
-                    this.a = true;
-                }
-            }
-        }
-        return this.b;
+    @Override
+    public final void b(d50 d50Var, Object obj) {
+        d50Var.d(((Number) obj).intValue());
+    }
+
+    @Override
+    public final Object c(cmi cmiVar) {
+        return Integer.valueOf(cmiVar.d());
+    }
+
+    @Override
+    public final oia d() {
+        return b;
     }
 }

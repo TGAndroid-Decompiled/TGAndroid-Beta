@@ -1,24 +1,30 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class jn7 extends c4 {
-    public static final Parcelable.Creator<jn7> CREATOR = new r37((byte) 29);
-    public final boolean a;
-    public final int b;
-
-    public jn7(int i, boolean z) {
-        this.a = z;
-        this.b = i;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = wwh.r(parcel, 20293);
-        wwh.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        wwh.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        wwh.s(parcel, r);
+import org.json.JSONObject;
+import org.telegram.ui.m;
+public final class jn7 extends JSONObject {
+    public jn7(m mVar, byte b) {
+        switch (b) {
+            case 4:
+                put("type", "PAYMENT_GATEWAY");
+                Object obj = mVar.Q0;
+                if (obj != null) {
+                    put("parameters", obj);
+                    return;
+                }
+                JSONObject jSONObject = new JSONObject();
+                jSONObject.put("gateway", "stripe");
+                jSONObject.put("stripe:publishableKey", mVar.n0);
+                jSONObject.put("stripe:version", "3.5.0");
+                put("parameters", jSONObject);
+                return;
+            default:
+                put("type", "DIRECT");
+                JSONObject jSONObject2 = new JSONObject();
+                jSONObject2.put("protocolVersion", "ECv2");
+                jSONObject2.put("publicKey", mVar.O0);
+                put("parameters", jSONObject2);
+                return;
+        }
     }
 }

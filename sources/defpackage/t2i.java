@@ -1,19 +1,17 @@
 package defpackage;
+
+import java.io.Serializable;
 public abstract class t2i {
-    public abstract void a();
-
-    public boolean b() {
-        return false;
-    }
-
-    public abstract boolean c();
-
-    public abstract void e(boolean z);
-
-    public abstract void f();
-
-    public abstract void g();
-
-    public void d() {
+    public static ypb a(ypb ypbVar) {
+        if (!(ypbVar instanceof aqb)) {
+            if (ypbVar instanceof zpb) {
+                return ypbVar;
+            }
+            if (ypbVar instanceof Serializable) {
+                return new zpb(ypbVar);
+            }
+            return new aqb(ypbVar);
+        }
+        return ypbVar;
     }
 }

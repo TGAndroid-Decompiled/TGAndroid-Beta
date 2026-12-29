@@ -18,8 +18,8 @@ public final class rw1 implements View.OnLongClickListener {
         switch (b) {
             case 0:
                 float f = ChatActivityEnterView.s9;
-                uy1 uy1Var = chatActivityEnterView.I0;
-                if (uy1Var != null && uy1Var.length() > 0) {
+                vy1 vy1Var = chatActivityEnterView.I0;
+                if (vy1Var != null && vy1Var.length() > 0) {
                     return chatActivityEnterView.q1(view);
                 }
                 return false;

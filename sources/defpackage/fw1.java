@@ -9,7 +9,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import java.util.HashSet;
-public class fw1 extends FrameLayout implements kc4, tie {
+public class fw1 extends FrameLayout implements lc4, rle {
     public static final int[] M = {2131232369, 2131231513, 2131231515, 2131232197, 2131232197};
     public static final int[] N = {0};
     public static final int[] O = {1, 2, 3, 4};
@@ -21,11 +21,11 @@ public class fw1 extends FrameLayout implements kc4, tie {
     public int L;
     public final cz[] a;
     public final View.OnClickListener[] b;
-    public final qm1[] c;
+    public final rm1[] c;
     public ew1 d;
     public final FrameLayout e;
     public final HashSet f;
-    public final wie h;
+    public final ule h;
     public final kn0 n;
     public final an0 r;
     public boolean s;
@@ -33,30 +33,30 @@ public class fw1 extends FrameLayout implements kc4, tie {
     public final fo0 x;
     public final fo0 y;
 
-    public fw1(Context context, wie wieVar, an0 an0Var, kn0 kn0Var) {
+    public fw1(Context context, ule uleVar, an0 an0Var, kn0 kn0Var) {
         super(context);
         this.a = new cz[5];
         this.b = new View.OnClickListener[5];
-        this.c = new qm1[5];
+        this.c = new rm1[5];
         this.f = new HashSet();
-        h63 h63Var = h63.h;
-        this.x = new fo0(99, this, h63Var, 320L, false);
-        this.y = new fo0(100, this, h63Var, 320L, false);
+        i63 i63Var = i63.h;
+        this.x = new fo0(99, this, i63Var, 320L, false);
+        this.y = new fo0(100, this, i63Var, 320L, false);
         this.K = new Paint(1);
         this.L = 0;
         this.n = kn0Var;
         this.r = an0Var;
-        this.h = wieVar;
+        this.h = uleVar;
         FrameLayout frameLayout = new FrameLayout(context);
         this.e = frameLayout;
         frameLayout.setClipToOutline(true);
-        hk hkVar = xef.a;
-        frameLayout.setOutlineProvider(new vef(0, nm.M(22.0f)));
-        addView(frameLayout, nqh.e(-1, 44, 16));
+        hk hkVar = uif.a;
+        frameLayout.setOutlineProvider(new sif(0, nm.M(22.0f)));
+        addView(frameLayout, euh.e(-1, 44, 16));
     }
 
     @Override
-    public final void G(int i, float f, float f2, lc4 lc4Var) {
+    public final void G(int i, float f, float f2, mc4 mc4Var) {
         if (i == 99) {
             invalidate();
             return;
@@ -73,6 +73,138 @@ public class fw1 extends FrameLayout implements kc4, tie {
                 b(true);
                 a();
                 invalidate();
+            }
+        }
+    }
+
+    @Override
+    public final void V(float f, int i) {
+        cz czVar;
+        an5 an5Var;
+        if (i == 99 || i == 100) {
+            invalidate();
+        }
+        int i2 = i >> 16;
+        int i3 = i & 65535;
+        if (i2 >= 0) {
+            cz[] czVarArr = this.a;
+            if (i2 < czVarArr.length && (czVar = czVarArr[i2]) != null && i3 == 1 && ((fo0) czVar.d).f) {
+                rm1 rm1Var = this.c[i2];
+                if (rm1Var != null) {
+                    final bw1 bw1Var = (bw1) czVar.c;
+                    boolean z = czVar.b;
+                    byte b = rm1Var.a;
+                    final yv1 yv1Var = rm1Var.b;
+                    switch (b) {
+                        case 27:
+                            if (yv1Var.c1 == null && !z && (((an5Var = yv1Var.e1) == null || !an5Var.c0) && cn5.h.c())) {
+                                nm.i3(new Runnable() {
+                                    @Override
+                                    public final void run() {
+                                        byte b2 = r3;
+                                        bw1 bw1Var2 = bw1Var;
+                                        yv1 yv1Var2 = yv1Var;
+                                        switch (b2) {
+                                            case 0:
+                                                if (yv1Var2.getParentActivity() != null) {
+                                                    float f2 = yv1Var2.w.f(2).d / nm.p;
+                                                    float width = ((bw1Var2.getWidth() / 2.0f) + (yv1Var2.q1.getWidth() - (bw1Var2.getX() + bw1Var2.getWidth()))) / nm.p;
+                                                    an5 an5Var2 = new an5(yv1Var2.getParentActivity(), 3);
+                                                    yv1Var2.c1 = an5Var2;
+                                                    an5Var2.setPadding(nm.M(7.33f), 0, nm.M(7.33f), 0);
+                                                    yv1Var2.c1.l(yv1Var2.P, null);
+                                                    yv1Var2.c1.r(false);
+                                                    yv1Var2.c1.v(fj6.M0(2131750129, null));
+                                                    yv1Var2.c1.p(1.0f, (-width) + 7.33f);
+                                                    yv1Var2.q1.addView(yv1Var2.c1, euh.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, f2 + 50.0f));
+                                                    an5 an5Var3 = yv1Var2.c1;
+                                                    an5Var3.u0 = new hn1(yv1Var2, (byte) 20);
+                                                    an5Var3.y();
+                                                    cn5.h.b();
+                                                    return;
+                                                }
+                                                return;
+                                            default:
+                                                if (yv1Var2.getParentActivity() != null) {
+                                                    float f3 = yv1Var2.w.f(2).d / nm.p;
+                                                    float width2 = ((bw1Var2.getWidth() / 2.0f) + (yv1Var2.q1.getWidth() - (bw1Var2.getX() + bw1Var2.getWidth()))) / nm.p;
+                                                    an5 an5Var4 = new an5(yv1Var2.getParentActivity(), 3);
+                                                    yv1Var2.e1 = an5Var4;
+                                                    an5Var4.setPadding(nm.M(7.33f), 0, nm.M(7.33f), 0);
+                                                    yv1Var2.e1.l(yv1Var2.P, null);
+                                                    yv1Var2.e1.r(false);
+                                                    yv1Var2.e1.w(fj6.M0(2131743839, null), true);
+                                                    yv1Var2.e1.p(1.0f, (-width2) + 7.33f);
+                                                    yv1Var2.q1.addView(yv1Var2.e1, euh.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, f3 + 50.0f));
+                                                    an5 an5Var5 = yv1Var2.e1;
+                                                    an5Var5.u0 = new hn1(yv1Var2, (byte) 29);
+                                                    an5Var5.y();
+                                                    cn5.f.b();
+                                                    return;
+                                                }
+                                                return;
+                                        }
+                                    }
+                                }, 400L);
+                                break;
+                            }
+                            break;
+                        default:
+                            if (yv1Var.e1 == null && !z && cn5.f.c()) {
+                                nm.i3(new Runnable() {
+                                    @Override
+                                    public final void run() {
+                                        byte b2 = r3;
+                                        bw1 bw1Var2 = bw1Var;
+                                        yv1 yv1Var2 = yv1Var;
+                                        switch (b2) {
+                                            case 0:
+                                                if (yv1Var2.getParentActivity() != null) {
+                                                    float f2 = yv1Var2.w.f(2).d / nm.p;
+                                                    float width = ((bw1Var2.getWidth() / 2.0f) + (yv1Var2.q1.getWidth() - (bw1Var2.getX() + bw1Var2.getWidth()))) / nm.p;
+                                                    an5 an5Var2 = new an5(yv1Var2.getParentActivity(), 3);
+                                                    yv1Var2.c1 = an5Var2;
+                                                    an5Var2.setPadding(nm.M(7.33f), 0, nm.M(7.33f), 0);
+                                                    yv1Var2.c1.l(yv1Var2.P, null);
+                                                    yv1Var2.c1.r(false);
+                                                    yv1Var2.c1.v(fj6.M0(2131750129, null));
+                                                    yv1Var2.c1.p(1.0f, (-width) + 7.33f);
+                                                    yv1Var2.q1.addView(yv1Var2.c1, euh.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, f2 + 50.0f));
+                                                    an5 an5Var3 = yv1Var2.c1;
+                                                    an5Var3.u0 = new hn1(yv1Var2, (byte) 20);
+                                                    an5Var3.y();
+                                                    cn5.h.b();
+                                                    return;
+                                                }
+                                                return;
+                                            default:
+                                                if (yv1Var2.getParentActivity() != null) {
+                                                    float f3 = yv1Var2.w.f(2).d / nm.p;
+                                                    float width2 = ((bw1Var2.getWidth() / 2.0f) + (yv1Var2.q1.getWidth() - (bw1Var2.getX() + bw1Var2.getWidth()))) / nm.p;
+                                                    an5 an5Var4 = new an5(yv1Var2.getParentActivity(), 3);
+                                                    yv1Var2.e1 = an5Var4;
+                                                    an5Var4.setPadding(nm.M(7.33f), 0, nm.M(7.33f), 0);
+                                                    yv1Var2.e1.l(yv1Var2.P, null);
+                                                    yv1Var2.e1.r(false);
+                                                    yv1Var2.e1.w(fj6.M0(2131743839, null), true);
+                                                    yv1Var2.e1.p(1.0f, (-width2) + 7.33f);
+                                                    yv1Var2.q1.addView(yv1Var2.e1, euh.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, f3 + 50.0f));
+                                                    an5 an5Var5 = yv1Var2.e1;
+                                                    an5Var5.u0 = new hn1(yv1Var2, (byte) 29);
+                                                    an5Var5.y();
+                                                    cn5.f.b();
+                                                    return;
+                                                }
+                                                return;
+                                        }
+                                    }
+                                }, 400L);
+                                break;
+                            }
+                            break;
+                    }
+                }
+                czVar.b = true;
             }
         }
     }
@@ -160,142 +292,10 @@ public class fw1 extends FrameLayout implements kc4, tie {
         if (ew1Var != null) {
             float f6 = this.I;
             float f7 = this.J;
-            tb2 tb2Var = ((qm1) ew1Var).b.Y;
-            tb2Var.J = f6;
-            tb2Var.K = f7;
-            tb2Var.invalidate();
-        }
-    }
-
-    @Override
-    public final void a0(float f, int i) {
-        cz czVar;
-        ym5 ym5Var;
-        if (i == 99 || i == 100) {
-            invalidate();
-        }
-        int i2 = i >> 16;
-        int i3 = i & 65535;
-        if (i2 >= 0) {
-            cz[] czVarArr = this.a;
-            if (i2 < czVarArr.length && (czVar = czVarArr[i2]) != null && i3 == 1 && ((fo0) czVar.d).f) {
-                qm1 qm1Var = this.c[i2];
-                if (qm1Var != null) {
-                    final bw1 bw1Var = (bw1) czVar.c;
-                    boolean z = czVar.b;
-                    byte b = qm1Var.a;
-                    final yv1 yv1Var = qm1Var.b;
-                    switch (b) {
-                        case 27:
-                            if (yv1Var.c1 == null && !z && (((ym5Var = yv1Var.e1) == null || !ym5Var.c0) && an5.h.c())) {
-                                nm.i3(new Runnable() {
-                                    @Override
-                                    public final void run() {
-                                        byte b2 = r3;
-                                        bw1 bw1Var2 = bw1Var;
-                                        yv1 yv1Var2 = yv1Var;
-                                        switch (b2) {
-                                            case 0:
-                                                if (yv1Var2.getParentActivity() != null) {
-                                                    float f2 = yv1Var2.w.f(2).d / nm.p;
-                                                    float width = ((bw1Var2.getWidth() / 2.0f) + (yv1Var2.q1.getWidth() - (bw1Var2.getX() + bw1Var2.getWidth()))) / nm.p;
-                                                    ym5 ym5Var2 = new ym5(yv1Var2.getParentActivity(), 3);
-                                                    yv1Var2.c1 = ym5Var2;
-                                                    ym5Var2.setPadding(nm.M(7.33f), 0, nm.M(7.33f), 0);
-                                                    yv1Var2.c1.l(yv1Var2.P, null);
-                                                    yv1Var2.c1.r(false);
-                                                    yv1Var2.c1.v(ki6.M0(2131750129, null));
-                                                    yv1Var2.c1.p(1.0f, (-width) + 7.33f);
-                                                    yv1Var2.q1.addView(yv1Var2.c1, nqh.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, f2 + 50.0f));
-                                                    ym5 ym5Var3 = yv1Var2.c1;
-                                                    ym5Var3.u0 = new gn1(yv1Var2, (byte) 20);
-                                                    ym5Var3.y();
-                                                    an5.h.b();
-                                                    return;
-                                                }
-                                                return;
-                                            default:
-                                                if (yv1Var2.getParentActivity() != null) {
-                                                    float f3 = yv1Var2.w.f(2).d / nm.p;
-                                                    float width2 = ((bw1Var2.getWidth() / 2.0f) + (yv1Var2.q1.getWidth() - (bw1Var2.getX() + bw1Var2.getWidth()))) / nm.p;
-                                                    ym5 ym5Var4 = new ym5(yv1Var2.getParentActivity(), 3);
-                                                    yv1Var2.e1 = ym5Var4;
-                                                    ym5Var4.setPadding(nm.M(7.33f), 0, nm.M(7.33f), 0);
-                                                    yv1Var2.e1.l(yv1Var2.P, null);
-                                                    yv1Var2.e1.r(false);
-                                                    yv1Var2.e1.w(ki6.M0(2131743873, null), true);
-                                                    yv1Var2.e1.p(1.0f, (-width2) + 7.33f);
-                                                    yv1Var2.q1.addView(yv1Var2.e1, nqh.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, f3 + 50.0f));
-                                                    ym5 ym5Var5 = yv1Var2.e1;
-                                                    ym5Var5.u0 = new gn1(yv1Var2, (byte) 29);
-                                                    ym5Var5.y();
-                                                    an5.f.b();
-                                                    return;
-                                                }
-                                                return;
-                                        }
-                                    }
-                                }, 400L);
-                                break;
-                            }
-                            break;
-                        default:
-                            if (yv1Var.e1 == null && !z && an5.f.c()) {
-                                nm.i3(new Runnable() {
-                                    @Override
-                                    public final void run() {
-                                        byte b2 = r3;
-                                        bw1 bw1Var2 = bw1Var;
-                                        yv1 yv1Var2 = yv1Var;
-                                        switch (b2) {
-                                            case 0:
-                                                if (yv1Var2.getParentActivity() != null) {
-                                                    float f2 = yv1Var2.w.f(2).d / nm.p;
-                                                    float width = ((bw1Var2.getWidth() / 2.0f) + (yv1Var2.q1.getWidth() - (bw1Var2.getX() + bw1Var2.getWidth()))) / nm.p;
-                                                    ym5 ym5Var2 = new ym5(yv1Var2.getParentActivity(), 3);
-                                                    yv1Var2.c1 = ym5Var2;
-                                                    ym5Var2.setPadding(nm.M(7.33f), 0, nm.M(7.33f), 0);
-                                                    yv1Var2.c1.l(yv1Var2.P, null);
-                                                    yv1Var2.c1.r(false);
-                                                    yv1Var2.c1.v(ki6.M0(2131750129, null));
-                                                    yv1Var2.c1.p(1.0f, (-width) + 7.33f);
-                                                    yv1Var2.q1.addView(yv1Var2.c1, nqh.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, f2 + 50.0f));
-                                                    ym5 ym5Var3 = yv1Var2.c1;
-                                                    ym5Var3.u0 = new gn1(yv1Var2, (byte) 20);
-                                                    ym5Var3.y();
-                                                    an5.h.b();
-                                                    return;
-                                                }
-                                                return;
-                                            default:
-                                                if (yv1Var2.getParentActivity() != null) {
-                                                    float f3 = yv1Var2.w.f(2).d / nm.p;
-                                                    float width2 = ((bw1Var2.getWidth() / 2.0f) + (yv1Var2.q1.getWidth() - (bw1Var2.getX() + bw1Var2.getWidth()))) / nm.p;
-                                                    ym5 ym5Var4 = new ym5(yv1Var2.getParentActivity(), 3);
-                                                    yv1Var2.e1 = ym5Var4;
-                                                    ym5Var4.setPadding(nm.M(7.33f), 0, nm.M(7.33f), 0);
-                                                    yv1Var2.e1.l(yv1Var2.P, null);
-                                                    yv1Var2.e1.r(false);
-                                                    yv1Var2.e1.w(ki6.M0(2131743873, null), true);
-                                                    yv1Var2.e1.p(1.0f, (-width2) + 7.33f);
-                                                    yv1Var2.q1.addView(yv1Var2.e1, nqh.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, f3 + 50.0f));
-                                                    ym5 ym5Var5 = yv1Var2.e1;
-                                                    ym5Var5.u0 = new gn1(yv1Var2, (byte) 29);
-                                                    ym5Var5.y();
-                                                    an5.f.b();
-                                                    return;
-                                                }
-                                                return;
-                                        }
-                                    }
-                                }, 400L);
-                                break;
-                            }
-                            break;
-                    }
-                }
-                czVar.b = true;
-            }
+            ub2 ub2Var = ((rm1) ew1Var).b.Y;
+            ub2Var.J = f6;
+            ub2Var.K = f7;
+            ub2Var.invalidate();
         }
     }
 
@@ -331,21 +331,21 @@ public class fw1 extends FrameLayout implements kc4, tie {
             if (i < czVarArr.length) {
                 if (czVarArr[i] == null) {
                     if (z) {
-                        fo0 fo0Var = new fo0((i << 16) | 1, this, h63.h, 300L, false);
+                        fo0 fo0Var = new fo0((i << 16) | 1, this, i63.h, 300L, false);
                         bw1 d = bw1.d(getContext(), this.n, this.r, this.h, M[i], 48);
                         if (i == 1) {
-                            d.setContentDescription(ki6.M0(2131746301, null));
+                            d.setContentDescription(fj6.M0(2131746268, null));
                         } else if (i == 2) {
-                            d.setContentDescription(ki6.M0(2131752266, null));
+                            d.setContentDescription(fj6.M0(2131752266, null));
                         } else if (i == 0) {
-                            d.setContentDescription(ki6.M0(2131745398, null));
+                            d.setContentDescription(fj6.M0(2131745365, null));
                         } else if (i == 3) {
-                            d.setContentDescription(ki6.M0(2131752823, null));
+                            d.setContentDescription(fj6.M0(2131752823, null));
                         }
-                        cxh.b(d, 0.13f, 2.0f);
+                        u0i.b(d, 0.13f, 2.0f);
                         d.setVisibility(8);
                         d.setOnClickListener(new jb(this, i, (byte) 1));
-                        addView(d, nqh.c(56.0f, 56));
+                        addView(d, euh.c(56.0f, 56));
                         czVarArr[i] = new cz(d, fo0Var);
                         a();
                     } else {

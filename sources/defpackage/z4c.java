@@ -2,22 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class z4c extends l4c {
-    public m8c purpose;
-
+public class z4c extends y4c {
     @Override
     public final String getName() {
-        return "inputInvoiceStars";
+        return "inputChannel";
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.purpose = m8c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.channel_id = inputSerializedData.readInt64(z);
+        this.access_hash = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1710230755);
-        this.purpose.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-212145112);
+        outputSerializedData.writeInt64(this.channel_id);
+        outputSerializedData.writeInt64(this.access_hash);
     }
 }

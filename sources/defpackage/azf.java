@@ -1,200 +1,88 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.text.Layout;
-public final class azf extends Layout {
-    public final zyf a;
+import android.webkit.WebResourceResponse;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.HashMap;
+public final class azf extends WebViewClient {
+    public boolean a = true;
+    public boolean b;
+    public final InputStream c;
+    public final fzf d;
 
-    public azf(zyf zyfVar) {
-        super(zyfVar.a, bzf.b, Math.max(1, zyfVar.d), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f);
-        this.a = zyfVar;
+    public azf(fzf fzfVar, InputStream inputStream) {
+        this.d = fzfVar;
+        this.c = inputStream;
     }
 
     @Override
-    public final int getBottomPadding() {
-        return 0;
-    }
-
-    @Override
-    public final int getEllipsisCount(int i) {
-        return 0;
-    }
-
-    @Override
-    public final int getEllipsisStart(int i) {
-        return 0;
-    }
-
-    @Override
-    public final boolean getLineContainsTab(int i) {
-        return false;
-    }
-
-    @Override
-    public final int getLineCount() {
-        return this.a.g.length;
-    }
-
-    @Override
-    public final int getLineDescent(int i) {
-        return 0;
-    }
-
-    @Override
-    public final Layout.Directions getLineDirections(int i) {
-        return null;
-    }
-
-    @Override
-    public final int getLineForOffset(int i) {
-        int i2 = 0;
-        while (true) {
-            zyf zyfVar = this.a;
-            float[][] fArr = zyfVar.g;
-            if (i2 < fArr.length) {
-                int i3 = i2 + 1;
-                if (i < zyfVar.e[i3]) {
-                    return i2;
+    public final WebResourceResponse shouldInterceptRequest(WebView webView, String str) {
+        gq6 gq6Var;
+        String str2;
+        InputStream a;
+        String str3;
+        gq6 gq6Var2;
+        if (this.a) {
+            this.a = false;
+            String z2 = nm.z2(null, 2131624087);
+            boolean z = z21.a;
+            return new WebResourceResponse("text/html", "UTF-8", new ByteArrayInputStream(zt6.o("<script>\n", z2.replace("$DEBUG$", "true"), "\n</script>").getBytes(StandardCharsets.UTF_8)));
+        }
+        fzf fzfVar = this.d;
+        if (str != null && str.endsWith("/index.html")) {
+            str3 = "application/octet-stream";
+            if (this.b) {
+                zia ziaVar = fzfVar.b;
+                if (ziaVar != null) {
+                    gq6Var2 = (gq6) ((ArrayList) ziaVar.c).get(0);
+                } else {
+                    gq6Var2 = null;
                 }
-                i2 = i3;
+                if (gq6Var2 == null) {
+                    return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", null, null);
+                }
+                try {
+                    a = gq6Var2.a();
+                } catch (IOException e) {
+                    ug4.g(e, true);
+                    return new WebResourceResponse("text/plain", "utf-8", 503, "Server error", null, null);
+                }
             } else {
-                return fArr.length - 1;
+                this.b = true;
+                a = this.c;
+            }
+        } else {
+            zia ziaVar2 = fzfVar.b;
+            if (ziaVar2 != null) {
+                gq6Var = (gq6) ((HashMap) ziaVar2.d).get(str);
+            } else {
+                gq6Var = null;
+            }
+            if (gq6Var == null) {
+                return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", null, null);
+            }
+            hq6 hq6Var = (hq6) gq6Var.a.get("content-type");
+            if (hq6Var == null) {
+                str2 = null;
+            } else {
+                str2 = hq6Var.a;
+            }
+            if (!"text/html".equalsIgnoreCase(str2) && !"text/css".equalsIgnoreCase(str2)) {
+                return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", null, null);
+            }
+            try {
+                a = gq6Var.a();
+                str3 = str2;
+            } catch (IOException e2) {
+                ug4.g(e2, true);
+                return new WebResourceResponse("text/plain", "utf-8", 503, "Server error", null, null);
             }
         }
-    }
-
-    @Override
-    public final float getLineLeft(int i) {
-        float[][] fArr = this.a.g;
-        return fArr[Math.max(0, Math.min(i, fArr.length - 1))][0];
-    }
-
-    @Override
-    public final float getLineMax(int i) {
-        return getLineRight(i);
-    }
-
-    @Override
-    public final float getLineRight(int i) {
-        float[][] fArr = this.a.g;
-        float[] fArr2 = fArr[Math.max(0, Math.min(i, fArr.length - 1))];
-        return fArr2[fArr2.length - 1];
-    }
-
-    @Override
-    public final int getLineStart(int i) {
-        zyf zyfVar = this.a;
-        return zyfVar.e[Math.max(0, Math.min(i, zyfVar.g.length))];
-    }
-
-    @Override
-    public final int getLineTop(int i) {
-        zyf zyfVar = this.a;
-        return zyfVar.f[Math.max(0, Math.min(i, zyfVar.g.length))];
-    }
-
-    @Override
-    public final float getLineWidth(int i) {
-        return getLineRight(i) - getLineLeft(i);
-    }
-
-    @Override
-    public final int getOffsetForHorizontal(int i, float f) {
-        float[][] fArr;
-        zyf zyfVar = this.a;
-        int max = Math.max(0, Math.min(i, zyfVar.g.length - 1));
-        float[] fArr2 = zyfVar.g[max];
-        int[] iArr = zyfVar.e;
-        int i2 = iArr[max + 1] - iArr[max];
-        int i3 = 0;
-        for (int i4 = 0; i4 <= i2 && i4 < fArr2.length; i4++) {
-            if (i4 < i2) {
-                int i5 = i4 + 1;
-                if (f >= (fArr2[i4] + fArr2[i5]) / 2.0f) {
-                    i3 = i5;
-                }
-            }
-        }
-        if (i3 == i2 && i2 > 0 && max < fArr.length - 1 && Character.isWhitespace(zyfVar.a.charAt((iArr[max] + i2) - 1))) {
-            i3--;
-        }
-        return iArr[max] + i3;
-    }
-
-    @Override
-    public final int getParagraphDirection(int i) {
-        return 1;
-    }
-
-    @Override
-    public final float getPrimaryHorizontal(int i) {
-        int lineForOffset = getLineForOffset(i);
-        zyf zyfVar = this.a;
-        float[] fArr = zyfVar.g[lineForOffset];
-        return fArr[Math.max(0, Math.min(i - zyfVar.e[lineForOffset], fArr.length - 1))];
-    }
-
-    @Override
-    public final float getSecondaryHorizontal(int i) {
-        return getPrimaryHorizontal(i);
-    }
-
-    @Override
-    public final void getSelectionPath(int i, int i2, Path path) {
-        float lineLeft;
-        float lineRight;
-        Path path2;
-        path.reset();
-        if (i != i2) {
-            if (i2 < i) {
-                i2 = i;
-                i = i2;
-            }
-            int lineForOffset = getLineForOffset(i);
-            int lineForOffset2 = getLineForOffset(i2);
-            int i3 = lineForOffset;
-            while (i3 <= lineForOffset2) {
-                if (i3 == lineForOffset) {
-                    lineLeft = getPrimaryHorizontal(i);
-                } else {
-                    lineLeft = getLineLeft(i3);
-                }
-                float f = lineLeft;
-                if (i3 == lineForOffset2) {
-                    lineRight = getPrimaryHorizontal(i2);
-                } else {
-                    lineRight = getLineRight(i3);
-                }
-                float f2 = lineRight;
-                if (f2 > f) {
-                    path2 = path;
-                    path2.addRect(f, getLineTop(i3), f2, getLineTop(i3 + 1), Path.Direction.CW);
-                } else {
-                    path2 = path;
-                }
-                i3++;
-                path = path2;
-            }
-        }
-    }
-
-    @Override
-    public final int getTopPadding() {
-        return 0;
-    }
-
-    @Override
-    public final boolean isRtlCharAt(int i) {
-        return false;
-    }
-
-    @Override
-    public final void draw(Canvas canvas, Path path, Paint paint, int i) {
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
+        return new WebResourceResponse(str3, null, a);
     }
 }

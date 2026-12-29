@@ -11,18 +11,18 @@ public final class py0 extends View {
     public int c;
     public int d;
     public final RectF e;
-    public final dff f;
+    public final ajf f;
     public final int h;
     public int n;
     public int r;
 
-    public py0(Context context, dff dffVar, int i) {
+    public py0(Context context, ajf ajfVar, int i) {
         super(context);
         this.a = new Paint(1);
         this.e = new RectF();
         this.n = -1;
         this.r = -1;
-        this.f = dffVar;
+        this.f = ajfVar;
         this.h = i;
     }
 
@@ -35,9 +35,9 @@ public final class py0 extends View {
         int i2 = this.n;
         Paint paint = this.a;
         if (i2 >= 0) {
-            paint.setColor((aje.v0(null, i2, false) & 16777215) | (-1275068416));
+            paint.setColor((yle.v0(null, i2, false) & 16777215) | (-1275068416));
         } else {
-            if (aje.B0().o()) {
+            if (yle.B0().o()) {
                 i = -11184811;
             } else {
                 i = -4473925;
@@ -60,7 +60,7 @@ public final class py0 extends View {
         }
         int i5 = this.r;
         if (i5 >= 0) {
-            paint.setColor(aje.v0(null, i5, false));
+            paint.setColor(yle.v0(null, i5, false));
         } else {
             paint.setColor(-14509328);
         }
@@ -69,7 +69,7 @@ public final class py0 extends View {
             if (this.c >= this.d) {
                 rectF.set(M2, 0.0f, (nm.M(11.0f) * this.b) + nm.M(5.0f) + M2, nm.M(5.0f));
             } else {
-                rectF.set(g59.d(1.0f, this.b, nm.M(11.0f), M2), 0.0f, nm.M(5.0f) + M2, nm.M(5.0f));
+                rectF.set(y69.d(1.0f, this.b, nm.M(11.0f), M2), 0.0f, nm.M(5.0f) + M2, nm.M(5.0f));
             }
         } else {
             rectF.set(M2, 0.0f, nm.M(5.0f) + M2, nm.M(5.0f));

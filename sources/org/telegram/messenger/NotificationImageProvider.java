@@ -12,7 +12,7 @@ import java.io.FileNotFoundException;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
-public class NotificationImageProvider extends ContentProvider implements uv7 {
+public class NotificationImageProvider extends ContentProvider implements ax7 {
     public static String d;
     public static UriMatcher e;
     public final HashSet a = new HashSet();
@@ -26,7 +26,7 @@ public class NotificationImageProvider extends ContentProvider implements uv7 {
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == yv7.a2) {
+        if (i == ex7.a2) {
             synchronized (this.b) {
                 String str = (String) objArr[0];
                 if (this.a.remove(str)) {
@@ -57,8 +57,8 @@ public class NotificationImageProvider extends ContentProvider implements uv7 {
 
     @Override
     public final boolean onCreate() {
-        for (int i = 0; i < b6f.c(); i++) {
-            yv7.f(i).a(this, yv7.a2);
+        for (int i = 0; i < t9f.c(); i++) {
+            ex7.f(i).a(this, ex7.a2);
         }
         return true;
     }
@@ -99,8 +99,8 @@ public class NotificationImageProvider extends ContentProvider implements uv7 {
                         }
                         while (!file.exists()) {
                             if (System.currentTimeMillis() - currentTimeMillis >= 3000) {
-                                if (y21.a) {
-                                    tg4.l("Waiting for " + str3 + " to download timed out");
+                                if (z21.a) {
+                                    ug4.l("Waiting for " + str3 + " to download timed out");
                                 }
                                 if (!TextUtils.isEmpty(queryParameter2)) {
                                     File file2 = new File(queryParameter2);
@@ -139,8 +139,8 @@ public class NotificationImageProvider extends ContentProvider implements uv7 {
 
     @Override
     public final void shutdown() {
-        for (int i = 0; i < b6f.c(); i++) {
-            yv7.f(i).n(this, yv7.a2);
+        for (int i = 0; i < t9f.c(); i++) {
+            ex7.f(i).n(this, ex7.a2);
         }
     }
 

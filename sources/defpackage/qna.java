@@ -1,29 +1,46 @@
 package defpackage;
-public final class qna implements Runnable {
-    public final byte a;
-    public final spa b;
-    public final int c;
 
-    public qna(spa spaVar, int i, byte b) {
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+public final class qna extends sh9 {
+    public final byte a;
+    public final noa b;
+
+    public qna(noa noaVar, byte b) {
         this.a = b;
-        this.b = spaVar;
-        this.c = i;
+        this.b = noaVar;
     }
 
     @Override
-    public final void run() {
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        t31 t31Var;
         byte b = this.a;
-        int i = this.c;
-        spa spaVar = this.b;
+        noa noaVar = this.b;
         switch (b) {
             case 0:
-                spaVar.h.scrollBy(0, i);
+                if (i2 != 0) {
+                    noaVar.Q0();
+                    noaVar.k2 = noaVar.j2;
+                }
+                o41 o41Var = o41.x;
+                if (o41Var != null && (t31Var = o41Var.e) != null && (t31Var.getParent() instanceof View) && ((View) o41.x.e.getParent()).getParent() == noaVar.v1) {
+                    o41.e();
+                    return;
+                }
                 return;
             case 1:
-                spaVar.h.scrollBy(0, i);
+                if (i2 != 0) {
+                    noaVar.Q0();
+                    noaVar.k2 = noaVar.j2;
+                    return;
+                }
                 return;
             default:
-                spaVar.h.scrollBy(0, i);
+                if (i2 != 0) {
+                    noaVar.Q0();
+                    noaVar.k2 = noaVar.j2;
+                    return;
+                }
                 return;
         }
     }

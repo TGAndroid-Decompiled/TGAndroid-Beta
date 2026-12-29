@@ -1,224 +1,218 @@
 package defpackage;
 
-import android.content.ComponentName;
-import android.content.ServiceConnection;
-import android.os.IBinder;
-import android.os.IInterface;
-public final class afg implements ServiceConnection {
-    public final vj0 a;
-    public final mfg b;
-    public final mfg c;
-    public final uj0 d;
+import java.io.Serializable;
+import java.lang.reflect.Array;
+import java.util.AbstractCollection;
+import java.util.Arrays;
+import java.util.Collection;
+public abstract class afg extends AbstractCollection implements Serializable {
+    public static final Object[] b = new Object[0];
+    public static final Object[] c = new Object[0];
+    public static final Object[] d = new Object[0];
+    public static final Object[] e = new Object[0];
+    public final byte a;
 
-    public afg(uj0 uj0Var, vj0 vj0Var) {
-        this.d = uj0Var;
-        vcg vcgVar = uj0Var.B;
-        this.b = new mfg(vcgVar);
-        this.c = new mfg(vcgVar);
-        this.a = vj0Var;
+    @Override
+    public final boolean add(Object obj) {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
+        }
     }
 
-    public final Long a(boolean z) {
-        if (z) {
-            mfg mfgVar = this.b;
-            if (mfgVar.b) {
-                long a = mfgVar.a.a();
-                if (mfgVar.b) {
-                    mfgVar.b = false;
-                    long j = (a - mfgVar.d) + mfgVar.c;
-                    mfgVar.c = j;
-                    return Long.valueOf(j / 1000000);
-                }
-                vce.b("This stopwatch is already stopped.");
-                return null;
-            }
-        } else {
-            mfg mfgVar2 = this.c;
-            if (mfgVar2.b) {
-                long a2 = mfgVar2.a.a();
-                if (mfgVar2.b) {
-                    mfgVar2.b = false;
-                    long j2 = (a2 - mfgVar2.d) + mfgVar2.c;
-                    mfgVar2.c = j2;
-                    return Long.valueOf(j2 / 1000000);
-                }
-                vce.b("This stopwatch is already stopped.");
-            }
+    @Override
+    public final boolean addAll(Collection collection) {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
         }
+    }
+
+    public abstract int c(Object[] objArr);
+
+    @Override
+    public final void clear() {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
+        }
+    }
+
+    public int g() {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
+        }
+    }
+
+    public int h() {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
+        }
+    }
+
+    public Object[] k() {
+        byte b2 = this.a;
         return null;
     }
 
-    public final void b(fk0 fk0Var, int i, String str, boolean z) {
-        try {
-            nkh s = glh.s();
-            int i2 = fk0Var.a;
-            s.b();
-            glh.r((glh) s.b, i2);
-            String str2 = fk0Var.c;
-            s.b();
-            glh.o((glh) s.b, str2);
-            s.b();
-            glh.q((glh) s.b, i);
-            if (str != null) {
-                s.b();
-                glh.n((glh) s.b, str);
-            }
-            Long a = a(z);
-            uj0 uj0Var = this.d;
-            if (z) {
-                wsh r = eth.r();
-                r.c(false);
-                r.d();
-                if (a != null) {
-                    long longValue = a.longValue();
-                    r.b();
-                    eth.p((eth) r.b, longValue);
-                }
-                uih u = gjh.u();
-                u.c(s);
-                u.b();
-                gjh.t((gjh) u.b, 6);
-                u.d(r);
-                uj0Var.h((gjh) u.a());
-                return;
-            }
-            prh p = ash.p();
-            p.b();
-            ash.n((ash) p.b, (glh) s.a());
-            if (a != null) {
-                long longValue2 = a.longValue();
-                p.b();
-                ash.o((ash) p.b, longValue2);
-            }
-            uj0Var.h.r1((ash) p.a());
-        } catch (Throwable th) {
-            djg.i("BillingClient", "Unable to log.", th);
-        }
-    }
-
-    public final void c(fk0 fk0Var) {
-        uj0 uj0Var = this.d;
-        synchronized (uj0Var.a) {
-            if (uj0Var.b == 3) {
-                return;
-            }
-            try {
-                this.a.a(fk0Var);
-            } catch (Throwable th) {
-                djg.i("BillingClient", "Exception while calling onBillingSetupFinished.", th);
-            }
+    @Override
+    public final boolean remove(Object obj) {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
         }
     }
 
     @Override
-    public final void onBindingDied(ComponentName componentName) {
-        djg.h("BillingClient", "Billing service died.");
-        try {
-            uj0 uj0Var = this.d;
-            boolean q = uj0.q(uj0Var);
-            cj9 cj9Var = uj0Var.h;
-            if (q) {
-                uih u = gjh.u();
-                u.b();
-                gjh.t((gjh) u.b, 6);
-                nkh s = glh.s();
-                s.b();
-                glh.q((glh) s.b, 110);
-                u.c(s);
-                wsh r = eth.r();
-                r.c(false);
-                r.d();
-                u.d(r);
-                cj9Var.X0((gjh) u.a());
-            } else {
-                cj9Var.q1(wlh.n());
-            }
-        } catch (Throwable th) {
-            djg.i("BillingClient", "Unable to log.", th);
-        }
-        uj0 uj0Var2 = this.d;
-        synchronized (uj0Var2.a) {
-            if (uj0Var2.b != 3 && uj0Var2.b != 0) {
-                uj0Var2.k(0);
-                uj0Var2.m();
-                try {
-                    this.a.b();
-                } catch (Throwable th2) {
-                    djg.i("BillingClient", "Exception while calling onBillingServiceDisconnected.", th2);
-                }
-            }
+    public final boolean removeAll(Collection collection) {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
         }
     }
 
     @Override
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        nag o1gVar;
-        djg.g("BillingClient", "Billing service connected.");
-        uj0 uj0Var = this.d;
-        synchronized (uj0Var.a) {
-            if (uj0Var.b == 3) {
-                return;
-            }
-            int i = mag.b;
-            if (iBinder == null) {
-                o1gVar = 0;
-            } else {
-                IInterface queryLocalInterface = iBinder.queryLocalInterface("com.android.vending.billing.IInAppBillingService");
-                if (queryLocalInterface instanceof nag) {
-                    o1gVar = (nag) queryLocalInterface;
-                } else {
-                    o1gVar = new o1g(iBinder, "com.android.vending.billing.IInAppBillingService", (byte) 10);
-                }
-            }
-            uj0Var.i = o1gVar;
-            if (uj0.f(new hn7(this, (byte) 3), 30000L, new u5g(this, (byte) 4), uj0Var.r(), uj0Var.e()) == null) {
-                fk0 u = uj0Var.u();
-                uj0Var.j(25, u);
-                c(u);
-            }
+    public final boolean retainAll(Collection collection) {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
         }
     }
 
     @Override
-    public final void onServiceDisconnected(ComponentName componentName) {
-        djg.h("BillingClient", "Billing service disconnected.");
-        try {
-            uj0 uj0Var = this.d;
-            boolean q = uj0.q(uj0Var);
-            cj9 cj9Var = uj0Var.h;
-            if (q) {
-                uih u = gjh.u();
-                u.b();
-                gjh.t((gjh) u.b, 6);
-                nkh s = glh.s();
-                s.b();
-                glh.q((glh) s.b, 109);
-                u.c(s);
-                wsh r = eth.r();
-                r.c(false);
-                r.d();
-                u.d(r);
-                cj9Var.X0((gjh) u.a());
-            } else {
-                cj9Var.u1(psh.n());
-            }
-        } catch (Throwable th) {
-            djg.i("BillingClient", "Unable to log.", th);
-        }
-        mfg mfgVar = this.c;
-        mfgVar.c = 0L;
-        mfgVar.b = false;
-        mfgVar.a();
-        uj0 uj0Var2 = this.d;
-        synchronized (uj0Var2.a) {
-            if (uj0Var2.b != 3) {
-                uj0Var2.k(0);
-                try {
-                    this.a.b();
-                } catch (Throwable th2) {
-                    djg.i("BillingClient", "Exception while calling onBillingServiceDisconnected.", th2);
+    public final Object[] toArray(Object[] objArr) {
+        switch (this.a) {
+            case 0:
+                objArr.getClass();
+                int size = size();
+                int length = objArr.length;
+                if (length < size) {
+                    Object[] k = k();
+                    if (k == null) {
+                        if (length != 0) {
+                            objArr = Arrays.copyOf(objArr, 0);
+                        }
+                        objArr = Arrays.copyOf(objArr, size);
+                    } else {
+                        return Arrays.copyOfRange(k, h(), g(), objArr.getClass());
+                    }
+                } else if (length > size) {
+                    objArr[size] = null;
                 }
-            }
+                c(objArr);
+                return objArr;
+            case 1:
+                objArr.getClass();
+                int size2 = size();
+                int length2 = objArr.length;
+                if (length2 < size2) {
+                    Object[] k2 = k();
+                    if (k2 == null) {
+                        objArr = (Object[]) Array.newInstance(objArr.getClass().getComponentType(), size2);
+                    } else {
+                        return Arrays.copyOfRange(k2, h(), g(), objArr.getClass());
+                    }
+                } else if (length2 > size2) {
+                    objArr[size2] = null;
+                }
+                c(objArr);
+                return objArr;
+            case 2:
+                objArr.getClass();
+                int size3 = size();
+                int length3 = objArr.length;
+                if (length3 < size3) {
+                    Object[] k3 = k();
+                    if (k3 == null) {
+                        objArr = (Object[]) Array.newInstance(objArr.getClass().getComponentType(), size3);
+                    } else {
+                        return Arrays.copyOfRange(k3, h(), g(), objArr.getClass());
+                    }
+                } else if (length3 > size3) {
+                    objArr[size3] = null;
+                }
+                c(objArr);
+                return objArr;
+            default:
+                objArr.getClass();
+                int size4 = size();
+                int length4 = objArr.length;
+                if (length4 < size4) {
+                    Object[] k4 = k();
+                    if (k4 == null) {
+                        objArr = (Object[]) Array.newInstance(objArr.getClass().getComponentType(), size4);
+                    } else {
+                        return Arrays.copyOfRange(k4, h(), g(), objArr.getClass());
+                    }
+                } else if (length4 > size4) {
+                    objArr[size4] = null;
+                }
+                c(objArr);
+                return objArr;
+        }
+    }
+
+    @Override
+    public final Object[] toArray() {
+        switch (this.a) {
+            case 0:
+                return toArray(b);
+            case 1:
+                return toArray(c);
+            case 2:
+                return toArray(d);
+            default:
+                return toArray(e);
         }
     }
 }

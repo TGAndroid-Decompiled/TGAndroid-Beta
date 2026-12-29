@@ -1,42 +1,31 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
-public final class br1 extends p97 {
-    public final yv1 f;
+import android.app.Activity;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+public final class br1 extends f24 {
+    public final byte P1;
+    public final yv1 Q1;
 
-    public br1(yv1 yv1Var, Context context, int i, xa7 xa7Var) {
-        super(context);
-        this.f = yv1Var;
-        this.a = null;
-        if (!xa7Var.t4()) {
-            xa7Var.c5();
+    public br1(yv1 yv1Var, e eVar, Activity activity, ule uleVar, ArrayList arrayList, byte b) {
+        super(eVar, activity, uleVar, arrayList);
+        this.P1 = b;
+        this.Q1 = yv1Var;
+    }
+
+    @Override
+    public final void dismiss() {
+        byte b = this.P1;
+        yv1 yv1Var = this.Q1;
+        switch (b) {
+            case 0:
+                super.dismiss();
+                yv1Var.F6(false, true, 0.0f);
+                return;
+            default:
+                super.dismiss();
+                yv1Var.F6(false, true, 0.0f);
+                return;
         }
-        kp4 kp4Var = new kp4(context, null);
-        this.c = kp4Var;
-        kp4Var.e(aje.A8, aje.c6, -1);
-        kp4Var.setViewType(13);
-        kp4Var.setIsSingleCell(false);
-        addView(kp4Var, nqh.c(-1.0f, -2));
-        kd6 kd6Var = new kd6(context, null);
-        this.b = kd6Var;
-        kd6Var.setTextSize(1, 14.0f);
-        kd6Var.setGravity(19);
-        cke.X(kd6Var, aje.y8, null);
-        cke.G(kd6Var, aje.Rc, null);
-        kd6Var.setEllipsize(TextUtils.TruncateAt.END);
-        kd6Var.setSingleLine();
-        kd6Var.setLines(1);
-        kd6Var.setMaxLines(1);
-        addView(kd6Var, nqh.d(-1, -2.0f, 19, 12.0f, 0.0f, 12.0f, 0.0f));
-        ?? tLMethod = new TLMethod();
-        tLMethod.channel = gj7.w1(i).j1(-xa7.E0(xa7Var.k));
-        tLMethod.id = xa7Var.j1();
-        kd6Var.setAlpha(0.0f);
-        ConnectionsManager.getInstance(i).sendRequest(tLMethod, new i32(this, i, (byte) 3));
-        setBackground(aje.W(aje.v0(null, aje.C5, false), 6, 0));
-        setEnabled(false);
     }
 }

@@ -1,114 +1,36 @@
 package defpackage;
+public final class o26 extends m26 {
+    public final w26 e;
+    public final p26 f;
+    public final ti2 h;
+    public final Object n;
 
-import java.util.ArrayList;
-import sun.misc.Unsafe;
-public final class o26 implements xv5 {
-    public static final long b;
-    public static final long c;
-    public static final long d;
-    private volatile Object _exceptionsHolder$volatile;
-    private volatile int _isCompleting$volatile = 0;
-    private volatile Object _rootCause$volatile;
-    public final ev7 a;
-
-    static {
-        Unsafe unsafe = ny.a;
-        c = unsafe.objectFieldOffset(o26.class.getDeclaredField("_isCompleting$volatile"));
-        d = unsafe.objectFieldOffset(o26.class.getDeclaredField("_rootCause$volatile"));
-        b = unsafe.objectFieldOffset(o26.class.getDeclaredField("_exceptionsHolder$volatile"));
+    public o26(w26 w26Var, p26 p26Var, ti2 ti2Var, Object obj) {
+        this.e = w26Var;
+        this.f = p26Var;
+        this.h = ti2Var;
+        this.n = obj;
     }
 
-    public o26(ev7 ev7Var, Throwable th) {
-        this.a = ev7Var;
-        this._rootCause$volatile = th;
+    @Override
+    public final boolean k() {
+        return false;
     }
 
-    public final void a(Throwable th) {
-        Throwable c2 = c();
-        if (c2 == null) {
-            ny.a.putObjectVolatile(this, d, th);
-        } else if (th != c2) {
-            Unsafe unsafe = ny.a;
-            long j = b;
-            Object objectVolatile = unsafe.getObjectVolatile(this, j);
-            if (objectVolatile == null) {
-                unsafe.putObjectVolatile(this, j, th);
-            } else if (objectVolatile instanceof Throwable) {
-                if (th == objectVolatile) {
-                    return;
-                }
-                ArrayList arrayList = new ArrayList(4);
-                arrayList.add(objectVolatile);
-                arrayList.add(th);
-                unsafe.putObjectVolatile(this, j, arrayList);
-            } else if (objectVolatile instanceof ArrayList) {
-                ((ArrayList) objectVolatile).add(th);
-            } else {
-                ua5.j(objectVolatile, "State is ");
+    @Override
+    public final void l(Throwable th) {
+        ti2 ti2Var = this.h;
+        ti2 E = w26.E(ti2Var);
+        w26 w26Var = this.e;
+        p26 p26Var = this.f;
+        Object obj = this.n;
+        if (E == null || !w26Var.O(p26Var, E, obj)) {
+            p26Var.a.c(new fe6(2), 2);
+            ti2 E2 = w26.E(ti2Var);
+            if (E2 != null && w26Var.O(p26Var, E2, obj)) {
+                return;
             }
+            w26Var.f(w26Var.p(p26Var, obj));
         }
-    }
-
-    @Override
-    public final ev7 b() {
-        return this.a;
-    }
-
-    public final Throwable c() {
-        return (Throwable) ny.a.getObjectVolatile(this, d);
-    }
-
-    public final boolean d() {
-        if (c() != null) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean e() {
-        if (ny.a.getIntVolatile(this, c) != 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final ArrayList f(Throwable th) {
-        ArrayList arrayList;
-        Unsafe unsafe = ny.a;
-        long j = b;
-        Object objectVolatile = unsafe.getObjectVolatile(this, j);
-        if (objectVolatile == null) {
-            arrayList = new ArrayList(4);
-        } else if (objectVolatile instanceof Throwable) {
-            ArrayList arrayList2 = new ArrayList(4);
-            arrayList2.add(objectVolatile);
-            arrayList = arrayList2;
-        } else if (objectVolatile instanceof ArrayList) {
-            arrayList = (ArrayList) objectVolatile;
-        } else {
-            ua5.j(objectVolatile, "State is ");
-            return null;
-        }
-        Throwable c2 = c();
-        if (c2 != null) {
-            arrayList.add(0, c2);
-        }
-        if (th != null && !th.equals(c2)) {
-            arrayList.add(th);
-        }
-        unsafe.putObjectVolatile(this, j, ycg.e);
-        return arrayList;
-    }
-
-    @Override
-    public final boolean isActive() {
-        if (c() == null) {
-            return true;
-        }
-        return false;
-    }
-
-    public final String toString() {
-        return "Finishing[cancelling=" + d() + ", completing=" + e() + ", rootCause=" + c() + ", exceptions=" + ny.a.getObjectVolatile(this, b) + ", list=" + this.a + ']';
     }
 }

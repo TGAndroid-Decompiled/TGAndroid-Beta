@@ -1,60 +1,87 @@
 package defpackage;
-public abstract class t0i {
-    public static java.lang.String a(android.content.Context r4, defpackage.nz6 r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.t0i.a(android.content.Context, nz6):java.lang.String");
+public final class t0i implements s2i {
+    public final ljh a;
+    public final h5i b;
+    public final rqh c;
+
+    public t0i(h5i h5iVar, rqh rqhVar, ljh ljhVar) {
+        this.b = h5iVar;
+        rqhVar.getClass();
+        this.c = rqhVar;
+        this.a = ljhVar;
     }
 
-    public static int b(String str) {
-        int h = sm7.h(str);
-        if (h == 4) {
-            return 2;
-        }
-        return h;
+    @Override
+    public final boolean a(Object obj) {
+        this.c.getClass();
+        eu2.u(obj);
+        throw null;
     }
 
-    public static float c(dt4 dt4Var, dv5 dv5Var) {
-        int i;
-        int i2;
-        int i3 = dt4Var.G;
-        int i4 = dt4Var.B;
-        int i5 = dt4Var.A;
-        if (i3 % 180 == 0) {
-            i2 = i5;
-            i = i4;
-        } else {
-            i = i5;
-            i2 = i4;
+    @Override
+    public final void b(Object obj) {
+        this.b.getClass();
+        ((ith) obj).zzb.e = false;
+        this.c.getClass();
+        eu2.u(obj);
+        throw null;
+    }
+
+    @Override
+    public final void c(Object obj, byte[] bArr, int i, int i2, vgg vggVar) {
+        ith ithVar = (ith) obj;
+        if (ithVar.zzb == k5i.f) {
+            ithVar.zzb = k5i.b();
         }
-        float f = 0.0f;
-        for (int i6 = 0; i6 < dv5Var.size(); i6++) {
-            py3 py3Var = (py3) dv5Var.get(i6);
-            if (py3Var instanceof e55) {
-                e55 e55Var = (e55) py3Var;
-                if (py3Var instanceof d2a) {
-                    float f2 = ((d2a) py3Var).a;
-                    if (f2 % 90.0f == 0.0f) {
-                        f += f2;
-                        if (f % 180.0f == 0.0f) {
-                            i2 = i5;
-                            i = i4;
-                        } else {
-                            i = i5;
-                            i2 = i4;
-                        }
-                    } else {
-                        return -1.0f;
-                    }
-                } else if (!e55Var.d(i2, i)) {
-                    return -1.0f;
-                }
-            } else {
-                return -1.0f;
-            }
+        obj.getClass();
+        throw new ClassCastException();
+    }
+
+    @Override
+    public final void d(Object obj, whe wheVar) {
+        this.c.getClass();
+        eu2.u(obj);
+        throw null;
+    }
+
+    @Override
+    public final boolean e(ith ithVar, ith ithVar2) {
+        this.b.getClass();
+        if (!ithVar.zzb.equals(ithVar2.zzb)) {
+            return false;
         }
-        float f3 = f % 360.0f;
-        if (f3 % 90.0f == 0.0f) {
-            return f3;
+        return true;
+    }
+
+    @Override
+    public final void f(ith ithVar, ith ithVar2) {
+        a3i.h(this.b, ithVar, ithVar2);
+    }
+
+    @Override
+    public final int g(ith ithVar) {
+        this.b.getClass();
+        return ithVar.zzb.hashCode();
+    }
+
+    @Override
+    public final Object zza() {
+        return ((eth) ((ith) this.a).d(5)).e();
+    }
+
+    @Override
+    public final int zzb(Object obj) {
+        this.b.getClass();
+        k5i k5iVar = ((ith) obj).zzb;
+        int i = k5iVar.d;
+        if (i != -1) {
+            return i;
         }
-        return -1.0f;
+        int i2 = 0;
+        for (int i3 = 0; i3 < k5iVar.a; i3++) {
+            i2 += gph.i(3, (noh) k5iVar.c[i3]) + gph.s(2, k5iVar.b[i3] >>> 3) + (gph.t(8) << 1);
+        }
+        k5iVar.d = i2;
+        return i2;
     }
 }

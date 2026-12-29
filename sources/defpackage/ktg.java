@@ -1,17 +1,7 @@
 package defpackage;
-public final class ktg implements mz7 {
-    public static final ktg a = new Object();
-
-    static {
-        fhg.l(emb.q(rag.class, emb.s(emb.q(rag.class, emb.s(emb.q(rag.class, new k9g(1)), 2)), 3)));
-    }
-
+public final class ktg extends io7 implements qob {
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final tc4[] a() {
+        return new tc4[]{l48.c};
     }
 }

@@ -1,46 +1,24 @@
 package defpackage;
 
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.MenuItem;
-public final class l78 implements ActionMode.Callback {
-    public final byte a;
+import android.content.Context;
+import android.graphics.Bitmap;
+public final class l78 extends mk9 {
+    public final wkb I;
 
-    @Override
-    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
-        byte b = this.a;
-        return false;
+    public l78(wkb wkbVar, Context context, a88 a88Var, Bitmap bitmap, Bitmap bitmap2, tn0 tn0Var) {
+        super(context, a88Var, bitmap, bitmap2, tn0Var);
+        this.I = wkbVar;
     }
 
     @Override
-    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
-        byte b = this.a;
-        return false;
-    }
-
-    @Override
-    public final void onDestroyActionMode(ActionMode actionMode) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
-        byte b = this.a;
-        return false;
-    }
-
-    private final void a(ActionMode actionMode) {
-    }
-
-    private final void b(ActionMode actionMode) {
-    }
-
-    private final void c(ActionMode actionMode) {
-    }
-
-    private final void d(ActionMode actionMode) {
-    }
-
-    private final void e(ActionMode actionMode) {
+    public final void g(o21 o21Var) {
+        int indexOf = o21.a.indexOf(o21Var);
+        int i = indexOf + 1;
+        if (i <= 1) {
+            indexOf = i;
+        }
+        wkb wkbVar = this.I;
+        wkbVar.O0.b(indexOf);
+        wkbVar.s(o21Var);
     }
 }

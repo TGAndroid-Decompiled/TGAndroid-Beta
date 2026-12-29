@@ -1,50 +1,65 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-public final class hc8 extends ule {
-    public final byte N = 1;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.m;
+public final class hc8 implements RequestDelegate {
+    public final byte a;
+    public final m b;
 
-    public hc8(Context context, jr5 jr5Var, int i) {
-        super(context, jr5Var, i);
-    }
-
-    public final void c(Canvas canvas) {
-        super.draw(canvas);
+    public hc8(m mVar, byte b) {
+        this.a = b;
+        this.b = mVar;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        switch (this.N) {
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final m mVar = this.b;
+        switch (b) {
             case 0:
-                if (canvas.isHardwareAccelerated()) {
-                    super.draw(canvas);
-                    return;
-                } else {
-                    xef.a(canvas, this, new gb7(this, (byte) 12));
-                    return;
-                }
+                nm.h3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        TLObject tLObject2 = tLObject;
+                        m mVar2 = mVar;
+                        switch (b2) {
+                            case 0:
+                                mVar2.y0(tLObject2);
+                                return;
+                            default:
+                                mVar2.A0(tLObject2);
+                                return;
+                        }
+                    }
+                });
+                return;
+            case 1:
+                nm.h3(new nc8(mVar, tL_error, tLObject, (byte) 0));
+                return;
+            case 2:
+                nm.h3(new oc8(mVar, tL_error, (byte) 0));
+                return;
             default:
-                super.draw(canvas);
+                nm.h3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        TLObject tLObject2 = tLObject;
+                        m mVar2 = mVar;
+                        switch (b2) {
+                            case 0:
+                                mVar2.y0(tLObject2);
+                                return;
+                            default:
+                                mVar2.A0(tLObject2);
+                                return;
+                        }
+                    }
+                });
                 return;
         }
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        switch (this.N) {
-            case 1:
-                if (getParent() != null && getParent().getParent() != null) {
-                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
-                }
-                return super.onInterceptTouchEvent(motionEvent);
-            default:
-                return super.onInterceptTouchEvent(motionEvent);
-        }
-    }
-
-    public hc8(Context context, jr5 jr5Var, int i, long j, wie wieVar) {
-        super(context, jr5Var, i, j, wieVar);
     }
 }

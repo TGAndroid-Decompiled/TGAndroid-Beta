@@ -1,37 +1,31 @@
 package defpackage;
 
 import org.telegram.ui.TwoStepVerificationActivity;
-public final class gk1 implements Runnable {
+public final class gk1 implements y5f {
     public final byte a;
-    public final yk1 b;
-    public final z9b c;
-    public final TwoStepVerificationActivity d;
+    public final zk1 b;
+    public final TwoStepVerificationActivity c;
 
-    public gk1(yk1 yk1Var, z9b z9bVar, TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
+    public gk1(zk1 zk1Var, TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
         this.a = b;
-        this.b = yk1Var;
-        this.c = z9bVar;
-        this.d = twoStepVerificationActivity;
+        this.b = zk1Var;
+        this.c = twoStepVerificationActivity;
     }
 
     @Override
-    public final void run() {
+    public final void f(p5c p5cVar) {
         byte b = this.a;
-        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
-        z9b z9bVar = this.c;
-        yk1 yk1Var = this.b;
+        TwoStepVerificationActivity twoStepVerificationActivity = this.c;
+        zk1 zk1Var = this.b;
         switch (b) {
             case 0:
-                yk1Var.D0.setLoading(false);
-                z9bVar.presentFragment(twoStepVerificationActivity);
+                zk1Var.G(false, p5cVar, twoStepVerificationActivity);
                 return;
             case 1:
-                yk1Var.J0.setLoading(false);
-                z9bVar.presentFragment(twoStepVerificationActivity);
+                zk1Var.G(true, p5cVar, twoStepVerificationActivity);
                 return;
             default:
-                yk1Var.J0.setLoading(false);
-                z9bVar.presentFragment(twoStepVerificationActivity);
+                zk1Var.G(true, p5cVar, twoStepVerificationActivity);
                 return;
         }
     }

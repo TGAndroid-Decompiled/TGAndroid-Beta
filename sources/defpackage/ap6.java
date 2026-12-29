@@ -1,63 +1,58 @@
 package defpackage;
-public final class ap6 extends qt4 {
-    public final byte f;
+public final class ap6 implements Runnable {
+    public final byte a;
+    public final jp6 b;
 
-    public ap6(cne cneVar, byte b) {
-        super(cneVar);
-        this.f = b;
+    public ap6(jp6 jp6Var, byte b) {
+        this.a = b;
+        this.b = jp6Var;
     }
 
     @Override
-    public final int e(int i, int i2, boolean z) {
-        switch (this.f) {
+    public final void run() {
+        byte b = this.a;
+        jp6 jp6Var = this.b;
+        switch (b) {
             case 0:
-                cne cneVar = this.e;
-                int e = cneVar.e(i, i2, z);
-                if (e == -1) {
-                    return cneVar.a(z);
+                hp6 hp6Var = jp6Var.a;
+                kp6 kp6Var = jp6Var.m0;
+                hp6 hp6Var2 = jp6Var.b;
+                if (hp6Var2 != null) {
+                    if (kp6Var.g0) {
+                        hp6Var.clearFocus();
+                        hp6Var2.clearFocus();
+                    } else if (hp6Var.length() != 0) {
+                        hp6Var2.requestFocus();
+                        if (!jp6Var.c0) {
+                            hp6Var2.setSelection(hp6Var2.length());
+                        }
+                        kp6Var.d2(hp6Var2);
+                    } else {
+                        hp6Var.requestFocus();
+                        kp6Var.d2(hp6Var);
+                    }
                 }
-                return e;
-            default:
-                return super.e(i, i2, z);
-        }
-    }
-
-    @Override
-    public final zme f(int i, zme zmeVar, boolean z) {
-        switch (this.f) {
-            case 1:
-                super.f(i, zmeVar, z);
-                zmeVar.f = true;
-                return zmeVar;
-            default:
-                return super.f(i, zmeVar, z);
-        }
-    }
-
-    @Override
-    public final int k(int i, int i2, boolean z) {
-        switch (this.f) {
-            case 0:
-                cne cneVar = this.e;
-                int k = cneVar.k(i, i2, z);
-                if (k == -1) {
-                    return cneVar.c(z);
+                if (kp6Var.J == 0) {
+                    jp6Var.t();
+                    return;
                 }
-                return k;
-            default:
-                return super.k(i, i2, z);
-        }
-    }
-
-    @Override
-    public final bne m(int i, bne bneVar, long j) {
-        switch (this.f) {
+                return;
             case 1:
-                super.m(i, bneVar, j);
-                bneVar.j = true;
-                return bneVar;
+                jp6Var.postDelayed(new ap6(jp6Var, (byte) 2), 200L);
+                return;
+            case 2:
+                jp6Var.h(null);
+                return;
+            case 3:
+                jp6Var.m0.d2(jp6Var.b);
+                return;
+            case 4:
+                jp6Var.R = true;
+                jp6Var.h(null);
+                return;
             default:
-                return super.m(i, bneVar, j);
+                jp6Var.u(true);
+                return;
         }
     }
 }

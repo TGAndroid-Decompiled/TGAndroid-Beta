@@ -1,18 +1,20 @@
 package defpackage;
-public final class cka extends vy2 {
-    public Object a;
-    public final dka b;
-    public int c;
+public interface cka {
+    void B(aja ajaVar);
 
-    public cka(dka dkaVar, vy2 vy2Var) {
-        super(vy2Var);
-        this.b = dkaVar;
-    }
+    void C(aja ajaVar, boolean z);
 
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.c |= Integer.MIN_VALUE;
-        return this.b.c(null, this);
-    }
+    void D(aja ajaVar, int i);
+
+    void T(aja ajaVar, int i);
+
+    void g(aja ajaVar, int i);
+
+    void k(aja ajaVar);
+
+    void n0(aja ajaVar, String str);
+
+    void o0(aja ajaVar, String str);
+
+    void s(aja ajaVar, int i);
 }

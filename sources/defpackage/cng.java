@@ -1,22 +1,18 @@
 package defpackage;
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class cng extends bph {
-    public final TaskCompletionSource b;
-    public final log c;
-
-    public cng(TaskCompletionSource taskCompletionSource, log logVar) {
-        this.b = taskCompletionSource;
-        this.c = logVar;
-    }
-
+import android.os.Build;
+import android.util.Log;
+import j$.util.Objects;
+public final class cng extends ClassLoader {
     @Override
-    public final void t(a8h a8hVar) {
-        wzh.a(a8hVar.a, null, this.b);
-    }
-
-    @Override
-    public final void zze() {
-        this.c.T();
+    public final Class loadClass(String str, boolean z) {
+        if (Objects.equals(str, "com.google.android.gms.iid.MessengerCompat")) {
+            if (Log.isLoggable("CloudMessengerCompat", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("CloudMessengerCompat", 3))) {
+                Log.d("CloudMessengerCompat", "Using renamed FirebaseIidMessengerCompat class");
+                return gtg.class;
+            }
+            return gtg.class;
+        }
+        return super.loadClass(str, z);
     }
 }

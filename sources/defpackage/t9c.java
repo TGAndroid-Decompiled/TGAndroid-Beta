@@ -2,25 +2,24 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class t9c extends r9c {
-    public long access_hash;
-    public String url;
+public class t9c extends k9c {
+    public static final int constructor = 1484862010;
 
     @Override
-    public final String getName() {
-        return "inputWebFileLocation";
+    public String getName() {
+        return "inputReplyToStory";
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.url = inputSerializedData.readString(z);
-        this.access_hash = inputSerializedData.readInt64(z);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.peer = g8c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.story_id = inputSerializedData.readInt32(z);
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1036396922);
-        outputSerializedData.writeString(this.url);
-        outputSerializedData.writeInt64(this.access_hash);
+    public void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1484862010);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.story_id);
     }
 }

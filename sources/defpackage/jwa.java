@@ -1,39 +1,99 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public final class jwa extends o3 {
-    public static final ae3 f;
-    public static final ae3 h;
-    public float e;
+import java.util.List;
+public final class jwa implements xb4 {
+    public final int a;
+    public final int b;
+    public final String c;
+    public int d;
+    public byte e;
+    public zb4 f;
+    public e0f g;
 
-    static {
-        mc4 mc4Var = new mc4(jwa.class, "SoundMediaHeaderBox.java");
-        f = mc4Var.e(mc4Var.d("getBalance", "com.coremedia.iso.boxes.SoundMediaHeaderBox", "", "", "float"));
-        h = mc4Var.e(mc4Var.d("toString", "com.coremedia.iso.boxes.SoundMediaHeaderBox", "", "", "java.lang.String"));
+    public jwa(int i, int i2, String str) {
+        this.a = i;
+        this.b = i2;
+        this.c = str;
     }
 
     @Override
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        this.e = lph.e(byteBuffer);
-        lph.f(byteBuffer);
+    public final int b(yb4 yb4Var, p31 p31Var) {
+        byte b = this.e;
+        if (b != 1) {
+            if (b == 2) {
+                return -1;
+            }
+            rfe.a();
+            return 0;
+        }
+        e0f e0fVar = this.g;
+        e0fVar.getClass();
+        int f = e0fVar.f(yb4Var, 1024, true);
+        if (f == -1) {
+            this.e = (byte) 2;
+            this.g.a(0L, 1, this.d, 0, null);
+            this.d = 0;
+            return 0;
+        }
+        this.d += f;
+        return 0;
     }
 
     @Override
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        mph.c(byteBuffer, this.e);
-        mph.d(0, byteBuffer);
+    public final boolean c(yb4 yb4Var) {
+        boolean z;
+        int i = this.b;
+        int i2 = this.a;
+        if (i2 != -1 && i != -1) {
+            z = true;
+        } else {
+            z = false;
+        }
+        wyh.q(z);
+        r88 r88Var = new r88(i);
+        ((td3) yb4Var).i(r88Var.a, 0, i, false);
+        if (r88Var.H() == i2) {
+            return true;
+        }
+        return false;
     }
 
-    public final String toString() {
-        fha b = mc4.b(h, this, this);
-        hk9.a().getClass();
-        hk9.b(b);
-        StringBuilder sb = new StringBuilder("SoundMediaHeaderBox[balance=");
-        mq1.q(mc4.b(f, this, this));
-        sb.append(this.e);
-        sb.append("]");
-        return sb.toString();
+    @Override
+    public final void d(long j, long j2) {
+        if (j != 0 && this.e != 1) {
+            return;
+        }
+        this.e = (byte) 1;
+        this.d = 0;
+    }
+
+    @Override
+    public final List e() {
+        yr4 yr4Var = fv5.b;
+        return gj9.e;
+    }
+
+    @Override
+    public final void f(zb4 zb4Var) {
+        this.f = zb4Var;
+        e0f Z0 = zb4Var.Z0(1024, 4);
+        this.g = Z0;
+        dt4 dt4Var = new dt4();
+        String str = this.c;
+        dt4Var.r = xn7.n(str);
+        dt4Var.s = xn7.n(str);
+        mob.u(dt4Var, Z0);
+        this.f.z0();
+        this.f.h1(new Object());
+        this.e = (byte) 1;
+    }
+
+    @Override
+    public final xb4 a() {
+        return this;
+    }
+
+    @Override
+    public final void release() {
     }
 }

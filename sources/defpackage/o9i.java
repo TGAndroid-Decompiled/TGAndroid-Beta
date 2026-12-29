@@ -1,12 +1,19 @@
 package defpackage;
-public final class o9i {
-    public final String a;
-    public long b;
-    public int c;
-    public long d;
-    public long e;
 
-    public o9i(String str) {
-        this.a = str;
+import android.content.Context;
+import android.content.SharedPreferences;
+public abstract class o9i {
+    public static SharedPreferences a;
+
+    public static SharedPreferences a(Context context) {
+        SharedPreferences sharedPreferences;
+        synchronized (SharedPreferences.class) {
+            sharedPreferences = a;
+            if (sharedPreferences == null) {
+                sharedPreferences = (SharedPreferences) g8i.a(new mo7(context, (byte) 4));
+                a = sharedPreferences;
+            }
+        }
+        return sharedPreferences;
     }
 }

@@ -1,4 +1,3 @@
 package defpackage;
-public interface gag {
-    int zza();
+public final class gag extends i5g {
 }

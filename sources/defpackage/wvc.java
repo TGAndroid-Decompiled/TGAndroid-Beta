@@ -1,37 +1,26 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
-public final class wvc extends zsc {
-    public ArrayList<byte[]> options;
-    public cic peer;
-    public long poll_id;
-    public ArrayList<Integer> positions;
-    public int qts;
+public final class wvc extends rvc {
+    public long bot_id;
+    public rtb button;
 
     @Override
     public final String getName() {
-        return "updateMessagePollVote";
+        return "updateBotMenuButton";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.poll_id = inputSerializedData.readInt64(z);
-        this.peer = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.options = Vector.deserializeByteArray(inputSerializedData, z);
-        this.positions = Vector.deserializeInt(inputSerializedData, z);
-        this.qts = inputSerializedData.readInt32(z);
+        this.bot_id = inputSerializedData.readInt64(z);
+        this.button = rtb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1989799956);
-        outputSerializedData.writeInt64(this.poll_id);
-        this.peer.serializeToStream(outputSerializedData);
-        Vector.serializeByteArray(outputSerializedData, this.options);
-        Vector.serializeInt(outputSerializedData, this.positions);
-        outputSerializedData.writeInt32(this.qts);
+        outputSerializedData.writeInt32(347625491);
+        outputSerializedData.writeInt64(this.bot_id);
+        this.button.serializeToStream(outputSerializedData);
     }
 }

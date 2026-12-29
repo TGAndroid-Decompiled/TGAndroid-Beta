@@ -1,32 +1,162 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
-import java.util.ArrayList;
-public final class e5g extends c4 implements km9 {
-    public static final Parcelable.Creator<e5g> CREATOR = new l3g((byte) 10);
-    public final ArrayList a;
-    public final String b;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+public final class e5g extends View {
+    public int H;
+    public float I;
+    public boolean J;
+    public boolean K;
+    public float L;
+    public float M;
+    public float N;
+    public AnimatorSet O;
+    public d5g P;
+    public boolean Q;
+    public final w30 R;
+    public final Drawable a;
+    public final Drawable b;
+    public final Drawable c;
+    public final Drawable d;
+    public final Drawable e;
+    public final Drawable f;
+    public int h;
+    public int n;
+    public int r;
+    public int s;
+    public int w;
+    public int x;
+    public int y;
 
-    public e5g(String str, ArrayList arrayList) {
-        this.a = arrayList;
-        this.b = str;
+    public e5g(Context context) {
+        super(context);
+        this.Q = true;
+        this.R = new w30(this);
+        this.a = context.getResources().getDrawable(2131232906);
+        this.b = context.getResources().getDrawable(2131232907);
+        this.c = context.getResources().getDrawable(2131232910);
+        this.d = context.getResources().getDrawable(2131232911);
+        this.e = context.getResources().getDrawable(2131232908);
+        this.f = context.getResources().getDrawable(2131232909);
     }
 
-    @Override
-    public final Status a() {
-        if (this.b != null) {
-            return Status.e;
+    public final boolean a(float f) {
+        if (f < 0.0f || f > 1.0f) {
+            return false;
         }
-        return Status.r;
+        AnimatorSet animatorSet = this.O;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+        }
+        this.N = f;
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        this.O = animatorSet2;
+        animatorSet2.playTogether(ObjectAnimator.ofFloat(this, this.R, f));
+        this.O.setDuration(180L);
+        this.O.addListener(new fkf(this, (byte) 17));
+        this.O.start();
+        return true;
+    }
+
+    public final void b(boolean r3, float r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.e5g.b(boolean, float):void");
+    }
+
+    public float getZoom() {
+        if (this.O != null) {
+            return this.N;
+        }
+        return this.I;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = wwh.r(parcel, 20293);
-        wwh.n(parcel, 1, this.a);
-        wwh.l(parcel, 2, this.b);
-        wwh.s(parcel, r);
+    public final void onDraw(Canvas canvas) {
+        boolean z;
+        Drawable drawable;
+        int measuredWidth = getMeasuredWidth() / 2;
+        int measuredHeight = getMeasuredHeight() / 2;
+        if (getMeasuredWidth() > getMeasuredHeight()) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (z) {
+            this.h = nm.M(41.0f);
+            this.n = measuredHeight;
+            this.r = getMeasuredWidth() - nm.M(41.0f);
+            this.s = measuredHeight;
+            this.w = nm.M(18.0f) + this.h;
+            this.x = measuredHeight;
+            this.y = this.r - nm.M(18.0f);
+            this.H = measuredHeight;
+        } else {
+            this.h = measuredWidth;
+            this.n = nm.M(41.0f);
+            this.r = measuredWidth;
+            this.s = getMeasuredHeight() - nm.M(41.0f);
+            this.w = measuredWidth;
+            this.x = nm.M(18.0f) + this.n;
+            this.y = measuredWidth;
+            this.H = this.s - nm.M(18.0f);
+        }
+        int M = this.h - nm.M(7.0f);
+        int M2 = this.n - nm.M(7.0f);
+        int M3 = nm.M(7.0f) + this.h;
+        int M4 = nm.M(7.0f) + this.n;
+        Drawable drawable2 = this.a;
+        drawable2.setBounds(M, M2, M3, M4);
+        drawable2.draw(canvas);
+        int M5 = this.r - nm.M(7.0f);
+        int M6 = this.s - nm.M(7.0f);
+        int M7 = nm.M(7.0f) + this.r;
+        int M8 = nm.M(7.0f) + this.s;
+        Drawable drawable3 = this.b;
+        drawable3.setBounds(M5, M6, M7, M8);
+        drawable3.draw(canvas);
+        int i = this.y;
+        int i2 = this.w;
+        int i3 = this.H;
+        int i4 = this.x;
+        float f = this.I;
+        int i5 = (int) (((i - i2) * f) + i2);
+        int i6 = (int) (((i3 - i4) * f) + i4);
+        Drawable drawable4 = this.c;
+        Drawable drawable5 = this.d;
+        if (z) {
+            drawable4.setBounds(i2, i4 - nm.M(3.0f), this.y, nm.M(3.0f) + this.x);
+            drawable5.setBounds(this.w, this.x - nm.M(3.0f), i5, nm.M(3.0f) + this.x);
+        } else {
+            drawable4.setBounds(i4, 0, i3, nm.M(6.0f));
+            drawable5.setBounds(this.x, 0, i6, nm.M(6.0f));
+            canvas.save();
+            canvas.rotate(90.0f);
+            canvas.translate(0.0f, (-this.w) - nm.M(3.0f));
+        }
+        drawable4.draw(canvas);
+        drawable5.draw(canvas);
+        if (!z) {
+            canvas.restore();
+        }
+        if (this.K) {
+            drawable = this.f;
+        } else {
+            drawable = this.e;
+        }
+        int intrinsicWidth = drawable.getIntrinsicWidth() / 2;
+        drawable.setBounds(i5 - intrinsicWidth, i6 - intrinsicWidth, i5 + intrinsicWidth, i6 + intrinsicWidth);
+        drawable.draw(canvas);
+    }
+
+    @Override
+    public final boolean onTouchEvent(android.view.MotionEvent r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.e5g.onTouchEvent(android.view.MotionEvent):boolean");
+    }
+
+    public void setDelegate(d5g d5gVar) {
+        this.P = d5gVar;
     }
 }

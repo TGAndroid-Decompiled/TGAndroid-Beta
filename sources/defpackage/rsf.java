@@ -1,106 +1,112 @@
 package defpackage;
 
 import android.graphics.Bitmap;
+import android.graphics.BlurMaskFilter;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
 import android.graphics.Rect;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
-public final class rsf {
-    public static final Rect h = new Rect();
-    public wn7 c;
-    public p77 d;
-    public final z65 a = new z65();
-    public final y65 b = new y65();
-    public final w37 e = new w37(new wte((byte) 24));
-    public final w37 f = new w37(new wte((byte) 25));
-    public final w37 g = new w37(new wte((byte) 26));
+import org.telegram.messenger.a;
+public final class rsf extends Drawable {
+    public static float[] k;
+    public static Bitmap l;
+    public static Bitmap m;
+    public final int b;
+    public final int c;
+    public final Drawable d;
+    public float f;
+    public float g;
+    public static final float[] j = {0.2126f, 0.7152f, 0.0722f};
+    public static final int[] n = new int[2];
+    public static final int[] o = new int[2];
+    public final Paint a = new Paint(3);
+    public float e = -1.0f;
+    public int h = 255;
+    public float i = 1.0f;
 
-    public final int a(u65 u65Var) {
-        if (u65Var instanceof z65) {
-            return ((z65) u65Var).b;
+    public rsf(int i, int i2) {
+        this.b = i;
+        this.c = i2;
+        Drawable e = h50.e(a.b, 2131232849);
+        this.d = e;
+        if (l != null) {
+            return;
         }
-        if (u65Var instanceof y65) {
-            return ((Integer) this.f.E(((y65) u65Var).f)).intValue();
-        } else if (u65Var instanceof e75) {
-            return a(((e75) u65Var).a);
-        } else {
-            return 0;
+        Bitmap createBitmap = Bitmap.createBitmap(84, 84, Bitmap.Config.ARGB_8888);
+        e.setBounds(0, 0, 84, 84);
+        e.draw(new Canvas(createBitmap));
+        Paint paint = new Paint();
+        BlurMaskFilter.Blur blur = BlurMaskFilter.Blur.NORMAL;
+        paint.setMaskFilter(new BlurMaskFilter(15.0f, blur));
+        l = createBitmap.extractAlpha(paint, n);
+        paint.setMaskFilter(new BlurMaskFilter(4.5f, blur));
+        m = createBitmap.extractAlpha(paint, o);
+        createBitmap.recycle();
+    }
+
+    public static float[] a(float f, float f2, float f3) {
+        float max = Math.max(f, Math.max(f2, f3));
+        float min = max - Math.min(f, Math.min(f2, f3));
+        float f4 = 0.55f * max;
+        if (min > f4) {
+            float f5 = f4 / min;
+            f = sh4.z(f, max, f5, max);
+            f2 = sh4.z(f2, max, f5, max);
+            f3 = sh4.z(f3, max, f5, max);
+        }
+        return new float[]{f, f2, f3};
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        if (this.h > 0 && this.e >= 0.0f) {
+            Rect bounds = getBounds();
+            if (this.i > 0.0f) {
+                float width = bounds.width() / 84.0f;
+                canvas.save();
+                canvas.translate(bounds.left, bounds.top);
+                canvas.scale(width, bounds.height() / 84.0f);
+                Paint paint = this.a;
+                paint.setColor(-16777216);
+                paint.setAlpha((int) (this.h * 0.35f * this.i));
+                Bitmap bitmap = l;
+                int[] iArr = n;
+                canvas.drawBitmap(bitmap, iArr[0], (nm.M(1.0f) / width) + iArr[1], paint);
+                paint.setAlpha((int) (this.h * 0.55f * this.i));
+                Bitmap bitmap2 = m;
+                int[] iArr2 = o;
+                canvas.drawBitmap(bitmap2, iArr2[0], iArr2[1], paint);
+                canvas.restore();
+            }
+            Drawable drawable = this.d;
+            drawable.setBounds(bounds);
+            drawable.setAlpha(this.h);
+            drawable.draw(canvas);
         }
     }
 
-    public final int b(u65 u65Var) {
-        if (u65Var instanceof z65) {
-            return ((z65) u65Var).b;
-        }
-        if (u65Var instanceof y65) {
-            return ((Integer) this.g.E(((y65) u65Var).f)).intValue();
-        } else if (u65Var instanceof e75) {
-            return b(((e75) u65Var).a);
-        } else {
-            return 0;
-        }
+    @Override
+    public final int getIntrinsicHeight() {
+        return this.c;
     }
 
-    public final u65 c(Drawable drawable) {
-        boolean z = drawable instanceof ColorDrawable;
-        z65 z65Var = this.a;
-        if (z) {
-            z65Var.a(((ColorDrawable) drawable).getColor());
-            return z65Var;
-        }
-        boolean z2 = drawable instanceof wn7;
-        x65 x65Var = y65.s;
-        y65 y65Var = this.b;
-        if (z2) {
-            wn7 wn7Var = (wn7) drawable;
-            if (wn7Var.s < 0) {
-                z65Var.a(-16777216);
-                return z65Var;
-            }
-            y65Var.b(wn7Var.h);
-            if (this.c != wn7Var) {
-                this.c = wn7Var;
-                int i = zua.W;
-                this.d = new p77(wn7Var, (byte) 28);
-            }
-            x65 x65Var2 = this.d;
-            if (x65Var2 != null) {
-                x65Var = x65Var2;
-            }
-            y65Var.d = x65Var;
-            return y65Var;
-        }
-        boolean z3 = drawable instanceof BitmapDrawable;
-        w37 w37Var = this.e;
-        if (z3) {
-            y65Var.b((Bitmap) w37Var.E(((BitmapDrawable) drawable).getBitmap()));
-            y65Var.d = x65Var;
-            return y65Var;
-        } else if (drawable instanceof v92) {
-            return c(((v92) drawable).c(false));
-        } else {
-            if (drawable != null) {
-                Bitmap bitmap = y65Var.r;
-                if (bitmap != null && !bitmap.isRecycled() && y65Var.r.getWidth() == 120 && y65Var.r.getHeight() == 120) {
-                    y65Var.r.eraseColor(0);
-                } else {
-                    y65Var.r = Bitmap.createBitmap(120, 120, Bitmap.Config.ARGB_8888);
-                }
-                Canvas canvas = new Canvas(y65Var.r);
-                canvas.scale(1.0f, 1.3333334f);
-                Rect bounds = drawable.getBounds();
-                Rect rect = h;
-                rect.set(bounds);
-                drawable.setBounds(0, 0, 120, 160);
-                drawable.draw(canvas);
-                drawable.setBounds(rect);
-                y65Var.b(y65Var.r);
-                y65Var.r = null;
-                y65Var.b((Bitmap) w37Var.E(y65Var.f));
-                y65Var.d = x65Var;
-            }
-            return y65Var;
-        }
+    @Override
+    public final int getIntrinsicWidth() {
+        return this.b;
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.h = i;
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,26 +1,26 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
-public final class bzb extends azb {
+public final class bzb extends yyb {
+    public ArrayList<TLRPC.Reaction> reactions = new ArrayList<>();
+
     @Override
     public final String getName() {
-        return "emojiGroup";
+        return "chatReactionsSome";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.title = inputSerializedData.readString(z);
-        this.icon_emoji_id = inputSerializedData.readInt64(z);
-        this.emoticons = Vector.deserializeString(inputSerializedData, z);
+        this.reactions = Vector.deserialize(inputSerializedData, new xrb((byte) 4), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2056961449);
-        outputSerializedData.writeString(this.title);
-        outputSerializedData.writeInt64(this.icon_emoji_id);
-        Vector.serializeString(outputSerializedData, this.emoticons);
+        outputSerializedData.writeInt32(1713193015);
+        Vector.serialize(outputSerializedData, this.reactions);
     }
 }

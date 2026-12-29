@@ -8,7 +8,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
 public class TL_chatlists {
 
-    public static class TL_chatlists_chatlistInvite_layer195 extends u6d {
+    public static class TL_chatlists_chatlistInvite_layer195 extends o9d {
         public static final int constructor = 500007837;
 
         @Override
@@ -20,9 +20,9 @@ public class TL_chatlists {
             if ((this.flags & 1) > 0) {
                 this.emoticon = inputSerializedData.readString(z);
             }
-            this.peers = Vector.deserialize(inputSerializedData, new j57((byte) 26), z);
-            this.chats = Vector.deserialize(inputSerializedData, new wbe((byte) 13), z);
-            this.users = Vector.deserialize(inputSerializedData, new wbe((byte) 6), z);
+            this.peers = Vector.deserialize(inputSerializedData, new r67((byte) 26), z);
+            this.chats = Vector.deserialize(inputSerializedData, new nfe((byte) 12), z);
+            this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
         }
 
         @Override
@@ -42,7 +42,7 @@ public class TL_chatlists {
     public static class TL_exportedChatlistInvite extends TLObject {
         public static final int constructor = 206668204;
         public int flags;
-        public ArrayList<cic> peers = new ArrayList<>();
+        public ArrayList<ukc> peers = new ArrayList<>();
         public boolean revoked;
         public String title;
         public String url;
@@ -64,7 +64,7 @@ public class TL_chatlists {
             this.revoked = TLObject.hasFlag(readInt32, 1);
             this.title = inputSerializedData.readString(z);
             this.url = inputSerializedData.readString(z);
-            this.peers = Vector.deserialize(inputSerializedData, new j57((byte) 26), z);
+            this.peers = Vector.deserialize(inputSerializedData, new r67((byte) 26), z);
         }
 
         @Override

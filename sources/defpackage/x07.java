@@ -1,67 +1,52 @@
 package defpackage;
 
-import android.view.animation.Animation;
-import androidx.mediarouter.app.OverlayListView;
-import java.util.ArrayList;
-public final class x07 implements Animation.AnimationListener {
-    public final byte a;
-    public final g17 b;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class x07 extends c4 {
+    public final long a;
+    public final long b;
+    public final boolean c;
+    public final boolean d;
+    public static final zl6 e = new zl6("MediaLiveSeekableRange", null);
+    public static final Parcelable.Creator<x07> CREATOR = new img((byte) 1);
 
-    public x07(g17 g17Var, byte b) {
-        this.a = b;
-        this.b = g17Var;
+    public x07(long j, long j2, boolean z, boolean z2) {
+        this.a = Math.max(j, 0L);
+        this.b = Math.max(j2, 0L);
+        this.c = z;
+        this.d = z2;
     }
 
-    @Override
-    public final void onAnimationEnd(Animation animation) {
-        switch (this.a) {
-            case 0:
-                this.b.j(true);
-                return;
-            default:
-                return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-    }
-
-    @Override
-    public final void onAnimationRepeat(Animation animation) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void onAnimationStart(Animation animation) {
-        switch (this.a) {
-            case 0:
-                return;
-            default:
-                g17 g17Var = this.b;
-                OverlayListView overlayListView = g17Var.Y;
-                ArrayList arrayList = overlayListView.a;
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    h38 h38Var = (h38) obj;
-                    if (!h38Var.j) {
-                        h38Var.i = overlayListView.getDrawingTime();
-                        h38Var.j = true;
-                    }
-                }
-                g17Var.Y.postDelayed(g17Var.I0, g17Var.B0);
-                return;
+        if (!(obj instanceof x07)) {
+            return false;
         }
+        x07 x07Var = (x07) obj;
+        if (this.a == x07Var.a && this.b == x07Var.b && this.c == x07Var.c && this.d == x07Var.d) {
+            return true;
+        }
+        return false;
     }
 
-    private final void a(Animation animation) {
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Long.valueOf(this.a), Long.valueOf(this.b), Boolean.valueOf(this.c), Boolean.valueOf(this.d)});
     }
 
-    private final void b(Animation animation) {
-    }
-
-    private final void c(Animation animation) {
-    }
-
-    private final void d(Animation animation) {
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = n0i.r(parcel, 20293);
+        n0i.q(parcel, 2, 8);
+        parcel.writeLong(this.a);
+        n0i.q(parcel, 3, 8);
+        parcel.writeLong(this.b);
+        n0i.q(parcel, 4, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        n0i.q(parcel, 5, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        n0i.s(parcel, r);
     }
 }

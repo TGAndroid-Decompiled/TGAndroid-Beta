@@ -8,7 +8,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.ThemeActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
-public final class kh implements re, nv2 {
+public final class kh implements re, ov2 {
     public final byte a = 1;
     public final boolean b;
     public final Object c;
@@ -16,10 +16,10 @@ public final class kh implements re, nv2 {
     public final Object e;
     public final Object f;
 
-    public kh(wq wqVar, eh6 eh6Var, rz6 rz6Var, IOException iOException, boolean z) {
+    public kh(wq wqVar, ih6 ih6Var, y07 y07Var, IOException iOException, boolean z) {
         this.c = wqVar;
-        this.d = eh6Var;
-        this.e = rz6Var;
+        this.d = ih6Var;
+        this.e = y07Var;
         this.f = iOException;
         this.b = z;
     }
@@ -27,7 +27,7 @@ public final class kh implements re, nv2 {
     @Override
     public final void accept(Object obj) {
         wq wqVar = (wq) this.c;
-        ((e67) obj).w(wqVar.b, (a67) wqVar.c, (eh6) this.d, (rz6) this.e, (IOException) this.f, this.b);
+        ((l77) obj).w(wqVar.b, (h77) wqVar.c, (ih6) this.d, (y07) this.e, (IOException) this.f, this.b);
     }
 
     @Override
@@ -41,21 +41,21 @@ public final class kh implements re, nv2 {
         Object obj4 = this.c;
         switch (b) {
             case 0:
-                wy7 wy7Var = (wy7) obj4;
-                wy7 wy7Var2 = (wy7) obj3;
-                wy7 wy7Var3 = (wy7) obj2;
+                c08 c08Var = (c08) obj4;
+                c08 c08Var2 = (c08) obj3;
+                c08 c08Var3 = (c08) obj2;
                 tg tgVar = (tg) obj;
                 if (z) {
-                    qk.d(wy7Var, wy7Var2, wy7Var3);
+                    qk.d(c08Var, c08Var2, c08Var3);
                 }
-                int value = wy7Var3.getValue();
-                int value2 = wy7Var2.getValue();
-                int value3 = wy7Var.getValue();
-                u98 u98Var = (u98) tgVar.c;
+                int value = c08Var3.getValue();
+                int value2 = c08Var2.getValue();
+                int value3 = c08Var.getValue();
+                mb8 mb8Var = (mb8) tgVar.c;
                 int i3 = tgVar.b;
                 EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) tgVar.d;
                 if (i3 == 8) {
-                    int[] iArr = u98Var.y;
+                    int[] iArr = mb8Var.y;
                     iArr[0] = value;
                     iArr[1] = value2 + 1;
                     iArr[2] = value3;
@@ -64,17 +64,17 @@ public final class kh implements re, nv2 {
                 return;
             case 1:
                 kv1 kv1Var = (kv1) obj4;
-                f3d f3dVar = (f3d) obj;
+                z5d z5dVar = (z5d) obj;
                 yv1 yv1Var = kv1Var.a;
-                x0 x0Var = new x0(kv1Var, (od2) obj3, (byte) 28);
+                x0 x0Var = new x0(kv1Var, (pd2) obj3, (byte) 27);
                 if (((boolean[]) obj2)[0]) {
-                    if (!z && (f3dVar == null || !f3dVar.sensitive_can_change)) {
+                    if (!z && (z5dVar == null || !z5dVar.sensitive_can_change)) {
                         x0Var.a(Boolean.TRUE);
                         return;
                     }
                     Activity parentActivity = yv1Var.getParentActivity();
                     i2 = ((e) yv1Var).currentAccount;
-                    ThemeActivity.Q0(i2, yv1Var.getResourceProvider(), new x0(kv1Var, x0Var, (byte) 29), parentActivity);
+                    ThemeActivity.Q0(i2, yv1Var.getResourceProvider(), new x0(kv1Var, x0Var, (byte) 28), parentActivity);
                     return;
                 }
                 x0Var.a(Boolean.FALSE);
@@ -82,7 +82,7 @@ public final class kh implements re, nv2 {
             default:
                 yv1 yv1Var2 = (yv1) obj;
                 TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
-                mw1 mw1Var = new mw1(yv1Var2, (xa7) obj3, (vfa) obj4, (TL_keyboard.KeyboardButtonProto) obj2, twoStepVerificationActivity, this.b);
+                mw1 mw1Var = new mw1(yv1Var2, (dc7) obj3, (oha) obj4, (TL_keyboard.KeyboardButtonProto) obj2, twoStepVerificationActivity, this.b);
                 twoStepVerificationActivity.c0 = (byte) 0;
                 twoStepVerificationActivity.e0 = mw1Var;
                 yv1Var2.presentFragment(twoStepVerificationActivity);
@@ -90,27 +90,27 @@ public final class kh implements re, nv2 {
         }
     }
 
-    public kh(kv1 kv1Var, od2 od2Var, boolean[] zArr, boolean z, f3d f3dVar) {
+    public kh(kv1 kv1Var, pd2 pd2Var, boolean[] zArr, boolean z, z5d z5dVar) {
         this.c = kv1Var;
-        this.d = od2Var;
+        this.d = pd2Var;
         this.e = zArr;
         this.b = z;
-        this.f = f3dVar;
+        this.f = z5dVar;
     }
 
-    public kh(vfa vfaVar, boolean z, xa7 xa7Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto, yv1 yv1Var) {
-        this.c = vfaVar;
+    public kh(oha ohaVar, boolean z, dc7 dc7Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto, yv1 yv1Var) {
+        this.c = ohaVar;
         this.b = z;
-        this.d = xa7Var;
+        this.d = dc7Var;
         this.e = keyboardButtonProto;
         this.f = yv1Var;
     }
 
-    public kh(boolean z, wy7 wy7Var, wy7 wy7Var2, wy7 wy7Var3, tg tgVar) {
+    public kh(boolean z, c08 c08Var, c08 c08Var2, c08 c08Var3, tg tgVar) {
         this.b = z;
-        this.c = wy7Var;
-        this.d = wy7Var2;
-        this.e = wy7Var3;
+        this.c = c08Var;
+        this.d = c08Var2;
+        this.e = c08Var3;
         this.f = tgVar;
     }
 }

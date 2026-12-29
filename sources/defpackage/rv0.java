@@ -25,9 +25,9 @@ public final class rv0 implements RequestDelegate {
     public final Object d;
     public final Object e;
 
-    public rv0(po6 po6Var, String str, String str2, String str3) {
+    public rv0(kp6 kp6Var, String str, String str2, String str3) {
         this.a = (byte) 8;
-        this.b = po6Var;
+        this.b = kp6Var;
         this.c = str;
         this.d = str2;
         this.e = str3;
@@ -35,193 +35,193 @@ public final class rv0 implements RequestDelegate {
 
     @Override
     public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        xl7 messagesStorage;
+        cn7 messagesStorage;
         byte b = this.a;
-        rbd rbdVar = null;
+        led ledVar = null;
         Object obj = this.d;
         Object obj2 = this.c;
         Object obj3 = this.e;
         Object obj4 = this.b;
         switch (b) {
             case 0:
-                nm.h3(new sg7((hx0) obj4, tLObject, (ex0) obj3, (String) obj2, (String) obj, (byte) 6));
+                nm.h3(new yh7((hx0) obj4, tLObject, (fx0) obj3, (String) obj2, (String) obj, (byte) 6));
                 return;
             case 1:
                 hx0 hx0Var = (hx0) obj4;
                 hx0Var.getClass();
-                nm.h3(new jf7((Object) hx0Var, (Object) tLObject, (Object) ((h2e) obj3), (String) obj2, (TLObject) tL_error, (Object) ((String) obj), (byte) 3));
+                nm.h3(new qg7((Object) hx0Var, (Object) tLObject, (Object) ((e5e) obj3), (String) obj2, (TLObject) tL_error, (Object) ((String) obj), (byte) 3));
                 return;
             case 2:
-                fh1 fh1Var = (fh1) obj4;
-                xzb xzbVar = (xzb) obj3;
+                gh1 gh1Var = (gh1) obj4;
+                o2c o2cVar = (o2c) obj3;
                 boolean[] zArr = (boolean[]) obj2;
                 ze zeVar = (ze) obj;
-                jh1 jh1Var = fh1Var.a.n;
+                kh1 kh1Var = gh1Var.a.n;
                 if (tL_error == null) {
-                    rbdVar = (rbd) tLObject;
-                    for (int i = 0; i < rbdVar.users.size(); i++) {
-                        qzc qzcVar = rbdVar.users.get(i);
-                        if (jh1Var.E0 == null) {
-                            jh1Var.E0 = new HashMap();
+                    ledVar = (led) tLObject;
+                    for (int i = 0; i < ledVar.users.size(); i++) {
+                        k2d k2dVar = ledVar.users.get(i);
+                        if (kh1Var.E0 == null) {
+                            kh1Var.E0 = new HashMap();
                         }
-                        jh1Var.E0.put(Long.valueOf(qzcVar.id), qzcVar);
+                        kh1Var.E0.put(Long.valueOf(k2dVar.id), k2dVar);
                     }
                 }
-                nm.h3(new sg7(fh1Var, xzbVar, rbdVar, zArr, zeVar, (byte) 14));
+                nm.h3(new yh7(gh1Var, o2cVar, ledVar, zArr, zeVar, (byte) 14));
                 return;
             case 3:
-                nm.h3(new mp1((dc2) obj4, (ze[]) obj3, (tub) obj2, (nj5) obj, (byte) 8));
+                nm.h3(new qp1((ec2) obj4, (ze[]) obj3, (bxb) obj2, (pj5) obj, (byte) 8));
                 return;
             case 4:
-                nm.h3(new sg7((lf2) obj4, tL_error, (y2c) obj3, (TwoStepVerificationActivity) obj2, (mqd) obj, (byte) 23));
+                nm.h3(new yh7((mf2) obj4, tL_error, (p5c) obj3, (TwoStepVerificationActivity) obj2, (htd) obj, (byte) 23));
                 return;
             case 5:
-                nm.h3(new sg7((ic4) obj4, tLObject, (nyd) obj3, (ArrayList) obj2, (HashMap) obj, (byte) 29));
+                nm.h3(new yh7((jc4) obj4, tLObject, (i1e) obj3, (ArrayList) obj2, (HashMap) obj, (byte) 29));
                 return;
             case 6:
-                nm.h3(new jf7((w45) obj4, (ze) obj3, tLObject, (qd7) obj2, (d8f) obj, tL_error, (byte) 11));
+                nm.h3(new qg7((x45) obj4, (ze) obj3, tLObject, (xe7) obj2, (ubf) obj, tL_error, (byte) 11));
                 return;
             case 7:
-                ek6 ek6Var = (ek6) obj4;
-                dk6 dk6Var = (dk6) obj3;
+                zk6 zk6Var = (zk6) obj4;
+                yk6 yk6Var = (yk6) obj3;
                 int[] iArr = (int[]) obj2;
-                cxd cxdVar = (cxd) obj;
+                xzd xzdVar = (xzd) obj;
                 if (tL_error != null) {
                     if (tL_error.text.equals("MESSAGE_ID_INVALID")) {
-                        ek6Var.b.remove(dk6Var);
-                        ek6Var.a.l(dk6Var.a);
-                        ek6Var.l(dk6Var, 1);
-                        ek6Var.J.delete(iArr[0]);
-                        nm.h3(new zj6(ek6Var, dk6Var, (byte) 1));
+                        zk6Var.b.remove(yk6Var);
+                        zk6Var.a.l(yk6Var.a);
+                        zk6Var.l(yk6Var, 1);
+                        zk6Var.J.delete(iArr[0]);
+                        nm.h3(new uk6(zk6Var, yk6Var, (byte) 1));
                         return;
                     }
                     return;
                 }
-                if ((cxdVar.flags & 8) != 0) {
-                    dk6Var.g = cxdVar.media.proximity_notification_radius;
+                if ((xzdVar.flags & 8) != 0) {
+                    yk6Var.g = xzdVar.media.proximity_notification_radius;
                 }
-                ezc ezcVar = (ezc) tLObject;
+                y1d y1dVar = (y1d) tLObject;
                 boolean z = false;
-                for (int i2 = 0; i2 < ezcVar.updates.size(); i2++) {
-                    zsc zscVar = ezcVar.updates.get(i2);
-                    if (zscVar instanceof xuc) {
-                        dk6Var.h.k = ((xuc) zscVar).message;
-                    } else if (zscVar instanceof uuc) {
-                        dk6Var.h.k = ((uuc) zscVar).message;
+                for (int i2 = 0; i2 < y1dVar.updates.size(); i2++) {
+                    rvc rvcVar = y1dVar.updates.get(i2);
+                    if (rvcVar instanceof pxc) {
+                        yk6Var.h.k = ((pxc) rvcVar).message;
+                    } else if (rvcVar instanceof mxc) {
+                        yk6Var.h.k = ((mxc) rvcVar).message;
                     }
                     z = true;
                 }
                 if (z) {
-                    ek6Var.l(dk6Var, 0);
+                    zk6Var.l(yk6Var, 0);
                 }
-                ek6Var.getMessagesController().f4(ezcVar, false);
+                zk6Var.getMessagesController().d4(y1dVar, false);
                 return;
             case 8:
-                po6 po6Var = (po6) obj4;
-                po6Var.getClass();
-                nm.h3(new i35((Object) po6Var, tL_error, (Object) ((String) obj2), (Object) ((String) obj), (Object) ((String) obj3), (byte) 16));
+                kp6 kp6Var = (kp6) obj4;
+                kp6Var.getClass();
+                nm.h3(new j35((Object) kp6Var, tL_error, (Object) ((String) obj2), (Object) ((String) obj), (Object) ((String) obj3), (byte) 16));
                 return;
             case 9:
-                nm.h3(new jf7((q77) obj4, (String) obj2, tL_error, tLObject, (gj7) obj3, (xl7) obj));
+                nm.h3(new qg7((w87) obj4, (String) obj2, tL_error, tLObject, (mk7) obj3, (cn7) obj));
                 return;
             case 10:
-                gj7 gj7Var = (gj7) obj4;
-                vie vieVar = (vie) obj3;
-                u1d u1dVar = (u1d) obj;
+                mk7 mk7Var = (mk7) obj4;
+                tle tleVar = (tle) obj3;
+                o4d o4dVar = (o4d) obj;
                 String str = (String) obj2;
-                s1d s1dVar = (s1d) tLObject;
-                File e = wsf.e(vieVar.b);
-                if (s1dVar != null) {
+                m4d m4dVar = (m4d) tLObject;
+                File e = qwf.e(tleVar.b);
+                if (m4dVar != null) {
                     try {
-                        og4 fileLoader = gj7Var.getFileLoader();
-                        TLRPC.Document document = s1dVar.document;
+                        pg4 fileLoader = mk7Var.getFileLoader();
+                        TLRPC.Document document = m4dVar.document;
                         fileLoader.getClass();
-                        nm.E(e, og4.M(document, null, true, true));
+                        nm.E(e, pg4.M(document, null, true, true));
                     } catch (Exception unused) {
                     }
                 }
-                nm.h3(new jf7(gj7Var, s1dVar, u1dVar, vieVar, e, str, (byte) 0));
+                nm.h3(new qg7(mk7Var, m4dVar, o4dVar, tleVar, e, str, (byte) 0));
                 return;
             case 11:
-                gj7 gj7Var2 = (gj7) obj4;
-                tub tubVar = (tub) obj3;
-                qzc qzcVar2 = (qzc) obj2;
-                tub tubVar2 = (tub) obj;
+                mk7 mk7Var2 = (mk7) obj4;
+                bxb bxbVar = (bxb) obj3;
+                k2d k2dVar2 = (k2d) obj2;
+                bxb bxbVar2 = (bxb) obj;
                 if (tL_error == null) {
-                    w9d w9dVar = (w9d) tLObject;
-                    int i3 = w9dVar.offset;
+                    qcd qcdVar = (qcd) tLObject;
+                    int i3 = qcdVar.offset;
                     if (i3 > 0) {
-                        gj7Var2.j0(tubVar, qzcVar2, tubVar2, i3);
+                        mk7Var2.j0(bxbVar, k2dVar2, bxbVar2, i3);
                     }
-                    gj7Var2.c4(w9dVar.pts, w9dVar.pts_count, tubVar.id);
+                    mk7Var2.a4(qcdVar.pts, qcdVar.pts_count, bxbVar.id);
                     return;
                 }
                 return;
             case 12:
-                nm.h3(new jf7((zu7) obj4, (uu7) obj3, tLObject, tL_error, (ArrayList) obj, (String) obj2, (byte) 26));
+                nm.h3(new qg7((fw7) obj4, (bw7) obj3, tLObject, tL_error, (ArrayList) obj, (String) obj2, (byte) 26));
                 return;
             case 13:
-                nm.h3(new jf7((u98) obj4, tL_error, (String) obj2, (l01) obj3, tLObject, (jmd) obj));
+                nm.h3(new qg7((mb8) obj4, tL_error, (String) obj2, (l01) obj3, tLObject, (epd) obj));
                 return;
             case 14:
-                nm.h3(new ml7((g98) obj4, tL_error, (su7) obj3, (jf4) obj2, (snd) obj, (byte) 3));
+                nm.h3(new rm7((ya8) obj4, tL_error, (kv7) obj3, (kf4) obj2, (nqd) obj, (byte) 3));
                 return;
             case 15:
-                nm.h3(new ml7((bf8) obj4, (oeb) obj3, tL_error, (TL_stories.StoryItem) obj2, (aib) obj, (byte) 6));
+                nm.h3(new rm7((tg8) obj4, (ufb) obj3, tL_error, (TL_stories.StoryItem) obj2, (vjb) obj, (byte) 6));
                 return;
             case 16:
-                nm.h3(new ml7((PrivacyControlActivity) obj4, tL_error, (boolean[]) obj3, (x0c) obj2, (omd) obj, (byte) 10));
+                nm.h3(new rm7((PrivacyControlActivity) obj4, tL_error, (boolean[]) obj3, (o3c) obj2, (jpd) obj, (byte) 10));
                 return;
             case 17:
-                nm.h3(new jf7((uj9) obj4, tLObject, (CharSequence) obj3, tL_error, (byte[]) obj, (String) obj2, (byte) 28));
+                nm.h3(new qg7((ml9) obj4, tLObject, (CharSequence) obj3, tL_error, (byte[]) obj, (String) obj2, (byte) 28));
                 return;
             case 18:
-                y5a y5aVar = (y5a) obj4;
+                t7a t7aVar = (t7a) obj4;
                 Activity activity = (Activity) obj3;
                 ze zeVar2 = (ze) obj2;
-                qzc qzcVar3 = (qzc) obj;
+                k2d k2dVar3 = (k2d) obj;
                 if (tL_error == null) {
-                    abd abdVar = (abd) tLObject;
-                    if (tLObject instanceof bbd) {
-                        byte[] bArr = abdVar.p;
-                        int i4 = abdVar.g;
+                    udd uddVar = (udd) tLObject;
+                    if (tLObject instanceof vdd) {
+                        byte[] bArr = uddVar.p;
+                        int i4 = uddVar.g;
                         Pattern pattern = Utilities.a;
                         if (!ConnectionsManager.native_isGoodPrime(bArr, i4)) {
-                            nm.h3(new th7(activity, zeVar2, (byte) 1));
+                            nm.h3(new yi7(activity, zeVar2, (byte) 1));
                             return;
                         }
-                        xl7 messagesStorage2 = y5aVar.getMessagesStorage();
-                        byte[] bArr2 = abdVar.p;
-                        messagesStorage2.J();
+                        cn7 messagesStorage2 = t7aVar.getMessagesStorage();
+                        byte[] bArr2 = uddVar.p;
+                        messagesStorage2.K();
                         messagesStorage2.y = bArr2;
-                        xl7 messagesStorage3 = y5aVar.getMessagesStorage();
-                        int i5 = abdVar.g;
-                        messagesStorage3.J();
+                        cn7 messagesStorage3 = t7aVar.getMessagesStorage();
+                        int i5 = uddVar.g;
+                        messagesStorage3.K();
                         messagesStorage3.H = i5;
-                        xl7 messagesStorage4 = y5aVar.getMessagesStorage();
-                        int i6 = abdVar.version;
-                        messagesStorage4.J();
+                        cn7 messagesStorage4 = t7aVar.getMessagesStorage();
+                        int i6 = uddVar.version;
+                        messagesStorage4.K();
                         messagesStorage4.x = i6;
-                        xl7 messagesStorage5 = y5aVar.getMessagesStorage();
-                        xl7 messagesStorage6 = y5aVar.getMessagesStorage();
-                        messagesStorage6.J();
+                        cn7 messagesStorage5 = t7aVar.getMessagesStorage();
+                        cn7 messagesStorage6 = t7aVar.getMessagesStorage();
+                        messagesStorage6.K();
                         int i7 = messagesStorage6.x;
-                        xl7 messagesStorage7 = y5aVar.getMessagesStorage();
-                        messagesStorage7.J();
+                        cn7 messagesStorage7 = t7aVar.getMessagesStorage();
+                        messagesStorage7.K();
                         int i8 = messagesStorage7.H;
-                        xl7 messagesStorage8 = y5aVar.getMessagesStorage();
-                        messagesStorage8.J();
-                        messagesStorage5.a.b(new ir1(messagesStorage5, i7, i8, messagesStorage8.y, (byte) 10));
+                        cn7 messagesStorage8 = t7aVar.getMessagesStorage();
+                        messagesStorage8.K();
+                        messagesStorage5.a.b(new kr1(messagesStorage5, i7, i8, messagesStorage8.y, (byte) 10));
                     }
                     byte[] bArr3 = new byte[256];
                     for (int i9 = 0; i9 < 256; i9++) {
-                        bArr3[i9] = (byte) (((byte) (Utilities.b.nextDouble() * 256.0d)) ^ abdVar.random[i9]);
+                        bArr3[i9] = (byte) (((byte) (Utilities.b.nextDouble() * 256.0d)) ^ uddVar.random[i9]);
                     }
-                    y5aVar.getMessagesStorage().J();
+                    t7aVar.getMessagesStorage().K();
                     BigInteger valueOf = BigInteger.valueOf(messagesStorage.H);
                     BigInteger bigInteger = new BigInteger(1, bArr3);
-                    xl7 messagesStorage9 = y5aVar.getMessagesStorage();
-                    messagesStorage9.J();
+                    cn7 messagesStorage9 = t7aVar.getMessagesStorage();
+                    messagesStorage9.K();
                     byte[] byteArray = valueOf.modPow(bigInteger, new BigInteger(1, messagesStorage9.y)).toByteArray();
                     if (byteArray.length > 256) {
                         byte[] bArr4 = new byte[256];
@@ -230,70 +230,70 @@ public final class rv0 implements RequestDelegate {
                     }
                     ?? tLMethod = new TLMethod();
                     tLMethod.g_a = byteArray;
-                    tLMethod.user_id = y5aVar.getMessagesController().u1(qzcVar3);
+                    tLMethod.user_id = t7aVar.getMessagesController().u1(k2dVar3);
                     tLMethod.random_id = Utilities.b.nextInt();
-                    y5aVar.getConnectionsManager().sendRequest(tLMethod, new hp0(y5aVar, activity, zeVar2, bArr3, qzcVar3, (byte) 13), 2);
+                    t7aVar.getConnectionsManager().sendRequest(tLMethod, new hp0(t7aVar, activity, zeVar2, bArr3, k2dVar3, (byte) 13), 2);
                     return;
                 }
-                y5aVar.f.clear();
-                nm.h3(new u5a(y5aVar, activity, zeVar2, (byte) 0));
+                t7aVar.f.clear();
+                nm.h3(new q7a(t7aVar, activity, zeVar2, (byte) 0));
                 return;
             case 19:
-                vfa vfaVar = (vfa) obj4;
-                xa7 xa7Var = (xa7) obj3;
+                oha ohaVar = (oha) obj4;
+                dc7 dc7Var = (dc7) obj3;
                 String str2 = (String) obj2;
                 Runnable runnable = (Runnable) obj;
-                xo6 xo6Var = vfaVar.x;
+                sp6 sp6Var = ohaVar.x;
                 if (tL_error == null) {
-                    xo6Var.k(xa7Var.I1(), 0L);
-                    vfaVar.getMessagesController().f4((ezc) tLObject, false);
-                    xo6Var.k(xa7Var.I1(), Long.valueOf(SystemClock.elapsedRealtime()));
+                    sp6Var.k(dc7Var.I1(), 0L);
+                    ohaVar.getMessagesController().d4((y1d) tLObject, false);
+                    sp6Var.k(dc7Var.I1(), Long.valueOf(SystemClock.elapsedRealtime()));
                 }
-                nm.h3(new d89(vfaVar, str2, runnable, (byte) 24));
+                nm.h3(new e49(ohaVar, str2, runnable, (byte) 26));
                 return;
             case 20:
-                c3b c3bVar = (c3b) obj4;
-                c3bVar.getClass();
-                nm.h3(new p1a(c3bVar, tLObject, (CharSequence) obj3, (TL_stars.TL_starGiftUnique) obj2, (u4c) obj, tL_error, (byte) 7));
+                v4b v4bVar = (v4b) obj4;
+                v4bVar.getClass();
+                nm.h3(new i3a(v4bVar, tLObject, (CharSequence) obj3, (TL_stars.TL_starGiftUnique) obj2, (l7c) obj, tL_error, (byte) 7));
                 return;
             case 21:
-                nm.h3(new p1a((c3b) obj4, tLObject, (z35[]) obj3, (Long) obj2, (xna) obj, tL_error, (byte) 8));
+                nm.h3(new i3a((v4b) obj4, tLObject, (a45[]) obj3, (Long) obj2, (uka) obj, tL_error, (byte) 8));
                 return;
             case 22:
-                nm.h3(new n4b((o5b) obj4, (ze) obj3, tLObject, (f7c) obj2, (d8f) obj, (byte) 2));
+                nm.h3(new g6b((h7b) obj4, (ze) obj3, tLObject, (w9c) obj2, (ubf) obj, (byte) 2));
                 return;
             case 23:
-                nm.h3(new p1a((o5b) obj4, tLObject, (xa7) obj3, (n4c) obj2, (ep1) obj, tL_error, (byte) 9));
+                nm.h3(new i3a((h7b) obj4, tLObject, (dc7) obj3, (e7c) obj2, (jp1) obj, tL_error, (byte) 9));
                 return;
             case 24:
-                e5b e5bVar = (e5b) obj4;
-                e5bVar.getClass();
-                nm.h3(new p1a(e5bVar, tLObject, (iqc) obj3, (f5b) obj2, (d8f) obj, tL_error, (byte) 13));
+                x6b x6bVar = (x6b) obj4;
+                x6bVar.getClass();
+                nm.h3(new i3a(x6bVar, tLObject, (atc) obj3, (y6b) obj2, (ubf) obj, tL_error, (byte) 13));
                 return;
             case 25:
-                oj8 oj8Var = (oj8) obj4;
-                mxd mxdVar = (mxd) obj2;
-                ata ataVar = (ata) obj;
-                if (tL_error != null && qh4.r(tL_error.text) && obj3 != null) {
-                    qh4.n(oj8Var.a).u(new Object[]{mxdVar, ataVar}, obj3);
+                gl8 gl8Var = (gl8) obj4;
+                h0e h0eVar = (h0e) obj2;
+                sua suaVar = (sua) obj;
+                if (tL_error != null && rh4.r(tL_error.text) && obj3 != null) {
+                    rh4.n(gl8Var.a).u(new Object[]{h0eVar, suaVar}, obj3);
                     return;
                 } else {
-                    ataVar.run(tLObject, tL_error);
+                    suaVar.run(tLObject, tL_error);
                     return;
                 }
             case 26:
-                nm.h3(new n4b((ycb) obj4, (i0e) obj3, tLObject, (ArrayList) obj2, (LongSparseArray) obj, (byte) 6));
+                nm.h3(new g6b((reb) obj4, (f3e) obj3, tLObject, (ArrayList) obj2, (LongSparseArray) obj, (byte) 6));
                 return;
             default:
-                kgb kgbVar = (kgb) obj4;
+                fib fibVar = (fib) obj4;
                 TL_stories.StoryItem storyItem = (TL_stories.StoryItem) obj3;
-                mxd mxdVar2 = (mxd) obj2;
-                kpa kpaVar = (kpa) obj;
-                if (tL_error != null && qh4.r(tL_error.text) && storyItem != null) {
-                    qh4.n(kgbVar.a).u(new Object[]{mxdVar2, kpaVar}, storyItem);
+                h0e h0eVar2 = (h0e) obj2;
+                dra draVar = (dra) obj;
+                if (tL_error != null && rh4.r(tL_error.text) && storyItem != null) {
+                    rh4.n(fibVar.a).u(new Object[]{h0eVar2, draVar}, storyItem);
                     return;
                 } else {
-                    kpaVar.run(tLObject, tL_error);
+                    draVar.run(tLObject, tL_error);
                     return;
                 }
         }

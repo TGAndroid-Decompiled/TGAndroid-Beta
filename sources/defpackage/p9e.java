@@ -5,27 +5,25 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class p9e extends TLMethod {
-    public int flags;
-    public String token;
-    public long x;
+    public long giveaway_id;
+    public g8c peer;
+    public dbc purpose;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return grc.a(inputSerializedData, i, z);
+        return y1d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "stats.loadAsyncGraph";
+        return "payments.launchPrepaidGiveaway";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1646092192);
-        outputSerializedData.writeInt32(this.flags);
-        outputSerializedData.writeString(this.token);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt64(this.x);
-        }
+        outputSerializedData.writeInt32(1609928480);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.giveaway_id);
+        this.purpose.serializeToStream(outputSerializedData);
     }
 }

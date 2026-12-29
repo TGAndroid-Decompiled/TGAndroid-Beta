@@ -1,18 +1,18 @@
 package defpackage;
-public final class g4 implements yy3 {
+public final class g4 implements zy3 {
     public final byte a;
-    public final of1 b;
-    public final z68 c;
+    public final pf1 b;
+    public final r88 c;
     public final String d;
     public final int e;
     public final String f;
     public String g;
-    public axe h;
+    public e0f h;
     public byte i;
     public int j;
     public boolean k;
     public long l;
-    public dt4 m;
+    public et4 m;
     public int n;
     public long o;
 
@@ -20,9 +20,9 @@ public final class g4 implements yy3 {
         this.a = b;
         switch (b) {
             case 1:
-                of1 of1Var = new of1(16, new byte[16]);
-                this.b = of1Var;
-                this.c = new z68(of1Var.b);
+                pf1 pf1Var = new pf1(16, new byte[16]);
+                this.b = pf1Var;
+                this.c = new r88(pf1Var.b);
                 this.i = (byte) 0;
                 this.j = 0;
                 this.k = false;
@@ -32,9 +32,9 @@ public final class g4 implements yy3 {
                 this.f = str2;
                 return;
             default:
-                of1 of1Var2 = new of1(128, new byte[128]);
-                this.b = of1Var2;
-                this.c = new z68(of1Var2.b);
+                pf1 pf1Var2 = new pf1(128, new byte[128]);
+                this.b = pf1Var2;
+                this.c = new r88(pf1Var2.b);
                 this.i = (byte) 0;
                 this.o = -9223372036854775807L;
                 this.d = str;
@@ -45,8 +45,8 @@ public final class g4 implements yy3 {
     }
 
     @Override
-    public final void e(defpackage.z68 r34) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.g4.e(z68):void");
+    public final void e(defpackage.r88 r34) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.g4.e(r88):void");
     }
 
     @Override
@@ -90,21 +90,21 @@ public final class g4 implements yy3 {
     }
 
     @Override
-    public final void k(yb4 yb4Var, o1f o1fVar) {
+    public final void k(zb4 zb4Var, g5f g5fVar) {
         switch (this.a) {
             case 0:
-                o1fVar.a();
-                o1fVar.b();
-                this.g = o1fVar.e;
-                o1fVar.b();
-                this.h = yb4Var.X0(o1fVar.d, 1);
+                g5fVar.a();
+                g5fVar.b();
+                this.g = g5fVar.e;
+                g5fVar.b();
+                this.h = zb4Var.Z0(g5fVar.d, 1);
                 return;
             default:
-                o1fVar.a();
-                o1fVar.b();
-                this.g = o1fVar.e;
-                o1fVar.b();
-                this.h = yb4Var.X0(o1fVar.d, 1);
+                g5fVar.a();
+                g5fVar.b();
+                this.g = g5fVar.e;
+                g5fVar.b();
+                this.h = zb4Var.Z0(g5fVar.d, 1);
                 return;
         }
     }

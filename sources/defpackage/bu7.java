@@ -1,64 +1,33 @@
 package defpackage;
 
-import android.app.Activity;
-import android.net.Uri;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import org.telegram.ui.l;
-public final class bu7 implements Runnable {
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class bu7 implements RequestDelegate {
     public final byte a;
-    public final gu7 b;
-    public final String c;
+    public final xu7 b;
 
-    public bu7(gu7 gu7Var, String str, byte b) {
+    public bu7(xu7 xu7Var, byte b) {
         this.a = b;
-        this.b = gu7Var;
-        this.c = str;
+        this.b = xu7Var;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        xu7 xu7Var = this.b;
+        switch (b) {
             case 0:
-                this.b.a.presentFragment(new nrf(this.c));
-                return;
-            case 1:
-                gu7 gu7Var = this.b;
-                String str = this.c;
-                st7 st7Var = gu7Var.a;
-                l.c(str, st7Var.getCurrentAccount(), (FrameLayout) st7Var.getFragmentView(), null, gu7Var.b);
-                return;
-            case 2:
-                e21.u(this.b.a.getParentActivity(), "tel:".concat(this.c));
-                return;
-            case 3:
-                gu7 gu7Var2 = this.b;
-                nm.g(this.c);
-                u41.b0(gu7Var2.a).i(ki6.M0(2131746860, null)).j();
-                return;
-            case 4:
-                e21.u(this.b.a.getParentActivity(), "tel:".concat(this.c));
-                return;
-            case 5:
-                gu7 gu7Var3 = this.b;
-                nm.g(this.c);
-                u41.b0(gu7Var3.a).i(ki6.M0(2131746860, null)).j();
-                return;
-            case 6:
-                gu7 gu7Var4 = this.b;
-                String str2 = this.c;
-                String str3 = (String) gu7Var4.a().r4.W1.g;
-                if (TextUtils.isEmpty(str3)) {
-                    str3 = "https://tonviewer.com/";
-                } else if (!str3.endsWith("/")) {
-                    str3 = str3.concat("/");
-                }
-                Activity parentActivity = gu7Var4.a.getParentActivity();
-                e21.w(parentActivity, str3 + Uri.encode(str2), false);
+                nm.h3(new fk7(xu7Var, tLObject, (byte) 24));
                 return;
             default:
-                e21.u(this.b.a.getParentActivity(), "https://fragment.com/username/".concat(this.c));
-                return;
+                if (tLObject instanceof y1d) {
+                    xu7Var.getMessagesController().d4((y1d) tLObject, false);
+                    return;
+                } else {
+                    xu7Var.getClass();
+                    return;
+                }
         }
     }
 }

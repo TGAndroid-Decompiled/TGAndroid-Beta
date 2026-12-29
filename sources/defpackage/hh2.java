@@ -2,18 +2,18 @@ package defpackage;
 
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class hh2 implements if2 {
+public final class hh2 implements jf2 {
     public final TLObject a;
-    public final uh2 b;
+    public final vh2 b;
 
-    public hh2(uh2 uh2Var, TLObject tLObject) {
-        this.b = uh2Var;
+    public hh2(vh2 vh2Var, TLObject tLObject) {
+        this.b = vh2Var;
         this.a = tLObject;
     }
 
     @Override
-    public final void a(qzc qzcVar) {
-        this.b.E0(qzcVar);
+    public final void a(k2d k2dVar) {
+        this.b.E0(k2dVar);
     }
 
     @Override

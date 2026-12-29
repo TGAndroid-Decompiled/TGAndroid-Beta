@@ -1,15 +1,24 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.ui.Components.Premium.LimitPreviewView;
-public final class a3b extends fz0 {
-    public ArrayList U1;
-    public LimitPreviewView V1;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+public final class a3b extends ClickableSpan {
+    public final long a;
+    public final v4b b;
 
-    public final void U0(long j) {
-        ArrayList arrayList = this.U1;
-        if (arrayList != null && !arrayList.isEmpty()) {
-            this.V1.k((jqc) arrayList.get(0), j, (jqc) h50.g(1, arrayList));
-        }
+    public a3b(v4b v4bVar, long j) {
+        this.b = v4bVar;
+        this.a = j;
+    }
+
+    @Override
+    public final void onClick(View view) {
+        this.b.Y1(this.a);
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setColor(textPaint.linkColor);
     }
 }

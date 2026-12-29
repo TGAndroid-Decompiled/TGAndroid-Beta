@@ -1,4 +1,8 @@
 package defpackage;
+
+import android.os.Bundle;
 public interface x75 {
-    void onConnectionFailed(vu2 vu2Var);
+    void onConnected(Bundle bundle);
+
+    void onConnectionSuspended(int i);
 }

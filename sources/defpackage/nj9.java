@@ -1,42 +1,94 @@
 package defpackage;
+public final class nj9 extends rv5 {
+    public static final Object[] r;
+    public static final nj9 s;
+    public final transient Object[] d;
+    public final transient int e;
+    public final transient Object[] f;
+    public final transient int h;
+    public final transient int n;
 
-import android.content.Context;
-import org.telegram.ui.ActionBar.e;
-public final class nj9 implements Runnable {
-    public final byte a;
-    public final e b;
-    public final Context c;
-    public final wie d;
-    public final or9 e;
+    static {
+        Object[] objArr = new Object[0];
+        r = objArr;
+        s = new nj9(0, 0, 0, objArr, objArr);
+    }
 
-    public nj9(e eVar, Context context, wie wieVar, or9 or9Var, byte b) {
-        this.a = b;
-        this.b = eVar;
-        this.c = context;
-        this.d = wieVar;
-        this.e = or9Var;
+    public nj9(int i, int i2, int i3, Object[] objArr, Object[] objArr2) {
+        this.d = objArr;
+        this.e = i;
+        this.f = objArr2;
+        this.h = i2;
+        this.n = i3;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        or9 or9Var = this.e;
-        wie wieVar = this.d;
-        Context context = this.c;
-        e eVar = this.b;
-        switch (b) {
-            case 0:
-                u41.b0(eVar).c(nm.S2(ki6.M0(2131754480, null), -1, 2, new qh1(context, (byte) 11), wieVar)).j();
-                nm.h3(or9Var);
-                return;
-            case 1:
-                u41.b0(eVar).c(nm.S2(ki6.M0(2131754480, null), -1, 2, new qh1(context, (byte) 9), wieVar)).j();
-                nm.h3(or9Var);
-                return;
-            default:
-                u41.b0(eVar).c(nm.S2(ki6.M0(2131754480, null), -1, 2, new qh1(context, (byte) 14), wieVar)).j();
-                nm.h3(or9Var);
-                return;
+    public final boolean contains(Object obj) {
+        if (obj != null) {
+            Object[] objArr = this.f;
+            if (objArr.length != 0) {
+                int b = tqh.b(obj);
+                while (true) {
+                    int i = b & this.h;
+                    Object obj2 = objArr[i];
+                    if (obj2 == null) {
+                        return false;
+                    }
+                    if (obj2.equals(obj)) {
+                        return true;
+                    }
+                    b = i + 1;
+                }
+            }
         }
+        return false;
+    }
+
+    @Override
+    public final int g(int i, Object[] objArr) {
+        Object[] objArr2 = this.d;
+        int i2 = this.n;
+        System.arraycopy(objArr2, 0, objArr, i, i2);
+        return i + i2;
+    }
+
+    @Override
+    public final Object[] h() {
+        return this.d;
+    }
+
+    @Override
+    public final int hashCode() {
+        return this.e;
+    }
+
+    @Override
+    public final int k() {
+        return this.n;
+    }
+
+    @Override
+    public final int l() {
+        return 0;
+    }
+
+    @Override
+    public final boolean m() {
+        return false;
+    }
+
+    @Override
+    public final s8f iterator() {
+        return c().listIterator(0);
+    }
+
+    @Override
+    public final fv5 r() {
+        return fv5.o(this.n, this.d);
+    }
+
+    @Override
+    public final int size() {
+        return this.n;
     }
 }

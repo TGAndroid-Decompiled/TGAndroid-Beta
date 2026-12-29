@@ -1,17 +1,12 @@
 package defpackage;
-public final class ryg implements mz7 {
-    public static final ryg a = new Object();
+public final class ryg {
+    public final hyg a;
+    public final Integer b;
+    public final y8i c;
 
-    static {
-        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)), 3)), 4)), 5)), 6)), 7)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public ryg(sbg sbgVar) {
+        this.a = (hyg) sbgVar.b;
+        this.b = (Integer) sbgVar.c;
+        this.c = (y8i) sbgVar.d;
     }
 }

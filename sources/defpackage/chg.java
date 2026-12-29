@@ -1,76 +1,54 @@
 package defpackage;
-
-import java.util.List;
-import java.util.Map;
 public abstract class chg {
-    public static final void a(StringBuilder sb, int i, String str, Object obj) {
-        if (obj instanceof List) {
-            for (Object obj2 : (List) obj) {
-                a(sb, i, str, obj2);
+    public static final String[] a = {"audio/mpeg-L1", "audio/mpeg-L2", "audio/mpeg"};
+    public static final int[] b = {44100, 48000, 32000};
+    public static final int[] c = {32000, 64000, 96000, 128000, 160000, 192000, 224000, 256000, 288000, 320000, 352000, 384000, 416000, 448000};
+    public static final int[] d = {32000, 48000, 56000, 64000, 80000, 96000, 112000, 128000, 144000, 160000, 176000, 192000, 224000, 256000};
+    public static final int[] e = {32000, 48000, 56000, 64000, 80000, 96000, 112000, 128000, 160000, 192000, 224000, 256000, 320000, 384000};
+    public static final int[] f = {32000, 40000, 48000, 56000, 64000, 80000, 96000, 112000, 128000, 160000, 192000, 224000, 256000, 320000};
+    public static final int[] g = {8000, 16000, 24000, 32000, 40000, 48000, 56000, 64000, 80000, 96000, 112000, 128000, 144000, 160000};
+
+    public static int a(int i) {
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        if ((i & (-2097152)) != -2097152 || (i2 = (i >>> 19) & 3) == 1 || (i3 = (i >>> 17) & 3) == 0 || (i4 = (i >>> 12) & 15) == 0 || i4 == 15 || (i5 = (i >>> 10) & 3) == 3) {
+            return -1;
+        }
+        int i8 = b[i5];
+        if (i2 == 2) {
+            i8 /= 2;
+        } else if (i2 == 0) {
+            i8 /= 4;
+        }
+        int i9 = (i >>> 9) & 1;
+        if (i3 == 3) {
+            if (i2 == 3) {
+                i7 = c[i4 - 1];
+            } else {
+                i7 = d[i4 - 1];
             }
-        } else if (obj instanceof Map) {
-            for (Map.Entry entry : ((Map) obj).entrySet()) {
-                a(sb, i, str, entry);
+            return y69.g(i7, 12, i8, i9) << 2;
+        }
+        if (i2 == 3) {
+            if (i3 == 2) {
+                i6 = e[i4 - 1];
+            } else {
+                i6 = f[i4 - 1];
             }
         } else {
-            sb.append('\n');
-            int i2 = 0;
-            for (int i3 = 0; i3 < i; i3++) {
-                sb.append(' ');
-            }
-            sb.append(str);
-            if (obj instanceof String) {
-                sb.append(": \"");
-                ifg ifgVar = ifg.c;
-                sb.append(m5i.a(new ifg(((String) obj).getBytes(klg.a))));
-                sb.append('\"');
-            } else if (obj instanceof ifg) {
-                sb.append(": \"");
-                sb.append(m5i.a((ifg) obj));
-                sb.append('\"');
-            } else {
-                if (obj instanceof blg) {
-                    sb.append(" {");
-                    b((blg) obj, sb, i + 2);
-                    sb.append("\n");
-                    while (i2 < i) {
-                        sb.append(' ');
-                        i2++;
-                    }
-                } else if (obj instanceof Map.Entry) {
-                    sb.append(" {");
-                    Map.Entry entry2 = (Map.Entry) obj;
-                    int i4 = i + 2;
-                    a(sb, i4, "key", entry2.getKey());
-                    a(sb, i4, "value", entry2.getValue());
-                    sb.append("\n");
-                    while (i2 < i) {
-                        sb.append(' ');
-                        i2++;
-                    }
-                } else {
-                    sb.append(": ");
-                    sb.append(obj.toString());
-                    return;
-                }
-                sb.append("}");
-            }
+            i6 = g[i4 - 1];
         }
-    }
-
-    public static void b(defpackage.blg r17, java.lang.StringBuilder r18, int r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.chg.b(blg, java.lang.StringBuilder, int):void");
-    }
-
-    public static final String c(String str) {
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < str.length(); i++) {
-            char charAt = str.charAt(i);
-            if (Character.isUpperCase(charAt)) {
-                sb.append("_");
-            }
-            sb.append(Character.toLowerCase(charAt));
+        int i10 = 144;
+        if (i2 == 3) {
+            return y69.g(i6, 144, i8, i9);
         }
-        return sb.toString();
+        if (i3 == 1) {
+            i10 = 72;
+        }
+        return y69.g(i10, i6, i8, i9);
     }
 }

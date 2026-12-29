@@ -1,67 +1,31 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
-public final class jrf extends ReplacementSpan {
-    public final String a;
-    public final String b;
-    public final boolean c;
-    public float d;
-    public int e;
-    public int f;
-    public lrf h;
-    public lrf n;
-    public final mrf r;
+import android.content.Context;
+import android.view.View;
+public final class jrf extends isf {
+    public final wrf q0;
 
-    public jrf(mrf mrfVar, String str, boolean z, boolean z2) {
-        String str2;
-        this.r = mrfVar;
-        this.a = str;
-        if (z) {
-            str2 = mrfVar.T;
-        } else {
-            str2 = "";
-        }
-        this.b = str2;
-        this.c = z2;
-    }
-
-    public final int a() {
-        int i = this.e;
-        return Math.round((mrf.W.getInterpolation(this.r.M) * (this.f - i)) + i);
+    public jrf(wrf wrfVar, Context context) {
+        super(context);
+        this.q0 = wrfVar;
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        Canvas canvas2;
-        Paint paint2;
-        int i6;
-        float textSize = paint.getTextSize();
-        if (this.c) {
-            paint.setTextSize((28.0f * textSize) / 44.0f);
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, 0);
+        wrf wrfVar = this.q0;
+        if (wrfVar.r > 0 && getMeasuredHeight() > wrfVar.r) {
+            int paddingRight = getPaddingRight() + getPaddingLeft();
+            int paddingBottom = getPaddingBottom() + getPaddingTop();
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(paddingRight + ((int) ((getMeasuredWidth() - paddingRight) * (Math.max(0, wrfVar.r - paddingBottom) / Math.max(1, getMeasuredHeight() - paddingBottom)))), 1073741824), 0);
         }
-        float f2 = f - this.d;
-        lrf lrfVar = this.n;
-        if (lrfVar != null) {
-            paint2 = paint;
-            i6 = i4;
-            canvas2 = canvas;
-            lrfVar.b(canvas2, paint2, this.b, f2, i6);
-        } else {
-            canvas2 = canvas;
-            paint2 = paint;
-            i6 = i4;
-        }
-        this.h.b(canvas2, paint2, this.a, f2, i6);
-        paint2.setTextSize(textSize);
     }
 
     @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        if (fontMetricsInt != null) {
-            paint.getFontMetricsInt(fontMetricsInt);
-        }
-        return a();
+    public final void setStickerStyle(float[] fArr) {
+        super.setStickerStyle(fArr);
+        wrf wrfVar = this.q0;
+        wrfVar.n1(wrfVar.I0);
+        wrfVar.o1(fArr);
     }
 }

@@ -1,262 +1,161 @@
 package defpackage;
-
-import java.util.Collections;
-public final class vk5 implements yy3 {
-    public final w7a a;
-    public String b;
-    public axe c;
-    public uk5 d;
-    public boolean e;
-    public long l;
-    public final boolean[] f = new boolean[3];
-    public final uq7 g = new uq7(32);
-    public final uq7 h = new uq7(33);
-    public final uq7 i = new uq7(34);
-    public final uq7 j = new uq7(39);
-    public final uq7 k = new uq7(40);
+public final class vk5 implements zy3 {
+    public final r9a a;
+    public final boolean b;
+    public final boolean c;
+    public long g;
+    public String i;
+    public e0f j;
+    public uk5 k;
+    public boolean l;
+    public boolean n;
+    public final boolean[] h = new boolean[3];
+    public final zr7 d = new zr7(7);
+    public final zr7 e = new zr7(8);
+    public final zr7 f = new zr7(6);
     public long m = -9223372036854775807L;
-    public final z68 n = new z68();
+    public final r88 o = new r88();
 
-    public vk5(w7a w7aVar) {
-        this.a = w7aVar;
+    public vk5(r9a r9aVar, boolean z, boolean z2) {
+        this.a = r9aVar;
+        this.b = z;
+        this.c = z2;
     }
 
-    public final void a(int i, int i2, long j, long j2) {
-        sz4 sz4Var = this.a.d;
-        uk5 uk5Var = this.d;
-        boolean z = this.e;
-        boolean z2 = false;
-        if (uk5Var.j && uk5Var.g) {
-            uk5Var.m = uk5Var.c;
-            uk5Var.j = false;
-        } else if (uk5Var.h || uk5Var.g) {
-            if (z && uk5Var.i) {
-                uk5Var.a(i + ((int) (j - uk5Var.b)));
-            }
-            uk5Var.k = uk5Var.b;
-            uk5Var.l = uk5Var.e;
-            uk5Var.m = uk5Var.c;
-            uk5Var.i = true;
-        }
-        if (!this.e) {
-            uq7 uq7Var = this.g;
-            uq7Var.b(i2);
-            uq7 uq7Var2 = this.h;
-            uq7Var2.b(i2);
-            uq7 uq7Var3 = this.i;
-            uq7Var3.b(i2);
-            if (uq7Var.c && uq7Var2.c && uq7Var3.c) {
-                String str = this.b;
-                int i3 = uq7Var.e;
-                byte[] bArr = new byte[uq7Var2.e + i3 + uq7Var3.e];
-                System.arraycopy(uq7Var.d, 0, bArr, 0, i3);
-                System.arraycopy(uq7Var2.d, 0, bArr, uq7Var.e, uq7Var2.e);
-                System.arraycopy(uq7Var3.d, 0, bArr, uq7Var.e + uq7Var2.e, uq7Var3.e);
-                String str2 = null;
-                zq7 i4 = aeg.i(uq7Var2.d, 3, uq7Var2.e, null);
-                wq7 wq7Var = i4.b;
-                if (wq7Var != null) {
-                    str2 = lm2.a(wq7Var.a, wq7Var.c, wq7Var.d, wq7Var.f, wq7Var.b, wq7Var.e);
-                }
-                ct4 ct4Var = new ct4();
-                ct4Var.a = str;
-                ct4Var.r = sm7.n("video/mp2t");
-                ct4Var.s = sm7.n("video/hevc");
-                ct4Var.k = str2;
-                ct4Var.z = i4.f;
-                ct4Var.A = i4.g;
-                ct4Var.C = i4.h;
-                ct4Var.D = i4.i;
-                ct4Var.K = new wn2(i4.l, i4.m, i4.n, null, i4.d + 8, i4.e + 8);
-                ct4Var.H = i4.j;
-                ct4Var.u = i4.k;
-                ct4Var.L = i4.a + 1;
-                ct4Var.v = Collections.singletonList(bArr);
-                dt4 dt4Var = new dt4(ct4Var);
-                this.c.g(dt4Var);
-                int i5 = dt4Var.v;
-                if (i5 != -1) {
-                    z2 = true;
-                }
-                evh.q(z2);
-                sz4Var.o(i5);
-                this.e = true;
-            }
-        }
-        uq7 uq7Var4 = this.j;
-        boolean b = uq7Var4.b(i2);
-        z68 z68Var = this.n;
-        if (b) {
-            z68Var.L(aeg.m(uq7Var4.e, uq7Var4.d), uq7Var4.d);
-            z68Var.O(5);
-            sz4Var.a(j2, z68Var);
-        }
-        uq7 uq7Var5 = this.k;
-        if (uq7Var5.b(i2)) {
-            z68Var.L(aeg.m(uq7Var5.e, uq7Var5.d), uq7Var5.d);
-            z68Var.O(5);
-            sz4Var.a(j2, z68Var);
-        }
+    public final void a(int r26, int r27, long r28, long r30) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vk5.a(int, int, long, long):void");
     }
 
-    public final void b(int i, int i2, byte[] bArr) {
-        boolean z;
-        uk5 uk5Var = this.d;
-        if (uk5Var.f) {
-            int i3 = uk5Var.d;
-            int i4 = (i + 2) - i3;
-            if (i4 < i2) {
-                if ((bArr[i4] & 128) != 0) {
-                    z = true;
-                } else {
-                    z = false;
+    public final void b(int r17, int r18, byte[] r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vk5.b(int, int, byte[]):void");
+    }
+
+    public final void c(long j, int i, long j2) {
+        if (!this.l || this.k.c) {
+            this.d.d(i);
+            this.e.d(i);
+        }
+        this.f.d(i);
+        uk5 uk5Var = this.k;
+        boolean z = this.n;
+        uk5Var.i = i;
+        uk5Var.l = j2;
+        uk5Var.j = j;
+        uk5Var.s = z;
+        if (!uk5Var.b || i != 1) {
+            if (uk5Var.c) {
+                if (i != 5 && i != 1 && i != 2) {
+                    return;
                 }
-                uk5Var.g = z;
-                uk5Var.f = false;
             } else {
-                uk5Var.d = (i2 - i) + i3;
+                return;
             }
         }
-        if (!this.e) {
-            this.g.a(i, i2, bArr);
-            this.h.a(i, i2, bArr);
-            this.i.a(i, i2, bArr);
-        }
-        this.j.a(i, i2, bArr);
-        this.k.a(i, i2, bArr);
-    }
-
-    public final void c(int i, int i2, long j, long j2) {
-        boolean z;
-        uk5 uk5Var = this.d;
-        boolean z2 = this.e;
-        boolean z3 = false;
-        uk5Var.g = false;
-        uk5Var.h = false;
-        uk5Var.e = j2;
-        uk5Var.d = 0;
-        uk5Var.b = j;
-        if (i2 >= 32 && i2 != 40) {
-            if (uk5Var.i && !uk5Var.j) {
-                if (z2) {
-                    uk5Var.a(i);
-                }
-                uk5Var.i = false;
-            }
-            if ((32 <= i2 && i2 <= 35) || i2 == 39) {
-                uk5Var.h = !uk5Var.j;
-                uk5Var.j = true;
-            }
-        }
-        if (i2 >= 16 && i2 <= 21) {
-            z = true;
-        } else {
-            z = false;
-        }
-        uk5Var.c = z;
-        if (z || i2 <= 9) {
-            z3 = true;
-        }
-        uk5Var.f = z3;
-        if (!this.e) {
-            this.g.d(i2);
-            this.h.d(i2);
-            this.i.d(i2);
-        }
-        this.j.d(i2);
-        this.k.d(i2);
+        tk5 tk5Var = uk5Var.m;
+        uk5Var.m = uk5Var.n;
+        uk5Var.n = tk5Var;
+        tk5Var.b = false;
+        tk5Var.a = false;
+        uk5Var.h = 0;
+        uk5Var.k = true;
     }
 
     @Override
-    public final void e(z68 z68Var) {
+    public final void e(r88 r88Var) {
         int i;
         int i2;
-        this.c.getClass();
-        String str = t7f.a;
-        while (z68Var.a() > 0) {
-            int i3 = z68Var.b;
-            int i4 = z68Var.c;
-            byte[] bArr = z68Var.a;
-            this.l += z68Var.a();
-            this.c.e(z68Var.a(), z68Var);
-            while (i3 < i4) {
-                int b = aeg.b(bArr, i3, i4, this.f);
-                if (b == i4) {
-                    b(i3, i4, bArr);
-                    return;
-                }
-                int i5 = (bArr[b + 3] & 126) >> 1;
-                if (b > 0 && bArr[b - 1] == 0) {
-                    b--;
-                    i = 4;
-                } else {
-                    i = 3;
-                }
-                int i6 = b;
-                int i7 = i;
-                int i8 = i6 - i3;
-                if (i8 > 0) {
-                    b(i3, i6, bArr);
-                }
-                int i9 = i4 - i6;
-                long j = this.l - i9;
-                if (i8 < 0) {
-                    i2 = -i8;
-                } else {
-                    i2 = 0;
-                }
-                a(i9, i2, j, this.m);
-                c(i9, i5, j, this.m);
-                i3 = i6 + i7;
+        this.j.getClass();
+        String str = lbf.a;
+        int i3 = r88Var.b;
+        int i4 = r88Var.c;
+        byte[] bArr = r88Var.a;
+        this.g += r88Var.a();
+        this.j.e(r88Var.a(), r88Var);
+        while (true) {
+            int b = thg.b(bArr, i3, i4, this.h);
+            if (b == i4) {
+                b(i3, i4, bArr);
+                return;
             }
+            int i5 = bArr[b + 3] & 31;
+            if (b > 0 && bArr[b - 1] == 0) {
+                b--;
+                i = 4;
+            } else {
+                i = 3;
+            }
+            int i6 = b;
+            int i7 = i;
+            int i8 = i6 - i3;
+            if (i8 > 0) {
+                b(i3, i6, bArr);
+            }
+            int i9 = i4 - i6;
+            long j = this.g - i9;
+            if (i8 < 0) {
+                i2 = -i8;
+            } else {
+                i2 = 0;
+            }
+            a(i9, i2, j, this.m);
+            c(j, i5, this.m);
+            i3 = i6 + i7;
         }
     }
 
     @Override
     public final void g() {
-        this.l = 0L;
+        this.g = 0L;
+        this.n = false;
         this.m = -9223372036854775807L;
-        aeg.a(this.f);
-        this.g.c();
-        this.h.c();
-        this.i.c();
-        this.j.c();
-        this.k.c();
+        thg.a(this.h);
+        this.d.c();
+        this.e.c();
+        this.f.c();
         this.a.d.d(0);
-        uk5 uk5Var = this.d;
+        uk5 uk5Var = this.k;
         if (uk5Var != null) {
-            uk5Var.f = false;
-            uk5Var.g = false;
-            uk5Var.h = false;
-            uk5Var.i = false;
-            uk5Var.j = false;
+            uk5Var.k = false;
+            uk5Var.o = false;
+            tk5 tk5Var = uk5Var.n;
+            tk5Var.b = false;
+            tk5Var.a = false;
         }
     }
 
     @Override
     public final void i() {
-        this.c.getClass();
-        String str = t7f.a;
+        this.j.getClass();
+        String str = lbf.a;
         this.a.d.d(0);
-        a(0, 0, this.l, this.m);
-        c(0, 48, this.l, this.m);
+        a(0, 0, this.g, this.m);
+        c(this.g, 9, this.m);
+        a(0, 0, this.g, this.m);
     }
 
     @Override
     public final void j(int i, long j) {
+        boolean z;
         this.m = j;
+        boolean z2 = this.n;
+        if ((i & 2) != 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.n = z2 | z;
     }
 
     @Override
-    public final void k(yb4 yb4Var, o1f o1fVar) {
-        o1fVar.a();
-        o1fVar.b();
-        this.b = o1fVar.e;
-        o1fVar.b();
-        axe X0 = yb4Var.X0(o1fVar.d, 2);
-        this.c = X0;
-        this.d = new uk5(X0);
-        this.a.b(yb4Var, o1fVar);
+    public final void k(zb4 zb4Var, g5f g5fVar) {
+        g5fVar.a();
+        g5fVar.b();
+        this.i = g5fVar.e;
+        g5fVar.b();
+        e0f Z0 = zb4Var.Z0(g5fVar.d, 2);
+        this.j = Z0;
+        this.k = new uk5(Z0, this.b, this.c);
+        this.a.b(zb4Var, g5fVar);
     }
 
     @Override

@@ -1,20 +1,43 @@
 package defpackage;
 
-import android.content.Context;
+import android.animation.ValueAnimator;
 import android.graphics.RectF;
+import android.view.View;
 import org.telegram.ui.ProfileActivity;
-public final class kz8 extends mta {
-    public final ProfileActivity T0;
+public final class kz8 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final ProfileActivity b;
 
-    public kz8(ProfileActivity profileActivity, Context context, wie wieVar) {
-        super(context, wieVar);
-        this.T0 = profileActivity;
+    public kz8(ProfileActivity profileActivity, byte b) {
+        this.a = b;
+        this.b = profileActivity;
     }
 
     @Override
-    public final void G(int i, float f, float f2, lc4 lc4Var) {
-        super.G(i, f, f2, lc4Var);
-        RectF rectF = ProfileActivity.o7;
-        this.T0.p4();
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        ProfileActivity profileActivity = this.b;
+        switch (b) {
+            case 0:
+                RectF rectF = ProfileActivity.o7;
+                profileActivity.L3(valueAnimator.getAnimatedFraction());
+                return;
+            case 1:
+                RectF rectF2 = ProfileActivity.o7;
+                View view = profileActivity.fragmentView;
+                if (view != null) {
+                    view.invalidate();
+                }
+                profileActivity.F4(true);
+                return;
+            case 2:
+                RectF rectF3 = ProfileActivity.o7;
+                profileActivity.F4(true);
+                return;
+            default:
+                RectF rectF4 = ProfileActivity.o7;
+                profileActivity.B0.setAlpha((int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * 255.0f));
+                return;
+        }
     }
 }

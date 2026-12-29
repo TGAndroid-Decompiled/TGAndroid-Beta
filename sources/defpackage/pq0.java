@@ -1,5 +1,5 @@
 package defpackage;
 public final class pq0 {
-    public qzc a;
+    public k2d a;
     public boolean b;
 }

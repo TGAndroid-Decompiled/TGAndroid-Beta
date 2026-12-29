@@ -1,51 +1,136 @@
 package defpackage;
 
-import java.nio.charset.StandardCharsets;
-import java.util.regex.Pattern;
-public abstract class mxf {
-    public static final Pattern a = Pattern.compile("^NOTE([ \t].*)?$");
+import android.graphics.Bitmap;
+import org.telegram.messenger.Utilities;
+public final class mxf {
+    public String a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public int f;
+    public q4d g;
+    public float h;
+    public final boolean i;
+    public final boolean j;
+    public m4d k;
+    public Bitmap l;
 
-    public static boolean a(z68 z68Var) {
-        String n = z68Var.n(StandardCharsets.UTF_8);
-        if (n != null && n.startsWith("WEBVTT")) {
-            return true;
+    public mxf(String str, int i, int i2, int i3, int i4, int i5, float f, boolean z) {
+        int i6;
+        int i7;
+        this.a = str;
+        this.b = i | (-16777216);
+        if (i2 == 0) {
+            i6 = 0;
+        } else {
+            i6 = i2 | (-16777216);
         }
-        return false;
+        this.c = i6;
+        if (i3 == 0) {
+            i7 = 0;
+        } else {
+            i7 = i3 | (-16777216);
+        }
+        this.d = i7;
+        this.e = i4 != 0 ? i4 | (-16777216) : 0;
+        this.f = i6 == 0 ? 45 : i5;
+        this.h = f;
+        this.i = z;
     }
 
-    public static float b(String str) {
-        if (str.endsWith("%")) {
-            return Float.parseFloat(str.substring(0, str.length() - 1)) / 100.0f;
+    public final String a() {
+        StringBuilder sb = new StringBuilder();
+        sb.append(String.valueOf(this.b));
+        sb.append(this.c);
+        sb.append(this.d);
+        sb.append(this.e);
+        sb.append(this.f);
+        sb.append(this.h);
+        String str = this.a;
+        if (str == null) {
+            str = "";
         }
-        throw new NumberFormatException("Percentages must end with %");
+        sb.append(str);
+        return Utilities.a(sb.toString());
     }
 
-    public static long c(String str) {
-        String str2 = t7f.a;
-        String[] split = str.split("\\.", 2);
-        long j = 0;
-        for (String str3 : split[0].split(":", -1)) {
-            j = (j * 60) + Long.parseLong(str3);
+    public final String b() {
+        String str;
+        String str2;
+        String str3 = null;
+        int i = this.c;
+        if (i != 0) {
+            str = String.format("%02x%02x%02x", Integer.valueOf(((byte) (i >> 16)) & 255), Integer.valueOf(((byte) (i >> 8)) & 255), Byte.valueOf((byte) (i & 255))).toLowerCase();
+        } else {
+            str = null;
         }
-        long j2 = j * 1000;
-        if (split.length == 2) {
-            String trim = split[1].trim();
-            if (trim.length() == 3) {
-                j2 += Long.parseLong(trim);
+        int i2 = this.b;
+        String lowerCase = String.format("%02x%02x%02x", Integer.valueOf(((byte) (i2 >> 16)) & 255), Integer.valueOf(((byte) (i2 >> 8)) & 255), Byte.valueOf((byte) (i2 & 255))).toLowerCase();
+        int i3 = this.d;
+        if (i3 != 0) {
+            str2 = String.format("%02x%02x%02x", Integer.valueOf(((byte) (i3 >> 16)) & 255), Integer.valueOf(((byte) (i3 >> 8)) & 255), Byte.valueOf((byte) (i3 & 255))).toLowerCase();
+        } else {
+            str2 = null;
+        }
+        int i4 = this.e;
+        if (i4 != 0) {
+            str3 = String.format("%02x%02x%02x", Integer.valueOf(((byte) (i4 >> 16)) & 255), Integer.valueOf(((byte) (i4 >> 8)) & 255), Byte.valueOf((byte) (i4 & 255))).toLowerCase();
+        }
+        if (str != null) {
+            if (str2 != null) {
+                if (str3 != null) {
+                    StringBuilder sb = new StringBuilder();
+                    sb.append(lowerCase);
+                    sb.append("~");
+                    sb.append(str);
+                    sb.append("~");
+                    sb.append(str2);
+                    lowerCase = h50.k(sb, "~", str3);
+                } else {
+                    lowerCase = lowerCase + "~" + str + "~" + str2;
+                }
             } else {
-                ji6.l("Expected 3 decimal places, got: ".concat(trim));
-                return 0L;
+                String r = sh4.r(lowerCase, "-", str);
+                if (this.g != null) {
+                    StringBuilder l = h50.l(r, "&rotation=");
+                    l.append(nm.u1(this.f, true));
+                    lowerCase = l.toString();
+                } else {
+                    StringBuilder l2 = h50.l(r, "?rotation=");
+                    l2.append(nm.u1(this.f, true));
+                    lowerCase = l2.toString();
+                }
             }
         }
-        return j2 * 1000;
+        q4d q4dVar = this.g;
+        int i5 = t9f.w0;
+        if (q4dVar != null) {
+            String str4 = "https://" + mk7.w1(i5).S2 + "/bg/" + this.g.slug + "?intensity=" + ((int) (this.h * 100.0f)) + "&bg_color=" + lowerCase;
+            if (this.i) {
+                return str4.concat("&mode=motion");
+            }
+            return str4;
+        }
+        return zt6.q(mk7.w1(i5).S2, "/bg/", lowerCase, new StringBuilder("https://"));
     }
 
-    public static void d(z68 z68Var) {
-        int i = z68Var.b;
-        if (a(z68Var)) {
-            return;
-        }
-        z68Var.N(i);
-        throw c78.a("Expected WEBVTT. Got " + z68Var.n(StandardCharsets.UTF_8), null);
+    public mxf(int i, int i2, int i3, int i4, String str) {
+        this.a = str;
+        this.b = i | (-16777216);
+        this.c = i2 == 0 ? 0 : i2 | (-16777216);
+        this.d = i3 == 0 ? 0 : i3 | (-16777216);
+        this.e = i4 != 0 ? i4 | (-16777216) : 0;
+        this.h = 1.0f;
+        this.j = true;
+    }
+
+    public mxf(int i, int i2, int i3, String str) {
+        this.a = str;
+        this.b = i | (-16777216);
+        int i4 = i2 == 0 ? 0 : i2 | (-16777216);
+        this.c = i4;
+        this.f = i4 == 0 ? 0 : i3;
+        this.h = 1.0f;
     }
 }

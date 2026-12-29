@@ -1,114 +1,50 @@
 package defpackage;
 
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.BaseAdapter;
-import androidx.appcompat.view.menu.ListMenuItemView;
-import java.util.ArrayList;
-public final class g87 extends BaseAdapter {
-    public final j87 a;
-    public int b = -1;
-    public boolean c;
-    public final boolean d;
-    public final LayoutInflater e;
-    public final int f;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.e;
+public final class g87 extends q87 {
+    public final byte E = 0;
+    public final Object F;
 
-    public g87(j87 j87Var, LayoutInflater layoutInflater, boolean z, int i) {
-        this.d = z;
-        this.e = layoutInflater;
-        this.a = j87Var;
-        this.f = i;
-        a();
+    public g87(hw0 hw0Var, hw0 hw0Var2, FrameLayout frameLayout, long j) {
+        super(hw0Var2, frameLayout, j, true);
+        this.F = hw0Var;
     }
 
-    public final void a() {
-        j87 j87Var = this.a;
-        n87 n87Var = j87Var.v;
-        if (n87Var != null) {
-            j87Var.i();
-            ArrayList arrayList = j87Var.j;
-            int size = arrayList.size();
-            for (int i = 0; i < size; i++) {
-                if (((n87) arrayList.get(i)) == n87Var) {
-                    this.b = i;
+    @Override
+    public final void f(String str, boolean z, boolean z2) {
+        byte b = this.E;
+        Object obj = this.F;
+        switch (b) {
+            case 0:
+                if (z2) {
+                    hw0.h0((hw0) obj).setSearchFieldText("");
+                    return;
+                } else {
+                    super.f(str, z, z2);
                     return;
                 }
-            }
+            default:
+                s02 s02Var = (s02) obj;
+                scb scbVar = s02Var.P1;
+                if (this.e.isEmpty()) {
+                    if (scbVar.getVisibility() != 4) {
+                        scbVar.setVisibility(4);
+                        return;
+                    }
+                    return;
+                } else if (z2) {
+                    s02Var.u1.O.setText("");
+                    return;
+                } else {
+                    super.f(str, z, z2);
+                    return;
+                }
         }
-        this.b = -1;
     }
 
-    @Override
-    public final n87 getItem(int i) {
-        ArrayList l;
-        boolean z = this.d;
-        j87 j87Var = this.a;
-        if (z) {
-            j87Var.i();
-            l = j87Var.j;
-        } else {
-            l = j87Var.l();
-        }
-        int i2 = this.b;
-        if (i2 >= 0 && i >= i2) {
-            i++;
-        }
-        return (n87) l.get(i);
-    }
-
-    @Override
-    public final int getCount() {
-        ArrayList l;
-        boolean z = this.d;
-        j87 j87Var = this.a;
-        if (z) {
-            j87Var.i();
-            l = j87Var.j;
-        } else {
-            l = j87Var.l();
-        }
-        if (this.b < 0) {
-            return l.size();
-        }
-        return l.size() - 1;
-    }
-
-    @Override
-    public final long getItemId(int i) {
-        return i;
-    }
-
-    @Override
-    public final View getView(int i, View view, ViewGroup viewGroup) {
-        int i2;
-        boolean z = false;
-        if (view == null) {
-            view = this.e.inflate(this.f, viewGroup, false);
-        }
-        int i3 = getItem(i).b;
-        int i4 = i - 1;
-        if (i4 >= 0) {
-            i2 = getItem(i4).b;
-        } else {
-            i2 = i3;
-        }
-        ListMenuItemView listMenuItemView = (ListMenuItemView) view;
-        if (this.a.m() && i3 != i2) {
-            z = true;
-        }
-        listMenuItemView.setGroupDividerEnabled(z);
-        f97 f97Var = (f97) view;
-        if (this.c) {
-            listMenuItemView.setForceShowIcon(true);
-        }
-        f97Var.a(getItem(i));
-        return view;
-    }
-
-    @Override
-    public final void notifyDataSetChanged() {
-        a();
-        super.notifyDataSetChanged();
+    public g87(s02 s02Var, e eVar, uy0 uy0Var, long j) {
+        super(eVar, uy0Var, j, false);
+        this.F = s02Var;
     }
 }

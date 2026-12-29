@@ -1,3 +1,3 @@
 package defpackage;
-public final class ogi {
+public abstract class ogi {
 }

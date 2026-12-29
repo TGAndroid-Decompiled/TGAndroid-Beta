@@ -1,39 +1,23 @@
 package defpackage;
-public final class zw9 implements Runnable {
+public final class zw9 {
     public final byte a;
-    public final ox9 b;
-    public final lx9 c;
+    public final v87 b;
 
-    public zw9(ox9 ox9Var, lx9 lx9Var, Exception exc) {
-        this.a = (byte) 2;
-        this.b = ox9Var;
-        this.c = lx9Var;
+    public zw9(v87 v87Var, byte b) {
+        this.a = b;
+        this.b = v87Var;
     }
 
-    @Override
-    public final void run() {
-        switch (this.a) {
+    public final void a(Exception exc) {
+        byte b = this.a;
+        v87 v87Var = this.b;
+        switch (b) {
             case 0:
-                this.b.e.c(this.c.a);
-                return;
-            case 1:
-                this.b.e.c(this.c.a);
+                ((iz9) v87Var.b).i.post(new yy9(v87Var, exc, (byte) 0));
                 return;
             default:
-                ox9 ox9Var = this.b;
-                lx9 lx9Var = this.c;
-                gfe gfeVar = ox9Var.e;
-                long j = lx9Var.a;
-                synchronized (gfeVar) {
-                    gfeVar.c(j);
-                }
+                ((iz9) v87Var.b).i.post(new yy9(v87Var, exc, (byte) 1));
                 return;
         }
-    }
-
-    public zw9(ox9 ox9Var, lx9 lx9Var, int i, byte b) {
-        this.a = b;
-        this.b = ox9Var;
-        this.c = lx9Var;
     }
 }

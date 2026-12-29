@@ -1,109 +1,120 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.a;
-public final class qp8 extends lp8 implements Drawable.Callback, kc4 {
-    public final String b;
-    public final Drawable d;
-    public final xj2 f;
-    public kp8 h;
-    public j2d n;
-    public final fo0 r;
-    public final fo0 s;
-    public final wq c = new wq((byte) 12, false);
-    public final Paint e = new Paint(1);
+import android.os.SystemClock;
+import java.util.List;
+public final class qp8 {
+    public static final h77 u = new h77(new Object());
+    public final dqe a;
+    public final h77 b;
+    public final long c;
+    public final long d;
+    public final int e;
+    public final o94 f;
+    public final boolean g;
+    public final b0f h;
+    public final fs6 i;
+    public final List j;
+    public final h77 k;
+    public final boolean l;
+    public final int m;
+    public final int n;
+    public final rp8 o;
+    public final boolean p;
+    public volatile long q;
+    public volatile long r;
+    public volatile long s;
+    public volatile long t;
 
-    public qp8(String str) {
-        xj2 xj2Var = new xj2(-1);
-        this.f = xj2Var;
-        h63 h63Var = h63.h;
-        this.r = new fo0(0, this, h63Var, 320L, false);
-        this.s = new fo0(0, this, h63Var, 320L, false);
-        this.b = str;
-        this.a.o0(nm.M(7.0f));
-        this.d = h50.e(a.b, 2131231758);
-        xj2Var.setCallback(this);
-        xj2Var.b(aje.v0(null, aje.i7, false));
-        xj2Var.a = nm.M(15.0f);
+    public qp8(dqe dqeVar, h77 h77Var, long j, long j2, int i, o94 o94Var, boolean z, b0f b0fVar, fs6 fs6Var, List list, h77 h77Var2, boolean z2, int i2, int i3, rp8 rp8Var, long j3, long j4, long j5, long j6, boolean z3) {
+        this.a = dqeVar;
+        this.b = h77Var;
+        this.c = j;
+        this.d = j2;
+        this.e = i;
+        this.f = o94Var;
+        this.g = z;
+        this.h = b0fVar;
+        this.i = fs6Var;
+        this.j = list;
+        this.k = h77Var2;
+        this.l = z2;
+        this.m = i2;
+        this.n = i3;
+        this.o = rp8Var;
+        this.q = j3;
+        this.r = j4;
+        this.s = j5;
+        this.t = j6;
+        this.p = z3;
     }
 
-    @Override
-    public final void G(int i, float f, float f2, lc4 lc4Var) {
-        kp8 kp8Var = this.h;
-        if (kp8Var != null) {
-            kp8Var.invalidate();
+    public static qp8 k(fs6 fs6Var) {
+        zpe zpeVar = dqe.a;
+        b0f b0fVar = b0f.d;
+        yr4 yr4Var = fv5.b;
+        gj9 gj9Var = gj9.e;
+        rp8 rp8Var = rp8.d;
+        h77 h77Var = u;
+        return new qp8(zpeVar, h77Var, -9223372036854775807L, 0L, 1, null, false, b0fVar, fs6Var, gj9Var, h77Var, false, 1, 0, rp8Var, 0L, 0L, 0L, 0L, false);
+    }
+
+    public final qp8 a() {
+        return new qp8(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.q, this.r, l(), SystemClock.elapsedRealtime(), this.p);
+    }
+
+    public final qp8 b(boolean z) {
+        return new qp8(this.a, this.b, this.c, this.d, this.e, this.f, z, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.q, this.r, this.s, this.t, this.p);
+    }
+
+    public final qp8 c(h77 h77Var) {
+        return new qp8(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, h77Var, this.l, this.m, this.n, this.o, this.q, this.r, this.s, this.t, this.p);
+    }
+
+    public final qp8 d(h77 h77Var, long j, long j2, long j3, long j4, b0f b0fVar, fs6 fs6Var, List list) {
+        return new qp8(this.a, h77Var, j2, j3, this.e, this.f, this.g, b0fVar, fs6Var, list, this.k, this.l, this.m, this.n, this.o, this.q, j4, j, SystemClock.elapsedRealtime(), this.p);
+    }
+
+    public final qp8 e(int i, int i2, boolean z) {
+        return new qp8(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, z, i, i2, this.o, this.q, this.r, this.s, this.t, this.p);
+    }
+
+    public final qp8 f(o94 o94Var) {
+        return new qp8(this.a, this.b, this.c, this.d, this.e, o94Var, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.q, this.r, this.s, this.t, this.p);
+    }
+
+    public final qp8 g(rp8 rp8Var) {
+        return new qp8(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, rp8Var, this.q, this.r, this.s, this.t, this.p);
+    }
+
+    public final qp8 h(int i) {
+        return new qp8(this.a, this.b, this.c, this.d, i, this.f, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.q, this.r, this.s, this.t, this.p);
+    }
+
+    public final qp8 i(boolean z) {
+        return new qp8(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.q, this.r, this.s, this.t, z);
+    }
+
+    public final qp8 j(dqe dqeVar) {
+        return new qp8(dqeVar, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.q, this.r, this.s, this.t, this.p);
+    }
+
+    public final long l() {
+        long j;
+        long j2;
+        if (!m()) {
+            return this.s;
         }
+        do {
+            j = this.t;
+            j2 = this.s;
+        } while (j != this.t);
+        return lbf.X(lbf.n0(j2) + (((float) (SystemClock.elapsedRealtime() - j)) * this.o.a));
     }
 
-    @Override
-    public final void a(View view) {
-        super.a(view);
-        this.h = (kp8) view;
-    }
-
-    @Override
-    public final void b() {
-        super.b();
-        this.h = null;
-    }
-
-    @Override
-    public final void c(Canvas canvas, int i, int i2) {
-        float f = i;
-        float f2 = i2;
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.g0(0.0f, 0.0f, f, f2);
-        imageReceiver.g(canvas);
-        xj2 xj2Var = this.f;
-        xj2Var.setBounds(0, 0, i, i2);
-        int v0 = aje.v0(null, aje.U6, false);
-        fo0 fo0Var = this.s;
-        int f3 = ro2.f(fo0Var.e, v0, 1073741824);
-        Paint paint = this.e;
-        paint.setColor(f3);
-        canvas.drawRoundRect(0.0f, 0.0f, f, f2, nm.M(7.0f), nm.M(7.0f), paint);
-        int f4 = ro2.f(fo0Var.e, aje.v0(null, aje.i7, false), -1);
-        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-        wq wqVar = this.c;
-        wqVar.getClass();
-        PorterDuffColorFilter porterDuffColorFilter = (PorterDuffColorFilter) wqVar.c;
-        if (porterDuffColorFilter == null || wqVar.b != f4 || ((PorterDuff.Mode) wqVar.d) != mode) {
-            porterDuffColorFilter = new PorterDuffColorFilter(f4, mode);
-            wqVar.c = porterDuffColorFilter;
-            wqVar.b = f4;
-            wqVar.d = mode;
+    public final boolean m() {
+        if (this.e == 3 && this.l && this.n == 0) {
+            return true;
         }
-        Drawable drawable = this.d;
-        drawable.setColorFilter(porterDuffColorFilter);
-        ru3.e(this.d, f / 2.0f, f2 / 2.0f, nm.M(24.0f), nm.M(24.0f), 17);
-        fo0 fo0Var2 = this.r;
-        ru3.b(canvas, drawable, 1.0f - fo0Var2.e);
-        ru3.b(canvas, xj2Var, fo0Var2.e);
-    }
-
-    @Override
-    public final void invalidateDrawable(Drawable drawable) {
-        kp8 kp8Var = this.h;
-        if (kp8Var != null) {
-            kp8Var.invalidate();
-        }
-    }
-
-    @Override
-    public final void a0(float f, int i) {
-    }
-
-    @Override
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-    }
-
-    @Override
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
+        return false;
     }
 }

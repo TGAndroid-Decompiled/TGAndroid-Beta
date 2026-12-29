@@ -1,59 +1,99 @@
 package defpackage;
-public final class gla extends ila {
-    public final byte f;
-    public final fla g;
-    public final jla h;
 
-    public gla(jla jlaVar, fla flaVar, byte b) {
-        this.f = b;
-        this.h = jlaVar;
-        this.g = flaVar;
+import java.util.AbstractSet;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Set;
+public abstract class gla extends AbstractSet {
+    public final byte a;
+
+    @Override
+    public final boolean add(Object obj) {
+        switch (this.a) {
+            case 1:
+                throw new UnsupportedOperationException();
+            default:
+                return super.add(obj);
+        }
     }
 
     @Override
-    public final void a() {
-        byte b = this.f;
-        jla jlaVar = this.h;
-        switch (b) {
-            case 0:
-                ala alaVar = jlaVar.h;
-                float f = alaVar.i;
-                float f2 = alaVar.j;
-                this.d = f;
-                this.e = f2;
-                return;
+    public final boolean addAll(Collection collection) {
+        switch (this.a) {
+            case 1:
+                throw new UnsupportedOperationException();
             default:
-                ala alaVar2 = jlaVar.h;
-                float f3 = alaVar2.d;
-                float f4 = alaVar2.e;
-                this.d = f3;
-                this.e = f4;
+                return super.addAll(collection);
+        }
+    }
+
+    @Override
+    public void clear() {
+        switch (this.a) {
+            case 1:
+                throw new UnsupportedOperationException();
+            default:
+                super.clear();
                 return;
         }
     }
 
     @Override
-    public final void b(float f, float f2) {
-        byte b = this.f;
-        fla flaVar = this.g;
-        jla jlaVar = this.h;
-        switch (b) {
-            case 0:
-                ala alaVar = jlaVar.h;
-                alaVar.i = f;
-                alaVar.j = f2;
-                this.d = f;
-                this.e = f2;
-                flaVar.a();
-                return;
+    public boolean remove(Object obj) {
+        switch (this.a) {
+            case 1:
+                throw new UnsupportedOperationException();
             default:
-                ala alaVar2 = jlaVar.h;
-                alaVar2.d = f;
-                alaVar2.e = f2;
-                this.d = f;
-                this.e = f2;
-                flaVar.a();
-                return;
+                return super.remove(obj);
+        }
+    }
+
+    @Override
+    public boolean removeAll(Collection collection) {
+        switch (this.a) {
+            case 0:
+                collection.getClass();
+                if (collection instanceof pv5) {
+                    collection = ((mj9) ((pv5) collection)).o();
+                }
+                boolean z = false;
+                if ((collection instanceof Set) && collection.size() > size()) {
+                    Iterator<E> it = iterator();
+                    while (it.hasNext()) {
+                        if (collection.contains(it.next())) {
+                            it.remove();
+                            z = true;
+                        }
+                    }
+                } else {
+                    for (Object obj : collection) {
+                        z |= remove(obj);
+                    }
+                }
+                return z;
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                return t7i.a(this, collection);
+            default:
+                return x7i.a(this, collection);
+        }
+    }
+
+    @Override
+    public boolean retainAll(Collection collection) {
+        switch (this.a) {
+            case 0:
+                collection.getClass();
+                return super.retainAll(collection);
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                collection.getClass();
+                return super.retainAll(collection);
+            default:
+                collection.getClass();
+                return super.retainAll(collection);
         }
     }
 }

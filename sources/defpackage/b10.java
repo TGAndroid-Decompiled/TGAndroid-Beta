@@ -1,7 +1,7 @@
 package defpackage;
-public final class b10 extends dda {
+public final class b10 extends xea {
     @Override
-    public final u41 V0() {
-        return new u41(this.c, this.K0);
+    public final v41 V0() {
+        return new v41(this.c, this.K0);
     }
 }

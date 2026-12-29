@@ -1,37 +1,177 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.TextUtils;
 import android.view.View;
-public final class kn2 extends c3f {
-    public static final int b = 0;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.tl.TL_wallet;
+public final class kn2 extends FrameLayout implements rle {
+    public final ule a;
+    public final cg0 b;
+    public final TextView c;
+    public final TextView d;
+    public boolean e;
+    public boolean f;
+    public Drawable h;
+    public ShapeDrawable n;
+    public int r;
 
-    static {
-        c3f.h(new c3f());
+    public kn2(Context context, ule uleVar) {
+        super(context);
+        this.a = uleVar;
+        setWillNotDraw(false);
+        cg0 cg0Var = new cg0(context);
+        this.b = cg0Var;
+        cg0Var.setRoundRadius(nm.M(8.0f));
+        addView(cg0Var, euh.d(46, 46.0f, 19, 15.0f, 0.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        linearLayout.setGravity(16);
+        addView(linearLayout, euh.d(-1, -1.0f, 119, 71.0f, 0.0f, 20.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        textView.setIncludeFontPadding(false);
+        textView.setGravity(16);
+        textView.setTextSize(1, 16.0f);
+        textView.setTypeface(nm.r1("fonts/rmedium.ttf"));
+        linearLayout.addView(textView, euh.o(-1, 20));
+        TextView textView2 = new TextView(context);
+        this.d = textView2;
+        textView2.setSingleLine(true);
+        textView2.setEllipsize(truncateAt);
+        textView2.setIncludeFontPadding(false);
+        textView2.setGravity(16);
+        textView2.setTextSize(1, 14.0f);
+        linearLayout.addView(textView2, euh.k(0.0f, 2.0f, 0.0f, 0.0f, -1, 18));
+        updateColors();
     }
 
-    @Override
-    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
-        view.requestLayout();
-    }
-
-    @Override
-    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
-        ln2 ln2Var = new ln2(context, wieVar, (byte) 0);
-        ln2Var.setIsSingleCell(true);
-        ln2Var.setViewType(35);
-        return ln2Var;
-    }
-
-    @Override
-    public final boolean e(d3f d3fVar, d3f d3fVar2) {
-        if (d3fVar.d == d3fVar2.d) {
-            return true;
+    public static String b(TL_wallet.nftItem nftitem, String str) {
+        ArrayList<xld> arrayList = nftitem.attributes;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            xld xldVar = arrayList.get(i);
+            i++;
+            xld xldVar2 = xldVar;
+            if (TextUtils.equals(xldVar2.trait_type, str)) {
+                return xldVar2.value;
+            }
         }
-        return false;
+        return null;
+    }
+
+    public static au5 c(TL_wallet.nftItem nftitem, boolean z) {
+        z4d z4dVar;
+        if ((!z || (z4dVar = nftitem.image_small) == null) && (z4dVar = nftitem.image) == null) {
+            z4dVar = nftitem.image_small;
+        }
+        if (z4dVar == null) {
+            return null;
+        }
+        return au5.p(wyf.c(z4dVar));
+    }
+
+    public void setGrid(boolean z) {
+        FrameLayout.LayoutParams d;
+        float f;
+        int i;
+        if (this.f == z) {
+            return;
+        }
+        this.f = z;
+        if (z) {
+            d = euh.d(-1, -1.0f, 119, 3.33f, 4.0f, 3.33f, 4.0f);
+        } else {
+            d = euh.d(46, 46.0f, 19, 15.0f, 0.0f, 0.0f, 0.0f);
+        }
+        cg0 cg0Var = this.b;
+        cg0Var.setLayoutParams(d);
+        if (z) {
+            f = 11.0f;
+        } else {
+            f = 8.0f;
+        }
+        cg0Var.setRoundRadius(nm.M(f));
+        View view = (View) this.c.getParent();
+        if (z) {
+            i = 8;
+        } else {
+            i = 0;
+        }
+        view.setVisibility(i);
     }
 
     @Override
-    public final boolean f() {
-        return false;
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(yle.A6));
+        hashSet.add(Integer.valueOf(yle.t6));
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        int u0;
+        super.onDraw(canvas);
+        if (this.h != null && this.n != null && (u0 = yle.u0(yle.s6, this.a)) != this.r) {
+            this.r = u0;
+            this.h.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN));
+            yle.B1(yle.q1(0.1f, u0), this.n);
+            cg0 cg0Var = this.b;
+            if (cg0Var != null) {
+                cg0Var.invalidate();
+            }
+        }
+        if (this.e) {
+            if (fj6.a0) {
+                M = 0.0f;
+            } else {
+                M = nm.M(71.0f);
+            }
+            float f = M;
+            float height = getHeight() - 1;
+            int width = getWidth();
+            if (fj6.a0) {
+                i = nm.M(71.0f);
+            } else {
+                i = 0;
+            }
+            canvas.drawRect(f, height, width - i, getHeight(), yle.h0);
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int max;
+        if (!this.f) {
+            max = nm.M(58.0f);
+        } else if (View.MeasureSpec.getMode(i2) == 1073741824) {
+            max = View.MeasureSpec.getSize(i2);
+        } else {
+            max = Math.max(nm.M(112.0f), mn2.g(this));
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(max, 1073741824));
+    }
+
+    @Override
+    public final void updateColors() {
+        setBackgroundColor(0);
+        int i = yle.A6;
+        ule uleVar = this.a;
+        this.c.setTextColor(yle.u0(i, uleVar));
+        this.d.setTextColor(yle.u0(yle.t6, uleVar));
     }
 }

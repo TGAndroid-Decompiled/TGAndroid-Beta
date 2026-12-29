@@ -1,75 +1,43 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class xkb implements Comparable, Parcelable {
-    public static final Parcelable.Creator<xkb> CREATOR = new r37((byte) 20);
-    public static final String d;
-    public static final String e;
-    public static final String f;
-    public final int a;
-    public final int b;
-    public final int c;
+import android.content.Context;
+import org.telegram.messenger.Utilities;
+public final class xkb extends qv3 {
+    public final rlb f0;
 
-    static {
-        String str = t7f.a;
-        d = "0";
-        e = "1";
-        f = "2";
-    }
-
-    public xkb(Parcel parcel) {
-        this.a = parcel.readInt();
-        this.b = parcel.readInt();
-        this.c = parcel.readInt();
+    public xkb(rlb rlbVar, Context context, boolean z) {
+        super(context, z);
+        this.f0 = rlbVar;
     }
 
     @Override
-    public final int compareTo(Object obj) {
-        xkb xkbVar = (xkb) obj;
-        int i = this.a - xkbVar.a;
-        if (i == 0 && (i = this.b - xkbVar.b) == 0) {
-            return this.c - xkbVar.c;
-        }
-        return i;
+    public final void k0(boolean z) {
+        rlb rlbVar = this.f0;
+        rlbVar.s1.b(rlbVar.g1.getText());
+        rlbVar.s1.a(false, z, rlbVar.o0);
     }
 
     @Override
-    public final int describeContents() {
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void receivedAmplitude(double d) {
+        vf9 vf9Var = this.f0.S0;
+        if (vf9Var != null) {
+            vf9Var.k0 = Utilities.i((float) (d / 1800.0d), 1.0f, 0.0f);
         }
-        if (obj != null && xkb.class == obj.getClass()) {
-            xkb xkbVar = (xkb) obj;
-            if (this.a == xkbVar.a && this.b == xkbVar.b && this.c == xkbVar.c) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return (((this.a * 31) + this.b) * 31) + this.c;
-    }
-
-    public final String toString() {
-        return this.a + "." + this.b + "." + this.c;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeInt(this.a);
-        parcel.writeInt(this.b);
-        parcel.writeInt(this.c);
-    }
-
-    public xkb(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+    public final void toggleDual() {
+        int i;
+        super.toggleDual();
+        rlb rlbVar = this.f0;
+        rlbVar.J0.setValue(isDual());
+        tre treVar = rlbVar.J0;
+        if (isDual()) {
+            i = 2131754882;
+        } else {
+            i = 2131754883;
+        }
+        treVar.setContentDescription(fj6.M0(i, null));
+        rlbVar.e0(rlbVar.B());
     }
 }

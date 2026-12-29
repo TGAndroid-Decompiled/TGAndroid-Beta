@@ -1,17 +1,24 @@
 package defpackage;
-public final class kuh implements mz7 {
-    public static final kuh a = new Object();
 
-    static {
-        fhg.l(fhg.h(mkg.class, new hig(1)));
+import java.util.List;
+public abstract class kuh {
+    public static void a(vob vobVar, int i, ov2 ov2Var) {
+        long G = vobVar.G(i);
+        List V = vobVar.V(G);
+        if (!V.isEmpty()) {
+            if (i != vobVar.o0() - 1) {
+                long G2 = vobVar.G(i + 1) - vobVar.G(i);
+                if (G2 > 0) {
+                    ov2Var.accept(new n63(G, G2, V));
+                    return;
+                }
+                return;
+            }
+            rfe.a();
+        }
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            nz7 nz7Var = (nz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static void b(defpackage.vob r12, defpackage.epb r13, defpackage.ov2 r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kuh.b(vob, epb, ov2):void");
     }
 }

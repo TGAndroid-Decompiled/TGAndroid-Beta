@@ -1,191 +1,434 @@
 package defpackage;
 
+import android.graphics.Bitmap;
 import android.graphics.Matrix;
-import android.graphics.SurfaceTexture;
-import android.os.HandlerThread;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.media.MediaMetadataRetriever;
+import android.net.Uri;
+import android.view.TextureView;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import java.io.File;
+import java.net.URLEncoder;
 import java.util.ArrayList;
-import java.util.Iterator;
-import org.webrtc.EglBase;
-import org.webrtc.GlTextureFrameBuffer;
-import org.webrtc.Logging;
-import org.webrtc.VideoFrame;
-import org.webrtc.VideoSink;
-public abstract class qgf implements VideoSink {
-    public VideoFrame H;
-    public final Object I;
-    public float J;
+import java.util.HashMap;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLRPC;
+public final class qgf extends FrameLayout implements j58, ax7 {
+    public static final float[] f0 = {0.02f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0.02f};
+    public final int H;
+    public final byte I;
+    public boolean J;
     public boolean K;
-    public int L;
-    public final GlTextureFrameBuffer M;
-    public final pgf N;
-    public final pgf O;
-    public boolean a;
-    public final String b;
-    public final Object c;
-    public c1 d;
-    public final ArrayList e;
-    public final Object f;
-    public long h;
-    public long n;
-    public mgf r;
-    public final pjf s;
-    public nhf w;
-    public final Matrix x;
-    public final Object y;
+    public boolean L;
+    public boolean M;
+    public boolean N;
+    public float O;
+    public dn2 P;
+    public final ogf Q;
+    public final TextureView R;
+    public final vz9 S;
+    public final uf1 T;
+    public float U;
+    public final b5b V;
+    public final xya W;
+    public final tqb a;
+    public om5 a0;
+    public final Paint b;
+    public final ja b0;
+    public final Paint c;
+    public final TLRPC.Document c0;
+    private final Path d;
+    public int d0;
+    private final Path e;
+    public long e0;
+    private final Path f;
+    public final RectF h;
+    public final boolean n;
+    public File r;
+    public float s;
+    public final String w;
+    public final ImageReceiver x;
+    public zff y;
 
-    public qgf(String str) {
-        pjf pjfVar = new pjf();
-        this.c = new Object();
-        this.e = new ArrayList();
-        this.f = new Object();
-        this.x = new Matrix();
-        this.y = new Object();
-        this.I = new Object();
-        this.M = new GlTextureFrameBuffer(6408);
-        this.N = new pgf(this, false);
-        this.O = new pgf(this, true);
-        this.b = str;
-        this.s = pjfVar;
+    public qgf(android.content.Context r19, defpackage.tqb r20, int r21, int r22, defpackage.ule r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qgf.<init>(android.content.Context, tqb, int, int, ule):void");
     }
 
-    public final void a(SurfaceTexture surfaceTexture, boolean z) {
+    public static void a(Path path, RectF rectF, float f, float f2, boolean z) {
+        float f3 = f2 * 45.0f;
+        float f4 = (1.0f - f2) * 90.0f;
+        double radians = Math.toRadians(f3);
+        float f5 = (f2 + 1.0f) * f;
+        double d = f;
+        float cos = (float) (Math.cos(radians) * Math.tan(radians / 2.0d) * d);
+        float tan = (float) (Math.tan(radians) * cos);
+        float sin = (((f5 - ((float) ((Math.sin(Math.toRadians(f4 / 2.0f)) * d) * 1.4142135623730951d))) - cos) - tan) / 3.0f;
+        float f6 = f5 - (sin * 2.0f);
+        float f7 = f6 - sin;
+        float f8 = f7 - cos;
+        float f9 = rectF.left;
+        float f10 = rectF.right;
+        float f11 = rectF.top;
+        path.rewind();
+        path.moveTo(f9, rectF.bottom);
+        float f12 = f11 + f5;
+        path.lineTo(f9, f12);
+        float f13 = f11 + f6;
+        float f14 = f11 + f7;
+        path.cubicTo(f9, f13, f9, f14, f9 + tan, f11 + f8);
+        float f15 = f * 2.0f;
+        float f16 = f11 + f15;
+        path.arcTo(new RectF(f9, f11, f9 + f15, f16), 180.0f + f3, f4);
+        path.cubicTo(f9 + f7, f11, f9 + f6, f11, f9 + f5, f11);
+        path.lineTo(f10 - f5, f11);
+        path.cubicTo(f10 - f6, f11, f10 - f7, f11, f10 - f8, f11 + tan);
+        path.arcTo(new RectF(f10 - f15, f11, f10, f16), f3 + 270.0f, f4);
+        path.cubicTo(f10, f14, f10, f13, f10, f12);
+        path.lineTo(f10, rectF.bottom);
+        path.close();
         if (z) {
-            this.O.a(surfaceTexture);
-            synchronized (this.c) {
-                c1 c1Var = this.d;
-                if (c1Var != null) {
-                    c1Var.post(this.O);
-                } else {
-                    tg4.b("can't create background surface. render thread is null");
-                }
-            }
-            return;
-        }
-        this.N.a(surfaceTexture);
-        e(this.N);
-    }
-
-    public final void b(EglBase.Context context, int[] iArr, nhf nhfVar) {
-        synchronized (this.c) {
-            if (this.d == null) {
-                c("Initializing VoIPEglRenderer");
-                this.w = nhfVar;
-                this.a = false;
-                HandlerThread handlerThread = new HandlerThread(this.b + "VoIPEglRenderer");
-                handlerThread.start();
-                c1 c1Var = new c1(handlerThread.getLooper(), new ogf((cie) this), (byte) 14);
-                this.d = c1Var;
-                c1Var.post(new ocf((cie) this, context, iArr, (byte) 5));
-                this.d.post(this.N);
-            } else {
-                throw new IllegalStateException(this.b + "Already initialized");
-            }
+            Matrix matrix = new Matrix();
+            matrix.setScale(1.0f, -1.0f, 0.0f, rectF.centerY());
+            path.transform(matrix);
         }
     }
 
-    public final void c(String str) {
-        Logging.d("VoIPEglRenderer", this.b + str);
-    }
-
-    public final void d(boolean z) {
-        float f;
-        ArrayList arrayList = this.e;
-        if (!arrayList.isEmpty()) {
-            Matrix matrix = this.x;
-            matrix.reset();
-            matrix.preTranslate(0.5f, 0.5f);
-            matrix.preRotate(this.L);
-            if (this.K) {
-                f = -1.0f;
-            } else {
-                f = 1.0f;
-            }
-            matrix.preScale(f, 1.0f);
-            matrix.preScale(1.0f, -1.0f);
-            matrix.preTranslate(-0.5f, -0.5f);
-            Iterator it = arrayList.iterator();
-            if (it.hasNext()) {
-                if (it.next() == null) {
-                    if (!z) {
-                        throw null;
+    public final void b() {
+        File file = this.r;
+        if ((file != null && file.exists()) || apa.v0) {
+            File file2 = this.r;
+            if (file2 != null && file2.exists()) {
+                if ((ex7.e().p & 512) != 0) {
+                    zff zffVar = this.y;
+                    if (zffVar != null) {
+                        nm.r(zffVar);
                     }
-                    it.remove();
-                    throw null;
+                    zff zffVar2 = new zff(this, (byte) 2);
+                    this.y = zffVar2;
+                    nm.i3(zffVar2, 300L);
+                    return;
                 }
-                wte.g();
-            }
-        }
-    }
-
-    public final void e(Runnable runnable) {
-        synchronized (this.c) {
-            c1 c1Var = this.d;
-            if (c1Var != null) {
-                c1Var.post(runnable);
-            }
-        }
-    }
-
-    public final void f(zq3 zq3Var, boolean z) {
-        this.N.a(null);
-        synchronized (this.c) {
-            c1 c1Var = this.d;
-            if (c1Var != null) {
-                c1Var.removeCallbacks(this.N);
-                this.d.postAtFrontOfQueue(new c2f(this, z, zq3Var, (byte) 4));
-            } else if (zq3Var != null) {
-                zq3Var.run();
-            }
-        }
-    }
-
-    public void g(float f) {
-        long j;
-        c("setFpsReduction: " + f);
-        synchronized (this.f) {
-            long j2 = this.n;
-            if (f <= 0.0f) {
-                j = Long.MAX_VALUE;
-                this.n = Long.MAX_VALUE;
+                try {
+                    MediaMetadataRetriever mediaMetadataRetriever = new MediaMetadataRetriever();
+                    mediaMetadataRetriever.setDataSource(a.b, Uri.fromFile(this.r));
+                    int parseInt = Integer.parseInt(mediaMetadataRetriever.extractMetadata(18));
+                    int parseInt2 = Integer.parseInt(mediaMetadataRetriever.extractMetadata(19));
+                    mediaMetadataRetriever.release();
+                    this.s = parseInt / parseInt2;
+                } catch (Exception unused) {
+                    this.s = 0.6666667f;
+                }
             } else {
-                j = 1.0E9f / f;
-                this.n = j;
+                this.s = 0.6666667f;
             }
-            if (j != j2) {
-                this.h = System.nanoTime();
+            if (this.M) {
+                c();
             }
+        }
+        this.y = null;
+    }
+
+    public final void c() {
+        Uri uri;
+        TLRPC.Document document = this.c0;
+        int i = this.H;
+        if ((this.r != null || apa.v0) && this.P == null) {
+            this.Q.a(this.s, 0);
+            dn2 dn2Var = new dn2(this, (byte) 1);
+            this.P = dn2Var;
+            TextureView textureView = this.R;
+            dn2Var.with(textureView);
+            File file = this.r;
+            if (file != null && file.exists()) {
+                uri = Uri.fromFile(this.r);
+            } else {
+                try {
+                    StringBuilder sb = new StringBuilder("?account=");
+                    sb.append(i);
+                    sb.append("&id=");
+                    sb.append(document.id);
+                    sb.append("&hash=");
+                    sb.append(document.access_hash);
+                    sb.append("&dc=");
+                    sb.append(document.dc_id);
+                    sb.append("&size=");
+                    sb.append(document.size);
+                    sb.append("&mime=");
+                    sb.append(URLEncoder.encode(document.mime_type, "UTF-8"));
+                    sb.append("&rid=");
+                    sb.append(pg4.I(i).H(zz6.e0(i).H));
+                    sb.append("&name=");
+                    sb.append(URLEncoder.encode(pg4.D(document), "UTF-8"));
+                    sb.append("&reference=");
+                    byte[] bArr = document.file_reference;
+                    if (bArr == null) {
+                        bArr = new byte[0];
+                    }
+                    sb.append(Utilities.f(bArr));
+                    String sb2 = sb.toString();
+                    uri = Uri.parse("tg://" + this.w + sb2);
+                } catch (Exception unused) {
+                    uri = null;
+                }
+            }
+            if (uri == null) {
+                return;
+            }
+            this.P.preparePlayer(uri, false, 1.0f);
+            if (!this.N) {
+                this.x.v0();
+                textureView.setAlpha(0.0f);
+            }
+            this.P.seekTo(this.e0 + 60);
+            this.P.play();
         }
     }
 
-    public final void h(boolean z) {
-        c("setMirrorHorizontally: " + z);
-        synchronized (this.I) {
-            this.K = z;
+    public final void d() {
+        boolean z;
+        if (this.J && this.K) {
+            z = true;
+        } else {
+            z = false;
         }
-    }
-
-    public final void i(int i) {
-        synchronized (this.I) {
-            this.L = i;
+        if (this.L != z) {
+            this.L = z;
+            ImageReceiver imageReceiver = this.x;
+            if (z) {
+                imageReceiver.H();
+            } else {
+                imageReceiver.J();
+            }
         }
     }
 
     @Override
-    public void onFrame(VideoFrame videoFrame) {
-        synchronized (this.c) {
-            if (this.d == null) {
-                c("Dropping frame - Not initialized or already released.");
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == ex7.a2) {
+            String str = (String) objArr[0];
+            String str2 = this.w;
+            if (str2 != null && str2.equals(str)) {
+                this.r = (File) objArr[1];
+                b();
+            }
+        }
+    }
+
+    @Override
+    public final void dispatchDraw(android.graphics.Canvas r32) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qgf.dispatchDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.K = true;
+        d();
+        if (!this.N) {
+            b();
+        }
+        ex7.f(this.H).b(this, ex7.a2);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.K = false;
+        d();
+        ex7.f(this.H).n(this, ex7.a2);
+        om5 om5Var = this.a0;
+        if (om5Var != null) {
+            HashMap hashMap = om5Var.c;
+            for (Bitmap bitmap : hashMap.values()) {
+                bitmap.recycle();
+            }
+            hashMap.clear();
+            this.a0 = null;
+        }
+        dn2 dn2Var = this.P;
+        if (dn2Var != null) {
+            this.e0 = dn2Var.getCurrentPosition();
+            this.P.release(new sd((byte) 10));
+            this.P = null;
+        }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        int measuredWidth = getMeasuredWidth() << (getMeasuredHeight() + 16);
+        RectF rectF = nm.P;
+        rectF.set(this.h);
+        if (this.n) {
+            rectF.top -= this.U;
+        } else {
+            rectF.bottom += this.U;
+        }
+        if (this.d0 != measuredWidth) {
+            this.d0 = measuredWidth;
+            ja jaVar = this.b0;
+            if (jaVar != null) {
+                RectF rectF2 = (RectF) jaVar.c;
+                ((Rect) jaVar.e).set(0, 0, getMeasuredWidth(), getMeasuredHeight());
+                rectF2.set(rectF);
+                rectF2.inset(nm.M(16.0f), nm.M(16.0f));
+            }
+            b5b b5bVar = this.V;
+            if (b5bVar != null) {
+                RectF rectF3 = b5bVar.c;
+                RectF rectF4 = b5bVar.a;
+                byte b = this.I;
+                if (b != 6 && b != 9 && b != 3 && b != 7 && b != 24 && b != 43 && b != 11 && b != 4) {
+                    float width = (int) (rectF.width() * 0.4f);
+                    rectF4.set(rectF.centerX() - width, rectF.centerY() - width, rectF.centerX() + width, rectF.centerY() + width);
+                    b5bVar.b.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                } else {
+                    rectF4.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                    rectF4.inset(nm.M(30.0f), nm.M(30.0f));
+                }
+                b5bVar.f();
+                rectF3.set(rectF);
+                rectF3.inset(nm.M(10.0f), nm.M(10.0f));
+            }
+            xya xyaVar = this.W;
+            if (xyaVar != null) {
+                RectF rectF5 = xyaVar.a;
+                rectF5.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                xyaVar.b.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                rectF5.inset(nm.M(100.0f), nm.M(100.0f));
+                rectF5.offset(0.0f, getMeasuredHeight() * 0.1f);
+                ArrayList arrayList = xyaVar.e;
+                long currentTimeMillis = System.currentTimeMillis();
+                for (int i5 = 0; i5 < arrayList.size(); i5++) {
+                    ((wya) arrayList.get(i5)).a(currentTimeMillis, true);
+                }
+            }
+            om5 om5Var = this.a0;
+            if (om5Var != null) {
+                om5Var.d.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                this.a0.e.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                this.a0.d.inset(nm.M(0.0f), getMeasuredHeight() * 0.1f);
+                ArrayList arrayList2 = this.a0.g;
+                System.currentTimeMillis();
+                for (int i6 = 0; i6 < arrayList2.size(); i6++) {
+                    ((nm5) arrayList2.get(i6)).a(i6, true);
+                }
+            }
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        int min = (int) (Math.min(size, size2) * 0.9f);
+        int round = Math.round(min * 0.6666667f);
+        int i4 = (size - round) / 2;
+        boolean z = this.n;
+        if (z) {
+            i3 = 0;
+        } else {
+            i3 = size2 - min;
+        }
+        RectF rectF = this.h;
+        rectF.set(i4, i3, i4 + round, i3 + min);
+        float f = round / 780.0f;
+        float f2 = 110.0f * f;
+        this.U = f2;
+        a(this.f, rectF, f2, 0.6f, z);
+        float f3 = 18.0f * f;
+        RectF rectF2 = nm.P;
+        rectF2.set(rectF);
+        float f4 = -f3;
+        rectF2.inset(f4, f4);
+        a(this.d, rectF2, this.U + f3, 0.56f, z);
+        float f5 = (f * 14.0f) + f3;
+        rectF2.set(rectF);
+        float f6 = -f5;
+        rectF2.inset(f6, f6);
+        a(this.e, rectF2, this.U + f5, 0.54f, z);
+        ogf ogfVar = this.Q;
+        ogfVar.invalidateOutline();
+        ogfVar.getLayoutParams().width = (int) rectF.width();
+        ogfVar.getLayoutParams().height = (int) rectF.height();
+        ((ViewGroup.MarginLayoutParams) ogfVar.getLayoutParams()).leftMargin = (int) rectF.left;
+        ((ViewGroup.MarginLayoutParams) ogfVar.getLayoutParams()).topMargin = (int) rectF.top;
+        super.onMeasure(i, i2);
+    }
+
+    @Override
+    public void setOffset(float f) {
+        boolean z;
+        int i = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
+        boolean z2 = this.n;
+        boolean z3 = true;
+        float f2 = -f;
+        if (i < 0) {
+            float measuredWidth = f2 / getMeasuredWidth();
+            setAlpha((Utilities.i(1.0f - measuredWidth, 1.0f, 0.0f) * 0.5f) + 0.5f);
+            setRotationY(50.0f * measuredWidth);
+            invalidate();
+            if (z2) {
+                setTranslationY((-getMeasuredHeight()) * 0.3f * measuredWidth);
+            } else {
+                setTranslationY(getMeasuredHeight() * 0.3f * measuredWidth);
+            }
+            this.O = Math.abs(measuredWidth);
+            if (measuredWidth < 1.0f) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if (measuredWidth >= 0.1f) {
+                z3 = false;
+            }
+        } else {
+            float measuredWidth2 = f2 / getMeasuredWidth();
+            invalidate();
+            setRotationY(50.0f * measuredWidth2);
+            if (z2) {
+                setTranslationY(getMeasuredHeight() * 0.3f * measuredWidth2);
+            } else {
+                setTranslationY((-getMeasuredHeight()) * 0.3f * measuredWidth2);
+            }
+            if (measuredWidth2 > -1.0f) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if (measuredWidth2 <= -0.1f) {
+                z3 = false;
+            }
+            this.O = Math.abs(measuredWidth2);
+        }
+        if (z != this.J) {
+            this.J = z;
+            d();
+        }
+        if (z3 != this.M) {
+            this.M = z3;
+            ImageReceiver imageReceiver = this.x;
+            imageReceiver.x0 = z3;
+            if (z3) {
+                imageReceiver.u0(false);
+                c();
                 return;
             }
-            synchronized (this.y) {
-                VideoFrame videoFrame2 = this.H;
-                if (videoFrame2 != null) {
-                    videoFrame2.release();
-                }
-                this.H = videoFrame;
-                videoFrame.retain();
-                this.d.post(new ngf(this, (byte) 0));
+            dn2 dn2Var = this.P;
+            if (dn2Var != null) {
+                this.e0 = dn2Var.getCurrentPosition();
+                this.P.release(new sd((byte) 10));
+                this.P = null;
             }
+            imageReceiver.v0();
         }
     }
 }

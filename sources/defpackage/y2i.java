@@ -1,26 +1,16 @@
 package defpackage;
-
-import android.content.Context;
-import java.util.ArrayList;
-public final class y2i implements q2i {
-    public final ArrayList a;
-
-    public y2i(Context context, l2i l2iVar) {
-        ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        l2iVar.getClass();
-        arrayList.add(new v3i(context, l2iVar));
+public abstract class y2i {
+    public static final long a(java.lang.String r21, long r22, long r24, long r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.y2i.a(java.lang.String, long, long, long):long");
     }
 
-    @Override
-    public final void a(uyh uyhVar) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((q2i) obj).a(uyhVar);
+    public static int b(int i, int i2, String str) {
+        int i3;
+        if ((i2 & 8) != 0) {
+            i3 = Integer.MAX_VALUE;
+        } else {
+            i3 = 2097150;
         }
+        return (int) a(str, i, 1L, i3);
     }
 }

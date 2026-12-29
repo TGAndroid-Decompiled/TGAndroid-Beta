@@ -26,21 +26,23 @@ public final class z40 implements ThreadFactory {
             case 3:
                 return new Thread(runnable, "GramWalletStorage");
             case 4:
+                return new Thread(runnable, "LocalTranslateDownload");
+            case 5:
                 Thread thread = new Thread(runnable, "PrismaHighlight");
                 thread.setDaemon(true);
                 return thread;
-            case 5:
-                return new Thread(runnable, "Lottie-" + pa9.R0.getAndIncrement());
             case 6:
-                return new Thread(runnable, "LottieLow-" + pa9.S0.getAndIncrement());
+                return new Thread(runnable, "Lottie-" + ic9.R0.getAndIncrement());
             case 7:
-                return new Thread(runnable, "RoundVideoFiles");
+                return new Thread(runnable, "LottieLow-" + ic9.S0.getAndIncrement());
             case 8:
-                return new Thread(runnable, "RoundVideoOutput");
+                return new Thread(runnable, "RoundVideoFiles");
             case 9:
+                return new Thread(runnable, "RoundVideoOutput");
+            case 10:
                 lambda$new$0 = WalletEngine2.lambda$new$0(runnable);
                 return lambda$new$0;
-            case 10:
+            case 11:
                 String str = WidgetEngineService.b;
                 Thread thread2 = new Thread(runnable, "widget-engine-destroy");
                 thread2.setDaemon(true);

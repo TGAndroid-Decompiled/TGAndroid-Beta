@@ -1,24 +1,21 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class ehc extends TLObject {
-    public int date;
-
-    @Override
-    public final String getName() {
-        return "outboxReadDate";
-    }
-
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class ehc extends ugc {
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.date = inputSerializedData.readInt32(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1001931436);
-        outputSerializedData.writeInt32(this.date);
+        int readInt32 = (inputSerializedData.readInt32(z) & (-1048353)) | 16;
+        this.flags = readInt32;
+        this.name_hidden = TLObject.hasFlag(readInt32, 1);
+        this.saved = TLObject.hasFlag(this.flags, 4);
+        this.converted = TLObject.hasFlag(this.flags, 8);
+        this.gift = TL_stars.StarGift.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.message = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        this.convert_stars = inputSerializedData.readInt64(z);
     }
 }

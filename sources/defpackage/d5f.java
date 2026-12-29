@@ -1,112 +1,55 @@
 package defpackage;
 
-import android.os.Build;
-import android.text.Spannable;
-import android.text.SpannableString;
-import j$.util.stream.IntStream;
-import java.util.stream.IntStream;
-public final class d5f implements Spannable {
-    public boolean a = false;
-    public Spannable b;
+import java.util.concurrent.Callable;
+import java.util.concurrent.RunnableFuture;
+import java.util.concurrent.locks.LockSupport;
+public final class d5f extends xr4 implements RunnableFuture {
+    public volatile c5f n;
 
-    public d5f(CharSequence charSequence) {
-        this.b = new SpannableString(charSequence);
+    public d5f(Callable callable) {
+        this.n = new c5f(this, callable);
     }
 
-    public final void a() {
-        k1i k1iVar;
-        Spannable spannable = this.b;
-        if (!this.a) {
-            if (Build.VERSION.SDK_INT < 28) {
-                k1iVar = new k1i((byte) 29);
-            } else {
-                k1iVar = new k1i((byte) 29);
-            }
-            if (k1iVar.i(spannable)) {
-                this.b = new SpannableString(spannable);
+    @Override
+    public final void d() {
+        c5f c5fVar;
+        Object obj = this.a;
+        if ((obj instanceof h2) && ((h2) obj).a && (c5fVar = this.n) != null) {
+            bx bxVar = c5f.e;
+            bx bxVar2 = c5f.d;
+            Runnable runnable = (Runnable) c5fVar.get();
+            if (runnable instanceof Thread) {
+                uy5 uy5Var = new uy5(c5fVar);
+                uy5Var.a(Thread.currentThread());
+                if (c5fVar.compareAndSet(runnable, uy5Var)) {
+                    try {
+                        ((Thread) runnable).interrupt();
+                    } finally {
+                        if (((Runnable) c5fVar.getAndSet(bxVar2)) == bxVar) {
+                            LockSupport.unpark((Thread) runnable);
+                        }
+                    }
+                }
             }
         }
-        this.a = true;
+        this.n = null;
     }
 
     @Override
-    public final char charAt(int i) {
-        return this.b.charAt(i);
+    public final String j() {
+        c5f c5fVar = this.n;
+        if (c5fVar != null) {
+            return "task=[" + c5fVar + "]";
+        }
+        return super.j();
     }
 
     @Override
-    public final IntStream chars() {
-        return IntStream.Wrapper.convert(chars());
-    }
-
-    @Override
-    public final java.util.stream.IntStream codePoints() {
-        return IntStream.Wrapper.convert(codePoints());
-    }
-
-    @Override
-    public final int getSpanEnd(Object obj) {
-        return this.b.getSpanEnd(obj);
-    }
-
-    @Override
-    public final int getSpanFlags(Object obj) {
-        return this.b.getSpanFlags(obj);
-    }
-
-    @Override
-    public final int getSpanStart(Object obj) {
-        return this.b.getSpanStart(obj);
-    }
-
-    @Override
-    public final Object[] getSpans(int i, int i2, Class cls) {
-        return this.b.getSpans(i, i2, cls);
-    }
-
-    @Override
-    public final int length() {
-        return this.b.length();
-    }
-
-    @Override
-    public final int nextSpanTransition(int i, int i2, Class cls) {
-        return this.b.nextSpanTransition(i, i2, cls);
-    }
-
-    @Override
-    public final void removeSpan(Object obj) {
-        a();
-        this.b.removeSpan(obj);
-    }
-
-    @Override
-    public final void setSpan(Object obj, int i, int i2, int i3) {
-        a();
-        this.b.setSpan(obj, i, i2, i3);
-    }
-
-    @Override
-    public final CharSequence subSequence(int i, int i2) {
-        return this.b.subSequence(i, i2);
-    }
-
-    @Override
-    public final String toString() {
-        return this.b.toString();
-    }
-
-    @Override
-    public final j$.util.stream.IntStream chars() {
-        return kj0.b(this.b);
-    }
-
-    @Override
-    public final j$.util.stream.IntStream codePoints() {
-        return kj0.c(this.b);
-    }
-
-    public d5f(Spannable spannable) {
-        this.b = spannable;
+    public final void run() {
+        c5f c5fVar = this.n;
+        if (c5fVar != null) {
+            c5fVar.run();
+        }
+        this.n = null;
     }
 }

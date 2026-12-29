@@ -1,41 +1,40 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class b9e extends TLMethod {
-    public int limit;
-    public long max_id;
-    public int offset;
-    public b9c user_id;
+    public int hash;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        wgd wgdVar;
-        if (i != -1916114267) {
-            if (i != 352657236) {
-                wgdVar = null;
+        TLObject tLObject;
+        if (i != -1551326360) {
+            if (i != 785918357) {
+                tLObject = null;
             } else {
-                wgdVar = new wgd();
+                ?? tLObject2 = new TLObject();
+                tLObject2.gifts = new ArrayList<>();
+                tLObject2.chats = new ArrayList<>();
+                tLObject2.users = new ArrayList<>();
+                tLObject = tLObject2;
             }
         } else {
-            wgdVar = new wgd();
+            tLObject = new TLObject();
         }
-        return (wgd) TLObject.TLdeserialize("photos.Photos", wgdVar, inputSerializedData, i, z);
+        return (uid) TLObject.TLdeserialize("payments.StarGifts", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "photos.getUserPhotos";
+        return "payments.getStarGifts";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1848823128);
-        this.user_id.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.offset);
-        outputSerializedData.writeInt64(this.max_id);
-        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(-1000983152);
+        outputSerializedData.writeInt32(this.hash);
     }
 }

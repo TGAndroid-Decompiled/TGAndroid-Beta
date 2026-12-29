@@ -1,69 +1,44 @@
 package defpackage;
 
-import java.math.BigDecimal;
-import java.math.BigInteger;
-import java.math.RoundingMode;
-import java.util.ArrayList;
-public final class s7a extends q7a {
-    public final wa7 j;
-    public final wa7 k;
-    public final long l;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class s7a extends TLObject {
+    public int a;
+    public TLRPC.TL_decryptedMessageLayer b;
+    public d2c c;
+    public boolean d;
+    public byte e;
 
-    public s7a(cb9 cb9Var, long j, long j2, long j3, long j4, long j5, ArrayList arrayList, long j6, wa7 wa7Var, wa7 wa7Var2, long j7, long j8) {
-        super(cb9Var, j, j2, j3, j5, arrayList, j6, j7, j8);
-        this.j = wa7Var;
-        this.k = wa7Var2;
-        this.l = j4;
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        inputSerializedData.readInt64(z);
+        this.a = inputSerializedData.readInt32(z);
+        this.b = TLRPC.TL_decryptedMessageLayer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (inputSerializedData.readBool(z)) {
+            this.c = d2c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        this.d = inputSerializedData.readBool(z);
     }
 
     @Override
-    public final v7a a() {
-        return new s7a(this.a, this.b, 0L, this.d, this.l, this.e, this.f, this.i, this.j, this.k, this.g, this.h);
-    }
-
-    @Override
-    public final cb9 b(bk9 bk9Var) {
-        wa7 wa7Var = this.j;
-        if (wa7Var != null) {
-            dt4 dt4Var = bk9Var.a;
-            return new cb9(0L, -1L, wa7Var.t(dt4Var.k, 0L, 0L, dt4Var.a));
-        }
-        return this.a;
-    }
-
-    @Override
-    public final long e(long j) {
-        ArrayList arrayList = this.f;
-        if (arrayList != null) {
-            return arrayList.size();
-        }
-        long j2 = this.l;
-        if (j2 != -1) {
-            return (j2 - this.d) + 1;
-        }
-        if (j == -9223372036854775807L) {
-            return -1L;
-        }
-        BigInteger multiply = BigInteger.valueOf(j).multiply(BigInteger.valueOf(this.b));
-        BigInteger multiply2 = BigInteger.valueOf(this.e).multiply(BigInteger.valueOf(1000000L));
-        RoundingMode roundingMode = RoundingMode.CEILING;
-        int i = tj0.a;
-        return new BigDecimal(multiply).divide(new BigDecimal(multiply2), 0, roundingMode).toBigIntegerExact().longValue();
-    }
-
-    @Override
-    public final cb9 i(zj9 zj9Var, long j) {
-        long j2;
-        ArrayList arrayList = this.f;
-        long j3 = j - this.d;
-        if (arrayList != null) {
-            j2 = ((t7a) arrayList.get((int) j3)).a;
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(1431655929);
+        outputSerializedData.writeInt64(0L);
+        outputSerializedData.writeInt32(this.a);
+        this.b.serializeToStream(outputSerializedData);
+        if (this.c != null) {
+            z = true;
         } else {
-            j2 = j3 * this.e;
+            z = false;
         }
-        long j4 = j2;
-        dt4 dt4Var = zj9Var.a;
-        String str = dt4Var.a;
-        return new cb9(0L, -1L, this.k.t(dt4Var.k, j, j4, str));
+        outputSerializedData.writeBool(z);
+        d2c d2cVar = this.c;
+        if (d2cVar != null) {
+            d2cVar.serializeToStream(outputSerializedData);
+        }
+        outputSerializedData.writeBool(this.d);
     }
 }

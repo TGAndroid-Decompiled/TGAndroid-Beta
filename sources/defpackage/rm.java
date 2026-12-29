@@ -9,17 +9,17 @@ public final class rm {
     public int d;
     public boolean e;
     public final short f;
-    public final h63 g;
+    public final i63 g;
     public boolean h;
     public long i;
     public int j;
 
-    public rm(View view, long j, h63 h63Var) {
+    public rm(View view, long j, i63 i63Var) {
         this.f = (short) 200;
-        h63 h63Var2 = h63.f;
+        i63 i63Var2 = i63.f;
         this.a = view;
         this.f = (int) j;
-        this.g = h63Var;
+        this.g = i63Var;
         this.e = true;
     }
 
@@ -40,15 +40,15 @@ public final class rm {
             this.e = false;
         }
         if (this.h) {
-            float a = trh.a(((float) (elapsedRealtime - this.i)) / ((float) j), 0.0f, 1.0f);
+            float a = mvh.a(((float) (elapsedRealtime - this.i)) / ((float) j), 0.0f, 1.0f);
             if (elapsedRealtime - this.i >= 0) {
                 int i2 = this.j;
                 int i3 = this.d;
-                h63 h63Var = this.g;
-                if (h63Var == null) {
-                    this.c = ro2.f(a, i2, i3);
+                i63 i63Var = this.g;
+                if (i63Var == null) {
+                    this.c = so2.f(a, i2, i3);
                 } else {
-                    this.c = ro2.f(h63Var.getInterpolation(a), i2, i3);
+                    this.c = so2.f(i63Var.getInterpolation(a), i2, i3);
                 }
             }
             if (a >= 1.0f) {
@@ -69,26 +69,26 @@ public final class rm {
 
     public rm(View view) {
         this.f = (short) 200;
-        this.g = h63.f;
+        this.g = i63.f;
         this.a = view;
         this.e = true;
     }
 
-    public rm(View view, long j, h63 h63Var, int i) {
+    public rm(View view, long j, i63 i63Var, int i) {
         this.f = (short) 200;
-        h63 h63Var2 = h63.f;
+        i63 i63Var2 = i63.f;
         this.a = view;
         this.f = (int) j;
-        this.g = h63Var;
+        this.g = i63Var;
         this.e = true;
     }
 
-    public rm(Runnable runnable, long j, h63 h63Var) {
+    public rm(Runnable runnable, long j, i63 i63Var) {
         this.f = (short) 200;
-        h63 h63Var2 = h63.f;
+        i63 i63Var2 = i63.f;
         this.b = runnable;
         this.f = (int) j;
-        this.g = h63Var;
+        this.g = i63Var;
         this.e = true;
     }
 }

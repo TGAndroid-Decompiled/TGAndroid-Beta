@@ -1,30 +1,27 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class zue extends la {
-    public final TLRPC.TL_forumTopic c;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class zue extends AnimatorListenerAdapter {
+    public final byte a;
+    public final ave b;
 
-    public zue(int i, TLRPC.TL_forumTopic tL_forumTopic) {
-        super(i, false);
-        this.c = tL_forumTopic;
+    public zue(ave aveVar, byte b) {
+        this.a = b;
+        this.b = aveVar;
     }
 
-    public final boolean equals(Object obj) {
-        TLRPC.TL_forumTopic tL_forumTopic;
-        if (this == obj) {
-            return true;
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ave aveVar = this.b;
+        switch (b) {
+            case 0:
+                aveVar.b.s.setVisibility(8);
+                return;
+            default:
+                aveVar.b.a.setVisibility(8);
+                return;
         }
-        if (obj == null || zue.class != obj.getClass()) {
-            return false;
-        }
-        zue zueVar = (zue) obj;
-        if (this.a != zueVar.a) {
-            return false;
-        }
-        TLRPC.TL_forumTopic tL_forumTopic2 = this.c;
-        if (tL_forumTopic2 == null || (tL_forumTopic = zueVar.c) == null || tL_forumTopic2.id == tL_forumTopic.id) {
-            return true;
-        }
-        return false;
     }
 }

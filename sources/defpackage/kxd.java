@@ -5,30 +5,23 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 public final class kxd extends TLMethod {
-    public b9c bot;
+    public ArrayList<s6c> folder_peers;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (-1816172929 != i) {
-            tLObject = null;
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.users = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (vpb) TLObject.TLdeserialize("attachMenuBotsBot", tLObject, inputSerializedData, i, z);
+        return y1d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.getAttachMenuBot";
+        return "folders.editPeerFolders";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1998676370);
-        this.bot.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(1749536939);
+        Vector.serialize(outputSerializedData, this.folder_peers);
     }
 }

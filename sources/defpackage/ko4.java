@@ -1,19 +1,23 @@
 package defpackage;
-public final class ko4 {
-    public byte a;
-    public byte b;
-    public byte c;
-    public byte d;
-    public byte e;
-    public byte f;
-    public float g;
-    public float h;
-    public short i;
-    public float j;
-    public float k;
-    public final lo4 l;
 
-    public ko4(lo4 lo4Var) {
-        this.l = lo4Var;
+import java.io.Serializable;
+public final class ko4 {
+    public long a;
+    public Object b;
+    public Serializable c;
+    public Object d;
+
+    public final void a(p46 p46Var, boolean z) {
+        yy5 yy5Var = (yy5) this.d;
+        if (((p46) this.c) != p46Var) {
+            nm.r(yy5Var);
+            this.c = p46Var;
+            if (z) {
+                ((nof) this.b).a(p46Var);
+            }
+            if (p46Var == p46.b || p46Var == p46.c) {
+                nm.i3(yy5Var, this.a);
+            }
+        }
     }
 }

@@ -1,481 +1,410 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.messenger.ImageReceiver;
-public class rc8 extends FrameLayout implements tie {
-    public xi7 H;
-    public byte I;
-    public final RectF J;
-    public final wie a;
-    public final int b;
-    public final boolean c;
-    public final ImageReceiver d;
-    public final sd0 e;
-    public final pt1 f;
-    public final hua h;
-    public boolean n;
-    public final an r;
-    public final an s;
-    public final an w;
-    public final reb x;
-    public final sn y;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.m;
+public final class rc8 implements TextWatcher {
+    public boolean a;
+    public String b;
+    public boolean c;
+    public int d;
+    public int e;
+    public boolean f;
+    public final char[] h = {',', '.', 1643, 12289, 11841, 65040, 65041, 65104, 65105, 65292, 65380, 699};
+    public final m n;
 
-    public rc8(int i, long j, wie wieVar, Context context) {
-        super(context);
+    public rc8(m mVar) {
+        this.n = mVar;
+    }
+
+    public final int a(String str) {
+        int i = 0;
+        while (true) {
+            char[] cArr = this.h;
+            if (i < cArr.length) {
+                int indexOf = str.indexOf(cArr[i]);
+                if (indexOf >= 0) {
+                    return indexOf;
+                }
+                i++;
+            } else {
+                return -1;
+            }
+        }
+    }
+
+    @Override
+    public final void afterTextChanged(Editable editable) {
+        long j;
         boolean z;
-        CharSequence r;
-        long c;
-        int i2;
-        int i3;
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.d = imageReceiver;
-        sd0 sd0Var = new sd0((wie) null);
-        this.e = sd0Var;
-        this.w = new an(nm.M(20.0f), 13, this, false);
-        this.x = new reb(this);
-        this.y = new sn(320L, this, h63.h);
-        this.J = new RectF();
-        this.b = i;
-        this.a = wieVar;
-        long j2 = 0;
-        if (j < 0) {
+        String str;
+        String str2;
+        String substring;
+        m mVar = this.n;
+        if (mVar.q0) {
+            return;
+        }
+        Long l = mVar.L0;
+        if (l != null) {
+            j = l.longValue();
+        } else {
+            j = 0;
+        }
+        String str3 = this.b;
+        if (str3 == null) {
+            str3 = fj6.n(editable.toString());
+        }
+        int a = a(str3);
+        if (a >= 0) {
             z = true;
         } else {
             z = false;
         }
-        this.c = z;
-        pt1 pt1Var = new pt1((byte) 2, context, this);
-        this.f = pt1Var;
-        this.r = new an(nm.M(17.0f), pt1Var);
-        this.s = new an(nm.M(24.0f), pt1Var);
-        pt1Var.setLeftDrawableOutside(true);
-        pt1Var.setRightDrawableOutside(true);
-        pt1Var.setTextColor(-1);
-        pt1Var.setTextSize(20);
-        pt1Var.setTypeface(nm.o());
-        pt1Var.setWidthWrapContent(true);
-        addView(pt1Var, nqh.d(-2, -2.0f, 81, 16.0f, 0.0f, 16.0f, 40.33f));
-        hua huaVar = new hua(context);
-        this.h = huaVar;
-        huaVar.setTextSize(14);
-        huaVar.setTextColor(-2130706433);
-        huaVar.setGravity(1);
-        addView(huaVar, nqh.d(-2, -2.0f, 81, 16.0f, 0.0f, 16.0f, 20.66f));
-        imageReceiver.o0(nm.M(96.0f));
-        if (z) {
-            tub O0 = gj7.w1(i).O0(Long.valueOf(-j));
-            if (O0 == null) {
-                r = "";
-            } else {
-                r = O0.title;
-            }
-            sd0Var.o(O0);
-            imageReceiver.S(O0, sd0Var, null);
-            c = fj3.c(O0);
-            if (O0 != null) {
-                j2 = fj3.f(O0.emoji_status);
-            }
-        } else {
-            qzc f = b6f.h(i).f();
-            r = n6f.r(f);
-            sd0Var.p(f);
-            imageReceiver.S(f, sd0Var, null);
-            c = fj3.c(f);
-            if (f != null) {
-                j2 = fj3.f(f.emoji_status);
-            }
-        }
-        try {
-            r = nz3.m(r, null, false, null, 0);
-        } catch (Exception unused) {
-        }
-        this.f.l(r, false);
-        this.r.j(c, false);
-        this.f.setLeftDrawable(this.r);
-        this.s.j(j2, false);
-        this.f.i(this.s);
-        if (this.c) {
-            long j3 = -j;
-            tub O02 = gj7.w1(i).O0(Long.valueOf(j3));
-            vub P0 = gj7.w1(i).P0(j3);
-            if (P0 != null && P0.participants_count > 0) {
-                boolean V = pe2.V(O02);
-                hua huaVar2 = this.h;
-                int i4 = P0.participants_count;
-                if (V) {
-                    huaVar2.l(ki6.H(',', "Subscribers", i4), false);
-                } else {
-                    huaVar2.l(ki6.H(',', "Members", i4), false);
+        String str4 = mVar.G0.invoice.currency;
+        str4.getClass();
+        int i = 10;
+        char c = 65535;
+        switch (str4.hashCode()) {
+            case 65726:
+                if (str4.equals("BHD")) {
+                    c = 0;
+                    break;
                 }
-            } else if (O02 != null && O02.participants_count > 0) {
-                boolean V2 = pe2.V(O02);
-                hua huaVar3 = this.h;
-                int i5 = O02.participants_count;
-                if (V2) {
-                    huaVar3.l(ki6.H(',', "Subscribers", i5), false);
-                } else {
-                    huaVar3.l(ki6.H(',', "Members", i5), false);
+                break;
+            case 65759:
+                if (str4.equals("BIF")) {
+                    c = 1;
+                    break;
                 }
-            } else {
-                boolean t0 = pe2.t0(O02);
-                boolean V3 = pe2.V(O02);
-                hua huaVar4 = this.h;
-                if (V3) {
-                    if (t0) {
-                        i3 = 2131752247;
-                    } else {
-                        i3 = 2131752258;
-                    }
-                    huaVar4.l(ki6.M0(i3, null).toLowerCase(), false);
-                } else {
-                    if (t0) {
-                        i2 = 2131748277;
-                    } else {
-                        i2 = 2131748280;
-                    }
-                    huaVar4.l(ki6.M0(i2, null).toLowerCase(), false);
+                break;
+            case 66267:
+                if (str4.equals("BYR")) {
+                    c = 2;
+                    break;
                 }
-            }
-        } else {
-            this.h.l(ki6.M0(2131747391, null), false);
+                break;
+            case 66813:
+                if (str4.equals("CLF")) {
+                    c = 3;
+                    break;
+                }
+                break;
+            case 66823:
+                if (str4.equals("CLP")) {
+                    c = 4;
+                    break;
+                }
+                break;
+            case 67122:
+                if (str4.equals("CVE")) {
+                    c = 5;
+                    break;
+                }
+                break;
+            case 67712:
+                if (str4.equals("DJF")) {
+                    c = 6;
+                    break;
+                }
+                break;
+            case 70719:
+                if (str4.equals("GNF")) {
+                    c = 7;
+                    break;
+                }
+                break;
+            case 72732:
+                if (str4.equals("IQD")) {
+                    c = '\b';
+                    break;
+                }
+                break;
+            case 72801:
+                if (str4.equals("ISK")) {
+                    c = '\t';
+                    break;
+                }
+                break;
+            case 73631:
+                if (str4.equals("JOD")) {
+                    c = '\n';
+                    break;
+                }
+                break;
+            case 73683:
+                if (str4.equals("JPY")) {
+                    c = 11;
+                    break;
+                }
+                break;
+            case 74532:
+                if (str4.equals("KMF")) {
+                    c = '\f';
+                    break;
+                }
+                break;
+            case 74704:
+                if (str4.equals("KRW")) {
+                    c = '\r';
+                    break;
+                }
+                break;
+            case 74840:
+                if (str4.equals("KWD")) {
+                    c = 14;
+                    break;
+                }
+                break;
+            case 75863:
+                if (str4.equals("LYD")) {
+                    c = 15;
+                    break;
+                }
+                break;
+            case 76263:
+                if (str4.equals("MGA")) {
+                    c = 16;
+                    break;
+                }
+                break;
+            case 76618:
+                if (str4.equals("MRO")) {
+                    c = 17;
+                    break;
+                }
+                break;
+            case 78388:
+                if (str4.equals("OMR")) {
+                    c = 18;
+                    break;
+                }
+                break;
+            case 79710:
+                if (str4.equals("PYG")) {
+                    c = 19;
+                    break;
+                }
+                break;
+            case 81569:
+                if (str4.equals("RWF")) {
+                    c = 20;
+                    break;
+                }
+                break;
+            case 83210:
+                if (str4.equals("TND")) {
+                    c = 21;
+                    break;
+                }
+                break;
+            case 83974:
+                if (str4.equals("UGX")) {
+                    c = 22;
+                    break;
+                }
+                break;
+            case 84517:
+                if (str4.equals("UYI")) {
+                    c = 23;
+                    break;
+                }
+                break;
+            case 85132:
+                if (str4.equals("VND")) {
+                    c = 24;
+                    break;
+                }
+                break;
+            case 85367:
+                if (str4.equals("VUV")) {
+                    c = 25;
+                    break;
+                }
+                break;
+            case 86653:
+                if (str4.equals("XAF")) {
+                    c = 26;
+                    break;
+                }
+                break;
+            case 87087:
+                if (str4.equals("XOF")) {
+                    c = 27;
+                    break;
+                }
+                break;
+            case 87118:
+                if (str4.equals("XPF")) {
+                    c = 28;
+                    break;
+                }
+                break;
         }
-        setWillNotDraw(false);
-    }
-
-    public final void a(int i) {
-        int u0;
-        int u02;
-        xi7 xi7Var;
-        wie wieVar = this.a;
-        if (i >= 14) {
-            l01 l01Var = gj7.w1(b6f.w0).K3;
-            if (l01Var != null) {
-                xi7Var = l01Var.g(i);
-            } else {
-                xi7Var = null;
-            }
-            if (xi7Var != null) {
-                int f = xi7Var.f();
-                u0 = aje.u0(aje.j8[sd0.e(f)], wieVar);
-                u02 = aje.u0(aje.k8[sd0.e(f)], wieVar);
-            } else {
-                long j = i;
-                u0 = aje.u0(aje.j8[sd0.d(j)], wieVar);
-                u02 = aje.u0(aje.k8[sd0.d(j)], wieVar);
-            }
-        } else {
-            long j2 = i;
-            u0 = aje.u0(aje.j8[sd0.d(j2)], wieVar);
-            u02 = aje.u0(aje.k8[sd0.d(j2)], wieVar);
+        switch (c) {
+            case 0:
+            case '\b':
+            case '\n':
+            case 14:
+            case 15:
+            case 18:
+            case 21:
+                i = 1000;
+                break;
+            case 1:
+            case 2:
+            case 4:
+            case 5:
+            case 6:
+            case 7:
+            case '\t':
+            case 11:
+            case '\f':
+            case '\r':
+            case 16:
+            case 19:
+            case 20:
+            case 22:
+            case 23:
+            case 24:
+            case 25:
+            case 26:
+            case 27:
+            case 28:
+                i = 1;
+                break;
+            case 3:
+                i = 10000;
+                break;
+            case 17:
+                break;
+            default:
+                i = 100;
+                break;
         }
-        this.e.h(u0, u02);
-        invalidate();
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(aje.m8));
-        hashSet.add(Integer.valueOf(aje.u8));
-        hashSet.add(Integer.valueOf(aje.v8));
-        hashSet.add(Integer.valueOf(aje.h6));
-        hashSet.add(Integer.valueOf(aje.ii));
-        hashSet.add(Integer.valueOf(aje.b8));
-    }
-
-    public void b(int i, boolean z) {
-        xi7 g;
-        l01 l01Var = gj7.w1(this.b).L3;
-        if (l01Var == null) {
-            g = null;
+        String str5 = "";
+        if (a >= 0) {
+            str = str3.substring(0, a);
+            str2 = str3.substring(a + 1);
         } else {
-            g = l01Var.g(i);
+            str = str3;
+            str2 = "";
         }
-        c(g, z);
-    }
-
-    public final void c(xi7 xi7Var, boolean z) {
-        boolean o;
-        this.H = xi7Var;
-        wie wieVar = this.a;
-        if (wieVar != null) {
-            o = wieVar.a();
-        } else {
-            o = aje.I.o();
+        long longValue = Utilities.B(kh8.i(str, false)).longValue() * i;
+        long longValue2 = Utilities.B(kh8.i(str2, false)).longValue();
+        String valueOf = String.valueOf(longValue2);
+        String valueOf2 = String.valueOf(i - 1);
+        if (a > 0 && valueOf.length() > valueOf2.length()) {
+            if (this.e - a < valueOf.length()) {
+                substring = valueOf.substring(0, valueOf2.length());
+            } else {
+                substring = valueOf.substring(valueOf.length() - valueOf2.length());
+            }
+            longValue2 = Utilities.B(substring).longValue();
         }
-        pt1 pt1Var = this.f;
-        hua huaVar = this.h;
-        an anVar = this.r;
-        an anVar2 = this.s;
-        an anVar3 = this.w;
-        if (xi7Var != null) {
-            int i = xi7Var.a;
-            if (i != 0) {
-                anVar3.k(Integer.valueOf(i));
-            } else {
-                anVar3.k(Integer.valueOf(uc8.H0(xi7Var.c(o))));
+        Long valueOf3 = Long.valueOf(longValue + longValue2);
+        mVar.L0 = valueOf3;
+        if (mVar.G0.invoice.max_tip_amount != 0) {
+            long longValue3 = valueOf3.longValue();
+            long j2 = mVar.G0.invoice.max_tip_amount;
+            if (longValue3 > j2) {
+                mVar.L0 = Long.valueOf(j2);
             }
-            anVar2.k(Integer.valueOf(ro2.f(0.25f, xi7Var.m(aje.I.o()), -1)));
-            anVar.k(Integer.valueOf(ro2.f(0.25f, xi7Var.m(aje.I.o()), -1)));
-            int f = ro2.f(0.5f, xi7Var.m(o), xi7Var.n(o));
-            int i2 = aje.m8;
-            if (!aje.d1(aje.u0(i2, wieVar))) {
-                huaVar.setTextColor(f);
-            } else {
-                huaVar.setTextColor(aje.z(o, aje.u0(i2, wieVar), f, aje.u0(aje.b8, wieVar), f));
-            }
-            pt1Var.setTextColor(-1);
-        } else {
-            int i3 = aje.m8;
-            if (nm.B(aje.u0(i3, wieVar)) > 0.8f) {
-                anVar3.k(Integer.valueOf(aje.u0(aje.h6, wieVar)));
-            } else if (nm.B(aje.u0(i3, wieVar)) < 0.2f) {
-                anVar3.k(Integer.valueOf(aje.q1(0.5f, aje.u0(aje.u8, wieVar))));
-            } else {
-                anVar3.k(Integer.valueOf(uc8.H0(aje.u0(i3, wieVar))));
-            }
-            int i4 = aje.ii;
-            anVar2.k(Integer.valueOf(aje.u0(i4, wieVar)));
-            anVar.k(Integer.valueOf(aje.u0(i4, wieVar)));
-            huaVar.setTextColor(aje.u0(aje.v8, wieVar));
-            pt1Var.setTextColor(aje.u0(aje.u8, wieVar));
         }
-        this.I = (byte) 0;
-        this.x.c(xi7Var, z);
-        invalidate();
-    }
-
-    public final void d(long j, boolean z, boolean z2) {
-        boolean o;
-        int i;
-        int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-        an anVar = this.w;
+        int selectionStart = mVar.f[0].getSelectionStart();
+        mVar.q0 = true;
+        int i2 = (mVar.L0.longValue() > 0L ? 1 : (mVar.L0.longValue() == 0L ? 0 : -1));
+        EditTextBoldCursor[] editTextBoldCursorArr = mVar.f;
         if (i2 == 0) {
-            anVar.g(null, z2);
+            editTextBoldCursorArr[0].setText("");
         } else {
-            anVar.j(j, z2);
+            EditTextBoldCursor editTextBoldCursor = editTextBoldCursorArr[0];
+            str5 = fj6.D0().q(mVar.L0.longValue(), false, z, true, mVar.G0.invoice.currency);
+            editTextBoldCursor.setText(str5);
         }
-        wie wieVar = this.a;
-        if (wieVar != null) {
-            o = wieVar.a();
-        } else {
-            o = aje.I.o();
-        }
-        xi7 xi7Var = this.H;
-        if (xi7Var != null) {
-            int i3 = xi7Var.a;
-            if (i3 != 0) {
-                anVar.k(Integer.valueOf(i3));
+        if (j < mVar.L0.longValue() && j != 0 && this.a && selectionStart >= 0) {
+            EditTextBoldCursor editTextBoldCursor2 = mVar.f[0];
+            editTextBoldCursor2.setSelection(Math.min(selectionStart, editTextBoldCursor2.length()));
+        } else if (this.c && this.d != mVar.f[0].length()) {
+            EditTextBoldCursor editTextBoldCursor3 = mVar.f[0];
+            editTextBoldCursor3.setSelection(Math.max(0, Math.min(selectionStart, editTextBoldCursor3.length())));
+        } else if (!this.f && z && a >= 0) {
+            int a2 = a(str5);
+            EditTextBoldCursor[] editTextBoldCursorArr2 = mVar.f;
+            if (a2 > 0) {
+                editTextBoldCursorArr2[0].setSelection(a2 + 1);
             } else {
-                anVar.k(Integer.valueOf(uc8.H0(xi7Var.c(o))));
+                EditTextBoldCursor editTextBoldCursor4 = editTextBoldCursorArr2[0];
+                editTextBoldCursor4.setSelection(editTextBoldCursor4.length());
             }
         } else {
-            int i4 = aje.m8;
-            if (nm.B(aje.u0(i4, wieVar)) > 0.8f) {
-                anVar.k(Integer.valueOf(aje.u0(aje.h6, wieVar)));
-            } else if (nm.B(aje.u0(i4, wieVar)) < 0.2f) {
-                anVar.k(Integer.valueOf(aje.q1(0.5f, aje.v0(null, aje.u8, false))));
-            } else {
-                anVar.k(Integer.valueOf(uc8.H0(aje.v0(null, i4, false))));
-            }
+            EditTextBoldCursor editTextBoldCursor5 = mVar.f[0];
+            editTextBoldCursor5.setSelection(editTextBoldCursor5.length());
         }
-        xi7 xi7Var2 = this.H;
-        an anVar2 = this.s;
-        if (xi7Var2 != null) {
-            int e = xi7Var2.e(1, wieVar);
-            boolean o2 = this.H.o(o);
-            xi7 xi7Var3 = this.H;
-            if (o2) {
-                i = 4;
-            } else {
-                i = 2;
-            }
-            anVar2.k(Integer.valueOf(ro2.f(0.5f, e, xi7Var3.e(i, wieVar))));
-        } else {
-            anVar2.k(Integer.valueOf(aje.u0(aje.ii, wieVar)));
-        }
-        this.I = (byte) 1;
-        if (!z2) {
-            this.y.a(z);
-        }
-        invalidate();
+        this.f = z;
+        mVar.Z0();
+        this.b = null;
+        mVar.q0 = false;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        float f2;
-        int width = getWidth();
-        RectF rectF = this.J;
-        rectF.set((getWidth() - nm.M(86.0f)) / 2.0f, getHeight() - nm.M(168.0f), (nm.M(86.0f) + width) / 2.0f, getHeight() - nm.M(82.0f));
-        xya.c(canvas, this.w, getWidth(), getHeight(), 1.0f, rectF, 1.0f);
-        if (this.n) {
-            f = 18.0f;
-        } else {
-            f = 54.0f;
-        }
-        int M = nm.M(f);
-        ImageReceiver imageReceiver = this.d;
-        imageReceiver.o0(M);
-        imageReceiver.i0(rectF);
-        imageReceiver.g(canvas);
-        float width2 = (rectF.width() / 2.0f) + nm.M(4.0f);
-        if (this.n) {
-            f2 = 22.0f;
-        } else {
-            f2 = 58.0f;
-        }
-        float M2 = nm.M(f2);
-        canvas.drawRoundRect(rectF.centerX() - width2, rectF.centerY() - width2, rectF.centerX() + width2, rectF.centerY() + width2, M2, M2, this.x.a(rectF));
-        super.dispatchDraw(canvas);
-    }
-
-    public final void e(long j, boolean z, boolean z2) {
-        boolean o;
-        int j2;
-        int[] iArr;
-        an anVar = this.s;
-        anVar.j(j, z2);
-        anVar.m(z, z2);
-        wie wieVar = this.a;
-        if (wieVar != null) {
-            o = wieVar.a();
-        } else {
-            o = aje.I.o();
-        }
-        xi7 xi7Var = this.H;
-        if (xi7Var != null) {
-            int h = xi7Var.h(o);
-            boolean o2 = this.H.o(o);
-            xi7 xi7Var2 = this.H;
-            if (o2) {
-                if (o) {
-                    iArr = xi7Var2.h;
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        int length;
+        boolean z;
+        String str;
+        if (!this.n.q0) {
+            this.a = !TextUtils.isEmpty(charSequence);
+            this.b = null;
+            if (charSequence == null) {
+                length = 0;
+            } else {
+                length = charSequence.length();
+            }
+            this.d = length;
+            this.e = i;
+            if (i2 == 1 && i3 == 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            this.c = z;
+            if (z) {
+                String n = fj6.n(charSequence);
+                char charAt = n.charAt(i);
+                int a = a(n);
+                if (a >= 0) {
+                    str = n.substring(a + 1);
                 } else {
-                    iArr = xi7Var2.g;
+                    str = "";
                 }
-                j2 = iArr[4];
-            } else {
-                j2 = xi7Var2.j(o);
-            }
-            anVar.k(Integer.valueOf(ro2.f(0.5f, h, j2)));
-        } else {
-            anVar.k(Integer.valueOf(aje.u0(aje.ii, wieVar)));
-        }
-        this.I = (byte) 2;
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.w.a();
-        this.d.H();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.w.b();
-        this.d.J();
-    }
-
-    public void setForum(boolean z) {
-        if (this.n != z) {
-            invalidate();
-        }
-        this.n = z;
-    }
-
-    @Override
-    public final void updateColors() {
-        an anVar;
-        an anVar2;
-        pt1 pt1Var;
-        hua huaVar;
-        boolean o;
-        int j;
-        int[] iArr;
-        int e;
-        an anVar3 = this.w;
-        if (anVar3 != null && (anVar = this.s) != null && (anVar2 = this.r) != null && (pt1Var = this.f) != null && (huaVar = this.h) != null) {
-            wie wieVar = this.a;
-            try {
-                if (wieVar != null) {
-                    o = wieVar.a();
-                } else {
-                    o = aje.I.o();
-                }
-                xi7 xi7Var = this.H;
-                if (xi7Var != null) {
-                    int i = xi7Var.a;
-                    if (i != 0) {
-                        anVar3.k(Integer.valueOf(i));
-                    } else {
-                        anVar3.k(Integer.valueOf(uc8.H0(xi7Var.c(o))));
+                long longValue = Utilities.B(kh8.i(str, false)).longValue();
+                if ((charAt >= '0' && charAt <= '9') || (str.length() != 0 && longValue == 0)) {
+                    if (a > 0 && i > a && longValue == 0) {
+                        this.b = n.substring(0, a - 1);
+                        return;
                     }
-                    anVar2.k(Integer.valueOf(ro2.f(0.25f, this.H.m(aje.I.o()), -1)));
-                    byte b = this.I;
-                    if (b == 1) {
-                        int e2 = this.H.e(1, wieVar);
-                        boolean o2 = this.H.o(o);
-                        xi7 xi7Var2 = this.H;
-                        if (o2) {
-                            e = xi7Var2.e(4, wieVar);
-                        } else {
-                            e = xi7Var2.e(2, wieVar);
+                    return;
+                }
+                while (true) {
+                    int i4 = i - 1;
+                    if (i4 >= 0) {
+                        char charAt2 = n.charAt(i4);
+                        if (charAt2 >= '0' && charAt2 <= '9') {
+                            this.b = n.substring(0, i4).concat(n.substring(i));
+                            return;
                         }
-                        anVar.k(Integer.valueOf(ro2.f(0.5f, e2, e)));
+                        i = i4;
                     } else {
-                        xi7 xi7Var3 = this.H;
-                        if (b == 2) {
-                            int h = xi7Var3.h(o);
-                            boolean o3 = this.H.o(o);
-                            xi7 xi7Var4 = this.H;
-                            if (o3) {
-                                if (o) {
-                                    iArr = xi7Var4.h;
-                                } else {
-                                    iArr = xi7Var4.g;
-                                }
-                                j = iArr[4];
-                            } else {
-                                j = xi7Var4.j(o);
-                            }
-                            anVar.k(Integer.valueOf(ro2.f(0.5f, h, j)));
-                        } else {
-                            anVar.k(Integer.valueOf(ro2.f(0.25f, xi7Var3.m(aje.I.o()), -1)));
-                        }
+                        return;
                     }
-                    int f = ro2.f(0.5f, this.H.m(o), this.H.n(o));
-                    int i2 = aje.m8;
-                    if (!aje.d1(aje.u0(i2, wieVar))) {
-                        huaVar.setTextColor(f);
-                    } else {
-                        huaVar.setTextColor(aje.z(o, aje.u0(i2, wieVar), f, aje.u0(aje.b8, wieVar), f));
-                    }
-                    pt1Var.setTextColor(-1);
-                } else {
-                    int i3 = aje.m8;
-                    if (nm.B(aje.u0(i3, wieVar)) > 0.8f) {
-                        anVar3.k(Integer.valueOf(aje.u0(aje.h6, wieVar)));
-                    } else if (nm.B(aje.u0(i3, wieVar)) < 0.2f) {
-                        anVar3.k(Integer.valueOf(aje.q1(0.5f, aje.u0(aje.u8, wieVar))));
-                    } else {
-                        anVar3.k(Integer.valueOf(uc8.H0(aje.u0(i3, wieVar))));
-                    }
-                    int i4 = aje.ii;
-                    anVar.k(Integer.valueOf(aje.u0(i4, wieVar)));
-                    anVar2.k(Integer.valueOf(aje.u0(i4, wieVar)));
-                    huaVar.setTextColor(aje.u0(aje.v8, wieVar));
-                    pt1Var.setTextColor(aje.u0(aje.u8, wieVar));
                 }
-                invalidate();
-            } catch (Exception e3) {
-                tg4.g(e3, true);
             }
         }
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

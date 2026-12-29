@@ -1,62 +1,31 @@
 package defpackage;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public final class tw4 extends LinkedHashMap {
-    public static final int b = 0;
-    public final byte a;
+import android.os.Build;
+public abstract class tw4 implements ur7 {
+    public static final String a;
 
-    public tw4(int i, float f, boolean z, byte b2) {
-        super(i, f, z);
-        this.a = b2;
-    }
-
-    public final Matcher b(Pattern pattern, String str) {
-        Matcher matcher = (Matcher) get(pattern);
-        if (matcher == null) {
-            Matcher matcher2 = pattern.matcher(str);
-            put(pattern, matcher2);
-            return matcher2;
+    static {
+        StringBuilder sb = new StringBuilder("android.media:");
+        int i = Build.VERSION.SDK_INT;
+        sb.append(i);
+        a = sb.toString();
+        ?? yu5Var = new yu5(4);
+        yu5Var.f("video/avc", "video/3gpp", "video/mp4v-es");
+        if (i >= 24) {
+            yu5Var.c("video/hevc");
         }
-        matcher.reset(str);
-        return matcher;
-    }
-
-    @Override
-    public final boolean removeEldestEntry(Map.Entry entry) {
-        switch (this.a) {
-            case 0:
-                if (size() > 4) {
-                    return true;
-                }
-                return false;
-            case 1:
-                if (size() > 32) {
-                    return true;
-                }
-                return false;
-            case 2:
-                if (size() > 600) {
-                    return true;
-                }
-                return false;
-            case 3:
-                if (size() > 512) {
-                    return true;
-                }
-                return false;
-            case 4:
-                if (size() > 100) {
-                    return true;
-                }
-                return false;
-            default:
-                if (size() > 8192) {
-                    return true;
-                }
-                return false;
+        if (i >= 33) {
+            yu5Var.c("video/dolby-vision");
         }
+        if (i >= 34) {
+            yu5Var.c("video/av01");
+        }
+        if (i >= 36) {
+            yu5Var.c("video/apv");
+        }
+        yu5Var.g();
+        Object[] objArr = {"audio/mp4a-latm", "audio/3gpp", "audio/amr-wb"};
+        fxh.a(3, objArr);
+        fv5.o(3, objArr);
     }
 }

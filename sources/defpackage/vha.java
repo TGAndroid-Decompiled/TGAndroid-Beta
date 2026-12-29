@@ -1,36 +1,43 @@
 package defpackage;
 
-import java.io.FileInputStream;
-import java.io.IOException;
-public final class vha implements yga {
-    public final fia a;
+import android.content.Context;
+import android.text.TextUtils;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class vha extends LinearLayout {
+    public final rva a;
+    public final TextView b;
+    public final TextView c;
 
-    public vha(fia fiaVar) {
-        fiaVar.getClass();
-        this.a = fiaVar;
-    }
-
-    @Override
-    public final Object f() {
-        return new uha(this.a.a(null), null, null);
-    }
-
-    @Override
-    public final void h(Object obj, q3f q3fVar) {
-        byte[] bytes = m36.d.b(uha.Companion.serializer(), (uha) obj).getBytes(zl1.a);
-        bytes.getClass();
-        q3fVar.a.write(bytes);
-    }
-
-    @Override
-    public final Object o0(FileInputStream fileInputStream) {
-        try {
-            m36 m36Var = m36.d;
-            String str = new String(ntg.b(fileInputStream), zl1.a);
-            dm5 dm5Var = m36Var.b;
-            return (uha) m36Var.a(uha.Companion.serializer(), str);
-        } catch (Exception e) {
-            throw new IOException("Cannot parse session data", e);
-        }
+    public vha(Context context, ule uleVar) {
+        super(context);
+        setLayoutParams(new oh9(-1, -2));
+        setOrientation(0);
+        setGravity(16);
+        int M = nm.M(14.0f);
+        int i = M / 2;
+        setPadding(M, i, M, i);
+        rva rvaVar = new rva(context);
+        this.a = rvaVar;
+        addView(rvaVar, euh.c(40.0f, 40));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, euh.m(1.0f, 0, -1, 12, 0, 0));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        int i2 = yle.y8;
+        ane.X(textView, i2, uleVar);
+        textView.setTextSize(1, 16.0f);
+        textView.setTag(textView);
+        textView.setMaxLines(1);
+        linearLayout.addView(textView);
+        TextView textView2 = new TextView(context);
+        this.c = textView2;
+        ane.Y(textView2, ane.g(i2, 102), uleVar);
+        textView2.setTextSize(1, 14.0f);
+        textView2.setTag(textView2);
+        textView2.setMaxLines(1);
+        textView2.setEllipsize(TextUtils.TruncateAt.END);
+        linearLayout.addView(textView2);
     }
 }

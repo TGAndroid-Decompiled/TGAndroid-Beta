@@ -2,24 +2,27 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class urc extends rrc {
+import org.telegram.tgnet.TLObject;
+public final class urc extends TLObject {
+    public static final int a = 0;
+    public byte[] option;
+    public String text;
+
     @Override
     public final String getName() {
-        return "stickerSetMultiCovered";
+        return "sponsoredMessageReportOption";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.set = TLRPC.StickerSet.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.covers = Vector.deserialize(inputSerializedData, new wbe((byte) 11), z);
+        this.text = inputSerializedData.readString(z);
+        this.option = inputSerializedData.readByteArray(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(872932635);
-        this.set.serializeToStream(outputSerializedData);
-        Vector.serialize(outputSerializedData, this.covers);
+        outputSerializedData.writeInt32(1124938064);
+        outputSerializedData.writeString(this.text);
+        outputSerializedData.writeByteArray(this.option);
     }
 }

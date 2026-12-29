@@ -1,45 +1,30 @@
 package defpackage;
+public final class th7 implements vm7 {
+    public final mk7 a;
+    public final long b;
+    public final int c;
+    public final boolean d;
+    public final g8c e;
+    public final long f;
 
-import android.app.Activity;
-public final class th7 implements Runnable {
-    public final byte a;
-    public final Activity b;
-    public final ze c;
-
-    public th7(Activity activity, ze zeVar, byte b) {
-        this.a = b;
-        this.b = activity;
-        this.c = zeVar;
+    public th7(mk7 mk7Var, long j, int i, boolean z, g8c g8cVar, long j2) {
+        this.a = mk7Var;
+        this.b = j;
+        this.c = i;
+        this.d = z;
+        this.e = g8cVar;
+        this.f = j2;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ze zeVar = this.c;
-        Activity activity = this.b;
-        switch (b) {
-            case 0:
-                if (!activity.isFinishing()) {
-                    try {
-                        zeVar.dismiss();
-                        return;
-                    } catch (Exception e) {
-                        tg4.g(e, true);
-                        return;
-                    }
-                }
-                return;
-            default:
-                try {
-                    if (!activity.isFinishing()) {
-                        zeVar.dismiss();
-                        return;
-                    }
-                    return;
-                } catch (Exception e2) {
-                    tg4.g(e2, true);
-                    return;
-                }
+    public final void a(int i) {
+        mk7 mk7Var = this.a;
+        long e = mk7Var.getUserConfig().e();
+        long j = this.b;
+        if (j == e) {
+            mk7Var.J1().b();
         }
+        mk7Var.W(j, 2, this.c, Math.max(0, i), this.d, this.e, this.f);
+        mk7Var.H(1);
     }
 }

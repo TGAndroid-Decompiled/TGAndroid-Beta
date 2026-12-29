@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.ui.PasscodeActivity;
-public final class ox0 implements yua {
+public final class ox0 implements twa {
     public final byte a;
     public final Object b;
 
@@ -12,8 +12,8 @@ public final class ox0 implements yua {
 
     @Override
     public final void R(int i, boolean z) {
-        fo6 fo6Var;
-        h78 h78Var;
+        ap6 ap6Var;
+        z88 z88Var;
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
@@ -25,31 +25,31 @@ public final class ox0 implements yua {
                 }
                 return;
             case 1:
-                po6 po6Var = (po6) obj;
-                if (i > nm.M(20.0f) && po6Var.H1()) {
-                    nm.x1(po6Var.fragmentView);
+                kp6 kp6Var = (kp6) obj;
+                if (i > nm.M(20.0f) && kp6Var.H1()) {
+                    nm.x1(kp6Var.fragmentView);
                 }
-                if (i <= nm.M(20.0f) && (fo6Var = po6Var.X) != null) {
-                    fo6Var.run();
-                    po6Var.X = null;
+                if (i <= nm.M(20.0f) && (ap6Var = kp6Var.X) != null) {
+                    ap6Var.run();
+                    kp6Var.X = null;
                     return;
                 }
                 return;
             case 2:
                 PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
-                if (i >= nm.M(20.0f) && (h78Var = passcodeActivity.X) != null) {
-                    h78Var.run();
+                if (i >= nm.M(20.0f) && (z88Var = passcodeActivity.X) != null) {
+                    z88Var.run();
                     passcodeActivity.X = null;
                     return;
                 }
                 return;
             default:
-                jsf jsfVar = (jsf) obj;
+                dwf dwfVar = (dwf) obj;
                 if (i <= nm.M(20.0f)) {
                     i = 0;
                 }
-                jsfVar.n = i;
-                jsfVar.onInsets(jsfVar.r, jsfVar.s, jsfVar.w, jsfVar.x);
+                dwfVar.n = i;
+                dwfVar.onInsets(dwfVar.r, dwfVar.s, dwfVar.w, dwfVar.x);
                 return;
         }
     }

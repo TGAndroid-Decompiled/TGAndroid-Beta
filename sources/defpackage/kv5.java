@@ -1,19 +1,22 @@
 package defpackage;
 
 import j$.util.Objects;
-public final class kv5 extends b5f {
-    public int b;
+import java.util.Map;
+public final class kv5 extends s8f {
+    public final s8f b;
     public Object c;
-    public final b5f d;
+    public s8f d;
 
-    public kv5(b5f b5fVar) {
+    public kv5(gv5 gv5Var) {
         super((byte) 0);
-        this.d = b5fVar;
+        this.b = gv5Var.e.entrySet().n();
+        this.c = null;
+        this.d = r16.e;
     }
 
     @Override
     public final boolean hasNext() {
-        if (this.b <= 0 && !this.d.hasNext()) {
+        if (!this.d.hasNext() && !this.b.hasNext()) {
             return false;
         }
         return true;
@@ -21,16 +24,13 @@ public final class kv5 extends b5f {
 
     @Override
     public final Object next() {
-        int i = this.b;
-        if (i <= 0) {
-            iz7 iz7Var = (iz7) this.d.next();
-            this.c = iz7Var.a;
-            i = iz7Var.a();
-            this.b = i;
+        if (!this.d.hasNext()) {
+            Map.Entry entry = (Map.Entry) this.b.next();
+            this.c = entry.getKey();
+            this.d = ((av5) entry.getValue()).n();
         }
-        this.b = i - 1;
         Object obj = this.c;
         Objects.requireNonNull(obj);
-        return obj;
+        return new bv5(obj, this.d.next());
     }
 }

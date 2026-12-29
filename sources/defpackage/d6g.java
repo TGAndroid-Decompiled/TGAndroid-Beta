@@ -1,62 +1,36 @@
 package defpackage;
+public final class d6g {
+    public final byte a;
+    public final long b;
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-public final class d6g extends p75 {
-    public final Bundle F;
-
-    public d6g(ai4 ai4Var, w75 w75Var, x75 x75Var, Context context, Looper looper) {
-        super(212, ai4Var, w75Var, x75Var, context, looper);
-        this.F = new Bundle();
+    public d6g(int i, long j) {
+        this.a = i;
+        this.b = j;
     }
 
-    @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof d6g) {
+                d6g d6gVar = (d6g) obj;
+                if (this.a == d6gVar.a && this.b == d6gVar.b) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.identity.internal.ISignInService");
-        if (queryLocalInterface instanceof x6g) {
-            return (x6g) queryLocalInterface;
-        }
-        return new o1g(iBinder, "com.google.android.gms.auth.api.identity.internal.ISignInService", (byte) 2);
-    }
-
-    @Override
-    public final sc4[] f() {
-        return ngg.b;
-    }
-
-    @Override
-    public final Bundle h() {
-        return this.F;
-    }
-
-    @Override
-    public final int i() {
-        return 17895000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.auth.api.identity.internal.ISignInService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.auth.api.identity.service.signin.START";
-    }
-
-    @Override
-    public final boolean p() {
         return true;
     }
 
-    @Override
-    public final boolean x() {
-        return true;
+    public final int hashCode() {
+        long j = this.b;
+        return ((this.a ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j));
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("EventRecord{eventType=");
+        sb.append((int) this.a);
+        sb.append(", eventTimestamp=");
+        return zt6.r(sb, this.b, "}");
     }
 }

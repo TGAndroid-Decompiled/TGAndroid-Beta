@@ -9,17 +9,17 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.l;
-public final class dw extends View implements bhe, mx {
-    public final kp5 a;
+public final class dw extends View implements xje, mx {
+    public final mp5 a;
     public final my b;
     public kx c;
     public int d;
     public int e;
     public TL_iv.pageBlockFooter f;
 
-    public dw(Activity activity, kp5 kp5Var, my myVar) {
+    public dw(Activity activity, mp5 mp5Var, my myVar) {
         super(activity);
-        this.a = kp5Var;
+        this.a = mp5Var;
         this.b = myVar;
     }
 
@@ -30,7 +30,7 @@ public final class dw extends View implements bhe, mx {
             return -1;
         }
         int i = kxVar.s;
-        return vs8.i(this.a, 18.0f, kxVar.m() + i);
+        return nu8.i(this.a, 18.0f, kxVar.m() + i);
     }
 
     @Override
@@ -40,7 +40,7 @@ public final class dw extends View implements bhe, mx {
             return -1;
         }
         int i = kxVar.s;
-        return vs8.D(this.a, 18.0f, kxVar.n() + i);
+        return nu8.D(this.a, 18.0f, kxVar.n() + i);
     }
 
     @Override
@@ -50,11 +50,11 @@ public final class dw extends View implements bhe, mx {
             return -1;
         }
         int i = kxVar.s;
-        return vs8.D(this.a, 18.0f, kxVar.o() + i);
+        return nu8.D(this.a, 18.0f, kxVar.o() + i);
     }
 
     public int getMinWidth() {
-        return vs8.a(this);
+        return nu8.a(this);
     }
 
     @Override
@@ -89,15 +89,15 @@ public final class dw extends View implements bhe, mx {
             return;
         }
         kx kxVar = this.c;
-        kp5 kp5Var = this.a;
+        mp5 mp5Var = this.a;
         if (kxVar != null) {
             canvas.save();
             canvas.translate(this.d, this.e);
-            l.s(kp5Var, canvas, this, 0);
+            l.s(mp5Var, canvas, this, 0);
             this.c.d(canvas, this);
             canvas.restore();
         }
-        l.r(canvas, kp5Var, this.f, getMeasuredHeight());
+        l.r(canvas, mp5Var, this.f, getMeasuredHeight());
     }
 
     @Override
@@ -124,37 +124,37 @@ public final class dw extends View implements bhe, mx {
         TL_iv.pageBlockFooter pageblockfooter = this.f;
         if (pageblockfooter != null) {
             int i4 = pageblockfooter.level;
-            kp5 kp5Var = this.a;
+            mp5 mp5Var = this.a;
             i3 = 0;
             if (i4 == 0) {
-                kp5Var.getClass();
+                mp5Var.getClass();
                 this.e = nm.M(8.0f);
-                kp5Var.getClass();
+                mp5Var.getClass();
                 this.d = nm.M(18.0f);
             } else {
                 this.e = 0;
-                kp5Var.getClass();
+                mp5Var.getClass();
                 this.d = nm.M((this.f.level * 14) + 18);
             }
             TL_iv.RichText richText = this.f.text;
-            kp5 kp5Var2 = this.a;
-            int i5 = vs8.i(kp5Var2, 36.0f, size) - this.d;
+            mp5 mp5Var2 = this.a;
+            int i5 = nu8.i(mp5Var2, 36.0f, size) - this.d;
             TL_iv.pageBlockFooter pageblockfooter2 = this.f;
             my myVar = this.b;
             if (myVar != null && myVar.K) {
-                alignment = t8b.a();
+                alignment = mab.a();
             } else {
                 alignment = Layout.Alignment.ALIGN_NORMAL;
             }
             dwVar = this;
-            kx n = l.n(kp5Var2, dwVar, null, richText, i5, 0, pageblockfooter2, alignment, 0, this.b);
+            kx n = l.n(mp5Var2, dwVar, null, richText, i5, 0, pageblockfooter2, alignment, 0, this.b);
             dwVar.c = n;
             if (n != null) {
                 int height = n.d.getHeight();
                 if (dwVar.f.level > 0) {
-                    D = vs8.D(kp5Var, 8.0f, height);
+                    D = nu8.D(mp5Var, 8.0f, height);
                 } else {
-                    D = vs8.D(kp5Var, 16.0f, height);
+                    D = nu8.D(mp5Var, 16.0f, height);
                 }
                 i3 = D;
                 kx kxVar = dwVar.c;

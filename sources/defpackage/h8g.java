@@ -1,55 +1,73 @@
 package defpackage;
 
+import android.os.Bundle;
 import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class h8g extends c4 {
-    public static final Parcelable.Creator<h8g> CREATOR = new f7g((byte) 12);
-    public final int a;
-    public final int b;
-    public final long c;
-    public final long d;
+import android.os.RemoteException;
+import android.view.View;
+import j$.util.Objects;
+public final class h8g {
+    public final byte a;
+    public final us2 b;
 
-    public h8g(int i, int i2, long j, long j2) {
-        this.a = i;
-        this.b = i2;
-        this.c = j;
-        this.d = j2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof h8g) {
-            h8g h8gVar = (h8g) obj;
-            if (this.a == h8gVar.a && this.b == h8gVar.b && this.c == h8gVar.c && this.d == h8gVar.d) {
-                return true;
-            }
+    public h8g(us2 us2Var, byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                Objects.requireNonNull(us2Var);
+                this.b = us2Var;
+                return;
+            default:
+                Objects.requireNonNull(us2Var);
+                this.b = us2Var;
+                return;
         }
-        return false;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), Integer.valueOf(this.a), Long.valueOf(this.d), Long.valueOf(this.c)});
+    public final int a() {
+        switch (this.a) {
+            case 0:
+                return 1;
+            default:
+                return 5;
+        }
     }
 
-    public final String toString() {
-        StringBuilder p = du2.p("NetworkLocationStatus: Wifi status: ", this.a, " Cell status: ", this.b, " elapsed time NS: ");
-        p.append(this.d);
-        p.append(" system time ms: ");
-        p.append(this.c);
-        return p.toString();
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = wwh.r(parcel, 20293);
-        wwh.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        wwh.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        wwh.q(parcel, 3, 8);
-        parcel.writeLong(this.c);
-        wwh.q(parcel, 4, 8);
-        parcel.writeLong(this.d);
-        wwh.s(parcel, r);
+    public final void b() {
+        byte b = this.a;
+        us2 us2Var = this.b;
+        switch (b) {
+            case 0:
+                sbg sbgVar = (sbg) us2Var.a;
+                p8a p8aVar = (p8a) sbgVar.b;
+                e2i e2iVar = (e2i) sbgVar.c;
+                try {
+                    Bundle bundle = new Bundle();
+                    Parcel R = e2iVar.R();
+                    smg.b(R, bundle);
+                    e2iVar.V(R, 2);
+                    ong.b(bundle, null);
+                    Parcel Q = e2iVar.Q(e2iVar.R(), 8);
+                    pr5 T = u08.T(Q.readStrongBinder());
+                    Q.recycle();
+                    sbgVar.d = (View) u08.U(T);
+                    p8aVar.removeAllViews();
+                    p8aVar.addView((View) sbgVar.d);
+                    return;
+                } catch (RemoteException e) {
+                    i3g.k(e);
+                    return;
+                }
+            default:
+                sbg sbgVar2 = (sbg) us2Var.a;
+                sbgVar2.getClass();
+                try {
+                    e2i e2iVar2 = (e2i) sbgVar2.c;
+                    e2iVar2.V(e2iVar2.R(), 3);
+                    return;
+                } catch (RemoteException e2) {
+                    i3g.k(e2);
+                    return;
+                }
+        }
     }
 }

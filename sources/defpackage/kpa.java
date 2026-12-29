@@ -1,171 +1,130 @@
 package defpackage;
 
-import android.content.SharedPreferences;
+import android.os.Bundle;
+import android.util.SparseArray;
 import java.util.ArrayList;
-import java.util.Arrays;
-import org.telegram.messenger.video.VideoAds;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import java.util.Collections;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.StickersActivity;
-import org.telegram.ui.WallpapersListActivity;
-public final class kpa implements RequestDelegate {
-    public final byte a;
-    public final Object b;
+import org.telegram.ui.ProfileActivity;
+public final class kpa implements pu4, an7, um3 {
+    public final nsa a;
 
-    public kpa(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public kpa(nsa nsaVar) {
+        this.a = nsaVar;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        String G;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                nm.h3(new xna((lpa) obj, tL_error, tLObject, (byte) 2));
-                return;
-            case 1:
-                nm.h3(new r0b(tLObject, (mo9) obj, (byte) 10));
-                return;
-            case 2:
-                nm.h3(new r0b((f5b) obj, tLObject, (byte) 12));
-                return;
-            case 3:
-                j8b j8bVar = (j8b) obj;
-                if (emb.d(hqb.boolTrue, tLObject)) {
-                    xl7.b0(j8bVar.l1).o1(new ArrayList(Arrays.asList(j8bVar.E1.k)), true, true, true, 0, false, 0, 0L);
-                    return;
-                }
-                return;
-            case 4:
-                nm.h3(new zbb((StickersActivity) obj, (byte) 1));
-                return;
-            case 5:
-                nm.h3(new xna((tcb) obj, tL_error, tLObject, (byte) 25));
-                return;
-            case 6:
-                nm.h3(new r0b((xw1) obj, tL_error, (byte) 20));
-                return;
-            case 7:
-                nm.h3(new zya((ohb) obj, (byte) 21));
-                return;
-            case 8:
-                nm.h3(new r0b((rdb) obj, tLObject, (byte) 21));
-                return;
-            case 9:
-                nm.h3(new r0b((sdb) obj, tLObject, (byte) 23));
-                return;
-            case 10:
-                nm.h3(new oeb((kgb) obj, tLObject, (byte) 10));
-                return;
-            case 11:
-                nm.h3(new oeb((zgb) obj, tLObject, (byte) 11));
-                return;
-            case 12:
-                dse dseVar = (dse) obj;
-                if (tL_error == null) {
-                    jcd jcdVar = (jcd) tLObject;
-                    ArrayList arrayList = new ArrayList();
-                    for (int i = 0; i < jcdVar.chats.size(); i++) {
-                        tub tubVar = jcdVar.chats.get(i);
-                        int currentTime = (dseVar.getConnectionsManager().getCurrentTime() - jcdVar.dates.get(i).intValue()) / 86400;
-                        if (currentTime < 30) {
-                            G = ki6.G(currentTime, "Days", new Object[0]);
-                        } else if (currentTime < 365) {
-                            G = ki6.G(currentTime / 30, "Months", new Object[0]);
-                        } else {
-                            G = ki6.G(currentTime / 365, "Years", new Object[0]);
-                        }
-                        if (pe2.n0(tubVar)) {
-                            arrayList.add(ki6.a0("InactiveChatSignature", null, 2131748853, ki6.G(tubVar.participants_count, "Members", new Object[0]), G));
-                        } else if (pe2.T(tubVar)) {
-                            arrayList.add(ki6.a0("InactiveChannelSignature", null, 2131748854, G));
-                        } else {
-                            arrayList.add(ki6.a0("InactiveChatSignature", null, 2131748853, ki6.G(tubVar.participants_count, "Members", new Object[0]), G));
-                        }
-                    }
-                    nm.h3(new pdb(dseVar, arrayList, jcdVar, (byte) 16));
-                    return;
-                }
-                return;
-            case 13:
-                tte tteVar = (tte) obj;
-                if (tLObject != null) {
-                    tteVar.getMessagesController().f4((ezc) tLObject, false);
-                    return;
-                } else {
-                    tteVar.getClass();
-                    return;
-                }
-            case 14:
-                nwe nweVar = (nwe) obj;
-                if (tLObject != null) {
-                    ezc ezcVar = (ezc) tLObject;
-                    gj7.w1(nweVar.e).f4(ezcVar, false);
-                    if (!ezcVar.chats.isEmpty()) {
-                        nm.i3(new joe(nweVar, ezcVar, (byte) 7), 1000L);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 15:
-                nm.h3(new joe((yye) obj, tLObject, (byte) 11));
-                return;
-            case 16:
-                f1f f1fVar = (f1f) obj;
-                f1fVar.getClass();
-                nm.h3(new pdb(f1fVar, tL_error, tLObject, (byte) 21));
-                return;
-            case 17:
-                int i2 = UndoView.m0;
-                nm.h3(new joe((UndoView) obj, tLObject, (byte) 19));
-                return;
-            case 18:
-                nm.h3(new joe((z4f) obj, tLObject, (byte) 21));
-                return;
-            case 19:
-                b6f b6fVar = (b6f) obj;
-                b6fVar.getClass();
-                nm.h3(new joe(b6fVar, tLObject, (byte) 22));
-                return;
-            case 20:
-                f6f f6fVar = (f6f) obj;
-                f6fVar.getClass();
-                nm.h3(new joe(f6fVar, tLObject, (byte) 23));
-                return;
-            case 21:
-                nm.h3(new joe((u6f) obj, tLObject, (byte) 24));
-                return;
-            case 22:
-                ((VideoAds) obj).lambda$load$1(tLObject, tL_error);
-                return;
-            case 23:
-                VoIPService.lambda$updateServerConfig$104((SharedPreferences) obj, tLObject, tL_error);
-                return;
-            case 24:
-                WallpapersListActivity wallpapersListActivity = (WallpapersListActivity) obj;
-                wallpapersListActivity.getClass();
-                nm.h3(new ehf(wallpapersListActivity, (byte) 25));
-                return;
-            case 25:
-                ttf ttfVar = (ttf) obj;
-                if (tLObject != null) {
-                    nm.h3(new qkf(ttfVar, tLObject, (byte) 25));
-                    return;
-                }
-                return;
-            case 26:
-                nm.h3(new gvf((hvf) obj, tLObject, (byte) 0));
-                return;
-            default:
-                nm.h3(new gvf(tLObject, (eyf) obj));
-                return;
+    public final boolean K() {
+        return false;
+    }
+
+    @Override
+    public final void a(String str) {
+        this.a.D0(str);
+    }
+
+    public final void b(boolean z) {
+        nsa nsaVar = this.a;
+        if (!z) {
+            nsaVar.requestLayout();
         }
+        nsaVar.setVisibleHeight(nsaVar.D1);
+    }
+
+    @Override
+    public final boolean t(an3 an3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, xxe xxeVar) {
+        UndoView undoView;
+        nsa nsaVar = this.a;
+        SparseArray[] sparseArrayArr = nsaVar.S0;
+        e eVar = nsaVar.k1;
+        ArrayList arrayList2 = new ArrayList();
+        boolean z3 = true;
+        int i3 = 1;
+        while (true) {
+            int i4 = 0;
+            if (i3 < 0) {
+                break;
+            }
+            ArrayList arrayList3 = new ArrayList();
+            for (int i5 = 0; i5 < sparseArrayArr[i3].size(); i5++) {
+                arrayList3.add(Integer.valueOf(sparseArrayArr[i3].keyAt(i5)));
+            }
+            Collections.sort(arrayList3);
+            int size = arrayList3.size();
+            while (i4 < size) {
+                Object obj = arrayList3.get(i4);
+                i4++;
+                Integer num = (Integer) obj;
+                if (num.intValue() > 0) {
+                    arrayList2.add((dc7) sparseArrayArr[i3].get(num.intValue()));
+                }
+            }
+            sparseArrayArr[i3].clear();
+            i3--;
+        }
+        nsaVar.T0 = 0;
+        nsaVar.s1(false);
+        zra zraVar = nsaVar.K;
+        if (zraVar != null) {
+            zraVar.x.clear();
+        }
+        UndoView undoView2 = null;
+        if (arrayList.size() <= 1 && ((bn7) arrayList.get(0)).a != eVar.getUserConfig().e() && charSequence == null) {
+            long j = ((bn7) arrayList.get(0)).a;
+            Bundle m = eu2.m("scrollToTopOnResume", true);
+            if (gj3.B(j)) {
+                m.putInt("enc_id", (int) (j & 4294967295L));
+            } else {
+                if (gj3.D(j)) {
+                    m.putLong("user_id", j);
+                } else {
+                    m.putLong("chat_id", -j);
+                }
+                if (!eVar.getMessagesController().C(m, an3Var, null, null)) {
+                    return true;
+                }
+            }
+            eVar.getNotificationCenter().k(ex7.s, new Object[0]);
+            yv1 yv1Var = new yv1(m);
+            lt4.a(yv1Var, (bn7) arrayList.get(0));
+            an3Var.presentFragment(yv1Var, true);
+            yv1Var.tc(arrayList2);
+            return true;
+        }
+        nsaVar.P1(true);
+        int i6 = 0;
+        while (i6 < arrayList.size()) {
+            long j2 = ((bn7) arrayList.get(i6)).a;
+            if (charSequence != null) {
+                eVar.getSendMessagesHelper().q0(mha.c(charSequence.toString(), j2, null, null, null, true, null, null, null, true, 0, 0, null, false));
+            }
+            eVar.getSendMessagesHelper().p0(arrayList2, j2, false, false, true, 0, 0, null, -1, 0L, 0L, null);
+            i6++;
+            z3 = z3;
+            undoView2 = undoView2;
+        }
+        boolean z4 = z3;
+        UndoView undoView3 = undoView2;
+        an3Var.finishFragment();
+        if (eVar instanceof ProfileActivity) {
+            undoView = ((ProfileActivity) eVar).P;
+        } else {
+            undoView = undoView3;
+        }
+        if (undoView != null) {
+            if (arrayList.size() == z4) {
+                undoView.m(((bn7) arrayList.get(0)).a, Integer.valueOf(arrayList2.size()), 53);
+                return z4;
+            }
+            undoView.k(0L, 53, Integer.valueOf(arrayList2.size()), Integer.valueOf(arrayList.size()), null, null);
+            return z4;
+        }
+        return z4;
+    }
+
+    @Override
+    public final boolean w(an3 an3Var) {
+        return false;
     }
 }

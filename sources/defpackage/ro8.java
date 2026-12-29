@@ -1,92 +1,183 @@
 package defpackage;
 
-import android.os.Handler;
-public final class ro8 implements axe {
-    public final d1a a;
-    public final dy3 b = new dy3((byte) 9, false);
-    public final lm7 c = new lm7();
-    public long d = -9223372036854775807L;
-    public final so8 e;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.messenger.Utilities;
+public abstract class ro8 extends View {
+    public Bitmap a;
+    public final Paint b;
+    public final Paint c;
+    public final Paint d;
+    public float e;
+    public float f;
+    private Path h;
+    public final Rect n;
+    public final RectF r;
+    public int s;
+    public boolean w;
+    public pv2 x;
+    public float y;
 
-    public ro8(so8 so8Var, bl2 bl2Var) {
-        this.e = so8Var;
-        this.a = new d1a(bl2Var, null, null);
+    public ro8(Context context, Bitmap bitmap) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.b = paint;
+        Paint paint2 = new Paint(1);
+        this.c = paint2;
+        Paint paint3 = new Paint(1);
+        this.d = paint3;
+        this.e = 0.5f;
+        this.f = 0.5f;
+        this.h = new Path();
+        this.n = new Rect();
+        this.r = new RectF();
+        this.a = bitmap;
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        paint.setStrokeWidth(nm.M(4.0f));
+        paint.setColor(-1);
+        paint2.setStyle(style);
+        paint2.setStrokeWidth(nm.M(1.0f));
+        paint2.setColor(-1711276033);
+        paint3.setStyle(style);
+        paint3.setStrokeWidth(nm.M(12.0f));
+    }
+
+    public final void a(boolean z) {
+        if (this.w) {
+            return;
+        }
+        this.w = true;
+        ValueAnimator duration = ValueAnimator.ofFloat(1.0f, 0.0f).setDuration(150L);
+        duration.setInterpolator(i63.f);
+        duration.addUpdateListener(new na6(this, (byte) 23));
+        duration.addListener(new wl4(this, z, (byte) 21));
+        duration.start();
     }
 
     @Override
-    public final void a(long j, int i, int i2, int i3, zwe zweVar) {
-        long j2;
-        long j3;
-        this.a.a(j, i, i2, i3, zweVar);
-        while (this.a.A(false)) {
-            lm7 lm7Var = this.c;
-            lm7Var.clear();
-            if (this.a.F(this.b, lm7Var, 0, false) == -4) {
-                lm7Var.c();
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        ((fo2) this).H.q1.e();
+        this.a.recycle();
+        this.a = null;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Bitmap bitmap;
+        super.onDraw(canvas);
+        float min = Math.min(getWidth(), getHeight()) * 0.2f;
+        float width = this.e * getWidth();
+        float height = this.f * getHeight();
+        int round = Math.round(this.e * this.a.getWidth());
+        int round2 = Math.round(this.f * this.a.getHeight());
+        int pixel = this.a.getPixel(Utilities.j(round, bitmap.getWidth() - 1, 0), Utilities.j(round2, this.a.getHeight() - 1, 0));
+        this.s = pixel;
+        Paint paint = this.d;
+        paint.setColor(pixel);
+        float f = this.y;
+        if (f != 0.0f && f != 1.0f) {
+            RectF rectF = nm.P;
+            rectF.set(width - min, height - min, width + min, height + min);
+            canvas.saveLayerAlpha(rectF, (int) (this.y * 255.0f), 31);
+        } else {
+            canvas.save();
+        }
+        float f2 = (this.y * 0.5f) + 0.5f;
+        canvas.scale(f2, f2, width, height);
+        this.h.rewind();
+        Path path = this.h;
+        Path.Direction direction = Path.Direction.CW;
+        path.addCircle(width, height, min, direction);
+        canvas.clipPath(this.h);
+        Rect rect = this.n;
+        rect.set(round - 4, round2 - 4, round + 4, round2 + 4);
+        RectF rectF2 = this.r;
+        rectF2.set(width - min, height - min, width + min, height + min);
+        canvas.drawBitmap(this.a, rect, rectF2, (Paint) null);
+        float strokeWidth = min - (paint.getStrokeWidth() / 2.0f);
+        canvas.drawCircle(width, height, strokeWidth, paint);
+        float strokeWidth2 = strokeWidth - (paint.getStrokeWidth() / 2.0f);
+        Paint paint2 = this.b;
+        float strokeWidth3 = strokeWidth2 - (paint2.getStrokeWidth() / 2.0f);
+        canvas.drawCircle(width, height, strokeWidth3, paint2);
+        float strokeWidth4 = strokeWidth3 - (paint2.getStrokeWidth() / 2.0f);
+        this.h.rewind();
+        this.h.addCircle(width, height, strokeWidth4, direction);
+        canvas.clipPath(this.h);
+        float f3 = (strokeWidth4 * 2.0f) / 8.0f;
+        this.h.rewind();
+        float f4 = -3.5f;
+        for (float f5 = -3.5f; f5 < 4.5f; f5 += 1.0f) {
+            float f6 = (f5 * f3) + width;
+            this.h.moveTo(f6, height - strokeWidth4);
+            this.h.lineTo(f6, height + strokeWidth4);
+        }
+        while (true) {
+            int i = (f4 > 4.5f ? 1 : (f4 == 4.5f ? 0 : -1));
+            Path path2 = this.h;
+            if (i < 0) {
+                float f7 = (f4 * f3) + height;
+                path2.moveTo(width - strokeWidth4, f7);
+                this.h.lineTo(width + strokeWidth4, f7);
+                f4 += 1.0f;
             } else {
-                lm7Var = null;
+                canvas.drawPath(path2, this.c);
+                float f8 = f3 / 2.0f;
+                rectF2.set(width - f8, height - f8, width + f8, height + f8);
+                canvas.drawRoundRect(rectF2, nm.M(1.0f), nm.M(1.0f), paint2);
+                canvas.restore();
+                return;
             }
-            if (lm7Var != null) {
-                long j4 = lm7Var.e;
-                jm7 a = this.e.c.a(lm7Var);
-                if (a != null) {
-                    l84 l84Var = (l84) a.a[0];
-                    String str = l84Var.a;
-                    String str2 = l84Var.b;
-                    if ("urn:mpeg:dash:event:2012".equals(str) && ("1".equals(str2) || "2".equals(str2) || "3".equals(str2))) {
-                        try {
-                            j3 = t7f.a0(t7f.t(l84Var.e));
-                        } catch (c78 unused) {
-                            j3 = -9223372036854775807L;
-                        }
-                        if (j3 != -9223372036854775807L) {
-                            qo8 qo8Var = new qo8(j4, j3);
-                            Handler handler = this.e.d;
-                            handler.sendMessage(handler.obtainMessage(1, qo8Var));
-                        }
+        }
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        if (i != 0 && i2 != 0 && i3 != 0 && i4 != 0 && isLaidOut()) {
+            this.e = (i3 * this.e) / i;
+            this.f = (i4 * this.f) / i2;
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked != 0) {
+            if (actionMasked != 1) {
+                if (actionMasked != 2) {
+                    if (actionMasked != 3) {
+                        return true;
                     }
+                    a(false);
+                    return true;
                 }
+                this.e = motionEvent.getX() / getWidth();
+                this.f = motionEvent.getY() / getHeight();
+                invalidate();
+                return true;
             }
+            a(true);
+            return true;
         }
-        d1a d1aVar = this.a;
-        y0a y0aVar = d1aVar.a;
-        synchronized (d1aVar) {
-            int i4 = d1aVar.s;
-            if (i4 == 0) {
-                j2 = -1;
-            } else {
-                j2 = d1aVar.j(i4);
-            }
-        }
-        y0aVar.b(j2);
+        this.e = motionEvent.getX() / getWidth();
+        this.f = motionEvent.getY() / getHeight();
+        invalidate();
+        getParent().requestDisallowInterceptTouchEvent(true);
+        return true;
     }
 
-    @Override
-    public final void b(z68 z68Var, int i, int i2) {
-        this.a.b(z68Var, i, 0);
-    }
-
-    @Override
-    public final int c(z83 z83Var, int i, boolean z) {
-        return this.a.c(z83Var, i, z);
-    }
-
-    @Override
-    public final void e(int i, z68 z68Var) {
-        b(z68Var, i, 0);
-    }
-
-    @Override
-    public final int f(z83 z83Var, int i, boolean z) {
-        return c(z83Var, i, z);
-    }
-
-    @Override
-    public final void g(dt4 dt4Var) {
-        this.a.g(dt4Var);
-    }
-
-    @Override
-    public final void d(long j) {
+    public void setColorListener(pv2 pv2Var) {
+        this.x = pv2Var;
     }
 }

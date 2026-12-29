@@ -2,41 +2,40 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class wod extends TLMethod {
+    public y5c after_id;
     private int flags;
-    public String phone_code_hash;
-    public String phone_number;
-    public String reason;
+    public y5c id;
+    public boolean unsave;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return r5d.a(inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override
     public final String getName() {
-        return "auth.resendCode";
+        return "account.saveMusic";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(-890997469);
-        int i = this.flags;
-        if (this.reason != null) {
-            z = true;
-        } else {
+        outputSerializedData.writeInt32(-1301859671);
+        boolean z = true;
+        int flag = TLObject.setFlag(this.flags, 1, this.unsave);
+        this.flags = flag;
+        if (this.after_id == null) {
             z = false;
         }
-        int flag = TLObject.setFlag(i, 1, z);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeString(this.phone_number);
-        outputSerializedData.writeString(this.phone_code_hash);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.reason);
+        int flag2 = TLObject.setFlag(flag, 2, z);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        this.id.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.after_id.serializeToStream(outputSerializedData);
         }
     }
 }

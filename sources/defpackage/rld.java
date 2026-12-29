@@ -2,24 +2,21 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-public final class rld extends TLMethod {
-    public s7c status;
-
+import org.telegram.tgnet.Vector;
+public final class rld extends qld {
     @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
+    public final String getName() {
+        return "users.users";
     }
 
     @Override
-    public final String getName() {
-        return "account.reportSimStatus";
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(579297278);
-        this.status.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(1658259128);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

@@ -1,13 +1,11 @@
 package defpackage;
 public final class rof {
-    public boolean a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public long h;
-    public long i;
-    public long j;
+    public String a;
+    public long b;
+    public long c = -1;
+
+    public rof(String str, long j) {
+        this.a = str;
+        this.b = j;
+    }
 }

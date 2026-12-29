@@ -32,7 +32,7 @@ public final class b1 implements Runnable {
                     try {
                         d1Var.d.run();
                     } catch (Throwable th) {
-                        tg4.g(th, true);
+                        ug4.g(th, true);
                     }
                 }
             } catch (InterruptedException unused2) {

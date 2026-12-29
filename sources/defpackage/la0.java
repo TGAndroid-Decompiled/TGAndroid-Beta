@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.Arrays;
-public final class la0 extends z03 {
+public final class la0 extends a13 {
     public final String a;
     public final byte[] b;
 
@@ -12,12 +12,12 @@ public final class la0 extends z03 {
 
     public final boolean equals(Object obj) {
         if (obj != this) {
-            if (obj instanceof z03) {
-                z03 z03Var = (z03) obj;
-                la0 la0Var = (la0) z03Var;
+            if (obj instanceof a13) {
+                a13 a13Var = (a13) obj;
+                la0 la0Var = (la0) a13Var;
                 if (this.a.equals(la0Var.a)) {
-                    if (z03Var instanceof la0) {
-                        la0Var = (la0) z03Var;
+                    if (a13Var instanceof la0) {
+                        la0Var = (la0) a13Var;
                     }
                     if (Arrays.equals(this.b, la0Var.b)) {
                         return true;

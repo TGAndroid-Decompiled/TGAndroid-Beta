@@ -1,63 +1,50 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.ObjectAnimator;
-import android.transition.Fade;
-import android.transition.TransitionValues;
+import android.animation.AnimatorSet;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.view.ViewGroup;
 import org.telegram.ui.PhotoViewer;
-public final class tk8 extends Fade {
-    public final byte a;
-    public final boolean b;
-    public final boolean c;
-    public final PhotoViewer d;
+public final class tk8 implements Runnable {
+    public final PhotoViewer a;
+    public final View b;
+    public final wl8 c;
+    public final float d;
+    public final float e;
+    public final AnimatorSet f;
 
-    public tk8(PhotoViewer photoViewer, boolean z, boolean z2, byte b) {
-        super(1);
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.d = photoViewer;
-                this.b = z;
-                this.c = z2;
-                super(2);
-                return;
-            default:
-                this.d = photoViewer;
-                this.b = z;
-                this.c = z2;
-                return;
-        }
+    public tk8(PhotoViewer photoViewer, View view, wl8 wl8Var, float f, float f2, AnimatorSet animatorSet) {
+        this.a = photoViewer;
+        this.b = view;
+        this.c = wl8Var;
+        this.d = f;
+        this.e = f2;
+        this.f = animatorSet;
     }
 
     @Override
-    public final Animator onAppear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
-        switch (this.a) {
-            case 0:
-                Animator onAppear = super.onAppear(viewGroup, view, transitionValues, transitionValues2);
-                if (this.b && !this.c && view == this.d.U1) {
-                    onAppear.addListener(new gx7(this, (byte) 19));
-                    ((ObjectAnimator) onAppear).addUpdateListener(new ja6(this, (byte) 17));
-                }
-                return onAppear;
-            default:
-                return super.onAppear(viewGroup, view, transitionValues, transitionValues2);
+    public final void run() {
+        Drawable[] drawableArr = PhotoViewer.m9;
+        View view = this.b;
+        wl8 wl8Var = this.c;
+        view.setOutlineProvider(wl8Var);
+        view.setClipToOutline(true);
+        PhotoViewer photoViewer = this.a;
+        photoViewer.A3.setOutlineProvider(wl8Var);
+        photoViewer.A3.setClipToOutline(true);
+        an8 an8Var = photoViewer.I2;
+        if (an8Var != null) {
+            an8Var.setOutlineProvider(wl8Var);
+            photoViewer.I2.setClipToOutline(true);
         }
-    }
-
-    @Override
-    public final Animator onDisappear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
-        switch (this.a) {
-            case 1:
-                Animator onDisappear = super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
-                if (!this.b && this.c && view == this.d.U1) {
-                    onDisappear.addListener(new gx7(this, (byte) 20));
-                    ((ObjectAnimator) onDisappear).addUpdateListener(new ja6(this, (byte) 18));
-                }
-                return onDisappear;
-            default:
-                return super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
+        photoViewer.A3.setTranslationY(this.d);
+        float f = this.e;
+        view.setTranslationY(f);
+        an8 an8Var2 = photoViewer.I2;
+        if (an8Var2 != null) {
+            an8Var2.setTranslationY(f);
         }
+        photoViewer.a6 = 0.0f;
+        photoViewer.i0.invalidate();
+        this.f.start();
     }
 }

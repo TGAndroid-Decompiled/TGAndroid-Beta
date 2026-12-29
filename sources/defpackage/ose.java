@@ -1,8 +1,24 @@
 package defpackage;
+public enum ose extends wue {
+    public ose() {
+        super("ScriptDataLessthanSign", 16);
+    }
 
-import android.view.View;
-public abstract class ose {
-    public static void a(View view, CharSequence charSequence) {
-        view.setTooltipText(charSequence);
+    @Override
+    public final void c(gse gseVar, yl1 yl1Var) {
+        char d = yl1Var.d();
+        if (d != '!') {
+            if (d != '/') {
+                gseVar.h("<");
+                yl1Var.q();
+                gseVar.c = wue.f;
+                return;
+            }
+            gseVar.e();
+            gseVar.c = wue.K;
+            return;
+        }
+        gseVar.h("<!");
+        gseVar.c = wue.M;
     }
 }

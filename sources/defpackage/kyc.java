@@ -1,23 +1,33 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class kyc extends zsc {
-    public wrc stealth_mode;
+public final class kyc extends rvc {
+    public final byte a;
 
     @Override
     public final String getName() {
-        return "updateStoriesStealthMode";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.stealth_mode = wrc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        switch (this.a) {
+            case 0:
+                return "updateLoginToken";
+            case 1:
+                return "updateMasks";
+            default:
+                return "updateStarGiftCraftFail";
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(738741697);
-        this.stealth_mode.serializeToStream(outputSerializedData);
+        switch (this.a) {
+            case 0:
+                outputSerializedData.writeInt32(1448076945);
+                return;
+            case 1:
+                outputSerializedData.writeInt32(-1809079651);
+                return;
+            default:
+                outputSerializedData.writeInt32(-1408818108);
+                return;
+        }
     }
 }

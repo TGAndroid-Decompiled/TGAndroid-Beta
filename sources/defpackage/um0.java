@@ -30,19 +30,19 @@ public final class um0 extends Drawable {
             default:
                 float exactCenterX = getBounds().exactCenterX();
                 float exactCenterY = getBounds().exactCenterY();
-                int v0 = aje.v0(null, aje.A6, false);
-                int v02 = aje.v0(null, aje.X5, false);
+                int v0 = yle.v0(null, yle.A6, false);
+                int v02 = yle.v0(null, yle.X5, false);
                 if (this.c != v02) {
                     this.c = v02;
                     drawable.setColorFilter(new PorterDuffColorFilter(v02, PorterDuff.Mode.SRC_IN));
                 }
-                canvas.drawCircle(exactCenterX, exactCenterY, nm.M(7.6666665f), aje.k0(ro2.p(v02, this.d)));
-                canvas.drawCircle(exactCenterX, exactCenterY, nm.M(6.6666665f), aje.k0(ro2.p(v0, this.d)));
-                ru3.d(drawable, exactCenterX, exactCenterY, 17);
+                canvas.drawCircle(exactCenterX, exactCenterY, nm.M(7.6666665f), yle.k0(so2.p(v02, this.d)));
+                canvas.drawCircle(exactCenterX, exactCenterY, nm.M(6.6666665f), yle.k0(so2.p(v0, this.d)));
+                su3.d(drawable, exactCenterX, exactCenterY, 17);
                 canvas.translate(0.0f, nm.M(0.66f));
                 canvas.save();
                 canvas.rotate(90.0f, exactCenterX, exactCenterY);
-                ru3.b(canvas, drawable, 0.8f);
+                su3.b(canvas, drawable, 0.8f);
                 canvas.restore();
                 return;
         }

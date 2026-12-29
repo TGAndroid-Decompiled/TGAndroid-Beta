@@ -1,49 +1,158 @@
 package defpackage;
 
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-public abstract class q64 {
-    public static final int[] a = {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 36, -1, -1, -1, 37, 38, -1, -1, -1, -1, 39, 40, -1, 41, 42, 43, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 44, -1, -1, -1, -1, -1, -1, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, -1, -1, -1, -1, -1};
-    public static final Charset b = StandardCharsets.ISO_8859_1;
+import android.graphics.Bitmap;
+import android.view.Surface;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.util.concurrent.ConcurrentLinkedQueue;
+import java.util.concurrent.atomic.AtomicLong;
+public final class q64 extends t2a implements jd5 {
+    public static final ByteBuffer q = ByteBuffer.allocateDirect(0).order(ByteOrder.nativeOrder());
+    public final et4 e;
+    public final long f;
+    public final AtomicLong g;
+    public final ConcurrentLinkedQueue h;
+    public final ConcurrentLinkedQueue i;
+    public volatile boolean j;
+    public long k;
+    public boolean l;
+    public boolean m;
+    public long n;
+    public xb3 o;
+    public boolean p;
 
-    public static void a(java.lang.String r8, defpackage.en7 r9, defpackage.nl0 r10, java.nio.charset.Charset r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.q64.a(java.lang.String, en7, nl0, java.nio.charset.Charset):void");
+    public q64(et4 et4Var, d1f d1fVar, yr7 yr7Var, vn2 vn2Var, long j) {
+        super(et4Var, yr7Var);
+        this.e = et4Var;
+        this.f = j;
+        this.g = new AtomicLong();
+        this.h = new ConcurrentLinkedQueue();
+        this.i = new ConcurrentLinkedQueue();
+        vn2Var.E(d1fVar);
     }
 
-    public static defpackage.gxe b(java.lang.String r28, defpackage.x74 r29, java.util.AbstractMap r30) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.q64.b(java.lang.String, x74, java.util.AbstractMap):gxe");
+    @Override
+    public final Surface a() {
+        throw new UnsupportedOperationException();
     }
 
-    public static boolean c(String str) {
-        Charset charset = glb.b;
-        if (charset == null) {
-            return false;
-        }
-        byte[] bytes = str.getBytes(charset);
-        int length = bytes.length;
-        if (length % 2 != 0) {
-            return false;
-        }
-        for (int i = 0; i < length; i += 2) {
-            int i2 = bytes[i] & 255;
-            if ((i2 < 129 || i2 > 159) && (i2 < 224 || i2 > 235)) {
-                return false;
+    @Override
+    public final xb3 b() {
+        if (this.o == null) {
+            xb3 xb3Var = (xb3) this.h.poll();
+            this.o = xb3Var;
+            if (!this.m) {
+                if (xb3Var == null) {
+                    xb3 xb3Var2 = new xb3(2, 0);
+                    this.o = xb3Var2;
+                    xb3Var2.c = q;
+                } else {
+                    long j = this.n;
+                    ByteBuffer byteBuffer = xb3Var.c;
+                    byteBuffer.getClass();
+                    this.n = j - byteBuffer.capacity();
+                }
             }
         }
+        return this.o;
+    }
+
+    @Override
+    public final void c(ky3 ky3Var, long j, et4 et4Var, boolean z) {
+        AtomicLong atomicLong = this.g;
+        this.k = atomicLong.get();
+        this.l = z;
+        atomicLong.addAndGet(j);
+        this.p = false;
+    }
+
+    @Override
+    public final int d() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final int e(Bitmap bitmap, kv2 kv2Var) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void f() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean g() {
+        ByteBuffer byteBuffer;
+        boolean z;
+        xb3 xb3Var = this.o;
+        xb3Var.getClass();
+        this.o = null;
+        if (xb3Var.isEndOfStream()) {
+            this.j = true;
+        } else {
+            long j = this.k + this.f + xb3Var.e;
+            xb3Var.e = j;
+            if (!this.l && j >= this.g.get() + this.f) {
+                this.p = true;
+            }
+            if (this.p) {
+                xb3Var.clear();
+                xb3Var.e = 0L;
+                this.h.add(xb3Var);
+            } else {
+                this.i.add(xb3Var);
+            }
+        }
+        if (!this.m) {
+            int size = this.i.size() + this.h.size();
+            long j2 = this.n;
+            xb3Var.c.getClass();
+            long capacity = j2 + byteBuffer.capacity();
+            this.n = capacity;
+            if (size >= 10 && (size >= 200 || capacity >= 2097152)) {
+                z = true;
+            } else {
+                z = false;
+            }
+            this.m = z;
+        }
         return true;
     }
 
-    public static boolean d(int i, l9f l9fVar, x74 x74Var) {
-        int i2 = l9fVar.d;
-        thg thgVar = l9fVar.c[x74Var.ordinal()];
-        byte b2 = thgVar.a;
-        int i3 = 0;
-        for (k9f k9fVar : (k9f[]) thgVar.b) {
-            i3 += k9fVar.a;
+    @Override
+    public final boolean h(long j) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final xb3 k() {
+        return (xb3) this.i.peek();
+    }
+
+    @Override
+    public final et4 l() {
+        return this.e;
+    }
+
+    @Override
+    public final boolean m() {
+        if (this.j && this.i.isEmpty()) {
+            return true;
         }
-        if (i2 - (i3 * b2) < (i + 7) / 8) {
-            return false;
-        }
-        return true;
+        return false;
+    }
+
+    @Override
+    public final void p() {
+        xb3 xb3Var = (xb3) this.i.remove();
+        xb3Var.clear();
+        xb3Var.e = 0L;
+        this.h.add(xb3Var);
+    }
+
+    @Override
+    public final jd5 j(ky3 ky3Var, et4 et4Var, int i) {
+        return this;
     }
 }

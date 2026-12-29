@@ -1,60 +1,243 @@
 package defpackage;
 
-import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
 import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class hwe extends c3f {
-    public static final int b = 0;
+public final class hwe {
+    public final int a;
+    public final View b;
+    public final ule c;
+    public final xia d;
+    public final boolean e;
+    public mie f;
+    public final ImageReceiver h;
+    public cn i;
+    public kt4 j;
+    public int l;
+    public int m;
+    public boolean n;
+    public boolean o;
+    public final Paint p;
+    private final Path q;
+    public final RectF r;
+    public final m61 s;
+    public Runnable t;
+    public long u;
+    public final sd0 g = new sd0((ule) null);
+    private final Path k = new Path();
 
-    static {
-        c3f.h(new c3f());
+    public hwe(int i, View view, ule uleVar, xia xiaVar, boolean z) {
+        Paint paint = new Paint(1);
+        this.p = paint;
+        Path path = new Path();
+        this.q = path;
+        this.r = new RectF();
+        this.a = i;
+        this.b = view;
+        this.c = uleVar;
+        this.d = xiaVar;
+        this.e = z;
+        this.s = new m61(view);
+        this.h = new ImageReceiver(view);
+        path.rewind();
+        path.moveTo(-nm.M(1.75f), -nm.M(4.0f));
+        path.lineTo(nm.M(1.75f), 0.0f);
+        path.lineTo(-nm.M(1.75f), nm.M(4.0f));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeCap(Paint.Cap.ROUND);
     }
 
-    @Override
-    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
-        boolean z2;
-        int i;
-        iwe iweVar = (iwe) view;
-        boolean z3 = false;
-        if (d3fVar.s) {
-            iweVar.f();
-        } else {
-            Object obj = d3fVar.H;
-            if (obj == null) {
-                if (d3fVar.d == -2) {
-                    iweVar.c();
+    public final void a() {
+        this.h.H();
+        cn cnVar = this.i;
+        if (cnVar != null) {
+            cnVar.b(this.b);
+        }
+    }
+
+    public final void b() {
+        this.h.J();
+        cn cnVar = this.i;
+        if (cnVar != null) {
+            cnVar.o(this.b);
+        }
+    }
+
+    public final void c(Canvas canvas, int i, float f, float f2, float f3, float f4, boolean z) {
+        float f5;
+        float f6;
+        int i2;
+        mie mieVar = this.f;
+        if (mieVar != null) {
+            mieVar.p = i - nm.M(144.66f);
+            float j = this.f.j() + nm.M(48.66f);
+            float f7 = i;
+            float f8 = (f7 - j) / 2.0f;
+            int i3 = this.m;
+            int i4 = (int) j;
+            boolean z2 = this.e;
+            if (i3 == i4 && this.l == i && this.o == z && this.n == z2) {
+                f6 = j;
+                f5 = 2.0f;
+            } else {
+                this.k.rewind();
+                RectF rectF = nm.P;
+                rectF.set(f8, nm.M(4.5f), f8 + j, nm.M(28.5f));
+                if (z) {
+                    f5 = 2.0f;
+                    this.k.addRoundRect(rectF, nm.M(12.0f), nm.M(12.0f), Path.Direction.CW);
                 } else {
-                    if ((d3fVar.z & 1) != 0) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
+                    f5 = 2.0f;
+                }
+                if (z2) {
+                    float f9 = f7 / f5;
+                    float f10 = 1.833f;
+                    float M = f9 - nm.M(1.833f);
+                    while (M > 0.0f) {
+                        RectF rectF2 = nm.P;
+                        rectF2.set(M - nm.M(3.66f), nm.M(15.5f), M, nm.M(17.5f));
+                        this.k.addRoundRect(rectF2, nm.M(1.0f), nm.M(1.0f), Path.Direction.CW);
+                        M -= nm.M(8.33f);
+                        f10 = f10;
+                        f7 = f7;
+                        j = j;
                     }
-                    iweVar.d(z2, d3fVar.r, d3fVar.e);
-                }
-            } else if (obj instanceof TLRPC.TL_forumTopic) {
-                boolean z4 = d3fVar.J;
-                long j = d3fVar.y;
-                if (!z4) {
-                    iweVar.g(j, (TLRPC.TL_forumTopic) obj, d3fVar.e);
+                    float f11 = f7;
+                    f6 = j;
+                    int M2 = nm.M(f10);
+                    while (true) {
+                        f9 += M2;
+                        if (f9 >= f11) {
+                            break;
+                        }
+                        RectF rectF3 = nm.P;
+                        rectF3.set(f9, nm.M(15.5f), nm.M(3.66f) + f9, nm.M(17.5f));
+                        this.k.addRoundRect(rectF3, nm.M(1.0f), nm.M(1.0f), Path.Direction.CW);
+                        M2 = nm.M(8.33f);
+                    }
                 } else {
-                    iweVar.b(j, (TLRPC.TL_forumTopic) obj, d3fVar.e);
+                    f6 = j;
                 }
+                this.m = i4;
+                this.l = i;
+                this.n = z2;
+                this.o = z;
+            }
+            canvas.save();
+            float f12 = f / f5;
+            canvas.translate(f12, f2);
+            canvas.drawPath(this.k, this.d.b(f4 * f3, 1));
+            canvas.restore();
+            float f13 = f12 + f8;
+            float f14 = f13 + f6;
+            this.r.set(f13 - nm.M(4.0f), f2 - nm.M(4.0f), nm.M(4.0f) + f14, nm.M(32.0f) + f2);
+            if (z) {
+                cn cnVar = this.i;
+                ule uleVar = this.c;
+                if (cnVar != null) {
+                    cnVar.setBounds((int) (nm.M(2.66f) + f13), (int) (nm.M(6.5f) + f2), (int) (nm.M(22.66f) + f13), (int) (nm.M(26.5f) + f2));
+                    this.i.setAlpha((int) (255.0f * f4));
+                    this.i.draw(canvas);
+                } else {
+                    kt4 kt4Var = this.j;
+                    if (kt4Var != null) {
+                        kt4Var.a(yle.u0(yle.p8, uleVar));
+                    }
+                    ImageReceiver imageReceiver = this.h;
+                    imageReceiver.g0(nm.M(2.66f) + f13, nm.M(6.5f) + f2, nm.M(20.0f), nm.M(20.0f));
+                    imageReceiver.setAlpha(f4);
+                    imageReceiver.g(canvas);
+                }
+                if (yle.h1(uleVar)) {
+                    i2 = yle.ta;
+                } else {
+                    i2 = yle.Tc;
+                }
+                int u0 = yle.u0(i2, uleVar);
+                this.f.c(f13 + nm.M(27.66f), nm.M(16.5f) + f2, f4, u0, canvas);
+                canvas.save();
+                canvas.translate(f14 - nm.M(11.25f), nm.M(16.5f) + f2);
+                int q1 = yle.q1(0.75f * f4, u0);
+                Paint paint = this.p;
+                paint.setColor(q1);
+                paint.setStrokeWidth(nm.M(1.66f));
+                canvas.drawPath(this.q, paint);
+                canvas.restore();
             }
         }
-        if (esg.a(d3fVar.z, 8)) {
-            i = nm.M(10.0f);
-        } else {
-            i = 0;
-        }
-        iweVar.P = i;
-        if (t4fVar != null && t4fVar.n3 && iweVar.s) {
-            z3 = true;
-        }
-        iweVar.setReorder(z3);
     }
 
-    @Override
-    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
-        return new iwe(i, wieVar, context);
+    public final boolean d(android.view.MotionEvent r6, boolean r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hwe.d(android.view.MotionEvent, boolean):boolean");
+    }
+
+    public final boolean e(dc7 dc7Var) {
+        cn cnVar = this.i;
+        View view = this.b;
+        mie mieVar = null;
+        if (cnVar != null) {
+            cnVar.o(view);
+            this.i = null;
+        }
+        this.m = 0;
+        this.u = 0L;
+        this.j = null;
+        if (dc7Var == null) {
+            this.f = null;
+            this.u = 0L;
+        } else {
+            int i = this.a;
+            boolean p0 = qe2.p0(mk7.w1(i).O0(Long.valueOf(-dc7.E0(dc7Var.k))));
+            ImageReceiver imageReceiver = this.h;
+            if (p0) {
+                imageReceiver.o0(nm.M(10.0f));
+                long z1 = dc7.z1(dc7Var.k);
+                TLObject f2 = mk7.w1(i).f2(z1);
+                this.u = z1;
+                if (f2 == null) {
+                    this.f = null;
+                    return false;
+                }
+                sd0 sd0Var = this.g;
+                sd0Var.n(f2);
+                imageReceiver.S(f2, sd0Var, null);
+                mieVar = new mie(gj3.l(f2), 14.0f, nm.o());
+                this.f = mieVar;
+            } else {
+                imageReceiver.o0(0);
+                long g2 = dc7Var.g2();
+                this.u = g2;
+                TLRPC.TL_forumTopic g = mk7.w1(i).m4.g(-dc7.E0(dc7Var.k), g2);
+                if (g == null) {
+                    this.f = null;
+                    return false;
+                }
+                if (g2 == 1) {
+                    kt4 c = lt4.c(view.getContext(), 0.75f, yle.u0(yle.p8, this.c), false);
+                    this.j = c;
+                    imageReceiver.e0(c);
+                } else if (g.icon_emoji_id != 0) {
+                    this.i = new cn(0, i, g.icon_emoji_id);
+                    imageReceiver.J();
+                    this.i.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+                } else {
+                    imageReceiver.e0(lt4.e(g));
+                }
+                mieVar = new mie(g.title, 14.0f, nm.o());
+                this.f = mieVar;
+            }
+        }
+        if (mieVar == null) {
+            return false;
+        }
+        return true;
     }
 }

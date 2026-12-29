@@ -1,26 +1,19 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-public final class z1c extends x1c {
-    public b9c bot_id;
-    public String short_name;
-
-    @Override
-    public final String getName() {
-        return "inputBotAppShortName";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.bot_id = b9c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.short_name = inputSerializedData.readString(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1869872121);
-        this.bot_id.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.short_name);
+import org.telegram.tgnet.TLObject;
+public abstract class z1c extends TLObject {
+    public static z1c a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != 1209970170) {
+            if (i != 2048790993) {
+                tLObject = null;
+            } else {
+                tLObject = new a2c();
+            }
+        } else {
+            tLObject = new TLObject();
+        }
+        return (z1c) TLObject.TLdeserialize("EmojiList", tLObject, inputSerializedData, i, z);
     }
 }

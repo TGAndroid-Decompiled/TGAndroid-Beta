@@ -1,17 +1,45 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class v5f extends c4 {
-    public static final Parcelable.Creator<v5f> CREATOR = new sjh((byte) 29);
-    public String a;
-    public String b;
+import android.text.SpannableString;
+import android.text.style.ForegroundColorSpan;
+import android.view.View;
+import org.telegram.ui.TwoStepVerificationActivity;
+import org.telegram.ui.WallpapersListActivity;
+public final class v5f implements qg9 {
+    public final byte a;
+    public final Object b;
+
+    public v5f(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = wwh.r(parcel, 20293);
-        wwh.l(parcel, 2, this.a);
-        wwh.l(parcel, 3, this.b);
-        wwh.s(parcel, r);
+    public final void f(int i, View view) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((TwoStepVerificationActivity) obj).s0(i);
+                return;
+            case 1:
+                ((WallpapersListActivity) obj).L0(i);
+                return;
+            default:
+                pxf pxfVar = (pxf) obj;
+                String M0 = fj6.M0(2131753692, null);
+                StringBuilder l = h50.l(M0, " ");
+                String[] strArr = WallpapersListActivity.n0;
+                l.append(fj6.M0(WallpapersListActivity.o0[i], strArr[i]));
+                SpannableString spannableString = new SpannableString(l.toString());
+                spannableString.setSpan(new ForegroundColorSpan(yle.v0(null, yle.v8, false)), M0.length(), spannableString.length(), 33);
+                WallpapersListActivity wallpapersListActivity = pxfVar.I;
+                wallpapersListActivity.N.setSearchFieldCaption(spannableString);
+                wallpapersListActivity.N.setSearchFieldHint(null);
+                wallpapersListActivity.N.Q("", true);
+                pxfVar.n = strArr[i];
+                pxfVar.E("", true);
+                return;
+        }
     }
 }

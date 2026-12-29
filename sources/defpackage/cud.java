@@ -6,23 +6,23 @@ import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class cud extends TLMethod {
+    public y4c channel;
     public int msg_id;
-    public p5c peer;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override
     public final String getName() {
-        return "feed.dislikePost";
+        return "channels.reportAntiSpamFalsePositive";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1299191644);
-        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-1471109485);
+        this.channel.serializeToStream(outputSerializedData);
         outputSerializedData.writeInt32(this.msg_id);
     }
 }

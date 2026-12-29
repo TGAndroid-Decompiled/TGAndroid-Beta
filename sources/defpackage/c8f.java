@@ -1,6 +1,5 @@
 package defpackage;
-
-import android.view.View;
-public interface c8f {
-    Boolean f(d3f d3fVar, View view, Integer num, Float f, Float f2);
+public final class c8f {
+    public int a;
+    public int b;
 }

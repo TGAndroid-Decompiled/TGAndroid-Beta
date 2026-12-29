@@ -1,38 +1,31 @@
 package defpackage;
-public final class lai extends vgi {
-    private static final lai zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private boolean zzg;
-    private boolean zzh;
-    private int zzi;
-    private int zzj;
 
-    static {
-        ?? vgiVar = new vgi();
-        zzb = vgiVar;
-        vgi.e(lai.class, vgiVar);
+import android.content.Context;
+public final class lai implements t9i {
+    public final h96 a;
+    public final c9i b;
+
+    public lai(Context context, c9i c9iVar) {
+        this.b = c9iVar;
+        k71 k71Var = k71.e;
+        h4f.b(context);
+        f4f c = h4f.a().c(k71Var);
+        if (k71.d.contains(new w64("json"))) {
+            new h96(new e4i(c, (byte) 4));
+        }
+        this.a = new h96(new e4i(c, (byte) 5));
     }
 
     @Override
-    public final Object h(int i, vgi vgiVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new ugi(zzb);
-                }
-                return new vgi();
-            }
-            return new sii(zzb, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0000\u0000\u0001င\u0000\u0002᠌\u0001\u0003ဇ\u0002\u0004ဇ\u0003\u0005᠌\u0004\u0006ဆ\u0005", new Object[]{"zzd", "zze", "zzf", k4i.w, "zzg", "zzh", "zzi", chi.r, "zzj"});
+    public final void a(cz czVar) {
+        rb0 rb0Var;
+        this.b.getClass();
+        g4f g4fVar = (g4f) this.a.get();
+        if (czVar.b) {
+            rb0Var = rb0.a(czVar.k());
+        } else {
+            rb0Var = new rb0(null, czVar.k(), ww8.b, null);
         }
-        return (byte) 1;
+        g4fVar.a(rb0Var, new cze((byte) 10));
     }
 }

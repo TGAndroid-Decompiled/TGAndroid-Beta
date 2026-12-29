@@ -2,27 +2,20 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class yac extends uac {
-    public h2c channel;
-    public int msg_id;
-
+public final class yac extends oac {
     @Override
     public final String getName() {
-        return "inputMediaAreaChannelPost";
+        return "inputStickerSetShortName";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.coordinates = vac.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.channel = h2c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.msg_id = inputSerializedData.readInt32(z);
+        this.short_name = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(577893055);
-        this.coordinates.serializeToStream(outputSerializedData);
-        this.channel.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.msg_id);
+        outputSerializedData.writeInt32(-2044933984);
+        outputSerializedData.writeString(this.short_name);
     }
 }

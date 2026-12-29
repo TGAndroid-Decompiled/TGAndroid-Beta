@@ -1,56 +1,63 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public abstract class xzb extends TLObject {
-    public long admin_id;
+import org.telegram.tgnet.tl.TL_account;
+public final class xzb extends TLObject {
+    public static final int a = 0;
+    public long bot_id;
     public int date;
-    public int expire_date;
-    public boolean expired;
+    public String device;
     public int flags;
-    public ArrayList<qzc> importers;
-    public String link;
-    public boolean permanent;
-    public boolean request_needed;
-    public int requested;
-    public boolean revoked;
-    public int start_date;
-    public int subscription_expired;
-    public rqc subscription_pricing;
-    public String title;
-    public int usage;
-    public int usage_limit;
+    public String location;
+    public dub recipients;
+    public TL_account.TL_businessBotRights rights;
 
-    public static xzb TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        switch (i) {
-            case -1574126186:
-                tLObject = new TLObject();
-                break;
-            case -1316944408:
-                tLObject = new zzb((byte) 1);
-                break;
-            case -317687113:
-                tLObject = new TLObject();
-                break;
-            case -64092740:
-                tLObject = new TLRPC.TL_chatInviteExported_layer122();
-                break;
-            case 179611673:
-                tLObject = new zzb((byte) 2);
-                break;
-            case 1776236393:
-                tLObject = new TLRPC.TL_chatInviteEmpty_layer122();
-                break;
-            case 1847917725:
-                tLObject = new zzb((byte) 0);
-                break;
-            default:
-                tLObject = null;
-                break;
+    @Override
+    public final String getName() {
+        return "connectedBot";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        dub dubVar;
+        this.flags = inputSerializedData.readInt32(z);
+        this.bot_id = inputSerializedData.readInt64(z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        if (-1198722189 != readInt32) {
+            dubVar = null;
+        } else {
+            dubVar = new dub();
         }
-        return (xzb) TLObject.TLdeserialize("ExportedChatInvite", tLObject, inputSerializedData, i, z);
+        this.recipients = (dub) TLObject.TLdeserialize("businessBotRecipients", dubVar, inputSerializedData, readInt32, z);
+        this.rights = TL_account.TL_businessBotRights.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.device = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.date = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.location = inputSerializedData.readString(z);
+        }
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(54448129);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeInt64(this.bot_id);
+        this.recipients.serializeToStream(outputSerializedData);
+        this.rights.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.device);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt32(this.date);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeString(this.location);
+        }
     }
 }

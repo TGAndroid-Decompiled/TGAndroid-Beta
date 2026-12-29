@@ -14,14 +14,14 @@ public class ShutterButton extends View {
     public DecelerateInterpolator b;
     public Paint c;
     public Paint d;
-    public fsa e;
-    public gsa f;
+    public yta e;
+    public zta f;
     public boolean h;
     public float n;
     public long r;
     public long s;
     public boolean w;
-    public uaa x;
+    public oca x;
 
     private void setHighlighted(boolean z) {
         AnimatorSet animatorSet = new AnimatorSet();
@@ -38,23 +38,23 @@ public class ShutterButton extends View {
         animatorSet.start();
     }
 
-    public final void a(gsa gsaVar) {
-        if (this.f != gsaVar) {
-            this.f = gsaVar;
+    public final void a(zta ztaVar) {
+        if (this.f != ztaVar) {
+            this.f = ztaVar;
             this.r = System.currentTimeMillis();
             this.s = 0L;
-            if (this.f != gsa.b) {
+            if (this.f != zta.b) {
                 this.n = 0.0f;
             }
             invalidate();
         }
     }
 
-    public fsa getDelegate() {
+    public yta getDelegate() {
         return this.e;
     }
 
-    public gsa getState() {
+    public zta getState() {
         return this.f;
     }
 
@@ -79,9 +79,9 @@ public class ShutterButton extends View {
         float f = measuredWidth;
         float f2 = measuredHeight;
         canvas.drawCircle(f, f2, nm.M(26.0f), paint2);
-        gsa gsaVar = this.f;
+        zta ztaVar = this.f;
         float f3 = this.n;
-        if (gsaVar == gsa.b) {
+        if (ztaVar == zta.b) {
             if (f3 != 1.0f) {
                 long abs = Math.abs(System.currentTimeMillis() - this.r);
                 if (abs > 17) {
@@ -108,8 +108,8 @@ public class ShutterButton extends View {
         accessibilityNodeInfo.setClassName("android.widget.Button");
         accessibilityNodeInfo.setClickable(true);
         accessibilityNodeInfo.setLongClickable(true);
-        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_CLICK.getId(), ki6.M0(2131754922, null)));
-        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_LONG_CLICK.getId(), ki6.M0(2131754924, null)));
+        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_CLICK.getId(), fj6.M0(2131754922, null)));
+        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_LONG_CLICK.getId(), fj6.M0(2131754924, null)));
     }
 
     @Override
@@ -122,8 +122,8 @@ public class ShutterButton extends View {
         throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.Components.ShutterButton.onTouchEvent(android.view.MotionEvent):boolean");
     }
 
-    public void setDelegate(fsa fsaVar) {
-        this.e = fsaVar;
+    public void setDelegate(yta ytaVar) {
+        this.e = ytaVar;
     }
 
     @Override

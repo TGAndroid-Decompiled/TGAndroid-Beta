@@ -1,74 +1,91 @@
 package defpackage;
 
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
-public final class zv6 implements Runnable {
-    public final byte a;
-    public final sy6 b;
-    public final String c;
-    public final boolean d;
+import android.util.Pair;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
+public final class zv6 {
+    public final int a;
+    public z5c b;
+    public long c = -9223372036854775807L;
+    public final ArrayList d = new ArrayList();
+    public final yv6 e = new yv6(this, (byte) 0);
 
-    public zv6(sy6 sy6Var, String str, boolean z, byte b) {
-        this.a = b;
-        this.b = sy6Var;
-        this.c = str;
-        this.d = z;
+    public zv6(int i) {
+        this.a = i;
     }
 
-    @Override
-    public final void run() {
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet;
-        SQLiteCursor queryFinalized;
-        int i = 0;
-        switch (this.a) {
-            case 0:
-                this.b.f1(this.c, this.d, false);
-                return;
-            default:
-                sy6 sy6Var = this.b;
-                String str = this.c;
-                SQLiteCursor sQLiteCursor = null;
-                r5 = null;
-                r5 = null;
-                TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = null;
-                try {
-                    queryFinalized = sy6Var.getMessagesStorage().b.queryFinalized("SELECT data, date FROM stickers_dice WHERE emoji = ?", str);
-                } catch (Throwable th) {
-                    th = th;
-                    tL_messages_stickerSet = null;
-                }
-                try {
-                    if (queryFinalized.next()) {
-                        NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
-                        if (byteBufferValue != null) {
-                            tL_messages_stickerSet2 = TLRPC.messages_StickerSet.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
-                            byteBufferValue.reuse();
-                        }
-                        i = queryFinalized.intValue(1);
-                    }
-                    queryFinalized.dispose();
-                } catch (Throwable th2) {
-                    th = th2;
-                    tL_messages_stickerSet = tL_messages_stickerSet2;
-                    sQLiteCursor = queryFinalized;
-                    try {
-                        tg4.g(th, true);
-                        if (sQLiteCursor != null) {
-                            sQLiteCursor.dispose();
-                        }
-                        tL_messages_stickerSet2 = tL_messages_stickerSet;
-                        sy6Var.v1(str, this.d, tL_messages_stickerSet2, true, i);
-                        return;
-                    } catch (Throwable th3) {
-                        if (sQLiteCursor != null) {
-                            sQLiteCursor.dispose();
-                        }
-                        throw th3;
-                    }
-                }
-                sy6Var.v1(str, this.d, tL_messages_stickerSet2, true, i);
-                return;
+    public final void a() {
+        if (this.b == null) {
+            return;
         }
+        e();
+        this.b = null;
+    }
+
+    public final s94 b(fa4 fa4Var) {
+        return new s94(this, fa4Var, (byte) 1);
+    }
+
+    public final long c() {
+        ArrayList arrayList = this.d;
+        int size = arrayList.size();
+        long j = 0;
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            Pair pair = (Pair) obj;
+            j += ((Long) pair.second).longValue() - ((Long) pair.first).longValue();
+        }
+        return j;
+    }
+
+    public final void d(long j, long j2) {
+        ArrayList arrayList;
+        int i = 0;
+        while (true) {
+            arrayList = this.d;
+            if (i >= arrayList.size() || ((Long) ((Pair) arrayList.get(i)).first).longValue() > j) {
+                break;
+            }
+            i++;
+        }
+        arrayList.add(i, new Pair(Long.valueOf(j), Long.valueOf(j2)));
+        int max = Math.max(0, i - 1);
+        while (max < arrayList.size() - 1) {
+            Pair pair = (Pair) arrayList.get(max);
+            int i2 = max + 1;
+            Pair pair2 = (Pair) arrayList.get(i2);
+            if (((Long) pair.second).longValue() >= ((Long) pair2.first).longValue()) {
+                arrayList.set(max, new Pair((Long) pair.first, Long.valueOf(Math.max(((Long) pair.second).longValue(), ((Long) pair2.second).longValue()))));
+                arrayList.remove(i2);
+            } else {
+                max = i2;
+            }
+        }
+    }
+
+    public final void e() {
+        nm.r(this.e);
+        if (this.b == null || c() < 3000) {
+            return;
+        }
+        ?? tLMethod = new TLMethod();
+        tLMethod.id = this.b;
+        tLMethod.listened_duration = (int) Math.round(c() / 1000.0d);
+        ConnectionsManager.getInstance(this.a).sendRequest(tLMethod, null);
+        this.c = -9223372036854775807L;
+        this.d.clear();
+    }
+
+    public final void f(z5c z5cVar) {
+        nm.r(this.e);
+        if (z5cVar.id == 0) {
+            z5cVar = null;
+        }
+        this.b = z5cVar;
+        this.c = -9223372036854775807L;
+        this.d.clear();
     }
 }

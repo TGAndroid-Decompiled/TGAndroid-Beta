@@ -1,104 +1,120 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
-public final class e5d extends TLObject {
-    public String active_provider;
-    public String effort;
-    public boolean effort_supported;
-    private int flags;
-    public ArrayList<a5d> keys;
-    public String model;
-    public String model_name;
+public class e5d extends d5d {
+    public static final int constructor = -392411726;
+    public int duration;
+    public String embed_type;
+    public boolean has_large_media;
 
-    public static e5d a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (1107246551 != i) {
-            tLObject = null;
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.keys = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (e5d) TLObject.TLdeserialize("agent.settings", tLObject, inputSerializedData, i, z);
+    @Override
+    public String getName() {
+        return "webPage";
     }
 
     @Override
-    public final String getName() {
-        return "agent.settings";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
         int readInt32 = inputSerializedData.readInt32(z);
         this.flags = readInt32;
-        this.effort_supported = TLObject.hasFlag(readInt32, 16);
-        this.keys = Vector.deserialize(inputSerializedData, new vsc((byte) 23), z);
+        this.has_large_media = TLObject.hasFlag(readInt32, 8192);
+        this.video_cover_photo = TLObject.hasFlag(this.flags, 16384);
+        this.id = inputSerializedData.readInt64(z);
+        this.url = inputSerializedData.readString(z);
+        this.display_url = inputSerializedData.readString(z);
+        this.hash = inputSerializedData.readInt32(z);
         if (TLObject.hasFlag(this.flags, 1)) {
-            this.active_provider = inputSerializedData.readString(z);
+            this.type = inputSerializedData.readString(z);
         }
         if (TLObject.hasFlag(this.flags, 2)) {
-            this.model = inputSerializedData.readString(z);
+            this.site_name = inputSerializedData.readString(z);
         }
         if (TLObject.hasFlag(this.flags, 4)) {
-            this.model_name = inputSerializedData.readString(z);
+            this.title = inputSerializedData.readString(z);
         }
         if (TLObject.hasFlag(this.flags, 8)) {
-            this.effort = inputSerializedData.readString(z);
+            this.description = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.embed_url = inputSerializedData.readString(z);
+            this.embed_type = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 64)) {
+            this.embed_width = inputSerializedData.readInt32(z);
+            this.embed_height = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 128)) {
+            this.duration = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 256)) {
+            this.author = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 512)) {
+            this.document = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 1024)) {
+            this.cached_page = xjc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 4096)) {
+            this.attributes = Vector.deserialize(inputSerializedData, new wxc((byte) 7), z);
         }
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        outputSerializedData.writeInt32(1107246551);
-        int flag = TLObject.setFlag(this.flags, 16, this.effort_supported);
+    public void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-392411726);
+        int flag = TLObject.setFlag(this.flags, 8192, this.has_large_media);
         this.flags = flag;
-        boolean z4 = false;
-        if (this.active_provider != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag2 = TLObject.setFlag(flag, 1, z);
+        int flag2 = TLObject.setFlag(flag, 16384, this.video_cover_photo);
         this.flags = flag2;
-        if (this.model != null) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        int flag3 = TLObject.setFlag(flag2, 2, z2);
-        this.flags = flag3;
-        if (this.model_name != null) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        int flag4 = TLObject.setFlag(flag3, 4, z3);
-        this.flags = flag4;
-        if (this.effort != null) {
-            z4 = true;
-        }
-        int flag5 = TLObject.setFlag(flag4, 8, z4);
-        this.flags = flag5;
-        outputSerializedData.writeInt32(flag5);
-        Vector.serialize(outputSerializedData, this.keys);
+        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeInt64(this.id);
+        outputSerializedData.writeString(this.url);
+        outputSerializedData.writeString(this.display_url);
+        outputSerializedData.writeInt32(this.hash);
         if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.active_provider);
+            outputSerializedData.writeString(this.type);
         }
         if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeString(this.model);
+            outputSerializedData.writeString(this.site_name);
         }
         if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeString(this.model_name);
+            outputSerializedData.writeString(this.title);
         }
         if (TLObject.hasFlag(this.flags, 8)) {
-            outputSerializedData.writeString(this.effort);
+            outputSerializedData.writeString(this.description);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.photo.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 32)) {
+            outputSerializedData.writeString(this.embed_url);
+            outputSerializedData.writeString(this.embed_type);
+        }
+        if (TLObject.hasFlag(this.flags, 64)) {
+            outputSerializedData.writeInt32(this.embed_width);
+            outputSerializedData.writeInt32(this.embed_height);
+        }
+        if (TLObject.hasFlag(this.flags, 128)) {
+            outputSerializedData.writeInt32(this.duration);
+        }
+        if (TLObject.hasFlag(this.flags, 256)) {
+            outputSerializedData.writeString(this.author);
+        }
+        if (TLObject.hasFlag(this.flags, 512)) {
+            this.document.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 1024)) {
+            this.cached_page.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 4096)) {
+            Vector.serialize(outputSerializedData, this.attributes);
         }
     }
 }

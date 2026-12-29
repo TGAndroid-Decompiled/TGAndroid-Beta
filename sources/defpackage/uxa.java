@@ -1,32 +1,24 @@
 package defpackage;
-public final class uxa implements Runnable {
-    public final byte a;
-    public final vxa b;
-    public final int c;
 
-    public uxa(vxa vxaVar, int i, byte b) {
-        this.a = b;
-        this.b = vxaVar;
+import java.net.Socket;
+import javax.net.SocketFactory;
+import javax.net.ssl.SSLSocketFactory;
+public final class uxa {
+    public final SocketFactory a;
+    public final sa b;
+    public final short c;
+    public int d = 1;
+    public short e = 250;
+    public boolean f;
+    public Socket g;
+
+    public uxa(SocketFactory socketFactory, sa saVar, int i, gzh gzhVar, SSLSocketFactory sSLSocketFactory) {
+        this.a = socketFactory;
+        this.b = saVar;
         this.c = i;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        vxa vxaVar = this.b;
-        switch (b) {
-            case 0:
-                vxaVar.post(new uxa(vxaVar, i, (byte) 1));
-                return;
-            default:
-                if (i == vxaVar.h) {
-                    vxaVar.f = false;
-                    vxaVar.d = true;
-                    vxaVar.b();
-                    return;
-                }
-                return;
-        }
+    public final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.uxa.a():void");
     }
 }

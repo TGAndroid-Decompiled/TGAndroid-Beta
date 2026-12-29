@@ -2,23 +2,27 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-public final class qdc extends ibc {
-    public TLRPC.PollAnswer answer;
+public final class qdc extends mdc {
+    public y4c channel;
+    public int msg_id;
 
     @Override
     public final String getName() {
-        return "messageActionPollAppendAnswer";
+        return "inputMediaAreaChannelPost";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.answer = TLRPC.PollAnswer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.coordinates = ndc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.channel = y4c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.msg_id = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1650340500);
-        this.answer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(577893055);
+        this.coordinates.serializeToStream(outputSerializedData);
+        this.channel.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.msg_id);
     }
 }

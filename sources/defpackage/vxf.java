@@ -1,53 +1,57 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Picture;
-public final class vxf extends wxf {
-    public final Picture e;
-    public boolean f;
+import java.math.RoundingMode;
+public final class vxf implements b9a {
+    public final wn2 a;
+    public final int b;
+    public final long c;
+    public final long d;
+    public final long e;
 
-    public vxf(int i, int i2, int i3, int i4) {
-        super(i, i2, i3, i4);
-        this.e = new Picture();
+    public vxf(wn2 wn2Var, int i, long j, long j2) {
+        this.a = wn2Var;
+        this.b = i;
+        this.c = j;
+        long j3 = (j2 - j) / wn2Var.c;
+        this.d = j3;
+        this.e = i(j3);
     }
 
     @Override
-    public final Canvas a() {
-        this.f = true;
-        return this.e.beginRecording(Math.max(1, this.c - this.a), Math.max(1, this.d - this.b));
+    public final boolean d() {
+        return true;
     }
 
     @Override
-    public final void b() {
-        if (this.f) {
-            d();
+    public final boolean e() {
+        return false;
+    }
+
+    @Override
+    public final a9a f(long j) {
+        wn2 wn2Var = this.a;
+        long j2 = (wn2Var.b * j) / (this.b * 1000000);
+        long j3 = this.d - 1;
+        long k = lbf.k(j2, 0L, j3);
+        int i = wn2Var.c;
+        long j4 = this.c;
+        long i2 = i(k);
+        d9a d9aVar = new d9a(i2, (i * k) + j4);
+        if (i2 < j && k != j3) {
+            long j5 = k + 1;
+            return new a9a(d9aVar, new d9a(i(j5), (i * j5) + j4));
         }
+        return new a9a(d9aVar, d9aVar);
     }
 
     @Override
-    public final void c(Canvas canvas, float f) {
-        Canvas canvas2;
-        int save;
-        if (!this.f && f > 0.0f) {
-            int i = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
-            int i2 = this.b;
-            int i3 = this.a;
-            if (i < 0) {
-                canvas2 = canvas;
-                save = canvas2.saveLayerAlpha(i3, i2, this.c, this.d, Math.round(f * 255.0f));
-            } else {
-                canvas2 = canvas;
-                save = canvas2.save();
-            }
-            canvas2.translate(i3, i2);
-            canvas2.drawPicture(this.e);
-            canvas2.restoreToCount(save);
-        }
+    public final long h() {
+        return this.e;
     }
 
-    @Override
-    public final void d() {
-        this.e.endRecording();
-        this.f = false;
+    public final long i(long j) {
+        long j2 = this.a.b;
+        String str = lbf.a;
+        return lbf.g0(j * this.b, 1000000L, j2, RoundingMode.DOWN);
     }
 }

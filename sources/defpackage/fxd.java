@@ -6,23 +6,23 @@ import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class fxd extends TLMethod {
-    public h3c id;
-    public boolean unfave;
+    public y4c channel;
+    public boolean hidden;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override
     public final String getName() {
-        return "messages.faveSticker";
+        return "feed.setChannelHidden";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1174420133);
-        this.id.serializeToStream(outputSerializedData);
-        outputSerializedData.writeBool(this.unfave);
+        outputSerializedData.writeInt32(513165041);
+        this.channel.serializeToStream(outputSerializedData);
+        outputSerializedData.writeBool(this.hidden);
     }
 }

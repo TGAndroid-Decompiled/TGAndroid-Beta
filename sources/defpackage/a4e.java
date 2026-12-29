@@ -2,32 +2,29 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class a4e extends TLMethod {
     public int msg_id;
-    public p5c peer;
+    public g8c peer;
+    public int read_max_id;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (523819625 != i) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
-        }
-        return (ged) TLObject.TLdeserialize("messages.transcribedAudio", tLObject, inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override
     public final String getName() {
-        return "messages.transcribeAudio";
+        return "messages.readDiscussion";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(647928393);
+        outputSerializedData.writeInt32(-147740172);
         this.peer.serializeToStream(outputSerializedData);
         outputSerializedData.writeInt32(this.msg_id);
+        outputSerializedData.writeInt32(this.read_max_id);
     }
 }

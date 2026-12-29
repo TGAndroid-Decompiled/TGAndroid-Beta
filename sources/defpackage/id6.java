@@ -1,31 +1,39 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-public final class id6 extends hua {
-    public final wie R0;
-    public final hd6 S0;
-    public ld6 T0;
+import java.util.ArrayList;
+public final class id6 {
+    public StringBuilder d;
+    public String e;
+    public String f;
+    public char g;
+    public StringBuilder h;
+    public int a = 1;
+    public final StringBuilder b = new StringBuilder();
+    public final ArrayList c = new ArrayList();
+    public boolean i = false;
 
-    public id6(Context context, wie wieVar) {
-        super(context);
-        this.S0 = new hd6(this);
-        this.R0 = wieVar;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        canvas.save();
-        canvas.translate(getLayoutX(), getLayoutY());
-        if (this.S0.g(canvas)) {
-            invalidate();
+    public final void a() {
+        String str;
+        if (!this.i) {
+            return;
         }
-        canvas.restore();
-    }
-
-    @Override
-    public final boolean onTouchEvent(android.view.MotionEvent r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.id6.onTouchEvent(android.view.MotionEvent):boolean");
+        String a = b84.a(this.f);
+        StringBuilder sb = this.h;
+        if (sb != null) {
+            str = b84.a(sb.toString());
+        } else {
+            str = null;
+        }
+        String str2 = this.e;
+        ?? rq6Var = new rq6();
+        rq6Var.g = str2;
+        rq6Var.h = a;
+        rq6Var.i = str;
+        this.c.add(rq6Var);
+        this.d = null;
+        this.i = false;
+        this.e = null;
+        this.f = null;
+        this.h = null;
     }
 }

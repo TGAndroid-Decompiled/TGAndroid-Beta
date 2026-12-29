@@ -1,20 +1,11 @@
 package defpackage;
 
-import java.util.UUID;
-public interface yu3 {
-    UUID a();
+import java.io.IOException;
+public final class yu3 extends IOException {
+    public final int a;
 
-    boolean b();
-
-    void c(bv3 bv3Var);
-
-    void d(bv3 bv3Var);
-
-    int e();
-
-    boolean f(String str);
-
-    xu3 g();
-
-    pw4 h();
+    public yu3(int i, Throwable th) {
+        super(th);
+        this.a = i;
+    }
 }

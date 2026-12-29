@@ -12,18 +12,18 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.l;
-public final class lv extends View implements bhe, mx {
-    public final kp5 a;
+public final class lv extends View implements xje, mx {
+    public final mp5 a;
     public final my b;
     public kx c;
     public int d;
     public final int e;
     public TL_iv.pageBlockAuthorDate f;
 
-    public lv(Activity activity, kp5 kp5Var, my myVar) {
+    public lv(Activity activity, mp5 mp5Var, my myVar) {
         super(activity);
         this.e = nm.M(8.0f);
-        this.a = kp5Var;
+        this.a = mp5Var;
         this.b = myVar;
     }
 
@@ -34,7 +34,7 @@ public final class lv extends View implements bhe, mx {
             return -1;
         }
         int i = kxVar.s;
-        return vs8.i(this.a, 18.0f, kxVar.m() + i);
+        return nu8.i(this.a, 18.0f, kxVar.m() + i);
     }
 
     @Override
@@ -44,7 +44,7 @@ public final class lv extends View implements bhe, mx {
             return -1;
         }
         int i = kxVar.s;
-        return vs8.D(this.a, 18.0f, kxVar.n() + i);
+        return nu8.D(this.a, 18.0f, kxVar.n() + i);
     }
 
     @Override
@@ -54,11 +54,11 @@ public final class lv extends View implements bhe, mx {
             return -1;
         }
         int i = kxVar.s;
-        return vs8.D(this.a, 18.0f, kxVar.o() + i);
+        return nu8.D(this.a, 18.0f, kxVar.o() + i);
     }
 
     public int getMinWidth() {
-        return vs8.a(this);
+        return nu8.a(this);
     }
 
     @Override
@@ -113,7 +113,7 @@ public final class lv extends View implements bhe, mx {
     @Override
     public final void onMeasure(int i, int i2) {
         int i3;
-        j2d j2dVar;
+        d5d d5dVar;
         Spannable spannable;
         MetricAffectingSpan[] metricAffectingSpanArr;
         ?? r4;
@@ -127,11 +127,11 @@ public final class lv extends View implements bhe, mx {
             HashSet hashSet = l.g1;
             my myVar = this.b;
             if (myVar != null) {
-                j2dVar = myVar.I;
+                d5dVar = myVar.I;
             } else {
-                j2dVar = null;
+                d5dVar = null;
             }
-            CharSequence z = l.z(this.a, j2dVar, this, richText, richText, pageblockauthordate, size);
+            CharSequence z = l.z(this.a, d5dVar, this, richText, richText, pageblockauthordate, size);
             i3 = size;
             if (z instanceof Spannable) {
                 spannable = (Spannable) z;
@@ -141,11 +141,11 @@ public final class lv extends View implements bhe, mx {
                 metricAffectingSpanArr = null;
             }
             if (this.f.published_date != 0 && !TextUtils.isEmpty(z)) {
-                r4 = ki6.a0(null, null, 2131753993, ki6.D0().h0().format(this.f.published_date * 1000), z);
+                r4 = fj6.a0(null, null, 2131753993, fj6.D0().h0().format(this.f.published_date * 1000), z);
             } else if (!TextUtils.isEmpty(z)) {
-                r4 = ki6.a0(null, null, 2131754009, z);
+                r4 = fj6.a0(null, null, 2131754009, z);
             } else {
-                r4 = ki6.D0().h0().format(this.f.published_date * 1000);
+                r4 = fj6.D0().h0().format(this.f.published_date * 1000);
             }
             if (metricAffectingSpanArr != null) {
                 try {
@@ -157,7 +157,7 @@ public final class lv extends View implements bhe, mx {
                         }
                     }
                 } catch (Exception e) {
-                    tg4.g(e, true);
+                    ug4.g(e, true);
                 }
             }
             kx m = l.m(this.a, this, r4, null, i3 - nm.M(36.0f), this.e, this.f, this.b);

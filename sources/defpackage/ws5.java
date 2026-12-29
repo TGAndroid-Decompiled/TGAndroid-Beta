@@ -1,111 +1,135 @@
 package defpackage;
 
+import android.content.Context;
 import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.util.Log;
-import com.google.android.gms.tasks.Task;
-import java.io.Closeable;
-import java.io.InputStream;
-import java.net.URL;
-import java.net.URLConnection;
-import java.util.ArrayDeque;
-import java.util.concurrent.Future;
-public final class ws5 implements Closeable {
-    public final URL a;
-    public volatile Future b;
-    public Task c;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
+public final class ws5 implements wy {
+    public final Context a;
+    public final ky3 b;
+    public final k93 c;
+    public final vy d;
+    public final boolean e;
+    public final ScheduledExecutorService f;
+    public q2a g;
+    public byte h;
+    public volatile byte i;
 
-    public ws5(URL url) {
-        this.a = url;
+    public ws5(Context context, ky3 ky3Var, vy vyVar, k93 k93Var, boolean z) {
+        boolean z2;
+        if (ky3Var.d != -9223372036854775807L) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        wyh.q(z2);
+        wyh.q(ky3Var.e != -2147483647);
+        this.a = context;
+        this.b = ky3Var;
+        this.d = vyVar;
+        this.c = k93Var;
+        this.e = z;
+        this.f = Executors.newSingleThreadScheduledExecutor();
+        this.h = (byte) 0;
     }
 
-    public final Bitmap a() {
-        byte[] a;
-        int i;
-        boolean isLoggable = Log.isLoggable("FirebaseMessaging", 4);
-        URL url = this.a;
-        if (isLoggable) {
-            Log.i("FirebaseMessaging", "Starting download of: " + url);
-        }
-        URLConnection openConnection = url.openConnection();
-        if (openConnection.getContentLength() <= 1048576) {
-            InputStream inputStream = openConnection.getInputStream();
-            try {
-                b71 b71Var = new b71(inputStream);
-                ArrayDeque arrayDeque = new ArrayDeque(20);
-                int i2 = 128;
-                int i3 = 0;
-                loop0: while (true) {
-                    int i4 = 2;
-                    if (i3 < 2147483639) {
-                        int min = Math.min(i2, 2147483639 - i3);
-                        byte[] bArr = new byte[min];
-                        arrayDeque.add(bArr);
-                        int i5 = 0;
-                        while (i5 < min) {
-                            int read = b71Var.read(bArr, i5, min - i5);
-                            if (read == -1) {
-                                a = mtg.a(arrayDeque, i3);
-                                break loop0;
-                            }
-                            i5 += read;
-                            i3 += read;
-                        }
-                        long j = i2;
-                        if (i2 < 4096) {
-                            i4 = 4;
-                        }
-                        long j2 = j * i4;
-                        if (j2 > 2147483647L) {
-                            i = Integer.MAX_VALUE;
-                        } else if (j2 < -2147483648L) {
-                            i = Integer.MIN_VALUE;
-                        } else {
-                            i = (int) j2;
-                        }
-                        i2 = i;
-                    } else if (b71Var.read() == -1) {
-                        a = mtg.a(arrayDeque, 2147483639);
-                    } else {
-                        throw new OutOfMemoryError("input is too large to fit in a byte array");
+    public final void a(final Bitmap bitmap, final et4 et4Var) {
+        try {
+            q2a q2aVar = this.g;
+            TimeUnit timeUnit = TimeUnit.MILLISECONDS;
+            if (q2aVar == null) {
+                this.g = this.d.d(et4Var);
+                this.f.schedule(new Runnable(this) {
+                    public final ws5 b;
+
+                    {
+                        this.b = this;
                     }
-                }
-                if (inputStream != null) {
-                    inputStream.close();
-                }
-                if (Log.isLoggable("FirebaseMessaging", 2)) {
-                    Log.v("FirebaseMessaging", "Downloaded " + a.length + " bytes from " + url);
-                }
-                if (a.length <= 1048576) {
-                    Bitmap decodeByteArray = BitmapFactory.decodeByteArray(a, 0, a.length);
-                    if (decodeByteArray != null) {
-                        if (Log.isLoggable("FirebaseMessaging", 3)) {
-                            Log.d("FirebaseMessaging", "Successfully downloaded image: " + url);
+
+                    @Override
+                    public final void run() {
+                        byte b = r4;
+                        et4 et4Var2 = et4Var;
+                        Bitmap bitmap2 = bitmap;
+                        ws5 ws5Var = this.b;
+                        switch (b) {
+                            case 0:
+                                ws5Var.a(bitmap2, et4Var2);
+                                return;
+                            default:
+                                ws5Var.a(bitmap2, et4Var2);
+                                return;
                         }
-                        return decodeByteArray;
                     }
-                    jz.c(url, "Failed to decode image: ");
-                    return null;
-                }
-                as3.d("Image exceeds max size of 1048576");
-                return null;
-            } catch (Throwable th) {
-                if (inputStream != null) {
-                    try {
-                        inputStream.close();
-                    } catch (Throwable th2) {
-                        th.addSuppressed(th2);
-                    }
-                }
-                throw th;
+                }, 10L, timeUnit);
+                return;
             }
+            ky3 ky3Var = this.b;
+            int e = q2aVar.e(bitmap, new kv2(ky3Var.e, 0, ky3Var.d));
+            if (e != 1) {
+                if (e != 2) {
+                    if (e == 3) {
+                        this.i = (byte) 100;
+                        return;
+                    }
+                    throw new IllegalStateException();
+                }
+                this.f.schedule(new Runnable(this) {
+                    public final ws5 b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override
+                    public final void run() {
+                        byte b = r4;
+                        et4 et4Var2 = et4Var;
+                        Bitmap bitmap2 = bitmap;
+                        ws5 ws5Var = this.b;
+                        switch (b) {
+                            case 0:
+                                ws5Var.a(bitmap2, et4Var2);
+                                return;
+                            default:
+                                ws5Var.a(bitmap2, et4Var2);
+                                return;
+                        }
+                    }
+                }, 10L, timeUnit);
+                return;
+            }
+            this.i = (byte) 100;
+            this.g.f();
+        } catch (cb4 e2) {
+            this.d.a(e2);
+        } catch (RuntimeException e3) {
+            this.d.a(cb4.a(1000, e3));
         }
-        as3.d("Content-Length exceeds max size of 1048576");
-        return null;
     }
 
     @Override
-    public final void close() {
-        this.b.cancel(true);
+    public final int b(i50 i50Var) {
+        if (this.h == 2) {
+            i50Var.a = this.i;
+        }
+        return this.h;
+    }
+
+    @Override
+    public final jv5 e() {
+        return lj9.h;
+    }
+
+    @Override
+    public final void release() {
+        this.h = (byte) 0;
+        this.f.shutdownNow();
+    }
+
+    @Override
+    public final void start() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ws5.start():void");
     }
 }

@@ -2,22 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public class r5c extends p5c {
+public final class r5c extends q5c {
+    public String phone;
+
     @Override
     public final String getName() {
-        return "inputPeerChannel";
+        return "inputCollectiblePhone";
     }
 
     @Override
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.channel_id = inputSerializedData.readInt64(z);
-        this.access_hash = inputSerializedData.readInt64(z);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.phone = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(666680316);
-        outputSerializedData.writeInt64(this.channel_id);
-        outputSerializedData.writeInt64(this.access_hash);
+        outputSerializedData.writeInt32(-1562241884);
+        outputSerializedData.writeString(this.phone);
     }
 }

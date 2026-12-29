@@ -1,56 +1,39 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.SurfaceTexture;
-import android.widget.ImageView;
-public final class fmf extends bpf {
-    public final byte H = 0;
-    public final Object I;
+import java.util.HashSet;
+import java.util.concurrent.atomic.AtomicInteger;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class fmf implements RequestDelegate {
+    public final byte a;
+    public final VoIPService b;
+    public final long c;
+    public final HashSet d;
+    public final AtomicInteger e;
+    public final int f;
+    public final String g;
 
-    public fmf(uqf uqfVar, Context context, ehf ehfVar) {
-        super(context, ehfVar, 0);
-        this.I = uqfVar;
+    public fmf(VoIPService voIPService, long j, HashSet hashSet, AtomicInteger atomicInteger, int i, String str, byte b) {
+        this.a = b;
+        this.b = voIPService;
+        this.c = j;
+        this.d = hashSet;
+        this.e = atomicInteger;
+        this.f = i;
+        this.g = str;
     }
 
     @Override
-    public final void a() {
-        byte b = this.H;
-        Object obj = this.I;
-        switch (b) {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        switch (this.a) {
             case 0:
-                gmf gmfVar = (gmf) obj;
-                gmfVar.o = true;
-                setPaused(true);
-                setVisibility(8);
-                gmfVar.a.invalidate();
+                this.b.lambda$startConferenceGroupCall$46(this.c, this.d, this.e, this.f, this.g, tLObject, tL_error);
                 return;
             default:
-                setPaused(true);
-                setVisibility(8);
-                ((uqf) obj).a.setVisibility(0);
+                this.b.lambda$startConferenceGroupCall$54(this.c, this.d, this.e, this.f, this.g, tLObject, tL_error);
                 return;
         }
-    }
-
-    @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        switch (this.H) {
-            case 1:
-                ImageView imageView = ((uqf) this.I).a;
-                super.onSurfaceTextureUpdated(surfaceTexture);
-                if (this.n && imageView.getVisibility() == 0) {
-                    imageView.setVisibility(4);
-                    return;
-                }
-                return;
-            default:
-                super.onSurfaceTextureUpdated(surfaceTexture);
-                return;
-        }
-    }
-
-    public fmf(gmf gmfVar, Context context, cmf cmfVar) {
-        super(context, cmfVar, 2);
-        this.I = gmfVar;
     }
 }

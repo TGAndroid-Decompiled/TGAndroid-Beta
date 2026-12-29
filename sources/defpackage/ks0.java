@@ -10,8 +10,8 @@ import android.widget.ScrollView;
 import java.util.ArrayList;
 import java.util.Iterator;
 import org.telegram.tgnet.TLRPC;
-public abstract class ks0 extends LinearLayout implements tv5, dj9 {
-    public final wie a;
+public abstract class ks0 extends LinearLayout implements vv5, vk9 {
+    public final ule a;
     public final FrameLayout b;
     public TLRPC.TL_replyKeyboardMarkup c;
     public hs0 d;
@@ -23,14 +23,14 @@ public abstract class ks0 extends LinearLayout implements tv5, dj9 {
     public int s;
     public final GradientDrawable w;
     public int x;
-    public final ej9 y;
+    public final wk9 y;
 
-    public ks0(Context context, wie wieVar) {
+    public ks0(Context context, ule uleVar) {
         super(context);
         this.n = new ArrayList();
         this.w = new GradientDrawable(GradientDrawable.Orientation.BOTTOM_TOP, null);
-        this.y = new ej9(this, h63.h, 320L);
-        this.a = wieVar;
+        this.y = new wk9(this, i63.h, 320L);
+        this.a = uleVar;
         setOrientation(1);
         ScrollView scrollView = new ScrollView(context);
         this.r = scrollView;
@@ -56,7 +56,7 @@ public abstract class ks0 extends LinearLayout implements tv5, dj9 {
     }
 
     public final void d() {
-        nm.z3(this.r, aje.u0(aje.tf, this.a));
+        nm.z3(this.r, yle.u0(yle.tf, this.a));
         int i = 0;
         while (true) {
             ArrayList arrayList = this.n;
@@ -75,11 +75,11 @@ public abstract class ks0 extends LinearLayout implements tv5, dj9 {
         super.dispatchDraw(canvas);
         float T0 = nm.T0(this.s);
         if (T0 > 0.0f) {
-            int q1 = aje.q1(T0, aje.u0(aje.tf, this.a));
+            int q1 = yle.q1(T0, yle.u0(yle.tf, this.a));
             int i = this.x;
             GradientDrawable gradientDrawable = this.w;
             if (i != q1) {
-                gradientDrawable.setColors(new int[]{q1, aje.q1(0.66f, q1), ro2.p(q1, 0)});
+                gradientDrawable.setColors(new int[]{q1, yle.q1(0.66f, q1), so2.p(q1, 0)});
                 this.x = q1;
             }
             gradientDrawable.setBounds(0, getMeasuredHeight() - this.s, getMeasuredWidth(), getMeasuredHeight());
@@ -88,12 +88,12 @@ public abstract class ks0 extends LinearLayout implements tv5, dj9 {
     }
 
     @Override
-    public final void g(ej9 ej9Var) {
+    public final void g(wk9 wk9Var) {
         Iterator it = this.y.iterator();
         while (it.hasNext()) {
-            td6 td6Var = (td6) it.next();
-            float c = td6Var.c();
-            Object obj = td6Var.a;
+            xd6 xd6Var = (xd6) it.next();
+            float c = xd6Var.c();
+            Object obj = xd6Var.a;
             float V1 = nm.V1(0.7f, 1.0f, c);
             ((js0) obj).setAlpha(c);
             ((js0) obj).setScaleX(V1);
@@ -110,7 +110,7 @@ public abstract class ks0 extends LinearLayout implements tv5, dj9 {
             return this.e;
         }
         int M = nm.M(this.h) * tL_replyKeyboardMarkup.rows.size();
-        return g59.x(4.0f, this.c.rows.size() - 1, nm.M(16.0f) + M);
+        return y69.x(4.0f, this.c.rows.size() - 1, nm.M(16.0f) + M);
     }
 
     public void setButtons(org.telegram.tgnet.TLRPC.TL_replyKeyboardMarkup r21) {
@@ -135,10 +135,10 @@ public abstract class ks0 extends LinearLayout implements tv5, dj9 {
             int M = nm.M(max);
             Iterator it = this.y.iterator();
             while (it.hasNext()) {
-                td6 td6Var = (td6) it.next();
-                int childCount = ((js0) td6Var.a).getChildCount();
+                xd6 xd6Var = (xd6) it.next();
+                int childCount = ((js0) xd6Var.a).getChildCount();
                 for (int i2 = 0; i2 < childCount; i2++) {
-                    View childAt = ((js0) td6Var.a).getChildAt(i2);
+                    View childAt = ((js0) xd6Var.a).getChildAt(i2);
                     LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) childAt.getLayoutParams();
                     if (layoutParams.height != M) {
                         layoutParams.height = M;

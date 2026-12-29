@@ -1,123 +1,99 @@
 package defpackage;
+public final class c79 implements ecf {
+    public final byte a;
+    public boolean b = false;
+    public boolean c = false;
+    public lf4 d;
+    public final t08 e;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PointF;
-import android.graphics.RectF;
-public final class c79 {
-    public final an2 a;
-    public boolean b;
-    public b79 c;
-    public final sn d;
-    public final sn e;
-    public final sn f;
-    public final sn[] g;
-    public final sn[] h;
-    public final Paint i;
-    private final Path j;
-
-    public c79(an2 an2Var) {
-        Paint paint = new Paint(1);
-        this.i = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setColor(-8697);
-        paint.setStrokeWidth(nm.M(6.0f));
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setShadowLayer(1.0804527E9f, 0.0f, nm.M(3.0f), nm.M(6.0f));
-        this.j = new Path();
-        this.a = an2Var;
-        h63 h63Var = h63.g;
-        this.d = new sn(0.0f, an2Var, 0L, 320L, h63Var);
-        this.e = new sn(0.0f, an2Var, 0L, 160L, h63Var);
-        this.f = new sn(0.0f, an2Var, 0L, 160L, h63Var);
-        this.g = new sn[]{new sn(0.0f, an2Var, 0L, 160L, h63Var), new sn(0.0f, an2Var, 0L, 160L, h63Var), new sn(0.0f, an2Var, 0L, 160L, h63Var), new sn(0.0f, an2Var, 0L, 160L, h63Var)};
-        this.h = new sn[]{new sn(0.0f, an2Var, 0L, 160L, h63Var), new sn(0.0f, an2Var, 0L, 160L, h63Var), new sn(0.0f, an2Var, 0L, 160L, h63Var), new sn(0.0f, an2Var, 0L, 160L, h63Var)};
+    public c79(t08 t08Var, byte b) {
+        this.a = b;
+        this.e = t08Var;
     }
 
-    public final void a(Canvas canvas, RectF rectF) {
-        int i;
-        b79 b79Var = this.c;
-        if (b79Var != null && b79Var.b.length > 0) {
-            float e = this.d.e(this.b);
-            int i2 = 0;
-            float f = this.e.f(false, this.c.c);
-            float width = (rectF.width() * f) + rectF.left;
-            float f2 = this.f.f(false, this.c.d);
-            float height = (rectF.height() * f2) + rectF.top;
-            float V1 = nm.V1(0.5f, 1.1f, e);
-            canvas.save();
-            canvas.scale(V1, V1, width, height);
-            if (e > 0.0f) {
-                this.j.rewind();
-                int min = Math.min(4, this.c.b.length);
-                int i3 = 0;
-                while (i3 < min) {
-                    int i4 = i3 - 1;
-                    if (i4 < 0) {
-                        i4 = min - 1;
-                    }
-                    int i5 = i3 + 1;
-                    if (i5 >= min) {
-                        i = i2;
-                    } else {
-                        i = i5;
-                    }
-                    b79 b79Var2 = this.c;
-                    PointF[] pointFArr = b79Var2.b;
-                    PointF pointF = pointFArr[i4];
-                    PointF pointF2 = pointFArr[i3];
-                    PointF pointF3 = pointFArr[i];
-                    float f3 = rectF.left;
-                    float f4 = e;
-                    sn[] snVarArr = this.g;
-                    float f5 = f;
-                    float width2 = (rectF.width() * (snVarArr[i4].f(false, pointF.x - b79Var2.c) + f5)) + f3;
-                    float f6 = rectF.top;
-                    sn[] snVarArr2 = this.h;
-                    float height2 = (rectF.height() * (snVarArr2[i4].f(false, pointF.y - this.c.d) + f2)) + f6;
-                    float width3 = (rectF.width() * (snVarArr[i3].f(false, pointF2.x - this.c.c) + f5)) + rectF.left;
-                    float height3 = (rectF.height() * (snVarArr2[i3].f(false, pointF2.y - this.c.d) + f2)) + rectF.top;
-                    float width4 = (rectF.width() * (snVarArr[i].f(false, pointF3.x - this.c.c) + f5)) + rectF.left;
-                    float height4 = (rectF.height() * (snVarArr2[i].f(false, pointF3.y - this.c.d) + f2)) + rectF.top;
-                    this.j.moveTo(((width2 - width3) * 0.18f) + width3, ((height2 - height3) * 0.18f) + height3);
-                    this.j.lineTo(width3, height3);
-                    this.j.lineTo(((width4 - width3) * 0.18f) + width3, ((height4 - height3) * 0.18f) + height3);
-                    i2 = 0;
-                    i3 = i5;
-                    e = f4;
-                    f = f5;
+    @Override
+    public final ecf b(String str) {
+        byte b = this.a;
+        t08 t08Var = this.e;
+        switch (b) {
+            case 0:
+                if (!this.b) {
+                    this.b = true;
+                    ((a79) t08Var).i(this.d, str, this.c);
+                    return this;
                 }
-                int i6 = (int) (e * 255.0f);
-                Paint paint = this.i;
-                paint.setAlpha(i6);
-                canvas.drawPath(this.j, paint);
-            }
-            canvas.restore();
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+            case 1:
+                if (!this.b) {
+                    this.b = true;
+                    ((beg) t08Var).c(this.d, str, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+            case 2:
+                if (!this.b) {
+                    this.b = true;
+                    ((reg) t08Var).c(this.d, str, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+            case 3:
+                if (!this.b) {
+                    this.b = true;
+                    ((pog) t08Var).c(this.d, str, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+            default:
+                if (!this.b) {
+                    this.b = true;
+                    ((tqg) t08Var).c(this.d, str, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
         }
     }
 
-    public final void b(b79 b79Var) {
-        boolean z = false;
-        if (b79Var != null) {
-            this.c = b79Var;
-            float f = b79Var.d;
-            float f2 = b79Var.c;
-            PointF[] pointFArr = b79Var.b;
-            if (!this.b) {
-                this.e.f(true, f2);
-                this.f.f(true, f);
-                for (int i = 0; i < Math.min(4, pointFArr.length); i++) {
-                    this.g[i].f(true, pointFArr[i].x - f2);
-                    this.h[i].f(true, pointFArr[i].y - f);
+    @Override
+    public final ecf c(boolean z) {
+        byte b = this.a;
+        t08 t08Var = this.e;
+        switch (b) {
+            case 0:
+                if (!this.b) {
+                    this.b = true;
+                    ((a79) t08Var).c(this.d, z ? 1 : 0, this.c);
+                    return this;
                 }
-            }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+            case 1:
+                if (!this.b) {
+                    this.b = true;
+                    ((beg) t08Var).h(this.d, z ? 1 : 0, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+            case 2:
+                if (!this.b) {
+                    this.b = true;
+                    ((reg) t08Var).h(this.d, z ? 1 : 0, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+            case 3:
+                if (!this.b) {
+                    this.b = true;
+                    ((pog) t08Var).h(this.d, z ? 1 : 0, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+            default:
+                if (!this.b) {
+                    this.b = true;
+                    ((tqg) t08Var).h(this.d, z ? 1 : 0, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
         }
-        if (b79Var != null) {
-            z = true;
-        }
-        this.b = z;
-        this.a.run();
     }
 }

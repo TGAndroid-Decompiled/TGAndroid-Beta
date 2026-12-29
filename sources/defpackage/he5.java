@@ -1,35 +1,37 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class he5 implements w7f {
+import android.content.DialogInterface;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class he5 implements DialogInterface.OnDismissListener {
     public final byte a;
-    public final mg5 b;
+    public final og5 b;
 
-    public he5(mg5 mg5Var, byte b) {
+    public he5(og5 og5Var, byte b) {
         this.a = b;
-        this.b = mg5Var;
+        this.b = og5Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        mg5 mg5Var = this.b;
-        ezc ezcVar = (ezc) obj;
-        TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+        og5 og5Var = this.b;
         switch (b) {
             case 0:
-                if (ezcVar != null) {
-                    gj7.w1(mg5Var.m1.a).f4(ezcVar, false);
-                } else {
-                    mg5Var.getClass();
-                }
-                nm.h3(new ae5(mg5Var, (byte) 10));
-                return;
-            default:
-                if (ezcVar != null) {
-                    gj7.w1(mg5Var.m1.a).f4(ezcVar, false);
+                e T = LaunchActivity.T();
+                if (og5Var.q2 && (T instanceof yv1)) {
+                    ((yv1) T).ta(true, true);
                     return;
                 }
+                return;
+            case 1:
+                og5Var.dismiss();
+                return;
+            case 2:
+                og5Var.j2 = null;
+                return;
+            default:
+                og5Var.x3 = null;
                 return;
         }
     }

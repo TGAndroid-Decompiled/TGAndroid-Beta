@@ -1,102 +1,58 @@
 package defpackage;
 
-import android.content.Intent;
-import android.net.Uri;
-import android.view.View;
-import org.telegram.messenger.a;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class gq1 implements bp4, mm8, c08, re, rb2 {
+public final class gq1 implements Runnable {
     public final byte a;
     public final yv1 b;
+    public final int c;
+    public final TLObject d;
+    public final TLRPC.TL_error e;
+    public final int f;
+    public final dc7 h;
+    public final w0e n;
+    public final bxb r;
+    public final int s;
+    public final dc7 w;
 
-    public gq1(yv1 yv1Var, byte b) {
+    public gq1(yv1 yv1Var, int i, TLObject tLObject, TLRPC.TL_error tL_error, int i2, dc7 dc7Var, w0e w0eVar, bxb bxbVar, int i3, dc7 dc7Var2, byte b) {
         this.a = b;
         this.b = yv1Var;
+        this.c = i;
+        this.d = tLObject;
+        this.e = tL_error;
+        this.f = i2;
+        this.h = dc7Var;
+        this.n = w0eVar;
+        this.r = bxbVar;
+        this.s = i3;
+        this.w = dc7Var2;
     }
 
     @Override
-    public final void a(TLRPC.Document document) {
-        byte b = this.a;
-        yv1 yv1Var = this.b;
-        switch (b) {
-            case 4:
-                yv1Var.C8(document);
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                yv1 yv1Var = this.b;
+                yv1Var.G6(new gq1(yv1Var, this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w, (byte) 1));
                 return;
             default:
-                yv1Var.D8(document);
-                return;
-        }
-    }
-
-    @Override
-    public final void b(float[] fArr) {
-        yv1 yv1Var = this.b;
-        fArr[1] = yv1Var.E0.getBottom() - yv1Var.kb;
-        fArr[0] = (yv1Var.E0.getTop() + yv1Var.Y9) - nm.M(4.0f);
-    }
-
-    @Override
-    public final g0g q1(View view, g0g g0gVar) {
-        yv1 yv1Var = this.b;
-        g0g a7 = yv1Var.a7(g0gVar);
-        dx5 J0 = nm.J0(a7, false);
-        int i = J0.a;
-        int i2 = J0.c;
-        if (yv1Var.Vb != i || yv1Var.Wb != i2) {
-            yv1Var.Vb = i;
-            yv1Var.Wb = i2;
-            yv1Var.q1.requestLayout();
-        }
-        yv1Var.w.j(a7);
-        ie ieVar = yv1Var.d4;
-        if (ieVar != null) {
-            ieVar.setPadding(i, 0, i2, 0);
-        }
-        yv1Var.G5();
-        yv1Var.K5();
-        yv1Var.X7();
-        boolean p = a7.a.p(8);
-        if (yv1Var.Ub != p) {
-            yv1Var.Ub = p;
-            yv1Var.q1.K();
-        }
-        ms1 ms1Var = yv1Var.J1;
-        if (ms1Var != null) {
-            fef.b(ms1Var, a7);
-        }
-        return g0g.b;
-    }
-
-    @Override
-    public final boolean run() {
-        yv1 yv1Var = this.b;
-        if (yv1Var.h == null && !yv1Var.i8()) {
-            long a = yv1Var.a();
-            if (a != 777000 && a != 489000) {
-                return false;
-            }
-            return true;
-        }
-        return true;
-    }
-
-    @Override
-    public final void u(ze zeVar, int i) {
-        byte b = this.a;
-        yv1 yv1Var = this.b;
-        switch (b) {
-            case 3:
-                try {
-                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-                    yv1Var.getParentActivity().startActivity(intent);
-                    return;
-                } catch (Exception e) {
-                    tg4.g(e, true);
+                yv1 yv1Var2 = this.b;
+                if (this.c == yv1Var2.vd) {
+                    yv1Var2.xd = -1;
+                    TLObject tLObject = this.d;
+                    if (tLObject != null) {
+                        yv1Var2.Cd = (ifd) tLObject;
+                    } else if ("CHANNEL_PRIVATE".equals(this.e.text)) {
+                        mk7.k5(fj6.M0(2131752381, null), yv1Var2);
+                        yv1Var2.yd = 0;
+                        yv1Var2.zd = false;
+                        yv1Var2.E0.n1();
+                        return;
+                    }
+                    yv1Var2.ab(yv1Var2.Bd, yv1Var2.Cd, this.f, this.h, this.n, this.r, this.s, this.w);
                     return;
                 }
-            default:
-                yv1Var.presentFragment(new q2f(6, null));
                 return;
         }
     }

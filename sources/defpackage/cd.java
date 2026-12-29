@@ -2,27 +2,27 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class cd extends c3f {
+public final class cd extends u6f {
     public static final int b = 0;
 
     static {
-        c3f.h(new c3f());
+        u6f.h(new u6f());
     }
 
     @Override
-    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
+    public final void b(View view, v6f v6fVar, boolean z, f8f f8fVar, l8f l8fVar) {
         dd ddVar = (dd) view;
-        z4d z4dVar = (z4d) d3fVar.H;
-        boolean z2 = d3fVar.e;
+        t7d t7dVar = (t7d) v6fVar.H;
+        boolean z2 = v6fVar.e;
         boolean z3 = true;
-        if (d3fVar.A != 1) {
+        if (v6fVar.A != 1) {
             z3 = false;
         }
-        ddVar.a(z4dVar, null, false, z2, z3, z);
+        ddVar.a(t7dVar, null, false, z2, z3, z);
     }
 
     @Override
-    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
-        return new dd(i, wieVar, context);
+    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
+        return new dd(i, uleVar, context);
     }
 }

@@ -1,42 +1,38 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-public final class g86 implements RequestDelegate {
-    public final byte a = 1;
-    public final boolean b;
+public final class g86 implements re {
+    public final byte a;
+    public final LaunchActivity b;
     public final int c;
-    public final long d;
-    public final Object e;
 
-    public g86(int i, long j, d8f d8fVar, boolean z) {
-        this.b = z;
+    public g86(LaunchActivity launchActivity, int i, byte b) {
+        this.a = b;
+        this.b = launchActivity;
         this.c = i;
-        this.d = j;
-        this.e = d8fVar;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void u(ze zeVar, int i) {
         byte b = this.a;
-        Object obj = this.e;
+        int i2 = this.c;
+        LaunchActivity launchActivity = this.b;
         switch (b) {
             case 0:
                 String str = LaunchActivity.I1;
-                nm.h3(new uq3((LaunchActivity) obj, tLObject, this.c, this.d, this.b));
+                ArrayList arrayList = launchActivity.h0;
+                if (!arrayList.isEmpty()) {
+                    mk7.w1(i2).M3("spambot", (e) h50.g(1, arrayList), 1, null);
+                    return;
+                }
                 return;
             default:
-                nm.h3(new uq3(tL_error, this.b, this.c, this.d, (d8f) obj));
+                String str2 = LaunchActivity.I1;
+                launchActivity.q1 = i2;
+                launchActivity.requestPermissions(new String[]{t4.l()}, 240);
                 return;
         }
-    }
-
-    public g86(LaunchActivity launchActivity, int i, long j, boolean z) {
-        this.e = launchActivity;
-        this.c = i;
-        this.d = j;
-        this.b = z;
     }
 }

@@ -1,43 +1,52 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-public final class g89 extends s79 {
-    public final i89 Q;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class g89 extends c4 {
+    public static final Parcelable.Creator<g89> CREATOR = new zag((byte) 29);
+    public final String a;
+    public final String b;
+    public final String c;
 
-    public g89(i89 i89Var, Activity activity, int i, f89 f89Var) {
-        super(activity, i, f89Var);
-        this.Q = i89Var;
+    public g89(String str, String str2, String str3) {
+        ryh.h(str);
+        this.a = str;
+        ryh.h(str2);
+        this.b = str2;
+        this.c = str3;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof g89)) {
+            return false;
+        }
+        g89 g89Var = (g89) obj;
+        if (!kxh.a(this.a, g89Var.a) || !kxh.a(this.b, g89Var.b) || !kxh.a(this.c, g89Var.c)) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c});
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("PublicKeyCredentialRpEntity{\n id='");
+        sb.append(this.a);
+        sb.append("', \n name='");
+        sb.append(this.b);
+        sb.append("', \n icon='");
+        return h50.k(sb, this.c, "'}");
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        i89 i89Var = this.Q;
-        float min = Math.min(getHeight(), i89Var.w - (getTranslationY() + getTop()));
-        g24 g24Var = i89Var.y;
-        if (g24Var != null) {
-            g24Var.K = min;
-        }
-        i89Var.O = min;
-        if (g24Var != null) {
-            g24Var.b0 = i89Var.s - g24Var.getLeft();
-        }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        i89 i89Var = this.Q;
-        w89 w89Var = i89Var.d;
-        if (w89Var != null && (w89Var.p1 > 0.5f || w89Var.o1 > 0.5f)) {
-            if (motionEvent.getActionMasked() == 1) {
-                w89 w89Var2 = i89Var.d;
-                w89Var2.p1 = 0.0f;
-                w89Var2.invalidate();
-            }
-            return true;
-        }
-        return super.dispatchTouchEvent(motionEvent);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = n0i.r(parcel, 20293);
+        n0i.l(parcel, 2, this.a);
+        n0i.l(parcel, 3, this.b);
+        n0i.l(parcel, 4, this.c);
+        n0i.s(parcel, r);
     }
 }

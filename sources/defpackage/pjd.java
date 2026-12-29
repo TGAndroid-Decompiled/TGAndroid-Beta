@@ -3,34 +3,40 @@ package defpackage;
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
-public final class pjd extends TLMethod {
-    public long bot_id;
-    public omc credentials;
-    public String public_key;
-    public String scope;
-    public ArrayList<qnc> value_hashes;
+public final class pjd extends TLObject {
+    public TLRPC.Photo photo;
+    public ArrayList<k2d> users;
 
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+    public static pjd a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (539045032 != i) {
+            tLObject = null;
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.users = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (pjd) TLObject.TLdeserialize("photos.photo", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "account.acceptAuthorization";
+        return "photos.photo";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-202552205);
-        outputSerializedData.writeInt64(this.bot_id);
-        outputSerializedData.writeString(this.scope);
-        outputSerializedData.writeString(this.public_key);
-        Vector.serialize(outputSerializedData, this.value_hashes);
-        this.credentials.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(539045032);
+        this.photo.serializeToStream(outputSerializedData);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

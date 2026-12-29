@@ -1,83 +1,74 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import java.net.URL;
-public final class hf1 {
-    public int a;
-    public long b;
-    public Object c;
+import android.os.SystemClock;
+import android.text.TextUtils;
+import java.util.AbstractCollection;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.Random;
+import java.util.regex.Pattern;
+import org.json.JSONObject;
+public abstract class hf1 {
+    public static final Pattern a = Pattern.compile("urn:x-cast:[-A-Za-z0-9_]+(\\.[-A-Za-z0-9_]+)*");
+    public static final Random b = new Random(SystemClock.elapsedRealtime());
 
-    public hf1(int i, URL url, long j) {
-        this.a = i;
-        this.c = url;
-        this.b = j;
+    public static String a(String str, JSONObject jSONObject) {
+        if (jSONObject != null && jSONObject.has(str)) {
+            return jSONObject.optString(str);
+        }
+        return null;
     }
 
-    public final void a(nm0 nm0Var, tb9 tb9Var) {
-        long j;
-        boolean z;
-        int i;
-        int b = hwh.b(nm0Var);
-        if (nm0Var != null) {
-            j = nm0Var.a;
-        } else {
-            j = Long.MIN_VALUE;
-        }
-        if (j == this.b && this.a >= 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.b = j;
-        ValueAnimator valueAnimator = (ValueAnimator) this.c;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.c = null;
-        }
-        if (z && (i = this.a) != b) {
-            ValueAnimator ofInt = ValueAnimator.ofInt(i, b);
-            ofInt.addUpdateListener(new rl(this, tb9Var, (byte) 28));
-            ofInt.setInterpolator(h63.f);
-            ofInt.setDuration(200L);
-            this.c = ofInt;
-            ofInt.start();
-            return;
-        }
-        this.a = b;
-        tb9Var.a(b);
-    }
-
-    public final synchronized long b(int i) {
-        if (i != 429 && (i < 500 || i >= 600)) {
-            return 86400000L;
-        }
-        return (long) Math.min(Math.pow(2.0d, this.a) + ((long) (Math.random() * 1000.0d)), 1800000.0d);
-    }
-
-    public final synchronized boolean c() {
-        boolean z;
-        if (this.a != 0) {
-            ((h8f) this.c).a.getClass();
-            if (System.currentTimeMillis() <= this.b) {
-                z = false;
+    public static void b(String str) {
+        if (!TextUtils.isEmpty(str)) {
+            if (str.length() <= 128) {
+                if (str.startsWith("urn:x-cast:")) {
+                    if (str.length() != 11) {
+                        return;
+                    }
+                    ej6.j("Namespace must begin with the prefix \"urn:x-cast:\" and have non-empty suffix");
+                    return;
+                }
+                ej6.j("Namespace must begin with the prefix \"urn:x-cast:\"");
+                return;
             }
-        }
-        z = true;
-        return z;
-    }
-
-    public final synchronized void d() {
-        this.a = 0;
-    }
-
-    public final synchronized void e(int i) {
-        if ((i < 200 || i >= 300) && i != 401 && i != 404) {
-            this.a++;
-            long b = b(i);
-            ((h8f) this.c).a.getClass();
-            this.b = System.currentTimeMillis() + b;
+            ej6.j("Invalid namespace length");
             return;
         }
-        d();
+        ej6.j("Namespace cannot be null or empty");
+    }
+
+    public static ArrayList c(int[] iArr) {
+        ArrayList arrayList = new ArrayList();
+        int length = iArr.length;
+        int i = 0;
+        while (i < length) {
+            i = zt6.g(iArr[i], i, 1, arrayList);
+        }
+        return arrayList;
+    }
+
+    public static boolean d(Object obj, Object obj2) {
+        if (obj == null) {
+            if (obj2 == null) {
+                return true;
+            }
+            return false;
+        } else if (obj2 != null && obj.equals(obj2)) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    public static int[] e(AbstractCollection abstractCollection) {
+        int[] iArr = new int[abstractCollection.size()];
+        Iterator it = abstractCollection.iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            iArr[i] = ((Integer) it.next()).intValue();
+            i++;
+        }
+        return iArr;
     }
 }

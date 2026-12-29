@@ -9,9 +9,9 @@ import java.util.ArrayList;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.l;
-public final class cw extends View implements bhe {
+public final class cw extends View implements xje {
     public TL_iv.pageBlockEmbedPost H;
-    public final kp5 a;
+    public final mp5 a;
     public final my b;
     public final ImageReceiver c;
     public final sd0 d;
@@ -25,15 +25,15 @@ public final class cw extends View implements bhe {
     public int x;
     public int y;
 
-    public cw(Activity activity, kp5 kp5Var, my myVar) {
+    public cw(Activity activity, mp5 mp5Var, my myVar) {
         super(activity);
-        this.a = kp5Var;
+        this.a = mp5Var;
         this.b = myVar;
         ImageReceiver imageReceiver = new ImageReceiver(this);
         this.c = imageReceiver;
         imageReceiver.o0(nm.M(20.0f));
         imageReceiver.g0(nm.M(32.0f), nm.M(8.0f), nm.M(40.0f), nm.M(40.0f));
-        this.d = new sd0((wie) null);
+        this.d = new sd0((ule) null);
     }
 
     @Override
@@ -107,7 +107,7 @@ public final class cw extends View implements bhe {
         TL_iv.pageBlockEmbedPost pageblockembedpost = this.H;
         if (pageblockembedpost != null) {
             boolean z = pageblockembedpost instanceof dy;
-            kp5 kp5Var = this.a;
+            mp5 mp5Var = this.a;
             int i3 = 0;
             if (!z) {
                 if (this.r) {
@@ -128,7 +128,7 @@ public final class cw extends View implements bhe {
                         f = 19.0f;
                     }
                     canvas.translate(M, nm.M(f));
-                    l.s(kp5Var, canvas, this, 0);
+                    l.s(mp5Var, canvas, this, 0);
                     this.f.d(canvas, this);
                     canvas.restore();
                     i = 1;
@@ -141,7 +141,7 @@ public final class cw extends View implements bhe {
                         i4 = 0;
                     }
                     canvas.translate(nm.M(i4 + 32), nm.M(29.0f));
-                    l.s(kp5Var, canvas, this, i);
+                    l.s(mp5Var, canvas, this, i);
                     this.e.d(canvas, this);
                     canvas.restore();
                     i++;
@@ -162,7 +162,7 @@ public final class cw extends View implements bhe {
             if (this.h != null) {
                 canvas2.save();
                 canvas2.translate(this.s, this.w);
-                l.s(kp5Var, canvas2, this, i3);
+                l.s(mp5Var, canvas2, this, i3);
                 this.h.d(canvas2, this);
                 canvas2.restore();
                 i3++;
@@ -170,7 +170,7 @@ public final class cw extends View implements bhe {
             if (this.n != null) {
                 canvas2.save();
                 canvas2.translate(this.s, this.w + this.x);
-                l.s(kp5Var, canvas2, this, i3);
+                l.s(mp5Var, canvas2, this, i3);
                 this.n.d(canvas2, this);
                 canvas2.restore();
             }
@@ -181,7 +181,7 @@ public final class cw extends View implements bhe {
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(ki6.M0(2131754862, null));
+        StringBuilder sb = new StringBuilder(fj6.M0(2131754862, null));
         if (this.f != null) {
             sb.append(", ");
             sb.append(this.f.d.getText());

@@ -1,28 +1,74 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class p4d extends TLObject {
-    public static final int a = 0;
-    public byte[] tmp_password;
-    public int valid_until;
+public final class p4d extends o4d {
+    public final byte a;
 
-    @Override
-    public final String getName() {
-        return "account.tmpPassword";
+    public p4d(byte b) {
+        this.a = b;
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.tmp_password = inputSerializedData.readByteArray(z);
-        this.valid_until = inputSerializedData.readInt32(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-614138572);
-        outputSerializedData.writeByteArray(this.tmp_password);
-        outputSerializedData.writeInt32(this.valid_until);
+        switch (this.a) {
+            case 0:
+                int readInt32 = inputSerializedData.readInt32(z) & (-241);
+                this.flags = readInt32;
+                this.blur = TLObject.hasFlag(readInt32, 2);
+                this.motion = TLObject.hasFlag(this.flags, 4);
+                if (TLObject.hasFlag(this.flags, 1)) {
+                    this.background_color = inputSerializedData.readInt32(z);
+                }
+                if (TLObject.hasFlag(this.flags, 8)) {
+                    this.intensity = inputSerializedData.readInt32(z);
+                    return;
+                }
+                return;
+            case 1:
+                int readInt322 = inputSerializedData.readInt32(z) & (-225);
+                this.flags = readInt322;
+                this.blur = TLObject.hasFlag(readInt322, 2);
+                this.motion = TLObject.hasFlag(this.flags, 4);
+                if (TLObject.hasFlag(this.flags, 1)) {
+                    this.background_color = inputSerializedData.readInt32(z);
+                }
+                if (TLObject.hasFlag(this.flags, 16)) {
+                    this.second_background_color = inputSerializedData.readInt32(z);
+                }
+                if (TLObject.hasFlag(this.flags, 8)) {
+                    this.intensity = inputSerializedData.readInt32(z);
+                }
+                if (TLObject.hasFlag(this.flags, 16)) {
+                    this.rotation = inputSerializedData.readInt32(z);
+                    return;
+                }
+                return;
+            default:
+                int readInt323 = inputSerializedData.readInt32(z) & (-129);
+                this.flags = readInt323;
+                this.blur = TLObject.hasFlag(readInt323, 2);
+                this.motion = TLObject.hasFlag(this.flags, 4);
+                if (TLObject.hasFlag(this.flags, 1)) {
+                    this.background_color = inputSerializedData.readInt32(z);
+                }
+                if (TLObject.hasFlag(this.flags, 16)) {
+                    this.second_background_color = inputSerializedData.readInt32(z);
+                }
+                if (TLObject.hasFlag(this.flags, 32)) {
+                    this.third_background_color = inputSerializedData.readInt32(z);
+                }
+                if (TLObject.hasFlag(this.flags, 64)) {
+                    this.fourth_background_color = inputSerializedData.readInt32(z);
+                }
+                if (TLObject.hasFlag(this.flags, 8)) {
+                    this.intensity = inputSerializedData.readInt32(z);
+                }
+                if (TLObject.hasFlag(this.flags, 16)) {
+                    this.rotation = inputSerializedData.readInt32(z);
+                    return;
+                }
+                return;
+        }
     }
 }

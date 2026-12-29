@@ -1,11 +1,10 @@
 package defpackage;
+public interface g77 {
+    g77 a();
 
-import android.graphics.Canvas;
-public final class g77 extends td0 {
-    @Override
-    public final void onDraw(Canvas canvas) {
-        if (this.T.getRealCount() > 1) {
-            super.onDraw(canvas);
-        }
-    }
+    g77 b();
+
+    g77 c(yji yjiVar);
+
+    ri0 d(u07 u07Var);
 }

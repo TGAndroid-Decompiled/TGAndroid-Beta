@@ -24,7 +24,7 @@ import java.util.List;
 import java.util.concurrent.CountDownLatch;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class ne implements ky2, acf, taf, ac1, ul0, wva {
+public final class ne implements my2, wff, pef, bc1, ul0, rxa {
     public final byte a;
     public int b;
     public Object c;
@@ -40,7 +40,7 @@ public final class ne implements ky2, acf, taf, ac1, ul0, wva {
                     this.c = new Object[i];
                     return;
                 } else {
-                    ji6.l("The max pool size must be > 0");
+                    ej6.j("The max pool size must be > 0");
                     throw null;
                 }
             case 16:
@@ -66,23 +66,23 @@ public final class ne implements ky2, acf, taf, ac1, ul0, wva {
     }
 
     @Override
-    public final String B0() {
-        return null;
-    }
-
-    @Override
     public final boolean C1() {
         return false;
     }
 
     @Override
     public final void D(String str) {
-        String c = e21.c(str);
+        String c = f21.c(str);
         if (TextUtils.isEmpty(c)) {
-            nm.h3(new yt6((byte) 15));
+            nm.h3(new ln6((byte) 19));
         } else {
-            gj7.w1(this.b).e2().a(c, null, new d45((e) this.c, (byte) 1));
+            mk7.w1(this.b).e2().a(c, null, new e45((e) this.c, (byte) 1));
         }
+    }
+
+    @Override
+    public final we6 D0(byte[] bArr) {
+        return e4.o(((ul0) this.c).D0(bArr), new ew4(this, (byte) 3));
     }
 
     public final byte E(int i) {
@@ -93,10 +93,10 @@ public final class ne implements ky2, acf, taf, ac1, ul0, wva {
     }
 
     public final int F(Bitmap bitmap) {
-        q8f q8fVar = (q8f) this.c;
-        if (q8fVar.c(bitmap)) {
+        hcf hcfVar = (hcf) this.c;
+        if (hcfVar.c(bitmap)) {
             this.b = bitmap.getPixel(bitmap.getWidth() / 2, bitmap.getHeight() / 2) | (-16777216);
-            q8fVar.f(bitmap);
+            hcfVar.f(bitmap);
         }
         return this.b;
     }
@@ -106,39 +106,39 @@ public final class ne implements ky2, acf, taf, ac1, ul0, wva {
         return false;
     }
 
+    @Override
+    public final boolean G() {
+        return false;
+    }
+
     public final long H(int i) {
         if (i >= 0 && i < this.b) {
             return ((long[]) this.c)[i];
         }
-        ji6.i(this.b, emb.m(i, "Invalid index ", ", size is "));
+        ej6.h(this.b, mob.m(i, "Invalid index ", ", size is "));
         return 0L;
-    }
-
-    @Override
-    public final boolean I() {
-        return false;
     }
 
     @Override
     public final void I0() {
         boolean z;
         int i = this.b;
-        ng3 ng3Var = ((xp7) this.c).o;
-        ng3Var.getClass();
-        synchronized (ng3Var) {
-            evh.q(t7f.l(ng3Var.f, i));
+        og3 og3Var = ((cr7) this.c).o;
+        og3Var.getClass();
+        synchronized (og3Var) {
+            wyh.q(lbf.l(og3Var.f, i));
             boolean z2 = false;
-            if (ng3Var.o != -1) {
+            if (og3Var.o != -1) {
                 z = true;
             } else {
                 z = false;
             }
-            evh.q(z);
-            ((mg3) ng3Var.f.get(i)).b = true;
+            wyh.q(z);
+            ((ng3) og3Var.f.get(i)).b = true;
             int i2 = 0;
             while (true) {
-                if (i2 < ng3Var.f.size()) {
-                    if (!((mg3) ng3Var.f.valueAt(i2)).b) {
+                if (i2 < og3Var.f.size()) {
+                    if (!((ng3) og3Var.f.valueAt(i2)).b) {
                         break;
                     }
                     i2++;
@@ -147,18 +147,18 @@ public final class ne implements ky2, acf, taf, ac1, ul0, wva {
                     break;
                 }
             }
-            ng3Var.g = z2;
-            if (((mg3) ng3Var.f.get(ng3Var.o)).a.isEmpty()) {
-                if (i == ng3Var.o) {
-                    ng3Var.d();
+            og3Var.g = z2;
+            if (((ng3) og3Var.f.get(og3Var.o)).a.isEmpty()) {
+                if (i == og3Var.o) {
+                    og3Var.d();
                 }
                 if (z2) {
-                    ng3Var.a.s();
+                    og3Var.a.s();
                     return;
                 }
             }
-            if (i != ng3Var.o && ((mg3) ng3Var.f.get(i)).a.size() == 1) {
-                ng3Var.e.f(new jg3(ng3Var, (byte) 1), true);
+            if (i != og3Var.o && ((ng3) og3Var.f.get(i)).a.size() == 1) {
+                og3Var.e.f(new kg3(og3Var, (byte) 1), true);
             }
         }
     }
@@ -175,7 +175,7 @@ public final class ne implements ky2, acf, taf, ac1, ul0, wva {
         return false;
     }
 
-    public final List K(h69 h69Var) {
+    public final List K(a89 a89Var) {
         boolean z;
         String str;
         int i;
@@ -185,16 +185,16 @@ public final class ne implements ky2, acf, taf, ac1, ul0, wva {
         if (N(32)) {
             return list2;
         }
-        z68 z68Var = new z68((byte[]) h69Var.b);
-        while (z68Var.a() > 0) {
-            int A = z68Var.A();
-            int A2 = z68Var.b + z68Var.A();
+        r88 r88Var = new r88((byte[]) a89Var.b);
+        while (r88Var.a() > 0) {
+            int A = r88Var.A();
+            int A2 = r88Var.b + r88Var.A();
             if (A == 134) {
                 ArrayList arrayList = new ArrayList();
-                int A3 = z68Var.A() & 31;
+                int A3 = r88Var.A() & 31;
                 for (int i2 = 0; i2 < A3; i2++) {
-                    String y = z68Var.y(3, StandardCharsets.UTF_8);
-                    int A4 = z68Var.A();
+                    String y = r88Var.y(3, StandardCharsets.UTF_8);
+                    int A4 = r88Var.A();
                     if ((A4 & 128) != 0) {
                         z = true;
                     } else {
@@ -207,29 +207,29 @@ public final class ne implements ky2, acf, taf, ac1, ul0, wva {
                         str = "application/cea-608";
                         i = 1;
                     }
-                    byte A5 = (byte) z68Var.A();
-                    z68Var.O(1);
+                    byte A5 = (byte) r88Var.A();
+                    r88Var.O(1);
                     if (z) {
                         if ((A5 & 64) != 0) {
                             z2 = true;
                         } else {
                             z2 = false;
                         }
-                        byte[] bArr = lm2.a;
+                        byte[] bArr = mm2.a;
                         list = Collections.singletonList(z2 ? new byte[]{1} : new byte[]{0});
                     } else {
                         list = null;
                     }
-                    ct4 ct4Var = new ct4();
-                    ct4Var.s = sm7.n(str);
-                    ct4Var.d = y;
-                    ct4Var.S = i;
-                    ct4Var.v = list;
-                    arrayList.add(new dt4(ct4Var));
+                    dt4 dt4Var = new dt4();
+                    dt4Var.s = xn7.n(str);
+                    dt4Var.d = y;
+                    dt4Var.S = i;
+                    dt4Var.v = list;
+                    arrayList.add(new et4(dt4Var));
                 }
                 list2 = arrayList;
             }
-            z68Var.N(A2);
+            r88Var.N(A2);
         }
         return list2;
     }
@@ -237,13 +237,13 @@ public final class ne implements ky2, acf, taf, ac1, ul0, wva {
     public final int L() {
         int i = this.b;
         int i2 = i + 4;
-        rxf rxfVar = (rxf) this.c;
-        if (i2 <= rxfVar.d) {
-            int i3 = rxfVar.a.getInt(i);
+        l1g l1gVar = (l1g) this.c;
+        if (i2 <= l1gVar.d) {
+            int i3 = l1gVar.a.getInt(i);
             this.b += 4;
             return i3;
         }
-        throw rxf.a();
+        throw l1g.a();
     }
 
     public final boolean N(int i) {
@@ -289,11 +289,11 @@ public final class ne implements ky2, acf, taf, ac1, ul0, wva {
         return i5;
     }
 
-    public final long R(sd3 sd3Var) {
-        z68 z68Var = (z68) this.c;
+    public final long R(td3 td3Var) {
+        r88 r88Var = (r88) this.c;
         int i = 0;
-        sd3Var.i(z68Var.a, 0, 1, false);
-        int i2 = z68Var.a[0] & 255;
+        td3Var.i(r88Var.a, 0, 1, false);
+        int i2 = r88Var.a[0] & 255;
         if (i2 == 0) {
             return Long.MIN_VALUE;
         }
@@ -304,21 +304,21 @@ public final class ne implements ky2, acf, taf, ac1, ul0, wva {
             i4++;
         }
         int i5 = i2 & (~i3);
-        sd3Var.i(z68Var.a, 1, i4, false);
+        td3Var.i(r88Var.a, 1, i4, false);
         while (i < i4) {
             i++;
-            i5 = (i5 << 8) + (z68Var.a[i] & 255);
+            i5 = (i5 << 8) + (r88Var.a[i] & 255);
         }
         this.b = i4 + 1 + this.b;
         return i5;
     }
 
-    public final void T(Object obj) {
+    public final void S(Object obj) {
         Object[] objArr = (Object[]) this.c;
         int i = this.b;
         for (int i2 = 0; i2 < i; i2++) {
             if (objArr[i2] == obj) {
-                vce.b("Already in the pool!");
+                rfe.b("Already in the pool!");
                 return;
             }
         }
@@ -330,20 +330,11 @@ public final class ne implements ky2, acf, taf, ac1, ul0, wva {
     }
 
     @Override
-    public final boolean U(String str, tb1 tb1Var) {
+    public final boolean T(String str, ub1 ub1Var) {
         return false;
     }
 
-    @Override
-    public final se6 W(vz6 vz6Var) {
-        se6 W = ((ul0) this.c).W(vz6Var);
-        if (W == null) {
-            return null;
-        }
-        return e4.o(W, new dw4(this, (byte) 3));
-    }
-
-    public final byte[] X(int i, int i2) {
+    public final byte[] V(int i, int i2) {
         int i3 = i2 - i;
         if (i3 >= 0 && i >= 0 && this.b >= i2) {
             byte[] bArr = new byte[i3];
@@ -353,6 +344,15 @@ public final class ne implements ky2, acf, taf, ac1, ul0, wva {
             return bArr;
         }
         throw new IllegalArgumentException(String.format("Bad range: beginIndex=%d, endIndex=%d, length=%d", Integer.valueOf(i), Integer.valueOf(i2), Integer.valueOf(this.b)));
+    }
+
+    @Override
+    public final we6 Z(c17 c17Var) {
+        we6 Z = ((ul0) this.c).Z(c17Var);
+        if (Z == null) {
+            return null;
+        }
+        return e4.o(Z, new ew4(this, (byte) 3));
     }
 
     @Override
@@ -390,9 +390,9 @@ public final class ne implements ky2, acf, taf, ac1, ul0, wva {
     }
 
     @Override
-    public final void d(laf lafVar) {
-        xp7 xp7Var = (xp7) this.c;
-        xp7Var.e.execute(new yj7(xp7Var, lafVar, (byte) 14));
+    public final void d(hef hefVar) {
+        cr7 cr7Var = (cr7) this.c;
+        cr7Var.e.execute(new fk7(cr7Var, hefVar, (byte) 17));
     }
 
     @Override
@@ -461,11 +461,11 @@ public final class ne implements ky2, acf, taf, ac1, ul0, wva {
     }
 
     @Override
-    public final g16 l1(ViewGroup viewGroup) {
-        g16 I = g16.I(viewGroup, null, new View(((o82) this.c).getContext()));
+    public final h16 l1(ViewGroup viewGroup) {
+        h16 I = h16.I(viewGroup, null, new View(((p82) this.c).getContext()));
         I.s = (short) 0;
         I.t = false;
-        String M0 = ki6.M0(2131745833, null);
+        String M0 = fj6.M0(2131745800, null);
         final int i = this.b;
         I.b(2131232346, M0, new Runnable(this) {
             public final ne b;
@@ -481,15 +481,15 @@ public final class ne implements ky2, acf, taf, ac1, ul0, wva {
                 ne neVar = this.b;
                 switch (b) {
                     case 0:
-                        ((o82) neVar.c).s0(i2);
+                        ((p82) neVar.c).s0(i2);
                         return;
                     default:
-                        ((o82) neVar.c).w0(i2, null);
+                        ((p82) neVar.c).w0(i2, null);
                         return;
                 }
             }
         }, false);
-        I.b(2131232123, ki6.M0(2131751521, null), new Runnable(this) {
+        I.b(2131232123, fj6.M0(2131751521, null), new Runnable(this) {
             public final ne b;
 
             {
@@ -503,10 +503,10 @@ public final class ne implements ky2, acf, taf, ac1, ul0, wva {
                 ne neVar = this.b;
                 switch (b) {
                     case 0:
-                        ((o82) neVar.c).s0(i2);
+                        ((p82) neVar.c).s0(i2);
                         return;
                     default:
-                        ((o82) neVar.c).w0(i2, null);
+                        ((p82) neVar.c).w0(i2, null);
                         return;
                 }
             }
@@ -517,6 +517,11 @@ public final class ne implements ky2, acf, taf, ac1, ul0, wva {
     @Override
     public final boolean m() {
         return false;
+    }
+
+    @Override
+    public final boolean m0() {
+        return true;
     }
 
     @Override
@@ -536,11 +541,6 @@ public final class ne implements ky2, acf, taf, ac1, ul0, wva {
     }
 
     @Override
-    public final boolean n0() {
-        return true;
-    }
-
-    @Override
     public final TLRPC.PollAnswer o() {
         return null;
     }
@@ -557,20 +557,20 @@ public final class ne implements ky2, acf, taf, ac1, ul0, wva {
 
     public final int p(int i, int i2) {
         int L = L();
-        if (L >= 0 && L <= i && ((L * i2) << 2) <= ((rxf) this.c).d - this.b) {
+        if (L >= 0 && L <= i && ((L * i2) << 2) <= ((l1g) this.c).d - this.b) {
             return L;
         }
-        throw rxf.a();
-    }
-
-    @Override
-    public final se6 p0(byte[] bArr) {
-        return e4.o(((ul0) this.c).p0(bArr), new dw4(this, (byte) 3));
+        throw l1g.a();
     }
 
     @Override
     public final boolean q() {
         return true;
+    }
+
+    @Override
+    public final String q0() {
+        return null;
     }
 
     public final af r() {
@@ -644,9 +644,9 @@ public final class ne implements ky2, acf, taf, ac1, ul0, wva {
         afVar.setCanceledOnTouchOutside(true);
         afVar.setOnCancelListener(null);
         afVar.setOnDismissListener(null);
-        k87 k87Var = ydVar.h;
-        if (k87Var != null) {
-            afVar.setOnKeyListener(k87Var);
+        q97 q97Var = ydVar.h;
+        if (q97Var != null) {
+            afVar.setOnKeyListener(q97Var);
         }
         return afVar;
     }
@@ -656,24 +656,24 @@ public final class ne implements ky2, acf, taf, ac1, ul0, wva {
         return false;
     }
 
-    public final defpackage.p1f t(int r8, defpackage.h69 r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ne.t(int, h69):p1f");
+    public final defpackage.h5f t(int r8, defpackage.a89 r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ne.t(int, a89):h5f");
     }
 
     public final String toString() {
         switch (this.a) {
-            case 19:
-                av5 av5Var = (av5) this.c;
-                int i = av5Var.b;
+            case 18:
+                cv5 cv5Var = (cv5) this.c;
+                int i = cv5Var.b;
                 ArrayList arrayList = new ArrayList(i);
                 for (int i2 = 0; i2 < i; i2++) {
-                    int b = av5Var.b(i2);
-                    String str = t7f.a;
+                    int b = cv5Var.b(i2);
+                    String str = lbf.a;
                     arrayList.add(new String(new byte[]{(byte) (b >> 24), (byte) (b >> 16), (byte) (b >> 8), (byte) b}, StandardCharsets.US_ASCII));
                 }
                 StringBuilder sb = new StringBuilder("UnsupportedBrands{major=");
                 int i3 = this.b;
-                String str2 = t7f.a;
+                String str2 = lbf.a;
                 sb.append(new String(new byte[]{(byte) (i3 >> 24), (byte) (i3 >> 16), (byte) (i3 >> 8), (byte) i3}, StandardCharsets.US_ASCII));
                 sb.append(", compatible=");
                 sb.append(arrayList);
@@ -706,25 +706,25 @@ public final class ne implements ky2, acf, taf, ac1, ul0, wva {
         return 0.0f;
     }
 
-    public final void z(hi4 hi4Var, final String str, final long j, final long j2, final boolean z) {
-        ((xt5) this.c).u.put(str, new long[]{j, j2});
+    public final void z(ii4 ii4Var, final String str, final long j, final long j2, final boolean z) {
+        ((zt5) this.c).u.put(str, new long[]{j, j2});
         long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j3 = hi4Var.S;
+        long j3 = ii4Var.S;
         if (j3 != 0 && j3 >= elapsedRealtime - 100 && j != j2) {
             return;
         }
-        hi4Var.S = elapsedRealtime;
+        ii4Var.S = elapsedRealtime;
         final int i = this.b;
         nm.h3(new Runnable() {
             @Override
             public final void run() {
-                yv7.f(i).k(yv7.Y1, str, Long.valueOf(j), Long.valueOf(j2), Boolean.valueOf(z));
+                ex7.f(i).k(ex7.Y1, str, Long.valueOf(j), Long.valueOf(j2), Boolean.valueOf(z));
             }
         });
     }
 
     @Override
-    public final xa7 z0() {
+    public final dc7 z0() {
         return null;
     }
 
@@ -733,23 +733,23 @@ public final class ne implements ky2, acf, taf, ac1, ul0, wva {
     }
 
     @Override
-    public final void H1() {
+    public final void B0() {
     }
 
     @Override
-    public final void S() {
+    public final void I1() {
     }
 
     @Override
-    public final void T1() {
+    public final void M() {
     }
 
     @Override
-    public final void V() {
+    public final void U() {
     }
 
     @Override
-    public final void o0() {
+    public final void U1() {
     }
 
     @Override
@@ -761,19 +761,19 @@ public final class ne implements ky2, acf, taf, ac1, ul0, wva {
     }
 
     @Override
+    public final void C(TLRPC.Document document) {
+    }
+
+    @Override
     public final void E0(TLRPC.Document document) {
     }
 
     @Override
-    public final void G(TLRPC.Document document) {
+    public final void I(TLRPC.Document document) {
     }
 
     @Override
-    public final void M(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void N0(to7 to7Var) {
+    public final void N0(yp7 yp7Var) {
     }
 
     @Override
@@ -785,7 +785,7 @@ public final class ne implements ky2, acf, taf, ac1, ul0, wva {
     }
 
     @Override
-    public final void g0(TLRPC.Document document) {
+    public final void f0(TLRPC.Document document) {
     }
 
     @Override
@@ -813,11 +813,11 @@ public final class ne implements ky2, acf, taf, ac1, ul0, wva {
     }
 
     @Override
-    public final void q1(ofa ofaVar) {
+    public final void q1(hha hhaVar) {
     }
 
     @Override
-    public final void u0(String str) {
+    public final void t0(String str) {
     }
 
     @Override
@@ -829,11 +829,11 @@ public final class ne implements ky2, acf, taf, ac1, ul0, wva {
     }
 
     @Override
-    public final void j0(TLRPC.StickerSet stickerSet, String str) {
+    public final void i0(TLRPC.StickerSet stickerSet, String str) {
     }
 
     @Override
-    public final void onError(ccf ccfVar, Exception exc) {
+    public final void onError(yff yffVar, Exception exc) {
     }
 
     @Override
@@ -841,7 +841,7 @@ public final class ne implements ky2, acf, taf, ac1, ul0, wva {
     }
 
     @Override
-    public final void y(x7c x7cVar, boolean z) {
+    public final void y(oac oacVar, boolean z) {
     }
 
     public ne(int i, Object obj, byte b) {
@@ -856,10 +856,10 @@ public final class ne implements ky2, acf, taf, ac1, ul0, wva {
         this.b = i;
     }
 
-    public ne(vu2 vu2Var, int i) {
-        this.a = (byte) 22;
-        dvh.h(vu2Var);
-        this.c = vu2Var;
+    public ne(wu2 wu2Var, int i) {
+        this.a = (byte) 21;
+        ryh.h(wu2Var);
+        this.c = wu2Var;
         this.b = i;
     }
 
@@ -867,9 +867,9 @@ public final class ne implements ky2, acf, taf, ac1, ul0, wva {
         this.a = b;
         switch (b) {
             case 15:
-                this.c = new z68(8);
+                this.c = new r88(8);
                 return;
-            case 20:
+            case 19:
                 this.c = new Object();
                 return;
             default:
@@ -880,28 +880,28 @@ public final class ne implements ky2, acf, taf, ac1, ul0, wva {
     }
 
     public ne(int[] iArr, int i) {
-        this.a = (byte) 19;
+        this.a = (byte) 18;
         this.b = i;
-        av5 av5Var = av5.c;
+        cv5 cv5Var = cv5.c;
         if (iArr != null && iArr.length != 0) {
             int[] copyOf = Arrays.copyOf(iArr, iArr.length);
-            av5Var = new av5(copyOf, copyOf.length);
+            cv5Var = new cv5(copyOf, copyOf.length);
         }
-        this.c = av5Var;
+        this.c = cv5Var;
     }
 
     public ne(byte b, boolean z) {
         this.a = b;
     }
 
-    public ne(rxf rxfVar) {
-        this.a = (byte) 21;
-        this.c = rxfVar;
+    public ne(l1g l1gVar) {
+        this.a = (byte) 20;
+        this.c = l1gVar;
         this.b = 20;
     }
 
     @Override
-    public final void C(CharSequence charSequence, String str, av1 av1Var) {
+    public final void H1(CharSequence charSequence, String str, ox1 ox1Var) {
     }
 
     public ne(Context context) {
@@ -916,7 +916,7 @@ public final class ne implements ky2, acf, taf, ac1, ul0, wva {
     }
 
     @Override
-    public final void q0(Object obj, Object obj2, boolean z, int i, int i2) {
+    public final void p0(Object obj, Object obj2, boolean z, int i, int i2) {
     }
 
     @Override

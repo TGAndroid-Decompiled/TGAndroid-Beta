@@ -1,14 +1,23 @@
 package defpackage;
 
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 public final class q6d extends p6d {
+    public int retry_date;
+
     @Override
     public final String getName() {
-        return "channels.sponsoredMessageReportResultAdsHidden";
+        return "account.resetPasswordFailedWait";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.retry_date = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1044107055);
+        outputSerializedData.writeInt32(-478701471);
+        outputSerializedData.writeInt32(this.retry_date);
     }
 }

@@ -1,85 +1,77 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class chf extends AnimatorListenerAdapter {
-    public final byte a;
-    public final lhf b;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.View;
+public final class chf extends View {
+    public final Paint a;
+    public final uo b;
+    public boolean c;
 
-    public chf(lhf lhfVar, byte b) {
-        this.a = b;
-        this.b = lhfVar;
+    public chf(Activity activity) {
+        super(activity);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.c = true;
+        paint.setColor(Integer.MIN_VALUE);
+        uo uoVar = new uo(false, true, true);
+        this.b = uoVar;
+        uoVar.n(0.2f, 200L, i63.h);
+        uoVar.w(nm.M(13.0f));
+        uoVar.u(-1);
+        uoVar.x(nm.o());
+        uoVar.setCallback(this);
+        uoVar.b = 1;
+        StringBuilder sb = new StringBuilder(8);
+        sb.append("00:00:00");
+        if (!TextUtils.equals(sb, uoVar.i)) {
+            uoVar.a();
+            uoVar.t(sb, false, true);
+        }
+    }
+
+    public final void a(boolean z) {
+        if (!this.c && z) {
+            return;
+        }
+        this.c = false;
+        animate().cancel();
+        if (z) {
+            nu8.u(animate().translationY(nm.M(6.0f)).alpha(0.0f).scaleX(0.8f).scaleY(0.8f), i63.h, 220L);
+            return;
+        }
+        setTranslationY(nm.M(6.0f));
+        setScaleX(0.8f);
+        setScaleY(0.8f);
+        setAlpha(0.0f);
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        tm tmVar;
-        tm tmVar2;
-        byte b = this.a;
-        lhf lhfVar = this.b;
-        switch (b) {
-            case 0:
-                lhfVar.l1 = null;
-                lhfVar.i1 = 1.0f;
-                lhfVar.b1 = 0.0f;
-                lhfVar.c1 = 0.0f;
-                lhfVar.s.invalidate();
-                return;
-            case 1:
-                eif.d().a.setAlpha(1.0f);
-                nm.i3(new ehf(this, (byte) 1), 200L);
-                return;
-            case 2:
-                lhfVar.O0.e();
-                lhfVar.c0.setCornerRadius(-1.0f);
-                lhfVar.H0 = false;
-                lhfVar.c0.f0 = false;
-                lhfVar.t0 = lhfVar.s0;
-                lhfVar.y();
-                return;
-            case 3:
-                for (cg0 cg0Var : lhfVar.Z) {
-                    cn cnVar = cg0Var.e;
-                    if (cnVar != null && (tmVar = cnVar.k) != null) {
-                        tmVar.x0 = true;
-                        tmVar.u0(false);
-                    }
-                }
-                return;
-            case 4:
-                lhfVar.s();
-                for (cg0 cg0Var2 : lhfVar.Z) {
-                    cn cnVar2 = cg0Var2.e;
-                    if (cnVar2 != null && (tmVar2 = cnVar2.k) != null) {
-                        tmVar2.x0 = false;
-                        tmVar2.v0();
-                    }
-                }
-                lhfVar.V.setVisibility(8);
-                return;
-            case 5:
-                lhfVar.I.setText(ki6.M0(2131742935, null));
-                lhfVar.I.animate().alpha(1.0f).setDuration(70L).setListener(null).start();
-                return;
-            case 6:
-                if (lhfVar.d0.getTag() == null) {
-                    lhfVar.d0.setVisibility(8);
-                    return;
-                }
-                return;
-            case 7:
-                lhfVar.c0.setTranslationX(0.0f);
-                lhfVar.c0.setTranslationY(0.0f);
-                lhfVar.c0.setScaleY(1.0f);
-                lhfVar.c0.setScaleX(1.0f);
-                lhfVar.c0.setVisibility(8);
-                return;
-            case 8:
-                lhfVar.H.setVisibility(8);
-                return;
-            default:
-                lhfVar.i0.setVisibility(8);
-                return;
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        uo uoVar = this.b;
+        float c = uoVar.c();
+        RectF rectF = nm.P;
+        rectF.set(((getWidth() - c) / 2.0f) - nm.M(6.0f), nm.M(2.0f), ((getWidth() + c) / 2.0f) + nm.M(6.0f), nm.M(23.0f));
+        canvas.drawRoundRect(rectF, nm.M(5.0f), nm.M(5.0f), this.a);
+        uoVar.setBounds((int) rectF.left, ((int) rectF.top) - nm.M(1.0f), (int) rectF.right, (int) rectF.bottom);
+        uoVar.draw(canvas);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(25.0f), 1073741824));
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (this.b != drawable && !super.verifyDrawable(drawable)) {
+            return false;
         }
+        return true;
     }
 }

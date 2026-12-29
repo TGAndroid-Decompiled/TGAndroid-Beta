@@ -1,36 +1,10 @@
 package defpackage;
+public final class o8a {
+    public final byte[] a;
+    public final byte[] b;
 
-import android.content.Context;
-import android.view.View;
-public final class o8a extends View {
-    public final byte a;
-    public final Integer b;
-
-    public o8a(Context context, Integer num, byte b) {
-        super(context);
-        this.a = b;
-        this.b = num;
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        byte b = this.a;
-        Integer num = this.b;
-        switch (b) {
-            case 0:
-                super.onMeasure(i, i2);
-                if (num != null) {
-                    setPivotX(num.intValue());
-                    return;
-                }
-                return;
-            default:
-                super.onMeasure(i, i2);
-                if (num != null) {
-                    setPivotX(num.intValue());
-                    return;
-                }
-                return;
-        }
+    public o8a(byte[] bArr, byte[] bArr2) {
+        this.a = bArr;
+        this.b = bArr2;
     }
 }

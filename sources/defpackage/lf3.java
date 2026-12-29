@@ -1,42 +1,20 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Matrix;
-public final class lf3 implements ls6 {
-    @Override
-    public final Matrix a() {
-        Matrix matrix = new Matrix();
-        matrix.setScale(1.0f, -1.0f);
-        return matrix;
-    }
+import java.util.concurrent.Executor;
+import java.util.logging.Logger;
+public final class lf3 {
+    public static final Logger f = Logger.getLogger(h4f.class.getName());
+    public final cl2 a;
+    public final Executor b;
+    public final pn7 c;
+    public final a2a d;
+    public final a2a e;
 
-    @Override
-    public final float[] b(long j) {
-        return rh4.a(this, j);
-    }
-
-    @Override
-    public final int c() {
-        return 9729;
-    }
-
-    @Override
-    public final boolean d(int i, int i2) {
-        return false;
-    }
-
-    @Override
-    public final vua e(int i, int i2) {
-        return new vua(i, i2);
-    }
-
-    @Override
-    public final l55 f(Context context, boolean z) {
-        return rh4.c(this, context, z);
-    }
-
-    @Override
-    public final long g(long j) {
-        return j;
+    public lf3(Executor executor, pn7 pn7Var, cl2 cl2Var, a2a a2aVar, a2a a2aVar2) {
+        this.b = executor;
+        this.c = pn7Var;
+        this.a = cl2Var;
+        this.d = a2aVar;
+        this.e = a2aVar2;
     }
 }

@@ -1,33 +1,38 @@
 package defpackage;
-public class n2a extends b2 implements rz2 {
-    public final uy2 e;
 
-    public n2a(uy2 uy2Var, hz2 hz2Var) {
-        super(hz2Var, true);
-        this.e = uy2Var;
-    }
-
-    @Override
-    public final boolean A() {
-        return true;
-    }
+import java.io.Serializable;
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+public final class n2a implements g96, Serializable {
+    public static final AtomicReferenceFieldUpdater c = AtomicReferenceFieldUpdater.newUpdater(n2a.class, Object.class, "b");
+    public volatile vw4 a;
+    public volatile Object b;
 
     @Override
-    public void f(Object obj) {
-        l1g.a(dph.a(this.e), sch.a(obj));
-    }
-
-    @Override
-    public void g(Object obj) {
-        this.e.resumeWith(sch.a(obj));
-    }
-
-    @Override
-    public final rz2 getCallerFrame() {
-        uy2 uy2Var = this.e;
-        if (uy2Var instanceof rz2) {
-            return (rz2) uy2Var;
+    public final Object getValue() {
+        Object obj = this.b;
+        ach achVar = ach.c;
+        if (obj != achVar) {
+            return obj;
         }
-        return null;
+        vw4 vw4Var = this.a;
+        if (vw4Var != null) {
+            Object invoke = vw4Var.invoke();
+            AtomicReferenceFieldUpdater atomicReferenceFieldUpdater = c;
+            while (!atomicReferenceFieldUpdater.compareAndSet(this, achVar, invoke)) {
+                if (atomicReferenceFieldUpdater.get(this) != achVar) {
+                    return this.b;
+                }
+            }
+            this.a = null;
+            return invoke;
+        }
+        return this.b;
+    }
+
+    public final String toString() {
+        if (this.b != ach.c) {
+            return String.valueOf(getValue());
+        }
+        return "Lazy value not initialized yet.";
     }
 }

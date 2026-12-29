@@ -1,24 +1,32 @@
 package defpackage;
-public final class ni1 implements Runnable {
+public final class ni1 implements ubf {
     public final byte a;
-    public final jj1 b;
+    public final kj1 b;
 
-    public ni1(jj1 jj1Var, byte b) {
+    public ni1(kj1 kj1Var, byte b) {
         this.a = b;
-        this.b = jj1Var;
+        this.b = kj1Var;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj) {
         byte b = this.a;
-        jj1 jj1Var = this.b;
+        kj1 kj1Var = this.b;
         switch (b) {
             case 0:
-                jj1Var.getClass();
-                du2.v(null, 2131752184, u41.b0(jj1Var), 2131624000, 36);
+                kj1Var.f1((ki1) obj);
+                return;
+            case 1:
+                kj1Var.l1((ujd) obj);
                 return;
             default:
-                jj1Var.g1();
+                m4d m4dVar = (m4d) obj;
+                kj1Var.I = m4dVar;
+                kj1Var.J = m4dVar;
+                kj1Var.K = m4dVar;
+                kj1Var.m1(false);
+                kj1Var.p1(false);
+                nm.i3(new oi1(kj1Var, (byte) 0), 350L);
                 return;
         }
     }

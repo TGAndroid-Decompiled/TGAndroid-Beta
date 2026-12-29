@@ -1,26 +1,14 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class fsb extends esb {
-    public String new_value;
-    public String prev_value;
-
+public final class fsb extends csb {
     @Override
     public final String getName() {
-        return "channelAdminLogEventActionChangeAbout";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.prev_value = inputSerializedData.readString(z);
-        this.new_value = inputSerializedData.readString(z);
+        return "attachMenuBotsNotModified";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1427671598);
-        outputSerializedData.writeString(this.prev_value);
-        outputSerializedData.writeString(this.new_value);
+        outputSerializedData.writeInt32(-237467044);
     }
 }

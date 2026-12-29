@@ -19,6 +19,7 @@ public final class zn {
     public long o;
     public long p;
     public xn[] q;
+    public Object r;
 
     public zn(String str, Class cls, int i, int i2, int i3, RectF rectF, boolean z) {
         this.a = str;

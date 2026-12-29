@@ -1,69 +1,94 @@
 package defpackage;
-public final class p66 implements yy3 {
-    public final String a;
+
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class p66 extends c4 {
+    public static final Parcelable.Creator<p66> CREATOR = new rli((byte) 2);
+    public final long a;
     public final int b;
-    public final z68 c;
-    public final of1 d;
-    public axe e;
-    public String f;
-    public dt4 g;
-    public byte h;
-    public int i;
-    public int j;
-    public short k;
-    public long l;
-    public boolean m;
-    public int n;
-    public int o;
-    public int p;
-    public boolean q;
-    public long r;
-    public int s;
-    public long t;
-    public int u;
-    public String v;
+    public final boolean c;
+    public final String d;
+    public final atg e;
 
-    public p66(String str, int i) {
-        this.a = str;
+    public p66(long j, int i, boolean z, String str, atg atgVar) {
+        this.a = j;
         this.b = i;
-        z68 z68Var = new z68(1024);
-        this.c = z68Var;
-        byte[] bArr = z68Var.a;
-        this.d = new of1(bArr.length, bArr);
-        this.l = -9223372036854775807L;
+        this.c = z;
+        this.d = str;
+        this.e = atgVar;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof p66)) {
+            return false;
+        }
+        p66 p66Var = (p66) obj;
+        if (this.a != p66Var.a || this.b != p66Var.b || this.c != p66Var.c || !kxh.a(this.d, p66Var.d) || !kxh.a(this.e, p66Var.e)) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Long.valueOf(this.a), Integer.valueOf(this.b), Boolean.valueOf(this.c)});
+    }
+
+    public final String toString() {
+        String str;
+        StringBuilder s = sh4.s("LastLocationRequest[");
+        long j = this.a;
+        if (j != Long.MAX_VALUE) {
+            s.append("maxAge=");
+            qvg.a(j, s);
+        }
+        int i = this.b;
+        if (i != 0) {
+            s.append(", ");
+            if (i != 0) {
+                if (i != 1) {
+                    if (i == 2) {
+                        str = "GRANULARITY_FINE";
+                    } else {
+                        s98.d();
+                        return null;
+                    }
+                } else {
+                    str = "GRANULARITY_COARSE";
+                }
+            } else {
+                str = "GRANULARITY_PERMISSION_LEVEL";
+            }
+            s.append(str);
+        }
+        if (this.c) {
+            s.append(", bypass");
+        }
+        String str2 = this.d;
+        if (str2 != null) {
+            s.append(", moduleId=");
+            s.append(str2);
+        }
+        atg atgVar = this.e;
+        if (atgVar != null) {
+            s.append(", impersonation=");
+            s.append(atgVar);
+        }
+        s.append(']');
+        return s.toString();
     }
 
     @Override
-    public final void e(defpackage.z68 r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.p66.e(z68):void");
-    }
-
-    @Override
-    public final void g() {
-        this.h = (byte) 0;
-        this.l = -9223372036854775807L;
-        this.m = false;
-    }
-
-    @Override
-    public final void j(int i, long j) {
-        this.l = j;
-    }
-
-    @Override
-    public final void k(yb4 yb4Var, o1f o1fVar) {
-        o1fVar.a();
-        o1fVar.b();
-        this.e = yb4Var.X0(o1fVar.d, 1);
-        o1fVar.b();
-        this.f = o1fVar.e;
-    }
-
-    @Override
-    public final void h() {
-    }
-
-    @Override
-    public final void i() {
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = n0i.r(parcel, 20293);
+        n0i.q(parcel, 1, 8);
+        parcel.writeLong(this.a);
+        n0i.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        n0i.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        n0i.l(parcel, 4, this.d);
+        n0i.k(parcel, 5, this.e, i);
+        n0i.s(parcel, r);
     }
 }

@@ -1,5 +1,4 @@
 package defpackage;
-
-import org.telegram.tgnet.tl.TL_wallet;
-public final class ya5 extends TL_wallet.walletTransactionPeerStaking {
+public interface ya5 {
+    long a(bmd bmdVar);
 }

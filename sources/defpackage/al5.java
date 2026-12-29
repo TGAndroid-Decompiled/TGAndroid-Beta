@@ -1,35 +1,38 @@
 package defpackage;
 
-import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
-import android.view.Choreographer;
-public abstract class al5 {
-    private static volatile Choreographer choreographer;
+import java.util.LinkedHashMap;
+public final class al5 implements us3 {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    static {
-        Object im9Var;
-        try {
-            im9Var = new zk5(a(Looper.getMainLooper()), false);
-        } catch (Throwable th) {
-            im9Var = new im9(th);
-        }
-        if (im9Var instanceof im9) {
-            im9Var = null;
-        }
-        zk5 zk5Var = (zk5) im9Var;
+    public al5(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    public static final Handler a(Looper looper) {
-        if (Build.VERSION.SDK_INT >= 28) {
-            Object invoke = Handler.class.getDeclaredMethod("createAsync", Looper.class).invoke(null, looper);
-            invoke.getClass();
-            return (Handler) invoke;
-        }
-        try {
-            return (Handler) Handler.class.getDeclaredConstructor(Looper.class, Handler.Callback.class, Boolean.TYPE).newInstance(looper, null, Boolean.TRUE);
-        } catch (NoSuchMethodException unused) {
-            return new Handler(looper);
+    @Override
+    public final void dispose() {
+        switch (this.a) {
+            case 0:
+                ((bl5) this.b).c.removeCallbacks((uqe) this.c);
+                return;
+            default:
+                String str = (String) this.b;
+                uq7 uq7Var = (uq7) this.c;
+                synchronized (vq7.b) {
+                    LinkedHashMap linkedHashMap = vq7.c;
+                    vq7 vq7Var = (vq7) linkedHashMap.get(str);
+                    if (vq7Var != null) {
+                        vq7Var.a.remove(uq7Var);
+                        if (vq7Var.a.isEmpty()) {
+                            linkedHashMap.remove(str);
+                            vq7Var.stopWatching();
+                        }
+                    }
+                }
+                return;
         }
     }
 }

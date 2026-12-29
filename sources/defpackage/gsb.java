@@ -1,26 +1,28 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class gsb extends esb {
-    public qwb new_value;
-    public qwb prev_value;
+import org.telegram.tgnet.TLEnum;
+import org.telegram.tgnet.TLObject;
+public enum gsb implements TLEnum {
+    attachMenuPeerTypeBotPM(-1020528102),
+    attachMenuPeerTypeBroadcast(2080104188),
+    attachMenuPeerTypeChat(84480319),
+    attachMenuPeerTypePM(-247016673),
+    attachMenuPeerTypeSameBotPM(2104224014);
+    
+    private final int constructor;
 
-    @Override
-    public final String getName() {
-        return "channelAdminLogEventActionChangeAvailableReactions";
+    gsb(int i) {
+        this.constructor = i;
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.prev_value = qwb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.new_value = qwb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+    public final boolean is(TLObject tLObject) {
+        return mob.d(this, tLObject);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1102180616);
-        this.prev_value.serializeToStream(outputSerializedData);
-        this.new_value.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.constructor);
     }
 }

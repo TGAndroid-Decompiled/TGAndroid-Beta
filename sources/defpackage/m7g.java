@@ -1,56 +1,47 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-public abstract class m7g {
-    public static final el6 a = new el6("MetadataUtils", null);
-    public static final String[] b;
-    public static final String c;
+import android.os.Bundle;
+import java.util.concurrent.locks.ReentrantLock;
+public final class m7g implements x75, y75 {
+    public final n7g a;
 
-    static {
-        String[] strArr = {"Z", "+hh", "+hhmm", "+hh:mm"};
-        b = strArr;
-        c = "yyyyMMdd'T'HHmmss".concat(String.valueOf(strArr[0]));
+    public m7g(n7g n7gVar) {
+        this.a = n7gVar;
     }
 
-    public static java.util.Calendar a(java.lang.String r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.m7g.a(java.lang.String):java.util.Calendar");
+    @Override
+    public final void onConnected(Bundle bundle) {
+        n7g n7gVar = this.a;
+        ryh.h(n7gVar.L);
+        gua guaVar = n7gVar.w;
+        ryh.h(guaVar);
+        guaVar.B(new l7g(n7gVar));
     }
 
-    public static JSONArray b(ArrayList arrayList) {
-        arrayList.getClass();
-        JSONArray jSONArray = new JSONArray();
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            avf avfVar = (avf) obj;
-            avfVar.getClass();
-            JSONObject jSONObject = new JSONObject();
-            try {
-                jSONObject.put("url", avfVar.b.toString());
-                jSONObject.put("width", avfVar.c);
-                jSONObject.put("height", avfVar.d);
-            } catch (JSONException unused) {
-            }
-            jSONArray.put(jSONObject);
-        }
-        return jSONArray;
-    }
-
-    public static void c(ArrayList arrayList, JSONArray jSONArray) {
+    @Override
+    public final void onConnectionFailed(wu2 wu2Var) {
+        boolean z;
+        n7g n7gVar = this.a;
+        ReentrantLock reentrantLock = n7gVar.b;
+        reentrantLock.lock();
         try {
-            arrayList.clear();
-            for (int i = 0; i < jSONArray.length(); i++) {
-                try {
-                    arrayList.add(new avf(jSONArray.getJSONObject(i)));
-                } catch (IllegalArgumentException unused) {
-                }
+            if (n7gVar.x && !wu2Var.b()) {
+                z = true;
+            } else {
+                z = false;
             }
-        } catch (JSONException unused2) {
+            if (z) {
+                n7gVar.f();
+                n7gVar.a();
+            } else {
+                n7gVar.g(wu2Var);
+            }
+        } finally {
+            reentrantLock.unlock();
         }
+    }
+
+    @Override
+    public final void onConnectionSuspended(int i) {
     }
 }

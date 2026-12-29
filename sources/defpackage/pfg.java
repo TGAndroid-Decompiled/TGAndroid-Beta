@@ -1,8 +1,47 @@
 package defpackage;
-public abstract class pfg {
-    public static final int[] a = {1769172845, 1769172786, 1769172787, 1769172788, 1769172789, 1769172790, 1769172793, 1635148593, 1752589105, 1751479857, 1635135537, 1836069937, 1836069938, 862401121, 862401122, 862417462, 862417718, 862414134, 862414646, 1295275552, 1295270176, 1714714144, 1801741417, 1295275600, 1903435808, 1297305174, 1684175153, 1769172332, 1885955686};
 
-    public static defpackage.wva a(defpackage.xb4 r23, boolean r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pfg.a(xb4, boolean):wva");
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class pfg extends c4 {
+    public static final Parcelable.Creator<pfg> CREATOR = new mfg((byte) 3);
+    public final float a;
+    public final float b;
+    public final float c;
+
+    public pfg(float f, float f2, float f3) {
+        this.a = f;
+        this.b = f2;
+        this.c = f3;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof pfg)) {
+            return false;
+        }
+        pfg pfgVar = (pfg) obj;
+        if (this.a == pfgVar.a && this.b == pfgVar.b && this.c == pfgVar.c) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Float.valueOf(this.a), Float.valueOf(this.b), Float.valueOf(this.c)});
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = n0i.r(parcel, 20293);
+        n0i.q(parcel, 2, 4);
+        parcel.writeFloat(this.a);
+        n0i.q(parcel, 3, 4);
+        parcel.writeFloat(this.b);
+        n0i.q(parcel, 4, 4);
+        parcel.writeFloat(this.c);
+        n0i.s(parcel, r);
     }
 }

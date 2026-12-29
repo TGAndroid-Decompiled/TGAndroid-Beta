@@ -1,144 +1,138 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
 import android.content.Context;
 import android.view.View;
 import android.view.ViewGroup;
 import java.util.ArrayList;
-public final class jz5 extends ViewGroup {
-    public AnimatorSet a;
-    public boolean b;
-    public final ArrayList c;
-    public pj5 d;
-    public int e;
-    public final kz5 f;
+import java.util.Timer;
+public final class jz5 extends bh9 {
+    public final Context c;
+    public ArrayList d = new ArrayList();
+    public ArrayList e = new ArrayList();
+    public Timer f;
+    public boolean h;
+    public final mz5 n;
 
-    public jz5(kz5 kz5Var, Context context) {
-        super(context);
-        this.f = kz5Var;
-        this.c = new ArrayList();
-    }
-
-    public final void a(pj5 pj5Var) {
-        kz5 kz5Var = this.f;
-        kz5Var.H.remove(pj5Var.getKey());
-        kz5Var.I.remove(pj5Var);
-        pj5Var.setOnClickListener(null);
-        AnimatorSet animatorSet = this.a;
-        if (animatorSet != null && animatorSet.isRunning()) {
-            this.a.setupEndValues();
-            this.a.cancel();
-        }
-        this.b = false;
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        this.a = animatorSet2;
-        animatorSet2.addListener(new u5(this, pj5Var, (byte) 28));
-        this.a.setInterpolator(h63.h);
-        this.a.setDuration(320L);
-        this.d = pj5Var;
-        ArrayList arrayList = this.c;
-        arrayList.clear();
-        arrayList.add(ObjectAnimator.ofFloat(this.d, View.SCALE_X, 1.0f, 0.75f));
-        arrayList.add(ObjectAnimator.ofFloat(this.d, View.SCALE_Y, 1.0f, 0.75f));
-        arrayList.add(ObjectAnimator.ofFloat(this.d, View.ALPHA, 1.0f, 0.0f));
-        requestLayout();
+    public jz5(mz5 mz5Var, Context context) {
+        this.n = mz5Var;
+        this.c = context;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int childCount = getChildCount();
-        for (int i5 = 0; i5 < childCount; i5++) {
-            View childAt = getChildAt(i5);
-            childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
+    public final void A(ci9 ci9Var) {
+        View view = ci9Var.a;
+        if (view instanceof m06) {
+            ((m06) view).a.getImageReceiver().c();
         }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        ArrayList arrayList;
-        float min;
-        int i3;
-        int childCount = getChildCount();
-        int size = View.MeasureSpec.getSize(i);
-        int M = nm.M(8.0f);
-        int i4 = size - (M << 1);
-        int i5 = M;
-        int i6 = i5;
-        int i7 = 0;
-        int i8 = 0;
-        int i9 = 0;
-        int i10 = 0;
-        while (true) {
-            arrayList = this.c;
-            if (i7 >= childCount) {
-                break;
-            }
-            View childAt = getChildAt(i7);
-            if (childAt instanceof pj5) {
-                childAt.measure(View.MeasureSpec.makeMeasureSpec(i4, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(nm.M(28.0f), 1073741824));
-                if (childAt != this.d && childAt.getMeasuredWidth() + i9 > i4) {
-                    i6 += nm.M(34.0f);
-                    i9 = 0;
-                }
-                if (childAt.getMeasuredWidth() + i10 > i4) {
-                    i5 += nm.M(34.0f);
-                    i10 = 0;
-                }
-                int i11 = M + i9;
-                if (!this.b) {
-                    pj5 pj5Var = this.d;
-                    if (childAt == pj5Var) {
-                        childAt.setTranslationX(M + i10);
-                        childAt.setTranslationY(i5);
-                    } else if (pj5Var != null) {
-                        float f = i11;
-                        if (childAt.getTranslationX() != f) {
-                            i3 = 1;
-                            arrayList.add(ObjectAnimator.ofFloat(childAt, View.TRANSLATION_X, f));
-                        } else {
-                            i3 = 1;
-                        }
-                        float f2 = i6;
-                        if (childAt.getTranslationY() != f2) {
-                            float[] fArr = new float[i3];
-                            fArr[0] = f2;
-                            arrayList.add(ObjectAnimator.ofFloat(childAt, View.TRANSLATION_Y, fArr));
-                        }
-                    } else {
-                        childAt.setTranslationX(i11);
-                        childAt.setTranslationY(i6);
-                    }
-                }
-                if (childAt != this.d) {
-                    int v = g59.v(6.0f, childAt.getMeasuredWidth(), i9);
-                    i8 = Math.max(i8, i6);
-                    i9 = v;
-                }
-                i10 = g59.v(6.0f, childAt.getMeasuredWidth(), i10);
-            }
-            i7++;
+    public final boolean D(ci9 ci9Var) {
+        if (ci9Var.f != 2) {
+            return true;
         }
-        int v2 = g59.v(28.0f, i8, M);
-        if (!this.b) {
-            AnimatorSet animatorSet = this.a;
-            if (animatorSet != null) {
-                this.e = v2;
-                animatorSet.playTogether(arrayList);
-                this.a.start();
-                this.b = true;
+        return false;
+    }
+
+    public final void E(String str) {
+        try {
+            Timer timer = this.f;
+            if (timer != null) {
+                timer.cancel();
+            }
+        } catch (Exception e) {
+            ug4.g(e, true);
+        }
+        if (str == null) {
+            this.d.clear();
+            this.e.clear();
+            f();
+            return;
+        }
+        Timer timer2 = new Timer();
+        this.f = timer2;
+        timer2.schedule(new f03(this, str, (byte) 1), 200L, 300L);
+    }
+
+    @Override
+    public final int b() {
+        if (this.h) {
+            return this.d.size();
+        }
+        return this.n.w.size() + 2;
+    }
+
+    @Override
+    public final int d(int i) {
+        if (!this.h) {
+            if (i == 0) {
+                return 1;
+            }
+            if (i == 1) {
+                return 2;
+            }
+            return 0;
+        }
+        return 0;
+    }
+
+    @Override
+    public final void f() {
+        int i;
+        super.f();
+        mz5 mz5Var = this.n;
+        jz5 jz5Var = mz5Var.s;
+        if (jz5Var != null && !mz5Var.y) {
+            int b = jz5Var.b();
+            scb scbVar = mz5Var.r;
+            if (b == 2) {
+                i = 0;
             } else {
-                this.e = Math.max(v2, nm.M(28.0f) + i5 + M);
+                i = 4;
+            }
+            scbVar.setVisibility(i);
+        }
+    }
+
+    @Override
+    public final void t(ci9 ci9Var, int i) {
+        gx2 gx2Var;
+        CharSequence charSequence;
+        if (ci9Var.f == 0) {
+            m06 m06Var = (m06) ci9Var.a;
+            boolean z = this.h;
+            mz5 mz5Var = this.n;
+            if (z) {
+                gx2Var = (gx2) this.d.get(i);
+                charSequence = (CharSequence) this.e.get(i);
+            } else {
+                gx2Var = (gx2) mz5Var.w.get(i - 2);
+                charSequence = null;
+            }
+            m06Var.a(gx2Var, charSequence);
+            boolean containsKey = mz5Var.H.containsKey(gx2Var.b);
+            ki2 ki2Var = m06Var.e;
+            if (ki2Var != null) {
+                ki2Var.a(containsKey, false);
             }
         }
-        kz5 kz5Var = this.f;
-        lc4 lc4Var = kz5Var.a;
-        if (kz5Var.I.isEmpty()) {
-            min = 0.0f;
+    }
+
+    @Override
+    public final ci9 x(ViewGroup viewGroup, int i) {
+        pie pieVar;
+        Context context = this.c;
+        if (i == 1) {
+            pie pieVar2 = new pie(context);
+            int i2 = yle.A6;
+            pieVar2.g(i2, i2);
+            pieVar2.u(fj6.M0(2131744950, null), "", false, 2131232380, false);
+            pieVar = pieVar2;
+        } else if (i == 2) {
+            pieVar = new tma(context, (y69) null);
         } else {
-            min = Math.min(v2, kz5Var.x);
+            pieVar = new m06(context, true);
         }
-        lc4Var.a(min);
-        setMeasuredDimension(size, this.e);
+        return new ci9(pieVar);
     }
 }

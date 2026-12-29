@@ -1,44 +1,36 @@
 package defpackage;
 
+import android.graphics.Canvas;
+import android.text.TextPaint;
 import android.view.View;
-import java.util.ArrayList;
-import java.util.Iterator;
-public final class ew8 implements f05, af9, ej5 {
-    public final gw8 a;
+import java.util.HashSet;
+public final class ew8 extends View implements rle {
+    public TextPaint a;
+    public int b;
 
-    public ew8(gw8 gw8Var) {
-        this.a = gw8Var;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float measuredWidth = getMeasuredWidth() / 2.0f;
+        float measuredHeight = getMeasuredHeight() / 2.0f;
+        TextPaint textPaint = this.a;
+        canvas.drawCircle(measuredWidth, measuredHeight, getMeasuredWidth() / 2.0f, textPaint);
+        hv8.d().f(-nm.M(10.0f), 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        canvas.drawCircle(measuredWidth, measuredHeight, (getMeasuredWidth() / 2.0f) - nm.M(1.5f), hv8.d().e());
+        float descent = textPaint.descent();
+        canvas.drawText("+" + this.b, measuredWidth, (int) (measuredHeight - ((textPaint.ascent() + descent) / 2.0f)), textPaint);
     }
 
     @Override
-    public final void a(ArrayList arrayList, boolean z, boolean z2) {
-        Iterator it = arrayList.iterator();
-        if (!it.hasNext()) {
-            this.a.i0();
-        } else {
-            Long l = (Long) it.next();
-            throw null;
+    public final void updateColors() {
+        try {
+            this.a.setColor(yle.v0(null, yle.U6, false));
+            invalidate();
+        } catch (Exception e) {
+            ug4.g(e, true);
         }
     }
 
     @Override
-    public final boolean f(int i, View view) {
-        gw8 gw8Var = this.a;
-        if (i >= gw8Var.r && i < gw8Var.s) {
-            if (gw8Var.H) {
-                gw8Var.h0(Long.valueOf(gw8Var.getMessagesController().C0.keyAt(i - gw8Var.r)), view);
-                return true;
-            }
-            throw null;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object k(Object obj) {
-        if (((Integer) obj).intValue() != this.a.x) {
-            return null;
-        }
-        return Integer.valueOf(aje.q1(0.12f, aje.v0(null, aje.j7, false)));
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

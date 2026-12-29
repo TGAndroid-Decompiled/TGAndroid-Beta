@@ -1,90 +1,134 @@
 package defpackage;
-
-import java.io.File;
-import java.util.ArrayList;
-import java.util.logging.Level;
 public final class ye4 {
-    public final ArrayList a;
+    public final long a;
+    public final long b;
+    public final long c;
+    public final int d;
+    public final String e;
+    public final we4 f;
+    public String g;
+    public String h;
+    public Integer i;
+    public final int j;
+    public long k;
+    public int l;
 
-    public ye4(byte b) {
-        switch (b) {
-            case 1:
-                File file = new File(System.getProperty("java.io.tmpdir"));
-                if (!file.exists()) {
-                    file.mkdirs();
-                }
-                this.a = new ArrayList();
-                return;
-            case 2:
-                this.a = new ArrayList();
-                return;
-            default:
-                this.a = new ArrayList();
-                return;
-        }
+    public ye4(long j, long j2, int i, String str, String str2, String str3, we4 we4Var, int i2, long j3) {
+        this.a = j;
+        this.b = j2;
+        this.d = i;
+        this.g = str;
+        this.h = str2;
+        this.e = str3;
+        this.f = we4Var;
+        this.j = i2;
+        this.c = j3;
     }
 
-    public final void a() {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            if (obj != null) {
-                wte.g();
-                return;
-            }
-            try {
-                throw null;
-                break;
-            } catch (Exception e) {
-                jr7.d.log(Level.WARNING, "could not delete file ", (Throwable) e);
-            }
-        }
-        arrayList.clear();
-    }
-
-    public final void b(StringBuilder sb) {
-        String str;
-        if (((Boolean) rh4.n(1, this.a)).booleanValue()) {
-            str = "</ol>";
+    public static ye4 a(String str) {
+        Long valueOf;
+        String str2;
+        we4 we4Var;
+        String[] split = str.split("\t");
+        Integer num = null;
+        if (split[6].equals("null")) {
+            valueOf = null;
         } else {
-            str = "</ul>";
+            valueOf = Long.valueOf(split[6]);
+        }
+        long parseLong = Long.parseLong(split[0]);
+        long parseLong2 = Long.parseLong(split[1]);
+        int parseInt = Integer.parseInt(split[2]);
+        String str3 = split[3];
+        String str4 = split[4];
+        if (str4.equals("null")) {
+            str2 = null;
+        } else {
+            str2 = str4;
+        }
+        String str5 = split[5];
+        if (valueOf == null && split[8].equals("null")) {
+            we4Var = null;
+        } else {
+            int parseInt2 = Integer.parseInt(split[7]);
+            String str6 = split[8];
+            if (str6.equals("null")) {
+                str6 = null;
+            }
+            we4Var = new we4(valueOf, parseInt2, str6);
+        }
+        ye4 ye4Var = new ye4(parseLong, parseLong2, parseInt, str3, str2, str5, we4Var, Integer.parseInt(split[10]), Long.parseLong(split[11]));
+        if (!split[9].equals("null")) {
+            num = Integer.valueOf(split[9]);
+        }
+        ye4Var.i = num;
+        ye4Var.k = Long.parseLong(split[12]);
+        ye4Var.l = Integer.parseInt(split[13]);
+        return ye4Var;
+    }
+
+    public final String b() {
+        we4 we4Var;
+        String str;
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.a);
+        sb.append("\t");
+        sb.append(this.b);
+        sb.append("\t");
+        sb.append(this.d);
+        sb.append("\t");
+        sb.append(this.g);
+        sb.append("\t");
+        sb.append(this.h);
+        sb.append("\t");
+        sb.append(this.e);
+        sb.append("\t");
+        if (this.f == null) {
+            str = "null\t0\tnull";
+        } else {
+            str = we4Var.a + "\t" + we4Var.b + "\t" + we4Var.c;
         }
         sb.append(str);
+        sb.append("\t");
+        sb.append(this.i);
+        sb.append("\t");
+        sb.append(this.j);
+        sb.append("\t");
+        sb.append(this.c);
+        sb.append("\t");
+        sb.append(this.k);
+        sb.append("\t");
+        sb.append(this.l);
+        return sb.toString();
     }
 
-    public final void c(StringBuilder sb) {
-        while (!this.a.isEmpty()) {
-            b(sb);
+    public final String toString() {
+        String str;
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.g);
+        String str2 = "";
+        if (this.h == null) {
+            str = "";
+        } else {
+            str = h50.k(new StringBuilder("("), this.h, ")");
         }
-    }
-
-    public final ArrayList d(int i, int i2, int i3, boolean z) {
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = this.a;
-        ArrayList arrayList3 = new ArrayList(arrayList2);
-        int size = arrayList3.size();
-        int i4 = 0;
-        while (i4 < size) {
-            Object obj = arrayList3.get(i4);
-            i4++;
-            int[] iArr = (int[]) obj;
-            if (!z || iArr[2] != 0) {
-                if (i3 != 0) {
-                    if (iArr[2] <= i3) {
-                        arrayList.add(iArr);
-                        arrayList2.remove(iArr);
-                    }
-                } else if (iArr[0] == i) {
-                    if (i2 != 0 && iArr[1] != i2) {
-                    }
-                    arrayList.add(iArr);
-                    arrayList2.remove(iArr);
-                }
-            }
+        sb.append(str);
+        sb.append(" ");
+        sb.append(-this.a);
+        sb.append(":");
+        sb.append(this.d);
+        sb.append(" ");
+        sb.append(this.e);
+        sb.append(" ");
+        Object obj = this.f;
+        if (obj == null) {
+            obj = "-#0 -";
         }
-        return arrayList;
+        sb.append(obj);
+        if (this.i != null) {
+            str2 = " " + this.i + "ms";
+        }
+        sb.append(str2);
+        return sb.toString();
     }
 }

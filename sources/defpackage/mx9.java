@@ -1,11 +1,13 @@
 package defpackage;
-public enum mx9 {
-    P480(480),
-    P360(360);
-    
-    public final short a;
+public final class mx9 {
+    public final long a;
+    public long b = 0;
+    public final boolean c;
+    public final f4d d;
 
-    mx9(int i) {
-        this.a = i;
+    public mx9(long j, boolean z, f4d f4dVar) {
+        this.a = j;
+        this.c = z;
+        this.d = f4dVar;
     }
 }

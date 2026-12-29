@@ -1,25 +1,33 @@
 package defpackage;
+public final class i32 implements re, o32, g05 {
+    public final q32 a;
 
-import org.telegram.tgnet.RequestDelegate;
-public final class i32 implements RequestDelegate {
-    public final byte a;
-    public final int b;
-    public final Object c;
-
-    public i32(int i, vq2 vq2Var) {
-        this.a = (byte) 7;
-        this.b = i;
-        this.c = vq2Var;
+    public i32(q32 q32Var) {
+        this.a = q32Var;
     }
 
     @Override
-    public final void run(org.telegram.tgnet.TLObject r13, org.telegram.tgnet.TLRPC.TL_error r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.i32.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
+    public final void d(boolean z) {
+        q32 q32Var = this.a;
+        if (!q32Var.d0()) {
+            q32Var.a0.d(0.0f);
+        }
     }
 
-    public i32(Object obj, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
+    @Override
+    public final Object k(Object obj) {
+        boolean z;
+        Void r1 = (Void) obj;
+        if (this.a.d.B2.getKeyboardHeight() >= nm.M(20.0f)) {
+            z = true;
+        } else {
+            z = false;
+        }
+        return Boolean.valueOf(z);
+    }
+
+    @Override
+    public final void u(ze zeVar, int i) {
+        this.a.d.dismiss();
     }
 }

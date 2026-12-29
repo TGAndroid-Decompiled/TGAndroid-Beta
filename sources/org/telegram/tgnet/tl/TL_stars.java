@@ -9,7 +9,7 @@ import org.telegram.tgnet.Vector;
 public class TL_stars {
 
     public static class PaidReactionPrivacy extends TLObject {
-        public p5c peer;
+        public g8c peer;
 
         public static PaidReactionPrivacy TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
             TLObject paidreactionprivacypeer;
@@ -39,12 +39,12 @@ public class TL_stars {
             if (!(this instanceof paidReactionPrivacyPeer)) {
                 return 0L;
             }
-            return fj3.m(this.peer);
+            return gj3.m(this.peer);
         }
     }
 
     public static class StarGift extends TLObject {
-        public ArrayList<fpc> attributes = new ArrayList<>();
+        public ArrayList<xrc> attributes = new ArrayList<>();
         public boolean auction;
         public String auction_slug;
         public int auction_start_date;
@@ -52,7 +52,7 @@ public class TL_stars {
         public int availability_remains;
         public long availability_resale;
         public int availability_total;
-        public hqc background;
+        public zsc background;
         public boolean birthday;
         public boolean burned;
         public boolean can_upgrade;
@@ -66,7 +66,7 @@ public class TL_stars {
         public String gift_address;
         public long gift_id;
         public int gifts_per_round;
-        public cic host_id;
+        public ukc host_id;
         public long id;
         public boolean is_new;
         public int last_sale_date;
@@ -79,13 +79,13 @@ public class TL_stars {
         public int offer_min_stars;
         public boolean onchain_sale;
         public String owner_address;
-        public cic owner_id;
+        public ukc owner_id;
         public String owner_name;
         public TLRPC.PeerColor peer_color;
         public boolean peer_color_available;
         public int per_user_remains;
         public int per_user_total;
-        public cic released_by;
+        public ukc released_by;
         public boolean require_premium;
         public boolean resale_ton_only;
         public ArrayList<StarsAmount> resell_amount;
@@ -95,7 +95,7 @@ public class TL_stars {
         public long stars;
         public TLRPC.Document sticker;
         public boolean theme_available;
-        public cic theme_peer;
+        public ukc theme_peer;
         public String title;
         public long upgrade_stars;
         public int upgrade_variants;
@@ -170,15 +170,15 @@ public class TL_stars {
             if (document != null) {
                 return document;
             }
-            ArrayList<fpc> arrayList = this.attributes;
+            ArrayList<xrc> arrayList = this.attributes;
             int size = arrayList.size();
             int i = 0;
             while (i < size) {
-                fpc fpcVar = arrayList.get(i);
+                xrc xrcVar = arrayList.get(i);
                 i++;
-                fpc fpcVar2 = fpcVar;
-                if (fpcVar2 instanceof tpc) {
-                    return ((tpc) fpcVar2).document;
+                xrc xrcVar2 = xrcVar;
+                if (xrcVar2 instanceof lsc) {
+                    return ((lsc) xrcVar2).document;
                 }
             }
             return null;
@@ -297,17 +297,17 @@ public class TL_stars {
         public boolean offer;
         public boolean paid_message;
         public int paid_messages;
-        public vqc peer;
+        public ntc peer;
         public boolean pending;
         public boolean phonegroup_message;
-        public f2d photo;
+        public z4d photo;
         public boolean posts_search;
         public boolean premium_gift;
         public int premium_gift_months;
         public boolean reaction;
-        public cic received_by;
+        public ukc received_by;
         public boolean refund;
-        public cic sent_by;
+        public ukc sent_by;
         public StarGift stargift;
         public boolean stargift_auction_bid;
         public boolean stargift_drop_original_details;
@@ -316,14 +316,15 @@ public class TL_stars {
         public boolean stargift_upgrade;
         public StarsAmount starref_amount;
         public int starref_commission_permille;
-        public cic starref_peer;
+        public ukc starref_peer;
+        public int story_id;
         public boolean subscription;
         public int subscription_period;
         public String title;
         public int transaction_date;
         public String transaction_url;
         public StarsAmount amount = StarsAmount.ofStars(0);
-        public ArrayList<TLRPC.MessageMedia> extended_media = new ArrayList<>();
+        public ArrayList<whc> extended_media = new ArrayList<>();
 
         public static StarsTransaction TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
             return (StarsTransaction) TLObject.TLdeserialize(StarsTransaction.class, fromConstructor(i), inputSerializedData, i, z);
@@ -344,11 +345,13 @@ public class TL_stars {
                 case 178185410:
                     return new TL_starsTransaction_layer191();
                 case 325426864:
-                    return new TL_starsTransaction();
+                    return new TL_starsTransaction_layer239();
                 case 766853519:
                     return new TL_starsTransaction_layer185();
                 case 903148150:
                     return new TL_starsTransaction_layer194();
+                case 1093423351:
+                    return new TL_starsTransaction();
                 case 1127934763:
                     return new TL_starsTransaction_layer186();
                 case 1692387622:
@@ -359,7 +362,7 @@ public class TL_stars {
         }
     }
 
-    public static class TL_payments_starsStatus_layer194 extends hgd {
+    public static class TL_payments_starsStatus_layer194 extends bjd {
         public static final int constructor = -1141231252;
 
         @Override
@@ -367,7 +370,7 @@ public class TL_stars {
             this.flags = inputSerializedData.readInt32(z);
             this.balance = StarsAmount.ofStars(inputSerializedData.readInt64(z));
             if (TLObject.hasFlag(this.flags, 2)) {
-                this.subscriptions = Vector.deserialize(inputSerializedData, new vce((byte) 11), z);
+                this.subscriptions = Vector.deserialize(inputSerializedData, new rfe((byte) 10), z);
             }
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.subscriptions_next_offset = inputSerializedData.readString(z);
@@ -376,13 +379,13 @@ public class TL_stars {
                 this.subscriptions_missing_balance = inputSerializedData.readInt64(z);
             }
             if (TLObject.hasFlag(this.flags, 8)) {
-                this.history = Vector.deserialize(inputSerializedData, new vce((byte) 12), z);
+                this.history = Vector.deserialize(inputSerializedData, new rfe((byte) 11), z);
             }
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.next_offset = inputSerializedData.readString(z);
             }
-            this.chats = Vector.deserialize(inputSerializedData, new wbe((byte) 13), z);
-            this.users = Vector.deserialize(inputSerializedData, new wbe((byte) 6), z);
+            this.chats = Vector.deserialize(inputSerializedData, new nfe((byte) 12), z);
+            this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
         }
 
         @Override
@@ -410,7 +413,7 @@ public class TL_stars {
         }
     }
 
-    public static class TL_savedStarGift_layer221_2 extends emc {
+    public static class TL_savedStarGift_layer221_2 extends woc {
         public static final int constructor = 949728281;
 
         @Override
@@ -424,7 +427,7 @@ public class TL_stars {
             this.pinned_to_top = TLObject.hasFlag(this.flags, 4096);
             this.upgrade_separate = TLObject.hasFlag(this.flags, 131072);
             if (TLObject.hasFlag(this.flags, 2)) {
-                this.from_id = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.from_id = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             this.date = inputSerializedData.readInt32(z);
             this.gift = StarGift.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -582,7 +585,7 @@ public class TL_stars {
                 this.title = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 64)) {
-                this.released_by = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.released_by = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 256)) {
                 this.per_user_total = inputSerializedData.readInt32(z);
@@ -606,7 +609,7 @@ public class TL_stars {
                 } else {
                     tLObject = new TLObject();
                 }
-                this.background = (hqc) TLObject.TLdeserialize("starGiftBackground", tLObject, inputSerializedData, readInt322, z);
+                this.background = (zsc) TLObject.TLdeserialize("starGiftBackground", tLObject, inputSerializedData, readInt322, z);
             }
         }
 
@@ -715,7 +718,7 @@ public class TL_stars {
             this.slug = inputSerializedData.readString(z);
             this.num = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 1)) {
-                this.owner_id = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.owner_id = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 2)) {
                 this.owner_name = inputSerializedData.readString(z);
@@ -723,17 +726,17 @@ public class TL_stars {
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.owner_address = inputSerializedData.readString(z);
             }
-            this.attributes = Vector.deserialize(inputSerializedData, new vce((byte) 13), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new rfe((byte) 12), z);
             this.availability_issued = inputSerializedData.readInt32(z);
             this.availability_total = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.gift_address = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 16)) {
-                this.resell_amount = Vector.deserialize(inputSerializedData, new vce((byte) 14), z);
+                this.resell_amount = Vector.deserialize(inputSerializedData, new rfe((byte) 13), z);
             }
             if (TLObject.hasFlag(this.flags, 32)) {
-                this.released_by = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.released_by = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 256)) {
                 this.value_amount = inputSerializedData.readInt64(z);
@@ -741,13 +744,13 @@ public class TL_stars {
                 this.value_usd_amount = inputSerializedData.readInt64(z);
             }
             if (TLObject.hasFlag(this.flags, 1024)) {
-                this.theme_peer = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.theme_peer = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 2048)) {
                 this.peer_color = TLRPC.PeerColor.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 4096)) {
-                this.host_id = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.host_id = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 8192)) {
                 this.offer_min_stars = inputSerializedData.readInt32(z);
@@ -859,7 +862,7 @@ public class TL_stars {
             ?? tLObject = new TLObject();
             this.owner_id = tLObject;
             tLObject.user_id = inputSerializedData.readInt64(z);
-            this.attributes = Vector.deserialize(inputSerializedData, new vce((byte) 13), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new rfe((byte) 12), z);
             this.availability_issued = inputSerializedData.readInt32(z);
             this.availability_total = inputSerializedData.readInt32(z);
         }
@@ -895,7 +898,7 @@ public class TL_stars {
             if (TLObject.hasFlag(this.flags, 2)) {
                 this.owner_name = inputSerializedData.readString(z);
             }
-            this.attributes = Vector.deserialize(inputSerializedData, new vce((byte) 13), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new rfe((byte) 12), z);
             this.availability_issued = inputSerializedData.readInt32(z);
             this.availability_total = inputSerializedData.readInt32(z);
         }
@@ -931,7 +934,7 @@ public class TL_stars {
             this.slug = inputSerializedData.readString(z);
             this.num = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 1)) {
-                this.owner_id = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.owner_id = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 2)) {
                 this.owner_name = inputSerializedData.readString(z);
@@ -939,7 +942,7 @@ public class TL_stars {
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.owner_address = inputSerializedData.readString(z);
             }
-            this.attributes = Vector.deserialize(inputSerializedData, new vce((byte) 13), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new rfe((byte) 12), z);
             this.availability_issued = inputSerializedData.readInt32(z);
             this.availability_total = inputSerializedData.readInt32(z);
         }
@@ -978,7 +981,7 @@ public class TL_stars {
             this.slug = inputSerializedData.readString(z);
             this.num = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 1)) {
-                this.owner_id = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.owner_id = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 2)) {
                 this.owner_name = inputSerializedData.readString(z);
@@ -986,7 +989,7 @@ public class TL_stars {
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.owner_address = inputSerializedData.readString(z);
             }
-            this.attributes = Vector.deserialize(inputSerializedData, new vce((byte) 13), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new rfe((byte) 12), z);
             this.availability_issued = inputSerializedData.readInt32(z);
             this.availability_total = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 8)) {
@@ -1031,7 +1034,7 @@ public class TL_stars {
             this.slug = inputSerializedData.readString(z);
             this.num = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 1)) {
-                this.owner_id = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.owner_id = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 2)) {
                 this.owner_name = inputSerializedData.readString(z);
@@ -1039,7 +1042,7 @@ public class TL_stars {
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.owner_address = inputSerializedData.readString(z);
             }
-            this.attributes = Vector.deserialize(inputSerializedData, new vce((byte) 13), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new rfe((byte) 12), z);
             this.availability_issued = inputSerializedData.readInt32(z);
             this.availability_total = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 8)) {
@@ -1094,7 +1097,7 @@ public class TL_stars {
             this.slug = inputSerializedData.readString(z);
             this.num = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 1)) {
-                this.owner_id = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.owner_id = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 2)) {
                 this.owner_name = inputSerializedData.readString(z);
@@ -1102,7 +1105,7 @@ public class TL_stars {
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.owner_address = inputSerializedData.readString(z);
             }
-            this.attributes = Vector.deserialize(inputSerializedData, new vce((byte) 13), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new rfe((byte) 12), z);
             this.availability_issued = inputSerializedData.readInt32(z);
             this.availability_total = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 8)) {
@@ -1114,7 +1117,7 @@ public class TL_stars {
                 arrayList.add(StarsAmount.ofStars(inputSerializedData.readInt64(z)));
             }
             if (TLObject.hasFlag(this.flags, 32)) {
-                this.released_by = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.released_by = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
         }
 
@@ -1166,7 +1169,7 @@ public class TL_stars {
             this.slug = inputSerializedData.readString(z);
             this.num = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 1)) {
-                this.owner_id = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.owner_id = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 2)) {
                 this.owner_name = inputSerializedData.readString(z);
@@ -1174,17 +1177,17 @@ public class TL_stars {
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.owner_address = inputSerializedData.readString(z);
             }
-            this.attributes = Vector.deserialize(inputSerializedData, new vce((byte) 13), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new rfe((byte) 12), z);
             this.availability_issued = inputSerializedData.readInt32(z);
             this.availability_total = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.gift_address = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 16)) {
-                this.resell_amount = Vector.deserialize(inputSerializedData, new vce((byte) 14), z);
+                this.resell_amount = Vector.deserialize(inputSerializedData, new rfe((byte) 13), z);
             }
             if (TLObject.hasFlag(this.flags, 32)) {
-                this.released_by = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.released_by = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
         }
 
@@ -1249,7 +1252,7 @@ public class TL_stars {
             this.slug = inputSerializedData.readString(z);
             this.num = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 1)) {
-                this.owner_id = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.owner_id = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 2)) {
                 this.owner_name = inputSerializedData.readString(z);
@@ -1257,17 +1260,17 @@ public class TL_stars {
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.owner_address = inputSerializedData.readString(z);
             }
-            this.attributes = Vector.deserialize(inputSerializedData, new vce((byte) 13), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new rfe((byte) 12), z);
             this.availability_issued = inputSerializedData.readInt32(z);
             this.availability_total = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.gift_address = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 16)) {
-                this.resell_amount = Vector.deserialize(inputSerializedData, new vce((byte) 14), z);
+                this.resell_amount = Vector.deserialize(inputSerializedData, new rfe((byte) 13), z);
             }
             if (TLObject.hasFlag(this.flags, 32)) {
-                this.released_by = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.released_by = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 256)) {
                 this.value_amount = inputSerializedData.readInt64(z);
@@ -1342,7 +1345,7 @@ public class TL_stars {
             this.slug = inputSerializedData.readString(z);
             this.num = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 1)) {
-                this.owner_id = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.owner_id = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 2)) {
                 this.owner_name = inputSerializedData.readString(z);
@@ -1350,24 +1353,24 @@ public class TL_stars {
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.owner_address = inputSerializedData.readString(z);
             }
-            this.attributes = Vector.deserialize(inputSerializedData, new vce((byte) 13), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new rfe((byte) 12), z);
             this.availability_issued = inputSerializedData.readInt32(z);
             this.availability_total = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.gift_address = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 16)) {
-                this.resell_amount = Vector.deserialize(inputSerializedData, new vce((byte) 14), z);
+                this.resell_amount = Vector.deserialize(inputSerializedData, new rfe((byte) 13), z);
             }
             if (TLObject.hasFlag(this.flags, 32)) {
-                this.released_by = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.released_by = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 256)) {
                 this.value_amount = inputSerializedData.readInt64(z);
                 this.value_currency = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 1024)) {
-                this.theme_peer = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.theme_peer = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
         }
 
@@ -1443,7 +1446,7 @@ public class TL_stars {
             this.slug = inputSerializedData.readString(z);
             this.num = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 1)) {
-                this.owner_id = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.owner_id = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 2)) {
                 this.owner_name = inputSerializedData.readString(z);
@@ -1451,24 +1454,24 @@ public class TL_stars {
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.owner_address = inputSerializedData.readString(z);
             }
-            this.attributes = Vector.deserialize(inputSerializedData, new vce((byte) 13), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new rfe((byte) 12), z);
             this.availability_issued = inputSerializedData.readInt32(z);
             this.availability_total = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.gift_address = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 16)) {
-                this.resell_amount = Vector.deserialize(inputSerializedData, new vce((byte) 14), z);
+                this.resell_amount = Vector.deserialize(inputSerializedData, new rfe((byte) 13), z);
             }
             if (TLObject.hasFlag(this.flags, 32)) {
-                this.released_by = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.released_by = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 256)) {
                 this.value_amount = inputSerializedData.readInt64(z);
                 this.value_currency = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 1024)) {
-                this.theme_peer = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.theme_peer = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 2048)) {
                 this.peer_color = TLRPC.PeerColor.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -1550,7 +1553,7 @@ public class TL_stars {
             this.slug = inputSerializedData.readString(z);
             this.num = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 1)) {
-                this.owner_id = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.owner_id = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 2)) {
                 this.owner_name = inputSerializedData.readString(z);
@@ -1558,30 +1561,30 @@ public class TL_stars {
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.owner_address = inputSerializedData.readString(z);
             }
-            this.attributes = Vector.deserialize(inputSerializedData, new vce((byte) 13), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new rfe((byte) 12), z);
             this.availability_issued = inputSerializedData.readInt32(z);
             this.availability_total = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.gift_address = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 16)) {
-                this.resell_amount = Vector.deserialize(inputSerializedData, new vce((byte) 14), z);
+                this.resell_amount = Vector.deserialize(inputSerializedData, new rfe((byte) 13), z);
             }
             if (TLObject.hasFlag(this.flags, 32)) {
-                this.released_by = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.released_by = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 256)) {
                 this.value_amount = inputSerializedData.readInt64(z);
                 this.value_currency = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 1024)) {
-                this.theme_peer = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.theme_peer = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 2048)) {
                 this.peer_color = TLRPC.PeerColor.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 4096)) {
-                this.host_id = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.host_id = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
         }
 
@@ -1663,7 +1666,7 @@ public class TL_stars {
             this.slug = inputSerializedData.readString(z);
             this.num = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 1)) {
-                this.owner_id = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.owner_id = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 2)) {
                 this.owner_name = inputSerializedData.readString(z);
@@ -1671,17 +1674,17 @@ public class TL_stars {
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.owner_address = inputSerializedData.readString(z);
             }
-            this.attributes = Vector.deserialize(inputSerializedData, new vce((byte) 13), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new rfe((byte) 12), z);
             this.availability_issued = inputSerializedData.readInt32(z);
             this.availability_total = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.gift_address = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 16)) {
-                this.resell_amount = Vector.deserialize(inputSerializedData, new vce((byte) 14), z);
+                this.resell_amount = Vector.deserialize(inputSerializedData, new rfe((byte) 13), z);
             }
             if (TLObject.hasFlag(this.flags, 32)) {
-                this.released_by = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.released_by = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 256)) {
                 this.value_amount = inputSerializedData.readInt64(z);
@@ -1689,13 +1692,13 @@ public class TL_stars {
                 this.value_usd_amount = inputSerializedData.readInt64(z);
             }
             if (TLObject.hasFlag(this.flags, 1024)) {
-                this.theme_peer = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.theme_peer = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 2048)) {
                 this.peer_color = TLRPC.PeerColor.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 4096)) {
-                this.host_id = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.host_id = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 8192)) {
                 this.offer_min_stars = inputSerializedData.readInt32(z);
@@ -1787,7 +1790,7 @@ public class TL_stars {
             this.slug = inputSerializedData.readString(z);
             this.num = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 1)) {
-                this.owner_id = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.owner_id = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 2)) {
                 this.owner_name = inputSerializedData.readString(z);
@@ -1795,17 +1798,17 @@ public class TL_stars {
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.owner_address = inputSerializedData.readString(z);
             }
-            this.attributes = Vector.deserialize(inputSerializedData, new vce((byte) 13), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new rfe((byte) 12), z);
             this.availability_issued = inputSerializedData.readInt32(z);
             this.availability_total = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.gift_address = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 16)) {
-                this.resell_amount = Vector.deserialize(inputSerializedData, new vce((byte) 14), z);
+                this.resell_amount = Vector.deserialize(inputSerializedData, new rfe((byte) 13), z);
             }
             if (TLObject.hasFlag(this.flags, 32)) {
-                this.released_by = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.released_by = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 256)) {
                 this.value_amount = inputSerializedData.readInt64(z);
@@ -1813,13 +1816,13 @@ public class TL_stars {
                 this.value_usd_amount = inputSerializedData.readInt64(z);
             }
             if (TLObject.hasFlag(this.flags, 1024)) {
-                this.theme_peer = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.theme_peer = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 2048)) {
                 this.peer_color = TLRPC.PeerColor.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 4096)) {
-                this.host_id = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.host_id = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 8192)) {
                 this.offer_min_stars = inputSerializedData.readInt32(z);
@@ -1926,7 +1929,7 @@ public class TL_stars {
             this.slug = inputSerializedData.readString(z);
             this.num = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 1)) {
-                this.owner_id = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.owner_id = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 2)) {
                 this.owner_name = inputSerializedData.readString(z);
@@ -1934,17 +1937,17 @@ public class TL_stars {
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.owner_address = inputSerializedData.readString(z);
             }
-            this.attributes = Vector.deserialize(inputSerializedData, new vce((byte) 13), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new rfe((byte) 12), z);
             this.availability_issued = inputSerializedData.readInt32(z);
             this.availability_total = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.gift_address = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 16)) {
-                this.resell_amount = Vector.deserialize(inputSerializedData, new vce((byte) 14), z);
+                this.resell_amount = Vector.deserialize(inputSerializedData, new rfe((byte) 13), z);
             }
             if (TLObject.hasFlag(this.flags, 32)) {
-                this.released_by = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.released_by = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 256)) {
                 this.value_amount = inputSerializedData.readInt64(z);
@@ -1952,13 +1955,13 @@ public class TL_stars {
                 this.value_usd_amount = inputSerializedData.readInt64(z);
             }
             if (TLObject.hasFlag(this.flags, 1024)) {
-                this.theme_peer = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.theme_peer = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 2048)) {
                 this.peer_color = TLRPC.PeerColor.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 4096)) {
-                this.host_id = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.host_id = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 8192)) {
                 this.offer_min_stars = inputSerializedData.readInt32(z);
@@ -2073,7 +2076,7 @@ public class TL_stars {
             this.slug = inputSerializedData.readString(z);
             this.num = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 1)) {
-                this.owner_id = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.owner_id = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 2)) {
                 this.owner_name = inputSerializedData.readString(z);
@@ -2081,17 +2084,17 @@ public class TL_stars {
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.owner_address = inputSerializedData.readString(z);
             }
-            this.attributes = Vector.deserialize(inputSerializedData, new vce((byte) 13), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new rfe((byte) 12), z);
             this.availability_issued = inputSerializedData.readInt32(z);
             this.availability_total = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.gift_address = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 16)) {
-                this.resell_amount = Vector.deserialize(inputSerializedData, new vce((byte) 14), z);
+                this.resell_amount = Vector.deserialize(inputSerializedData, new rfe((byte) 13), z);
             }
             if (TLObject.hasFlag(this.flags, 32)) {
-                this.released_by = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.released_by = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 256)) {
                 this.value_amount = inputSerializedData.readInt64(z);
@@ -2099,13 +2102,13 @@ public class TL_stars {
                 this.value_usd_amount = inputSerializedData.readInt64(z);
             }
             if (TLObject.hasFlag(this.flags, 1024)) {
-                this.theme_peer = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.theme_peer = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 2048)) {
                 this.peer_color = TLRPC.PeerColor.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 4096)) {
-                this.host_id = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.host_id = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 8192)) {
                 this.offer_min_stars = inputSerializedData.readInt32(z);
@@ -2456,7 +2459,7 @@ public class TL_stars {
                 this.title = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 64)) {
-                this.released_by = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.released_by = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
         }
 
@@ -2540,7 +2543,7 @@ public class TL_stars {
                 this.title = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 64)) {
-                this.released_by = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.released_by = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 256)) {
                 this.per_user_total = inputSerializedData.readInt32(z);
@@ -2637,7 +2640,7 @@ public class TL_stars {
                 this.title = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 64)) {
-                this.released_by = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.released_by = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 256)) {
                 this.per_user_total = inputSerializedData.readInt32(z);
@@ -2743,7 +2746,7 @@ public class TL_stars {
                 this.title = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 64)) {
-                this.released_by = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.released_by = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 256)) {
                 this.per_user_total = inputSerializedData.readInt32(z);
@@ -2841,7 +2844,7 @@ public class TL_stars {
         }
     }
 
-    public static class TL_starsSubscription_old extends sqc {
+    public static class TL_starsSubscription_old extends ktc {
         public static final int constructor = -797707802;
 
         @Override
@@ -2852,9 +2855,9 @@ public class TL_stars {
             this.can_refulfill = TLObject.hasFlag(this.flags, 2);
             this.missing_balance = TLObject.hasFlag(this.flags, 4);
             this.id = inputSerializedData.readString(z);
-            this.peer = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.peer = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.until_date = inputSerializedData.readInt32(z);
-            this.pricing = rqc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.pricing = jtc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
 
         @Override
@@ -2895,7 +2898,7 @@ public class TL_stars {
     }
 
     public static class TL_starsTransaction extends StarsTransaction {
-        public static final int constructor = 325426864;
+        public static final int constructor = 1093423351;
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
@@ -2922,7 +2925,7 @@ public class TL_stars {
             this.id = inputSerializedData.readString(z);
             this.amount = StarsAmount.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.date = inputSerializedData.readInt32(z);
-            this.peer = vqc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.peer = ntc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.title = inputSerializedData.readString(z);
             }
@@ -2930,7 +2933,7 @@ public class TL_stars {
                 this.description = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 4)) {
-                this.photo = f2d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.photo = z4d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 32)) {
                 this.transaction_date = inputSerializedData.readInt32(z);
@@ -2943,7 +2946,7 @@ public class TL_stars {
                 this.msg_id = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags, 512)) {
-                this.extended_media = Vector.deserialize(inputSerializedData, new vce((byte) 15), z);
+                this.extended_media = Vector.deserialize(inputSerializedData, new nfe((byte) 17), z);
             }
             if (TLObject.hasFlag(this.flags, 4096)) {
                 this.subscription_period = inputSerializedData.readInt32(z);
@@ -2961,7 +2964,7 @@ public class TL_stars {
                 this.starref_commission_permille = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags, 131072)) {
-                this.starref_peer = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.starref_peer = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
                 this.starref_amount = StarsAmount.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 524288)) {
@@ -2974,11 +2977,14 @@ public class TL_stars {
                 this.ads_proceeds_from_date = inputSerializedData.readInt32(z);
                 this.ads_proceeds_to_date = inputSerializedData.readInt32(z);
             }
+            if (TLObject.hasFlag(this.flags, 1073741824)) {
+                this.story_id = inputSerializedData.readInt32(z);
+            }
         }
 
         @Override
         public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(325426864);
+            outputSerializedData.writeInt32(1093423351);
             int flag = TLObject.setFlag(this.flags, 8, this.refund);
             this.flags = flag;
             int flag2 = TLObject.setFlag(flag, 16, this.pending);
@@ -3071,6 +3077,9 @@ public class TL_stars {
                 outputSerializedData.writeInt32(this.ads_proceeds_from_date);
                 outputSerializedData.writeInt32(this.ads_proceeds_to_date);
             }
+            if (TLObject.hasFlag(this.flags, 1073741824)) {
+                outputSerializedData.writeInt32(this.story_id);
+            }
         }
     }
 
@@ -3085,7 +3094,7 @@ public class TL_stars {
             this.id = inputSerializedData.readString(z);
             this.amount = StarsAmount.ofStars(inputSerializedData.readInt64(z));
             this.date = inputSerializedData.readInt32(z);
-            this.peer = vqc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.peer = ntc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.title = inputSerializedData.readString(z);
             }
@@ -3093,7 +3102,7 @@ public class TL_stars {
                 this.description = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 4)) {
-                this.photo = f2d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.photo = z4d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
         }
 
@@ -3132,7 +3141,7 @@ public class TL_stars {
             this.id = inputSerializedData.readString(z);
             this.amount = StarsAmount.ofStars(inputSerializedData.readInt64(z));
             this.date = inputSerializedData.readInt32(z);
-            this.peer = vqc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.peer = ntc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.title = inputSerializedData.readString(z);
             }
@@ -3140,7 +3149,7 @@ public class TL_stars {
                 this.description = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 4)) {
-                this.photo = f2d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.photo = z4d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 32)) {
                 this.transaction_date = inputSerializedData.readInt32(z);
@@ -3192,7 +3201,7 @@ public class TL_stars {
             this.id = inputSerializedData.readString(z);
             this.amount = StarsAmount.ofStars(inputSerializedData.readInt64(z));
             this.date = inputSerializedData.readInt32(z);
-            this.peer = vqc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.peer = ntc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.title = inputSerializedData.readString(z);
             }
@@ -3200,7 +3209,7 @@ public class TL_stars {
                 this.description = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 4)) {
-                this.photo = f2d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.photo = z4d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 32)) {
                 this.transaction_date = inputSerializedData.readInt32(z);
@@ -3213,7 +3222,7 @@ public class TL_stars {
                 this.msg_id = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags, 512)) {
-                this.extended_media = Vector.deserialize(inputSerializedData, new vce((byte) 15), z);
+                this.extended_media = imd.b(Vector.deserialize(inputSerializedData, new rfe((byte) 14), z));
             }
         }
 
@@ -3253,7 +3262,7 @@ public class TL_stars {
                 outputSerializedData.writeInt32(this.msg_id);
             }
             if (TLObject.hasFlag(this.flags, 512)) {
-                Vector.serialize(outputSerializedData, this.extended_media);
+                Vector.serialize(outputSerializedData, imd.a(this.extended_media));
             }
         }
     }
@@ -3274,7 +3283,7 @@ public class TL_stars {
             this.id = inputSerializedData.readString(z);
             this.amount = StarsAmount.ofStars(inputSerializedData.readInt64(z));
             this.date = inputSerializedData.readInt32(z);
-            this.peer = vqc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.peer = ntc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.title = inputSerializedData.readString(z);
             }
@@ -3282,7 +3291,7 @@ public class TL_stars {
                 this.description = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 4)) {
-                this.photo = f2d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.photo = z4d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 32)) {
                 this.transaction_date = inputSerializedData.readInt32(z);
@@ -3295,7 +3304,7 @@ public class TL_stars {
                 this.msg_id = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags, 512)) {
-                this.extended_media = Vector.deserialize(inputSerializedData, new vce((byte) 15), z);
+                this.extended_media = imd.b(Vector.deserialize(inputSerializedData, new rfe((byte) 14), z));
             }
             if (TLObject.hasFlag(this.flags, 4096)) {
                 this.subscription_period = inputSerializedData.readInt32(z);
@@ -3342,7 +3351,7 @@ public class TL_stars {
                 outputSerializedData.writeInt32(this.msg_id);
             }
             if (TLObject.hasFlag(this.flags, 512)) {
-                Vector.serialize(outputSerializedData, this.extended_media);
+                Vector.serialize(outputSerializedData, imd.a(this.extended_media));
             }
             if (TLObject.hasFlag(this.flags, 4096)) {
                 outputSerializedData.writeInt32(this.subscription_period);
@@ -3366,7 +3375,7 @@ public class TL_stars {
             this.id = inputSerializedData.readString(z);
             this.amount = StarsAmount.ofStars(inputSerializedData.readInt64(z));
             this.date = inputSerializedData.readInt32(z);
-            this.peer = vqc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.peer = ntc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.title = inputSerializedData.readString(z);
             }
@@ -3374,7 +3383,7 @@ public class TL_stars {
                 this.description = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 4)) {
-                this.photo = f2d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.photo = z4d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 32)) {
                 this.transaction_date = inputSerializedData.readInt32(z);
@@ -3387,7 +3396,7 @@ public class TL_stars {
                 this.msg_id = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags, 512)) {
-                this.extended_media = Vector.deserialize(inputSerializedData, new vce((byte) 15), z);
+                this.extended_media = imd.b(Vector.deserialize(inputSerializedData, new rfe((byte) 14), z));
             }
             if (TLObject.hasFlag(this.flags, 4096)) {
                 this.subscription_period = inputSerializedData.readInt32(z);
@@ -3437,7 +3446,7 @@ public class TL_stars {
                 outputSerializedData.writeInt32(this.msg_id);
             }
             if (TLObject.hasFlag(this.flags, 512)) {
-                Vector.serialize(outputSerializedData, this.extended_media);
+                Vector.serialize(outputSerializedData, imd.a(this.extended_media));
             }
             if (TLObject.hasFlag(this.flags, 4096)) {
                 outputSerializedData.writeInt32(this.subscription_period);
@@ -3464,7 +3473,7 @@ public class TL_stars {
             this.id = inputSerializedData.readString(z);
             this.amount = StarsAmount.ofStars(inputSerializedData.readInt64(z));
             this.date = inputSerializedData.readInt32(z);
-            this.peer = vqc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.peer = ntc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.title = inputSerializedData.readString(z);
             }
@@ -3472,7 +3481,7 @@ public class TL_stars {
                 this.description = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 4)) {
-                this.photo = f2d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.photo = z4d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 32)) {
                 this.transaction_date = inputSerializedData.readInt32(z);
@@ -3485,7 +3494,7 @@ public class TL_stars {
                 this.msg_id = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags, 512)) {
-                this.extended_media = Vector.deserialize(inputSerializedData, new vce((byte) 15), z);
+                this.extended_media = imd.b(Vector.deserialize(inputSerializedData, new rfe((byte) 14), z));
             }
             if (TLObject.hasFlag(this.flags, 4096)) {
                 this.subscription_period = inputSerializedData.readInt32(z);
@@ -3538,7 +3547,7 @@ public class TL_stars {
                 outputSerializedData.writeInt32(this.msg_id);
             }
             if (TLObject.hasFlag(this.flags, 512)) {
-                Vector.serialize(outputSerializedData, this.extended_media);
+                Vector.serialize(outputSerializedData, imd.a(this.extended_media));
             }
             if (TLObject.hasFlag(this.flags, 4096)) {
                 outputSerializedData.writeInt32(this.subscription_period);
@@ -3569,7 +3578,7 @@ public class TL_stars {
             this.id = inputSerializedData.readString(z);
             this.amount = StarsAmount.ofStars(inputSerializedData.readInt64(z));
             this.date = inputSerializedData.readInt32(z);
-            this.peer = vqc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.peer = ntc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.title = inputSerializedData.readString(z);
             }
@@ -3577,7 +3586,7 @@ public class TL_stars {
                 this.description = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 4)) {
-                this.photo = f2d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.photo = z4d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 32)) {
                 this.transaction_date = inputSerializedData.readInt32(z);
@@ -3590,7 +3599,7 @@ public class TL_stars {
                 this.msg_id = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags, 512)) {
-                this.extended_media = Vector.deserialize(inputSerializedData, new vce((byte) 15), z);
+                this.extended_media = imd.b(Vector.deserialize(inputSerializedData, new rfe((byte) 14), z));
             }
             if (TLObject.hasFlag(this.flags, 4096)) {
                 this.subscription_period = inputSerializedData.readInt32(z);
@@ -3648,7 +3657,7 @@ public class TL_stars {
                 outputSerializedData.writeInt32(this.msg_id);
             }
             if (TLObject.hasFlag(this.flags, 512)) {
-                Vector.serialize(outputSerializedData, this.extended_media);
+                Vector.serialize(outputSerializedData, imd.a(this.extended_media));
             }
             if (TLObject.hasFlag(this.flags, 4096)) {
                 outputSerializedData.writeInt32(this.subscription_period);
@@ -3684,7 +3693,7 @@ public class TL_stars {
             this.id = inputSerializedData.readString(z);
             this.amount = StarsAmount.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.date = inputSerializedData.readInt32(z);
-            this.peer = vqc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.peer = ntc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.title = inputSerializedData.readString(z);
             }
@@ -3692,7 +3701,7 @@ public class TL_stars {
                 this.description = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 4)) {
-                this.photo = f2d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.photo = z4d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 32)) {
                 this.transaction_date = inputSerializedData.readInt32(z);
@@ -3705,7 +3714,7 @@ public class TL_stars {
                 this.msg_id = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags, 512)) {
-                this.extended_media = Vector.deserialize(inputSerializedData, new vce((byte) 15), z);
+                this.extended_media = imd.b(Vector.deserialize(inputSerializedData, new rfe((byte) 14), z));
             }
             if (TLObject.hasFlag(this.flags, 4096)) {
                 this.subscription_period = inputSerializedData.readInt32(z);
@@ -3723,7 +3732,7 @@ public class TL_stars {
                 this.starref_commission_permille = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags, 131072)) {
-                this.starref_peer = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.starref_peer = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
                 this.starref_amount = StarsAmount.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
         }
@@ -3774,7 +3783,7 @@ public class TL_stars {
                 outputSerializedData.writeInt32(this.msg_id);
             }
             if (TLObject.hasFlag(this.flags, 512)) {
-                Vector.serialize(outputSerializedData, this.extended_media);
+                Vector.serialize(outputSerializedData, imd.a(this.extended_media));
             }
             if (TLObject.hasFlag(this.flags, 4096)) {
                 outputSerializedData.writeInt32(this.subscription_period);
@@ -3818,7 +3827,7 @@ public class TL_stars {
             this.id = inputSerializedData.readString(z);
             this.amount = StarsAmount.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.date = inputSerializedData.readInt32(z);
-            this.peer = vqc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.peer = ntc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.title = inputSerializedData.readString(z);
             }
@@ -3826,7 +3835,7 @@ public class TL_stars {
                 this.description = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 4)) {
-                this.photo = f2d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.photo = z4d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 32)) {
                 this.transaction_date = inputSerializedData.readInt32(z);
@@ -3839,7 +3848,7 @@ public class TL_stars {
                 this.msg_id = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags, 512)) {
-                this.extended_media = Vector.deserialize(inputSerializedData, new vce((byte) 15), z);
+                this.extended_media = imd.b(Vector.deserialize(inputSerializedData, new rfe((byte) 14), z));
             }
             if (TLObject.hasFlag(this.flags, 4096)) {
                 this.subscription_period = inputSerializedData.readInt32(z);
@@ -3857,7 +3866,7 @@ public class TL_stars {
                 this.starref_commission_permille = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags, 131072)) {
-                this.starref_peer = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.starref_peer = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
                 this.starref_amount = StarsAmount.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 524288)) {
@@ -3913,7 +3922,7 @@ public class TL_stars {
                 outputSerializedData.writeInt32(this.msg_id);
             }
             if (TLObject.hasFlag(this.flags, 512)) {
-                Vector.serialize(outputSerializedData, this.extended_media);
+                Vector.serialize(outputSerializedData, imd.a(this.extended_media));
             }
             if (TLObject.hasFlag(this.flags, 4096)) {
                 outputSerializedData.writeInt32(this.subscription_period);
@@ -3961,7 +3970,7 @@ public class TL_stars {
             this.id = inputSerializedData.readString(z);
             this.amount = StarsAmount.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.date = inputSerializedData.readInt32(z);
-            this.peer = vqc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.peer = ntc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.title = inputSerializedData.readString(z);
             }
@@ -3969,7 +3978,7 @@ public class TL_stars {
                 this.description = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 4)) {
-                this.photo = f2d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.photo = z4d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 32)) {
                 this.transaction_date = inputSerializedData.readInt32(z);
@@ -3982,7 +3991,7 @@ public class TL_stars {
                 this.msg_id = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags, 512)) {
-                this.extended_media = Vector.deserialize(inputSerializedData, new vce((byte) 15), z);
+                this.extended_media = imd.b(Vector.deserialize(inputSerializedData, new rfe((byte) 14), z));
             }
             if (TLObject.hasFlag(this.flags, 4096)) {
                 this.subscription_period = inputSerializedData.readInt32(z);
@@ -4000,7 +4009,7 @@ public class TL_stars {
                 this.starref_commission_permille = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags, 131072)) {
-                this.starref_peer = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.starref_peer = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
                 this.starref_amount = StarsAmount.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 524288)) {
@@ -4061,7 +4070,7 @@ public class TL_stars {
                 outputSerializedData.writeInt32(this.msg_id);
             }
             if (TLObject.hasFlag(this.flags, 512)) {
-                Vector.serialize(outputSerializedData, this.extended_media);
+                Vector.serialize(outputSerializedData, imd.a(this.extended_media));
             }
             if (TLObject.hasFlag(this.flags, 4096)) {
                 outputSerializedData.writeInt32(this.subscription_period);
@@ -4091,6 +4100,186 @@ public class TL_stars {
         }
     }
 
+    public static class TL_starsTransaction_layer239 extends TL_starsTransaction {
+        public static final int constructor = 325426864;
+
+        @Override
+        public void readParams(InputSerializedData inputSerializedData, boolean z) {
+            int readInt32 = inputSerializedData.readInt32(z);
+            this.flags = readInt32;
+            this.refund = TLObject.hasFlag(readInt32, 8);
+            this.pending = TLObject.hasFlag(this.flags, 16);
+            this.failed = TLObject.hasFlag(this.flags, 64);
+            this.gift = TLObject.hasFlag(this.flags, 1024);
+            this.reaction = TLObject.hasFlag(this.flags, 2048);
+            this.subscription = TLObject.hasFlag(this.flags, 4096);
+            this.floodskip = TLObject.hasFlag(this.flags, 32768);
+            this.stargift_upgrade = TLObject.hasFlag(this.flags, 262144);
+            this.paid_message = TLObject.hasFlag(this.flags, 524288);
+            this.premium_gift = TLObject.hasFlag(this.flags, 1048576);
+            this.business_transfer = TLObject.hasFlag(this.flags, 2097152);
+            this.stargift_resale = TLObject.hasFlag(this.flags, 4194304);
+            this.posts_search = TLObject.hasFlag(this.flags, 16777216);
+            this.stargift_prepaid_upgrade = TLObject.hasFlag(this.flags, 33554432);
+            this.stargift_drop_original_details = TLObject.hasFlag(this.flags, 67108864);
+            this.phonegroup_message = TLObject.hasFlag(this.flags, 134217728);
+            this.stargift_auction_bid = TLObject.hasFlag(this.flags, 268435456);
+            this.offer = TLObject.hasFlag(this.flags, 536870912);
+            this.id = inputSerializedData.readString(z);
+            this.amount = StarsAmount.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.date = inputSerializedData.readInt32(z);
+            this.peer = ntc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            if (TLObject.hasFlag(this.flags, 1)) {
+                this.title = inputSerializedData.readString(z);
+            }
+            if (TLObject.hasFlag(this.flags, 2)) {
+                this.description = inputSerializedData.readString(z);
+            }
+            if (TLObject.hasFlag(this.flags, 4)) {
+                this.photo = z4d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+            }
+            if (TLObject.hasFlag(this.flags, 32)) {
+                this.transaction_date = inputSerializedData.readInt32(z);
+                this.transaction_url = inputSerializedData.readString(z);
+            }
+            if (TLObject.hasFlag(this.flags, 128)) {
+                this.bot_payload = inputSerializedData.readByteArray(z);
+            }
+            if (TLObject.hasFlag(this.flags, 256)) {
+                this.msg_id = inputSerializedData.readInt32(z);
+            }
+            if (TLObject.hasFlag(this.flags, 512)) {
+                this.extended_media = imd.b(Vector.deserialize(inputSerializedData, new rfe((byte) 14), z));
+            }
+            if (TLObject.hasFlag(this.flags, 4096)) {
+                this.subscription_period = inputSerializedData.readInt32(z);
+            }
+            if (TLObject.hasFlag(this.flags, 8192)) {
+                this.giveaway_post_id = inputSerializedData.readInt32(z);
+            }
+            if (TLObject.hasFlag(this.flags, 16384)) {
+                this.stargift = StarGift.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+            }
+            if (TLObject.hasFlag(this.flags, 32768)) {
+                this.floodskip_number = inputSerializedData.readInt32(z);
+            }
+            if (TLObject.hasFlag(this.flags, 65536)) {
+                this.starref_commission_permille = inputSerializedData.readInt32(z);
+            }
+            if (TLObject.hasFlag(this.flags, 131072)) {
+                this.starref_peer = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.starref_amount = StarsAmount.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+            }
+            if (TLObject.hasFlag(this.flags, 524288)) {
+                this.paid_messages = inputSerializedData.readInt32(z);
+            }
+            if (TLObject.hasFlag(this.flags, 1048576)) {
+                this.premium_gift_months = inputSerializedData.readInt32(z);
+            }
+            if (TLObject.hasFlag(this.flags, 8388608)) {
+                this.ads_proceeds_from_date = inputSerializedData.readInt32(z);
+                this.ads_proceeds_to_date = inputSerializedData.readInt32(z);
+            }
+        }
+
+        @Override
+        public void serializeToStream(OutputSerializedData outputSerializedData) {
+            outputSerializedData.writeInt32(325426864);
+            int flag = TLObject.setFlag(this.flags, 8, this.refund);
+            this.flags = flag;
+            int flag2 = TLObject.setFlag(flag, 16, this.pending);
+            this.flags = flag2;
+            int flag3 = TLObject.setFlag(flag2, 64, this.failed);
+            this.flags = flag3;
+            int flag4 = TLObject.setFlag(flag3, 1024, this.gift);
+            this.flags = flag4;
+            int flag5 = TLObject.setFlag(flag4, 2048, this.reaction);
+            this.flags = flag5;
+            int flag6 = TLObject.setFlag(flag5, 4096, this.subscription);
+            this.flags = flag6;
+            int flag7 = TLObject.setFlag(flag6, 32768, this.floodskip);
+            this.flags = flag7;
+            int flag8 = TLObject.setFlag(flag7, 262144, this.stargift_upgrade);
+            this.flags = flag8;
+            int flag9 = TLObject.setFlag(flag8, 524288, this.paid_message);
+            this.flags = flag9;
+            int flag10 = TLObject.setFlag(flag9, 1048576, this.premium_gift);
+            this.flags = flag10;
+            int flag11 = TLObject.setFlag(flag10, 2097152, this.business_transfer);
+            this.flags = flag11;
+            int flag12 = TLObject.setFlag(flag11, 4194304, this.stargift_resale);
+            this.flags = flag12;
+            int flag13 = TLObject.setFlag(flag12, 16777216, this.posts_search);
+            this.flags = flag13;
+            int flag14 = TLObject.setFlag(flag13, 33554432, this.stargift_prepaid_upgrade);
+            this.flags = flag14;
+            int flag15 = TLObject.setFlag(flag14, 67108864, this.stargift_drop_original_details);
+            this.flags = flag15;
+            int flag16 = TLObject.setFlag(flag15, 134217728, this.phonegroup_message);
+            this.flags = flag16;
+            int flag17 = TLObject.setFlag(flag16, 268435456, this.stargift_auction_bid);
+            this.flags = flag17;
+            int flag18 = TLObject.setFlag(flag17, 536870912, this.offer);
+            this.flags = flag18;
+            outputSerializedData.writeInt32(flag18);
+            outputSerializedData.writeString(this.id);
+            this.amount.serializeToStream(outputSerializedData);
+            outputSerializedData.writeInt32(this.date);
+            this.peer.serializeToStream(outputSerializedData);
+            if (TLObject.hasFlag(this.flags, 1)) {
+                outputSerializedData.writeString(this.title);
+            }
+            if (TLObject.hasFlag(this.flags, 2)) {
+                outputSerializedData.writeString(this.description);
+            }
+            if (TLObject.hasFlag(this.flags, 4)) {
+                this.photo.serializeToStream(outputSerializedData);
+            }
+            if (TLObject.hasFlag(this.flags, 32)) {
+                outputSerializedData.writeInt32(this.transaction_date);
+                outputSerializedData.writeString(this.transaction_url);
+            }
+            if (TLObject.hasFlag(this.flags, 128)) {
+                outputSerializedData.writeByteArray(this.bot_payload);
+            }
+            if (TLObject.hasFlag(this.flags, 256)) {
+                outputSerializedData.writeInt32(this.msg_id);
+            }
+            if (TLObject.hasFlag(this.flags, 512)) {
+                Vector.serialize(outputSerializedData, imd.a(this.extended_media));
+            }
+            if (TLObject.hasFlag(this.flags, 4096)) {
+                outputSerializedData.writeInt32(this.subscription_period);
+            }
+            if (TLObject.hasFlag(this.flags, 8192)) {
+                outputSerializedData.writeInt32(this.giveaway_post_id);
+            }
+            if (TLObject.hasFlag(this.flags, 16384)) {
+                this.stargift.serializeToStream(outputSerializedData);
+            }
+            if (TLObject.hasFlag(this.flags, 32768)) {
+                outputSerializedData.writeInt32(this.floodskip_number);
+            }
+            if (TLObject.hasFlag(this.flags, 65536)) {
+                outputSerializedData.writeInt32(this.starref_commission_permille);
+            }
+            if (TLObject.hasFlag(this.flags, 131072)) {
+                this.starref_peer.serializeToStream(outputSerializedData);
+                this.starref_amount.serializeToStream(outputSerializedData);
+            }
+            if (TLObject.hasFlag(this.flags, 524288)) {
+                outputSerializedData.writeInt32(this.paid_messages);
+            }
+            if (TLObject.hasFlag(this.flags, 1048576)) {
+                outputSerializedData.writeInt32(this.premium_gift_months);
+            }
+            if (TLObject.hasFlag(this.flags, 8388608)) {
+                outputSerializedData.writeInt32(this.ads_proceeds_from_date);
+                outputSerializedData.writeInt32(this.ads_proceeds_to_date);
+            }
+        }
+    }
+
     public static class paidReactionPrivacyAnonymous extends PaidReactionPrivacy {
         public static final int constructor = 520887001;
 
@@ -4114,7 +4303,7 @@ public class TL_stars {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.peer = p5c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.peer = g8c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
 
         @Override
@@ -4133,10 +4322,10 @@ public class TL_stars {
         public String next_offset;
         public int unlisted_count;
         public ArrayList<StarGift> gifts = new ArrayList<>();
-        public ArrayList<fpc> attributes = new ArrayList<>();
-        public ArrayList<tub> chats = new ArrayList<>();
-        public ArrayList<gpc> counters = new ArrayList<>();
-        public ArrayList<qzc> users = new ArrayList<>();
+        public ArrayList<xrc> attributes = new ArrayList<>();
+        public ArrayList<bxb> chats = new ArrayList<>();
+        public ArrayList<yrc> counters = new ArrayList<>();
+        public ArrayList<k2d> users = new ArrayList<>();
 
         public static resaleStarGifts TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
             resaleStarGifts resalestargifts;
@@ -4152,22 +4341,22 @@ public class TL_stars {
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.flags = inputSerializedData.readInt32(z);
             this.count = inputSerializedData.readInt32(z);
-            this.gifts = Vector.deserialize(inputSerializedData, new vce((byte) 16), z);
+            this.gifts = Vector.deserialize(inputSerializedData, new rfe((byte) 15), z);
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.next_offset = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 2)) {
-                this.attributes = Vector.deserialize(inputSerializedData, new vce((byte) 13), z);
+                this.attributes = Vector.deserialize(inputSerializedData, new rfe((byte) 12), z);
                 this.attributes_hash = inputSerializedData.readInt64(z);
             }
-            this.chats = Vector.deserialize(inputSerializedData, new wbe((byte) 13), z);
+            this.chats = Vector.deserialize(inputSerializedData, new nfe((byte) 12), z);
             if (TLObject.hasFlag(this.flags, 4)) {
-                this.counters = Vector.deserialize(inputSerializedData, new vce((byte) 17), z);
+                this.counters = Vector.deserialize(inputSerializedData, new rfe((byte) 16), z);
             }
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.unlisted_count = inputSerializedData.readInt32(z);
             }
-            this.users = Vector.deserialize(inputSerializedData, new wbe((byte) 6), z);
+            this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
         }
 
         @Override
@@ -4194,7 +4383,7 @@ public class TL_stars {
         }
     }
 
-    public static class starGiftAttributeBackdrop_layer202 extends rpc {
+    public static class starGiftAttributeBackdrop_layer202 extends jsc {
         public static final int constructor = -1809377438;
 
         @Override
@@ -4218,13 +4407,13 @@ public class TL_stars {
             outputSerializedData.writeInt32(this.edge_color);
             outputSerializedData.writeInt32(this.pattern_color);
             outputSerializedData.writeInt32(this.text_color);
-            outputSerializedData.writeInt32(pzh.a(this));
+            outputSerializedData.writeInt32(h3i.a(this));
         }
     }
 
     public static class starGiftUpgradeAttributes extends TLObject {
         public static final int constructor = 1187439471;
-        public ArrayList<fpc> attributes = new ArrayList<>();
+        public ArrayList<xrc> attributes = new ArrayList<>();
 
         public static starGiftUpgradeAttributes TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
             starGiftUpgradeAttributes stargiftupgradeattributes;
@@ -4238,7 +4427,7 @@ public class TL_stars {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.attributes = Vector.deserialize(inputSerializedData, (Vector.TLDeserializer) new vce((byte) 13), false);
+            this.attributes = Vector.deserialize(inputSerializedData, (Vector.TLDeserializer) new rfe((byte) 12), false);
         }
 
         @Override

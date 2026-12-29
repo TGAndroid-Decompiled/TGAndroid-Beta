@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.ui.ActionBar.e;
-public final class yh0 implements k31 {
+public final class yh0 implements l31 {
     public final byte a;
     public final e b;
 
@@ -22,7 +22,7 @@ public final class yh0 implements k31 {
     }
 
     @Override
-    public final void c(n41 n41Var) {
+    public final void c(o41 o41Var) {
         byte b = this.a;
     }
 
@@ -54,7 +54,7 @@ public final class yh0 implements k31 {
     }
 
     @Override
-    public final void g(n41 n41Var) {
+    public final void g(o41 o41Var) {
         byte b = this.a;
     }
 
@@ -70,15 +70,15 @@ public final class yh0 implements k31 {
     private final void j(float f) {
     }
 
-    private final void k(n41 n41Var) {
+    private final void k(o41 o41Var) {
     }
 
-    private final void l(n41 n41Var) {
+    private final void l(o41 o41Var) {
     }
 
-    private final void m(n41 n41Var) {
+    private final void m(o41 o41Var) {
     }
 
-    private final void n(n41 n41Var) {
+    private final void n(o41 o41Var) {
     }
 }

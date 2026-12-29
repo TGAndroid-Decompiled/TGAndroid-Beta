@@ -1,96 +1,46 @@
 package defpackage;
 
 import android.view.View;
-import android.widget.Toast;
-import org.telegram.ui.PhotoViewer;
-public final class lla implements View.OnClickListener {
-    public final byte a;
-    public final rma b;
+import android.view.ViewGroup;
+import java.io.Serializable;
+import org.telegram.ui.ActionBar.a;
+public final class lla implements sbf, tbf, t18 {
+    public final ula a;
 
-    public lla(rma rmaVar, byte b) {
-        this.a = b;
-        this.b = rmaVar;
+    public lla(ula ulaVar) {
+        this.a = ulaVar;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        rma rmaVar = this.b;
-        switch (b) {
-            case 0:
-                rmaVar.L0(true);
-                return;
-            case 1:
-                ji2 ji2Var = rmaVar.Y1;
-                ji2Var.a(!ji2Var.a.q, true);
-                rmaVar.R0();
-                return;
-            case 2:
-                m8 m8Var = rmaVar.D2;
-                if (m8Var != null && m8Var.isShowing()) {
-                    rmaVar.D2.d(true);
-                }
-                rmaVar.L0(false);
-                return;
-            case 3:
-                m8 m8Var2 = rmaVar.D2;
-                if (m8Var2 != null && m8Var2.isShowing()) {
-                    rmaVar.D2.d(true);
-                }
-                rmaVar.L0(true);
-                return;
-            case 4:
-                String[] strArr = rmaVar.i2;
-                if (rmaVar.O1.m() == 0) {
-                    if (rmaVar.h2 || strArr[0] != null) {
-                        rmaVar.dismiss();
-                        PhotoViewer.s0().A(true, false);
-                        if (strArr[0] == null && rmaVar.f2) {
-                            rmaVar.g2 = true;
-                            Toast.makeText(rmaVar.getContext(), ki6.M0(2131748418, null), 0).show();
-                            return;
-                        }
-                        rmaVar.getContext();
-                        rmaVar.B0();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 5:
-                String[] strArr2 = rmaVar.i2;
-                if (rmaVar.O1.m() == 0) {
-                    if (rmaVar.h2 || strArr2[0] != null) {
-                        rmaVar.dismiss();
-                        if (strArr2[0] == null && rmaVar.f2) {
-                            rmaVar.g2 = true;
-                            Toast.makeText(rmaVar.getContext(), ki6.M0(2131748418, null), 0).show();
-                            return;
-                        }
-                        rmaVar.getContext();
-                        rmaVar.B0();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                String[] strArr3 = rmaVar.i2;
-                if (rmaVar.O1.m() == 0) {
-                    if (rmaVar.h2 || strArr3[0] != null) {
-                        rmaVar.dismiss();
-                        if (strArr3[0] == null && rmaVar.f2) {
-                            rmaVar.g2 = true;
-                            Toast.makeText(rmaVar.getContext(), ki6.M0(2131748418, null), 0).show();
-                            return;
-                        }
-                        rmaVar.getContext();
-                        rmaVar.B0();
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public final Boolean f(v6f v6fVar, View view, Integer num, Float f, Float f2) {
+        return Boolean.valueOf(this.a.r0(v6fVar, view));
+    }
+
+    @Override
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        View view = (View) obj2;
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        this.a.q0((v6f) obj);
+    }
+
+    @Override
+    public final b4g w1(View view, b4g b4gVar) {
+        ex5 J0 = nm.J0(b4gVar, false);
+        int i = J0.d;
+        ula ulaVar = this.a;
+        ulaVar.g0 = i;
+        int i2 = J0.b;
+        if (ulaVar.T != null) {
+            int currentActionBarHeight = a.getCurrentActionBarHeight() + i2;
+            ViewGroup.LayoutParams layoutParams = ulaVar.T.getLayoutParams();
+            if (layoutParams.height != currentActionBarHeight) {
+                layoutParams.height = currentActionBarHeight;
+                ulaVar.T.setLayoutParams(layoutParams);
+            }
         }
+        di0.i(ulaVar.c, i2, i, nm.M(12.0f), ulaVar.h0);
+        return b4g.b;
     }
 }

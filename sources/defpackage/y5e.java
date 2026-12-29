@@ -5,32 +5,38 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 public final class y5e extends TLMethod {
-    public long gift_id;
+    public boolean add_to_recent;
+    public boolean big;
+    public int flags;
+    public int msg_id;
+    public g8c peer;
+    public ArrayList<TLRPC.Reaction> reaction;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (2103169520 != i) {
-            tLObject = null;
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.gifts = new ArrayList<>();
-            tLObject2.users = new ArrayList<>();
-            tLObject2.chats = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (mfd) TLObject.TLdeserialize("payments.starGiftAuctionAcquiredGifts", tLObject, inputSerializedData, i, z);
+        return y1d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "payments.getStarGiftAuctionAcquiredGifts";
+        return "messages.sendReaction";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1805831148);
-        outputSerializedData.writeInt64(this.gift_id);
+        outputSerializedData.writeInt32(-754091820);
+        int flag = TLObject.setFlag(this.flags, 2, this.big);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 4, this.add_to_recent);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.msg_id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            Vector.serialize(outputSerializedData, this.reaction);
+        }
     }
 }

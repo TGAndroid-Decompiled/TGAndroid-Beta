@@ -1,46 +1,33 @@
 package defpackage;
 
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import org.telegram.ui.m;
-public final class jb8 implements TextWatcher {
-    public int a = -1;
-    public boolean b;
-    public int c;
-    public final m d;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+import java.util.HashSet;
+public final class jb8 extends View implements rle {
+    public Paint a;
+    public Paint b;
+    public float c;
 
-    public jb8(m mVar) {
-        this.d = mVar;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float measuredWidth = (int) (getMeasuredWidth() * this.c);
+        canvas.drawRect(0.0f, 0.0f, measuredWidth, getMeasuredHeight(), this.b);
+        canvas.drawRect(measuredWidth, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.a);
     }
 
     @Override
-    public final void afterTextChanged(android.text.Editable r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jb8.afterTextChanged(android.text.Editable):void");
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        boolean z = false;
-        if (i2 == 0 && i3 == 1) {
-            if (TextUtils.indexOf((CharSequence) this.d.f[1].getText(), '/') != -1) {
-                z = true;
-            }
-            this.b = z;
-            this.a = 1;
-        } else if (i2 == 1 && i3 == 0) {
-            if (charSequence.charAt(i) == '/' && i > 0) {
-                this.b = false;
-                this.a = 3;
-                this.c = i - 1;
-                return;
-            }
-            this.a = 2;
-        } else {
-            this.a = -1;
+    public final void updateColors() {
+        try {
+            this.a.setColor(yle.v0(null, yle.Pi, false));
+            this.b.setColor(yle.v0(null, yle.Qi, false));
+            invalidate();
+        } catch (Exception e) {
+            ug4.g(e, true);
         }
     }
 
     @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

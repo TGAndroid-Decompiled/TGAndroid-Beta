@@ -1,28 +1,45 @@
 package defpackage;
 
 import java.util.ArrayList;
-public final class qj7 implements Runnable {
-    public final byte a;
-    public final xl7 b;
-    public final ArrayList c;
-    public final boolean d;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
+public final class qj7 {
+    public final int a;
+    public final long b;
+    public boolean c;
+    public boolean d;
+    public final ArrayList e;
+    public int f;
+    public int g;
 
-    public qj7(xl7 xl7Var, boolean z, ArrayList arrayList) {
-        this.a = (byte) 2;
-        this.b = xl7Var;
-        this.d = z;
-        this.c = arrayList;
-    }
-
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qj7.run():void");
-    }
-
-    public qj7(xl7 xl7Var, ArrayList arrayList, boolean z, byte b) {
-        this.a = b;
-        this.b = xl7Var;
-        this.c = arrayList;
-        this.d = z;
+    public qj7(int i, long j) {
+        long j2;
+        int i2;
+        ArrayList arrayList = new ArrayList();
+        this.e = arrayList;
+        this.f = -1;
+        this.a = i;
+        this.b = j;
+        if (!this.c && !this.d) {
+            boolean isEmpty = arrayList.isEmpty();
+            this.c = true;
+            ?? tLMethod = new TLMethod();
+            tLMethod.user_id = mk7.w1(i).s1(j);
+            if (arrayList.isEmpty()) {
+                j2 = 0;
+            } else {
+                j2 = ((bxb) h50.g(1, arrayList)).id;
+            }
+            tLMethod.max_id = j2;
+            if (isEmpty) {
+                i2 = 15;
+            } else {
+                i2 = 30;
+            }
+            tLMethod.limit = i2;
+            int sendRequest = ConnectionsManager.getInstance(i).sendRequest(tLMethod, new mk1(this, r7, isEmpty, (byte) 10));
+            this.f = sendRequest;
+            int[] iArr = {sendRequest};
+        }
     }
 }

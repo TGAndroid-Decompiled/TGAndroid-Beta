@@ -1,5 +1,5 @@
 package defpackage;
-public final class pb implements d8f {
+public final class pb implements ubf {
     public final byte a;
     public final dc b;
 
@@ -14,7 +14,7 @@ public final class pb implements d8f {
         dc dcVar = this.b;
         switch (b) {
             case 0:
-                nm.h3(new og2(dcVar, (rzc) obj, (byte) 22));
+                nm.h3(new pg2(dcVar, (l2d) obj, (byte) 22));
                 return;
             case 1:
                 dcVar.e0.commission_permille = ((Integer) obj).intValue();

@@ -1,48 +1,29 @@
 package defpackage;
 
-import java.util.Arrays;
 import java.util.Collection;
-public abstract class wu5 extends xu5 {
-    public Object[] a;
-    public int b;
-    public boolean c;
-
-    public wu5(int i) {
-        ebh.b(i, "initialCapacity");
-        this.a = new Object[i];
-        this.b = 0;
+import java.util.HashMap;
+import java.util.Set;
+public abstract class wu5 extends jv5 {
+    public static wu5 j(HashMap hashMap) {
+        int i;
+        Set entrySet = hashMap.entrySet();
+        if (entrySet != null) {
+            i = entrySet.size();
+        } else {
+            i = 4;
+        }
+        ?? wqVar = new wq(i);
+        wqVar.F(entrySet);
+        return wqVar.D();
     }
 
-    public final void c(Object obj) {
-        obj.getClass();
-        e(1);
-        Object[] objArr = this.a;
-        int i = this.b;
-        this.b = i + 1;
-        objArr[i] = obj;
+    @Override
+    public final av5 i() {
+        return ((fj9) this).n.keySet();
     }
 
-    public final void d(Iterable iterable) {
-        if (iterable instanceof Collection) {
-            Collection collection = (Collection) iterable;
-            e(collection.size());
-            if (collection instanceof yu5) {
-                this.b = ((yu5) collection).g(this.b, this.a);
-                return;
-            }
-        }
-        for (Object obj : iterable) {
-            a(obj);
-        }
-    }
-
-    public final void e(int i) {
-        Object[] objArr = this.a;
-        int b = xu5.b(objArr.length, this.b + i);
-        if (b <= objArr.length && !this.c) {
-            return;
-        }
-        this.a = Arrays.copyOf(this.a, b);
-        this.c = false;
+    @Override
+    public final Collection values() {
+        return ((fj9) this).n.keySet();
     }
 }

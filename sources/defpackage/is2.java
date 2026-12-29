@@ -1,4 +1,9 @@
 package defpackage;
-public final class is2 {
-    public qef a;
+
+import android.app.Activity;
+import android.window.OnBackInvokedDispatcher;
+public abstract class is2 {
+    public static OnBackInvokedDispatcher a(Activity activity) {
+        return activity.getOnBackInvokedDispatcher();
+    }
 }

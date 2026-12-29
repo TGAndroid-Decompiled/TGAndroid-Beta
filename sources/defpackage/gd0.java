@@ -12,8 +12,8 @@ import android.view.ViewGroup;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
-public final class gd0 extends zua {
-    public final b99 a0;
+public final class gd0 extends uwa {
+    public final ua9 a0;
     public final qd0 b0;
     public boolean c0;
     public boolean d0;
@@ -25,16 +25,16 @@ public final class gd0 extends zua {
         super(context, null);
         this.g0 = qd0Var;
         this.b0 = qd0Var;
-        this.a0 = new b99((byte) 3);
+        this.a0 = new ua9((byte) 3);
     }
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
         float f;
-        mta mtaVar;
-        mta mtaVar2;
-        c65 c65Var;
-        mta mtaVar3;
+        gva gvaVar;
+        gva gvaVar2;
+        d65 d65Var;
+        gva gvaVar3;
         int save = canvas.save();
         super.dispatchDraw(canvas);
         qd0 qd0Var = this.g0;
@@ -42,11 +42,11 @@ public final class gd0 extends zua {
             float f2 = qd0Var.Q;
             Paint paint = qd0Var.R;
             if (f2 > 0.0f) {
-                paint.setColor(qd0Var.getThemedColor(aje.U6));
+                paint.setColor(qd0Var.getThemedColor(yle.U6));
                 paint.setAlpha((int) (qd0Var.Q * 255.0f));
                 float measuredWidth = getMeasuredWidth();
-                mtaVar3 = ((e) qd0Var).simpleActionBar;
-                canvas.drawRect(0.0f, 0.0f, measuredWidth, mtaVar3.getMeasuredHeight(), paint);
+                gvaVar3 = ((e) qd0Var).simpleActionBar;
+                canvas.drawRect(0.0f, 0.0f, measuredWidth, gvaVar3.getMeasuredHeight(), paint);
             }
             if (!qd0Var.h) {
                 canvas.save();
@@ -69,8 +69,8 @@ public final class gd0 extends zua {
                     hd0Var.P = f3;
                     hd0Var.Q = hd0Var.f;
                     hd0Var.R = hd0Var.h;
-                    c65Var = ((e) qd0Var2).glassEngine;
-                    c65Var.g();
+                    d65Var = ((e) qd0Var2).glassEngine;
+                    d65Var.g();
                 }
                 qd0Var2.C0();
                 RectF rectF = nm.P;
@@ -79,13 +79,13 @@ public final class gd0 extends zua {
                 hd0 hd0Var2 = qd0Var.a;
                 float f5 = x + hd0Var2.H;
                 float f6 = V1 + hd0Var2.I;
-                pc1 pc1Var = qd0Var.N;
+                qc1 qc1Var = qd0Var.N;
                 float f7 = hd0Var2.y;
-                pc1Var.getClass();
+                qc1Var.getClass();
                 rectF.set((int) (f5 - f7), (int) (f6 - f7), (int) (f5 + f7), (int) (f6 + f7));
-                pc1Var.i = false;
-                pc1Var.c = 0;
-                pc1Var.a(rectF);
+                qc1Var.i = false;
+                qc1Var.c = 0;
+                qc1Var.a(rectF);
                 canvas.restore();
             }
             canvas.restoreToCount(save);
@@ -99,11 +99,11 @@ public final class gd0 extends zua {
                 int i2 = (f8 > 1.0f ? 1 : (f8 == 1.0f ? 0 : -1));
                 if (i2 < 0) {
                     float measuredWidth2 = getMeasuredWidth();
-                    mtaVar2 = ((e) qd0Var).simpleActionBar;
-                    canvas.saveLayerAlpha(0.0f, 0.0f, measuredWidth2, mtaVar2.getBottom(), (int) (f8 * 255.0f));
+                    gvaVar2 = ((e) qd0Var).simpleActionBar;
+                    canvas.saveLayerAlpha(0.0f, 0.0f, measuredWidth2, gvaVar2.getBottom(), (int) (f8 * 255.0f));
                 }
-                mtaVar = ((e) qd0Var).simpleActionBar;
-                super.drawChild(canvas, mtaVar, getDrawingTime());
+                gvaVar = ((e) qd0Var).simpleActionBar;
+                super.drawChild(canvas, gvaVar, getDrawingTime());
                 if (i2 < 0) {
                     canvas.restore();
                 }
@@ -116,10 +116,10 @@ public final class gd0 extends zua {
 
     @Override
     public final boolean drawChild(Canvas canvas, View view, long j) {
-        mta mtaVar;
+        gva gvaVar;
         qd0 qd0Var = this.g0;
-        mtaVar = ((e) qd0Var).simpleActionBar;
-        if (view == mtaVar && !qd0Var.W) {
+        gvaVar = ((e) qd0Var).simpleActionBar;
+        if (view == gvaVar && !qd0Var.W) {
             return false;
         }
         return super.drawChild(canvas, view, j);
@@ -144,7 +144,7 @@ public final class gd0 extends zua {
         boolean z2;
         int i3;
         float f;
-        mta mtaVar;
+        gva gvaVar;
         J();
         if (View.MeasureSpec.getSize(i) > View.MeasureSpec.getSize(i2) + this.f) {
             z = true;
@@ -160,9 +160,9 @@ public final class gd0 extends zua {
             if (qd0Var.W) {
                 qd0Var.x0(false, 0.0f);
                 qd0Var.a.setExpanded(false);
-                addView(qd0Var.a, 0, nqh.c(-1.0f, -1));
+                addView(qd0Var.a, 0, euh.c(-1.0f, -1));
             } else {
-                qd0Var.r.addView(qd0Var.a, 0, nqh.c(-2.0f, -1));
+                qd0Var.r.addView(qd0Var.a, 0, euh.c(-2.0f, -1));
             }
             nm.a3(qd0Var.getParentActivity(), qd0Var.getClassGuid());
         }
@@ -192,13 +192,13 @@ public final class gd0 extends zua {
         if (z3 != z2) {
             super.onMeasure(i, i2);
             if (qd0Var.O) {
-                mtaVar = ((e) qd0Var).simpleActionBar;
-                i3 = nm.M(8.0f) + mtaVar.getMeasuredHeight() + (-qd0Var.b.getTop());
+                gvaVar = ((e) qd0Var).simpleActionBar;
+                i3 = nm.M(8.0f) + gvaVar.getMeasuredHeight() + (-qd0Var.b.getTop());
             } else {
                 i3 = 0;
             }
-            oje ojeVar = qd0Var.r;
-            ojeVar.setTranslationY((ojeVar.getTranslationY() + ((ViewGroup.MarginLayoutParams) qd0Var.r.getLayoutParams()).topMargin) - i3);
+            mme mmeVar = qd0Var.r;
+            mmeVar.setTranslationY((mmeVar.getTranslationY() + ((ViewGroup.MarginLayoutParams) qd0Var.r.getLayoutParams()).topMargin) - i3);
             ((ViewGroup.MarginLayoutParams) qd0Var.r.getLayoutParams()).topMargin = i3;
             boolean z4 = qd0Var.O;
             if (!qd0Var.W) {

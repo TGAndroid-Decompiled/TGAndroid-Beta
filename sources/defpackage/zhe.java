@@ -1,86 +1,155 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.opengl.GLES20;
-import android.opengl.GLUtils;
-import android.os.Build;
-import java.nio.ByteBuffer;
-import java.nio.IntBuffer;
+import android.app.PendingIntent;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.os.Bundle;
+import android.os.SystemClock;
+import android.service.media.MediaBrowserService;
+import android.support.v4.media.session.PlaybackStateCompat;
+import java.util.ArrayList;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.MusicBrowserService;
+import org.telegram.ui.LaunchActivity;
 public final class zhe {
-    public final Bitmap a;
-    public int b;
+    public static volatile zhe p;
+    public final Context a;
+    public final d57 b;
+    public int c;
+    public long d;
+    public boolean e;
+    public boolean f;
+    public Paint m;
+    public RectF n;
+    public final ArrayList g = new ArrayList();
+    public final sp6 h = new sp6();
+    public final sp6 i = new sp6();
+    public final sp6 j = new sp6();
+    public final sp6 k = new sp6();
+    public final sp6 l = new sp6();
+    public final ArrayList o = new ArrayList();
 
-    public zhe(Bitmap bitmap) {
-        this.a = bitmap;
-    }
-
-    public static int b(uua uuaVar) {
-        int i = (int) uuaVar.a;
-        int i2 = (int) uuaVar.b;
-        int[] iArr = new int[1];
-        GLES20.glGenTextures(1, iArr, 0);
-        int i3 = iArr[0];
-        GLES20.glBindTexture(3553, i3);
-        GLES20.glTexParameteri(3553, 10242, 33071);
-        GLES20.glTexParameteri(3553, 10243, 33071);
-        GLES20.glTexParameteri(3553, 10240, 9729);
-        GLES20.glTexParameteri(3553, 10241, 9729);
-        GLES20.glTexImage2D(3553, 0, 6408, i, i2, 0, 6408, 5121, null);
-        return i3;
-    }
-
-    public final void a(boolean z) {
-        Bitmap bitmap;
-        int i = this.b;
-        if (i != 0) {
-            GLES20.glDeleteTextures(1, new int[]{i}, 0);
-            this.b = 0;
-            if (z && (bitmap = this.a) != null && !bitmap.isRecycled()) {
-                bitmap.recycle();
+    public zhe(Context context) {
+        this.a = context;
+        int i = t9f.w0;
+        this.c = i;
+        this.d = nm.e1(mk7.w1(i).c4, "auto_lastSelectedDialog", 0L);
+        d57 d57Var = new d57(context, "TelegramMediaSession", (ComponentName) null, (PendingIntent) null);
+        this.b = d57Var;
+        q47 q47Var = (q47) d57Var.b;
+        q47Var.a.setFlags(3);
+        d57Var.h0(new jr7(this, (byte) 1), null);
+        q47Var.a.setSessionActivity(PendingIntent.getActivity(context, 99, new Intent(context, LaunchActivity.class), 167772160));
+        Bundle bundle = new Bundle();
+        bundle.putBoolean("com.google.android.gms.car.media.ALWAYS_RESERVE_SPACE_FOR.ACTION_QUEUE", true);
+        bundle.putBoolean("com.google.android.gms.car.media.ALWAYS_RESERVE_SPACE_FOR.ACTION_SKIP_TO_PREVIOUS", true);
+        bundle.putBoolean("com.google.android.gms.car.media.ALWAYS_RESERVE_SPACE_FOR.ACTION_SKIP_TO_NEXT", true);
+        q47Var.a.setExtras(bundle);
+        d57Var.f0(true);
+        ArrayList arrayList = new ArrayList();
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        dc7 dc7Var = MediaController.x().y0;
+        if (dc7Var != null) {
+            r3 = MediaController.x().G() ? 2477828L : 2477830L;
+            if (dc7Var.W3()) {
+                r3 |= 48;
             }
         }
+        d57Var.k0(new PlaybackStateCompat(0, 0L, 0L, 1.0f, r3, 0, null, elapsedRealtime, arrayList, -1L, null));
+        f();
+        d57Var.p0(apa.J0 ? 1 : 0);
+        ex7.e().a(new lx2(this, (byte) 5), ex7.l4);
     }
 
-    public final int c() {
-        int i = this.b;
-        if (i != 0) {
-            return i;
-        }
-        Bitmap bitmap = this.a;
-        if (bitmap == null || bitmap.isRecycled()) {
-            return 0;
-        }
-        int[] iArr = new int[1];
-        GLES20.glGenTextures(1, iArr, 0);
-        int i2 = iArr[0];
-        this.b = i2;
-        GLES20.glBindTexture(3553, i2);
-        GLES20.glTexParameteri(3553, 10242, 33071);
-        GLES20.glTexParameteri(3553, 10243, 33071);
-        GLES20.glTexParameteri(3553, 10240, 9729);
-        GLES20.glTexParameteri(3553, 10241, 9729);
-        try {
-            GLUtils.texImage2D(3553, 0, 6408, this.a, 5121, 0);
-        } catch (Exception e) {
-            tg4.g(e, true);
-            int width = bitmap.getWidth();
-            int height = bitmap.getHeight();
-            int i3 = width * height;
-            int[] iArr2 = new int[i3];
-            this.a.getPixels(iArr2, 0, width, 0, 0, width, height);
-            for (int i4 = 0; i4 < i3; i4++) {
-                int i5 = iArr2[i4];
-                iArr2[i4] = (i5 & (-16711936)) | ((i5 & 255) << 16) | ((i5 >> 16) & 255);
+    public static zhe a(MusicBrowserService musicBrowserService) {
+        if (p == null) {
+            synchronized (zhe.class) {
+                if (p == null) {
+                    p = new zhe(musicBrowserService.getApplicationContext());
+                }
             }
-            GLES20.glTexImage2D(3553, 0, 6408, width, height, 0, 6408, 5121, IntBuffer.wrap(iArr2));
         }
-        if (!bitmap.isRecycled() && Build.VERSION.SDK_INT <= 28) {
-            int pixel = bitmap.getPixel(0, 0);
-            ByteBuffer allocateDirect = ByteBuffer.allocateDirect(4);
-            allocateDirect.putInt(((-16711936) & pixel) | ((pixel & 255) << 16) | ((pixel >> 16) & 255)).position(0);
-            GLES20.glTexSubImage2D(3553, 0, 0, 0, 1, 1, 6408, 5121, allocateDirect);
+        return p;
+    }
+
+    public static boolean b() {
+        int i;
+        int elapsedRealtime = (int) (SystemClock.elapsedRealtime() / 1000);
+        if (apa.q.length() > 0) {
+            if (!apa.v) {
+                if ((apa.w != 0 && (i = apa.z) != 0 && i + apa.w <= elapsedRealtime) || elapsedRealtime + 5 < apa.z) {
+                    return true;
+                }
+                return false;
+            }
+            return true;
         }
-        s1i.a();
-        return this.b;
+        return false;
+    }
+
+    public final void c(String str, b96 b96Var) {
+        long j;
+        if (!this.e) {
+            this.o.add(new yhe(str, b96Var));
+            if (this.f) {
+                return;
+            }
+            this.f = true;
+            int i = this.c;
+            cn7 c0 = cn7.c0(i);
+            c0.a.b(new n19(this, c0, i, (byte) 26));
+            return;
+        }
+        if (str != null && str.startsWith("__CHAT_")) {
+            try {
+                j = Long.parseLong(str.substring(7));
+            } catch (Exception e) {
+                ug4.g(e, true);
+            }
+            if (j == 0 && this.j.f(j) == null) {
+                e(new bfb(this, b96Var, str, (byte) 10), j);
+                return;
+            }
+            ((MediaBrowserService.Result) b96Var.b).sendResult(d(str));
+        }
+        j = 0;
+        if (j == 0) {
+        }
+        ((MediaBrowserService.Result) b96Var.b).sendResult(d(str));
+    }
+
+    public final java.util.ArrayList d(java.lang.String r17) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zhe.d(java.lang.String):java.util.ArrayList");
+    }
+
+    public final void e(Runnable runnable, long j) {
+        sp6 sp6Var = this.l;
+        ArrayList arrayList = (ArrayList) sp6Var.f(j);
+        if (arrayList != null) {
+            arrayList.add(runnable);
+            return;
+        }
+        ArrayList arrayList2 = new ArrayList();
+        arrayList2.add(runnable);
+        sp6Var.k(j, arrayList2);
+        int i = this.c;
+        cn7 c0 = cn7.c0(i);
+        c0.a.b(new ef7(this, c0, j, i, (byte) 19));
+    }
+
+    public final void f() {
+        int i = apa.O0;
+        int i2 = 2;
+        if (i != 1) {
+            if (i != 2) {
+                i2 = 0;
+            } else {
+                i2 = 1;
+            }
+        }
+        this.b.m0(i2);
     }
 }

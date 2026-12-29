@@ -1,30 +1,57 @@
 package defpackage;
+public final class em7 implements Runnable {
+    public final int H;
+    public final boolean I;
+    public final int J;
+    public final long K;
+    public final int L;
+    public final boolean M;
+    public final int N;
+    public final boolean O;
+    public final boolean P;
+    public final xqe Q;
+    public final cn7 a;
+    public final kfd b;
+    public final int c;
+    public final long d;
+    public final long e;
+    public final int f;
+    public final int h;
+    public final int n;
+    public final int r;
+    public final int s;
+    public final int w;
+    public final int x;
+    public final int y;
 
-import org.json.JSONObject;
-import org.telegram.ui.m;
-public final class em7 extends JSONObject {
-    public em7(m mVar, byte b) {
-        switch (b) {
-            case 4:
-                put("type", "PAYMENT_GATEWAY");
-                Object obj = mVar.Q0;
-                if (obj != null) {
-                    put("parameters", obj);
-                    return;
-                }
-                JSONObject jSONObject = new JSONObject();
-                jSONObject.put("gateway", "stripe");
-                jSONObject.put("stripe:publishableKey", mVar.n0);
-                jSONObject.put("stripe:version", "3.5.0");
-                put("parameters", jSONObject);
-                return;
-            default:
-                put("type", "DIRECT");
-                JSONObject jSONObject2 = new JSONObject();
-                jSONObject2.put("protocolVersion", "ECv2");
-                jSONObject2.put("publicKey", mVar.O0);
-                put("parameters", jSONObject2);
-                return;
-        }
+    public em7(cn7 cn7Var, kfd kfdVar, int i, long j, long j2, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, boolean z, int i11, long j3, int i12, boolean z2, int i13, boolean z3, boolean z4, xqe xqeVar) {
+        this.a = cn7Var;
+        this.b = kfdVar;
+        this.c = i;
+        this.d = j;
+        this.e = j2;
+        this.f = i2;
+        this.h = i3;
+        this.n = i4;
+        this.r = i5;
+        this.s = i6;
+        this.w = i7;
+        this.x = i8;
+        this.y = i9;
+        this.H = i10;
+        this.I = z;
+        this.J = i11;
+        this.K = j3;
+        this.L = i12;
+        this.M = z2;
+        this.N = i13;
+        this.O = z3;
+        this.P = z4;
+        this.Q = xqeVar;
+    }
+
+    @Override
+    public final void run() {
+        this.a.getMessagesController().Z3(this.b, this.c, this.d, this.e, this.f, this.h, this.n, true, this.r, this.s, this.w, this.x, this.y, this.H, this.I, this.J, this.K, this.L, this.M, this.N, this.O, this.P, this.Q);
     }
 }

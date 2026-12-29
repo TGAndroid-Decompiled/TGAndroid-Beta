@@ -1,39 +1,26 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.tl.TL_stories;
-public final class vkb extends cu5 {
-    public final ArrayList a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
+import android.animation.ValueAnimator;
+public final class vkb implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final rlb b;
 
-    public vkb(TL_stories.StoryItem storyItem) {
-        for (int i = 0; i < storyItem.media_areas.size(); i++) {
-            if (storyItem.media_areas.get(i) instanceof ebc) {
-                if (this.a == null) {
-                    this.a = new ArrayList();
-                }
-                this.a.add(new skb(this, (ebc) storyItem.media_areas.get(i)));
-            } else if (storyItem.media_areas.get(i) instanceof hbc) {
-                if (this.a == null) {
-                    this.a = new ArrayList();
-                }
-                this.a.add(new ukb(this, (hbc) storyItem.media_areas.get(i)));
-            }
-        }
+    public vkb(rlb rlbVar, byte b) {
+        this.a = b;
+        this.b = rlbVar;
     }
 
     @Override
-    public final void a(ImageReceiver imageReceiver) {
-        ArrayList arrayList = this.a;
-        if (arrayList != null) {
-            for (int i = 0; i < arrayList.size(); i++) {
-                ((rkb) arrayList.get(i)).c(imageReceiver.e);
-                ((rkb) arrayList.get(i)).b(true);
-            }
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        rlb rlbVar = this.b;
+        switch (b) {
+            case 0:
+                rlbVar.g1.m();
+                return;
+            default:
+                rlbVar.n0();
+                return;
         }
     }
 }

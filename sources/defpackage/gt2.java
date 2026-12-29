@@ -1,64 +1,141 @@
 package defpackage;
 
-import java.util.Iterator;
 import java.util.List;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class gt2 {
-    public final byte a = 0;
-    public dv5 b;
-    public k4i c;
-    public qy3 d;
-    public boolean e;
-    public boolean f;
+public final class gt2 implements iia {
+    public final gj9 a;
+    public long b;
 
-    public gt2(List list, k4i k4iVar, qy3 qy3Var, boolean z, boolean z2) {
-        boolean z3 = true;
-        Iterator it = list.iterator();
-        if (it.hasNext()) {
-            ((ky3) it.next()).getClass();
+    public gt2(List list, List list2) {
+        boolean z;
+        dv5 p = fv5.p();
+        if (list.size() == list2.size()) {
+            z = true;
         } else {
-            z3 = false;
+            z = false;
         }
-        evh.e("Composition must have at least one non-looping sequence.", z3);
-        this.b = dv5.q(list);
-        this.c = k4iVar;
-        this.d = qy3Var;
-        this.e = z;
-        this.f = z2;
+        wyh.f(z);
+        for (int i = 0; i < list.size(); i++) {
+            p.c(new ft2((iia) list.get(i), (List) list2.get(i)));
+        }
+        this.a = p.g();
+        this.b = -9223372036854775807L;
     }
 
-    public final gt2 a() {
-        return new gt2(this.b, this.c, this.d, this.e, this.f);
+    @Override
+    public final boolean f() {
+        int i = 0;
+        while (true) {
+            gj9 gj9Var = this.a;
+            if (i >= gj9Var.d) {
+                return false;
+            }
+            if (((ft2) gj9Var.get(i)).a.f()) {
+                return true;
+            }
+            i++;
+        }
     }
 
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                dv5 dv5Var = this.b;
-                JSONObject jSONObject = new JSONObject();
-                try {
-                    JSONArray jSONArray = new JSONArray();
-                    for (int i = 0; i < dv5Var.size(); i++) {
-                        jSONArray.put(((ky3) dv5Var.get(i)).b());
+    @Override
+    public final long j() {
+        int i = 0;
+        long j = Long.MAX_VALUE;
+        while (true) {
+            gj9 gj9Var = this.a;
+            if (i >= gj9Var.d) {
+                break;
+            }
+            long j2 = ((ft2) gj9Var.get(i)).a.j();
+            if (j2 != Long.MIN_VALUE) {
+                j = Math.min(j, j2);
+            }
+            i++;
+        }
+        if (j == Long.MAX_VALUE) {
+            return Long.MIN_VALUE;
+        }
+        return j;
+    }
+
+    @Override
+    public final boolean t(wh6 wh6Var) {
+        boolean z;
+        boolean z2;
+        boolean z3 = false;
+        do {
+            long j = j();
+            if (j == Long.MIN_VALUE) {
+                return z3;
+            }
+            int i = 0;
+            z = false;
+            while (true) {
+                gj9 gj9Var = this.a;
+                if (i < gj9Var.d) {
+                    long j2 = ((ft2) gj9Var.get(i)).a.j();
+                    if (j2 != Long.MIN_VALUE && j2 <= wh6Var.a) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
                     }
-                    jSONObject.put("sequences", jSONArray);
-                    jSONObject.put("effects", this.d.a());
-                    jSONObject.put("transmuxAudio", false);
-                    jSONObject.put("transmuxVideo", this.e);
-                    jSONObject.put("hdrMode", 0);
-                    jSONObject.put("retainHdrFromUltraHdrImage", this.f);
-                } catch (JSONException e) {
-                    cdg.h("Composition", "JSON conversion failed.", e);
-                    jSONObject = new JSONObject();
+                    if (j2 == j || z2) {
+                        z |= ((ft2) gj9Var.get(i)).a.t(wh6Var);
+                    }
+                    i++;
+                } else {
+                    z3 |= z;
                 }
-                return jSONObject.toString();
-            default:
-                return super.toString();
+            }
+        } while (z);
+        return z3;
+    }
+
+    @Override
+    public final long u() {
+        int i = 0;
+        long j = Long.MAX_VALUE;
+        long j2 = Long.MAX_VALUE;
+        while (true) {
+            gj9 gj9Var = this.a;
+            if (i >= gj9Var.d) {
+                break;
+            }
+            ft2 ft2Var = (ft2) gj9Var.get(i);
+            long u = ft2Var.a.u();
+            fv5 fv5Var = ft2Var.b;
+            if ((fv5Var.contains(1) || fv5Var.contains(2) || fv5Var.contains(4)) && u != Long.MIN_VALUE) {
+                j = Math.min(j, u);
+            }
+            if (u != Long.MIN_VALUE) {
+                j2 = Math.min(j2, u);
+            }
+            i++;
+        }
+        if (j != Long.MAX_VALUE) {
+            this.b = j;
+            return j;
+        } else if (j2 == Long.MAX_VALUE) {
+            return Long.MIN_VALUE;
+        } else {
+            long j3 = this.b;
+            if (j3 != -9223372036854775807L) {
+                return j3;
+            }
+            return j2;
         }
     }
 
-    public gt2() {
+    @Override
+    public final void v(long j) {
+        int i = 0;
+        while (true) {
+            gj9 gj9Var = this.a;
+            if (i < gj9Var.d) {
+                ((ft2) gj9Var.get(i)).v(j);
+                i++;
+            } else {
+                return;
+            }
+        }
     }
 }

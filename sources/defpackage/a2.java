@@ -42,7 +42,7 @@ public abstract class a2 extends yi0 implements g01 {
     }
 
     @Override
-    public final mx2 getParent() {
+    public final ox2 getParent() {
         return this.d;
     }
 
@@ -64,7 +64,7 @@ public abstract class a2 extends yi0 implements g01 {
     }
 
     @Override
-    public final void setParent(mx2 mx2Var) {
-        this.d = (yi0) mx2Var;
+    public final void setParent(ox2 ox2Var) {
+        this.d = (yi0) ox2Var;
     }
 }

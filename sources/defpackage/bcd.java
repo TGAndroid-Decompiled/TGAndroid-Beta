@@ -2,21 +2,27 @@ package defpackage;
 
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-public abstract class bcd extends TLObject {
-    public static bcd a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -1963942446) {
-            if (i != 223655517) {
-                tLObject = null;
-            } else {
-                tLObject = new TLObject();
-            }
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.sets = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (bcd) TLObject.TLdeserialize("messages.FoundStickerSets", tLObject, inputSerializedData, i, z);
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.Vector;
+public final class bcd extends acd {
+    public ArrayList<wbd> colors;
+    public int hash;
+
+    @Override
+    public final String getName() {
+        return "help.peerColors";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.hash = inputSerializedData.readInt32(z);
+        this.colors = Vector.deserialize(inputSerializedData, new u9d((byte) 13), z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(16313608);
+        outputSerializedData.writeInt32(this.hash);
+        Vector.serialize(outputSerializedData, this.colors);
     }
 }

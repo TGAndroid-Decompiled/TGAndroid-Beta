@@ -1,58 +1,67 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class cvf extends FrameLayout {
-    public final byte a;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
+public final class cvf extends ReplacementSpan {
+    public final String a;
+    public final String b;
+    public final boolean c;
+    public float d;
+    public int e;
+    public int f;
+    public evf h;
+    public evf n;
+    public final fvf r;
 
-    public cvf(Context context, byte b) {
-        super(context);
-        this.a = b;
+    public cvf(fvf fvfVar, String str, boolean z, boolean z2) {
+        String str2;
+        this.r = fvfVar;
+        this.a = str;
+        if (z) {
+            str2 = fvfVar.T;
+        } else {
+            str2 = "";
+        }
+        this.b = str2;
+        this.c = z2;
+    }
+
+    public final int a() {
+        int i = this.e;
+        return Math.round((fvf.W.getInterpolation(this.r.M) * (this.f - i)) + i);
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                return false;
-            default:
-                return super.dispatchTouchEvent(motionEvent);
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        Canvas canvas2;
+        Paint paint2;
+        int i6;
+        float textSize = paint.getTextSize();
+        if (this.c) {
+            paint.setTextSize((28.0f * textSize) / 44.0f);
         }
+        float f2 = f - this.d;
+        evf evfVar = this.n;
+        if (evfVar != null) {
+            paint2 = paint;
+            i6 = i4;
+            canvas2 = canvas;
+            evfVar.b(canvas2, paint2, this.b, f2, i6);
+        } else {
+            canvas2 = canvas;
+            paint2 = paint;
+            i6 = i4;
+        }
+        this.h.b(canvas2, paint2, this.a, f2, i6);
+        paint2.setTextSize(textSize);
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        switch (this.a) {
-            case 0:
-                return false;
-            default:
-                return super.drawChild(canvas, view, j);
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        if (fontMetricsInt != null) {
+            paint.getFontMetricsInt(fontMetricsInt);
         }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(nm.M(500.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(500.0f), 1073741824));
-                return;
-            default:
-                super.onMeasure(i, i2);
-                setPivotY(getMeasuredHeight());
-                return;
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                return false;
-            default:
-                return super.onTouchEvent(motionEvent);
-        }
+        return a();
     }
 }

@@ -1,189 +1,353 @@
 package defpackage;
 
 import android.content.Context;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class tta extends r7 {
-    public final sta F0;
-    public boolean G0;
-    public n7 H0;
-    public boolean I0;
-    public boolean J0;
+import android.content.Intent;
+import android.content.pm.ActivityInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
+import android.content.pm.ShortcutInfo;
+import android.content.pm.ShortcutManager;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.drawable.Icon;
+import android.media.MediaRoute2Info;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.ext.SdkExtensions;
+import android.view.Surface;
+import android.view.View;
+import android.view.Window;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
+import android.view.WindowManager;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.view.inputmethod.EditorInfo;
+import androidx.core.graphics.drawable.IconCompat;
+import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.List;
+public abstract class tta {
+    public static volatile qta a;
+    public static volatile ArrayList b;
 
-    public tta(Context context, sta staVar, int i, int i2, boolean z, wie wieVar) {
-        super(context, null, i, i2, z, wieVar);
-        this.I0 = true;
-        this.J0 = true;
-        this.F0 = staVar;
-        setDelegate(new qta(staVar));
-    }
-
-    @Override
-    public final void F() {
-        n7 n7Var = this.H0;
-        if (n7Var != null) {
-            n7Var.k(getSearchField());
+    public static void A(Context context, ArrayList arrayList) {
+        List q = q(arrayList);
+        int i = Build.VERSION.SDK_INT;
+        if (i <= 29) {
+            c(context, q);
         }
-    }
-
-    @Override
-    public final void G(boolean z) {
-        this.F0.a.V(z, true);
-    }
-
-    @Override
-    public final r7 K(n7 n7Var) {
-        this.H0 = n7Var;
-        return this;
-    }
-
-    @Override
-    public final r7 M() {
-        N();
-        return this;
-    }
-
-    @Override
-    public final r7 N() {
-        this.G0 = true;
-        this.F0.a.setSearchItem(this);
-        return this;
-    }
-
-    @Override
-    public final void P(CharSequence charSequence, boolean z) {
-        this.F0.a.setSearchFieldText(charSequence);
-    }
-
-    @Override
-    public final boolean T(boolean z) {
-        mta mtaVar = this.F0.a;
-        if (mtaVar.Q) {
-            mtaVar.y(z);
-            return false;
-        }
-        return mtaVar.V(z, true);
-    }
-
-    public final void X() {
-        if (!this.I0) {
-            super.setVisibility(8);
-        }
-    }
-
-    public final void Y(boolean z, boolean z2) {
-        boolean z3 = this.I0;
-        sta staVar = this.F0;
-        if (z3 == z) {
-            if (!z && !z2 && getVisibility() != 8) {
-                super.setVisibility(8);
-                staVar.f = true;
-                staVar.requestLayout();
-                return;
-            } else if (z && getVisibility() != 0) {
-                super.setVisibility(0);
-                return;
-            } else {
+        if (i >= 25) {
+            ArrayList arrayList2 = new ArrayList();
+            ArrayList arrayList3 = (ArrayList) q;
+            int size = arrayList3.size();
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList3.get(i2);
+                i2++;
+                arrayList2.add(((ota) obj).c());
+            }
+            if (!((ShortcutManager) context.getSystemService(ShortcutManager.class)).updateShortcuts(arrayList2)) {
                 return;
             }
         }
-        this.I0 = z;
-        if (z) {
-            setEnabled(this.J0);
-            super.setVisibility(0);
-        } else {
-            this.J0 = isEnabled();
-            setEnabled(false);
-            if (!z2 || !isLaidOut() || !staVar.isLaidOut()) {
-                super.setVisibility(8);
-            }
-        }
-        if (!z2 || !staVar.a.O()) {
-            staVar.f = true;
-        }
-        staVar.requestLayout();
-    }
-
-    public sta getParentMenu() {
-        return this.F0;
-    }
-
-    @Override
-    public EditTextBoldCursor getSearchField() {
-        return this.F0.a.getSearchField();
-    }
-
-    public n7 getSearchListener() {
-        return this.H0;
-    }
-
-    @Override
-    public vta getSubMenuOverlay() {
-        return this.F0.a.getMenuOverlay();
-    }
-
-    @Override
-    public s87 getSubMenuOverlayHost() {
-        return this.F0.a;
-    }
-
-    @Override
-    public final boolean j() {
-        sta staVar = this.F0;
-        if (staVar.b && !staVar.a.N()) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final void o() {
-        this.F0.a.setSearchFieldText("");
-    }
-
-    @Override
-    public void setSearchFieldCaption(CharSequence charSequence) {
-        this.F0.a.setSearchFieldCaption(charSequence);
-    }
-
-    @Override
-    public void setSearchFieldHint(CharSequence charSequence) {
-        this.F0.a.setSearchFieldHint(charSequence);
-        setContentDescription(charSequence);
-    }
-
-    @Override
-    public void setVisibility(int i) {
-        boolean z;
-        sta staVar = this.F0;
-        if (staVar != null && i != 4) {
-            boolean z2 = false;
-            if (i == 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            mta mtaVar = staVar.a;
-            if (staVar.isLaidOut() && mtaVar.O() && (!staVar.b || (mtaVar.N() && mtaVar.getActionModeFactor() > 0.0f))) {
-                z2 = true;
-            }
-            Y(z, z2);
+        k(context).a(q);
+        Iterator it = ((ArrayList) j(context)).iterator();
+        if (!it.hasNext()) {
             return;
         }
-        super.setVisibility(i);
+        throw zt6.l(it);
     }
 
-    @Override
-    public final boolean v() {
-        return this.G0;
+    public static void a(Context context, ArrayList arrayList) {
+        List q = q(arrayList);
+        int i = Build.VERSION.SDK_INT;
+        if (i <= 29) {
+            c(context, q);
+        }
+        if (i >= 25) {
+            ArrayList arrayList2 = new ArrayList();
+            ArrayList arrayList3 = (ArrayList) q;
+            int size = arrayList3.size();
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList3.get(i2);
+                i2++;
+                arrayList2.add(((ota) obj).c());
+            }
+            if (!((ShortcutManager) context.getSystemService(ShortcutManager.class)).addDynamicShortcuts(arrayList2)) {
+                return;
+            }
+        }
+        k(context).a(q);
+        Iterator it = ((ArrayList) j(context)).iterator();
+        if (!it.hasNext()) {
+            return;
+        }
+        throw zt6.l(it);
     }
 
-    @Override
-    public final boolean w() {
-        return this.F0.a.Q;
+    public static boolean b(Context context, ota otaVar) {
+        Bitmap decodeStream;
+        IconCompat c;
+        IconCompat iconCompat = otaVar.h;
+        if (iconCompat != null) {
+            int i = iconCompat.a;
+            if (i != 6 && i != 4) {
+                return true;
+            }
+            InputStream k = iconCompat.k(context);
+            if (k == null || (decodeStream = BitmapFactory.decodeStream(k)) == null) {
+                return false;
+            }
+            if (i == 6) {
+                c = new IconCompat(5);
+                c.b = decodeStream;
+            } else {
+                c = IconCompat.c(decodeStream);
+            }
+            otaVar.h = c;
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final boolean x() {
-        return this.F0.a.Q;
+    public static void c(Context context, List list) {
+        ArrayList arrayList = new ArrayList(list);
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ota otaVar = (ota) obj;
+            if (!b(context, otaVar)) {
+                list.remove(otaVar);
+            }
+        }
+    }
+
+    public static Icon d(Uri uri) {
+        return Icon.createWithAdaptiveBitmapContentUri(uri);
+    }
+
+    public static void e(WindowManager.LayoutParams layoutParams) {
+        layoutParams.setFitInsetsTypes(0);
+    }
+
+    public static List f(Context context) {
+        if (Build.VERSION.SDK_INT >= 25) {
+            List<ShortcutInfo> dynamicShortcuts = xha.e(context.getSystemService(xha.l())).getDynamicShortcuts();
+            ArrayList arrayList = new ArrayList(dynamicShortcuts.size());
+            for (ShortcutInfo shortcutInfo : dynamicShortcuts) {
+                arrayList.add(new nta(context, shortcutInfo).a());
+            }
+            return arrayList;
+        }
+        try {
+            return k(context).b();
+        } catch (Exception unused) {
+            return new ArrayList();
+        }
+    }
+
+    public static void g(int i) {
+        SdkExtensions.getExtensionVersion(i);
+    }
+
+    public static int h(Context context) {
+        context.getClass();
+        if (Build.VERSION.SDK_INT >= 25) {
+            return xha.e(context.getSystemService(xha.l())).getMaxShortcutCountPerActivity();
+        }
+        return 5;
+    }
+
+    public static ArrayList i(List list) {
+        if (list == null) {
+            return new ArrayList();
+        }
+        ArrayList arrayList = new ArrayList();
+        Iterator it = list.iterator();
+        while (it.hasNext()) {
+            MediaRoute2Info mediaRoute2Info = (MediaRoute2Info) it.next();
+            if (mediaRoute2Info != null) {
+                arrayList.add(mediaRoute2Info.getId());
+            }
+        }
+        return arrayList;
+    }
+
+    public static List j(Context context) {
+        Bundle bundle;
+        String string;
+        if (b == null) {
+            ArrayList arrayList = new ArrayList();
+            PackageManager packageManager = context.getPackageManager();
+            Intent intent = new Intent("androidx.core.content.pm.SHORTCUT_LISTENER");
+            intent.setPackage(context.getPackageName());
+            for (ResolveInfo resolveInfo : packageManager.queryIntentActivities(intent, 128)) {
+                ActivityInfo activityInfo = resolveInfo.activityInfo;
+                if (activityInfo != null && (bundle = activityInfo.metaData) != null && (string = bundle.getString("androidx.core.content.pm.shortcut_listener_impl")) != null) {
+                    try {
+                        if (Class.forName(string, false, tta.class.getClassLoader()).getMethod("getInstance", Context.class).invoke(null, context) == null) {
+                            arrayList.add(null);
+                        } else {
+                            throw new ClassCastException();
+                            break;
+                        }
+                    } catch (Exception unused) {
+                        continue;
+                    }
+                }
+            }
+            if (b == null) {
+                b = arrayList;
+            }
+        }
+        return b;
+    }
+
+    public static qta k(Context context) {
+        if (a == null) {
+            try {
+                a = (qta) Class.forName("androidx.sharetarget.ShortcutInfoCompatSaverImpl", false, tta.class.getClassLoader()).getMethod("getInstance", Context.class).invoke(null, context);
+            } catch (Exception unused) {
+            }
+            if (a == null) {
+                a = new Object();
+            }
+        }
+        return a;
+    }
+
+    public static List l(Context context) {
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 30) {
+            return ota.a(context, ((ShortcutManager) context.getSystemService(ShortcutManager.class)).getShortcuts(4));
+        }
+        if (i >= 25) {
+            ArrayList arrayList = new ArrayList();
+            arrayList.addAll(((ShortcutManager) context.getSystemService(ShortcutManager.class)).getPinnedShortcuts());
+            return ota.a(context, arrayList);
+        }
+        return Collections.EMPTY_LIST;
+    }
+
+    public static CharSequence m(AccessibilityNodeInfo accessibilityNodeInfo) {
+        return accessibilityNodeInfo.getStateDescription();
+    }
+
+    public static void n(android.content.Context r11, defpackage.ota r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tta.n(android.content.Context, ota):void");
+    }
+
+    public static void o(Context context) {
+        if (Build.VERSION.SDK_INT >= 25) {
+            xha.e(context.getSystemService(xha.l())).removeAllDynamicShortcuts();
+        }
+        k(context).c();
+        Iterator it = ((ArrayList) j(context)).iterator();
+        if (!it.hasNext()) {
+            return;
+        }
+        throw zt6.l(it);
+    }
+
+    public static void p(Context context, ArrayList arrayList) {
+        if (Build.VERSION.SDK_INT >= 25) {
+            ((ShortcutManager) context.getSystemService(ShortcutManager.class)).removeDynamicShortcuts(arrayList);
+        }
+        k(context).d(arrayList);
+        Iterator it = ((ArrayList) j(context)).iterator();
+        if (!it.hasNext()) {
+            return;
+        }
+        throw zt6.l(it);
+    }
+
+    public static List q(ArrayList arrayList) {
+        if (Build.VERSION.SDK_INT > 32) {
+            return arrayList;
+        }
+        ArrayList arrayList2 = new ArrayList(arrayList);
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((ota) obj).getClass();
+        }
+        return arrayList2;
+    }
+
+    public static void r(Context context, String str) {
+        context.getClass();
+        str.getClass();
+        if (Build.VERSION.SDK_INT >= 25) {
+            xha.e(context.getSystemService(xha.l())).reportShortcutUsed(str);
+        }
+        Iterator it = ((ArrayList) j(context)).iterator();
+        if (!it.hasNext()) {
+            return;
+        }
+        if (it.next() != null) {
+            cze.e();
+        } else {
+            Collections.singletonList(str);
+            throw null;
+        }
+    }
+
+    public static void s(android.content.Context r17, defpackage.ota r18, android.content.IntentSender r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tta.s(android.content.Context, ota, android.content.IntentSender):void");
+    }
+
+    public static void t(Window window) {
+        View decorView = window.getDecorView();
+        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | 256);
+        window.setDecorFitsSystemWindows(false);
+    }
+
+    public static void u(Window window) {
+        window.setDecorFitsSystemWindows(false);
+    }
+
+    public static void v(EditorInfo editorInfo, CharSequence charSequence) {
+        editorInfo.setInitialSurroundingSubText(charSequence, 0);
+    }
+
+    public static void w(AccessibilityNodeInfo accessibilityNodeInfo, CharSequence charSequence) {
+        accessibilityNodeInfo.setStateDescription(charSequence);
+    }
+
+    public static void x(Surface surface, float f) {
+        int i;
+        if (f == 0.0f) {
+            i = 0;
+        } else {
+            i = 1;
+        }
+        try {
+            surface.setFrameRate(f, i);
+        } catch (IllegalStateException e) {
+            tgg.e("VideoFrameReleaseHelper", "Failed to call Surface.setFrameRate", e);
+        }
+    }
+
+    public static boolean y(View view, b1 b1Var) {
+        WindowInsets rootWindowInsets = view.getRootWindowInsets();
+        WindowInsetsController windowInsetsController = view.getWindowInsetsController();
+        if (rootWindowInsets != null && windowInsetsController != null && rootWindowInsets.isVisible(WindowInsets.Type.ime())) {
+            view.setWindowInsetsAnimationCallback(new qe(view, b1Var));
+            windowInsetsController.hide(WindowInsets.Type.ime());
+            return true;
+        }
+        return false;
+    }
+
+    public static defpackage.q27 z(android.media.MediaRoute2Info r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tta.z(android.media.MediaRoute2Info):q27");
     }
 }

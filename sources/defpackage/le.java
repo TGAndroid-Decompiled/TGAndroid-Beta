@@ -14,7 +14,7 @@ public final class le implements ViewTreeObserver.OnScrollChangedListener {
     @Override
     public final void onScrollChanged() {
         boolean z;
-        z06 z06Var;
+        a16 a16Var;
         byte b = this.a;
         boolean z2 = false;
         Object obj = this.b;
@@ -36,36 +36,36 @@ public final class le implements ViewTreeObserver.OnScrollChangedListener {
                 zeVar.w.invalidate();
                 return;
             case 1:
-                ((rj4) obj).run();
+                ((oj4) obj).run();
                 return;
             case 2:
-                g16 g16Var = (g16) obj;
-                if (g16Var.x0 != null && (z06Var = g16Var.m) != null && z06Var.isShowing()) {
+                h16 h16Var = (h16) obj;
+                if (h16Var.x0 != null && (a16Var = h16Var.m) != null && a16Var.isShowing()) {
                     int[] iArr = new int[2];
-                    g16Var.x0.getLocationOnScreen(iArr);
+                    h16Var.x0.getLocationOnScreen(iArr);
                     int i = iArr[0];
-                    int[] iArr2 = g16Var.A0;
+                    int[] iArr2 = h16Var.A0;
                     if (i != iArr2[0] || iArr[1] != iArr2[1]) {
                         iArr2[0] = i;
                         iArr2[1] = iArr[1];
-                        g16Var.R();
+                        h16Var.R();
                         return;
                     }
                     return;
                 }
                 return;
             case 3:
-                hqf hqfVar = (hqf) obj;
-                if (hqfVar.l1) {
-                    hqfVar.h0();
+                auf aufVar = (auf) obj;
+                if (aufVar.l1) {
+                    aufVar.h0();
                     return;
                 }
                 return;
             default:
-                psf psfVar = (psf) obj;
-                PopupWindow popupWindow = psfVar.s;
+                jwf jwfVar = (jwf) obj;
+                PopupWindow popupWindow = jwfVar.s;
                 if (popupWindow != null && popupWindow.isShowing()) {
-                    psfVar.c();
+                    jwfVar.c();
                     return;
                 }
                 return;

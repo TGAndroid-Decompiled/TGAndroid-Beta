@@ -9,10 +9,10 @@ public final class yk {
         this.a = zkVar;
     }
 
-    public final void a(jp2 jp2Var) {
+    public final void a(kp2 kp2Var) {
         zk zkVar = this.a;
         synchronized (zkVar) {
-            ((ArrayList) zkVar.b).add(jp2Var);
+            ((ArrayList) zkVar.b).add(kp2Var);
             Object obj = zkVar.c;
             if (Log.isLoggable("FirebaseCrashlytics", 3)) {
                 Log.d("FirebaseCrashlytics", "Could not register handler for breadcrumbs events.", null);

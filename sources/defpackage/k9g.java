@@ -1,48 +1,132 @@
 package defpackage;
-public final class k9g implements rag {
+
+import android.content.Context;
+import java.lang.ref.ReferenceQueue;
+import java.util.Set;
+public final class k9g implements qs2, heh, kw3 {
     public final byte a;
 
-    public k9g(int i) {
-        this.a = i;
+    public k9g(byte b) {
+        this.a = b;
     }
 
-    @Override
-    public final Class annotationType() {
-        return rag.class;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof rag) {
-                rag ragVar = (rag) obj;
-                if (this.a == ragVar.zza() && lag.a.equals(ragVar.zzb())) {
-                    return true;
+    public static boolean b(int i, byte[] bArr) {
+        int i2;
+        int i3 = 0;
+        while (true) {
+            if (i3 >= i) {
+                break;
+            } else if (bArr[i3] >= 0) {
+                i3++;
+            } else {
+                while (i3 < i) {
+                    int i4 = i3 + 1;
+                    i2 = bArr[i3];
+                    if (i2 < 0) {
+                        if (i2 < -32) {
+                            if (i4 < i) {
+                                if (i2 >= -62) {
+                                    i3 += 2;
+                                    if (bArr[i4] > -65) {
+                                    }
+                                }
+                                i2 = -1;
+                                break;
+                            }
+                            break;
+                        } else if (i2 < -16) {
+                            if (i4 >= i - 1) {
+                                i2 = cni.a(bArr, i4, i);
+                                break;
+                            }
+                            int i5 = i3 + 2;
+                            char c = bArr[i4];
+                            if (c <= -65 && ((i2 != -32 || c >= -96) && (i2 != -19 || c < -96))) {
+                                i3 += 3;
+                                if (bArr[i5] > -65) {
+                                }
+                            }
+                            i2 = -1;
+                            break;
+                        } else if (i4 >= i - 2) {
+                            i2 = cni.a(bArr, i4, i);
+                            break;
+                        } else {
+                            int i6 = i3 + 2;
+                            int i7 = bArr[i4];
+                            if (i7 <= -65) {
+                                if ((((i7 + 112) + (i2 << 28)) >> 30) == 0) {
+                                    int i8 = i3 + 3;
+                                    if (bArr[i6] <= -65) {
+                                        i3 += 4;
+                                        if (bArr[i8] > -65) {
+                                        }
+                                    }
+                                }
+                            }
+                            i2 = -1;
+                            break;
+                        }
+                    }
+                    i3 = i4;
                 }
-                return false;
             }
+        }
+        i2 = 0;
+        if (i2 != 0) {
             return false;
         }
         return true;
     }
 
     @Override
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (lag.a.hashCode() ^ 2041407134);
+    public final qe0 a(Context context, String str, jw3 jw3Var) {
+        qe0 qe0Var = new qe0();
+        qe0Var.a = jw3Var.b(context, str);
+        int i = 1;
+        int a = jw3Var.a(context, str, true);
+        qe0Var.b = a;
+        int i2 = qe0Var.a;
+        if (i2 == 0) {
+            i2 = 0;
+            if (a == 0) {
+                i = 0;
+                qe0Var.c = i;
+                return qe0Var;
+            }
+        }
+        if (a < i2) {
+            i = -1;
+        }
+        qe0Var.c = i;
+        return qe0Var;
     }
 
     @Override
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + lag.a + ')';
+    public final Object q0(vn2 vn2Var) {
+        switch (this.a) {
+            case 1:
+                return new fo7();
+            default:
+                kk2 kk2Var = new kk2();
+                bx bxVar = new bx((byte) 15);
+                ReferenceQueue referenceQueue = kk2Var.a;
+                Set set = kk2Var.b;
+                set.add(new htg(kk2Var, referenceQueue, set, bxVar));
+                Thread thread = new Thread(new ay4(referenceQueue, set, (byte) 19), "MlKitCleaner");
+                thread.setDaemon(true);
+                thread.start();
+                return kk2Var;
+        }
     }
 
     @Override
-    public final int zza() {
-        return this.a;
+    public final qgh zzb(Class cls) {
+        throw new IllegalStateException("This should never be called.");
     }
 
     @Override
-    public final lag zzb() {
-        return lag.a;
+    public final boolean zzc(Class cls) {
+        return false;
     }
 }

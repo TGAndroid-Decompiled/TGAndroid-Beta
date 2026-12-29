@@ -3,25 +3,27 @@ package defpackage;
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stories;
 public abstract class nic extends TLObject {
-    public boolean checkedExpired;
+    public long channel_id;
+    public boolean comments;
     public int flags;
-    public int max_read_id;
-    public cic peer;
-    public ArrayList<TL_stories.StoryItem> stories = new ArrayList<>();
+    public int max_id;
+    public int read_max_id;
+    public ArrayList<ukc> recent_repliers = new ArrayList<>();
+    public int replies;
+    public int replies_pts;
 
-    public static nic TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tL_peerStories_layer162;
-        if (i != -2045664768) {
-            if (i != -1707742823) {
-                tL_peerStories_layer162 = null;
+    public static nic a(InputSerializedData inputSerializedData, int i, boolean z) {
+        nic nicVar;
+        if (i != -2083123262) {
+            if (i != 1093204652) {
+                nicVar = null;
             } else {
-                tL_peerStories_layer162 = new nic();
+                nicVar = new nic();
             }
         } else {
-            tL_peerStories_layer162 = new TL_stories.TL_peerStories_layer162();
+            nicVar = new nic();
         }
-        return (nic) TLObject.TLdeserialize("PeerStories", tL_peerStories_layer162, inputSerializedData, i, z);
+        return (nic) TLObject.TLdeserialize("MessageReplies", nicVar, inputSerializedData, i, z);
     }
 }

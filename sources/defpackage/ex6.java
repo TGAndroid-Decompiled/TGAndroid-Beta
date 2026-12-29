@@ -1,140 +1,137 @@
 package defpackage;
 
 import java.util.ArrayList;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class ex6 implements Runnable {
-    public final byte a = 0;
-    public final int b;
+import org.telegram.tgnet.Vector;
+public final class ex6 implements RequestDelegate {
+    public final byte a;
+    public final Object b;
     public final long c;
     public final long d;
-    public final int e;
-    public final int f;
-    public final boolean h;
-    public final ph0 n;
-    public final Object r;
+    public final Object e;
 
-    public ex6(sy6 sy6Var, int i, ArrayList arrayList, boolean z, long j, int i2, int i3, long j2) {
-        this.n = sy6Var;
-        this.b = i;
-        this.r = arrayList;
-        this.h = z;
+    public ex6(zz6 zz6Var, long j, long j2, ArrayList arrayList) {
+        this.a = (byte) 1;
+        this.b = zz6Var;
         this.c = j;
-        this.e = i2;
-        this.f = i3;
         this.d = j2;
+        this.e = arrayList;
     }
 
     @Override
-    public final void run() {
-        SQLitePreparedStatement executeFast;
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        long j;
+        long j2;
         int i;
         int i2;
-        int i3;
         byte b = this.a;
-        Object obj = this.r;
-        ph0 ph0Var = this.n;
+        Object obj = this.e;
+        Object obj2 = this.b;
         switch (b) {
             case 0:
-                sy6 sy6Var = (sy6) ph0Var;
-                ArrayList arrayList = (ArrayList) obj;
-                int i4 = this.b;
-                boolean z = this.h;
-                long j = this.c;
-                int i5 = this.e;
-                int i6 = this.f;
-                long j2 = this.d;
-                if (i4 == 0) {
-                    try {
-                        if (arrayList.isEmpty() || z) {
-                            sy6Var.getMessagesStorage().H(i5, i6, j, j2);
-                            j2 = j2;
-                            i6 = i6;
-                            i5 = i5;
-                            j = j;
-                            if (arrayList.isEmpty()) {
-                                return;
+                zz6 zz6Var = (zz6) obj2;
+                int[] iArr = (int[]) obj;
+                zz6Var.getClass();
+                for (int i3 = 0; i3 < 9; i3++) {
+                    if (iArr[i3] < 0) {
+                        iArr[i3] = 0;
+                    }
+                }
+                boolean z = tLObject instanceof Vector;
+                long j3 = this.c;
+                long j4 = this.d;
+                if (z) {
+                    Vector vector = (Vector) tLObject;
+                    int size = vector.objects.size();
+                    int i4 = 0;
+                    while (i4 < size) {
+                        lgd lgdVar = (lgd) vector.objects.get(i4);
+                        sic sicVar = lgdVar.filter;
+                        if (sicVar instanceof yic) {
+                            i2 = 0;
+                        } else if (sicVar instanceof uic) {
+                            i2 = 1;
+                        } else {
+                            if (sicVar instanceof bjc) {
+                                i = 2;
+                            } else if (sicVar instanceof cjc) {
+                                i = 3;
+                            } else if (sicVar instanceof wic) {
+                                i = 4;
+                            } else if (sicVar instanceof vic) {
+                                i = 5;
+                            } else if (sicVar instanceof zic) {
+                                i = 6;
+                            } else if (sicVar instanceof djc) {
+                                i = 7;
+                            } else if (sicVar instanceof ajc) {
+                                i = 8;
+                            } else {
+                                j = j3;
+                                j2 = j4;
+                                i4++;
+                                j3 = j;
+                                j4 = j2;
                             }
+                            i2 = i;
                         }
-                    } catch (Exception e) {
-                        tg4.g(e, true);
+                        int i5 = lgdVar.count;
+                        iArr[i2] = i5;
+                        long j5 = j3;
+                        long j6 = j4;
+                        zz6Var.M1(i2, i5, j5, j6);
+                        j = j5;
+                        j2 = j6;
+                        i4++;
+                        j3 = j;
+                        j4 = j2;
+                    }
+                }
+                nm.h3(new dx6(zz6Var, j3, j4, iArr, (byte) 2));
+                return;
+            case 1:
+                zz6 zz6Var2 = (zz6) obj2;
+                ArrayList arrayList = (ArrayList) obj;
+                long j7 = this.d;
+                if (tL_error == null) {
+                    ifd ifdVar = (ifd) tLObject;
+                    zz6.P1(ifdVar.messages);
+                    if (!ifdVar.messages.isEmpty()) {
+                        zz6Var2.getMessagesController().O0(Long.valueOf(this.c));
+                        zt5.T(ifdVar.messages);
+                        zz6Var2.n(ifdVar.messages, ifdVar.users, ifdVar.chats, false, false);
+                        zz6Var2.getMessagesStorage().s1(ifdVar.users, ifdVar.chats, true, true);
+                        ArrayList<TLRPC.Message> arrayList2 = ifdVar.messages;
+                        if (!arrayList2.isEmpty()) {
+                            zz6Var2.getMessagesStorage().a.b(new oj6(zz6Var2, arrayList2, j7, (byte) 2));
+                            return;
+                        }
                         return;
                     }
                 }
-                sy6Var.getMessagesStorage().b.beginTransaction();
-                int i7 = (j2 > 0L ? 1 : (j2 == 0L ? 0 : -1));
-                if (i7 != 0) {
-                    executeFast = sy6Var.getMessagesStorage().b.executeFast("REPLACE INTO media_topics VALUES(?, ?, ?, ?, ?, ?)");
-                } else {
-                    executeFast = sy6Var.getMessagesStorage().b.executeFast("REPLACE INTO media_v4 VALUES(?, ?, ?, ?, ?)");
+                zz6Var2.getMessagesStorage().k2(j7, arrayList, false, -1, 0, false, null);
+                return;
+            case 2:
+                v4b v4bVar = (v4b) obj2;
+                ubf ubfVar = (ubf) obj;
+                if (tLObject instanceof y1d) {
+                    mk7.w1(v4bVar.a).d4((y1d) tLObject, false);
                 }
-                int size = arrayList.size();
-                int i8 = 0;
-                while (i8 < size) {
-                    Object obj2 = arrayList.get(i8);
-                    i8++;
-                    TLRPC.Message message = (TLRPC.Message) obj2;
-                    if (sy6.u(message)) {
-                        executeFast.requery();
-                        xa7.F5(message);
-                        i2 = i7;
-                        NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(message.getObjectSize());
-                        message.serializeToStream(nativeByteBuffer);
-                        i3 = i4;
-                        executeFast.bindInteger(1, message.id);
-                        executeFast.bindLong(2, j);
-                        int i9 = 3;
-                        if (i2 != 0) {
-                            executeFast.bindLong(3, j2);
-                            i9 = 4;
-                        }
-                        executeFast.bindInteger(i9, message.date);
-                        executeFast.bindInteger(i9 + 1, i6);
-                        executeFast.bindByteBuffer(i9 + 2, nativeByteBuffer);
-                        executeFast.step();
-                        nativeByteBuffer.reuse();
-                    } else {
-                        i2 = i7;
-                        i3 = i4;
-                    }
-                    i7 = i2;
-                    i4 = i3;
-                }
-                int i10 = i4;
-                executeFast.dispose();
-                if (!z || i5 != 0 || i10 != 0) {
-                    if (z && i10 == 0) {
-                        i = 1;
-                    } else {
-                        i = ((TLRPC.Message) arrayList.get(arrayList.size() - 1)).id;
-                    }
-                    if (i10 != 0) {
-                        sy6Var.getMessagesStorage().v(j, i, ((TLRPC.Message) arrayList.get(0)).id, i6, j2);
-                    } else if (i5 != 0) {
-                        sy6Var.getMessagesStorage().v(j, i, i5, i6, j2);
-                    } else {
-                        sy6Var.getMessagesStorage().v(j, i, Integer.MAX_VALUE, i6, j2);
-                    }
-                }
-                sy6Var.getMessagesStorage().b.commitTransaction();
+                nm.h3(new cb5(v4bVar, ubfVar, tL_error, tLObject, this.c, this.d));
                 return;
             default:
-                int i11 = this.f;
-                boolean z2 = this.h;
-                ((xl7) ph0Var).H0(this.b, this.e, i11, this.c, this.d, (pcd) obj, z2);
+                nm.h3(new a15((wwe) obj2, tLObject, (TLRPC.TL_forumTopic) obj, this.c, this.d, (byte) 1));
                 return;
         }
     }
 
-    public ex6(xl7 xl7Var, int i, pcd pcdVar, long j, long j2, int i2, int i3, boolean z) {
-        this.n = xl7Var;
-        this.b = i;
-        this.r = pcdVar;
+    public ex6(Object obj, Object obj2, long j, long j2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.e = obj2;
         this.c = j;
         this.d = j2;
-        this.e = i2;
-        this.f = i3;
-        this.h = z;
     }
 }

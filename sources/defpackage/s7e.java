@@ -5,28 +5,31 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class s7e extends TLMethod {
-    public h4c call;
-    private int flags;
-    public p5c participant;
-    public boolean report_spam;
+    public long gift_id;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
+        TLObject tLObject;
+        if (i != -706379148) {
+            if (i != 927967149) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            tLObject = new TLObject();
+        }
+        return (khd) TLObject.TLdeserialize("payments.CheckCanSendGiftResult", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "phone.deleteGroupCallParticipantMessages";
+        return "payments.checkCanSendGift";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(499117216);
-        int flag = TLObject.setFlag(this.flags, 1, this.report_spam);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.call.serializeToStream(outputSerializedData);
-        this.participant.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-1060835895);
+        outputSerializedData.writeInt64(this.gift_id);
     }
 }

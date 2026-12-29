@@ -1,34 +1,28 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class c8e extends TLMethod {
-    public h4c call;
+    public int collection_id;
+    public g8c peer;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (-790330702 != i) {
-            tLObject = null;
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.channels = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (qgd) TLObject.TLdeserialize("phone.groupCallStreamChannels", tLObject, inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override
     public final String getName() {
-        return "phone.getGroupCallStreamChannels";
+        return "payments.deleteStarGiftCollection";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(447879488);
-        this.call.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-1386854168);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.collection_id);
     }
 }

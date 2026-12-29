@@ -42,11 +42,11 @@ public final class uk {
     public static uk k(double d, vk vkVar) {
         vk vkVar2 = vk.b;
         if (vkVar == vkVar2) {
-            return new uk((long) ((d / gj7.w1(b6f.w0).r4.k.i) * 1.0E9d), vkVar2).o(2);
+            return new uk((long) ((d / mk7.w1(t9f.w0).r4.k.i) * 1.0E9d), vkVar2).o(2);
         }
         vk vkVar3 = vk.a;
         if (vkVar == vkVar3) {
-            return new uk((long) (((d * 100000.0d) / gj7.w1(b6f.w0).r4.H3.i) * 1.0E9d), vkVar3).o(0);
+            return new uk((long) (((d * 100000.0d) / mk7.w1(t9f.w0).r4.J3.i) * 1.0E9d), vkVar3).o(0);
         }
         return h(0L, vkVar);
     }
@@ -89,7 +89,7 @@ public final class uk {
     }
 
     public final String d() {
-        StringBuilder sb = new StringBuilder(ki6.E(a(), ','));
+        StringBuilder sb = new StringBuilder(fj6.E(a(), ','));
         long j = this.b % 1000000000;
         if (j == 0) {
             return sb.toString();
@@ -129,10 +129,10 @@ public final class uk {
     public final double f() {
         vk vkVar = this.a;
         if (vkVar == vk.a) {
-            return ((c() / 1000.0d) * gj7.w1(b6f.w0).r4.H3.i) / 100.0d;
+            return ((c() / 1000.0d) * mk7.w1(t9f.w0).r4.J3.i) / 100.0d;
         }
         if (vkVar == vk.b) {
-            return c() * gj7.w1(b6f.w0).r4.k.i;
+            return c() * mk7.w1(t9f.w0).r4.k.i;
         }
         return 0.0d;
     }
@@ -144,20 +144,20 @@ public final class uk {
             int ordinal = vkVar.ordinal();
             if (ordinal != 0) {
                 if (ordinal == 1) {
-                    return ki6.H(' ', "TonCount", (int) a());
+                    return fj6.H(' ', "TonCount", (int) a());
                 }
                 return "";
             }
-            return ki6.H(' ', "StarsCount", (int) a());
+            return fj6.H(' ', "StarsCount", (int) a());
         }
         int ordinal2 = vkVar.ordinal();
         if (ordinal2 != 0) {
             if (ordinal2 != 1) {
                 return "";
             }
-            return ki6.a0(null, null, 2131743497, b());
+            return fj6.a0(null, null, 2131743463, b());
         }
-        return ki6.a0(null, null, 2131744566, b());
+        return fj6.a0(null, null, 2131744533, b());
     }
 
     public final boolean l() {

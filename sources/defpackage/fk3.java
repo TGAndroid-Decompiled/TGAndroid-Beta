@@ -1,31 +1,28 @@
 package defpackage;
 
-import org.telegram.ui.LaunchActivity;
-public final class fk3 implements Runnable {
+import android.animation.ValueAnimator;
+public final class fk3 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final zm3 b;
-    public final ppb c;
-    public final LaunchActivity d;
+    public final an3 b;
 
-    public fk3(zm3 zm3Var, ppb ppbVar, LaunchActivity launchActivity, byte b) {
+    public fk3(an3 an3Var, byte b) {
         this.a = b;
-        this.b = zm3Var;
-        this.c = ppbVar;
-        this.d = launchActivity;
+        this.b = an3Var;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        LaunchActivity launchActivity = this.d;
-        ppb ppbVar = this.c;
-        zm3 zm3Var = this.b;
+        an3 an3Var = this.b;
         switch (b) {
             case 0:
-                zm3Var.l4(ppbVar, launchActivity);
+                an3Var.b5(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 1:
+                an3Var.h5(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 return;
             default:
-                zm3Var.j4(ppbVar, launchActivity);
+                an3Var.f5(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 return;
         }
     }

@@ -35,9 +35,9 @@ public abstract class oi0 extends ma {
             return;
         }
         this.w = true;
-        is3 is3Var = Utilities.g;
-        mi0 mi0Var = new mi0((sj6) this, str, (byte) 0);
+        js3 js3Var = Utilities.g;
+        mi0 mi0Var = new mi0((nk6) this, str, (byte) 0);
         this.r = mi0Var;
-        is3Var.c(mi0Var, 400L);
+        js3Var.c(mi0Var, 400L);
     }
 }

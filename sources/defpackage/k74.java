@@ -1,52 +1,57 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class k74 extends AnimatorListenerAdapter {
+import android.animation.ValueAnimator;
+import org.telegram.messenger.Utilities;
+public final class k74 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final n74 b;
+    public final o74 b;
 
-    public k74(n74 n74Var, byte b) {
+    public k74(o74 o74Var, byte b) {
         this.a = b;
-        this.b = n74Var;
+        this.b = o74Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        n74 n74Var = this.b;
+        o74 o74Var = this.b;
         switch (b) {
             case 0:
-                if (animator == n74Var.f0) {
-                    n74Var.f0 = null;
-                    return;
-                }
+                o74Var.g(nm.d2(o74Var.Q, o74Var.n0, o74Var.V.getAnimatedFraction()));
                 return;
             case 1:
-                if (animator == n74Var.g0) {
-                    n74Var.g0 = null;
-                    return;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                o74Var.s0 = floatValue;
+                o74Var.setAlpha(floatValue);
+                n74 n74Var = o74Var.M;
+                if (n74Var != null) {
+                    n74Var.setScaleX(Utilities.i(o74Var.s0 * 1.25f, 1.0f, 0.0f) * nm.V1(0.9f, 1.0f, o74Var.o0));
+                    o74Var.M.setScaleY(Utilities.i(o74Var.s0 * 1.25f, 1.0f, 0.0f) * nm.V1(0.9f, 1.0f, o74Var.o0));
+                    o74Var.M.setAlpha(Math.max(0.0f, o74Var.s0 - 0.8f) * o74Var.o0 * 5.0f);
                 }
+                o74Var.invalidate();
                 return;
             case 2:
-                if (animator == n74Var.U) {
-                    n74Var.U = null;
-                    n74Var.T = 0.0f;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                o74Var.o0 = floatValue2;
+                n74 n74Var2 = o74Var.M;
+                if (n74Var2 != null) {
+                    n74Var2.setScaleX(Utilities.i(o74Var.s0 * 1.25f, 1.0f, 0.0f) * nm.V1(0.9f, 1.0f, floatValue2));
+                    o74Var.M.setScaleY(Utilities.i(o74Var.s0 * 1.25f, 1.0f, 0.0f) * nm.V1(0.9f, 1.0f, o74Var.o0));
+                    o74Var.M.setAlpha(Math.max(0.0f, o74Var.s0 - 0.8f) * o74Var.o0 * 5.0f);
                     return;
                 }
                 return;
             case 3:
-                if (animator == n74Var.V) {
-                    n74Var.V = null;
-                    return;
-                }
+                o74Var.k();
+                return;
+            case 4:
+                o74Var.k();
                 return;
             default:
-                if (!n74Var.q0) {
-                    nm.F2(n74Var.M);
-                    n74Var.M = null;
-                    return;
-                }
+                float d2 = nm.d2(o74Var.n0, o74Var.Q, valueAnimator.getAnimatedFraction());
+                o74Var.T = d2;
+                o74Var.g(d2);
                 return;
         }
     }

@@ -2,28 +2,32 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class i8d extends g8d {
-    public long amount;
-    public String nft_address;
-    public byte[] payload;
+import org.telegram.tgnet.TLObject;
+public final class i8d extends TLObject {
+    public static final int a = 0;
+    private int flags;
+    public byte[] future_auth_token;
 
     @Override
     public final String getName() {
-        return "fragment.assignUsernameResultWallet";
+        return "auth.loggedOut";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.nft_address = inputSerializedData.readString(z);
-        this.payload = inputSerializedData.readByteArray(z);
-        this.amount = inputSerializedData.readInt64(z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        if (TLObject.hasFlag(readInt32, 1)) {
+            this.future_auth_token = inputSerializedData.readByteArray(z);
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-150084943);
-        outputSerializedData.writeString(this.nft_address);
-        outputSerializedData.writeByteArray(this.payload);
-        outputSerializedData.writeInt64(this.amount);
+        outputSerializedData.writeInt32(-1012759713);
+        outputSerializedData.writeInt32(this.flags);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeByteArray(this.future_auth_token);
+        }
     }
 }

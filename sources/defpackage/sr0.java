@@ -11,16 +11,16 @@ import java.util.WeakHashMap;
 import org.telegram.messenger.a;
 public final class sr0 extends ph0 {
     public static volatile sr0[] f = new sr0[4];
-    public final i75 a;
-    public final i75 b;
+    public final j75 a;
+    public final j75 b;
     public final Set c;
     public final LongSparseArray d;
     public final SharedPreferences e;
 
     public sr0(int i) {
         super(i);
-        this.a = new i75((byte) 13);
-        this.b = new i75((byte) 13);
+        this.a = new j75((byte) 13);
+        this.b = new j75((byte) 13);
         this.c = DesugarCollections.synchronizedSet(Collections.newSetFromMap(new WeakHashMap()));
         this.d = new LongSparseArray();
         Context context = a.b;
@@ -47,9 +47,9 @@ public final class sr0 extends ph0 {
 
     public static boolean d(int i, long j) {
         if (j > 0) {
-            return n6f.w(gj7.w1(i).b2(Long.valueOf(j)));
+            return faf.w(mk7.w1(i).b2(Long.valueOf(j)));
         }
-        gj7.w1(i).O0(Long.valueOf(-j));
+        mk7.w1(i).O0(Long.valueOf(-j));
         return false;
     }
 
@@ -80,27 +80,27 @@ public final class sr0 extends ph0 {
         if (nr0Var == null) {
             return;
         }
-        getNotificationCenter().k(yv7.U5, new or0(j, nr0Var.b, j3));
+        getNotificationCenter().k(ex7.U5, new or0(j, nr0Var.b, j3));
     }
 
     public final void g(int i, long j) {
         LongSparseArray longSparseArray = this.d;
-        List<ql7> list = (List) longSparseArray.get(j);
+        List<vm7> list = (List) longSparseArray.get(j);
         if (list != null) {
             longSparseArray.remove(j);
-            for (ql7 ql7Var : list) {
-                ql7Var.a(i);
+            for (vm7 vm7Var : list) {
+                vm7Var.a(i);
             }
         }
     }
 
     public final void h(int i, long j) {
         long j2;
-        i75 i75Var;
+        j75 j75Var;
         long j3 = i;
-        i75 i75Var2 = this.a;
+        j75 j75Var2 = this.a;
         long j4 = j;
-        LongSparseArray z = i75Var2.z(j4, j3);
+        LongSparseArray z = j75Var2.z(j4, j3);
         if (z != null) {
             int size = z.size();
             int i2 = 0;
@@ -108,19 +108,19 @@ public final class sr0 extends ph0 {
                 nr0 nr0Var = (nr0) z.valueAt(i2);
                 if (nr0Var.e) {
                     long j5 = j3;
-                    getNotificationCenter().k(yv7.U5, new or0(j4, nr0Var.b, j5));
-                    i75Var = i75Var2;
-                    i75Var.K(j, j5, nr0Var.a);
+                    getNotificationCenter().k(ex7.U5, new or0(j4, nr0Var.b, j5));
+                    j75Var = j75Var2;
+                    j75Var.K(j, j5, nr0Var.a);
                     j2 = j5;
                     i2--;
                     size--;
                 } else {
                     j2 = j3;
-                    i75Var = i75Var2;
+                    j75Var = j75Var2;
                 }
                 i2++;
                 j4 = j;
-                i75Var2 = i75Var;
+                j75Var2 = j75Var;
                 j3 = j2;
             }
         }

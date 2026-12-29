@@ -7,7 +7,7 @@ import android.graphics.Canvas;
 import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
 import android.util.AttributeSet;
-public final class er extends fj2 {
+public final class er extends gj2 {
     public boolean H;
     public final dr r;
     public Drawable s;
@@ -25,14 +25,14 @@ public final class er extends fj2 {
     }
 
     @Override
-    public final void V(AttributeSet attributeSet, int i) {
-        super.V(attributeSet, 2130968924);
+    public final void S(AttributeSet attributeSet, int i) {
+        super.S(attributeSet, 2130968924);
         dr drVar = this.r;
         Context context = drVar.getContext();
-        int[] iArr = ka9.g;
-        wa7 L = wa7.L(context, attributeSet, iArr, 2130968924);
+        int[] iArr = dc9.g;
+        cc7 L = cc7.L(context, attributeSet, iArr, 2130968924);
         TypedArray typedArray = (TypedArray) L.c;
-        fef.k(drVar, drVar.getContext(), iArr, attributeSet, (TypedArray) L.c, 2130968924);
+        cif.k(drVar, drVar.getContext(), iArr, attributeSet, (TypedArray) L.c, 2130968924);
         Drawable A = L.A(0);
         if (A != null) {
             drVar.setThumb(A);
@@ -49,11 +49,11 @@ public final class er extends fj2 {
             if (z.isStateful()) {
                 z.setState(drVar.getDrawableState());
             }
-            w0();
+            u0();
         }
         drVar.invalidate();
         if (typedArray.hasValue(3)) {
-            this.x = su3.b(typedArray.getInt(3, -1), this.x);
+            this.x = tu3.b(typedArray.getInt(3, -1), this.x);
             this.H = true;
         }
         if (typedArray.hasValue(2)) {
@@ -61,10 +61,10 @@ public final class er extends fj2 {
             this.y = true;
         }
         L.Q();
-        w0();
+        u0();
     }
 
-    public final void w0() {
+    public final void u0() {
         Drawable drawable = this.s;
         if (drawable != null) {
             if (this.y || this.H) {
@@ -83,7 +83,7 @@ public final class er extends fj2 {
         }
     }
 
-    public final void x0(Canvas canvas) {
+    public final void v0(Canvas canvas) {
         dr drVar;
         int i;
         if (this.s != null) {

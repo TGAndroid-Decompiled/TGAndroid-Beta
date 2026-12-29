@@ -1,26 +1,38 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class cod extends TLMethod {
-    public r1c tone;
+    public long hash;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+        TLObject tLObject;
+        if (i != -842824308) {
+            if (i != 471437699) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.wallpapers = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (k7d) TLObject.TLdeserialize("account.WallPapers", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "aicompose.deleteTone";
+        return "account.getWallPapers";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-583454358);
-        this.tone.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(127302966);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

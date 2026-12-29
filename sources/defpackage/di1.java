@@ -1,42 +1,34 @@
 package defpackage;
 
-import java.util.concurrent.CountDownLatch;
-public final class di1 implements Runnable {
-    public final byte a;
-    public final gi1 b;
+import android.content.Context;
+import android.view.KeyEvent;
+import org.telegram.ui.ActionBar.e;
+public final class di1 implements qg9 {
+    public final byte a = 0;
+    public final long b;
+    public final Context c;
+    public final KeyEvent.Callback d;
+    public final Object e;
+    public final Object f;
 
-    public di1(gi1 gi1Var, byte b) {
-        this.a = b;
-        this.b = gi1Var;
+    public di1(hi1 hi1Var, Context context, long j, ule uleVar, sbb sbbVar) {
+        this.d = hi1Var;
+        this.c = context;
+        this.b = j;
+        this.e = uleVar;
+        this.f = sbbVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        gi1 gi1Var = this.b;
-        switch (b) {
-            case 0:
-                CountDownLatch countDownLatch = new CountDownLatch(2);
-                gi1Var.a(countDownLatch, null);
-                gi1Var.b(countDownLatch, null);
-                try {
-                    countDownLatch.await();
-                } catch (InterruptedException unused) {
-                }
-                nm.h3(new di1(gi1Var, (byte) 3));
-                return;
-            case 1:
-                gi1Var.K = false;
-                gi1Var.d(true);
-                return;
-            case 2:
-                gi1Var.K = false;
-                gi1Var.d(true);
-                return;
-            default:
-                gi1Var.K = false;
-                gi1Var.d(true);
-                return;
-        }
+    public final void f(int r22, android.view.View r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.di1.f(int, android.view.View):void");
+    }
+
+    public di1(l06 l06Var, long j, e eVar, sp6 sp6Var, Context context) {
+        this.d = l06Var;
+        this.b = j;
+        this.e = eVar;
+        this.f = sp6Var;
+        this.c = context;
     }
 }

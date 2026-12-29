@@ -1,83 +1,21 @@
 package defpackage;
 
-import java.util.ListIterator;
-public final class n6g extends b5f implements ListIterator {
-    public final int b;
-    public int c;
-    public final q6g d;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class n6g extends c4 {
+    public static final Parcelable.Creator<n6g> CREATOR = new y47((byte) 25);
+    public final String a;
 
-    public n6g(q6g q6gVar, int i) {
-        super((byte) 2);
-        int size = q6gVar.size();
-        if (i >= 0 && i <= size) {
-            this.b = size;
-            this.c = i;
-            this.d = q6gVar;
-            return;
-        }
-        as3.f(e3i.c(i, size, "index"));
-        throw null;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
+    public n6g(String str) {
+        str.getClass();
+        this.a = str;
     }
 
     @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
-        }
-        ua5.n();
-        return null;
-    }
-
-    @Override
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        ua5.n();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = n0i.r(parcel, 20293);
+        n0i.l(parcel, 1, this.a);
+        n0i.s(parcel, r);
     }
 }

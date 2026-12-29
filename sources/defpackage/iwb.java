@@ -1,31 +1,23 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class iwb extends fwb {
+import org.telegram.tgnet.OutputSerializedData;
+public final class iwb extends mub {
+    public boolean new_value;
+
+    @Override
+    public final String getName() {
+        return "channelAdminLogEventActionToggleInvites";
+    }
+
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z) & (-15361);
-        this.flags = readInt32;
-        this.channel = TLObject.hasFlag(readInt32, 1);
-        this.broadcast = TLObject.hasFlag(this.flags, 2);
-        this.isPublic = TLObject.hasFlag(this.flags, 4);
-        this.megagroup = TLObject.hasFlag(this.flags, 8);
-        this.request_needed = TLObject.hasFlag(this.flags, 64);
-        this.verified = TLObject.hasFlag(this.flags, 128);
-        this.scam = TLObject.hasFlag(this.flags, 256);
-        this.fake = TLObject.hasFlag(this.flags, 512);
-        this.title = inputSerializedData.readString(z);
-        if (TLObject.hasFlag(this.flags, 32)) {
-            this.about = inputSerializedData.readString(z);
-        }
-        this.photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.participants_count = inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.participants = Vector.deserialize(inputSerializedData, new wbe((byte) 6), z);
-        }
-        this.color = inputSerializedData.readInt32(z);
+        this.new_value = inputSerializedData.readBool(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(460916654);
+        outputSerializedData.writeBool(this.new_value);
     }
 }

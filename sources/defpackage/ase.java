@@ -1,31 +1,24 @@
 package defpackage;
-
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class ase extends AnimatorListenerAdapter {
-    public final byte a;
-    public final dse b;
-
-    public ase(dse dseVar, byte b) {
-        this.a = b;
-        this.b = dseVar;
+public final class ase extends bse {
+    @Override
+    public final bse B() {
+        super.s();
+        this.m = new f00();
+        return this;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        dse dseVar = this.b;
-        switch (b) {
-            case 0:
-                dseVar.w = 0;
-                dseVar.n.setVisibility(8);
-                return;
-            case 1:
-                dseVar.w = 0;
-                return;
-            default:
-                dseVar.J.setVisibility(8);
-                return;
+    public final k16 s() {
+        B();
+        return this;
+    }
+
+    @Override
+    public final String toString() {
+        f00 f00Var = this.m;
+        if (f00Var != null && f00Var.a > 0) {
+            return "<" + z() + " " + this.m.toString() + ">";
         }
+        return "<" + z() + ">";
     }
 }

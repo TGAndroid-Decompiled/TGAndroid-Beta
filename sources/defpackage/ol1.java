@@ -1,50 +1,23 @@
 package defpackage;
-public final class ol1 extends ql1 {
-    public static final ol1 c = new ol1("CharMatcher.any()", (byte) 0);
-    public static final ol1 d = new ol1("CharMatcher.ascii()", (byte) 1);
-    public static final ol1 e = new ol1("CharMatcher.javaIsoControl()", (byte) 2);
-    public static final ol1 f = new ol1("CharMatcher.none()", (byte) 3);
-    public final String a;
-    public final byte b;
+public final class ol1 extends vl1 {
+    public final vl1 a;
+    public final vl1 b;
 
-    public ol1(String str, byte b) {
-        this.b = b;
-        this.a = str;
+    public ol1(vl1 vl1Var, vl1 vl1Var2) {
+        this.a = vl1Var;
+        vl1Var2.getClass();
+        this.b = vl1Var2;
     }
 
     @Override
-    public final boolean b(char c2) {
-        switch (this.b) {
-            case 0:
-                return true;
-            case 1:
-                if (c2 <= 127) {
-                    return true;
-                }
-                return false;
-            case 2:
-                if (c2 > 31 && (c2 < 127 || c2 > 159)) {
-                    return false;
-                }
-                return true;
-            default:
-                return false;
+    public final boolean b(char c) {
+        if (this.a.b(c) && this.b.b(c)) {
+            return true;
         }
-    }
-
-    @Override
-    public final ul1 c() {
-        switch (this.b) {
-            case 0:
-                return f;
-            case 3:
-                return c;
-            default:
-                return super.c();
-        }
+        return false;
     }
 
     public final String toString() {
-        return this.a;
+        return "CharMatcher.and(" + this.a + ", " + this.b + ")";
     }
 }

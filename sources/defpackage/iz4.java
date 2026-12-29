@@ -1,22 +1,24 @@
 package defpackage;
-
-import org.telegram.ui.Wallet.c;
-public final class iz4 implements w7f {
+public final class iz4 implements Runnable {
     public final byte a;
-    public final Object b;
+    public final lz4 b;
 
-    public iz4(c cVar, oqf oqfVar) {
-        this.a = (byte) 5;
-        this.b = oqfVar;
+    public iz4(lz4 lz4Var, byte b) {
+        this.a = b;
+        this.b = lz4Var;
     }
 
     @Override
-    public final void a(java.lang.Object r19, java.lang.Object r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.iz4.a(java.lang.Object, java.lang.Object):void");
-    }
-
-    public iz4(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public final void run() {
+        byte b = this.a;
+        lz4 lz4Var = this.b;
+        switch (b) {
+            case 0:
+                lz4Var.dismiss();
+                return;
+            default:
+                lz4Var.A0();
+                return;
+        }
     }
 }

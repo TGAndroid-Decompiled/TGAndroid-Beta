@@ -5,23 +5,25 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class e7e extends TLMethod {
-    public long amount;
-    public String slug;
+    public g8c peer;
+    public boolean pinned;
+    public int topic_id;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return vfd.a(inputSerializedData, i, z);
+        return y1d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "payments.updateStarGiftOnchainPrice";
+        return "messages.updatePinnedForumTopic";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1035934769);
-        outputSerializedData.writeString(this.slug);
-        outputSerializedData.writeInt64(this.amount);
+        outputSerializedData.writeInt32(392032849);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.topic_id);
+        outputSerializedData.writeBool(this.pinned);
     }
 }

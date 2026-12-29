@@ -1,67 +1,32 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.NativeByteBuffer;
-public final class dw6 implements Runnable {
-    public final byte a;
-    public final sy6 b;
-    public final ArrayList c;
-    public final int d;
-    public final int e;
+import android.graphics.PointF;
+public final class dw6 {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public int h;
+    public int i;
+    public float j;
+    public float k;
+    public float l;
+    public float m;
+    public int n;
+    public float o;
+    public tz4 p = new tz4();
+    public float q;
+    public PointF r;
+    public float s;
+    public float t;
 
-    public dw6(sy6 sy6Var, ArrayList arrayList, int i, int i2, byte b) {
-        this.a = b;
-        this.b = sy6Var;
-        this.c = arrayList;
-        this.d = i;
-        this.e = i2;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.e;
-        int i2 = this.d;
-        ArrayList arrayList = this.c;
-        sy6 sy6Var = this.b;
-        switch (b) {
-            case 0:
-                sy6Var.A1(i2, i, arrayList, true);
-                return;
-            default:
-                try {
-                    if (arrayList != null) {
-                        sy6Var.getMessagesStorage().b.executeFast("DELETE FROM reactions").stepThis().dispose();
-                        SQLitePreparedStatement executeFast = sy6Var.getMessagesStorage().b.executeFast("REPLACE INTO reactions VALUES(?, ?, ?)");
-                        executeFast.requery();
-                        int i3 = 4;
-                        for (int i4 = 0; i4 < arrayList.size(); i4++) {
-                            i3 += ((dqb) arrayList.get(i4)).getObjectSize();
-                        }
-                        NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(i3);
-                        nativeByteBuffer.writeInt32(arrayList.size());
-                        for (int i5 = 0; i5 < arrayList.size(); i5++) {
-                            ((dqb) arrayList.get(i5)).serializeToStream(nativeByteBuffer);
-                        }
-                        executeFast.bindByteBuffer(1, nativeByteBuffer);
-                        executeFast.bindInteger(2, i2);
-                        executeFast.bindInteger(3, i);
-                        executeFast.step();
-                        nativeByteBuffer.reuse();
-                        executeFast.dispose();
-                        return;
-                    }
-                    SQLitePreparedStatement executeFast2 = sy6Var.getMessagesStorage().b.executeFast("UPDATE reactions SET date = ?");
-                    executeFast2.requery();
-                    executeFast2.bindLong(1, i);
-                    executeFast2.step();
-                    executeFast2.dispose();
-                    return;
-                } catch (Exception e) {
-                    tg4.g(e, true);
-                    return;
-                }
+    public final boolean a() {
+        if (Math.abs(this.a) < 0.1f && Math.abs(this.b) < 0.1f && Math.abs(this.c) < 0.1f && Math.abs(this.d) < 0.1f && Math.abs(this.e) < 0.1f && Math.abs(this.f) < 0.1f && Math.abs(this.g) < 0.1f && this.h == 0 && this.i == 0 && Math.abs(this.j) < 0.1f && Math.abs(this.k) < 0.1f && Math.abs(this.l) < 0.1f && Math.abs(this.m) < 0.1f && this.n == 0 && Math.abs(this.o) < 0.1f) {
+            return true;
         }
+        return false;
     }
 }

@@ -1,56 +1,49 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public abstract class kkc extends TLObject {
-    public static kkc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        wkc wkcVar;
-        switch (i) {
-            case -1955338397:
-                wkcVar = new TLObject();
-                break;
-            case -1198497870:
-                wkcVar = new rkc();
-                break;
-            case -463335103:
-                wkcVar = new wkc();
-                break;
-            case -320241333:
-                wkcVar = new TLObject();
-                break;
-            case -156895185:
-                wkcVar = new TLObject();
-                break;
-            case -135735141:
-                wkcVar = new TLObject();
-                break;
-            case -125240806:
-                wkcVar = new TLObject();
-                break;
-            case -123988:
-                wkcVar = new TLObject();
-                break;
-            case 558242653:
-                wkcVar = new TLObject();
-                break;
-            case 1103656293:
-                ?? tLObject = new TLObject();
-                tLObject.chats = new ArrayList<>();
-                wkcVar = tLObject;
-                break;
-            case 1698855810:
-                wkcVar = new TLObject();
-                break;
-            case 1796427406:
-                ?? tLObject2 = new TLObject();
-                tLObject2.chats = new ArrayList<>();
-                wkcVar = tLObject2;
-                break;
-            default:
-                wkcVar = null;
-                break;
+import org.telegram.tgnet.Vector;
+public class kkc extends xjc {
+    public static final int constructor = -1738178803;
+
+    @Override
+    public String getName() {
+        return "page";
+    }
+
+    @Override
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.part = TLObject.hasFlag(readInt32, 1);
+        this.rtl = TLObject.hasFlag(this.flags, 2);
+        this.v2 = TLObject.hasFlag(this.flags, 4);
+        this.url = inputSerializedData.readString(z);
+        this.blocks = Vector.deserialize(inputSerializedData, new rfe((byte) 1), z);
+        this.photos = Vector.deserialize(inputSerializedData, new rfe((byte) 2), z);
+        this.documents = Vector.deserialize(inputSerializedData, new nfe((byte) 10), z);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.views = inputSerializedData.readInt32(z);
         }
-        return (kkc) TLObject.TLdeserialize("PrivacyRule", wkcVar, inputSerializedData, i, z);
+    }
+
+    @Override
+    public void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1738178803);
+        int flag = TLObject.setFlag(this.flags, 1, this.part);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.rtl);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 4, this.v2);
+        this.flags = flag3;
+        outputSerializedData.writeInt32(flag3);
+        outputSerializedData.writeString(this.url);
+        Vector.serialize(outputSerializedData, this.blocks);
+        Vector.serialize(outputSerializedData, this.photos);
+        Vector.serialize(outputSerializedData, this.documents);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeInt32(this.views);
+        }
     }
 }

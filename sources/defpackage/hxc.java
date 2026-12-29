@@ -1,26 +1,25 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class hxc extends zsc {
-    public long channel_id;
-    public int max_id;
+import org.telegram.tgnet.Vector;
+public final class hxc extends rvc {
+    public ArrayList<Integer> order;
 
     @Override
     public final String getName() {
-        return "updateReadChannelOutbox";
+        return "updateDialogFilterOrder";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.channel_id = inputSerializedData.readInt64(z);
-        this.max_id = inputSerializedData.readInt32(z);
+        this.order = Vector.deserializeInt(inputSerializedData, z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1218471511);
-        outputSerializedData.writeInt64(this.channel_id);
-        outputSerializedData.writeInt32(this.max_id);
+        outputSerializedData.writeInt32(-1512627963);
+        Vector.serializeInt(outputSerializedData, this.order);
     }
 }

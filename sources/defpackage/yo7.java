@@ -1,27 +1,21 @@
 package defpackage;
 
-import android.content.Context;
-public final class yo7 extends zaa {
-    public final byte n;
+import java.util.Arrays;
+public final class yo7 {
+    public float a;
+    public float[] b;
+    public int[] c;
+    public boolean d;
+    public int[] e;
+    public float f;
 
-    public yo7(Context context, wie wieVar, byte b) {
-        super(context, wieVar);
-        this.n = b;
-    }
-
-    @Override
-    public final int getHeaderHeight() {
-        switch (this.n) {
-            case 0:
-                if (getResources().getConfiguration().orientation == 2) {
-                    return nm.M(48.0f);
-                }
-                return nm.M(54.0f);
-            default:
-                if (getResources().getConfiguration().orientation == 2) {
-                    return nm.M(48.0f);
-                }
-                return nm.M(54.0f);
+    public final String toString() {
+        String str;
+        if (this.d) {
+            str = "columns ";
+        } else {
+            str = "rows ";
         }
+        return str + Arrays.toString(this.e) + " aspect=" + this.a + " cost=" + this.f + " order=" + Arrays.toString(this.c);
     }
 }

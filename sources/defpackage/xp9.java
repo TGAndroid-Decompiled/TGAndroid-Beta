@@ -1,80 +1,71 @@
 package defpackage;
 
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
-public final class xp9 implements pr9 {
-    public final v67 a;
-    public final nm0 b;
-    public final String c;
-    public final mq9 d;
+public final class xp9 implements Runnable {
+    public final byte a;
+    public final qq9 b;
+    public final nm0 c;
 
-    public xp9(mq9 mq9Var, v67 v67Var, nm0 nm0Var, String str) {
-        this.d = mq9Var;
-        this.a = v67Var;
-        this.b = nm0Var;
-        this.c = str;
+    public xp9(qq9 qq9Var, nm0 nm0Var, byte b) {
+        this.a = b;
+        this.b = qq9Var;
+        this.c = nm0Var;
     }
 
     @Override
-    public final void a() {
-        v67 v67Var = this.a;
-        v67Var.a = (byte) 3;
-        mq9 mq9Var = this.d;
-        mq9Var.k4.remove(v67Var);
-        mq9Var.w3.remove(this.b);
-        mq9Var.j3.O(true);
-        mq9Var.s3.onContentChanged();
-    }
-
-    @Override
-    public final void e(TLRPC.Document document) {
-        String str = this.c;
-        document.localPath = str;
-        mq9 mq9Var = this.d;
-        og4.I(mq9Var.q3).h0(str, document);
-        v67 v67Var = this.a;
-        v67Var.h = document;
-        v67Var.a = (byte) 2;
-        TL_iv.PageBlock pageBlock = this.b.b;
-        if (pageBlock instanceof TL_iv.pageBlockDocument) {
-            ((TL_iv.pageBlockDocument) pageBlock).document_id = document.id;
+    public final void run() {
+        byte b = this.a;
+        nm0 nm0Var = this.c;
+        qq9 qq9Var = this.b;
+        switch (b) {
+            case 0:
+                View L1 = qq9Var.T.L1(nm0Var);
+                boolean z = L1 instanceof ws9;
+                fs9 fs9Var = qq9Var.T;
+                if (z) {
+                    ((ws9) L1).g(nm0Var, fs9Var.getMapDelegate());
+                    return;
+                } else {
+                    fs9Var.j3.O(false);
+                    return;
+                }
+            case 1:
+                fs9 fs9Var2 = qq9Var.T;
+                ArrayList arrayList = fs9.D4;
+                TL_iv.pageBlockPullquote pageblockpullquote = new TL_iv.pageBlockPullquote();
+                pageblockpullquote.caption = new TL_iv.textEmpty();
+                fs9Var2.g5(this.c, pageblockpullquote, 0, 0, false, false);
+                return;
+            case 2:
+                qq9Var.T.h5(nm0Var, new TL_iv.pageBlockPreformatted());
+                return;
+            case 3:
+                qq9Var.T.h5(nm0Var, new TL_iv.pageBlockFooter());
+                return;
+            case 4:
+                qq9Var.T.h5(nm0Var, new TL_iv.pageBlockParagraph());
+                return;
+            case 5:
+                fs9 fs9Var3 = qq9Var.T;
+                ArrayList arrayList2 = fs9.D4;
+                TL_iv.pageBlockBlockquote pageblockblockquote = new TL_iv.pageBlockBlockquote();
+                pageblockblockquote.caption = new TL_iv.textEmpty();
+                fs9Var3.g5(this.c, pageblockblockquote, 0, 0, false, false);
+                return;
+            case 6:
+                qq9Var.T.i5(nm0Var, 0);
+                return;
+            case 7:
+                qq9Var.T.i5(nm0Var, 1);
+                return;
+            case 8:
+                qq9Var.T.i5(nm0Var, 2);
+                return;
+            default:
+                qq9Var.T.i5(nm0Var, 3);
+                return;
         }
-        mq9Var.k4.remove(v67Var);
-        mq9Var.j3.O(false);
-        mq9Var.s3.onContentChanged();
-    }
-
-    @Override
-    public final void g(float f) {
-        this.a.f = f;
-        nm0 nm0Var = this.b;
-        mq9 mq9Var = this.d;
-        View L1 = mq9Var.L1(nm0Var);
-        if (L1 instanceof xn9) {
-            xn9 xn9Var = (xn9) L1;
-            xn9Var.g(xn9Var.i());
-            xn9Var.l();
-            xn9Var.m(false);
-            xn9Var.requestLayout();
-            xn9Var.invalidate();
-        }
-        mq9Var.s3.onContentChanged();
-    }
-
-    @Override
-    public final void c(TLRPC.Photo photo) {
-    }
-
-    @Override
-    public final void d(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void f(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void b(int i, int i2) {
     }
 }

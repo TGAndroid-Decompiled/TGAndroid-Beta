@@ -1,93 +1,56 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-public final class hm3 extends p5a {
-    public final z85 d1;
-    public final z85 e1;
-    public final zm3 f1;
+import android.graphics.Point;
+import android.text.TextUtils;
+import android.view.View;
+public final class hm3 implements h7a, iv4 {
+    public final an3 a;
 
-    public hm3(zm3 zm3Var, Activity activity, zm3 zm3Var2, int i, int i2, int i3, long j, gm3 gm3Var) {
-        super(activity, zm3Var2, i, i2, i3, j, gm3Var);
-        this.f1 = zm3Var;
-        this.d1 = new z85(2);
-        this.e1 = new z85(8);
-    }
-
-    public final void T() {
-        c65 c65Var;
-        c65Var = ((e) this.f1).glassEngine;
-        c65Var.g++;
+    public hm3(an3 an3Var) {
+        this.a = an3Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        a aVar;
-        int i;
-        int i2;
-        super.dispatchDraw(canvas);
-        zm3 zm3Var = this.f1;
-        if (zm3Var.e0 != null || zm3Var.d3 != 0) {
-            int M = nm.M(54.0f);
-            aVar = ((e) zm3Var).actionBar;
-            int M2 = (nm.M(zm3Var.a) + aVar.getMeasuredHeight()) - nm.M(2.0f);
-            if (zm3Var.d3 != 0) {
-                i = M;
-            } else {
-                i = 0;
+    public final void B(yi3 yi3Var) {
+        this.a.k5(yi3Var);
+    }
+
+    public final void a(lm4 lm4Var) {
+        an3 an3Var = this.a;
+        if (!an3Var.v3) {
+            return;
+        }
+        im3 im3Var = an3Var.G0;
+        if (im3Var != null) {
+            im3Var.G0.remove(lm4Var);
+            im3 im3Var2 = an3Var.G0;
+            String obj = an3Var.n0.getSearchField().getText().toString();
+            View currentView = im3Var2.getCurrentView();
+            boolean z = true;
+            boolean z2 = !im3Var2.k0;
+            if (!TextUtils.isEmpty(im3Var2.Q0)) {
+                z = z2;
             }
-            int i3 = M2 - i;
-            cn3 cn3Var = zm3Var.O1;
-            if (cn3Var != null) {
-                i2 = (int) cn3Var.c(nm.M(7.0f));
-            } else {
-                i2 = 0;
-            }
-            int i4 = i3 + i2;
-            int q1 = aje.q1(0.7f, zm3Var.getThemedColor(aje.X5));
-            z85 z85Var = this.d1;
-            z85Var.b(q1);
-            z85Var.c(i4, 0);
-            z85Var.setBounds(0, 0, getMeasuredWidth(), i4 + M);
-            z85Var.draw(canvas);
+            im3Var2.Q0 = obj;
+            im3Var2.P(currentView, im3Var2.getCurrentPosition(), obj, z);
         }
-        if (zm3Var.p4 > nm.M(32.0f)) {
-            int q12 = aje.q1(0.9f, zm3Var.getThemedColor(aje.X5));
-            z85 z85Var2 = this.e1;
-            z85Var2.b(q12);
-            z85Var2.setBounds(0, getMeasuredHeight() - zm3Var.p4, getMeasuredWidth(), getMeasuredHeight());
-            z85Var2.draw(canvas);
+        an3Var.B5(true, null, null, false, true);
+        an3Var.c0.a.l(an3Var.b0.r);
+    }
+
+    @Override
+    public final void e(float f) {
+        Point point = nm.q;
+        if (point.x > point.y) {
+            this.a.movePreviewFragment(f);
         }
     }
 
     @Override
-    public final void setAlpha(float f) {
-        c65 c65Var;
-        super.setAlpha(f);
-        c65Var = ((e) this.f1).glassEngine;
-        c65Var.g();
-    }
-
-    @Override
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        i4a i4aVar = this.f1.d0;
-        if (i4aVar != null) {
-            i4aVar.setTranslationY(f);
+    public final void finish() {
+        Point point = nm.q;
+        if (point.x > point.y) {
+            this.a.finishPreviewFragment();
         }
-    }
-
-    @Override
-    public final void y(int i) {
-        boolean z;
-        ap0 ap0Var = this.c0;
-        if (ap0Var != null && ap0Var.h(i) == 2) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.f1.I5(z);
     }
 }

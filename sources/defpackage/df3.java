@@ -1,36 +1,31 @@
 package defpackage;
 
-import java.math.BigInteger;
-public final class df3 implements f7a {
-    public final ef3 a;
+import java.nio.ByteBuffer;
+public final class df3 implements ur7 {
+    public static final String b = tw4.a;
+    public final xv5 a;
 
-    public df3(ef3 ef3Var) {
-        this.a = ef3Var;
+    public df3(xv5 xv5Var) {
+        this.a = xv5Var;
     }
 
     @Override
-    public final boolean d() {
-        return true;
+    public final void close() {
+        this.a.close();
     }
 
     @Override
-    public final boolean e() {
-        return false;
+    public final void g(mn7 mn7Var) {
+        this.a.g(mn7Var);
     }
 
     @Override
-    public final e7a f(long j) {
-        ef3 ef3Var = this.a;
-        long j2 = ef3Var.b;
-        BigInteger valueOf = BigInteger.valueOf((ef3Var.d.i * j) / 1000000);
-        long j3 = ef3Var.c;
-        h7a h7aVar = new h7a(j, t7f.k((valueOf.multiply(BigInteger.valueOf(j3 - j2)).divide(BigInteger.valueOf(ef3Var.f)).longValue() + j2) - 30000, ef3Var.b, j3 - 1));
-        return new e7a(h7aVar, h7aVar);
+    public final void h(int i, ByteBuffer byteBuffer, q21 q21Var) {
+        this.a.h(i, byteBuffer, q21Var);
     }
 
     @Override
-    public final long h() {
-        ef3 ef3Var = this.a;
-        return (ef3Var.f * 1000000) / ef3Var.d.i;
+    public final int k(et4 et4Var) {
+        return this.a.k(et4Var);
     }
 }

@@ -1,13 +1,21 @@
 package defpackage;
-public final class f5a extends qe3 {
-    public final hm3 F;
 
-    public f5a(hm3 hm3Var) {
-        this.F = hm3Var;
-    }
-
+import android.app.Activity;
+import android.content.Intent;
+import android.os.Build;
+import android.os.Bundle;
+import org.telegram.messenger.GoogleVoiceClientService;
+public abstract class f5a extends Activity {
     @Override
-    public final void P(kg9 kg9Var) {
-        this.F.invalidate();
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        Intent intent = new Intent(this, GoogleVoiceClientService.class);
+        intent.putExtra("SearchActionVerificationClientExtraIntent", getIntent());
+        if (Build.VERSION.SDK_INT >= 26) {
+            startForegroundService(intent);
+        } else {
+            startService(intent);
+        }
+        finish();
     }
 }

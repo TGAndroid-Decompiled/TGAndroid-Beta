@@ -1,31 +1,54 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class x2b extends AnimatorListenerAdapter {
-    public final y2b a;
+import android.content.Context;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
+public final class x2b extends ClickableSpan {
+    public final boolean[] a;
+    public final int b;
+    public final Context c;
+    public final ule d;
+    public final long e;
+    public final String f;
+    public final String h;
 
-    public x2b(y2b y2bVar) {
-        this.a = y2bVar;
+    public x2b(boolean[] zArr, int i, Context context, ule uleVar, long j, String str, String str2) {
+        this.a = zArr;
+        this.b = i;
+        this.c = context;
+        this.d = uleVar;
+        this.e = j;
+        this.f = str;
+        this.h = str2;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        y2b y2bVar = this.a;
-        zya zyaVar = y2bVar.t0;
-        y2bVar.D0 = y2bVar.C0;
-        y2bVar.d(y2bVar.f0);
-        tpc[] tpcVarArr = y2bVar.e;
-        int i = 2 - y2bVar.C0;
-        tpcVarArr[i] = (tpc) y2bVar.h0.f;
-        s7b.m1(y2bVar.d[i].getImageReceiver(), tpcVarArr[2 - y2bVar.C0].document, 160);
-        xpc xpcVar = (xpc) y2bVar.i0.f;
-        if (xpcVar != null) {
-            cn l = cn.l(b6f.w0, 7, xpcVar.document);
-            l.m = true;
-            l.t();
+    public final void onClick(View view) {
+        boolean[] zArr = this.a;
+        if (zArr[0]) {
+            return;
         }
-        nm.r(zyaVar);
-        nm.i3(zyaVar, 2500L);
+        zArr[0] = true;
+        int i = this.b;
+        e eVar = new e(zArr, i, this.c, this.d, (byte) 9);
+        long j = this.e;
+        int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+        String str = this.f;
+        if (i2 != 0) {
+            eVar.a(Long.valueOf(j), str);
+            return;
+        }
+        ?? tLMethod = new TLMethod();
+        tLMethod.slug = this.h.concat("-1");
+        ConnectionsManager.getInstance(i).sendRequest(tLMethod, new sua(eVar, str, (byte) 5));
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setColor(textPaint.linkColor);
+        textPaint.setUnderlineText(false);
     }
 }

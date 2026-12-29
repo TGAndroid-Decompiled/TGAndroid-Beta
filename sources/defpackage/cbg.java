@@ -1,133 +1,137 @@
 package defpackage;
 
-import java.util.AbstractSet;
-import java.util.Iterator;
-import java.util.Map;
-public final class cbg extends AbstractSet {
-    public final byte a;
-    public final hr2 b;
+import android.os.IInterface;
+import android.os.Parcel;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.data.DataHolder;
+public abstract class cbg extends h5g implements IInterface {
+    public cbg() {
+        super("com.google.android.gms.wearable.internal.IWearableCallbacks", (byte) 12);
+    }
 
-    public cbg(hr2 hr2Var, byte b) {
-        this.a = b;
-        this.b = hr2Var;
+    public void T(zih zihVar) {
+        throw new UnsupportedOperationException();
+    }
+
+    public void U() {
+        throw new UnsupportedOperationException();
     }
 
     @Override
-    public final void clear() {
-        byte b = this.a;
-        hr2 hr2Var = this.b;
-        switch (b) {
-            case 0:
-                hr2Var.clear();
-                return;
+    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
+        switch (i) {
+            case 2:
+                j0h j0hVar = (j0h) bng.a(parcel, j0h.CREATOR);
+                throw mob.o(parcel);
+            case 3:
+                rgh rghVar = (rgh) bng.a(parcel, rgh.CREATOR);
+                throw mob.o(parcel);
+            case 4:
+                m1h m1hVar = (m1h) bng.a(parcel, m1h.CREATOR);
+                throw mob.o(parcel);
+            case 5:
+                DataHolder dataHolder = (DataHolder) bng.a(parcel, DataHolder.CREATOR);
+                throw mob.o(parcel);
+            case 6:
+                bwg bwgVar = (bwg) bng.a(parcel, bwg.CREATOR);
+                throw mob.o(parcel);
+            case 7:
+                bng.b(parcel);
+                T((zih) bng.a(parcel, zih.CREATOR));
+                break;
+            case 8:
+                f2h f2hVar = (f2h) bng.a(parcel, f2h.CREATOR);
+                throw mob.o(parcel);
+            case 9:
+                o2h o2hVar = (o2h) bng.a(parcel, o2h.CREATOR);
+                throw mob.o(parcel);
+            case 10:
+                d1h d1hVar = (d1h) bng.a(parcel, d1h.CREATOR);
+                throw mob.o(parcel);
+            case 11:
+                Status status = (Status) bng.a(parcel, Status.CREATOR);
+                bng.b(parcel);
+                U();
+                break;
+            case 12:
+                rjh rjhVar = (rjh) bng.a(parcel, rjh.CREATOR);
+                throw mob.o(parcel);
+            case 13:
+                s0h s0hVar = (s0h) bng.a(parcel, s0h.CREATOR);
+                throw mob.o(parcel);
+            case 14:
+                hfh hfhVar = (hfh) bng.a(parcel, hfh.CREATOR);
+                throw mob.o(parcel);
+            case 15:
+                cog cogVar = (cog) bng.a(parcel, cog.CREATOR);
+                throw mob.o(parcel);
+            case 16:
+                cog cogVar2 = (cog) bng.a(parcel, cog.CREATOR);
+                throw mob.o(parcel);
+            case 17:
+                jxg jxgVar = (jxg) bng.a(parcel, jxg.CREATOR);
+                throw mob.o(parcel);
+            case 18:
+                vxg vxgVar = (vxg) bng.a(parcel, vxg.CREATOR);
+                throw mob.o(parcel);
+            case 19:
+                slg slgVar = (slg) bng.a(parcel, slg.CREATOR);
+                throw mob.o(parcel);
+            case 20:
+                cmg cmgVar = (cmg) bng.a(parcel, cmg.CREATOR);
+                throw mob.o(parcel);
+            case 21:
+            case 24:
+            case 25:
+            case 31:
+            case 32:
+            case 33:
             default:
-                hr2Var.clear();
-                return;
-        }
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        byte b = this.a;
-        hr2 hr2Var = this.b;
-        switch (b) {
-            case 0:
-                Map n = hr2Var.n();
-                if (n != null) {
-                    return n.entrySet().contains(obj);
-                }
-                if (obj instanceof Map.Entry) {
-                    Map.Entry entry = (Map.Entry) obj;
-                    int x = hr2Var.x(entry.getKey());
-                    if (x != -1) {
-                        Object[] objArr = hr2Var.e;
-                        objArr.getClass();
-                        if (b9i.a(objArr[x], entry.getValue())) {
-                            return true;
-                        }
-                    }
-                }
                 return false;
-            default:
-                return hr2Var.containsKey(obj);
+            case 22:
+                xwg xwgVar = (xwg) bng.a(parcel, xwg.CREATOR);
+                throw mob.o(parcel);
+            case 23:
+                mwg mwgVar = (mwg) bng.a(parcel, mwg.CREATOR);
+                throw mob.o(parcel);
+            case 26:
+                r4h r4hVar = (r4h) bng.a(parcel, r4h.CREATOR);
+                throw mob.o(parcel);
+            case 27:
+                phh phhVar = (phh) bng.a(parcel, phh.CREATOR);
+                throw mob.o(parcel);
+            case 28:
+                iyg iygVar = (iyg) bng.a(parcel, iyg.CREATOR);
+                throw mob.o(parcel);
+            case 29:
+                qzg qzgVar = (qzg) bng.a(parcel, qzg.CREATOR);
+                throw mob.o(parcel);
+            case 30:
+                tyg tygVar = (tyg) bng.a(parcel, tyg.CREATOR);
+                throw mob.o(parcel);
+            case 34:
+                nih nihVar = (nih) bng.a(parcel, nih.CREATOR);
+                throw mob.o(parcel);
+            case 35:
+                v1h v1hVar = (v1h) bng.a(parcel, v1h.CREATOR);
+                throw mob.o(parcel);
+            case 36:
+                fgh fghVar = (fgh) bng.a(parcel, fgh.CREATOR);
+                throw mob.o(parcel);
+            case 37:
+                wzg wzgVar = (wzg) bng.a(parcel, wzg.CREATOR);
+                throw mob.o(parcel);
+            case 38:
+                rog rogVar = (rog) bng.a(parcel, rog.CREATOR);
+                throw mob.o(parcel);
+            case 39:
+                y2h y2hVar = (y2h) bng.a(parcel, y2h.CREATOR);
+                throw mob.o(parcel);
+            case 40:
+                afi afiVar = (afi) bng.a(parcel, afi.CREATOR);
+                throw mob.o(parcel);
         }
-    }
-
-    @Override
-    public final Iterator iterator() {
-        byte b = this.a;
-        hr2 hr2Var = this.b;
-        switch (b) {
-            case 0:
-                Map n = hr2Var.n();
-                if (n != null) {
-                    return n.entrySet().iterator();
-                }
-                return new sag(hr2Var, (byte) 1);
-            default:
-                Map n2 = hr2Var.n();
-                if (n2 != null) {
-                    return n2.keySet().iterator();
-                }
-                return new sag(hr2Var, (byte) 0);
-        }
-    }
-
-    @Override
-    public final boolean remove(Object obj) {
-        byte b = this.a;
-        hr2 hr2Var = this.b;
-        switch (b) {
-            case 0:
-                Map n = hr2Var.n();
-                if (n != null) {
-                    return n.entrySet().remove(obj);
-                }
-                if (obj instanceof Map.Entry) {
-                    Map.Entry entry = (Map.Entry) obj;
-                    if (!hr2Var.t()) {
-                        int w = hr2Var.w();
-                        Object key = entry.getKey();
-                        Object value = entry.getValue();
-                        Object obj2 = hr2Var.b;
-                        obj2.getClass();
-                        int[] iArr = hr2Var.c;
-                        iArr.getClass();
-                        Object[] objArr = hr2Var.d;
-                        objArr.getClass();
-                        Object[] objArr2 = hr2Var.e;
-                        objArr2.getClass();
-                        int a = p3i.a(key, value, w, obj2, iArr, objArr, objArr2);
-                        if (a != -1) {
-                            hr2Var.r(a, w);
-                            hr2Var.h--;
-                            hr2Var.f += 32;
-                            return true;
-                        }
-                    }
-                }
-                return false;
-            default:
-                Map n2 = hr2Var.n();
-                if (n2 != null) {
-                    return n2.keySet().remove(obj);
-                }
-                if (hr2Var.z(obj) != hr2.y) {
-                    return true;
-                }
-                return false;
-        }
-    }
-
-    @Override
-    public final int size() {
-        byte b = this.a;
-        hr2 hr2Var = this.b;
-        switch (b) {
-            case 0:
-                return hr2Var.size();
-            default:
-                return hr2Var.size();
-        }
+        parcel2.writeNoException();
+        return true;
     }
 }

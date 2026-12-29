@@ -9,8 +9,8 @@ public final class ca extends c4 {
     public final String c;
     public final String d;
     public final long e;
-    public static final el6 f = new el6("AdBreakStatus", null);
-    public static final Parcelable.Creator<ca> CREATOR = new oig((byte) 8);
+    public static final zl6 f = new zl6("AdBreakStatus", null);
+    public static final Parcelable.Creator<ca> CREATOR = new img((byte) 8);
 
     public ca(long j, long j2, String str, String str2, long j3) {
         this.a = j;
@@ -28,7 +28,7 @@ public final class ca extends c4 {
             return false;
         }
         ca caVar = (ca) obj;
-        if (this.a == caVar.a && this.b == caVar.b && gf1.d(this.c, caVar.c) && gf1.d(this.d, caVar.d) && this.e == caVar.e) {
+        if (this.a == caVar.a && this.b == caVar.b && hf1.d(this.c, caVar.c) && hf1.d(this.d, caVar.d) && this.e == caVar.e) {
             return true;
         }
         return false;
@@ -40,15 +40,15 @@ public final class ca extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = wwh.r(parcel, 20293);
-        wwh.q(parcel, 2, 8);
+        int r = n0i.r(parcel, 20293);
+        n0i.q(parcel, 2, 8);
         parcel.writeLong(this.a);
-        wwh.q(parcel, 3, 8);
+        n0i.q(parcel, 3, 8);
         parcel.writeLong(this.b);
-        wwh.l(parcel, 4, this.c);
-        wwh.l(parcel, 5, this.d);
-        wwh.q(parcel, 6, 8);
+        n0i.l(parcel, 4, this.c);
+        n0i.l(parcel, 5, this.d);
+        n0i.q(parcel, 6, 8);
         parcel.writeLong(this.e);
-        wwh.s(parcel, r);
+        n0i.s(parcel, r);
     }
 }

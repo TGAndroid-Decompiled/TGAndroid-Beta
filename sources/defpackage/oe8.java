@@ -1,99 +1,110 @@
 package defpackage;
-public final class oe8 implements a8f {
-    public final byte a;
-    public final we8 b;
-    public final ze8 c;
 
-    public oe8(we8 we8Var, ze8 ze8Var, byte b) {
+import java.util.List;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
+import org.webrtc.RtcCertificatePem;
+import org.webrtc.SessionDescription;
+public final class oe8 implements NativeLifecycleLock.NativeCallable, NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativePointerRunnable {
+    public final byte a;
+    public final PeerConnection b;
+
+    public oe8(PeerConnection peerConnection, byte b) {
         this.a = b;
-        this.b = we8Var;
-        this.c = ze8Var;
+        this.b = peerConnection;
     }
 
     @Override
-    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
+    public final Object call() {
+        PeerConnection.PeerConnectionState lambda$connectionState$43;
+        PeerConnection.IceConnectionState lambda$iceConnectionState$42;
+        SessionDescription lambda$getRemoteDescription$1;
+        Long lambda$getNativePeerConnection$49;
+        List lambda$getSenders$21;
+        PeerConnection.SignalingState lambda$signalingState$41;
+        List lambda$getTransceivers$23;
+        PeerConnection.IceGatheringState lambda$iceGatheringState$44;
+        List lambda$getReceivers$22;
+        SessionDescription lambda$getLocalDescription$0;
+        RtcCertificatePem lambda$getCertificate$2;
         byte b = this.a;
-        ze8 ze8Var = this.c;
-        we8 we8Var = this.b;
+        PeerConnection peerConnection = this.b;
         switch (b) {
             case 0:
-                Long l = (Long) obj;
-                Runnable runnable = (Runnable) obj2;
-                Boolean bool = (Boolean) obj3;
-                Long l2 = (Long) obj4;
-                long currentTimeMillis = System.currentTimeMillis();
-                bf8 bf8Var = we8Var.x;
-                d50 d50Var = bf8Var.q2;
-                pkb pkbVar = (pkb) d50Var.c;
-                if (pkbVar == null) {
-                    ((hkb) bf8Var.u1).g(false);
-                    bf8Var.setActive(true);
-                    bf8Var.x3 = false;
-                    bf8Var.M0 = new av2(runnable, (byte) 5);
-                    if (bool.booleanValue()) {
-                        bf8Var.W0(false);
-                    }
-                    nm.i3(runnable, 400L);
-                    return;
-                }
-                pkbVar.firstFrameRendered = false;
-                d50Var.a = false;
-                pkbVar.setOnReadyListener(new od8(runnable, currentTimeMillis, (byte) 1));
-                ((hkb) bf8Var.u1).g(false);
-                sa9 sa9Var = bf8Var.d0;
-                if (sa9Var != null) {
-                    sa9Var.setAnimation(ze8Var.u);
-                }
-                if (bf8Var.v2 > 0 && l.longValue() > bf8Var.v2 - 1400) {
-                    l = 0L;
-                }
-                bf8Var.I0(l.longValue(), true);
-                bf8Var.x3 = false;
-                nm.i3(runnable, 400L);
-                if (bool.booleanValue()) {
-                    bf8Var.W0(false);
-                    return;
-                }
+                lambda$connectionState$43 = peerConnection.lambda$connectionState$43();
+                return lambda$connectionState$43;
+            case 1:
+            case 2:
+            case 6:
+            case 7:
+            default:
+                lambda$getCertificate$2 = peerConnection.lambda$getCertificate$2();
+                return lambda$getCertificate$2;
+            case 3:
+                lambda$iceConnectionState$42 = peerConnection.lambda$iceConnectionState$42();
+                return lambda$iceConnectionState$42;
+            case 4:
+                lambda$getRemoteDescription$1 = peerConnection.lambda$getRemoteDescription$1();
+                return lambda$getRemoteDescription$1;
+            case 5:
+                lambda$getNativePeerConnection$49 = peerConnection.lambda$getNativePeerConnection$49();
+                return lambda$getNativePeerConnection$49;
+            case 8:
+                lambda$getSenders$21 = peerConnection.lambda$getSenders$21();
+                return lambda$getSenders$21;
+            case 9:
+                lambda$signalingState$41 = peerConnection.lambda$signalingState$41();
+                return lambda$signalingState$41;
+            case 10:
+                lambda$getTransceivers$23 = peerConnection.lambda$getTransceivers$23();
+                return lambda$getTransceivers$23;
+            case 11:
+                lambda$iceGatheringState$44 = peerConnection.lambda$iceGatheringState$44();
+                return lambda$iceGatheringState$44;
+            case 12:
+                lambda$getReceivers$22 = peerConnection.lambda$getReceivers$22();
+                return lambda$getReceivers$22;
+            case 13:
+                lambda$getLocalDescription$0 = peerConnection.lambda$getLocalDescription$0();
+                return lambda$getLocalDescription$0;
+        }
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        PeerConnection peerConnection = this.b;
+        switch (b) {
+            case 1:
+                peerConnection.lambda$stopRtcEventLog$40();
+                return;
+            case 6:
+                peerConnection.lambda$close$45();
                 return;
             default:
-                Long l3 = (Long) obj;
-                Runnable runnable2 = (Runnable) obj2;
-                Boolean bool2 = (Boolean) obj3;
-                Long l4 = (Long) obj4;
-                long currentTimeMillis2 = System.currentTimeMillis();
-                bf8 bf8Var2 = we8Var.x;
-                d50 d50Var2 = bf8Var2.q2;
-                pkb pkbVar2 = (pkb) d50Var2.c;
-                if (pkbVar2 == null) {
-                    ((hkb) bf8Var2.u1).g(false);
-                    bf8Var2.setActive(true);
-                    bf8Var2.x3 = false;
-                    bf8Var2.M0 = new av2(runnable2, (byte) 6);
-                    if (bool2.booleanValue()) {
-                        bf8Var2.W0(false);
-                    }
-                    nm.i3(runnable2, 400L);
-                    return;
-                }
-                pkbVar2.firstFrameRendered = false;
-                d50Var2.a = false;
-                pkbVar2.setOnReadyListener(new od8(runnable2, currentTimeMillis2, (byte) 2));
-                ((hkb) bf8Var2.u1).g(false);
-                sa9 sa9Var2 = bf8Var2.d0;
-                if (sa9Var2 != null) {
-                    sa9Var2.setAnimation(ze8Var.u);
-                }
-                if (bf8Var2.v2 > 0 && l3.longValue() > bf8Var2.v2 - 1400) {
-                    l3 = 0L;
-                }
-                bf8Var2.I0(l3.longValue(), true);
-                bf8Var2.x3 = false;
-                nm.i3(runnable2, 400L);
-                if (bool2.booleanValue()) {
-                    bf8Var2.W0(false);
-                    return;
-                }
+                peerConnection.lambda$restartIce$9();
                 return;
         }
+    }
+
+    @Override
+    public final void run(long j) {
+        byte b = this.a;
+        PeerConnection peerConnection = this.b;
+        switch (b) {
+            case 14:
+                peerConnection.lambda$dispose$46(j);
+                return;
+            default:
+                peerConnection.lambda$removeStream$18(j);
+                return;
+        }
+    }
+
+    @Override
+    public final Object call(long j) {
+        Boolean lambda$removeTrack$26;
+        lambda$removeTrack$26 = this.b.lambda$removeTrack$26(j);
+        return lambda$removeTrack$26;
     }
 }

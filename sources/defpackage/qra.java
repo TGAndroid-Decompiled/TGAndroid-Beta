@@ -1,4 +1,7 @@
 package defpackage;
-public interface qra {
-    void a(dk6 dk6Var);
+public final class qra extends lk6 {
+    @Override
+    public final boolean r0() {
+        return true;
+    }
 }

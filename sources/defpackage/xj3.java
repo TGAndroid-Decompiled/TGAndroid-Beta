@@ -1,32 +1,25 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class xj3 implements Runnable {
-    public final byte a;
-    public final yj3 b;
+import j$.util.Objects;
+public final class xj3 extends la {
+    public final long c;
 
-    public xj3(yj3 yj3Var, byte b) {
-        this.a = b;
-        this.b = yj3Var;
+    public xj3(long j) {
+        super(0, false);
+        this.c = j;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        yj3 yj3Var = this.b;
-        switch (b) {
-            case 0:
-                ql3 ql3Var = yj3Var.f0;
-                ValueAnimator valueAnimator = ql3Var.n0;
-                if (valueAnimator != null) {
-                    valueAnimator.start();
-                }
-                ql3Var.o0 = null;
-                return;
-            default:
-                yj3Var.x = false;
-                yj3Var.invalidate();
-                return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if ((obj instanceof xj3) && this.c == ((xj3) obj).c) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.c));
     }
 }

@@ -1,25 +1,28 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 public final class n4e extends TLMethod {
-    public int offer_msg_id;
+    public ArrayList<Integer> order;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return sfd.a(inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override
     public final String getName() {
-        return "payments.acceptStarGiftOnchainOffer";
+        return "messages.reorderQuickReplies";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-71655714);
-        outputSerializedData.writeInt32(this.offer_msg_id);
+        outputSerializedData.writeInt32(1613961479);
+        Vector.serializeInt(outputSerializedData, this.order);
     }
 }

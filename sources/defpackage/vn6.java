@@ -1,44 +1,43 @@
 package defpackage;
-
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PremiumPreviewFragment;
 public final class vn6 implements Runnable {
     public final byte a;
-    public final zn6 b;
+    public final wn6 b;
 
-    public vn6(zn6 zn6Var, byte b) {
+    public vn6(wn6 wn6Var, byte b) {
         this.a = b;
-        this.b = zn6Var;
+        this.b = wn6Var;
     }
 
     @Override
     public final void run() {
-        int i;
         byte b = this.a;
-        zn6 zn6Var = this.b;
+        wn6 wn6Var = this.b;
         switch (b) {
             case 0:
-                zn6Var.o();
+                xn6 xn6Var = wn6Var.d;
+                if (wn6Var.b) {
+                    boolean z = xn6Var.Q;
+                    ic9 ic9Var = xn6Var.P;
+                    rj1 rj1Var = xn6Var.n;
+                    if (z && System.currentTimeMillis() - wn6Var.a >= 10000) {
+                        rj1Var.setAnimation(ic9Var);
+                        ic9Var.J(0, false, false);
+                        ic9Var.v0 = new vn6(wn6Var, (byte) 1);
+                        rj1Var.d();
+                        wn6Var.a = System.currentTimeMillis();
+                    }
+                    rj1Var.postDelayed(wn6Var.c, 1000L);
+                    return;
+                }
                 return;
             case 1:
-                PremiumPreviewFragment premiumPreviewFragment = new PremiumPreviewFragment(0, "sms");
-                po6 po6Var = zn6Var.w;
-                i = ((e) po6Var).currentAccount;
-                premiumPreviewFragment.setCurrentAccount(i);
-                po6Var.presentFragment(premiumPreviewFragment);
-                return;
-            case 2:
-                po6 po6Var2 = zn6Var.w;
-                po6Var2.a2(0, true, null, true);
-                po6Var2.P1(ki6.M0(2131745632, null), ki6.M0(2131751944, null));
-                return;
-            case 3:
-                po6 po6Var3 = zn6Var.w;
-                po6Var3.a2(0, true, null, true);
-                po6Var3.P1(ki6.M0(2131745632, null), ki6.M0(2131751944, null));
+                nm.h3(new vn6(wn6Var, (byte) 2));
                 return;
             default:
-                zn6Var.b.setLoading(false);
+                xn6 xn6Var2 = wn6Var.d;
+                ic9 ic9Var2 = xn6Var2.O;
+                ic9Var2.J(0, false, false);
+                xn6Var2.n.setAnimation(ic9Var2);
                 return;
         }
     }

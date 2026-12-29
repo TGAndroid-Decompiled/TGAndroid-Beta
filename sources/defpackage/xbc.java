@@ -1,9 +1,14 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
-public final class xbc extends wbc {
+import org.telegram.tgnet.OutputSerializedData;
+public final class xbc extends sbc {
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.user_id = inputSerializedData.readInt32(z);
+    public final String getName() {
+        return "inputUserSelf";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-138301121);
     }
 }

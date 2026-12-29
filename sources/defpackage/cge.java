@@ -1,37 +1,22 @@
 package defpackage;
 
-import android.content.Context;
-public final class cge extends kd6 {
-    public final byte P;
-    public final dge Q;
+import java.nio.ByteBuffer;
+public abstract class cge {
+    public int a;
+    public ByteBuffer b;
+    public int c;
+    public int d;
 
-    public cge(dge dgeVar, Context context, wie wieVar, byte b) {
-        super(context, wieVar);
-        this.P = b;
-        this.Q = dgeVar;
-    }
-
-    @Override
-    public final int c() {
-        byte b = this.P;
-        dge dgeVar = this.Q;
-        switch (b) {
-            case 0:
-                return dgeVar.a(super.c());
-            default:
-                return dgeVar.a(super.c());
+    public cge() {
+        if (wki.I == null) {
+            wki.I = new wki((byte) 29);
         }
     }
 
-    @Override
-    public final int d(int i) {
-        byte b = this.P;
-        dge dgeVar = this.Q;
-        switch (b) {
-            case 0:
-                return dgeVar.a(i);
-            default:
-                return dgeVar.a(i);
+    public final int a(int i) {
+        if (i < this.d) {
+            return this.b.getShort(this.c + i);
         }
+        return 0;
     }
 }

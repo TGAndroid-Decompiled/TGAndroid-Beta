@@ -17,7 +17,7 @@ public final class gt0 implements Runnable {
                 kt0Var.t0();
                 return;
             default:
-                kt0Var.getSendMessagesHelper().q0(tfa.c("/start", kt0Var.a, null, null, null, false, null, null, null, true, 0, 0, null, false));
+                kt0Var.getSendMessagesHelper().q0(mha.c("/start", kt0Var.a, null, null, null, false, null, null, null, true, 0, 0, null, false));
                 return;
         }
     }

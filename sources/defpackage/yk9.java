@@ -1,32 +1,109 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-public final class yk9 extends a8 {
-    public final int e0;
-    public long f0;
-    public wk9 g0;
+import android.opengl.GLES20;
+import java.io.IOException;
+import java.util.ArrayDeque;
+public final class yk9 extends ei0 {
+    public final fg0 h;
+    public final ype[] i;
+    public int j;
 
-    public yk9(int i, wie wieVar, Context context) {
-        super(0, wieVar, context, false, false);
-        this.e0 = i;
-        setPadding(nm.M(18.0f), 0, nm.M(18.0f), 0);
-        c(aje.y8, aje.z8);
-        setIconColor(-1);
-        this.c.setTranslationX(nm.M(2.0f));
-        this.c.setScaleX(1.2f);
-        this.c.setScaleY(1.2f);
-        a(2);
-        setBackground(null);
-        this.c.addOnAttachStateChangeListener(new ge(this, (byte) 15));
+    public yk9(Context context, boolean z) {
+        super(2, z);
+        try {
+            fg0 fg0Var = new fg0(context, 2131624343, 2131624038);
+            this.h = fg0Var;
+            float[] g = agg.g();
+            fg0Var.h("uTexTransformationMatrix", g);
+            fg0Var.h("uTransformationMatrix", g);
+            fg0Var.h("uRgbMatrix", g);
+            fg0Var.f("aFramePosition", agg.r());
+            this.i = new ype[2];
+        } catch (IOException | p55 e) {
+            throw hef.a(e, -9223372036854775807L);
+        }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-            size = nm.M(250.0f);
+    public final void c(g55 g55Var, n55 n55Var, long j) {
+        boolean z;
+        n55 n55Var2;
+        if (this.j < 2) {
+            z = true;
+        } else {
+            z = false;
         }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), i2);
+        wyh.q(z);
+        super.c(g55Var, n55Var, j);
+        int i = this.j;
+        this.j = i + 1;
+        ArrayDeque arrayDeque = this.a.b;
+        if (arrayDeque.isEmpty()) {
+            n55Var2 = null;
+        } else {
+            n55Var2 = (n55) arrayDeque.getLast();
+        }
+        n55Var2.getClass();
+        this.i[i] = new ype(n55Var2, j);
+    }
+
+    @Override
+    public final void flush() {
+        this.j = 0;
+        super.flush();
+    }
+
+    @Override
+    public final void h(int i, long j) {
+        fg0 fg0Var = this.h;
+        try {
+            GLES20.glUseProgram(fg0Var.a);
+            agg.d();
+            fg0Var.j(i, 0, "uTexSampler");
+            fg0Var.b();
+            GLES20.glDrawArrays(5, 0, 4);
+        } catch (p55 e) {
+            throw hef.a(e, -9223372036854775807L);
+        }
+    }
+
+    public final void j(long j) {
+        int i = this.j;
+        if (i >= 2) {
+            ype[] ypeVarArr = this.i;
+            ype ypeVar = ypeVarArr[1];
+            if (j >= ypeVar.b) {
+                ype ypeVar2 = ypeVarArr[0];
+                ypeVarArr[0] = ypeVar;
+                this.j = i - 1;
+                super.d(ypeVar2.a);
+            }
+        }
+    }
+
+    public final void k() {
+        for (int i = 0; i < this.j; i++) {
+            super.d(this.i[i].a);
+        }
+        this.j = 0;
+    }
+
+    @Override
+    public final void release() {
+        try {
+            this.a.b();
+            try {
+                this.h.c();
+            } catch (p55 e) {
+                throw new hef(e);
+            }
+        } catch (p55 e2) {
+            throw new hef(e2);
+        }
+    }
+
+    @Override
+    public final void d(n55 n55Var) {
     }
 }

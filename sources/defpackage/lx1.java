@@ -2,7 +2,7 @@ package defpackage;
 
 import android.graphics.Canvas;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class lx1 implements d8f {
+public final class lx1 implements ubf {
     public final byte a;
     public final ChatActivityEnterView b;
 
@@ -21,7 +21,7 @@ public final class lx1 implements d8f {
                 chatActivityEnterView.y0((Canvas) obj, false);
                 return;
             case 1:
-                chatActivityEnterView.I1((ylc) obj);
+                chatActivityEnterView.I1((qoc) obj);
                 return;
             default:
                 CharSequence charSequence = (CharSequence) obj;

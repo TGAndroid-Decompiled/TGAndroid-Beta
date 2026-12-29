@@ -53,17 +53,17 @@ public final class jt0 extends View {
     }
 
     public final void b() {
-        mta mtaVar;
-        mta mtaVar2;
-        mta mtaVar3;
+        gva gvaVar;
+        gva gvaVar2;
+        gva gvaVar3;
         kt0 kt0Var = this.w;
-        mtaVar = ((e) kt0Var).simpleActionBar;
-        View backButton = mtaVar.getBackButton();
+        gvaVar = ((e) kt0Var).simpleActionBar;
+        View backButton = gvaVar.getBackButton();
         if (backButton != null && this.f != null) {
-            mtaVar2 = ((e) kt0Var).simpleActionBar;
-            if (mtaVar2.getHeight() != 0) {
-                mtaVar3 = ((e) kt0Var).simpleActionBar;
-                float height = (backButton.getHeight() / 2.0f) + backButton.getY() + mtaVar3.getTop();
+            gvaVar2 = ((e) kt0Var).simpleActionBar;
+            if (gvaVar2.getHeight() != 0) {
+                gvaVar3 = ((e) kt0Var).simpleActionBar;
+                float height = (backButton.getHeight() / 2.0f) + backButton.getY() + gvaVar3.getTop();
                 float max = (Math.max(this.n, this.r) + nm.M(36.0f)) / 2.0f;
                 float height2 = backButton.getHeight() / 2.0f;
                 float f = height + height2;
@@ -78,22 +78,22 @@ public final class jt0 extends View {
         String p;
         String i;
         kt0 kt0Var = this.w;
-        qzc b2 = kt0Var.getMessagesController().b2(Long.valueOf(kt0Var.a));
-        int themedColor = kt0Var.getThemedColor(aje.A6);
+        k2d b2 = kt0Var.getMessagesController().b2(Long.valueOf(kt0Var.a));
+        int themedColor = kt0Var.getThemedColor(yle.A6);
         TextPaint textPaint = this.b;
         textPaint.setColor(themedColor);
-        int themedColor2 = kt0Var.getThemedColor(aje.s6);
+        int themedColor2 = kt0Var.getThemedColor(yle.s6);
         TextPaint textPaint2 = this.c;
         textPaint2.setColor(themedColor2);
         if (b2 == null) {
             r = "";
             p = null;
         } else {
-            r = n6f.r(b2);
-            p = n6f.p(b2);
+            r = faf.r(b2);
+            p = faf.p(b2);
         }
         if (TextUtils.isEmpty(p)) {
-            i = ki6.M0(2131753111, null);
+            i = fj6.M0(2131753111, null);
         } else {
             i = h50.i("@", p);
         }
@@ -131,7 +131,7 @@ public final class jt0 extends View {
                 if (qqVar != null) {
                     if (kt0Var.w) {
                         float f9 = kt0Var.x;
-                        float interpolation = h63.g.getInterpolation(Math.min(1.0f, 1.15f * f9));
+                        float interpolation = i63.g.getInterpolation(Math.min(1.0f, 1.15f * f9));
                         RectF rectF4 = (RectF) qqVar.a;
                         rectF3.set(nm.V1(rectF4.left, rectF2.left, interpolation), nm.V1(rectF4.top, rectF2.top, interpolation), nm.V1(rectF4.right, rectF2.right, interpolation), nm.V1(rectF4.bottom, rectF2.bottom, interpolation));
                         f = f9;
@@ -165,15 +165,15 @@ public final class jt0 extends View {
                         textPaint = textPaint3;
                         rectF = rectF5;
                         f4 = 0.0f;
-                        a(canvas, ((xr1) qqVar.f).e, (RectF) qqVar.b, f10, min, nm.V1(1.0f, 0.6f, 1.0f - min));
-                        a(canvas, ((xr1) qqVar.f).getSubtitleTextView(), (RectF) qqVar.d, f10, min, 1.0f);
+                        a(canvas, ((zr1) qqVar.f).e, (RectF) qqVar.b, f10, min, nm.V1(1.0f, 0.6f, 1.0f - min));
+                        a(canvas, ((zr1) qqVar.f).getSubtitleTextView(), (RectF) qqVar.d, f10, min, 1.0f);
                     } else {
                         textPaint = textPaint3;
                         f4 = 0.0f;
                         f3 = 2.0f;
                         rectF = rectF5;
                     }
-                    hua titleTextView = ((xr1) qqVar.f).getTitleTextView();
+                    bwa titleTextView = ((zr1) qqVar.f).getTitleTextView();
                     float textSize = titleTextView.getTextPaint().getTextSize();
                     if (textSize > f4) {
                         f5 = textPaint.getTextSize() / textSize;

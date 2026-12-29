@@ -1,28 +1,30 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class a8d extends TLObject {
-    public static final int a = 0;
-    public int hidden_at;
-    public cic peer;
+import org.telegram.tgnet.Vector;
+public final class a8d extends z7d {
+    public long hash;
+    public ArrayList<srb> tones = new ArrayList<>();
 
     @Override
     public final String getName() {
-        return "feed.hiddenChannel";
+        return "aicompose.tones";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.peer = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.hidden_at = inputSerializedData.readInt32(z);
+        this.hash = inputSerializedData.readInt64(z);
+        this.tones = Vector.deserialize(inputSerializedData, new wxc((byte) 23), z);
+        this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1310347068);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.hidden_at);
+        outputSerializedData.writeInt32(1822232318);
+        outputSerializedData.writeInt64(this.hash);
+        Vector.serialize(outputSerializedData, this.tones);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

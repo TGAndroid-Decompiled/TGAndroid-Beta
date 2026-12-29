@@ -2,51 +2,25 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class lwc extends zsc {
-    public hic notify_settings;
-    public ugc peer;
+public final class lwc extends rvc {
+    public long channel_id;
+    public boolean enabled;
 
     @Override
     public final String getName() {
-        return "updateNotifySettings";
+        return "updateChannelViewForumAsMessages";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        TLObject tLObject;
-        int readInt32 = inputSerializedData.readInt32(z);
-        switch (readInt32) {
-            case -1613493288:
-                tLObject = new TLObject();
-                break;
-            case -1261946036:
-                tLObject = new TLObject();
-                break;
-            case -1103664743:
-                tLObject = new TLObject();
-                break;
-            case -1073230141:
-                tLObject = new TLObject();
-                break;
-            case -703403793:
-                tLObject = new TLObject();
-                break;
-            case 577659656:
-                tLObject = new TLObject();
-                break;
-            default:
-                tLObject = null;
-                break;
-        }
-        this.peer = (ugc) TLObject.TLdeserialize("NotifyPeer", tLObject, inputSerializedData, readInt32, z);
-        this.notify_settings = hic.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.channel_id = inputSerializedData.readInt64(z);
+        this.enabled = inputSerializedData.readBool(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1094555409);
-        this.peer.serializeToStream(outputSerializedData);
-        this.notify_settings.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(129403168);
+        outputSerializedData.writeInt64(this.channel_id);
+        outputSerializedData.writeBool(this.enabled);
     }
 }

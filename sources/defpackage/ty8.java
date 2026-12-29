@@ -1,32 +1,34 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class ty8 implements RequestDelegate {
-    public final byte a;
-    public final vy8 b;
+import android.os.Handler;
+public final class ty8 implements ha6 {
+    public static final ty8 r = new ty8();
+    public int a;
+    public int b;
+    public Handler e;
+    public boolean c = true;
+    public boolean d = true;
+    public final ja6 f = new ja6(this);
+    public final zh8 h = new zh8(this, (byte) 29);
+    public final nk4 n = new nk4(this);
 
-    public ty8(vy8 vy8Var, byte b) {
-        this.a = b;
-        this.b = vy8Var;
+    public final void a() {
+        int i = this.b + 1;
+        this.b = i;
+        if (i == 1) {
+            if (this.c) {
+                this.f.e(x96.ON_RESUME);
+                this.c = false;
+                return;
+            }
+            Handler handler = this.e;
+            handler.getClass();
+            handler.removeCallbacks(this.h);
+        }
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        vy8 vy8Var = this.b;
-        switch (b) {
-            case 0:
-                ?? tLMethod = new TLMethod();
-                tLMethod.suggestion = "VALIDATE_PASSWORD";
-                tLMethod.peer = new TLObject();
-                vy8Var.c.getConnectionsManager().sendRequest(tLMethod, new ty8(vy8Var, (byte) 1));
-                return;
-            default:
-                vy8Var.c.getMessagesController().e3(true);
-                return;
-        }
+    public final ja6 m() {
+        return this.f;
     }
 }

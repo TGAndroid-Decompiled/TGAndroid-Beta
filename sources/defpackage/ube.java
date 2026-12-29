@@ -1,47 +1,45 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class ube extends TLMethod {
-    private int flags;
-    public w2c password;
+    public y6c call;
+    public int flags;
+    public boolean start;
+    public String title;
+    public boolean video;
+    public boolean video_portrait;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (-422514943 != i) {
-            tLObject = null;
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.dcs = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (gjd) TLObject.TLdeserialize("wallet.secretPhraseParts", tLObject, inputSerializedData, i, z);
+        return y1d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "wallet.exportSecretPhrase";
+        return "phone.toggleGroupCallRecord";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(-1871197780);
-        int i = this.flags;
-        if (this.password != null) {
-            z = true;
-        } else {
+        outputSerializedData.writeInt32(-248985848);
+        boolean z = true;
+        int flag = TLObject.setFlag(this.flags, 1, this.start);
+        this.flags = flag;
+        if (this.title == null) {
             z = false;
         }
-        int flag = TLObject.setFlag(i, 1, z);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.password.serializeToStream(outputSerializedData);
+        int flag2 = TLObject.setFlag(flag, 2, z);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        this.call.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.title);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeBool(this.video_portrait);
         }
     }
 }

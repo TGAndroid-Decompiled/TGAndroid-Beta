@@ -1,119 +1,17 @@
 package defpackage;
+public final class w1h implements s08 {
+    public static final w1h a = new Object();
 
-import sun.misc.Unsafe;
-public final class w1h extends i5f {
-    public final byte b;
-
-    public w1h(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
+    static {
+        zkg.l(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, new edg(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final double A(Object obj, long j) {
-        switch (this.b) {
-            case 0:
-                return Double.longBitsToDouble(this.a.getLong(obj, j));
-            default:
-                return Double.longBitsToDouble(this.a.getLong(obj, j));
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
         }
-    }
-
-    @Override
-    public final byte B(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                if (y1h.h) {
-                    return y1h.m(j, obj);
-                }
-                return y1h.n(j, obj);
-            default:
-                if (y1h.h) {
-                    return y1h.m(j, obj);
-                }
-                return y1h.n(j, obj);
-        }
-    }
-
-    @Override
-    public final void m(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-        }
-    }
-
-    @Override
-    public final void n(Object obj, long j, float f) {
-        byte b = this.b;
-        int floatToIntBits = Float.floatToIntBits(f);
-        switch (b) {
-            case 0:
-                this.a.putInt(obj, j, floatToIntBits);
-                return;
-            default:
-                this.a.putInt(obj, j, floatToIntBits);
-                return;
-        }
-    }
-
-    @Override
-    public final void o(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (y1h.h) {
-                    y1h.b(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    y1h.e(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-            default:
-                if (y1h.h) {
-                    y1h.b(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    y1h.e(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-        }
-    }
-
-    @Override
-    public final boolean y(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                if (y1h.h) {
-                    if (y1h.m(j, obj) == 0) {
-                        return false;
-                    }
-                } else if (y1h.n(j, obj) == 0) {
-                    return false;
-                }
-                return true;
-            default:
-                if (y1h.h) {
-                    if (y1h.m(j, obj) == 0) {
-                        return false;
-                    }
-                } else if (y1h.n(j, obj) == 0) {
-                    return false;
-                }
-                return true;
-        }
-    }
-
-    @Override
-    public final float z(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                return Float.intBitsToFloat(this.a.getInt(obj, j));
-            default:
-                return Float.intBitsToFloat(this.a.getInt(obj, j));
-        }
+        throw new ClassCastException();
     }
 }

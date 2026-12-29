@@ -6,23 +6,23 @@ import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class kud extends TLMethod {
-    public h2c channel;
-    public boolean hidden;
+    public y4c channel;
+    public oac stickerset;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override
     public final String getName() {
-        return "feed.setChannelHidden";
+        return "channels.setStickers";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(513165041);
+        outputSerializedData.writeInt32(-359881479);
         this.channel.serializeToStream(outputSerializedData);
-        outputSerializedData.writeBool(this.hidden);
+        this.stickerset.serializeToStream(outputSerializedData);
     }
 }

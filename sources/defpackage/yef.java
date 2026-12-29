@@ -1,7 +1,7 @@
 package defpackage;
 
-import java.lang.annotation.Retention;
-import java.lang.annotation.RetentionPolicy;
-@Retention(RetentionPolicy.RUNTIME)
-public @interface yef {
+import android.content.Context;
+import java.util.concurrent.Executor;
+public interface yef {
+    aff a(Context context, xn2 xn2Var, zef zefVar, Executor executor, long j, boolean z);
 }

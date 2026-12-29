@@ -1,54 +1,33 @@
 package defpackage;
-
-import android.app.Activity;
-import android.view.View;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
-public final class ay2 implements View.OnClickListener {
+public final class ay2 implements Runnable {
     public final byte a;
-    public final my2 b;
+    public final oy2 b;
 
-    public ay2(my2 my2Var, byte b) {
+    public ay2(oy2 oy2Var, byte b) {
         this.a = b;
-        this.b = my2Var;
+        this.b = oy2Var;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void run() {
         byte b = this.a;
-        my2 my2Var = this.b;
+        oy2 oy2Var = this.b;
         switch (b) {
             case 0:
-                my2Var.K = false;
-                my2Var.z.invalidate();
-                my2Var.b();
+                oy2Var.c0 = null;
                 return;
             case 1:
-                Activity activity = my2Var.w;
-                if (activity instanceof LaunchActivity) {
-                    LaunchActivity launchActivity = (LaunchActivity) activity;
-                    if (launchActivity.O() != null && launchActivity.O().getLastFragment() != null) {
-                        launchActivity.O().getLastFragment().dismissCurrentDialog();
-                    }
-                    launchActivity.u0(new PremiumPreviewFragment(0, PremiumPreviewFragment.x0(5)));
+                oy2Var.A.e0(null);
+                d88 d88Var = oy2Var.C;
+                if (d88Var != null) {
+                    d88Var.a();
+                    oy2Var.z.removeView(oy2Var.C);
+                    oy2Var.C = null;
+                    return;
                 }
-                my2Var.K = false;
-                my2Var.z.invalidate();
-                my2Var.b();
-                return;
-            case 2:
-                ky2 ky2Var = my2Var.l;
-                if (ky2Var != null) {
-                    ky2Var.H1();
-                }
-                my2Var.d();
                 return;
             default:
-                ky2 ky2Var2 = my2Var.l;
-                if (ky2Var2 != null) {
-                    ky2Var2.S();
-                }
-                my2Var.d();
+                oy2Var.Q.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(420L).setInterpolator(i63.h).start();
                 return;
         }
     }

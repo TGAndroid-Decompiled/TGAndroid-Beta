@@ -1,61 +1,54 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class aye {
-    public final int a;
-    public final String b;
-    public final String c;
-    public final int d;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class aye implements qg9 {
+    public final dye a;
 
-    public aye(int i, int i2, String str, String str2) {
-        this.a = i;
-        this.b = str;
-        this.c = str2;
-        this.d = i2;
+    public aye(dye dyeVar) {
+        this.a = dyeVar;
     }
 
-    public final ur a() {
-        ?? obj = new Object();
-        obj.a = this.a;
-        obj.c = this.b;
-        obj.d = this.c;
-        obj.b = this.d;
-        return obj;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void f(int i, View view) {
+        dye dyeVar = this.a;
+        ArrayList arrayList = dyeVar.d;
+        if (((cye) arrayList.get(i)).a == 1) {
+            Bundle bundle = new Bundle();
+            bundle.putLong("chat_id", -dyeVar.c);
+            bundle.putBoolean("for_select", true);
+            xxe xxeVar = new xxe(bundle);
+            xxeVar.E0 = dyeVar.e;
+            xxeVar.w = new yxe(this);
+            dyeVar.presentFragment(xxeVar);
         }
-        if (!(obj instanceof aye)) {
-            return false;
+        if (((cye) arrayList.get(i)).a == 2) {
+            TLRPC.TL_forumTopic tL_forumTopic = ((cye) arrayList.get(i)).c;
+            Bundle bundle2 = new Bundle();
+            bundle2.putLong("dialog_id", dyeVar.c);
+            bundle2.putLong("topic_id", tL_forumTopic.id);
+            bundle2.putBoolean("exception", false);
+            j59 j59Var = new j59(bundle2, null);
+            j59Var.s = new zxe(this, tL_forumTopic);
+            dyeVar.presentFragment(j59Var);
         }
-        aye ayeVar = (aye) obj;
-        if (this.a == ayeVar.a && Objects.equals(this.b, ayeVar.b) && Objects.equals(this.c, ayeVar.c) && this.d == ayeVar.d) {
-            return true;
+        if (((cye) arrayList.get(i)).a == 4) {
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(dyeVar.getParentActivity());
+            String M0 = fj6.M0(2131747445, null);
+            ze zeVar = alertDialog$Builder.a;
+            zeVar.V = M0;
+            zeVar.X = fj6.M0(2131747446, null);
+            alertDialog$Builder.j(fj6.M0(2131751521, null), new yxe(this));
+            alertDialog$Builder.g(fj6.M0(2131752532, null), null);
+            dyeVar.showDialog(zeVar);
+            TextView textView = (TextView) zeVar.d(-1);
+            if (textView != null) {
+                ane.X(textView, yle.k7, null);
+            }
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i;
-        int i2 = this.a * 31;
-        int i3 = 0;
-        String str = this.b;
-        if (str != null) {
-            i = str.hashCode();
-        } else {
-            i = 0;
-        }
-        int i4 = (i2 + i) * 31;
-        String str2 = this.c;
-        if (str2 != null) {
-            i3 = str2.hashCode();
-        }
-        return ((i4 + i3) * 31) + this.d;
-    }
-
-    public final String toString() {
-        return "TransformationRequest{outputHeight=" + this.a + ", audioMimeType='" + this.b + "', videoMimeType='" + this.c + "', hdrMode=" + this.d + '}';
     }
 }

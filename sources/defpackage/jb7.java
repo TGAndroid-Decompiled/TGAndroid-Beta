@@ -1,79 +1,94 @@
 package defpackage;
 
 import android.content.Context;
+import android.text.TextPaint;
 import android.view.View;
-import android.widget.FrameLayout;
+import android.view.ViewGroup;
 import java.util.ArrayList;
-public final class jb7 implements View.OnClickListener {
-    public final byte a;
-    public final boolean b;
-    public final FrameLayout c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
+public final class jb7 extends bh9 {
+    public final Context c;
+    public final tn0 d;
+    public final p20 e;
+    public final boolean f;
+    public final i78 h;
 
-    public jb7(FrameLayout frameLayout, boolean z, Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.c = frameLayout;
-        this.b = z;
-        this.d = obj;
-        this.e = obj2;
-        this.f = obj3;
+    public jb7(i78 i78Var, Context context, tn0 tn0Var, p20 p20Var, boolean z) {
+        this.h = i78Var;
+        this.c = context;
+        this.d = tn0Var;
+        this.e = p20Var;
+        this.f = z;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
-        boolean z = this.b;
-        FrameLayout frameLayout = this.c;
-        switch (b) {
-            case 0:
-                qb7 qb7Var = (qb7) frameLayout;
-                Context context = (Context) obj3;
-                vb7 vb7Var = (vb7) obj2;
-                vb7 vb7Var2 = (vb7) obj;
-                wb7 wb7Var = qb7Var.g0;
-                bb7 bb7Var = wb7Var.d;
-                if (!z) {
-                    new u41(wb7Var, wb7Var.J).Q(2131624228, 36, nm.S2(ki6.M0(2131750501, null), -1, 0, new hb7(qb7Var, context, (byte) 0), null)).j();
-                    return;
-                }
-                boolean z2 = bb7Var.k;
-                bb7Var.k = !z2;
-                wb7Var.y = false;
-                if (z2) {
-                    bb7Var.l = false;
-                    if (vb7Var != null) {
-                        vb7Var.a(false, true);
-                    }
-                }
-                vb7Var2.a(bb7Var.k, true);
-                qb7Var.i();
-                qb7Var.l(true);
-                return;
-            default:
-                iqc iqcVar = (iqc) obj3;
-                dmc dmcVar = (dmc) obj2;
-                g16 g16Var = (g16) obj;
-                loa loaVar = ((q29) frameLayout).a;
-                if (!z) {
-                    e5b e5bVar = loaVar.e;
-                    int i = iqcVar.collection_id;
-                    e5bVar.getClass();
-                    ArrayList arrayList = new ArrayList();
-                    arrayList.add(dmcVar);
-                    e5bVar.a(i, arrayList);
-                    u41.b0(loaVar.a).R(dmcVar.gift.getDocument(), nm.X2(ki6.a0(null, null, 2131750273, c3b.s1(dmcVar.gift), iqcVar.title))).j();
+    public final boolean D(ci9 ci9Var) {
+        return true;
+    }
+
+    @Override
+    public final int b() {
+        return this.h.x0.size();
+    }
+
+    @Override
+    public final int d(int i) {
+        ArrayList arrayList = this.h.x0;
+        return vb2.c((dc7) arrayList.get((arrayList.size() - 1) - i)).ordinal();
+    }
+
+    @Override
+    public final void t(ci9 ci9Var, int i) {
+        boolean z;
+        boolean z2;
+        ub7 e;
+        boolean z3;
+        i78 i78Var = this.h;
+        ArrayList arrayList = i78Var.x0;
+        dc7 dc7Var = (dc7) arrayList.get((arrayList.size() - 1) - i);
+        View view = ci9Var.a;
+        if (view instanceof pd2) {
+            pd2 pd2Var = (pd2) view;
+            xb7 xb7Var = i78Var.y0;
+            if (xb7Var != null && (e = xb7Var.e(dc7Var)) != null) {
+                if (e.c != 0) {
+                    z3 = true;
                 } else {
-                    loaVar.e.k(iqcVar.collection_id, dmcVar);
-                    u41.b0(loaVar.a).R(dmcVar.gift.getDocument(), nm.X2(ki6.a0(null, null, 2131749914, c3b.s1(dmcVar.gift), iqcVar.title))).j();
+                    z3 = false;
                 }
-                g16Var.v();
-                loaVar.r();
-                return;
+                z = z3;
+            } else {
+                z = false;
+            }
+            xb7 xb7Var2 = i78Var.y0;
+            if (xb7Var2 != null) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            pd2Var.O3(dc7Var, xb7Var2, z2, z, false);
+        } else if (view instanceof pm1) {
+            ((pm1) view).setMessageObject(dc7Var);
         }
+    }
+
+    @Override
+    public final ci9 x(ViewGroup viewGroup, int i) {
+        lb7 lb7Var = this.h.I0;
+        vb2 vb2Var = vb2.P[i];
+        boolean b = vb2Var.b();
+        Context context = this.c;
+        if (b) {
+            pm1 z = pm1.z(context, vb2Var, false, lb7Var);
+            xn0 xn0Var = new xn0(this.d, z, 10, false);
+            TextPaint textPaint = new TextPaint(1);
+            textPaint.setTypeface(nm.o());
+            textPaint.setTextSize(nm.M(Math.max(16, apa.S0) - 2));
+            textPaint.setColor(-1);
+            z.setPaintsOverride(new cl2(this, textPaint, xn0Var));
+            return new ci9(z);
+        }
+        ib7 ib7Var = new ib7(this, context, t9f.w0, lb7Var);
+        ib7Var.l6 = true;
+        return new ci9(ib7Var);
     }
 }

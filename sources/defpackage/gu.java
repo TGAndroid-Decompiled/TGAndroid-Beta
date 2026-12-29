@@ -4,7 +4,7 @@ import android.net.Uri;
 import android.text.TextUtils;
 import org.telegram.ui.k;
 import org.telegram.ui.l;
-public final class gu implements d8f {
+public final class gu implements ubf {
     public final byte a;
     public final l b;
 
@@ -38,20 +38,20 @@ public final class gu implements d8f {
                 String str2 = (String) obj;
                 if (lVar.P != null && str2 != null) {
                     lVar.l0.k(false);
-                    if (e21.g(Uri.parse(str2), false, null)) {
+                    if (f21.g(Uri.parse(str2), false, null)) {
                         ay ayVar = lVar.O;
                         if (ayVar != null) {
                             ayVar.a(true);
                         }
-                        e21.m(lVar.P, str2, false, false, null);
+                        f21.m(lVar.P, str2, false, false, null);
                         return;
-                    } else if (!e21.n(lVar.P, str2, false)) {
+                    } else if (!f21.n(lVar.P, str2, false)) {
                         k kVar = lVar.y0[0];
                         if (kVar != null && kVar.getWebView() != null) {
                             lVar.y0[0].getWebView().loadUrl(str2);
                             return;
                         } else {
-                            e21.p(str2);
+                            f21.p(str2);
                             return;
                         }
                     } else {
@@ -60,15 +60,15 @@ public final class gu implements d8f {
                 }
                 return;
             default:
-                f21 f21Var = (f21) obj;
-                if (lVar.P != null && f21Var != null) {
+                g21 g21Var = (g21) obj;
+                if (lVar.P != null && g21Var != null) {
                     lVar.l0.k(false);
                     k kVar2 = lVar.y0[0];
                     if (kVar2 != null && kVar2.getWebView() != null) {
-                        lVar.y0[0].getWebView().d(f21Var.c, f21Var.d);
+                        lVar.y0[0].getWebView().d(g21Var.c, g21Var.d);
                         return;
                     } else {
-                        e21.p(f21Var.c);
+                        f21.p(g21Var.c);
                         return;
                     }
                 }

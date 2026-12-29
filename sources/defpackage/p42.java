@@ -1,72 +1,105 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.MotionEvent;
-public final class p42 extends kf9 {
-    public final byte i3;
-    public final Paint j3;
-    public final b52 k3;
+import android.view.ViewPropertyAnimator;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class p42 extends scb {
+    public final byte O;
+    public final Object P;
 
-    public p42(b52 b52Var, Context context, wie wieVar, byte b) {
-        super(context, wieVar);
-        this.i3 = b;
-        switch (b) {
+    public p42(xxe xxeVar, Context context, lp4 lp4Var) {
+        super(context, lp4Var, 0, null);
+        this.O = (byte) 3;
+        this.P = xxeVar;
+    }
+
+    @Override
+    public final void a() {
+        switch (this.O) {
+            case 2:
+                invalidate();
+                ((nsa) this.P).R0();
+                return;
+            default:
+                super.a();
+                return;
+        }
+    }
+
+    @Override
+    public final void e(boolean z, boolean z2) {
+        switch (this.O) {
+            case 3:
+                super.e(z, z2);
+                xxe xxeVar = (xxe) this.P;
+                awe aweVar = xxeVar.n;
+                float f = 1.0f;
+                if (z2) {
+                    ViewPropertyAnimator animate = ((TextView) aweVar.d).animate();
+                    if (z) {
+                        f = 0.0f;
+                    }
+                    animate.alpha(f).start();
+                    return;
+                }
+                ((TextView) aweVar.d).animate().cancel();
+                TextView textView = (TextView) xxeVar.n.d;
+                if (z) {
+                    f = 0.0f;
+                }
+                textView.setAlpha(f);
+                return;
+            default:
+                super.e(z, z2);
+                return;
+        }
+    }
+
+    @Override
+    public final float getTranslationY() {
+        switch (this.O) {
+            case 0:
+                return super.getTranslationY() - ((c52) this.P).e0;
+            default:
+                return super.getTranslationY();
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.O) {
             case 1:
-                this.k3 = b52Var;
-                super(context, wieVar);
-                this.j3 = new Paint();
+                wda wdaVar = ((sda) this.P).d;
+                super.onMeasure(i, nu8.g(wdaVar.e, wdaVar.n - wdaVar.r.getPaddingTop(), 1073741824));
                 return;
             default:
-                this.k3 = b52Var;
-                this.j3 = new Paint();
+                super.onMeasure(i, i2);
                 return;
         }
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        byte b = this.i3;
-        Paint paint = this.j3;
-        float f = 2.1474836E9f;
-        b52 b52Var = this.k3;
-        switch (b) {
+    public final void setTranslationY(float f) {
+        switch (this.O) {
             case 0:
-                if (b52Var.M == 2 && getChildCount() > 0) {
-                    for (int i = 0; i < getChildCount(); i++) {
-                        if (getChildAt(i).getY() < f) {
-                            f = getChildAt(i).getY();
-                        }
-                    }
-                    paint.setColor(aje.v0(null, aje.b5, false));
-                }
-                super.dispatchDraw(canvas);
+                super.setTranslationY(f + ((c52) this.P).e0);
                 return;
             default:
-                if (b52Var.M == 1 && getChildCount() > 0) {
-                    for (int i2 = 0; i2 < getChildCount(); i2++) {
-                        if (getChildAt(i2).getY() < f) {
-                            f = getChildAt(i2).getY();
-                        }
-                    }
-                    paint.setColor(aje.v0(null, aje.b5, false));
-                }
-                super.dispatchDraw(canvas);
+                super.setTranslationY(f);
                 return;
         }
     }
 
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.i3) {
-            case 0:
-                if (this.k3.M != 0) {
-                    return false;
-                }
-                return super.onTouchEvent(motionEvent);
-            default:
-                return super.onTouchEvent(motionEvent);
-        }
+    public p42(int i, y73 y73Var, sda sdaVar, Context context) {
+        super(context, null, i, y73Var);
+        this.O = (byte) 1;
+        this.P = sdaVar;
+    }
+
+    public p42(FrameLayout frameLayout, Context context, lp4 lp4Var, ule uleVar, byte b) {
+        super(context, lp4Var, 1, uleVar);
+        this.O = b;
+        this.P = frameLayout;
     }
 }

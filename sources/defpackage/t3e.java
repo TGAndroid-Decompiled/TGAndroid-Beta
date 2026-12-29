@@ -2,30 +2,34 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class t3e extends TLMethod {
-    private int flags;
-    public d3c peer;
-    public boolean pinned;
+    public g6c file;
+    public int media_count;
+    public g8c peer;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+        TLObject tLObject;
+        if (375566091 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (bfd) TLObject.TLdeserialize("messages.historyImport", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.toggleDialogPin";
+        return "messages.initHistoryImport";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1489903017);
-        int flag = TLObject.setFlag(this.flags, 1, this.pinned);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(873008187);
         this.peer.serializeToStream(outputSerializedData);
+        this.file.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.media_count);
     }
 }

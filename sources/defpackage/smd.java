@@ -6,23 +6,23 @@ import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class smd extends TLMethod {
-    public boolean paused;
-    public p5c peer;
+    public String phone_code;
+    public String phone_code_hash;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override
     public final String getName() {
-        return "account.toggleConnectedBotPaused";
+        return "account.confirmPhone";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1684934807);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeBool(this.paused);
+        outputSerializedData.writeInt32(1596029123);
+        outputSerializedData.writeString(this.phone_code_hash);
+        outputSerializedData.writeString(this.phone_code);
     }
 }

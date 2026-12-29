@@ -1,34 +1,39 @@
 package defpackage;
-public final class iue implements Runnable {
-    public final byte a;
-    public final jue b;
-
-    public iue(jue jueVar, byte b) {
-        this.a = b;
-        this.b = jueVar;
+public enum iue extends wue {
+    public iue() {
+        super("AfterDoctypePublicIdentifier", 58);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        jue jueVar = this.b;
-        switch (b) {
-            case 0:
-                jueVar.F = null;
-                if (jueVar.G != -1) {
-                    jueVar.H.getNotificationCenter().j(jueVar.G);
-                    jueVar.G = -1;
+    public final void c(gse gseVar, yl1 yl1Var) {
+        char d = yl1Var.d();
+        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
+            if (d != '\"') {
+                if (d != '\'') {
+                    rse rseVar = wue.a;
+                    if (d != '>') {
+                        if (d != 65535) {
+                            gseVar.m(this);
+                            gseVar.c = wue.G0;
+                            return;
+                        }
+                        gseVar.l(this);
+                        gseVar.j();
+                        gseVar.c = rseVar;
+                        return;
+                    }
+                    gseVar.j();
+                    gseVar.c = rseVar;
                     return;
                 }
+                gseVar.m(this);
+                gseVar.c = wue.E0;
                 return;
-            default:
-                jueVar.F = null;
-                if (jueVar.G != -1) {
-                    jueVar.H.getNotificationCenter().j(jueVar.G);
-                    jueVar.G = -1;
-                    return;
-                }
-                return;
+            }
+            gseVar.m(this);
+            gseVar.c = wue.D0;
+            return;
         }
+        gseVar.c = wue.A0;
     }
 }

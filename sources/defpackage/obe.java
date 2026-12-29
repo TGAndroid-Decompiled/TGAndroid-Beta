@@ -1,27 +1,27 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class obe extends TLMethod {
-    public ArrayList<b9c> id = new ArrayList<>();
+    public byte[] block;
+    public y6c call;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserialize(inputSerializedData, i, z, new dhd((byte) 29));
+        return y1d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "users.getRequirementsToContact";
+        return "phone.sendConferenceCallBroadcast";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-660962397);
-        Vector.serialize(outputSerializedData, this.id);
+        outputSerializedData.writeInt32(-965732096);
+        this.call.serializeToStream(outputSerializedData);
+        outputSerializedData.writeByteArray(this.block);
     }
 }

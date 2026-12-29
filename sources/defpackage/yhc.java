@@ -3,35 +3,48 @@ package defpackage;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class yhc extends TLObject {
-    public String id;
-    public String provider_charge_id;
-
-    public static yhc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (-368917890 != i) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
-        }
-        return (yhc) TLObject.TLdeserialize("paymentCharge", tLObject, inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.TLRPC;
+public final class yhc extends whc {
+    public int flags;
+    public int h;
+    public TLRPC.PhotoSize thumb;
+    public int video_duration;
+    public int w;
 
     @Override
     public final String getName() {
-        return "paymentCharge";
+        return "messageExtendedMediaPreview";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.id = inputSerializedData.readString(z);
-        this.provider_charge_id = inputSerializedData.readString(z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        if (TLObject.hasFlag(readInt32, 1)) {
+            this.w = inputSerializedData.readInt32(z);
+            this.h = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.thumb = TLRPC.PhotoSize.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.video_duration = inputSerializedData.readInt32(z);
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-368917890);
-        outputSerializedData.writeString(this.id);
-        outputSerializedData.writeString(this.provider_charge_id);
+        outputSerializedData.writeInt32(-1386050360);
+        outputSerializedData.writeInt32(this.flags);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.w);
+            outputSerializedData.writeInt32(this.h);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.thumb.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeInt32(this.video_duration);
+        }
     }
 }

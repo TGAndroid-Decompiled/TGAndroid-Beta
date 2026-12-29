@@ -1,40 +1,60 @@
 package defpackage;
 
-import android.content.Context;
 import android.view.View;
-import android.view.ViewGroup;
-public final class xye extends of9 {
-    public Context c;
-    public View d;
-    public int e;
+import java.io.Serializable;
+import org.telegram.tgnet.TLRPC;
+public final class xye implements lc4, sbf, tbf {
+    public final rze a;
 
-    public final void D(View view) {
-        if (this.d == view) {
-            return;
-        }
-        this.e++;
-        this.d = view;
-        g(1);
+    public xye(rze rzeVar) {
+        this.a = rzeVar;
     }
 
     @Override
-    public final int b() {
-        return 2;
+    public final void G(int i, float f, float f2, mc4 mc4Var) {
+        this.a.e();
     }
 
     @Override
-    public final int d(int i) {
-        if (i == 0) {
-            return 0;
+    public final Boolean f(v6f v6fVar, View view, Integer num, Float f, Float f2) {
+        rze rzeVar = this.a;
+        boolean z = false;
+        if (!rzeVar.N.n3 && !rzeVar.y.n3) {
+            Object obj = v6fVar.H;
+            if (obj instanceof TLRPC.TL_forumTopic) {
+                z = rzeVar.l((TLRPC.TL_forumTopic) obj, view, false);
+            }
         }
-        return this.e;
+        return Boolean.valueOf(z);
     }
 
     @Override
-    public final kg9 x(ViewGroup viewGroup, int i) {
-        if (i == 0) {
-            return new kg9(new yle(this.c, (byte) 1));
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        v6f v6fVar = (v6f) obj;
+        View view = (View) obj2;
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        rze rzeVar = this.a;
+        if (rzeVar.n) {
+            nbf nbfVar = rzeVar.m0;
+            if (nbfVar != null) {
+                nbfVar.a(Long.valueOf(v6fVar.C), Boolean.FALSE);
+            }
+        } else if (v6fVar.C == -2) {
+            Runnable runnable = rzeVar.l0;
+            if (runnable != null) {
+                runnable.run();
+            }
+        } else {
+            nbf nbfVar2 = rzeVar.k0;
+            if (nbfVar2 != null) {
+                nbfVar2.a(Integer.valueOf(v6fVar.d), Boolean.FALSE);
+            }
         }
-        return new kg9(this.d);
+    }
+
+    @Override
+    public final void V(float f, int i) {
     }
 }

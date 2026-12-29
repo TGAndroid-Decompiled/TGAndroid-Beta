@@ -5,30 +5,21 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class bod extends TLMethod {
-    public boolean display_author;
-    public long emoji_id;
-    private int flags;
-    public String prompt;
-    public String title;
+    public zbc wallpaper;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return lpb.a(inputSerializedData, i, z);
+        return m4d.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "aicompose.createTone";
+        return "account.getWallPaper";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1252538643);
-        int flag = TLObject.setFlag(this.flags, 1, this.display_author);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt64(this.emoji_id);
-        outputSerializedData.writeString(this.title);
-        outputSerializedData.writeString(this.prompt);
+        outputSerializedData.writeInt32(-57811990);
+        this.wallpaper.serializeToStream(outputSerializedData);
     }
 }

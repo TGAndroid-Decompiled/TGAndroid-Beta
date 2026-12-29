@@ -1,4 +1,6 @@
 package defpackage;
-public interface da6 {
-    fa6 m();
+
+import java.util.concurrent.atomic.AtomicBoolean;
+public abstract class da6 {
+    public static final AtomicBoolean a = new AtomicBoolean(false);
 }

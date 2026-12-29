@@ -1,34 +1,26 @@
 package defpackage;
-
-import java.util.concurrent.CountDownLatch;
-public final class rg3 implements paf {
+public final class rg3 implements Runnable {
     public final byte a;
-    public final Object b;
+    public final xg3 b;
+    public final InterruptedException c;
 
-    public rg3(Object obj, byte b) {
+    public rg3(xg3 xg3Var, InterruptedException interruptedException, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = xg3Var;
+        this.c = interruptedException;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        Object obj = this.b;
+        InterruptedException interruptedException = this.c;
+        xg3 xg3Var = this.b;
         switch (b) {
             case 0:
-                ((CountDownLatch) obj).countDown();
-                return;
-            case 1:
-                gxe gxeVar = ((pfe) obj).d;
-                gxeVar.getClass();
-                gxeVar.v();
-                mb3.c();
-                return;
-            case 2:
-                ((gxe) obj).C();
+                xg3Var.h.d(hef.a(interruptedException, -9223372036854775807L));
                 return;
             default:
-                ((vs2) obj).e();
+                xg3Var.h.d(new hef(interruptedException));
                 return;
         }
     }

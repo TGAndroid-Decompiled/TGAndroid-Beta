@@ -7,14 +7,14 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.l;
-public final class tx implements kl8 {
-    public final j2d a;
+public final class tx implements cn8 {
+    public final d5d a;
     public final List b;
     public final l c;
 
-    public tx(l lVar, j2d j2dVar, List list) {
+    public tx(l lVar, d5d d5dVar, List list) {
         this.c = lVar;
-        this.a = j2dVar;
+        this.a = d5dVar;
         this.b = list;
     }
 
@@ -33,13 +33,13 @@ public final class tx implements kl8 {
         if (i < this.b.size() && i >= 0) {
             TL_iv.PageBlock pageBlock = get(i);
             boolean z = pageBlock instanceof TL_iv.pageBlockPhoto;
-            j2d j2dVar = this.a;
+            d5d d5dVar = this.a;
             if (z) {
-                TLRPC.Photo f = ly.f(j2dVar, ((TL_iv.pageBlockPhoto) pageBlock).photo_id);
-                if (f != null && (y = og4.y(f.sizes, nm.b1(false), false, null, false)) != null) {
+                TLRPC.Photo f = ly.f(d5dVar, ((TL_iv.pageBlockPhoto) pageBlock).photo_id);
+                if (f != null && (y = pg4.y(f.sizes, nm.b1(false), false, null, false)) != null) {
                     return ly.c(y);
                 }
-            } else if ((pageBlock instanceof TL_iv.pageBlockVideo) && (b = ly.b(j2dVar, ((TL_iv.pageBlockVideo) pageBlock).video_id)) != null) {
+            } else if ((pageBlock instanceof TL_iv.pageBlockVideo) && (b = ly.b(d5dVar, ((TL_iv.pageBlockVideo) pageBlock).video_id)) != null) {
                 return ly.c(b);
             }
         }
@@ -50,9 +50,9 @@ public final class tx implements kl8 {
     public final String c(int i) {
         TLObject d = d(i);
         if (d instanceof TLRPC.Photo) {
-            d = og4.y(((TLRPC.Photo) d).sizes, nm.b1(false), false, null, false);
+            d = pg4.y(((TLRPC.Photo) d).sizes, nm.b1(false), false, null, false);
         }
-        return og4.t(null, d);
+        return pg4.t(null, d);
     }
 
     @Override
@@ -60,12 +60,12 @@ public final class tx implements kl8 {
         if (i < this.b.size() && i >= 0) {
             TL_iv.PageBlock pageBlock = get(i);
             boolean z = pageBlock instanceof TL_iv.pageBlockPhoto;
-            j2d j2dVar = this.a;
+            d5d d5dVar = this.a;
             if (z) {
-                return ly.f(j2dVar, ((TL_iv.pageBlockPhoto) pageBlock).photo_id);
+                return ly.f(d5dVar, ((TL_iv.pageBlockPhoto) pageBlock).photo_id);
             }
             if (pageBlock instanceof TL_iv.pageBlockVideo) {
-                return ly.b(j2dVar, ((TL_iv.pageBlockVideo) pageBlock).video_id);
+                return ly.b(d5dVar, ((TL_iv.pageBlockVideo) pageBlock).video_id);
             }
         }
         return null;
@@ -88,7 +88,7 @@ public final class tx implements kl8 {
     public final TLRPC.PhotoSize f(TLObject tLObject, int[] iArr) {
         TLRPC.PhotoSize y;
         if (tLObject instanceof TLRPC.Photo) {
-            TLRPC.PhotoSize y2 = og4.y(((TLRPC.Photo) tLObject).sizes, nm.b1(false), false, null, false);
+            TLRPC.PhotoSize y2 = pg4.y(((TLRPC.Photo) tLObject).sizes, nm.b1(false), false, null, false);
             if (y2 != null) {
                 int i = y2.size;
                 iArr[0] = i;
@@ -99,7 +99,7 @@ public final class tx implements kl8 {
             }
             iArr[0] = -1;
             return null;
-        } else if (!(tLObject instanceof TLRPC.Document) || (y = og4.y(((TLRPC.Document) tLObject).thumbs, 90, false, null, false)) == null) {
+        } else if (!(tLObject instanceof TLRPC.Document) || (y = pg4.y(((TLRPC.Document) tLObject).thumbs, 90, false, null, false)) == null) {
             return null;
         } else {
             int i2 = y.size;

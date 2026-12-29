@@ -1,12 +1,17 @@
 package defpackage;
-public final class wug {
-    public final mug a;
-    public final Integer b;
-    public final f5i c;
+public final class wug implements s08 {
+    public static final wug a = new Object();
 
-    public wug(y7g y7gVar) {
-        this.a = (mug) y7gVar.b;
-        this.b = (Integer) y7gVar.c;
-        this.c = (f5i) y7gVar.d;
+    static {
+        zkg.l(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, new icg(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

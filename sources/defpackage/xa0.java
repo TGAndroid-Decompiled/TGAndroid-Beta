@@ -1,21 +1,21 @@
 package defpackage;
 
 import java.util.List;
-public final class xa0 extends n13 {
+public final class xa0 extends o13 {
     public final ya0 a;
     public final List b;
     public final List c;
     public final Boolean d;
-    public final m13 e;
+    public final n13 e;
     public final List f;
     public final int g;
 
-    public xa0(ya0 ya0Var, List list, List list2, Boolean bool, m13 m13Var, List list3, int i) {
+    public xa0(ya0 ya0Var, List list, List list2, Boolean bool, n13 n13Var, List list3, int i) {
         this.a = ya0Var;
         this.b = list;
         this.c = list2;
         this.d = bool;
-        this.e = m13Var;
+        this.e = n13Var;
         this.f = list3;
         this.g = i;
     }
@@ -35,8 +35,8 @@ public final class xa0 extends n13 {
 
     public final boolean equals(Object obj) {
         if (obj != this) {
-            if (obj instanceof n13) {
-                xa0 xa0Var = (xa0) ((n13) obj);
+            if (obj instanceof o13) {
+                xa0 xa0Var = (xa0) ((o13) obj);
                 if (this.a.equals(xa0Var.a)) {
                     List list = xa0Var.b;
                     List list2 = this.b;
@@ -65,13 +65,13 @@ public final class xa0 extends n13 {
                     } else if (!bool2.equals(bool)) {
                         return false;
                     }
-                    m13 m13Var = xa0Var.e;
-                    m13 m13Var2 = this.e;
-                    if (m13Var2 == null) {
-                        if (m13Var != null) {
+                    n13 n13Var = xa0Var.e;
+                    n13 n13Var2 = this.e;
+                    if (n13Var2 == null) {
+                        if (n13Var != null) {
                             return false;
                         }
-                    } else if (!m13Var2.equals(m13Var)) {
+                    } else if (!n13Var2.equals(n13Var)) {
                         return false;
                     }
                     List list5 = xa0Var.f;
@@ -123,11 +123,11 @@ public final class xa0 extends n13 {
             hashCode3 = bool.hashCode();
         }
         int i4 = (i3 ^ hashCode3) * 1000003;
-        m13 m13Var = this.e;
-        if (m13Var == null) {
+        n13 n13Var = this.e;
+        if (n13Var == null) {
             hashCode4 = 0;
         } else {
-            hashCode4 = m13Var.hashCode();
+            hashCode4 = n13Var.hashCode();
         }
         int i5 = (i4 ^ hashCode4) * 1000003;
         List list3 = this.f;
@@ -151,6 +151,6 @@ public final class xa0 extends n13 {
         sb.append(", appProcessDetails=");
         sb.append(this.f);
         sb.append(", uiOrientation=");
-        return emb.k(sb, this.g, "}");
+        return mob.k(sb, this.g, "}");
     }
 }

@@ -28,49 +28,49 @@ public final class sl implements Callable {
                 try {
                     return (Boolean) ((xl) obj).run();
                 } catch (Exception e) {
-                    tg4.g(e, true);
+                    ug4.g(e, true);
                     return Boolean.FALSE;
                 }
             case 1:
-                s03 s03Var = (s03) ((pe1) obj).f;
-                s03Var.getClass();
-                w37.w();
-                fj2 fj2Var = s03Var.c;
-                String str = (String) fj2Var.b;
-                if (!new File((File) ((ai4) fj2Var.c).c, str).exists()) {
-                    if (s03Var.e() == null || !s03Var.j.c()) {
+                u03 u03Var = (u03) ((qe1) obj).f;
+                u03Var.getClass();
+                d57.w();
+                gj2 gj2Var = u03Var.c;
+                String str = (String) gj2Var.b;
+                if (!new File((File) ((bi4) gj2Var.c).c, str).exists()) {
+                    if (u03Var.e() == null || !u03Var.j.c()) {
                         z = false;
                     }
                 } else {
                     if (Log.isLoggable("FirebaseCrashlytics", 2)) {
                         Log.v("FirebaseCrashlytics", "Found previous crash marker.", null);
                     }
-                    new File((File) ((ai4) fj2Var.c).c, str).delete();
+                    new File((File) ((bi4) gj2Var.c).c, str).delete();
                 }
                 return Boolean.valueOf(z);
             case 2:
-                return new f26((JsReplyProxyBoundaryInterface) obj);
+                return new g26((JsReplyProxyBoundaryInterface) obj);
             case 3:
-                wd1 wd1Var = (wd1) ((ck9) obj).c;
-                yd3 yd3Var = (yd3) wd1Var.a;
-                hka hkaVar = (hka) wd1Var.c;
-                String str2 = (String) yd3Var.b;
-                w37.x();
+                w89 w89Var = (w89) ((ul9) obj).c;
+                zd3 zd3Var = (zd3) w89Var.f;
+                cma cmaVar = (cma) w89Var.c;
+                String str2 = (String) zd3Var.b;
+                d57.x();
                 try {
-                    HashMap u0 = yd3.u0(hkaVar);
-                    bl2 bl2Var = new bl2(str2, u0);
-                    bl2Var.A("User-Agent", "Crashlytics Android SDK/20.1.1");
-                    bl2Var.A("X-CRASHLYTICS-DEVELOPER-TOKEN", "470fa2b4ae81cd56ecbcda9735803434cec591fa");
-                    yd3.m0(bl2Var, hkaVar);
+                    HashMap s0 = zd3.s0(cmaVar);
+                    cl2 cl2Var = new cl2(str2, s0);
+                    cl2Var.A("User-Agent", "Crashlytics Android SDK/20.1.1");
+                    cl2Var.A("X-CRASHLYTICS-DEVELOPER-TOKEN", "470fa2b4ae81cd56ecbcda9735803434cec591fa");
+                    zd3.n0(cl2Var, cmaVar);
                     String concat = "Requesting settings from ".concat(str2);
                     if (Log.isLoggable("FirebaseCrashlytics", 3)) {
                         Log.d("FirebaseCrashlytics", concat, null);
                     }
-                    String str3 = "Settings query params were: " + u0;
+                    String str3 = "Settings query params were: " + s0;
                     if (Log.isLoggable("FirebaseCrashlytics", 2)) {
                         Log.v("FirebaseCrashlytics", str3, null);
                     }
-                    return yd3Var.v0(bl2Var.n());
+                    return zd3Var.u0(cl2Var.n());
                 } catch (IOException e2) {
                     Log.e("FirebaseCrashlytics", "Settings request failed.", e2);
                     return null;

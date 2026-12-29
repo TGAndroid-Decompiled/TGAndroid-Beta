@@ -1,24 +1,25 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class wvg extends c4 {
-    public static final Parcelable.Creator<wvg> CREATOR = new urg((byte) 12);
-    public final int a;
-    public final boolean b;
-
-    public wvg(int i, boolean z) {
-        this.a = i;
-        this.b = z;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = wwh.r(parcel, 20293);
-        wwh.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        wwh.q(parcel, 3, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        wwh.s(parcel, r);
+import java.util.LinkedHashMap;
+public final class wvg {
+    public static jvg a(Object obj, Object obj2) {
+        jvg jvgVar = (jvg) obj;
+        jvg jvgVar2 = (jvg) obj2;
+        if (!jvgVar2.isEmpty()) {
+            if (!jvgVar.a) {
+                if (jvgVar.isEmpty()) {
+                    jvgVar = new jvg();
+                } else {
+                    ?? linkedHashMap = new LinkedHashMap(jvgVar);
+                    linkedHashMap.a = true;
+                    jvgVar = linkedHashMap;
+                }
+            }
+            jvgVar.b();
+            if (!jvgVar2.isEmpty()) {
+                jvgVar.putAll(jvgVar2);
+            }
+        }
+        return jvgVar;
     }
 }

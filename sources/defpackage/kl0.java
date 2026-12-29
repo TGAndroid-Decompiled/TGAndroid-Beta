@@ -2,13 +2,13 @@ package defpackage;
 
 import android.os.Looper;
 import java.util.concurrent.Executor;
-public class kl0 extends kef {
+public class kl0 extends hif {
     public Executor b;
-    public yrg c;
+    public nvg c;
     public gl0 d;
     public fl0 e;
     public x60 f;
-    public fj2 g;
+    public gj2 g;
     public jl0 h;
     public String i;
     public boolean k;
@@ -16,49 +16,49 @@ public class kl0 extends kef {
     public boolean m;
     public boolean n;
     public boolean o;
-    public hq7 p;
-    public hq7 q;
-    public hq7 r;
-    public hq7 s;
-    public hq7 t;
-    public hq7 v;
-    public hq7 x;
-    public hq7 y;
+    public mr7 p;
+    public mr7 q;
+    public mr7 r;
+    public mr7 s;
+    public mr7 t;
+    public mr7 v;
+    public mr7 x;
+    public mr7 y;
     public byte j = 0;
     public boolean u = true;
     public int w = 0;
 
-    public static void f(hq7 hq7Var, Object obj) {
+    public static void f(mr7 mr7Var, Object obj) {
         if (Thread.currentThread() == Looper.getMainLooper().getThread()) {
-            hq7Var.i(obj);
+            mr7Var.i(obj);
         } else {
-            hq7Var.g(obj);
+            mr7Var.g(obj);
         }
     }
 
     public final int c() {
         gl0 gl0Var = this.d;
         if (gl0Var != null) {
-            return rqg.a(gl0Var, this.e);
+            return lug.a(gl0Var, this.e);
         }
         return 0;
     }
 
     public final void d(int i) {
-        hq7 hq7Var = this.x;
-        if (hq7Var == null) {
-            hq7Var = new hq7();
-            this.x = hq7Var;
+        mr7 mr7Var = this.x;
+        if (mr7Var == null) {
+            mr7Var = new mr7();
+            this.x = mr7Var;
         }
-        f(hq7Var, Integer.valueOf(i));
+        f(mr7Var, Integer.valueOf(i));
     }
 
     public final void e(boolean z) {
-        hq7 hq7Var = this.t;
-        if (hq7Var == null) {
-            hq7Var = new hq7();
-            this.t = hq7Var;
+        mr7 mr7Var = this.t;
+        if (mr7Var == null) {
+            mr7Var = new mr7();
+            this.t = mr7Var;
         }
-        f(hq7Var, Boolean.valueOf(z));
+        f(mr7Var, Boolean.valueOf(z));
     }
 }

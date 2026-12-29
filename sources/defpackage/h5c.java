@@ -3,39 +3,52 @@ package defpackage;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class h5c extends TLObject {
-    public String id;
-    public String raw_id;
-    public i5c response;
+import org.telegram.tgnet.TLRPC;
+public final class h5c extends e5c {
+    public g6c file;
+    public int flags;
+    public g6c video;
+    public TLRPC.VideoSize video_emoji_markup;
+    public double video_start_ts;
 
     @Override
     public final String getName() {
-        return "inputPasskeyCredentialPublicKey";
+        return "inputChatUploadedPhoto";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        TLObject tLObject;
-        this.id = inputSerializedData.readString(z);
-        this.raw_id = inputSerializedData.readString(z);
         int readInt32 = inputSerializedData.readInt32(z);
-        if (readInt32 != -1021329078) {
-            if (readInt32 != 1046713180) {
-                tLObject = null;
-            } else {
-                tLObject = new TLObject();
-            }
-        } else {
-            tLObject = new TLObject();
+        this.flags = readInt32;
+        if (TLObject.hasFlag(readInt32, 1)) {
+            this.file = g6c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        this.response = (i5c) TLObject.TLdeserialize("InputPasskeyResponse", tLObject, inputSerializedData, readInt32, z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.video = g6c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.video_start_ts = inputSerializedData.readDouble(z);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.video_emoji_markup = TLRPC.VideoSize.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1009235855);
-        outputSerializedData.writeString(this.id);
-        outputSerializedData.writeString(this.raw_id);
-        this.response.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-1110593856);
+        outputSerializedData.writeInt32(this.flags);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.file.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.video.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeDouble(this.video_start_ts);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.video_emoji_markup.serializeToStream(outputSerializedData);
+        }
     }
 }

@@ -1,70 +1,23 @@
 package defpackage;
+public final class dab extends qt4 {
+    public final b9a b;
+    public final ui2 c;
 
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
-public final class dab {
-    public final an a;
-    public vo2 b;
-
-    public dab(int i, View view) {
-        this.a = new an(nm.M(i), view);
+    public dab(ui2 ui2Var, b9a b9aVar, b9a b9aVar2) {
+        super(b9aVar);
+        this.c = ui2Var;
+        this.b = b9aVar2;
     }
 
-    public final an a(qzc qzcVar, tub tubVar, int i, boolean z) {
-        an anVar = this.a;
-        if (tubVar != null) {
-            if (tubVar.verified) {
-                vo2 vo2Var = this.b;
-                if (vo2Var == null) {
-                    vo2Var = new vo2(aje.c1, aje.g1);
-                }
-                this.b = vo2Var;
-                anVar.g(vo2Var, z);
-                anVar.k(null);
-                return anVar;
-            } else if (fj3.f(tubVar.emoji_status) != 0) {
-                anVar.j(fj3.f(tubVar.emoji_status), z);
-                anVar.k(Integer.valueOf(i));
-                return anVar;
-            }
-        }
-        if (qzcVar != null) {
-            if (qzcVar.verified) {
-                vo2 vo2Var2 = this.b;
-                if (vo2Var2 == null) {
-                    vo2Var2 = new vo2(aje.c1, aje.g1);
-                }
-                this.b = vo2Var2;
-                anVar.g(vo2Var2, z);
-                anVar.k(null);
-                return anVar;
-            } else if (fj3.f(qzcVar.emoji_status) != 0) {
-                anVar.j(fj3.f(qzcVar.emoji_status), z);
-                anVar.k(Integer.valueOf(i));
-                return anVar;
-            } else if (qzcVar.premium) {
-                anVar.g(pt8.d().e, z);
-                anVar.k(Integer.valueOf(i));
-                return anVar;
-            }
-        }
-        anVar.g(null, z);
-        anVar.k(null);
-        return anVar;
-    }
-
-    public final an b(TLObject tLObject, int i, boolean z) {
-        if (tLObject instanceof qzc) {
-            return a((qzc) tLObject, null, i, z);
-        }
-        if (tLObject instanceof tub) {
-            return a(null, (tub) tLObject, i, z);
-        }
-        return a(null, null, i, z);
-    }
-
-    public dab(FrameLayout frameLayout) {
-        this(18, frameLayout);
+    @Override
+    public final a9a f(long j) {
+        a9a f = this.b.f(j);
+        d9a d9aVar = f.a;
+        long j2 = d9aVar.a;
+        long j3 = d9aVar.b;
+        long j4 = this.c.b;
+        d9a d9aVar2 = new d9a(j2, j3 + j4);
+        d9a d9aVar3 = f.b;
+        return new a9a(d9aVar2, new d9a(d9aVar3.a, d9aVar3.b + j4));
     }
 }

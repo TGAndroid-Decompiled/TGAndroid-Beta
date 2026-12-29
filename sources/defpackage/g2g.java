@@ -1,4 +1,16 @@
 package defpackage;
-public abstract class g2g {
-    public static final mp a = new mp("Fpnv.API", new ry5((byte) 1), new Object());
+
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+public final class g2g {
+    public Canvas a;
+    public int b;
+    public Object c;
+    public int d;
+    public int e;
+    public Bitmap f;
+    public final Matrix g = new Matrix();
+    public float h;
+    public vn2 i;
 }

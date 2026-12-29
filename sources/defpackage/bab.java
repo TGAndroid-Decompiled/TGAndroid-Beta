@@ -1,235 +1,334 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import java.io.File;
-import java.io.RandomAccessFile;
-import java.lang.reflect.Array;
-import org.telegram.messenger.a;
-public final class bab extends ph0 {
-    public final byte[] a;
-    public long b;
-    public final long[][] c;
-    public final long[][] d;
-    public final int[][] e;
-    public final int[][] f;
-    public final long[] h;
-    public final int[] n;
-    public final RandomAccessFile r;
-    public final vu5 s;
-    public final uaa w;
-    public static final is3 x = new is3("statsSaveQueue");
-    public static final nc4 y = new nc4((byte) 2);
-    public static volatile bab[] H = new bab[4];
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.HashSet;
+public final class bab extends View implements rle {
+    public PorterDuffColorFilter a;
+    public int b;
+    public final boolean c;
+    public final ArrayList d;
+    public final ArrayList e;
+    public final Paint f;
+    public final sn h;
+    public float n;
+    public aab r;
+    public ubf s;
+    public final cab w;
 
-    public bab(int i) {
-        super(i);
-        SharedPreferences sharedPreferences;
-        RandomAccessFile randomAccessFile;
-        byte[] bArr;
-        this.a = new byte[8];
-        Class cls = Long.TYPE;
-        this.c = (long[][]) Array.newInstance(cls, 3, 8);
-        this.d = (long[][]) Array.newInstance(cls, 3, 8);
-        Class cls2 = Integer.TYPE;
-        this.e = (int[][]) Array.newInstance(cls2, 3, 8);
-        this.f = (int[][]) Array.newInstance(cls2, 3, 8);
-        this.h = new long[3];
-        this.n = new int[3];
-        this.s = new vu5(32);
-        this.w = new uaa(this, (byte) 7);
-        File h = a.h();
-        if (i != 0) {
-            h = new File(a.h(), rh4.p(i, "account", "/"));
-            h.mkdirs();
+    public bab(cab cabVar, Context context, boolean z) {
+        super(context);
+        this.w = cabVar;
+        this.d = new ArrayList();
+        this.e = new ArrayList();
+        Paint paint = new Paint(1);
+        this.f = paint;
+        this.h = new sn(this, 0L, 320L, i63.h);
+        this.c = z;
+        paint.setStyle(Paint.Style.FILL_AND_STROKE);
+        paint.setStrokeWidth(nm.M(3.0f));
+        paint.setColor(yle.u0(yle.b5, cabVar.k1));
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        ArrayList arrayList = this.d;
+        this.n = this.h.f(false, arrayList.size());
+        int i = 0;
+        while (true) {
+            ArrayList arrayList2 = this.e;
+            if (i >= arrayList2.size()) {
+                break;
+            }
+            ((aab) arrayList2.get(i)).a(canvas);
+            i++;
         }
-        try {
-            RandomAccessFile randomAccessFile2 = new RandomAccessFile(new File(h, "stats2.dat"), "rw");
-            this.r = randomAccessFile2;
-            if (randomAccessFile2.length() > 0) {
-                boolean z = false;
-                for (int i2 = 0; i2 < 3; i2++) {
-                    int i3 = 0;
-                    while (true) {
-                        randomAccessFile = this.r;
-                        bArr = this.a;
-                        if (i3 >= 7) {
-                            break;
-                        }
-                        randomAccessFile.readFully(bArr, 0, 8);
-                        this.c[i2][i3] = b(this.a);
-                        this.r.readFully(this.a, 0, 8);
-                        this.d[i2][i3] = b(this.a);
-                        this.r.readFully(this.a, 0, 4);
-                        this.e[i2][i3] = a(this.a);
-                        this.r.readFully(this.a, 0, 4);
-                        this.f[i2][i3] = a(this.a);
-                        i3++;
-                    }
-                    randomAccessFile.readFully(bArr, 0, 4);
-                    this.n[i2] = a(this.a);
-                    this.r.readFully(this.a, 0, 8);
-                    this.h[i2] = b(this.a);
-                    long[] jArr = this.h;
-                    if (jArr[i2] == 0) {
-                        jArr[i2] = System.currentTimeMillis();
-                        z = true;
-                    }
-                }
-                for (int i4 = 0; i4 < 3; i4++) {
-                    this.r.readFully(this.a, 0, 8);
-                    this.c[i4][7] = b(this.a);
-                    this.r.readFully(this.a, 0, 8);
-                    this.d[i4][7] = b(this.a);
-                    this.r.readFully(this.a, 0, 4);
-                    this.e[i4][7] = a(this.a);
-                    this.r.readFully(this.a, 0, 4);
-                    this.f[i4][7] = a(this.a);
-                }
-                if (z) {
-                    m();
-                    return;
-                }
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            ((aab) arrayList.get(i2)).a(canvas);
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.d;
+            if (i < arrayList.size()) {
+                ((aab) arrayList.get(i)).k.H();
+                i++;
+            } else {
                 return;
             }
-        } catch (Exception unused) {
         }
-        if (i == 0) {
-            sharedPreferences = a.b.getSharedPreferences("stats", 0);
-        } else {
-            sharedPreferences = a.b.getSharedPreferences("stats" + i, 0);
-        }
-        boolean z2 = false;
-        for (int i5 = 0; i5 < 3; i5++) {
-            this.n[i5] = sharedPreferences.getInt("callsTotalTime" + i5, 0);
-            this.h[i5] = sharedPreferences.getLong("resetStatsDate" + i5, 0L);
-            for (int i6 = 0; i6 < 8; i6++) {
-                this.c[i5][i6] = sharedPreferences.getLong(h50.h(i5, i6, "sentBytes", "_"), 0L);
-                this.d[i5][i6] = sharedPreferences.getLong(h50.h(i5, i6, "receivedBytes", "_"), 0L);
-                this.e[i5][i6] = sharedPreferences.getInt(h50.h(i5, i6, "sentItems", "_"), 0);
-                this.f[i5][i6] = sharedPreferences.getInt(h50.h(i5, i6, "receivedItems", "_"), 0);
-            }
-            long[] jArr2 = this.h;
-            if (jArr2[i5] == 0) {
-                jArr2[i5] = System.currentTimeMillis();
-                z2 = true;
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.d;
+            if (i < arrayList.size()) {
+                ((aab) arrayList.get(i)).k.J();
+                i++;
+            } else {
+                return;
             }
         }
-        if (z2) {
-            m();
-        }
     }
 
-    public static int a(byte[] bArr) {
-        return (bArr[0] << 24) | ((bArr[1] & 255) << 16) | ((bArr[2] & 255) << 8) | (bArr[3] & 255);
-    }
-
-    public static long b(byte[] bArr) {
-        return ((bArr[0] & 255) << 56) | ((bArr[1] & 255) << 48) | ((bArr[2] & 255) << 40) | ((bArr[3] & 255) << 32) | ((bArr[4] & 255) << 24) | ((bArr[5] & 255) << 16) | ((bArr[6] & 255) << 8) | (bArr[7] & 255);
-    }
-
-    public static bab c(int i) {
-        bab babVar;
-        bab babVar2 = H[i];
-        if (babVar2 == null) {
-            synchronized (bab.class) {
-                babVar = H[i];
-                if (babVar == null) {
-                    bab[] babVarArr = H;
-                    bab babVar3 = new bab(i);
-                    babVarArr[i] = babVar3;
-                    babVar = babVar3;
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        aab aabVar;
+        ubf ubfVar;
+        if (motionEvent.getAction() == 0) {
+            aab aabVar2 = this.r;
+            if (aabVar2 != null) {
+                aabVar2.q.c(false);
+            }
+            this.r = null;
+            int i = 0;
+            while (true) {
+                ArrayList arrayList = this.d;
+                if (i >= arrayList.size()) {
+                    break;
+                } else if (((aab) arrayList.get(i)).b.contains(motionEvent.getX(), motionEvent.getY())) {
+                    this.r = (aab) arrayList.get(i);
+                    break;
+                } else {
+                    i++;
                 }
             }
-            return babVar;
+            aab aabVar3 = this.r;
+            if (aabVar3 != null) {
+                aabVar3.q.c(true);
+            }
+        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+            if (motionEvent.getAction() == 1 && (aabVar = this.r) != null && !aabVar.p && aabVar.b.contains(motionEvent.getX(), motionEvent.getY()) && (ubfVar = this.s) != null) {
+                ubfVar.a(Long.valueOf(this.r.j));
+            }
+            aab aabVar4 = this.r;
+            if (aabVar4 != null) {
+                aabVar4.q.c(false);
+            }
+            this.r = null;
         }
-        return babVar2;
-    }
-
-    public final long d(int i, int i2) {
-        long[][] jArr = this.d;
-        if (i2 == 1) {
-            long[] jArr2 = jArr[i];
-            return ((((jArr2[6] - jArr2[5]) - jArr2[3]) - jArr2[2]) - jArr2[4]) - jArr2[7];
+        if (this.r == null) {
+            return false;
         }
-        return jArr[i][i2];
+        return true;
     }
 
-    public final long e(int i, int i2) {
-        long[][] jArr = this.c;
-        if (i2 == 1) {
-            long[] jArr2 = jArr[i];
-            return ((((jArr2[6] - jArr2[5]) - jArr2[3]) - jArr2[2]) - jArr2[4]) - jArr2[7];
+    public void setMyPrivacy(long j) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.d;
+            if (i < arrayList.size()) {
+                aab aabVar = (aab) arrayList.get(i);
+                if (aabVar.i) {
+                    aabVar.b(j);
+                    return;
+                }
+                i++;
+            } else {
+                return;
+            }
         }
-        return jArr[i][i2];
     }
 
-    public final void f(int i, int i2, long j) {
-        long[] jArr = this.d[i];
-        jArr[i2] = jArr[i2] + j;
-        m();
+    public void setOnSenderClickListener(ubf ubfVar) {
+        this.s = ubfVar;
     }
 
-    public final void g(int i, int i2, int i3) {
-        int[] iArr = this.f[i];
-        iArr[i2] = iArr[i2] + i3;
-        m();
-    }
-
-    public final void h(int i, int i2, long j) {
-        long[] jArr = this.c[i];
-        jArr[i2] = jArr[i2] + j;
-        m();
-    }
-
-    public final void i(int i, int i2, int i3) {
-        int[] iArr = this.e[i];
-        iArr[i2] = iArr[i2] + i3;
-        m();
-    }
-
-    public final byte[] j(int i) {
-        byte[] bArr = this.a;
-        bArr[0] = (byte) (i >>> 24);
-        bArr[1] = (byte) (i >>> 16);
-        bArr[2] = (byte) (i >>> 8);
-        bArr[3] = (byte) i;
-        return bArr;
-    }
-
-    public final byte[] k(long j) {
-        byte[] bArr = this.a;
-        bArr[0] = (byte) (j >>> 56);
-        bArr[1] = (byte) (j >>> 48);
-        bArr[2] = (byte) (j >>> 40);
-        bArr[3] = (byte) (j >>> 32);
-        bArr[4] = (byte) (j >>> 24);
-        bArr[5] = (byte) (j >>> 16);
-        bArr[6] = (byte) (j >>> 8);
-        bArr[7] = (byte) j;
-        return bArr;
-    }
-
-    public final void l(int i) {
-        this.h[i] = System.currentTimeMillis();
-        for (int i2 = 0; i2 < 8; i2++) {
-            this.c[i][i2] = 0;
-            this.d[i][i2] = 0;
-            this.e[i][i2] = 0;
-            this.f[i][i2] = 0;
+    public void setSenders(ArrayList<x9b> arrayList) {
+        ArrayList arrayList2;
+        to2[] to2VarArr;
+        ?? r7;
+        ?? r8;
+        aab aabVar;
+        ?? r2;
+        String s;
+        ArrayList<x9b> arrayList3 = arrayList;
+        int i = 0;
+        while (true) {
+            arrayList2 = this.d;
+            int size = arrayList2.size();
+            to2VarArr = null;
+            x9b x9bVar = null;
+            r7 = this.e;
+            r8 = 1;
+            if (i >= size) {
+                break;
+            }
+            aab aabVar2 = (aab) arrayList2.get(i);
+            for (int i2 = 0; i2 < arrayList3.size(); i2++) {
+                x9b x9bVar2 = arrayList3.get(i2);
+                boolean z = x9bVar2.b;
+                if ((z && aabVar2.i) || (!aabVar2.i && !z && x9bVar2.c == aabVar2.j)) {
+                    x9bVar = arrayList3.get(i2);
+                    break;
+                }
+            }
+            if (x9bVar == null) {
+                aabVar2.k.J();
+                arrayList2.remove(i);
+                i--;
+                aabVar2.a = -1;
+                r7.add(aabVar2);
+            }
+            i++;
         }
-        this.n[i] = 0;
-        m();
+        int i3 = 0;
+        while (i3 < arrayList3.size()) {
+            x9b x9bVar3 = arrayList3.get(i3);
+            for (int i4 = 0; i4 < arrayList2.size(); i4++) {
+                aab aabVar3 = (aab) arrayList2.get(i4);
+                if (aabVar3.i) {
+                    if (x9bVar3.b) {
+                        aabVar = (aab) arrayList2.get(i4);
+                        break;
+                    }
+                } else {
+                    if (!x9bVar3.b && aabVar3.j == x9bVar3.c) {
+                        aabVar = (aab) arrayList2.get(i4);
+                        break;
+                    }
+                }
+            }
+            aabVar = to2VarArr;
+            if (aabVar == null) {
+                for (int i5 = 0; i5 < r7.size(); i5++) {
+                    aab aabVar4 = (aab) r7.get(i5);
+                    if (aabVar4.i) {
+                        if (x9bVar3.b) {
+                            aabVar = (aab) r7.get(i5);
+                            break;
+                        }
+                    } else {
+                        if (!x9bVar3.b && aabVar4.j == x9bVar3.c) {
+                            aabVar = (aab) r7.get(i5);
+                            break;
+                        }
+                    }
+                }
+                if (aabVar != null) {
+                    r7.remove(aabVar);
+                    aabVar.k.H();
+                    arrayList2.add(aabVar);
+                }
+            }
+            if (aabVar == null) {
+                aabVar = new aab(this, x9bVar3.b, x9bVar3.c);
+                aabVar.d.f(r8, 0.0f);
+                arrayList2.add(aabVar);
+                aabVar.c.f(r8, (arrayList3.size() - r8) - i3);
+            }
+            bab babVar = aabVar.w;
+            cab cabVar = babVar.w;
+            aabVar.a = (arrayList3.size() - r8) - i3;
+            long j = x9bVar3.d;
+            Paint paint = aabVar.h;
+            aabVar.o = new mie(l9b.c1("⭐️".concat(fj6.E(j, ',')), 0.85f, to2VarArr), 12.0f, nm.r1("fonts/num.otf"));
+            boolean z2 = babVar.c;
+            int i6 = cabVar.l1;
+            if (z2) {
+                int i7 = (int) j;
+                aabVar.f = new LinearGradient(0.0f, 0.0f, 0.0f, nm.M(16.0f), new int[]{tm5.b(i6, i7, 4), tm5.b(i6, i7, 3)}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+                aabVar.r = so2.f(0.5f, tm5.b(i6, i7, 4), tm5.b(i6, i7, 3));
+                paint.setShader(aabVar.f);
+            } else {
+                paint.setShader(null);
+                aabVar.r = -1002750;
+                paint.setColor(-1002750);
+            }
+            Drawable drawable = aabVar.s;
+            if (drawable != null) {
+                drawable.setColorFilter(new PorterDuffColorFilter(aabVar.r, PorterDuff.Mode.SRC_IN));
+            }
+            if (this.c) {
+                int i8 = i3 + 1;
+                aabVar.v = i8;
+                aabVar.u = new mie(String.valueOf(i8), 10.0f, nm.r1("fonts/num.otf"));
+                if (i8 > 0 && aabVar.s == null) {
+                    Drawable mutate = babVar.getContext().getResources().getDrawable(2131231180).mutate();
+                    aabVar.s = mutate;
+                    int i9 = aabVar.r;
+                    PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+                    mutate.setColorFilter(new PorterDuffColorFilter(i9, mode));
+                    Drawable mutate2 = babVar.getContext().getResources().getDrawable(2131231181).mutate();
+                    aabVar.t = mutate2;
+                    mutate2.setColorFilter(new PorterDuffColorFilter(yle.u0(yle.b5, cabVar.k1), mode));
+                }
+            }
+            if (x9bVar3.b) {
+                aabVar.b(this.w.x1);
+            } else {
+                boolean z3 = x9bVar3.a;
+                if (!aabVar.i && aabVar.p != z3) {
+                    aabVar.p = z3;
+                    if (z3) {
+                        r2 = null;
+                        s = fj6.M0(2131744468, null);
+                    } else {
+                        r2 = null;
+                        s = gj3.s(aabVar.j);
+                    }
+                    aabVar.n = new mie(s, 12.0f, r2);
+                    babVar.invalidate();
+                    i3++;
+                    arrayList3 = arrayList;
+                    to2VarArr = r2;
+                    r8 = 1;
+                }
+            }
+            r2 = null;
+            i3++;
+            arrayList3 = arrayList;
+            to2VarArr = r2;
+            r8 = 1;
+        }
+        invalidate();
     }
 
-    public final void m() {
-        long currentTimeMillis = System.currentTimeMillis();
-        nc4 nc4Var = y;
-        if (Math.abs(currentTimeMillis - ((Long) nc4Var.get()).longValue()) >= 2000) {
-            nc4Var.set(Long.valueOf(currentTimeMillis));
-            is3 is3Var = x;
-            uaa uaaVar = this.w;
-            is3Var.a(uaaVar);
-            is3Var.b(uaaVar);
+    @Override
+    public final void updateColors() {
+        Drawable drawable;
+        ArrayList arrayList = this.d;
+        try {
+            int u0 = yle.u0(yle.b5, this.w.k1);
+            this.f.setColor(u0);
+            if (this.a == null || u0 != this.b) {
+                this.b = u0;
+                this.a = new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN);
+            }
+            for (int i = 0; i < arrayList.size(); i++) {
+                aab aabVar = (aab) arrayList.get(i);
+                if (aabVar != null && (drawable = aabVar.t) != null) {
+                    ColorFilter colorFilter = drawable.getColorFilter();
+                    PorterDuffColorFilter porterDuffColorFilter = this.a;
+                    if (colorFilter != porterDuffColorFilter) {
+                        aabVar.t.setColorFilter(porterDuffColorFilter);
+                    }
+                }
+            }
+            invalidate();
+        } catch (Exception e) {
+            ug4.g(e, true);
         }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -2,29 +2,39 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-public final class kwc extends zsc {
-    public cic peer;
-    public TLRPC.Reaction reaction;
-    public int story_id;
+import org.telegram.tgnet.TLObject;
+public final class kwc extends rvc {
+    public lqc action;
+    public long channel_id;
+    private int flags;
+    public ukc from_id;
+    public int top_msg_id;
 
     @Override
     public final String getName() {
-        return "updateNewStoryReaction";
+        return "updateChannelUserTyping";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.story_id = inputSerializedData.readInt32(z);
-        this.peer = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.reaction = TLRPC.Reaction.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.flags = inputSerializedData.readInt32(z);
+        this.channel_id = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.top_msg_id = inputSerializedData.readInt32(z);
+        }
+        this.from_id = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.action = lqc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(405070859);
-        outputSerializedData.writeInt32(this.story_id);
-        this.peer.serializeToStream(outputSerializedData);
-        this.reaction.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-1937192669);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeInt64(this.channel_id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.top_msg_id);
+        }
+        this.from_id.serializeToStream(outputSerializedData);
+        this.action.serializeToStream(outputSerializedData);
     }
 }

@@ -1,6 +1,13 @@
 package defpackage;
 
 import android.os.Parcelable;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.auth.api.signin.SignInAccount;
+import com.google.android.gms.auth.api.signin.internal.SignInConfiguration;
+import com.google.android.gms.common.data.DataHolder;
+import com.google.android.gms.fido.common.Transport;
+import com.google.android.gms.maps.model.CameraPosition;
 public final class f7g implements Parcelable.Creator {
     public final byte a;
 
@@ -9,7 +16,7 @@ public final class f7g implements Parcelable.Creator {
     }
 
     @Override
-    public final java.lang.Object createFromParcel(android.os.Parcel r48) {
+    public final java.lang.Object createFromParcel(android.os.Parcel r27) {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.f7g.createFromParcel(android.os.Parcel):java.lang.Object");
     }
 
@@ -17,65 +24,65 @@ public final class f7g implements Parcelable.Creator {
     public final Object[] newArray(int i) {
         switch (this.a) {
             case 0:
-                return new mg0[i];
+                return new die[i];
             case 1:
-                return new pl2[i];
+                return new po7[i];
             case 2:
-                return new vu2[i];
+                return new e7g[i];
             case 3:
-                return new lk6[i];
+                return new GoogleSignInAccount[i];
             case 4:
-                return new na8[i];
+                return new r7g[i];
             case 5:
-                return new ex7[i];
+                return new qo7[i];
             case 6:
-                return new bki[i];
+                return new rp[i];
             case 7:
-                return new wji[i];
+                return new DataHolder[i];
             case 8:
-                return new mk6[i];
+                return new GoogleSignInOptions[i];
             case 9:
-                return new oa8[i];
+                return new xyf[i];
             case 10:
-                return new x7g[i];
+                return new y8g[i];
             case 11:
-                return new z7g[i];
+                return new a9g[i];
             case 12:
-                return new h8g[i];
+                return new g9g[i];
             case 13:
-                return new ob8[i];
+                return new vn7[i];
             case 14:
-                return new k8g[i];
+                return new p9g[i];
             case 15:
-                return new pb8[i];
+                return new r9g[i];
             case 16:
-                return new t85[i];
+                return new SignInAccount[i];
             case 17:
-                return new zu9[i];
+                return new hj0[i];
             case 18:
-                return new b9g[i];
+                return new ij0[i];
             case 19:
-                return new m9g[i];
+                return new dj0[i];
             case 20:
-                return new u9g[i];
+                return new ej0[i];
             case 21:
-                return new fag[i];
+                return new fj0[i];
             case 22:
-                return new sra[i];
+                return new gj0[i];
             case 23:
-                return new k69[i];
+                return new SignInConfiguration[i];
             case 24:
-                return new i69[i];
+                return new hua[i];
             case 25:
-                return new pxe[i];
+                return new Transport[i];
             case 26:
-                return new yag[i];
+                return new b00[i];
             case 27:
-                return new l69[i];
+                return new aa[i];
             case 28:
-                return new m69[i];
+                return new af1[i];
             default:
-                return new n69[i];
+                return new CameraPosition[i];
         }
     }
 }

@@ -1,35 +1,29 @@
 package defpackage;
+public final class si6 implements Runnable {
+    public final byte a;
+    public final hz5 b;
+    public final bj6 c;
 
-import android.net.Uri;
-import j$.util.Objects;
-public final class si6 {
-    public final Uri a;
-    public final String b;
-
-    public si6(Uri uri) {
-        this(uri, uri.toString());
+    public si6(hz5 hz5Var, bj6 bj6Var, byte b) {
+        this.a = b;
+        this.b = hz5Var;
+        this.c = bj6Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        bj6 bj6Var = this.c;
+        hz5 hz5Var = this.b;
+        switch (b) {
+            case 0:
+                hz5Var.run();
+                bj6Var.a();
+                return;
+            default:
+                hz5Var.run();
+                bj6Var.a();
+                return;
         }
-        if (!(obj instanceof si6)) {
-            return false;
-        }
-        si6 si6Var = (si6) obj;
-        if (Objects.equals(this.a, si6Var.a) && Objects.equals(this.b, si6Var.b)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b);
-    }
-
-    public si6(Uri uri, String str) {
-        this.a = uri;
-        this.b = str;
     }
 }

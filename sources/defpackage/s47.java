@@ -1,60 +1,58 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class s47 implements b37 {
-    public final w47 a;
+import android.content.Context;
+import android.media.session.MediaSession;
+import android.os.Bundle;
+import android.os.RemoteCallbackList;
+import java.util.ArrayList;
+public class s47 {
+    public final MediaSession a;
+    public final r47 b;
+    public final b57 c;
+    public final Bundle e;
+    public vp8 g;
+    public ArrayList h;
+    public e17 i;
+    public byte j;
+    public int k;
+    public p47 l;
+    public e67 m;
+    public final Object d = new Object();
+    public final RemoteCallbackList f = new RemoteCallbackList();
 
-    public s47(w47 w47Var) {
-        this.a = w47Var;
+    public s47(Context context, String str, Bundle bundle) {
+        MediaSession a = a(context, str, bundle);
+        this.a = a;
+        r47 r47Var = new r47(this);
+        this.b = r47Var;
+        this.c = new b57(a.getSessionToken(), r47Var);
+        this.e = bundle;
+        a.setFlags(3);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public MediaSession a(Context context, String str, Bundle bundle) {
+        return new MediaSession(context, str);
+    }
+
+    public final p47 b() {
+        p47 p47Var;
+        synchronized (this.d) {
+            p47Var = this.l;
         }
-        if (obj != null && obj.getClass() == s47.class) {
-            return Objects.equals(this.a, ((s47) obj).a);
+        return p47Var;
+    }
+
+    public e67 c() {
+        e67 e67Var;
+        synchronized (this.d) {
+            e67Var = this.m;
         }
-        return false;
+        return e67Var;
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.a);
-    }
-
-    @Override
-    public final void e() {
-    }
-
-    @Override
-    public final void b(int i) {
-    }
-
-    @Override
-    public final void a(int i, nha nhaVar) {
-    }
-
-    @Override
-    public final void d(int i, p96 p96Var) {
-    }
-
-    @Override
-    public final void f(int i, lo8 lo8Var) {
-    }
-
-    @Override
-    public final void i(int i, mia miaVar) {
-    }
-
-    @Override
-    public final void c(int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void n(int i, wo8 wo8Var, lo8 lo8Var, boolean z, boolean z2) {
-    }
-
-    @Override
-    public final void o(int i, jia jiaVar, boolean z, boolean z2, int i2) {
+    public void d(e67 e67Var) {
+        synchronized (this.d) {
+            this.m = e67Var;
+        }
     }
 }

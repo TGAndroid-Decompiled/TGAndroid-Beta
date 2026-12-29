@@ -1,18 +1,16 @@
 package defpackage;
-
-import java.util.concurrent.atomic.AtomicInteger;
 public final class l8g {
-    public final long a;
-    public long b;
-    public long c;
-    public final AtomicInteger d;
-    public final byte e;
+    public final ze6 a;
+    public final tc4[] b;
+    public final boolean c;
+    public final short d;
+    public final dj9 e;
 
-    public l8g(z10 z10Var) {
-        this.e = z10Var.a;
-        long currentTimeMillis = System.currentTimeMillis();
-        this.a = currentTimeMillis;
-        this.b = currentTimeMillis;
-        this.d = new AtomicInteger(1);
+    public l8g(dj9 dj9Var, ze6 ze6Var, tc4[] tc4VarArr, boolean z, int i) {
+        this.e = dj9Var;
+        this.a = ze6Var;
+        this.b = tc4VarArr;
+        this.c = z;
+        this.d = i;
     }
 }

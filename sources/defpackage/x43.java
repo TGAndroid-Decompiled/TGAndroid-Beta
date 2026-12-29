@@ -1,20 +1,33 @@
 package defpackage;
+public final class x43 implements Runnable {
+    public final byte a;
+    public final d43 b;
+    public final r05 c;
 
-import android.content.Context;
-import android.os.CancellationSignal;
-import android.os.Handler;
-import android.os.Looper;
-import java.util.concurrent.Executor;
-public final class x43 extends m43 {
-    public final Context e;
-    public c43 f;
-    public Executor g;
-    public CancellationSignal h;
-    public final l33 i;
+    public x43(d43 d43Var, r05 r05Var, byte b) {
+        this.a = b;
+        this.b = d43Var;
+        this.c = r05Var;
+    }
 
-    public x43(Context context) {
-        context.getClass();
-        this.e = context;
-        this.i = new l33(this, new Handler(Looper.getMainLooper()), (byte) 3);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.c;
+        d43 d43Var = this.b;
+        switch (b) {
+            case 0:
+                d43Var.r(obj);
+                return;
+            case 1:
+                if (obj == null) {
+                    obj = new q05("No provider data returned", (byte) 2);
+                }
+                d43Var.r(obj);
+                return;
+            default:
+                d43Var.r(obj);
+                return;
+        }
     }
 }

@@ -1,48 +1,40 @@
 package defpackage;
 
-import org.telegram.messenger.voip.OpusDred;
 import org.telegram.tgnet.ConnectionsManager;
 public final class av2 implements Runnable {
     public final byte a;
-    public final Runnable b;
+    public final int b;
+    public final boolean c;
+    public final int d;
 
-    public av2(Runnable runnable, byte b) {
-        this.a = b;
-        this.b = runnable;
+    public av2(boolean z, int i, int i2) {
+        this.a = (byte) 2;
+        this.c = z;
+        this.b = i;
+        this.d = i2;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        Runnable runnable = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                ConnectionsManager.lambda$cancelRequest$8(runnable);
+                boolean z = this.c;
+                ConnectionsManager.w(this.b, this.d, z);
                 return;
             case 1:
-                runnable.run();
-                return;
-            case 2:
-                if (runnable != null) {
-                    runnable.run();
-                    return;
-                }
-                return;
-            case 3:
-                OpusDred.lambda$whenReadyForGroupCall$2(runnable);
-                return;
-            case 4:
-                nm.r(runnable);
-                nm.h3(runnable);
-                return;
-            case 5:
-                nm.r(runnable);
-                nm.h3(runnable);
+                boolean z2 = this.c;
+                ConnectionsManager.q(this.b, this.d, z2);
                 return;
             default:
-                nm.r(runnable);
-                nm.h3(runnable);
+                ConnectionsManager.d(this.b, this.d, this.c);
                 return;
         }
+    }
+
+    public av2(int i, boolean z, int i2, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = z;
+        this.d = i2;
     }
 }

@@ -1,43 +1,55 @@
 package defpackage;
-public enum jpe extends vre {
-    public jpe() {
-        super("RCDATAEndTagName", 12);
+
+import android.os.Bundle;
+import j$.util.Objects;
+public final class jpe extends ad9 {
+    public static final String d;
+    public static final String e;
+    public final boolean b;
+    public final boolean c;
+
+    static {
+        String str = lbf.a;
+        d = "1";
+        e = "2";
     }
 
-    public static void e(fpe fpeVar, xl1 xl1Var) {
-        fpeVar.h("</".concat(fpeVar.h.toString()));
-        xl1Var.q();
-        fpeVar.c = vre.c;
+    public jpe() {
+        this.b = false;
+        this.c = false;
     }
 
     @Override
-    public final void c(fpe fpeVar, xl1 xl1Var) {
-        if (xl1Var.o()) {
-            String e = xl1Var.e();
-            fpeVar.i.y(e);
-            fpeVar.h.append(e);
-            return;
-        }
-        char d = xl1Var.d();
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '/') {
-                if (d != '>') {
-                    e(fpeVar, xl1Var);
-                } else if (fpeVar.n()) {
-                    fpeVar.k();
-                    fpeVar.c = vre.a;
-                } else {
-                    e(fpeVar, xl1Var);
-                }
-            } else if (fpeVar.n()) {
-                fpeVar.c = vre.i0;
-            } else {
-                e(fpeVar, xl1Var);
+    public final boolean b() {
+        return this.b;
+    }
+
+    @Override
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(ad9.a, 3);
+        bundle.putBoolean(d, this.b);
+        bundle.putBoolean(e, this.c);
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof jpe) {
+            jpe jpeVar = (jpe) obj;
+            if (this.c == jpeVar.c && this.b == jpeVar.b) {
+                return true;
             }
-        } else if (fpeVar.n()) {
-            fpeVar.c = vre.a0;
-        } else {
-            e(fpeVar, xl1Var);
+            return false;
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Boolean.valueOf(this.b), Boolean.valueOf(this.c));
+    }
+
+    public jpe(boolean z) {
+        this.b = true;
+        this.c = z;
     }
 }

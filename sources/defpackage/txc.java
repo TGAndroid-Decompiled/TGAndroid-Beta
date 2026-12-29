@@ -1,14 +1,27 @@
 package defpackage;
 
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class txc extends zsc {
+import org.telegram.tgnet.TLRPC;
+public final class txc extends rvc {
+    public TLRPC.EncryptedChat chat;
+    public int date;
+
     @Override
     public final String getName() {
-        return "updateRecentStickers";
+        return "updateEncryption";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.chat = TLRPC.EncryptedChat.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.date = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1706939360);
+        outputSerializedData.writeInt32(-1264392051);
+        this.chat.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.date);
     }
 }

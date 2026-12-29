@@ -1,3 +1,6 @@
 package defpackage;
-public abstract class f39 extends rh0 {
+public final class f39 {
+    public boolean a;
+    public g39 b;
+    public d39 c;
 }

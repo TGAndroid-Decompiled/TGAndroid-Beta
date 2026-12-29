@@ -1,25 +1,29 @@
 package defpackage;
 
-import android.location.Location;
-public final class u52 implements ov2 {
+import org.telegram.tgnet.TLRPC;
+public final class u52 implements ok {
     public final byte a;
-    public final a62 b;
+    public final b62 b;
+    public final TLRPC.TL_messageMediaVenue c;
 
-    public u52(a62 a62Var, byte b) {
+    public u52(b62 b62Var, TLRPC.TL_messageMediaVenue tL_messageMediaVenue, byte b) {
         this.a = b;
-        this.b = a62Var;
+        this.b = b62Var;
+        this.c = tL_messageMediaVenue;
     }
 
     @Override
-    public final void accept(Object obj) {
+    public final void C(int i, int i2, boolean z) {
         byte b = this.a;
-        a62 a62Var = this.b;
+        b62 b62Var = this.b;
         switch (b) {
             case 0:
-                a62Var.i0((j85) obj);
+                b62Var.I0.c(this.c, b62Var.J0, z, i, 0L);
+                b62Var.d.W(true);
                 return;
             default:
-                a62Var.p0((Location) obj);
+                b62Var.I0.c(this.c, b62Var.J0, z, i, 0L);
+                b62Var.d.W(true);
                 return;
         }
     }

@@ -1,21 +1,34 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class sk9 extends c3f {
-    public static final int b = 0;
+import android.app.Activity;
+import android.widget.ImageView;
+public final class sk9 extends g41 {
+    public final tk9 c;
 
-    static {
-        c3f.h(new c3f());
+    public sk9(Activity activity, String str) {
+        super(activity, null);
+        this.b.setText(str);
+        this.b.setTranslationY(-1.0f);
+        ImageView imageView = this.a;
+        tk9 tk9Var = new tk9();
+        this.c = tk9Var;
+        imageView.setImageDrawable(tk9Var);
     }
 
     @Override
-    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
-        ((tk9) view).set(d3fVar.m);
+    public final void onEnterTransitionEnd() {
+        super.onEnterTransitionEnd();
+        tk9 tk9Var = this.c;
+        tk9Var.getClass();
+        tk9Var.g = System.currentTimeMillis();
+        tk9Var.invalidateSelf();
     }
 
     @Override
-    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
-        return new tk9(context, wieVar);
+    public final void onExitTransitionEnd() {
+        super.onExitTransitionEnd();
+        tk9 tk9Var = this.c;
+        tk9Var.g = -1L;
+        tk9Var.invalidateSelf();
     }
 }

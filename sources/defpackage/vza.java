@@ -1,80 +1,95 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import j$.util.Objects;
-import java.util.HashMap;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.tl.TL_stars;
-public final class vza implements d8f {
-    public final byte a;
-    public final c3b b;
-    public final j28[] c;
-    public final TL_stars.TL_starGiftUnique d;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public final class vza implements fpb {
+    public static final Pattern h = Pattern.compile("(?:(\\d+):)?(\\d+):(\\d+)[:.](\\d+)");
+    public final boolean a;
+    public final xv3 b;
+    public LinkedHashMap d;
+    public float e = -3.4028235E38f;
+    public float f = -3.4028235E38f;
+    public final r88 c = new r88();
 
-    public vza(c3b c3bVar, j28[] j28VarArr, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
-        this.a = b;
-        this.b = c3bVar;
-        this.c = j28VarArr;
-        this.d = tL_starGiftUnique;
+    public vza(List list) {
+        if (list != null && !list.isEmpty()) {
+            this.a = true;
+            String t = lbf.t((byte[]) list.get(0));
+            wyh.f(t.startsWith("Format:"));
+            xv3 a = xv3.a(t);
+            a.getClass();
+            this.b = a;
+            b(new r88((byte[]) list.get(1)), StandardCharsets.UTF_8);
+            return;
+        }
+        this.a = false;
+        this.b = null;
+    }
+
+    public static int a(long j, ArrayList arrayList, ArrayList arrayList2) {
+        int i;
+        ArrayList arrayList3;
+        int size = arrayList.size() - 1;
+        while (true) {
+            if (size >= 0) {
+                if (((Long) arrayList.get(size)).longValue() == j) {
+                    return size;
+                }
+                if (((Long) arrayList.get(size)).longValue() < j) {
+                    i = size + 1;
+                    break;
+                }
+                size--;
+            } else {
+                i = 0;
+                break;
+            }
+        }
+        arrayList.add(i, Long.valueOf(j));
+        if (i == 0) {
+            arrayList3 = new ArrayList();
+        } else {
+            arrayList3 = new ArrayList((Collection) arrayList2.get(i - 1));
+        }
+        arrayList2.add(i, arrayList3);
+        return i;
+    }
+
+    public static long c(String str) {
+        Matcher matcher = h.matcher(str.trim());
+        if (!matcher.matches()) {
+            return -9223372036854775807L;
+        }
+        String group = matcher.group(1);
+        String str2 = lbf.a;
+        return (Long.parseLong(matcher.group(4)) * 10000) + (Long.parseLong(matcher.group(3)) * 1000000) + (Long.parseLong(matcher.group(2)) * 60000000) + (Long.parseLong(group) * 3600000000L);
+    }
+
+    public final void b(defpackage.r88 r39, java.nio.charset.Charset r40) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vza.b(r88, java.nio.charset.Charset):void");
     }
 
     @Override
-    public final void a(Object obj) {
-        Boolean bool;
-        byte b = this.a;
-        j28[] j28VarArr = this.c;
-        c3b c3bVar = this.b;
-        Long l = (Long) obj;
-        switch (b) {
-            case 0:
-                j28VarArr[0].dismiss();
-                Context context = c3bVar.getContext();
-                int i = c3bVar.a;
-                long longValue = l.longValue();
-                wie wieVar = c3bVar.K0;
-                v61 v61Var = c3bVar.e2;
-                Objects.requireNonNull(v61Var);
-                gb7 gb7Var = new gb7(v61Var, (byte) 8);
-                u41 i2 = c3bVar.i();
-                lza lzaVar = new lza(c3bVar, (byte) 11);
-                HashMap hashMap = d28.a;
-                TL_stars.TL_starGiftUnique tL_starGiftUnique = this.d;
-                if (tL_starGiftUnique != null && !TextUtils.isEmpty(tL_starGiftUnique.slug)) {
-                    ?? tLMethod = new TLMethod();
-                    tLMethod.slug = tL_starGiftUnique.slug;
-                    tLMethod.amount = longValue;
-                    String j = d28.j(tL_starGiftUnique);
-                    if (tL_starGiftUnique.onchain_sale) {
-                        bool = Boolean.valueOf(tL_starGiftUnique.fixed_sale);
-                    } else {
-                        bool = null;
-                    }
-                    d28.s(context, i, tLMethod, bool, wieVar, gb7Var, i2, new s18(longValue, tL_starGiftUnique, context, i, wieVar, j, lzaVar), null);
-                    return;
-                }
-                return;
-            default:
-                j28VarArr[0].dismiss();
-                Context context2 = c3bVar.getContext();
-                int i3 = c3bVar.a;
-                long longValue2 = l.longValue();
-                wie wieVar2 = c3bVar.K0;
-                v61 v61Var2 = c3bVar.e2;
-                Objects.requireNonNull(v61Var2);
-                gb7 gb7Var2 = new gb7(v61Var2, (byte) 8);
-                u41 i4 = c3bVar.i();
-                lza lzaVar2 = new lza(c3bVar, (byte) 9);
-                HashMap hashMap2 = d28.a;
-                TL_stars.TL_starGiftUnique tL_starGiftUnique2 = this.d;
-                if (!TextUtils.isEmpty(tL_starGiftUnique2.slug)) {
-                    ?? tLMethod2 = new TLMethod();
-                    tLMethod2.slug = tL_starGiftUnique2.slug;
-                    tLMethod2.amount = longValue2;
-                    d28.s(context2, i3, tLMethod2, Boolean.TRUE, wieVar2, gb7Var2, i4, new s18(tL_starGiftUnique2, longValue2, context2, i3, wieVar2, d28.j(tL_starGiftUnique2), lzaVar2), null);
-                    return;
-                }
-                return;
-        }
+    public final void k0(byte[] r44, int r45, int r46, defpackage.epb r47, defpackage.ov2 r48) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vza.k0(byte[], int, int, epb, ov2):void");
+    }
+
+    @Override
+    public final int m0() {
+        return 1;
+    }
+
+    @Override
+    public final vob q(int i, int i2, byte[] bArr) {
+        return mob.e(this, bArr, i2);
+    }
+
+    @Override
+    public final void reset() {
     }
 }

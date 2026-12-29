@@ -1,38 +1,48 @@
 package defpackage;
+public final class z18 implements ea6, jc1 {
+    public final z96 a;
+    public final uu4 b;
+    public a28 c;
+    public final b28 d;
 
-import org.telegram.messenger.voip.OpusDred;
-public final class z18 implements Runnable {
-    public final byte a = 1;
-    public final yv7 b;
-    public final uv7[] c;
-
-    public z18(yv7 yv7Var, uv7[] uv7VarArr) {
-        this.b = yv7Var;
-        this.c = uv7VarArr;
+    public z18(b28 b28Var, z96 z96Var, uu4 uu4Var) {
+        uu4Var.getClass();
+        this.d = b28Var;
+        this.a = z96Var;
+        this.b = uu4Var;
+        z96Var.a(this);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        uv7[] uv7VarArr = this.c;
-        yv7 yv7Var = this.b;
-        switch (b) {
-            case 0:
-                uv7 uv7Var = uv7VarArr[0];
-                if (uv7Var != null) {
-                    yv7Var.n(uv7Var, 1);
-                    uv7VarArr[0] = null;
-                    return;
-                }
-                return;
-            default:
-                OpusDred.lambda$loadDocument$12(yv7Var, uv7VarArr);
-                return;
+    public final void b(ha6 ha6Var, x96 x96Var) {
+        if (x96Var == x96.ON_START) {
+            b28 b28Var = this.d;
+            vt vtVar = b28Var.b;
+            uu4 uu4Var = this.b;
+            vtVar.addLast(uu4Var);
+            a28 a28Var = new a28(b28Var, uu4Var);
+            uu4Var.b.add(a28Var);
+            b28Var.c();
+            uu4Var.c = new f23(0, b28Var, b28.class, "updateEnabledCallbacks", "updateEnabledCallbacks()V", 0, (byte) 4);
+            this.c = a28Var;
+        } else if (x96Var == x96.ON_STOP) {
+            a28 a28Var2 = this.c;
+            if (a28Var2 != null) {
+                a28Var2.cancel();
+            }
+        } else if (x96Var == x96.ON_DESTROY) {
+            cancel();
         }
     }
 
-    public z18(uv7[] uv7VarArr, yv7 yv7Var) {
-        this.c = uv7VarArr;
-        this.b = yv7Var;
+    @Override
+    public final void cancel() {
+        this.a.b(this);
+        this.b.b.remove(this);
+        a28 a28Var = this.c;
+        if (a28Var != null) {
+            a28Var.cancel();
+        }
+        this.c = null;
     }
 }

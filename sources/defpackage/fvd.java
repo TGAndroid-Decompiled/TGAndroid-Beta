@@ -3,26 +3,34 @@ package defpackage;
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class fvd extends TLMethod {
-    public ArrayList<w1c> events = new ArrayList<>();
+    public m5c chatlist;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+        TLObject tLObject;
+        if (279670215 != i) {
+            tLObject = null;
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.invites = new ArrayList<>();
+            tLObject2.chats = new ArrayList<>();
+            tLObject2.users = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (s9d) TLObject.TLdeserialize("chatlists.exportedInvites", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "help.saveAppLog";
+        return "chatlists.getExportedInvites";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1862465352);
-        Vector.serialize(outputSerializedData, this.events);
+        outputSerializedData.writeInt32(-838608253);
+        this.chatlist.serializeToStream(outputSerializedData);
     }
 }

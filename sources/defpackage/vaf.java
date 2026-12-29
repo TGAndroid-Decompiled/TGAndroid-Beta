@@ -1,149 +1,78 @@
 package defpackage;
 
 import android.content.Context;
-import android.hardware.display.DisplayManager;
-import android.os.Build;
-import android.os.SystemClock;
-import android.view.Choreographer;
-import android.view.Surface;
-public final class vaf {
-    public final wt6 a;
-    public final abf b;
-    public final short c;
-    public boolean d;
-    public long g;
-    public boolean i;
-    public boolean l;
-    public boolean m;
-    public int e = 0;
-    public long f = -9223372036854775807L;
-    public long h = -9223372036854775807L;
-    public float j = 1.0f;
-    public apb k = apb.a;
-
-    public vaf(Context context, wt6 wt6Var, long j) {
-        this.a = wt6Var;
-        this.c = (int) j;
-        this.b = new abf(context);
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
+public final class vaf extends u6f {
+    static {
+        u6f.h(new u6f());
     }
 
-    public final int a(long r29, long r31, long r33, long r35, boolean r37, boolean r38, long r39, long r41, defpackage.h01 r43) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vaf.a(long, long, long, long, boolean, boolean, long, long, h01):int");
-    }
-
-    public final boolean b(boolean z) {
-        if (z && (this.e == 3 || (this.m && !this.l))) {
-            this.h = -9223372036854775807L;
-            return true;
-        } else if (this.h == -9223372036854775807L) {
-            return false;
-        } else {
-            this.k.getClass();
-            if (SystemClock.elapsedRealtime() < this.h) {
-                return true;
-            }
-            this.h = -9223372036854775807L;
-            return false;
-        }
-    }
-
-    public final void c(boolean z) {
+    public static v6f i(TLObject tLObject, String str, CharSequence charSequence, boolean z) {
         long j;
-        this.i = z;
-        long j2 = this.c;
-        if (j2 > 0) {
-            this.k.getClass();
-            j = SystemClock.elapsedRealtime() + j2;
+        v6f M = v6f.M(vaf.class);
+        M.H = tLObject;
+        if (tLObject instanceof k2d) {
+            j = ((k2d) tLObject).id;
+        } else if (tLObject instanceof bxb) {
+            j = -((bxb) tLObject).id;
         } else {
-            j = -9223372036854775807L;
+            j = 0;
         }
-        this.h = j;
+        M.y = j;
+        M.m = str;
+        if (z) {
+            charSequence = fj6.M0(2131750413, null);
+        }
+        M.n = charSequence;
+        M.e = z;
+        return M;
     }
 
-    public final void d() {
-        xaf xafVar;
-        this.d = true;
-        this.k.getClass();
-        this.g = t7f.X(SystemClock.elapsedRealtime());
-        abf abfVar = this.b;
-        abfVar.d = true;
-        abfVar.b();
-        if (!abfVar.b) {
-            DisplayManager displayManager = (DisplayManager) abfVar.a.getSystemService("display");
-            xaf xafVar2 = null;
-            if (displayManager != null) {
-                try {
-                    Choreographer choreographer = Choreographer.getInstance();
-                    if (Build.VERSION.SDK_INT >= 33) {
-                        xafVar = new zaf(choreographer, displayManager);
-                    } else {
-                        xafVar = new xaf(choreographer, displayManager);
-                    }
-                    xafVar2 = xafVar;
-                } catch (RuntimeException e) {
-                    cdg.h("VideoFrameReleaseHelper", "Vsync sampling disabled due to platform error", e);
-                }
-            }
-            abfVar.c = xafVar2;
-            abfVar.b = true;
+    @Override
+    public final void b(View view, v6f v6fVar, boolean z, f8f f8fVar, l8f l8fVar) {
+        uaf uafVar = (uaf) view;
+        uafVar.getClass();
+        int i = yle.s6;
+        ule uleVar = uafVar.f0;
+        int u0 = yle.u0(i, uleVar);
+        int u02 = yle.u0(yle.Rl, uleVar);
+        if (v6fVar.e) {
+            u0 = u02;
         }
-        xaf xafVar3 = abfVar.c;
-        if (xafVar3 != null) {
-            xafVar3.a();
+        boolean z2 = true;
+        uafVar.e0 = true;
+        uafVar.U = u0;
+        uafVar.V = u02;
+        if (v6fVar.H != null) {
+            z2 = false;
         }
-        abfVar.c(false);
+        uafVar.h0 = z2;
+        if (z2 && uafVar.g0 == null) {
+            uafVar.g0 = yaf.m(uafVar.getContext(), uleVar);
+        }
+        uafVar.e(v6fVar.H, v6fVar.m, v6fVar.n, z);
     }
 
-    public final void e(int i) {
-        if (i != 0) {
-            if (i != 1) {
-                if (i == 2) {
-                    this.e = Math.min(this.e, 2);
-                } else {
-                    vce.a();
-                    return;
-                }
-            } else {
-                this.e = 0;
-            }
-        } else {
-            this.e = 1;
+    @Override
+    public final boolean c(v6f v6fVar, v6f v6fVar2) {
+        if (v6fVar.y == v6fVar2.y && v6fVar.e == v6fVar2.e && TextUtils.equals(v6fVar.n, v6fVar2.n)) {
+            return true;
         }
-        this.b.b();
+        return false;
     }
 
-    public final void f(Surface surface) {
-        boolean z;
-        if (surface != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.l = z;
-        this.m = false;
-        abf abfVar = this.b;
-        if (abfVar.e != surface) {
-            abfVar.a();
-            abfVar.e = surface;
-            abfVar.c(true);
-        }
-        this.e = Math.min(this.e, 1);
+    @Override
+    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
+        return new uaf(context, uleVar);
     }
 
-    public final void g(float f) {
-        boolean z;
-        if (f > 0.0f) {
-            z = true;
-        } else {
-            z = false;
+    @Override
+    public final boolean e(v6f v6fVar, v6f v6fVar2) {
+        if (v6fVar.y == v6fVar2.y) {
+            return true;
         }
-        evh.f(z);
-        if (f == this.j) {
-            return;
-        }
-        this.j = f;
-        abf abfVar = this.b;
-        abfVar.h = f;
-        abfVar.c(false);
+        return false;
     }
 }

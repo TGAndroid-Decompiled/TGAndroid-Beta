@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.view.View;
-public final class so0 implements re, c08, z55 {
+public final class so0 implements re, t18, a65 {
     public final dz0 a;
 
     public so0(dz0 dz0Var) {
@@ -10,17 +10,17 @@ public final class so0 implements re, c08, z55 {
 
     @Override
     public final int k() {
-        return aje.u0(aje.b5, this.a.K0);
-    }
-
-    @Override
-    public final g0g q1(View view, g0g g0gVar) {
-        return this.a.V(g0gVar);
+        return yle.u0(yle.b5, this.a.K0);
     }
 
     @Override
     public final void u(ze zeVar, int i) {
         this.a.dismiss();
-        z35.c1(false, null);
+        a45.c1(false, null);
+    }
+
+    @Override
+    public final b4g w1(View view, b4g b4gVar) {
+        return this.a.W(b4gVar);
     }
 }

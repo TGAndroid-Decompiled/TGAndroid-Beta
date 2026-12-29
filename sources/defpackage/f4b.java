@@ -1,30 +1,39 @@
 package defpackage;
-public final class f4b implements Runnable {
-    public final byte a;
-    public final a15 b;
 
-    public f4b(a15 a15Var, byte b) {
-        this.a = b;
-        this.b = a15Var;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+public final class f4b extends c4b {
+    public final boolean c;
+    public final ImageReceiver d;
+
+    public f4b(View view, lsc lscVar) {
+        this.a = lscVar.name;
+        this.b = h3i.a(lscVar);
+        this.c = true;
+        ImageReceiver imageReceiver = new ImageReceiver(view);
+        this.d = imageReceiver;
+        l9b.m1(imageReceiver, lscVar.document, 160);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        a15 a15Var = this.b;
-        switch (b) {
-            case 0:
-                a15Var.a(Boolean.FALSE, "PRODUCT_NOT_FOUND");
-                return;
-            case 1:
-                a15Var.a(Boolean.FALSE, "PRODUCT_NO_ONETIME_OFFER_DETAILS");
-                return;
-            case 2:
-                a15Var.a(Boolean.FALSE, null);
-                return;
-            default:
-                nm.h3(new f4b(a15Var, (byte) 2));
-                return;
+    public final void a() {
+        if (this.c) {
+            this.d.J();
         }
+    }
+
+    @Override
+    public final boolean b() {
+        if (this.d.x() != null) {
+            return true;
+        }
+        return false;
+    }
+
+    public f4b(cg0 cg0Var, lsc lscVar) {
+        this.a = lscVar.name;
+        this.b = h3i.a(lscVar);
+        this.c = false;
+        this.d = cg0Var.getImageReceiver();
     }
 }

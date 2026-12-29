@@ -1,22 +1,40 @@
 package defpackage;
-public final class er5 {
-    public static final er5 a;
-    public static final er5 b;
-    public static final er5[] c;
 
-    static {
-        ?? r0 = new Enum("BACK", 0);
-        a = r0;
-        ?? r1 = new Enum("MENU", 1);
-        b = r1;
-        c = new er5[]{r0, r1};
-    }
+import org.telegram.tgnet.TLRPC;
+public interface er5 {
+    boolean a();
 
-    public static er5 valueOf(String str) {
-        return (er5) Enum.valueOf(er5.class, str);
-    }
+    void b(boolean z, boolean z2);
 
-    public static er5[] values() {
-        return (er5[]) c.clone();
-    }
+    void c(TLRPC.ReactionCount reactionCount, boolean z, float f, float f2);
+
+    boolean f();
+
+    float getAlpha();
+
+    float getCheckBoxTranslation();
+
+    float getDeltaBottom();
+
+    int getHeight();
+
+    int getMeasuredHeight();
+
+    dc7 getMessageObject();
+
+    float getPivotX();
+
+    float getScaleX();
+
+    float getScaleY();
+
+    float getSlidingOffsetX();
+
+    float getX();
+
+    float getY();
+
+    boolean k();
+
+    boolean l();
 }

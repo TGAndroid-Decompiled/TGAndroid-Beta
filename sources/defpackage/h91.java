@@ -1,110 +1,58 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
 import android.view.View;
-import android.view.ViewGroup;
-import java.io.File;
-import java.util.ArrayList;
-import java.util.regex.Pattern;
-import org.telegram.messenger.Utilities;
-public final class h91 extends c91 {
-    public final ArrayList n;
-    public final p91 r;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class h91 extends FrameLayout {
+    public final ki2 a;
+    public final FrameLayout b;
+    public final TextView c;
+    public boolean d;
+    public byte e;
+    public final byte f;
+    public final d91 h;
 
-    public h91(p91 p91Var) {
-        super(p91Var, 2);
-        this.r = p91Var;
-        this.n = new ArrayList();
+    public h91(d91 d91Var, Context context, byte b) {
+        super(context);
+        this.f = b;
+        this.h = d91Var;
+        ki2 ki2Var = new ki2(21, null, context);
+        this.a = ki2Var;
+        ki2Var.setDrawBackgroundAsArc(14);
+        ki2Var.b(yle.c7, yle.a7, yle.e7);
+        View view = new View(getContext());
+        view.setOnClickListener(new p81(this, (byte) 1));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.b = frameLayout;
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTextSize(1, 16.0f);
+        textView.setGravity(5);
+        ane.X(textView, yle.h6, null);
+        if (fj6.a0) {
+            addView(ki2Var, euh.d(24, 24.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
+            addView(view, euh.d(40, 40.0f, 21, 0.0f, 0.0f, 0.0f, 0.0f));
+            addView(frameLayout, euh.d(-1, -2.0f, 0, 90.0f, 0.0f, 40.0f, 0.0f));
+            addView(textView, euh.d(69, -2.0f, 19, 0.0f, 0.0f, 0.0f, 0.0f));
+            return;
+        }
+        addView(ki2Var, euh.d(24, 24.0f, 19, 18.0f, 0.0f, 0.0f, 0.0f));
+        addView(view, euh.d(40, 40.0f, 19, 0.0f, 0.0f, 0.0f, 0.0f));
+        addView(frameLayout, euh.d(-1, -2.0f, 0, 48.0f, 0.0f, 90.0f, 0.0f));
+        addView(textView, euh.d(69, -2.0f, 21, 0.0f, 0.0f, 21.0f, 0.0f));
     }
 
     @Override
-    public final void F() {
-        boolean z;
-        super.F();
-        ArrayList arrayList = this.n;
-        arrayList.clear();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList2 = this.e;
-            if (i < arrayList2.size()) {
-                String path = ((i91) arrayList2.get(i)).d.a.getPath();
-                if (((i91) arrayList2.get(i)).d.d == 1) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                arrayList.add(new uu6(0, path, 0, z, 0, 0));
-                i++;
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        if (this.d) {
+            if (fj6.a0) {
+                canvas.drawLine(0.0f, getMeasuredHeight() - 1, getMeasuredWidth() - nm.M(48.0f), getMeasuredHeight() - 1, yle.h0);
             } else {
-                return;
+                canvas.drawLine(getMeasuredWidth() - nm.M(90.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, yle.h0);
             }
         }
-    }
-
-    @Override
-    public final void t(kg9 kg9Var, int i) {
-        boolean z;
-        boolean z2;
-        String name;
-        String str;
-        float f;
-        View view = kg9Var.a;
-        g91 g91Var = (g91) view;
-        hna hnaVar = (hna) g91Var.b.getChildAt(0);
-        ArrayList arrayList = this.e;
-        v81 v81Var = ((i91) arrayList.get(i)).d;
-        if (v81Var == view.getTag()) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (i != arrayList.size() - 1) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        view.setTag(v81Var);
-        File file = v81Var.a;
-        long lastModified = file.lastModified();
-        String str2 = null;
-        if (v81Var.h == 5) {
-            name = ki6.M0(2131753894, null);
-        } else {
-            name = file.getName();
-        }
-        String str3 = name;
-        String s = ki6.s(lastModified / 1000, true);
-        String name2 = file.getName();
-        Pattern pattern = Utilities.a;
-        int lastIndexOf = name2.lastIndexOf(46);
-        if (lastIndexOf != -1) {
-            str = name2.substring(lastIndexOf + 1);
-        } else {
-            str = null;
-        }
-        if (str != null) {
-            str2 = str.toUpperCase();
-        }
-        hnaVar.d(str3, s, str2, null, 0, z2);
-        if (!z) {
-            hnaVar.setPhoto(file.getPath());
-        }
-        cg0 imageView = hnaVar.getImageView();
-        if (v81Var.h == 5) {
-            f = 20.0f;
-        } else {
-            f = 4.0f;
-        }
-        imageView.setRoundRadius(nm.M(f));
-        g91Var.d = z2;
-        g91Var.c.setText(nm.j0(v81Var.c, false, false));
-        g91Var.a.a(this.r.h.j.contains(v81Var), z);
-    }
-
-    @Override
-    public final kg9 x(ViewGroup viewGroup, int i) {
-        g91 g91Var = new g91(this, viewGroup.getContext(), (byte) 0);
-        g91Var.e = (byte) 2;
-        g91Var.b.addView(new hna(3, null, viewGroup.getContext()));
-        return new kg9(g91Var);
     }
 }

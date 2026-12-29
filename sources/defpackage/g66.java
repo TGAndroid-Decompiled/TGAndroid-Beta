@@ -1,29 +1,8 @@
 package defpackage;
 
-import org.telegram.ui.LanguageSelectActivity;
-public final class g66 implements Runnable {
-    public final byte a;
-    public final LanguageSelectActivity b;
-
-    public g66(LanguageSelectActivity languageSelectActivity, byte b) {
-        this.a = b;
-        this.b = languageSelectActivity;
-    }
-
+import java.io.Closeable;
+public interface g66 extends Closeable, ga6, k48 {
     @Override
-    public final void run() {
-        byte b = this.a;
-        LanguageSelectActivity languageSelectActivity = this.b;
-        switch (b) {
-            case 0:
-                languageSelectActivity.t0();
-                return;
-            case 1:
-                languageSelectActivity.a.f();
-                return;
-            default:
-                languageSelectActivity.p0();
-                return;
-        }
-    }
+    @k28(x96.ON_DESTROY)
+    void close();
 }

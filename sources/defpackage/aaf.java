@@ -1,33 +1,15 @@
 package defpackage;
 
-import android.text.TextUtils;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-public final class aaf extends TLRPC.TL_messageEntityCustomEmoji {
-    public String a;
-    public baf b;
-    public byte c;
+import android.graphics.RectF;
+public final class aaf {
+    public final mie a;
+    public mie b;
+    public final boolean c;
+    public final RectF d = new RectF();
 
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        super.readParams(inputSerializedData, z);
-        this.c = inputSerializedData.readByte(z);
-        if (inputSerializedData.readBool(z)) {
-            this.a = inputSerializedData.readString(z);
-        }
-        if (TextUtils.isEmpty(this.a)) {
-            this.a = null;
-        }
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        super.serializeToStream(outputSerializedData);
-        outputSerializedData.writeByte(this.c);
-        outputSerializedData.writeBool(!TextUtils.isEmpty(this.a));
-        if (!TextUtils.isEmpty(this.a)) {
-            outputSerializedData.writeString(this.a);
-        }
+    public aaf(CharSequence charSequence, String str, boolean z) {
+        this.a = new mie(str, 12.0f, null);
+        this.b = new mie(charSequence, 12.0f, nm.o());
+        this.c = z;
     }
 }

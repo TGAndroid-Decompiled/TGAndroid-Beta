@@ -1,28 +1,35 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class ayb extends TLObject {
-    public static final int a = 0;
-    public String description;
-    public zxb filter;
-
-    @Override
-    public final String getName() {
-        return "dialogFilterSuggested";
-    }
-
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class ayb extends yxb {
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.filter = zxb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.description = inputSerializedData.readString(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2004110666);
-        this.filter.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.description);
+        int readInt32 = (inputSerializedData.readInt32(z) & (-4177921)) | 8192;
+        this.flags = readInt32;
+        this.can_set_username = TLObject.hasFlag(readInt32, 128);
+        this.has_scheduled = TLObject.hasFlag(this.flags, 256);
+        this.id = inputSerializedData.readInt32(z);
+        this.about = inputSerializedData.readString(z);
+        this.participants = tyb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.chat_photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        this.notify_settings = zkc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.exported_invite = o2c.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.bot_info = Vector.deserialize(inputSerializedData, new nfe((byte) 2), z);
+        }
+        if (TLObject.hasFlag(this.flags, 64)) {
+            this.pinned_msg_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 2048)) {
+            this.folder_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 4096)) {
+            this.call = y6c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
     }
 }

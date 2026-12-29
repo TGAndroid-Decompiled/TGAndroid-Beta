@@ -1,8 +1,12 @@
 package defpackage;
-public final class zef {
-    public Object a;
-    public int b;
-    public boolean c;
-    public float d;
-    public float e;
+public interface zef {
+    void a(long j);
+
+    void d(hef hefVar);
+
+    void f(int i, int i2);
+
+    void h(long j, boolean z);
+
+    void k(float f);
 }

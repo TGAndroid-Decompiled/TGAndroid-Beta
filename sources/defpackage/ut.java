@@ -192,7 +192,7 @@ public final class ut implements Collection {
         switch (this.a) {
             case 0:
                 objArr.getClass();
-                return eh3.d(this, objArr);
+                return fh3.d(this, objArr);
             default:
                 bu buVar = (bu) this.b;
                 int i = buVar.c;

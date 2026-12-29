@@ -1,36 +1,25 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-public abstract class b9c extends TLObject {
-    public long access_hash;
-    public long user_id;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.Vector;
+public final class b9c extends y8c {
+    public ArrayList<Long> chats = new ArrayList<>();
 
-    public static b9c a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        switch (i) {
-            case -1182234929:
-                tLObject = new TLObject();
-                break;
-            case -668391402:
-                tLObject = new TLObject();
-                break;
-            case -233744186:
-                tLObject = new TLObject();
-                break;
-            case -138301121:
-                tLObject = new TLObject();
-                break;
-            case 497305826:
-                tLObject = new TLObject();
-                break;
-            case 756118935:
-                tLObject = new TLObject();
-                break;
-            default:
-                tLObject = null;
-                break;
-        }
-        return (b9c) TLObject.TLdeserialize("InputUser", tLObject, inputSerializedData, i, z);
+    @Override
+    public final String getName() {
+        return "inputPrivacyValueAllowChatParticipants";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.chats = Vector.deserializeLong(inputSerializedData, z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-2079962673);
+        Vector.serializeLong(outputSerializedData, this.chats);
     }
 }

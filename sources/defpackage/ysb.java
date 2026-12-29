@@ -1,24 +1,32 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class ysb extends esb {
-    public TLRPC.Message message;
-
-    @Override
-    public final String getName() {
-        return "channelAdminLogEventActionDeleteMessage";
-    }
-
+import org.telegram.tgnet.Vector;
+public final class ysb extends xsb {
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.message = TLRPC.Message.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1121994683);
-        this.message.serializeToStream(outputSerializedData);
+        int readInt32 = inputSerializedData.readInt32(z) & (-897);
+        this.flags = readInt32;
+        this.has_preview_medias = TLObject.hasFlag(readInt32, 64);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.user_id = inputSerializedData.readInt64(z);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.description = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.description_photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.description_document = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.commands = Vector.deserialize(inputSerializedData, new rfe((byte) 0), z);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.menu_button = rtb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
     }
 }

@@ -1,232 +1,119 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.text.style.ForegroundColorSpan;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
-public final class mha extends FrameLayout {
-    public boolean a;
-    public TextView b;
-    public TextView c;
-    public TextView d;
-    public TextView e;
-    public cg0 f;
-    public cg0 h;
-    public sd0 n;
-    public boolean r;
-    public sn s;
-    public LinearLayout w;
-    public int x;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+public final class mha {
+    public int A;
+    public int B;
+    public int C;
+    public Object D;
+    public yb7 E;
+    public boolean F;
+    public boolean G;
+    public TL_stories.StoryItem H;
+    public TL_stories.StoryItem I;
+    public pv1 J;
+    public zea K;
+    public boolean L;
+    public boolean M;
+    public ArrayList N;
+    public String O;
+    public int P;
+    public long Q;
+    public long R;
+    public long S;
+    public long T;
+    public boolean U;
+    public ne7 V;
+    public boolean W;
+    public long X;
+    public long Y;
+    public long Z;
+    public String a;
+    public qoc a0;
+    public String b;
+    public ArrayList b0;
+    public TLRPC.MessageMedia c;
+    public TLRPC.TL_photo d;
+    public ydf e;
+    public k2d f;
+    public TLRPC.TL_document g;
+    public j3c h;
+    public TLRPC.TL_messageMediaPoll i;
+    public os8 j;
+    public int k;
+    public TLRPC.TL_messageMediaToDo l;
+    public TLRPC.TL_messageMediaInvoice m;
+    public TLRPC.TL_messageMediaWebPage n;
+    public TLRPC.PhotoSize o;
+    public long p;
+    public String q;
+    public dc7 r;
+    public dc7 s;
+    public d5d t;
+    public boolean u;
+    public dc7 v;
+    public ArrayList w;
+    public TLRPC.ReplyMarkup x;
+    public HashMap y;
+    public boolean z;
 
-    public static defpackage.vo2 a(int r20, defpackage.aqb r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mha.a(int, aqb):vo2");
+    public static mha a(long j, String str) {
+        return d(str, null, null, null, null, null, null, null, null, null, j, null, null, null, null, true, null, null, null, null, false, 0, 0, 0, null, null, false, false);
     }
 
-    public static vo2 b(int i, String str) {
-        ?? tLObject = new TLObject();
-        tLObject.device_model = str;
-        tLObject.platform = str;
-        tLObject.app_name = str;
-        return a(i, tLObject);
+    public static mha b(k2d k2dVar, long j, dc7 dc7Var, dc7 dc7Var2, TLRPC.ReplyMarkup replyMarkup, HashMap hashMap, boolean z, int i, int i2) {
+        return d(null, null, null, null, null, k2dVar, null, null, null, null, j, null, dc7Var, dc7Var2, null, true, null, null, replyMarkup, hashMap, z, i, i2, 0, null, null, false, false);
     }
 
-    private void setContentAlpha(float f) {
-        TextView textView = this.e;
-        if (textView != null) {
-            textView.setAlpha(f);
-        }
-        TextView textView2 = this.d;
-        if (textView2 != null) {
-            textView2.setAlpha(f);
-        }
-        TextView textView3 = this.b;
-        if (textView3 != null) {
-            textView3.setAlpha(f);
-        }
-        TextView textView4 = this.c;
-        if (textView4 != null) {
-            textView4.setAlpha(f);
-        }
-        cg0 cg0Var = this.h;
-        if (cg0Var != null) {
-            cg0Var.setAlpha(f);
-        }
-        cg0 cg0Var2 = this.f;
-        if (cg0Var2 != null) {
-            cg0Var2.setAlpha(1.0f - f);
-        }
-        LinearLayout linearLayout = this.w;
-        if (linearLayout != null) {
-            linearLayout.setAlpha(f);
-        }
+    public static mha c(String str, long j, dc7 dc7Var, dc7 dc7Var2, d5d d5dVar, boolean z, ArrayList arrayList, TLRPC.ReplyMarkup replyMarkup, HashMap hashMap, boolean z2, int i, int i2, yb7 yb7Var, boolean z3) {
+        return d(str, null, null, null, null, null, null, null, null, null, j, null, dc7Var, dc7Var2, d5dVar, z, null, arrayList, replyMarkup, hashMap, z2, i, i2, 0, null, yb7Var, z3, false);
     }
 
-    public final void c(TLObject tLObject, boolean z) {
-        String str;
-        String e1;
-        float f;
-        TextView textView = this.c;
-        TextView textView2 = this.e;
-        TextView textView3 = this.d;
-        TextView textView4 = this.b;
-        int i = this.x;
-        sd0 sd0Var = this.n;
-        this.r = z;
-        cg0 cg0Var = this.h;
-        cg0Var.setRoundRadius(nm.M(10.0f));
-        if (tLObject instanceof pxb) {
-            pxb pxbVar = (pxb) tLObject;
-            qzc b2 = gj7.w1(i).b2(Long.valueOf(pxbVar.bot_id));
-            sd0Var.p(b2);
-            cg0Var.setRoundRadius(nm.M(21.0f));
-            cg0Var.g(b2, sd0Var);
-            textView4.setText(n6f.r(b2));
-            textView3.setText(ki6.M0(2131745116, null));
-            if (TLObject.hasFlag(pxbVar.flags, 2)) {
-                textView2.setText(ki6.a0(null, null, 2131745114, ki6.x(pxbVar.date, false)));
-            }
-        } else if (tLObject instanceof aqb) {
-            aqb aqbVar = (aqb) tLObject;
-            cg0Var.setImageDrawable(a(42, aqbVar));
-            StringBuilder sb = new StringBuilder();
-            if (aqbVar.device_model.length() != 0) {
-                sb.append(aqbVar.device_model);
-            }
-            if (sb.length() == 0) {
-                if (aqbVar.platform.length() != 0) {
-                    sb.append(aqbVar.platform);
-                }
-                if (aqbVar.system_version.length() != 0) {
-                    if (aqbVar.platform.length() != 0) {
-                        sb.append(" ");
-                    }
-                    sb.append(aqbVar.system_version);
-                }
-            }
-            textView4.setText(sb);
-            if ((aqbVar.flags & 1) != 0) {
-                setTag(Integer.valueOf(aje.C6));
-                e1 = ki6.M0(2131747391, null);
-            } else {
-                setTag(Integer.valueOf(aje.u6));
-                e1 = ki6.e1(aqbVar.date_active);
-            }
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-            if (aqbVar.country.length() != 0) {
-                spannableStringBuilder.append((CharSequence) aqbVar.country);
-            }
-            if (spannableStringBuilder.length() != 0) {
-                ct3 ct3Var = new ct3();
-                ct3Var.b = nm.M(1.5f);
-                ct3Var.c = 7.0f;
-                ct3Var.d = 2.0f;
-                f = 1.5f;
-                spannableStringBuilder.append((CharSequence) " . ").setSpan(ct3Var, spannableStringBuilder.length() - 2, spannableStringBuilder.length() - 1, 0);
-            } else {
-                f = 1.5f;
-            }
-            spannableStringBuilder.append((CharSequence) e1);
-            textView2.setText(spannableStringBuilder);
-            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
-            spannableStringBuilder2.append((CharSequence) aqbVar.app_name);
-            spannableStringBuilder2.append((CharSequence) " ").append((CharSequence) aqbVar.app_version);
-            if (aqbVar.sim_bind_primary) {
-                ct3 ct3Var2 = new ct3();
-                ct3Var2.b = nm.M(f);
-                ct3Var2.c = 7.0f;
-                ct3Var2.d = 2.0f;
-                spannableStringBuilder2.append((CharSequence) " . ").setSpan(ct3Var2, spannableStringBuilder2.length() - 2, spannableStringBuilder2.length() - 1, 0);
-                int length = spannableStringBuilder2.length();
-                spannableStringBuilder2.append((CharSequence) ki6.M0(2131744861, null));
-                spannableStringBuilder2.setSpan(new ForegroundColorSpan(aje.v0(null, aje.h6, false)), length, spannableStringBuilder2.length(), 33);
-            }
-            textView3.setText(spannableStringBuilder2);
-        } else if (tLObject instanceof e2d) {
-            e2d e2dVar = (e2d) tLObject;
-            qzc b22 = gj7.w1(i).b2(Long.valueOf(e2dVar.bot_id));
-            textView4.setText(e2dVar.domain);
-            if (b22 != null) {
-                sd0Var.p(b22);
-                str = n6f.k(b22, true);
-                cg0Var.g(b22, sd0Var);
-            } else {
-                str = "";
-            }
-            int i2 = aje.u6;
-            setTag(Integer.valueOf(i2));
-            textView.setText(ki6.e1(e2dVar.date_active));
-            cke.X(textView, i2, null);
-            StringBuilder sb2 = new StringBuilder();
-            if (e2dVar.ip.length() != 0) {
-                sb2.append(e2dVar.ip);
-            }
-            if (e2dVar.region.length() != 0) {
-                if (sb2.length() != 0) {
-                    sb2.append(" ");
-                }
-                sb2.append("— ");
-                sb2.append(e2dVar.region);
-            }
-            textView2.setText(sb2);
-            StringBuilder sb3 = new StringBuilder();
-            if (!TextUtils.isEmpty(str)) {
-                sb3.append(str);
-            }
-            if (e2dVar.browser.length() != 0) {
-                if (sb3.length() != 0) {
-                    sb3.append(", ");
-                }
-                sb3.append(e2dVar.browser);
-            }
-            if (e2dVar.platform.length() != 0) {
-                if (sb3.length() != 0) {
-                    sb3.append(", ");
-                }
-                sb3.append(e2dVar.platform);
-            }
-            textView3.setText(sb3);
-        }
+    public static mha d(String str, String str2, TLRPC.MessageMedia messageMedia, TLRPC.TL_photo tL_photo, ydf ydfVar, k2d k2dVar, TLRPC.TL_document tL_document, j3c j3cVar, TLRPC.TL_messageMediaPoll tL_messageMediaPoll, TLRPC.TL_messageMediaInvoice tL_messageMediaInvoice, long j, String str3, dc7 dc7Var, dc7 dc7Var2, d5d d5dVar, boolean z, dc7 dc7Var3, ArrayList arrayList, TLRPC.ReplyMarkup replyMarkup, HashMap hashMap, boolean z2, int i, int i2, int i3, Object obj, yb7 yb7Var, boolean z3, boolean z4) {
+        ?? obj2 = new Object();
+        obj2.a = str;
+        obj2.b = str2;
+        obj2.c = messageMedia;
+        obj2.d = tL_photo;
+        obj2.e = ydfVar;
+        obj2.f = k2dVar;
+        obj2.g = tL_document;
+        obj2.h = j3cVar;
+        obj2.i = tL_messageMediaPoll;
+        obj2.m = tL_messageMediaInvoice;
+        obj2.p = j;
+        obj2.q = str3;
+        obj2.r = dc7Var;
+        obj2.s = dc7Var2;
+        obj2.t = d5dVar;
+        obj2.u = z;
+        obj2.v = dc7Var3;
+        obj2.w = arrayList;
+        obj2.x = replyMarkup;
+        obj2.y = hashMap;
+        obj2.z = z2;
+        obj2.A = i;
+        obj2.B = i2;
+        obj2.C = i3;
+        obj2.D = obj;
+        obj2.E = yb7Var;
+        obj2.F = z3;
+        obj2.G = z4;
+        return obj2;
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        int i;
-        int i2 = 0;
-        float f = 0.0f;
-        setContentAlpha(1.0f - this.s.f(false, 0.0f));
-        if (this.r) {
-            if (this.a) {
-                i = 49;
-            } else {
-                i = 72;
-            }
-            if (!ki6.a0) {
-                f = nm.M(i);
-            }
-            float f2 = f;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (ki6.a0) {
-                i2 = nm.M(i);
-            }
-            canvas.drawLine(f2, measuredHeight, measuredWidth - i2, getMeasuredHeight() - 1, aje.h0);
-        }
+    public static mha e(TLRPC.MessageMedia messageMedia, long j, dc7 dc7Var, dc7 dc7Var2, TLRPC.ReplyMarkup replyMarkup, HashMap hashMap, boolean z, int i) {
+        return d(null, null, messageMedia, null, null, null, null, null, null, null, j, null, dc7Var, dc7Var2, null, true, null, null, replyMarkup, hashMap, z, i, 0, 0, null, null, false, false);
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        float f;
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
-        if (!this.a) {
-            f = 70.0f;
-        } else {
-            f = 90.0f;
-        }
-        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(nm.M(f) + (this.r ? 1 : 0), 1073741824));
+    public static mha f(TLRPC.TL_document tL_document, ydf ydfVar, String str, long j, dc7 dc7Var, dc7 dc7Var2, String str2, ArrayList arrayList, HashMap hashMap, boolean z, int i, int i2, int i3, Object obj, boolean z2) {
+        return d(null, str2, null, null, ydfVar, null, tL_document, null, null, null, j, str, dc7Var, dc7Var2, null, true, null, arrayList, null, hashMap, z, i, i2, i3, obj, null, false, z2);
+    }
+
+    public static mha g(TLRPC.TL_document tL_document, ydf ydfVar, String str, long j, dc7 dc7Var, dc7 dc7Var2, String str2, ArrayList arrayList, TLRPC.ReplyMarkup replyMarkup, HashMap hashMap, boolean z, int i, int i2, int i3, Object obj, yb7 yb7Var, boolean z2) {
+        return d(null, str2, null, null, ydfVar, null, tL_document, null, null, null, j, str, dc7Var, dc7Var2, null, true, null, arrayList, replyMarkup, hashMap, z, i, i2, i3, obj, yb7Var, z2, false);
     }
 }

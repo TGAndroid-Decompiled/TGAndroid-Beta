@@ -6,13 +6,13 @@ import android.view.View;
 public final class em extends ClickableSpan {
     public final int a;
     public final int b;
-    public final wie c;
+    public final ule c;
     public final Runnable d;
 
-    public em(int i, int i2, wie wieVar, Runnable runnable) {
+    public em(int i, int i2, ule uleVar, Runnable runnable) {
         this.a = i;
         this.b = i2;
-        this.c = wieVar;
+        this.c = uleVar;
         this.d = runnable;
     }
 
@@ -37,7 +37,7 @@ public final class em extends ClickableSpan {
         textPaint.setUnderlineText(z);
         int i2 = this.b;
         if (i2 >= 0) {
-            textPaint.setColor(aje.u0(i2, this.c));
+            textPaint.setColor(yle.u0(i2, this.c));
         }
         if (i == 2) {
             textPaint.setTypeface(nm.o());

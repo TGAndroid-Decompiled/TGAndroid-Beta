@@ -1,30 +1,17 @@
 package defpackage;
+public final class z2h implements s08 {
+    public static final z2h a = new Object();
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.lang.ref.Reference;
-import java.lang.ref.ReferenceQueue;
-import java.util.List;
-public final class z2h extends h6i {
-    public final ck9 a = new ck9((byte) 24);
+    static {
+        zkg.l(mob.q(leg.class, mob.s(mob.q(leg.class, new edg(1)), 2)));
+    }
 
     @Override
-    public final void a(Exception exc) {
-        exc.printStackTrace();
-        ck9 ck9Var = this.a;
-        ConcurrentHashMap concurrentHashMap = (ConcurrentHashMap) ck9Var.b;
-        ReferenceQueue referenceQueue = (ReferenceQueue) ck9Var.c;
-        for (Reference poll = referenceQueue.poll(); poll != null; poll = referenceQueue.poll()) {
-            concurrentHashMap.remove(poll);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
         }
-        List<Throwable> list = (List) concurrentHashMap.get(new o2h(exc));
-        if (list == null) {
-            return;
-        }
-        synchronized (list) {
-            for (Throwable th : list) {
-                System.err.print("Suppressed: ");
-                th.printStackTrace();
-            }
-        }
+        throw new ClassCastException();
     }
 }

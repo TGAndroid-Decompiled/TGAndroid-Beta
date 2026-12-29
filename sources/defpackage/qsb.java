@@ -1,27 +1,24 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-public final class qsb extends esb {
-    public TLRPC.PeerColor new_value;
-    public TLRPC.PeerColor prev_value;
+import org.telegram.tgnet.TLObject;
+public abstract class qsb extends TLObject {
+    public long access_hash;
+    public long id;
+    public String short_name;
+    public String title;
 
-    @Override
-    public final String getName() {
-        return "channelAdminLogEventActionChangeProfilePeerColor";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.prev_value = TLRPC.PeerColor.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.new_value = TLRPC.PeerColor.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1581742885);
-        this.prev_value.serializeToStream(outputSerializedData);
-        this.new_value.serializeToStream(outputSerializedData);
+    public static qsb a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -1778593322) {
+            if (i != 1571189943) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            tLObject = new TLObject();
+        }
+        return (qsb) TLObject.TLdeserialize("BotApp", tLObject, inputSerializedData, i, z);
     }
 }

@@ -1,84 +1,84 @@
 package defpackage;
 
-import java.util.Locale;
-import java.util.concurrent.TimeUnit;
-public final class mfg {
-    public final vcg a;
-    public boolean b;
-    public long c;
-    public long d;
+import android.os.Parcelable;
+import com.google.android.gms.cast.MediaError;
+import com.google.android.gms.cast.MediaInfo;
+import com.google.android.gms.identity.intents.model.UserAddress;
+public final class mfg implements Parcelable.Creator {
+    public final byte a;
 
-    public mfg(vcg vcgVar) {
-        if (vcgVar != null) {
-            this.a = vcgVar;
-        } else {
-            i1g.h("ticker");
-            throw null;
-        }
+    public mfg(byte b) {
+        this.a = b;
     }
 
-    public final void a() {
-        if (!this.b) {
-            this.b = true;
-            this.d = this.a.a();
-            return;
-        }
-        vce.b("This stopwatch is already running.");
+    @Override
+    public final java.lang.Object createFromParcel(android.os.Parcel r34) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mfg.createFromParcel(android.os.Parcel):java.lang.Object");
     }
 
-    public final String toString() {
-        long j;
-        TimeUnit timeUnit;
-        String str;
-        if (this.b) {
-            j = (this.a.a() - this.d) + this.c;
-        } else {
-            j = this.c;
-        }
-        int i = ((j / 86400000000000L) > 0L ? 1 : ((j / 86400000000000L) == 0L ? 0 : -1));
-        TimeUnit timeUnit2 = TimeUnit.NANOSECONDS;
-        if (i > 0) {
-            timeUnit = TimeUnit.DAYS;
-        } else if (j / 3600000000000L > 0) {
-            timeUnit = TimeUnit.HOURS;
-        } else if (j / 60000000000L > 0) {
-            timeUnit = TimeUnit.MINUTES;
-        } else if (j / 1000000000 > 0) {
-            timeUnit = TimeUnit.SECONDS;
-        } else if (j / 1000000 > 0) {
-            timeUnit = TimeUnit.MILLISECONDS;
-        } else if (j / 1000 > 0) {
-            timeUnit = TimeUnit.MICROSECONDS;
-        } else {
-            timeUnit = timeUnit2;
-        }
-        String format = String.format(Locale.ROOT, "%.4g", Double.valueOf(j / timeUnit2.convert(1L, timeUnit)));
-        switch (hfg.a[timeUnit.ordinal()]) {
+    @Override
+    public final Object[] newArray(int i) {
+        switch (this.a) {
+            case 0:
+                return new d53[i];
             case 1:
-                str = "ns";
-                break;
+                return new i89[i];
             case 2:
-                str = "μs";
-                break;
+                return new j89[i];
             case 3:
-                str = "ms";
-                break;
+                return new pfg[i];
             case 4:
-                str = "s";
-                break;
+                return new vfg[i];
             case 5:
-                str = "min";
-                break;
+                return new jn9[i];
             case 6:
-                str = "h";
-                break;
+                return new egg[i];
             case 7:
-                str = "d";
-                break;
+                return new kgg[i];
+            case 8:
+                return new dse[i];
+            case 9:
+                return new fse[i];
+            case 10:
+                return new d00[i];
+            case 11:
+                return new UserAddress[i];
+            case 12:
+                return new t84[i];
+            case 13:
+                return new yag[i];
+            case 14:
+                return new yg0[i];
+            case 15:
+                return new bbg[i];
+            case 16:
+                return new fbg[i];
+            case 17:
+                return new gtg[i];
+            case 18:
+                return new tc4[i];
+            case 19:
+                return new ba[i];
+            case 20:
+                return new oaf[i];
+            case 21:
+                return new paf[i];
+            case 22:
+                return new bcf[i];
+            case 23:
+                return new ccf[i];
+            case 24:
+                return new tig[i];
+            case 25:
+                return new nkg[i];
+            case 26:
+                return new e96[i];
+            case 27:
+                return new slg[i];
+            case 28:
+                return new MediaError[i];
             default:
-                ua5.i();
-                return null;
+                return new MediaInfo[i];
         }
-        return ss6.o(format, " ", str);
     }
 }

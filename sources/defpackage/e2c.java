@@ -2,36 +2,28 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class e2c extends TLObject {
-    public int no_activity_days;
-    public g2c recipients;
-    public int shortcut_id;
-
+public class e2c extends d2c {
     @Override
     public final String getName() {
-        return "inputBusinessGreetingMessage";
+        return "encryptedFile";
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        g2c g2cVar;
-        this.shortcut_id = inputSerializedData.readInt32(z);
-        int readInt32 = inputSerializedData.readInt32(z);
-        if (1871393450 != readInt32) {
-            g2cVar = null;
-        } else {
-            g2cVar = new g2c();
-        }
-        this.recipients = (g2c) TLObject.TLdeserialize("inputBusinessRecipients", g2cVar, inputSerializedData, readInt32, z);
-        this.no_activity_days = inputSerializedData.readInt32(z);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.id = inputSerializedData.readInt64(z);
+        this.access_hash = inputSerializedData.readInt64(z);
+        this.size = inputSerializedData.readInt64(z);
+        this.dc_id = inputSerializedData.readInt32(z);
+        this.key_fingerprint = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(26528571);
-        outputSerializedData.writeInt32(this.shortcut_id);
-        this.recipients.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.no_activity_days);
+        outputSerializedData.writeInt32(-1476358952);
+        outputSerializedData.writeInt64(this.id);
+        outputSerializedData.writeInt64(this.access_hash);
+        outputSerializedData.writeInt64(this.size);
+        outputSerializedData.writeInt32(this.dc_id);
+        outputSerializedData.writeInt32(this.key_fingerprint);
     }
 }

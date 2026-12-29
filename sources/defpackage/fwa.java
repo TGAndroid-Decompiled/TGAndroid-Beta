@@ -1,40 +1,20 @@
 package defpackage;
+public final class fwa extends xy2 {
+    public Object a;
+    public tr7 b;
+    public Object c;
+    public final iwa d;
+    public int e;
 
-import java.nio.ByteBuffer;
-public interface fwa {
-    void a(int i, ByteBuffer byteBuffer);
+    public fwa(iwa iwaVar, wy2 wy2Var) {
+        super(wy2Var);
+        this.d = iwaVar;
+    }
 
-    Object b();
-
-    void c(int i, ByteBuffer byteBuffer);
-
-    void d(int i, int i2);
-
-    void e(int i, int i2);
-
-    int f(int i, int i2, int i3);
-
-    void flush();
-
-    void g();
-
-    Object h();
-
-    void i(int i);
-
-    boolean j();
-
-    void k(long j, int i, long j2);
-
-    Object l();
-
-    void m(int i, int i2, int i3, int i4, int i5);
-
-    void n(int i);
-
-    int o();
-
-    void p(int i);
-
-    int q(int i, int i2);
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= Integer.MIN_VALUE;
+        return this.d.c(null, this);
+    }
 }

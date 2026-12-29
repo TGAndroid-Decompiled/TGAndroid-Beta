@@ -1,42 +1,39 @@
 package defpackage;
-public final class pd8 implements d8f {
-    public final byte a;
-    public final bf8 b;
 
-    public pd8(bf8 bf8Var, byte b) {
-        this.a = b;
-        this.b = bf8Var;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.widget.ImageView;
+public final class pd8 extends rd8 {
+    public int K;
+    public final ne8 L;
+
+    public pd8(ne8 ne8Var, Context context, ule uleVar) {
+        super(context, uleVar);
+        this.L = ne8Var;
+        this.K = 0;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        bf8 bf8Var = this.b;
-        switch (b) {
-            case 0:
-                bf8Var.getClass();
-                bf8Var.o3 = ((Long) obj).longValue();
-                vd8 vd8Var = bf8Var.F1;
-                if (vd8Var != null) {
-                    vd8Var.Q(true);
-                    bf8Var.F1.Q2();
-                }
-                bf8Var.b0(true);
-                return;
-            default:
-                ahd ahdVar = (ahd) obj;
-                if (ahdVar == null) {
-                    qkb qkbVar = bf8Var.n0;
-                    if (qkbVar != null) {
-                        qkbVar.n1 = false;
-                        qkbVar.U();
-                        return;
-                    }
-                    return;
-                }
-                bf8Var.m3 = ahdVar;
-                gj7.w1(bf8Var.g2).I0().b(bf8Var.f1, ahdVar, new aa5(bf8Var, ahdVar, (byte) 23));
-                return;
+    public final void a() {
+        ne8 ne8Var = this.L;
+        if (ne8Var.getParentActivity() != null) {
+            nm.p3(ne8Var.getParentActivity(), ne8Var.isLightStatusBar());
         }
+        int actionBarButtonColor = getActionBarButtonColor();
+        if (this.K != actionBarButtonColor) {
+            ImageView imageView = ne8Var.N;
+            if (imageView != null) {
+                this.K = actionBarButtonColor;
+                imageView.setColorFilter(new PorterDuffColorFilter(actionBarButtonColor, PorterDuff.Mode.SRC_IN));
+            }
+            ImageView imageView2 = ne8Var.O;
+            if (imageView2 != null) {
+                this.K = actionBarButtonColor;
+                imageView2.setColorFilter(new PorterDuffColorFilter(actionBarButtonColor, PorterDuff.Mode.SRC_IN));
+            }
+        }
+        ne8Var.S0();
+        ne8Var.L0();
     }
 }

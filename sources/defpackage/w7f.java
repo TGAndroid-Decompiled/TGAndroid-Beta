@@ -1,4 +1,19 @@
 package defpackage;
-public interface w7f {
-    void a(Object obj, Object obj2);
+
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.ui.Components.UndoView;
+public final class w7f implements View.OnTouchListener {
+    public final byte a;
+
+    @Override
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                int i = UndoView.m0;
+                return true;
+            default:
+                return true;
+        }
+    }
 }

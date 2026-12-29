@@ -1,28 +1,42 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class pk3 implements ValueAnimator.AnimatorUpdateListener {
+import android.app.Activity;
+public final class pk3 implements ubf {
     public final byte a;
-    public final zm3 b;
-    public final float c;
+    public final Activity b;
 
-    public pk3(zm3 zm3Var, float f, byte b) {
+    public pk3(Activity activity, byte b) {
         this.a = b;
-        this.b = zm3Var;
-        this.c = f;
+        this.b = activity;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void a(Object obj) {
         byte b = this.a;
-        float f = this.c;
-        zm3 zm3Var = this.b;
+        Activity activity = this.b;
+        Boolean bool = (Boolean) obj;
         switch (b) {
             case 0:
-                zm3Var.n4(f, valueAnimator);
+                if (bool.booleanValue()) {
+                    if (!gyh.a()) {
+                        gyh.f();
+                        return;
+                    } else {
+                        activity.requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
+                        return;
+                    }
+                }
                 return;
             default:
-                zm3Var.b4(f, valueAnimator);
+                if (bool.booleanValue()) {
+                    if (!gyh.a()) {
+                        gyh.f();
+                        return;
+                    } else {
+                        activity.requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
+                        return;
+                    }
+                }
                 return;
         }
     }

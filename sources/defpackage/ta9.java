@@ -1,22 +1,10 @@
 package defpackage;
-public enum ta9 implements rk {
-    RS256(-257),
-    RS384(-258),
-    RS512(-259),
-    LEGACY_RS1(-262),
-    PS256(-37),
-    PS384(-38),
-    PS512(-39),
-    RS1(-65535);
-    
-    public final int a;
+public final class ta9 {
+    public final String a;
+    public final String b;
 
-    ta9(int i) {
-        this.a = i;
-    }
-
-    @Override
-    public final int a() {
-        return this.a;
+    public ta9(r75 r75Var) {
+        this.a = r75Var.a;
+        this.b = r75Var.b;
     }
 }

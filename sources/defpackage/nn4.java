@@ -1,3 +1,3 @@
 package defpackage;
-public final class nn4 extends y50 {
+public interface nn4 {
 }

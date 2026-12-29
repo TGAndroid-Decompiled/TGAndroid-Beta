@@ -5,27 +5,23 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class m7e extends TLMethod {
-    public byte[] g_a;
-    public long key_fingerprint;
-    public d6c peer;
-    public cjc protocol;
+    public dbc purpose;
+    public d0c receipt;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ugd.a(inputSerializedData, i, z);
+        return y1d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "phone.confirmCall";
+        return "payments.assignPlayMarketTransaction";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(788404002);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeByteArray(this.g_a);
-        outputSerializedData.writeInt64(this.key_fingerprint);
-        this.protocol.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-537046829);
+        this.receipt.serializeToStream(outputSerializedData);
+        this.purpose.serializeToStream(outputSerializedData);
     }
 }

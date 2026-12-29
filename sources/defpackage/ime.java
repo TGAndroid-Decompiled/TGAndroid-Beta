@@ -1,15 +1,15 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Looper;
-public abstract class ime {
-    public static final Handler a = new Handler(Looper.getMainLooper());
+import org.telegram.ui.ThemeActivity;
+public final class ime extends c6 {
+    public final ThemeActivity a;
 
-    public static void a(Runnable runnable) {
-        if (Looper.getMainLooper() == Looper.myLooper()) {
-            runnable.run();
-        } else {
-            a.post(runnable);
-        }
+    public ime(ThemeActivity themeActivity) {
+        this.a = themeActivity;
+    }
+
+    @Override
+    public final void b(int r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ime.b(int):void");
     }
 }

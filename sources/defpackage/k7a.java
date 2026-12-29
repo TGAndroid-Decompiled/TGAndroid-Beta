@@ -1,22 +1,9 @@
 package defpackage;
-public final class k7a extends pe0 implements l7a {
-    @Override
-    public final long a() {
-        return -1L;
-    }
+public final class k7a {
+    public final byte a;
+    public byte b;
 
-    @Override
-    public final long b(long j) {
-        return 0L;
-    }
-
-    @Override
-    public final long c() {
-        return 0L;
-    }
-
-    @Override
-    public final int g() {
-        return -2147483647;
+    public k7a(int i) {
+        this.a = i;
     }
 }

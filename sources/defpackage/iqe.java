@@ -1,59 +1,46 @@
 package defpackage;
-public enum iqe extends vre {
-    public iqe() {
-        super("AfterAttributeName", 35);
+public final class iqe implements Runnable {
+    public final byte a;
+    public final rqe b;
+
+    public iqe(rqe rqeVar, byte b) {
+        this.a = b;
+        this.b = rqeVar;
     }
 
     @Override
-    public final void c(fpe fpeVar, xl1 xl1Var) {
-        char d = xl1Var.d();
-        hqe hqeVar = vre.b0;
-        if (d != 0) {
-            if (d != ' ') {
-                if (d != '\"' && d != '\'') {
-                    if (d != '/') {
-                        qpe qpeVar = vre.a;
-                        if (d != 65535) {
-                            if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
-                                switch (d) {
-                                    case '<':
-                                        break;
-                                    case '=':
-                                        fpeVar.c = vre.d0;
-                                        return;
-                                    case '>':
-                                        fpeVar.k();
-                                        fpeVar.c = qpeVar;
-                                        return;
-                                    default:
-                                        fpeVar.i.A();
-                                        xl1Var.q();
-                                        fpeVar.c = hqeVar;
-                                        return;
-                                }
-                            } else {
-                                return;
-                            }
-                        } else {
-                            fpeVar.l(this);
-                            fpeVar.c = qpeVar;
-                            return;
-                        }
-                    } else {
-                        fpeVar.c = vre.i0;
+    public final void run() {
+        byte b = this.a;
+        rqe rqeVar = this.b;
+        switch (b) {
+            case 0:
+                rqeVar.x();
+                return;
+            case 1:
+                pqe pqeVar = rqeVar.Q;
+                if (pqeVar != null) {
+                    long j = pqeVar.a;
+                    if (j > 0) {
+                        rqeVar.L = j;
                         return;
                     }
+                    return;
                 }
-                fpeVar.m(this);
-                fpeVar.i.A();
-                fpeVar.i.u(d);
-                fpeVar.c = hqeVar;
                 return;
-            }
-            return;
+            case 2:
+                kqe kqeVar = rqeVar.a;
+                if (kqeVar != null) {
+                    kqeVar.g0();
+                    return;
+                }
+                return;
+            default:
+                kqe kqeVar2 = rqeVar.a;
+                if (kqeVar2 != null) {
+                    kqeVar2.u();
+                    return;
+                }
+                return;
         }
-        fpeVar.m(this);
-        fpeVar.i.u((char) 65533);
-        fpeVar.c = hqeVar;
     }
 }

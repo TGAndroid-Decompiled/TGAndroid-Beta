@@ -1,24 +1,28 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-public final class ttb extends esb {
-    public TLRPC.Message message;
+public final class ttb extends rtb {
+    public final byte a;
 
     @Override
     public final String getName() {
-        return "channelAdminLogEventActionSendMessage";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.message = TLRPC.Message.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        switch (this.a) {
+            case 0:
+                return "botMenuButtonCommands";
+            default:
+                return "botMenuButtonDefault";
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(663693416);
-        this.message.serializeToStream(outputSerializedData);
+        switch (this.a) {
+            case 0:
+                outputSerializedData.writeInt32(1113113093);
+                return;
+            default:
+                outputSerializedData.writeInt32(1966318984);
+                return;
+        }
     }
 }

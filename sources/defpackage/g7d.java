@@ -1,9 +1,22 @@
 package defpackage;
 
 import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
 public abstract class g7d extends TLObject {
-    public int saved_count;
-    public ArrayList<rxb> contacts = new ArrayList<>();
-    public ArrayList<qzc> users = new ArrayList<>();
+    public static g7d a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -1707242387) {
+            if (i != -199313886) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.themes = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (g7d) TLObject.TLdeserialize("account.Themes", tLObject, inputSerializedData, i, z);
+    }
 }

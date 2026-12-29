@@ -3,38 +3,38 @@ package defpackage;
 import java.util.ArrayList;
 public final class fp0 implements Runnable {
     public final byte a;
-    public final tub b;
+    public final bxb b;
     public final int c;
     public final ArrayList d;
-    public final d8f e;
+    public final ubf e;
 
-    public fp0(tub tubVar, int i, ArrayList arrayList, d8f d8fVar, byte b) {
+    public fp0(bxb bxbVar, int i, ArrayList arrayList, ubf ubfVar, byte b) {
         this.a = b;
-        this.b = tubVar;
+        this.b = bxbVar;
         this.c = i;
         this.d = arrayList;
-        this.e = d8fVar;
+        this.e = ubfVar;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        d8f d8fVar = this.e;
+        ubf ubfVar = this.e;
         ArrayList arrayList = this.d;
         int i = this.c;
-        tub tubVar = this.b;
+        bxb bxbVar = this.b;
         switch (b) {
             case 0:
-                if (tubVar == null) {
+                if (bxbVar == null) {
                     mp0.o(i, arrayList);
                 }
-                d8fVar.a(arrayList);
+                ubfVar.a(arrayList);
                 return;
             default:
-                if (tubVar == null) {
+                if (bxbVar == null) {
                     mp0.o(i, arrayList);
                 }
-                d8fVar.a(arrayList);
+                ubfVar.a(arrayList);
                 return;
         }
     }

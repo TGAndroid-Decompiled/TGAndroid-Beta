@@ -1,56 +1,51 @@
 package defpackage;
-public final class co1 implements ov2 {
-    public final byte a;
-    public final yv1 b;
 
-    public co1(yv1 yv1Var, byte b) {
-        this.a = b;
-        this.b = yv1Var;
+import android.content.Context;
+import android.text.style.CharacterStyle;
+public final class co1 implements Runnable {
+    public final byte a = 1;
+    public final int b;
+    public final byte c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+
+    public co1(yv1 yv1Var, int i, int i2, CharacterStyle characterStyle, pd2 pd2Var) {
+        this.d = yv1Var;
+        this.b = i;
+        this.c = i2;
+        this.e = characterStyle;
+        this.f = pd2Var;
     }
 
     @Override
-    public final void accept(Object obj) {
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.f;
+        byte b2 = this.c;
+        int i = this.b;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        switch (b) {
             case 0:
-                Integer num = (Integer) obj;
-                int intValue = num.intValue();
-                yv1 yv1Var = this.b;
-                if (intValue == 0) {
-                    yv1Var.E1 = 0;
-                    yv1Var.Cd(true);
-                    yv1Var.getMessagesController().G3(yv1Var.q6, yv1Var.b());
-                    return;
-                }
-                yv1Var.Cd(true);
-                yv1Var.l(num.intValue(), 0, false, 0, true, 0);
-                return;
-            case 1:
-                Integer num2 = (Integer) obj;
-                int intValue2 = num2.intValue();
-                yv1 yv1Var2 = this.b;
-                if (intValue2 == 0) {
-                    yv1Var2.F1 = 0;
-                    yv1Var2.Bd(true);
-                    yv1Var2.getMessagesController().F3(yv1Var2.q6, yv1Var2.b());
-                    return;
-                }
-                int i = yv1Var2.F1 - 1;
-                yv1Var2.F1 = i;
-                if (i <= 0) {
-                    yv1Var2.getMessagesController().F3(yv1Var2.q6, yv1Var2.b());
-                }
-                yv1Var2.Bd(true);
-                yv1Var2.l(num2.intValue(), 0, false, 0, true, 0);
+                yv1 yv1Var = (yv1) obj3;
+                yv1Var.Gc = i;
+                yv1Var.Hc = b2;
+                yv1Var.Ic = (CharacterStyle) obj2;
+                ((pd2) obj).invalidate();
                 return;
             default:
-                boolean booleanValue = ((Boolean) obj).booleanValue();
-                yv1 yv1Var3 = this.b;
-                yv1Var3.C7 = booleanValue;
-                if (!booleanValue) {
-                    yv1Var3.X6();
-                    return;
-                }
+                zrf zrfVar = (zrf) obj;
+                nm.h3(new def((csf) obj3, new yrf(((Context) obj2).getApplicationContext(), i, b2, zrfVar), zrfVar, (byte) 15));
                 return;
         }
+    }
+
+    public co1(csf csfVar, Context context, int i, int i2, zrf zrfVar) {
+        this.d = csfVar;
+        this.e = context;
+        this.b = i;
+        this.c = i2;
+        this.f = zrfVar;
     }
 }

@@ -3,48 +3,48 @@ package defpackage;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class s0c extends TLObject {
-    public long access_hash;
-    public String description;
-    public TLRPC.Document document;
-    public int flags;
-    public long id;
-    public TLRPC.Photo photo;
-    public String short_name;
-    public String title;
+public final class s0c extends g0c {
+    public g3c folder;
+    public int unread_muted_messages_count;
+    public int unread_muted_peers_count;
+    public int unread_unmuted_messages_count;
+    public int unread_unmuted_peers_count;
+
+    public s0c() {
+        this.isFolder = true;
+    }
 
     @Override
     public final String getName() {
-        return "game";
+        return "dialogFolder";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.id = inputSerializedData.readInt64(z);
-        this.access_hash = inputSerializedData.readInt64(z);
-        this.short_name = inputSerializedData.readString(z);
-        this.title = inputSerializedData.readString(z);
-        this.description = inputSerializedData.readString(z);
-        this.photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.document = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.pinned = TLObject.hasFlag(readInt32, 4);
+        this.folder = g3c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.peer = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.top_message = inputSerializedData.readInt32(z);
+        this.unread_muted_peers_count = inputSerializedData.readInt32(z);
+        this.unread_unmuted_peers_count = inputSerializedData.readInt32(z);
+        this.unread_muted_messages_count = inputSerializedData.readInt32(z);
+        this.unread_unmuted_messages_count = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1107729093);
-        outputSerializedData.writeInt32(this.flags);
-        outputSerializedData.writeInt64(this.id);
-        outputSerializedData.writeInt64(this.access_hash);
-        outputSerializedData.writeString(this.short_name);
-        outputSerializedData.writeString(this.title);
-        outputSerializedData.writeString(this.description);
-        this.photo.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.document.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(1908216652);
+        int flag = TLObject.setFlag(this.flags, 4, this.pinned);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.folder.serializeToStream(outputSerializedData);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.top_message);
+        outputSerializedData.writeInt32(this.unread_muted_peers_count);
+        outputSerializedData.writeInt32(this.unread_unmuted_peers_count);
+        outputSerializedData.writeInt32(this.unread_muted_messages_count);
+        outputSerializedData.writeInt32(this.unread_unmuted_messages_count);
     }
 }

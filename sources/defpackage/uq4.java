@@ -2,44 +2,76 @@ package defpackage;
 
 import android.view.animation.Animation;
 import android.view.animation.Transformation;
+import android.widget.RelativeLayout;
 public final class uq4 extends Animation {
     public final byte a;
-    public final float b;
-    public final float c;
-    public final int d;
-    public final br4 e;
+    public final int b;
+    public final int c;
+    public final float d;
+    public final cr4 e;
 
-    public uq4(br4 br4Var, float f, float f2, int i, byte b) {
+    public uq4(cr4 cr4Var, int i, int i2, float f, byte b) {
         this.a = b;
-        this.e = br4Var;
-        this.b = f;
-        this.c = f2;
-        this.d = i;
+        this.e = cr4Var;
+        this.b = i;
+        this.c = i2;
+        this.d = f;
     }
 
     @Override
     public final void applyTransformation(float f, Transformation transformation) {
         byte b = this.a;
-        int i = this.d;
-        br4 br4Var = this.e;
-        float f2 = this.c;
-        float f3 = this.b;
+        float f2 = this.d;
+        cr4 cr4Var = this.e;
+        int i = this.c;
+        int i2 = this.b;
         switch (b) {
             case 0:
-                float z = rh4.z(f2, f3, f, f3);
-                br4Var.getClass();
-                br4Var.i.setX(z + (br4Var.f.getWidth() - i));
-                float f4 = 1.0f - f;
-                br4Var.l.setAlpha(f4);
-                br4Var.j.setAlpha(f4);
+                int i3 = (int) (f * (i2 - i));
+                RelativeLayout relativeLayout = cr4Var.f;
+                cr4.l(relativeLayout, relativeLayout.getLayoutParams().width, i + i3);
+                if (cr4Var.M) {
+                    RelativeLayout relativeLayout2 = cr4Var.f;
+                    relativeLayout2.setY(f2 - relativeLayout2.getHeight());
+                    cr4Var.g();
+                    return;
+                }
+                return;
+            case 1:
+                RelativeLayout relativeLayout3 = cr4Var.f;
+                cr4.l(relativeLayout3, ((int) (f * (i2 - i))) + i, relativeLayout3.getLayoutParams().height);
+                RelativeLayout relativeLayout4 = cr4Var.f;
+                relativeLayout4.setX(f2 - relativeLayout4.getWidth());
+                cr4Var.g.setX(relativeLayout4.getWidth() - i);
+                cr4Var.h.setX(relativeLayout4.getWidth() - i2);
+                return;
+            case 2:
+                int i4 = (int) (f * (i2 - i));
+                RelativeLayout relativeLayout5 = cr4Var.f;
+                cr4.l(relativeLayout5, relativeLayout5.getLayoutParams().width, i4 + i);
+                if (cr4Var.M) {
+                    RelativeLayout relativeLayout6 = cr4Var.f;
+                    relativeLayout6.setY(f2 - (relativeLayout6.getHeight() - i));
+                    cr4Var.g();
+                    return;
+                }
                 return;
             default:
-                float z2 = rh4.z(f2, f3, f, f3);
-                br4Var.getClass();
-                br4Var.i.setX(z2 + (br4Var.f.getWidth() - i));
-                br4Var.l.setAlpha(f);
-                br4Var.j.setAlpha(f);
+                RelativeLayout relativeLayout7 = cr4Var.f;
+                cr4.l(relativeLayout7, ((int) (f * (i2 - i))) + i, relativeLayout7.getLayoutParams().height);
+                RelativeLayout relativeLayout8 = cr4Var.f;
+                relativeLayout8.setX(f2 - relativeLayout8.getWidth());
+                cr4Var.g.setX(relativeLayout8.getWidth() - i2);
+                cr4Var.h.setX(relativeLayout8.getWidth() - i);
                 return;
         }
+    }
+
+    public uq4(cr4 cr4Var, int i, int i2, float f, float f2, byte b) {
+        this.a = b;
+        this.e = cr4Var;
+        this.b = i;
+        this.c = i2;
+        this.d = f2;
     }
 }

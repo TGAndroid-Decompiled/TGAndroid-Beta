@@ -12,7 +12,7 @@ public final class s4 {
     public final Object a;
     public final int b;
     public final Class c;
-    public final ix3 d;
+    public final jx3 d;
 
     static {
         AccessibilityNodeInfo.AccessibilityAction accessibilityAction;
@@ -150,9 +150,9 @@ public final class s4 {
         new s4(accessibilityAction15, 16908382, null, null, null);
     }
 
-    public s4(Object obj, int i2, String str, ix3 ix3Var, Class cls) {
+    public s4(Object obj, int i2, String str, jx3 jx3Var, Class cls) {
         this.b = i2;
-        this.d = ix3Var;
+        this.d = jx3Var;
         if (obj == null) {
             this.a = new AccessibilityNodeInfo.AccessibilityAction(i2, str);
         } else {

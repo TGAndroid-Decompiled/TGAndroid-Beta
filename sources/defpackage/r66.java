@@ -1,91 +1,52 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class r66 implements d8f {
-    public final byte a;
-    public final LaunchActivity b;
-    public final j66 c;
-    public final Long d;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import org.telegram.messenger.a;
+import ru.noties.jlatexmath.JLatexMathAndroid;
+import ru.noties.jlatexmath.JLatexMathDrawable;
+public final class r66 {
+    public static volatile boolean e = false;
+    public final Bitmap a;
+    public final int b;
+    public final int c;
+    public final int d;
 
-    public r66(LaunchActivity launchActivity, j66 j66Var, Long l, byte b) {
-        this.a = b;
-        this.b = launchActivity;
-        this.c = j66Var;
-        this.d = l;
+    public r66(Bitmap bitmap, int i, int i2, int i3) {
+        this.a = bitmap;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
     }
 
-    @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        Long l = this.d;
-        j66 j66Var = this.c;
-        LaunchActivity launchActivity = this.b;
-        TL_stories.StoryItem storyItem = (TL_stories.StoryItem) obj;
-        switch (b) {
-            case 0:
-                String str = LaunchActivity.I1;
-                try {
-                    j66Var.run();
-                } catch (Exception e) {
-                    tg4.g(e, true);
-                }
-                e R = LaunchActivity.R();
-                if (storyItem == null) {
-                    u41 Y = u41.Y();
-                    if (Y != null) {
-                        du2.v(null, 2131744056, Y, 2131624248, 36);
-                        return;
+    public static r66 a(String str, float f, boolean z) {
+        if (str != null && !str.isEmpty()) {
+            try {
+                if (!e) {
+                    synchronized (r66.class) {
+                        if (!e) {
+                            JLatexMathAndroid.init(a.b);
+                            e = true;
+                        }
                     }
-                    return;
-                } else if (storyItem instanceof TL_stories.TL_storyItemDeleted) {
-                    u41 Y2 = u41.Y();
-                    if (Y2 != null) {
-                        du2.v(null, 2131744056, Y2, 2131624247, 36);
-                        return;
-                    }
-                    return;
-                } else if (R != null) {
-                    storyItem.dialogId = l.longValue();
-                    qkb createOverlayStoryViewer = R.createOverlayStoryViewer();
-                    createOverlayStoryViewer.z();
-                    createOverlayStoryViewer.J(launchActivity, storyItem, null);
-                    return;
-                } else {
-                    return;
                 }
-            default:
-                String str2 = LaunchActivity.I1;
-                try {
-                    j66Var.run();
-                } catch (Exception e2) {
-                    tg4.g(e2, true);
-                }
-                e R2 = LaunchActivity.R();
-                if (storyItem == null) {
-                    u41 Y3 = u41.Y();
-                    if (Y3 != null) {
-                        du2.v(null, 2131744056, Y3, 2131624248, 36);
-                        return;
+                JLatexMathDrawable build = JLatexMathDrawable.builder(str).textSize(f).build();
+                int intrinsicWidth = build.getIntrinsicWidth();
+                int intrinsicHeight = build.getIntrinsicHeight();
+                if (intrinsicWidth > 0 && intrinsicHeight > 0) {
+                    Bitmap createBitmap = Bitmap.createBitmap(intrinsicWidth, intrinsicHeight, Bitmap.Config.ALPHA_8);
+                    int i = 0;
+                    build.setBounds(0, 0, intrinsicWidth, intrinsicHeight);
+                    build.draw(new Canvas(createBitmap));
+                    if (z) {
+                        i = build.icon().getIconDepth();
                     }
-                    return;
-                } else if (storyItem instanceof TL_stories.TL_storyItemDeleted) {
-                    u41 Y4 = u41.Y();
-                    if (Y4 != null) {
-                        du2.v(null, 2131744056, Y4, 2131624247, 36);
-                        return;
-                    }
-                    return;
-                } else if (R2 != null) {
-                    storyItem.dialogId = l.longValue();
-                    qkb createOverlayStoryViewer2 = R2.createOverlayStoryViewer();
-                    createOverlayStoryViewer2.z();
-                    createOverlayStoryViewer2.J(launchActivity, storyItem, null);
-                    return;
-                } else {
-                    return;
+                    return new r66(createBitmap, intrinsicWidth, intrinsicHeight, i);
                 }
+            } catch (Throwable th) {
+                ug4.g(th, true);
+            }
         }
+        return null;
     }
 }

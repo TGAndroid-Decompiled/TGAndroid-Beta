@@ -2,12 +2,49 @@ package defpackage;
 
 import android.graphics.RectF;
 import android.text.StaticLayout;
+import org.telegram.messenger.ImageReceiver;
 public final class jd2 {
-    public byte a;
-    public float b;
-    public float c;
-    public StaticLayout d;
-    public final RectF e = new RectF();
-    public l61 f;
-    public wu9 g;
+    public final boolean a;
+    public final ImageReceiver b;
+    public final sd0 c;
+    public final RectF d;
+    public final m61 e;
+    public StaticLayout f;
+    public StaticLayout g;
+    public StaticLayout h;
+    public StaticLayout i;
+    public boolean j;
+    public int k;
+    public float l;
+    public int[] m;
+    public int[] n;
+    public boolean o;
+    public int p;
+    public int q;
+    public float r;
+    public qw9 s;
+    public int t;
+    public uh6 u;
+    public boolean v;
+    public final float[] w;
+    public final pd2 x;
+
+    public jd2(pd2 pd2Var, boolean z) {
+        this.x = pd2Var;
+        ImageReceiver imageReceiver = new ImageReceiver(pd2Var);
+        this.b = imageReceiver;
+        this.c = new sd0((ule) null);
+        this.d = new RectF();
+        this.e = new m61(pd2Var);
+        this.w = new float[8];
+        this.a = z;
+        imageReceiver.o0(nm.M(16.0f) / 2);
+        if (pd2Var.R0) {
+            imageReceiver.H();
+        }
+    }
+
+    public final void a(java.lang.String r20, org.telegram.tgnet.TLObject r21, java.lang.CharSequence r22, android.text.TextPaint r23, java.lang.CharSequence r24, int r25, boolean r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jd2.a(java.lang.String, org.telegram.tgnet.TLObject, java.lang.CharSequence, android.text.TextPaint, java.lang.CharSequence, int, boolean):void");
+    }
 }

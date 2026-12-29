@@ -1,32 +1,33 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 public final class dsd extends TLMethod {
-    public boolean broadcast_messages_allowed;
-    public h2c channel;
-    private int flags;
-    public long send_paid_messages_stars;
+    public sbc bot;
+    public String lang_code;
+    public ArrayList<TLRPC.InputMedia> media = new ArrayList<>();
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override
     public final String getName() {
-        return "channels.updatePaidMessagesPrice";
+        return "bots.deletePreviewMedia";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1259483771);
-        int flag = TLObject.setFlag(this.flags, 1, this.broadcast_messages_allowed);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.channel.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt64(this.send_paid_messages_stars);
+        outputSerializedData.writeInt32(755054003);
+        this.bot.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.lang_code);
+        Vector.serialize(outputSerializedData, this.media);
     }
 }

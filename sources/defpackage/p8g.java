@@ -1,98 +1,43 @@
 package defpackage;
 
+import android.app.PendingIntent;
 import android.content.Context;
-import android.net.Uri;
-import android.os.Binder;
-import android.os.Build;
-import android.os.Process;
-public abstract class p8g {
-    public static final Object f = new Object();
-    public static Context g;
-    public static volatile Boolean h;
-    public final y7g a;
-    public final String b;
-    public final String c;
-    public final Object d;
-    public volatile b8g e = null;
+import android.content.Intent;
+import android.os.Message;
+import android.util.Log;
+public final class p8g extends yi9 {
+    public final Context a;
+    public final v75 b;
 
-    public p8g(y7g y7gVar, String str, Object obj) {
-        String str2;
-        String str3;
-        if (((Uri) y7gVar.b) != null) {
-            this.a = y7gVar;
-            String valueOf = String.valueOf((String) y7gVar.c);
-            if (str.length() != 0) {
-                str2 = valueOf.concat(str);
-            } else {
-                str2 = new String(valueOf);
-            }
-            this.c = str2;
-            String valueOf2 = String.valueOf((String) y7gVar.d);
-            if (str.length() != 0) {
-                str3 = valueOf2.concat(str);
-            } else {
-                str3 = new String(valueOf2);
-            }
-            this.b = str3;
-            this.d = obj;
+    public p8g(defpackage.v75 r2, android.content.Context r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.p8g.<init>(v75, android.content.Context):void");
+    }
+
+    @Override
+    public final void handleMessage(Message message) {
+        PendingIntent activity;
+        int i = message.what;
+        if (i != 1) {
+            StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 39);
+            sb.append("Don't know how to handle this message: ");
+            sb.append(i);
+            Log.w("GoogleApiAvailability", sb.toString());
             return;
         }
-        ji6.l("Must pass a valid SharedPreferences file name or ContentProvider URI");
-        throw null;
-    }
-
-    public static void b(Context context) {
-        Context applicationContext;
-        if (g == null) {
-            synchronized (f) {
-                if ((Build.VERSION.SDK_INT < 24 || !context.isDeviceProtectedStorage()) && (applicationContext = context.getApplicationContext()) != null) {
-                    context = applicationContext;
-                }
-                if (g != context) {
-                    h = null;
-                }
-                g = context;
-            }
+        int i2 = w75.a;
+        v75 v75Var = this.b;
+        Context context = this.a;
+        int c = v75Var.c(context, i2);
+        int i3 = p85.e;
+        if (c != 1 && c != 2 && c != 3 && c != 9) {
+            return;
         }
-    }
-
-    public static Object c(pag pagVar) {
-        try {
-            return pagVar.zzp();
-        } catch (SecurityException unused) {
-            long clearCallingIdentity = Binder.clearCallingIdentity();
-            try {
-                return pagVar.zzp();
-            } finally {
-                Binder.restoreCallingIdentity(clearCallingIdentity);
-            }
+        Intent a = v75Var.a(c, context, "n");
+        if (a == null) {
+            activity = null;
+        } else {
+            activity = PendingIntent.getActivity(context, 0, a, 201326592);
         }
+        v75Var.g(context, c, activity);
     }
-
-    public static boolean e() {
-        String str;
-        if (h == null) {
-            Context context = g;
-            boolean z = false;
-            if (context == null) {
-                return false;
-            }
-            if (Binder.getCallingPid() == Process.myPid()) {
-                str = context.getPackageName();
-            } else {
-                str = null;
-            }
-            if (muh.a(context, "com.google.android.providers.gsf.permission.READ_GSERVICES", Binder.getCallingPid(), Binder.getCallingUid(), str) == 0) {
-                z = true;
-            }
-            h = Boolean.valueOf(z);
-        }
-        return h.booleanValue();
-    }
-
-    public final java.lang.Object a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.p8g.a():java.lang.Object");
-    }
-
-    public abstract Object d(String str);
 }

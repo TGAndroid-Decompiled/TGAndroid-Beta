@@ -1,24 +1,34 @@
 package defpackage;
-public final class o8b extends vy2 {
-    public p8b a;
-    public fr4 b;
-    public q8b c;
-    public h26 d;
-    public Object e;
-    public Object f;
-    public final p8b h;
-    public int n;
 
-    public o8b(p8b p8bVar, uy2 uy2Var) {
-        super(uy2Var);
-        this.h = p8bVar;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.style.ReplacementSpan;
+public final class o8b extends ReplacementSpan {
+    public final Paint a;
+    public final mie b;
+    public final int c;
+
+    public o8b(int i, String str) {
+        this.c = i;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(yle.q1(0.1f, i));
+        this.b = new mie(str, 13.0f, nm.o());
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.f = obj;
-        this.n |= Integer.MIN_VALUE;
-        this.h.f(null, this);
-        return qz2.a;
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        RectF rectF = nm.P;
+        int i6 = i3 + i5;
+        rectF.set(f, (i6 - nm.M(20.0f)) / 2.0f, nm.M(12.0f) + f + this.b.c, (nm.M(20.0f) + i6) / 2.0f);
+        canvas.drawRoundRect(rectF, nm.M(4.0f), nm.M(4.0f), this.a);
+        int i7 = this.c;
+        this.b.c(f + nm.M(6.0f), i6 / 2.0f, 1.0f, i7, canvas);
+    }
+
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return (int) (nm.M(12.0f) + this.b.c);
     }
 }

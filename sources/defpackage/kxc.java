@@ -3,38 +3,43 @@ package defpackage;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class kxc extends zsc {
-    public int filter_id;
+public final class kxc extends rvc {
     private int flags;
-    public l0c max_position;
-    public int unread_count;
-    public int unread_muted_count;
+    public m0c peer;
+    public ukc saved_peer_id;
+    public boolean unread;
 
     @Override
     public final String getName() {
-        return "updateReadFeed";
+        return "updateDialogUnreadMark";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.filter_id = inputSerializedData.readInt32(z);
-        this.max_position = l0c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.unread_count = inputSerializedData.readInt32(z);
-            this.unread_muted_count = inputSerializedData.readInt32(z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.unread = TLObject.hasFlag(readInt32, 1);
+        this.peer = m0c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.saved_peer_id = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1951948721);
-        outputSerializedData.writeInt32(this.flags);
-        outputSerializedData.writeInt32(this.filter_id);
-        this.max_position.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.unread_count);
-            outputSerializedData.writeInt32(this.unread_muted_count);
+        outputSerializedData.writeInt32(-1235684802);
+        boolean z = true;
+        int flag = TLObject.setFlag(this.flags, 1, this.unread);
+        this.flags = flag;
+        if (this.saved_peer_id == null) {
+            z = false;
+        }
+        int flag2 = TLObject.setFlag(flag, 2, z);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        this.peer.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.saved_peer_id.serializeToStream(outputSerializedData);
         }
     }
 }

@@ -1,10 +1,10 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class rg9 implements Serializable {
-    public boolean a;
+import android.view.View;
+public interface rg9 {
+    void e(float f, float f2, int i, View view);
 
-    public final String toString() {
-        return String.valueOf(this.a);
-    }
+    void r(View view, float f, float f2);
+
+    boolean z(View view);
 }

@@ -1,13 +1,19 @@
 package defpackage;
-public final class vh3 extends qe3 {
-    public final xh3 F;
 
-    public vh3(xh3 xh3Var) {
-        this.F = xh3Var;
+import android.view.View;
+public final class vh3 implements View.OnClickListener {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+
+    public vh3(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final void P(kg9 kg9Var) {
-        this.F.b.invalidate();
+    public final void onClick(android.view.View r30) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vh3.onClick(android.view.View):void");
     }
 }

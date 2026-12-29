@@ -1,62 +1,50 @@
 package defpackage;
 
-import android.app.Dialog;
 import android.content.Context;
-import android.os.Build;
-import android.view.ViewGroup;
-import android.view.Window;
+import android.view.View;
 import android.view.WindowManager;
-import java.util.WeakHashMap;
-public final class h31 extends Dialog {
-    public final g31 a;
-    public final WindowManager.LayoutParams b;
+import android.widget.FrameLayout;
+public final class h31 extends FrameLayout {
+    public final i31 a;
 
-    public h31(Context context, o00 o00Var) {
+    public h31(i31 i31Var, Context context) {
         super(context);
-        nm.T(getWindow());
-        g31 g31Var = new g31(this, context);
-        this.a = g31Var;
-        setContentView(g31Var, new ViewGroup.LayoutParams(-1, -1));
-        ag0 ag0Var = new ag0(this, (byte) 20);
-        WeakHashMap weakHashMap = fef.a;
-        xdf.i(g31Var, ag0Var);
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 30) {
-            g31Var.setSystemUiVisibility(1792);
-        } else {
-            g31Var.setSystemUiVisibility(1280);
-        }
-        g31Var.setTag(2131296353, new tz(o00Var, (byte) 4));
-        try {
-            Window window = getWindow();
-            window.setWindowAnimations(2131755178);
-            window.setBackgroundDrawable(null);
-            WindowManager.LayoutParams attributes = window.getAttributes();
-            this.b = attributes;
-            attributes.width = -1;
-            attributes.height = -1;
-            attributes.gravity = 51;
-            attributes.dimAmount = 0.0f;
-            attributes.format = -3;
-            attributes.flags = ((attributes.flags & (-3)) | (-1946091240)) & (-1025);
-            if (i >= 28) {
-                attributes.layoutInDisplayCutoutMode = 1;
-            }
-            window.setAttributes(attributes);
-            nm.n3(this, nm.B(aje.v0(null, aje.U6, false)) > 0.721f);
-        } catch (Exception unused) {
-        }
-    }
-
-    public static g31 a(Context context) {
-        return new h31(context, null).a;
+        this.a = i31Var;
     }
 
     @Override
-    public final void show() {
-        if (!nm.O1(getContext())) {
+    public final void addView(View view) {
+        super.addView(view);
+        this.a.show();
+    }
+
+    public WindowManager.LayoutParams getLayout() {
+        return this.a.b;
+    }
+
+    @Override
+    public final void removeView(View view) {
+        i31 i31Var = this.a;
+        super.removeView(view);
+        try {
+            i31Var.dismiss();
+        } catch (Exception unused) {
+        }
+        o41.h(i31Var.a);
+    }
+
+    public void setTouchable(boolean z) {
+        i31 i31Var = this.a;
+        WindowManager.LayoutParams layoutParams = i31Var.b;
+        if (layoutParams == null) {
             return;
         }
-        super.show();
+        int i = layoutParams.flags;
+        if (!z) {
+            layoutParams.flags = i | 16;
+        } else {
+            layoutParams.flags = i & (-17);
+        }
+        i31Var.getWindow().setAttributes(layoutParams);
     }
 }

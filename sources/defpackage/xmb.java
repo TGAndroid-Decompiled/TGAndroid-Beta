@@ -1,10 +1,12 @@
 package defpackage;
-public interface xmb {
-    void l0(byte[] bArr, int i, int i2, wmb wmbVar, nv2 nv2Var);
+public final class xmb {
+    public final int a;
+    public final CharSequence b;
+    public final int c;
 
-    nmb q(int i, int i2, byte[] bArr);
-
-    int r0();
-
-    void reset();
+    public xmb(int i, int i2, CharSequence charSequence) {
+        this.a = i;
+        this.b = charSequence;
+        this.c = i2;
+    }
 }

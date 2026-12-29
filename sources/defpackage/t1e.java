@@ -1,26 +1,29 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 public final class t1e extends TLMethod {
-    public j3c peer;
+    public ArrayList<Long> roots;
+    public int version;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+        return Vector.TLDeserialize(inputSerializedData, i, z, new nfe((byte) 10));
     }
 
     @Override
     public final String getName() {
-        return "messages.reportEncryptedSpam";
+        return "messages.getMapPacks";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1259113487);
-        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-530863222);
+        outputSerializedData.writeInt32(this.version);
+        Vector.serializeLong(outputSerializedData, this.roots);
     }
 }

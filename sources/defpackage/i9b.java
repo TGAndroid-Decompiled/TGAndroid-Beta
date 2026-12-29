@@ -1,63 +1,85 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.Window;
-public final class i9b extends AnimatorListenerAdapter {
-    public final byte a;
-    public final k9b b;
+import android.content.Context;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
+import org.telegram.ui.Wallet.c;
+public final class i9b extends FrameLayout implements ax7 {
+    public final l8f a;
+    public final ule b;
+    public final int c;
+    public final int d;
+    public final boolean e;
+    public final long f;
+    public final g9b h;
+    public q0f n;
+    public String r;
 
-    public i9b(k9b k9bVar, byte b) {
-        this.a = b;
-        this.b = k9bVar;
+    public i9b(Context context, boolean z, long j, int i, int i2, int i3, ule uleVar) {
+        super(context);
+        this.d = i;
+        this.e = z;
+        this.c = i2;
+        this.f = j;
+        this.b = uleVar;
+        this.h = new g9b(i2, i, j, z);
+        l8f l8fVar = new l8f(context, i2, i3, true, new h9b(this, (byte) 0), new w6a(this, (byte) 19), null, uleVar);
+        this.a = l8fVar;
+        addView(l8fVar, euh.c(-1.0f, -1));
+        l8fVar.setOnScrollListener(new aua(this, (byte) 5));
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        k9b k9bVar = this.b;
-        switch (b) {
-            case 0:
-                nh0 nh0Var = k9bVar.b;
-                nh0Var.setVisibility(4);
-                nh0Var.N = false;
-                nh0 nh0Var2 = k9bVar.c;
-                nh0Var2.N = true;
-                nh0Var.C0 = (byte) 0;
-                nh0Var2.C0 = (byte) 0;
-                Window window = k9bVar.a;
-                if (window != null) {
-                    window.clearFlags(16);
-                    return;
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        int i3 = ex7.F3;
+        l8f l8fVar = this.a;
+        if (i == i3) {
+            l8fVar.j3.O(true);
+            if (l8fVar.canScrollVertically(1)) {
+                for (int i4 = 0; i4 < l8fVar.getChildCount(); i4++) {
+                    if (!(l8fVar.getChildAt(i4) instanceof lp4)) {
+                    }
                 }
                 return;
-            case 1:
-                nh0 nh0Var3 = k9bVar.c;
-                nh0Var3.setVisibility(4);
-                nh0 nh0Var4 = k9bVar.b;
-                nh0Var4.C0 = (byte) 0;
-                nh0Var3.C0 = (byte) 0;
-                nh0Var4.N = true;
-                nh0Var3.N = false;
-                if (!(nh0Var4 instanceof lya)) {
-                    nh0Var4.y0 = true;
-                    nh0Var4.x((nh0Var4.K0 * nh0Var4.k0.k) - nh0.o1);
-                    nh0Var4.c(true);
-                    nh0Var4.invalidate();
-                } else {
-                    nh0Var4.y0 = false;
-                    nh0Var4.d();
-                }
-                Window window2 = k9bVar.a;
-                if (window2 != null) {
-                    window2.clearFlags(16);
-                    return;
-                }
-                return;
-            default:
-                k9bVar.b.C0 = (byte) 0;
-                k9bVar.e.setVisibility(8);
-                return;
+            }
+            this.h.run();
+        } else if (i == ex7.J3) {
+            if (((Long) objArr[0]).longValue() == this.f) {
+                l8fVar.j3.O(true);
+            }
+        } else if (i == ex7.i4 && this.n != null && !TextUtils.equals(this.r, c.F(this.c).A())) {
+            l8fVar.j3.O(true);
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        int i = (this.f > 0L ? 1 : (this.f == 0L ? 0 : -1));
+        int i2 = this.c;
+        if (i != 0) {
+            ex7.f(i2).b(this, ex7.J3);
+        } else {
+            ex7.f(i2).b(this, ex7.F3);
+            if (this.e) {
+                ex7.f(i2).b(this, ex7.i4);
+            }
+        }
+        this.a.j3.O(false);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        int i = (this.f > 0L ? 1 : (this.f == 0L ? 0 : -1));
+        int i2 = this.c;
+        if (i != 0) {
+            ex7.f(i2).n(this, ex7.J3);
+            return;
+        }
+        ex7.f(i2).n(this, ex7.F3);
+        if (this.e) {
+            ex7.f(i2).n(this, ex7.i4);
         }
     }
 }

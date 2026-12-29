@@ -2,23 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.tl.TL_stars;
-public final class vec extends ibc {
-    public TL_stars.StarsAmount price;
+public final class vec extends aec {
+    public long community_id;
 
     @Override
     public final String getName() {
-        return "messageActionSuggestedPostSuccess";
+        return "messageActionChatJoinedViaCommunity";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.price = TL_stars.StarsAmount.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.community_id = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1780625559);
-        this.price.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(1250688640);
+        outputSerializedData.writeInt64(this.community_id);
     }
 }

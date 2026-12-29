@@ -1,34 +1,35 @@
 package defpackage;
-
-import j$.util.concurrent.ConcurrentHashMap;
 public final class rt5 implements Runnable {
     public final byte a;
-    public final st5 b;
-    public final long c;
-    public final long d;
+    public final ut5 b;
 
-    public rt5(st5 st5Var, long j, long j2, byte b) {
+    public rt5(ut5 ut5Var, byte b) {
         this.a = b;
-        this.b = st5Var;
-        this.c = j;
-        this.d = j2;
+        this.b = ut5Var;
     }
 
     @Override
     public final void run() {
-        switch (this.a) {
+        byte b = this.a;
+        ut5 ut5Var = this.b;
+        switch (b) {
             case 0:
-                st5 st5Var = this.b;
-                ConcurrentHashMap concurrentHashMap = st5Var.h.u;
-                String str = st5Var.a.e;
-                long j = this.c;
-                long j2 = this.d;
-                concurrentHashMap.put(str, new long[]{j, j2});
-                nm.h3(new rt5(st5Var, j, j2, (byte) 1));
+                zt5 zt5Var = ut5Var.h;
+                ThreadLocal threadLocal = zt5.I;
+                zt5Var.R(true);
+                return;
+            case 1:
+                ut5Var.h.u.remove(ut5Var.a.e);
+                nm.h3(new rt5(ut5Var, (byte) 3));
+                return;
+            case 2:
+                zt5 zt5Var2 = ut5Var.h;
+                ThreadLocal threadLocal2 = zt5.I;
+                zt5Var2.R(true);
                 return;
             default:
-                lt5 lt5Var = this.b.a;
-                yv7.f(lt5Var.o).k(144, lt5Var.e, Long.valueOf(this.c), Long.valueOf(this.d));
+                nt5 nt5Var = ut5Var.a;
+                ex7.f(nt5Var.o).k(146, nt5Var.e, 1);
                 return;
         }
     }

@@ -2,24 +2,30 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class z3c extends p3c {
+import org.telegram.tgnet.TLObject;
+public final class z3c extends TLObject {
+    public static final int a = 0;
+    public int channel;
+    public long last_timestamp_ms;
+    public int scale;
+
     @Override
     public final String getName() {
-        return "inputFileBig";
+        return "groupCallStreamChannel";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.id = inputSerializedData.readInt64(z);
-        this.parts = inputSerializedData.readInt32(z);
-        this.name = inputSerializedData.readString(z);
+        this.channel = inputSerializedData.readInt32(z);
+        this.scale = inputSerializedData.readInt32(z);
+        this.last_timestamp_ms = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-95482955);
-        outputSerializedData.writeInt64(this.id);
-        outputSerializedData.writeInt32(this.parts);
-        outputSerializedData.writeString(this.name);
+        outputSerializedData.writeInt32(-2132064081);
+        outputSerializedData.writeInt32(this.channel);
+        outputSerializedData.writeInt32(this.scale);
+        outputSerializedData.writeInt64(this.last_timestamp_ms);
     }
 }

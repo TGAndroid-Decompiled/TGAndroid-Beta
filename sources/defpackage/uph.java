@@ -1,44 +1,40 @@
 package defpackage;
-public abstract class uph {
-    public static final void a(gxe gxeVar, String str) {
-        gxeVar.m(gxeVar.b - 1, "Trailing comma before the end of JSON ".concat(str), "Trailing commas are non-complaint JSON and not allowed by default. Use 'allowTrailingCommas = true' in 'Json {}' builder to support them.");
-        throw null;
-    }
 
-    public static final CharSequence b(int i, CharSequence charSequence) {
-        String str;
-        int length;
-        charSequence.getClass();
-        if (charSequence.length() >= 200) {
-            String str2 = ".....";
-            if (i == -1) {
-                if (charSequence.length() - 60 > 0) {
-                    return "....." + charSequence.subSequence(length, charSequence.length()).toString();
+import java.util.concurrent.Future;
+public abstract class uph {
+    public static Object a(Future future) {
+        Object obj;
+        wyh.s(future.isDone(), "Future was expected to be done: %s", future);
+        boolean z = false;
+        while (true) {
+            try {
+                obj = future.get();
+                break;
+            } catch (InterruptedException unused) {
+                z = true;
+            } catch (Throwable th) {
+                if (z) {
+                    Thread.currentThread().interrupt();
                 }
-            } else {
-                int i2 = i - 30;
-                int i3 = i + 30;
-                if (i2 > 0) {
-                    str = ".....";
-                } else {
-                    str = "";
-                }
-                if (i3 >= charSequence.length()) {
-                    str2 = "";
-                }
-                StringBuilder sb = new StringBuilder(str);
-                if (i2 < 0) {
-                    i2 = 0;
-                }
-                int length2 = charSequence.length();
-                if (i3 > length2) {
-                    i3 = length2;
-                }
-                sb.append(charSequence.subSequence(i2, i3).toString());
-                sb.append(str2);
-                return sb.toString();
+                throw th;
             }
         }
-        return charSequence;
+        if (z) {
+            Thread.currentThread().interrupt();
+        }
+        return obj;
+    }
+
+    public static tu5 b(Exception exc) {
+        ?? obj = new Object();
+        obj.m(exc);
+        return obj;
+    }
+
+    public static uu5 c(Object obj) {
+        if (obj == null) {
+            return uu5.b;
+        }
+        return new uu5(obj);
     }
 }

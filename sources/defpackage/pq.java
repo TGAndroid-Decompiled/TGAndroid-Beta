@@ -9,7 +9,7 @@ import android.view.ViewGroup;
 import android.widget.TextView;
 import androidx.appcompat.widget.ActionBarOverlayLayout;
 import androidx.appcompat.widget.Toolbar;
-public abstract class pq extends ns2 {
+public abstract class pq extends os2 {
     public nq d;
     public final oq e;
 
@@ -65,7 +65,7 @@ public abstract class pq extends ns2 {
 
     @Override
     public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        return aqh.a(this.e, getWindow().getDecorView(), this, keyEvent);
+        return uth.a(this.e, getWindow().getDecorView(), this, keyEvent);
     }
 
     @Override
@@ -99,11 +99,11 @@ public abstract class pq extends ns2 {
 
     @Override
     public final void onStop() {
-        zff zffVar;
+        wjf wjfVar;
         super.onStop();
-        kzf r = ((nq) c()).r();
-        if (r != null && (zffVar = r.s) != null) {
-            zffVar.a();
+        e3g r = ((nq) c()).r();
+        if (r != null && (wjfVar = r.s) != null) {
+            wjfVar.a();
         }
     }
 
@@ -129,16 +129,16 @@ public abstract class pq extends ns2 {
             actionBarOverlayLayout.setWindowTitle(string);
             return;
         }
-        kzf kzfVar = nqVar.n;
-        if (kzfVar != null) {
-            mse mseVar = (mse) kzfVar.e;
-            if (!mseVar.g) {
-                Toolbar toolbar = mseVar.a;
-                mseVar.h = string;
-                if ((mseVar.b & 8) != 0) {
+        e3g e3gVar = nqVar.n;
+        if (e3gVar != null) {
+            nve nveVar = (nve) e3gVar.e;
+            if (!nveVar.g) {
+                Toolbar toolbar = nveVar.a;
+                nveVar.h = string;
+                if ((nveVar.b & 8) != 0) {
                     toolbar.setTitle(string);
-                    if (mseVar.g) {
-                        fef.m(toolbar.getRootView(), string);
+                    if (nveVar.g) {
+                        cif.m(toolbar.getRootView(), string);
                         return;
                     }
                     return;
@@ -183,18 +183,18 @@ public abstract class pq extends ns2 {
             actionBarOverlayLayout.setWindowTitle(charSequence);
             return;
         }
-        kzf kzfVar = nqVar.n;
-        if (kzfVar != null) {
-            mse mseVar = (mse) kzfVar.e;
-            if (mseVar.g) {
+        e3g e3gVar = nqVar.n;
+        if (e3gVar != null) {
+            nve nveVar = (nve) e3gVar.e;
+            if (nveVar.g) {
                 return;
             }
-            Toolbar toolbar = mseVar.a;
-            mseVar.h = charSequence;
-            if ((mseVar.b & 8) != 0) {
+            Toolbar toolbar = nveVar.a;
+            nveVar.h = charSequence;
+            if ((nveVar.b & 8) != 0) {
                 toolbar.setTitle(charSequence);
-                if (mseVar.g) {
-                    fef.m(toolbar.getRootView(), charSequence);
+                if (nveVar.g) {
+                    cif.m(toolbar.getRootView(), charSequence);
                     return;
                 }
                 return;

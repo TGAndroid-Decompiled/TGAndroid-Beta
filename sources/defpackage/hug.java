@@ -1,10 +1,21 @@
 package defpackage;
-public abstract class hug {
-    public static int a(long j) {
-        if (j <= 2147483647L && j >= -2147483648L) {
-            return (int) j;
+
+import java.nio.charset.Charset;
+public final class hug {
+    public static final sog b = new sog((byte) 1);
+    public final vug a;
+
+    public hug() {
+        nwg nwgVar;
+        try {
+            nwgVar = (nwg) Class.forName("com.google.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
+        } catch (Exception unused) {
+            nwgVar = b;
         }
-        fn4.g(vs8.n(j, "A cast to int has gone wrong. Please contact the mp4parser discussion group (", ")"));
-        return 0;
+        nwg[] nwgVarArr = {sog.b, nwgVar};
+        ?? obj = new Object();
+        obj.a = nwgVarArr;
+        Charset charset = epg.a;
+        this.a = obj;
     }
 }

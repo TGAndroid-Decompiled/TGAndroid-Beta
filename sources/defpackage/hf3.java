@@ -1,52 +1,113 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Handler;
-import android.os.Looper;
-import java.util.ArrayList;
-public class hf3 implements xi9 {
-    public final Context a;
-    public final sl0 b;
-    public boolean c = false;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Random;
+public final class hf3 {
+    public static final o60 h = new o60((byte) 2);
+    public static final Random i = new Random();
+    public k17 d;
+    public String f;
+    public final cqe a = new cqe();
+    public final aqe b = new aqe();
+    public final HashMap c = new HashMap();
+    public dqe e = dqe.a;
+    public long g = -1;
 
-    public hf3(Context context) {
-        this.a = context;
-        this.b = new sl0(context, false);
-    }
-
-    @Override
-    public final void a(ui0 ui0Var) {
-        byte b = ui0Var.b;
-    }
-
-    @Override
-    public final ui0[] b(Handler handler, y94 y94Var, y94 y94Var2, y94 y94Var3, y94 y94Var4) {
-        ArrayList arrayList = new ArrayList();
-        e(this.a, this.c ? 1 : 0, handler, y94Var, arrayList);
-        Context context = this.a;
-        c(this.a, this.c ? 1 : 0, d(context), handler, y94Var2, arrayList);
-        arrayList.add(new xge(y94Var3, handler.getLooper()));
-        Looper looper = handler.getLooper();
-        for (int i = 0; i < 4; i++) {
-            arrayList.add(new om7(y94Var4, looper));
+    public final void a(gf3 gf3Var) {
+        long j = gf3Var.c;
+        if (j != -1 && gf3Var.e) {
+            this.g = j;
         }
-        arrayList.add(new sb1());
-        ?? obj = new Object();
-        context.getClass();
-        obj.a = context;
-        arrayList.add(new iu5(obj));
-        return (ui0[]) arrayList.toArray(new ui0[0]);
+        this.f = null;
     }
 
-    public void c(android.content.Context r14, int r15, defpackage.a60 r16, android.os.Handler r17, defpackage.y94 r18, java.util.ArrayList r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hf3.c(android.content.Context, int, a60, android.os.Handler, y94, java.util.ArrayList):void");
+    public final synchronized void b(al alVar) {
+        k17 k17Var;
+        String str = this.f;
+        if (str != null) {
+            gf3 gf3Var = (gf3) this.c.get(str);
+            gf3Var.getClass();
+            a(gf3Var);
+        }
+        Iterator it = this.c.values().iterator();
+        while (it.hasNext()) {
+            gf3 gf3Var2 = (gf3) it.next();
+            it.remove();
+            if (gf3Var2.e && (k17Var = this.d) != null) {
+                k17Var.p(alVar, gf3Var2.a);
+            }
+        }
     }
 
-    public rc3 d(Context context) {
-        return new d50(context, (byte) 2).b();
+    public final defpackage.gf3 c(int r19, defpackage.h77 r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hf3.c(int, h77):gf3");
     }
 
-    public void e(android.content.Context r18, int r19, android.os.Handler r20, defpackage.y94 r21, java.util.ArrayList r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hf3.e(android.content.Context, int, android.os.Handler, y94, java.util.ArrayList):void");
+    public final synchronized String d(dqe dqeVar, h77 h77Var) {
+        return c(dqeVar.g(h77Var.a, this.b).c, h77Var).a;
+    }
+
+    public final void e(al alVar) {
+        h77 h77Var;
+        dqe dqeVar = alVar.b;
+        int i2 = alVar.c;
+        h77 h77Var2 = alVar.d;
+        boolean p = dqeVar.p();
+        String str = this.f;
+        HashMap hashMap = this.c;
+        if (p) {
+            if (str != null) {
+                gf3 gf3Var = (gf3) hashMap.get(str);
+                gf3Var.getClass();
+                a(gf3Var);
+                return;
+            }
+            return;
+        }
+        gf3 gf3Var2 = (gf3) hashMap.get(str);
+        this.f = c(i2, h77Var2).a;
+        f(alVar);
+        if (h77Var2 != null) {
+            long j = h77Var2.d;
+            if (h77Var2.c()) {
+                if (gf3Var2 == null || gf3Var2.c != j || (h77Var = gf3Var2.d) == null || h77Var.b != h77Var2.b || h77Var.c != h77Var2.c) {
+                    c(i2, new h77(j, h77Var2.a));
+                    this.d.getClass();
+                }
+            }
+        }
+    }
+
+    public final synchronized void f(defpackage.al r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hf3.f(al):void");
+    }
+
+    public final synchronized void g(al alVar, int i2) {
+        boolean z;
+        this.d.getClass();
+        if (i2 == 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        Iterator it = this.c.values().iterator();
+        while (it.hasNext()) {
+            gf3 gf3Var = (gf3) it.next();
+            if (gf3Var.a(alVar)) {
+                it.remove();
+                boolean equals = gf3Var.a.equals(this.f);
+                if (equals) {
+                    a(gf3Var);
+                }
+                if (gf3Var.e) {
+                    if (z && equals) {
+                        boolean z2 = gf3Var.f;
+                    }
+                    this.d.p(alVar, gf3Var.a);
+                }
+            }
+        }
+        e(alVar);
     }
 }

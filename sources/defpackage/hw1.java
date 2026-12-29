@@ -2,19 +2,19 @@ package defpackage;
 
 import org.telegram.tgnet.TLRPC;
 public final class hw1 {
-    public cs1 a;
+    public es1 a;
     public int b;
     public long c;
     public TLRPC.Message d;
     public int e;
     public boolean f;
 
-    public final boolean a(xa7 xa7Var) {
-        if (xa7Var != null) {
-            if (xa7Var.j1() != this.b) {
+    public final boolean a(dc7 dc7Var) {
+        if (dc7Var != null) {
+            if (dc7Var.j1() != this.b) {
                 TLRPC.Message message = this.d;
-                if (message == null || xa7Var.k != message) {
-                    if (this.c != 0 && xa7Var.h1() == this.c) {
+                if (message == null || dc7Var.k != message) {
+                    if (this.c != 0 && dc7Var.h1() == this.c) {
                         return true;
                     }
                     return false;
@@ -40,8 +40,8 @@ public final class hw1 {
         return true;
     }
 
-    public final void c(xa7 xa7Var) {
-        b(xa7Var.j1(), xa7Var.h1());
-        this.d = xa7Var.k;
+    public final void c(dc7 dc7Var) {
+        b(dc7Var.j1(), dc7Var.h1());
+        this.d = dc7Var.k;
     }
 }

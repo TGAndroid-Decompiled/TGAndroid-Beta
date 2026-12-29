@@ -1,63 +1,39 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-public final class jld extends TLMethod {
-    public fqb base_theme;
-    public boolean dark;
-    private int flags;
-    public String format;
-    public w8c theme;
+public final class jld extends ild {
+    public NativeByteBuffer bytes;
+    public int mtime;
+    public ekd type;
 
     @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+    public final void freeResources() {
+        NativeByteBuffer nativeByteBuffer;
+        if (!this.disableFree && (nativeByteBuffer = this.bytes) != null) {
+            nativeByteBuffer.reuse();
+            this.bytes = null;
+        }
     }
 
     @Override
     public final String getName() {
-        return "account.installTheme";
+        return "upload.file";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.type = ekd.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.mtime = inputSerializedData.readInt32(z);
+        this.bytes = inputSerializedData.readByteBuffer(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        boolean z2;
-        outputSerializedData.writeInt32(-953697477);
-        boolean z3 = true;
-        int flag = TLObject.setFlag(this.flags, 1, this.dark);
-        this.flags = flag;
-        if (this.theme != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag2 = TLObject.setFlag(flag, 2, z);
-        this.flags = flag2;
-        if (this.format != null) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        int flag3 = TLObject.setFlag(flag2, 4, z2);
-        this.flags = flag3;
-        if (this.base_theme == null) {
-            z3 = false;
-        }
-        int flag4 = TLObject.setFlag(flag3, 8, z3);
-        this.flags = flag4;
-        outputSerializedData.writeInt32(flag4);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.theme.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeString(this.format);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.base_theme.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(157948117);
+        this.type.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.mtime);
+        outputSerializedData.writeByteBuffer(this.bytes);
     }
 }

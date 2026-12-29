@@ -1,29 +1,34 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public abstract class d0c extends TLObject {
-    public int expires;
-    public int flags;
-    public String token;
-    public String url;
+public final class d0c extends TLObject {
+    public String data;
 
-    public static d0c TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tL_exportedNoPaidMessagesToken_legacy;
-        if (i != -1635682142) {
-            if (i != -816773698) {
-                if (i != 1767755842) {
-                    tL_exportedNoPaidMessagesToken_legacy = null;
-                } else {
-                    tL_exportedNoPaidMessagesToken_legacy = new TLObject();
-                }
-            } else {
-                tL_exportedNoPaidMessagesToken_legacy = new TLRPC.TL_exportedNoPaidMessagesToken_layer232();
-            }
+    public static d0c a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (2104790276 != i) {
+            tLObject = null;
         } else {
-            tL_exportedNoPaidMessagesToken_legacy = new TLRPC.TL_exportedNoPaidMessagesToken_legacy();
+            tLObject = new TLObject();
         }
-        return (d0c) TLObject.TLdeserialize("ExportedNoPaidMessagesToken", tL_exportedNoPaidMessagesToken_legacy, inputSerializedData, i, z);
+        return (d0c) TLObject.TLdeserialize("dataJSON", tLObject, inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "dataJSON";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.data = inputSerializedData.readString(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2104790276);
+        outputSerializedData.writeString(this.data);
     }
 }

@@ -1,63 +1,79 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.view.View;
+import android.util.SparseIntArray;
+import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import java.util.concurrent.atomic.AtomicBoolean;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.ProfileActivity;
-public final class ar1 implements View.OnClickListener {
-    public final ec7 a;
-    public final kf9 b;
-    public final LinearLayout c;
-    public final ActionBarPopupWindow$ActionBarPopupWindowLayout d;
-    public final int[] e;
-    public final yv1 f;
+public final class ar1 implements yif {
+    public final AtomicBoolean a;
+    public final LinearLayout b;
+    public final int c;
+    public final HorizontalScrollView d;
+    public final SparseIntArray e;
+    public final ActionBarPopupWindow$ActionBarPopupWindowLayout f;
+    public final int[] g;
 
-    public ar1(yv1 yv1Var, ec7 ec7Var, kf9 kf9Var, LinearLayout linearLayout, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int[] iArr) {
-        this.f = yv1Var;
-        this.a = ec7Var;
-        this.b = kf9Var;
-        this.c = linearLayout;
-        this.d = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        this.e = iArr;
+    public ar1(AtomicBoolean atomicBoolean, LinearLayout linearLayout, int i, HorizontalScrollView horizontalScrollView, SparseIntArray sparseIntArray, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int[] iArr) {
+        this.a = atomicBoolean;
+        this.b = linearLayout;
+        this.c = i;
+        this.d = horizontalScrollView;
+        this.e = sparseIntArray;
+        this.f = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        this.g = iArr;
     }
 
     @Override
-    public final void onClick(View view) {
-        ec7 ec7Var = this.a;
-        ArrayList arrayList = ec7Var.b;
-        ArrayList arrayList2 = ec7Var.c;
-        yv1 yv1Var = this.f;
-        if (yv1Var.p9 != null && !arrayList2.isEmpty()) {
-            if (arrayList2.size() == 1 && (arrayList.size() <= 0 || ((Integer) arrayList.get(0)).intValue() <= 0)) {
-                TLObject tLObject = (TLObject) arrayList2.get(0);
-                if (tLObject != null) {
-                    Bundle bundle = new Bundle();
-                    if (tLObject instanceof qzc) {
-                        bundle.putLong("user_id", ((qzc) tLObject).id);
-                    } else if (tLObject instanceof tub) {
-                        bundle.putLong("chat_id", ((tub) tLObject).id);
-                    }
-                    yv1Var.presentFragment(new ProfileActivity(bundle, null));
-                    yv1Var.T5(true);
-                    return;
+    public final void a(int i) {
+        this.f.getSwipeBack().f(this.g[0], this.e.get(i), true);
+    }
+
+    @Override
+    public final void b(float f, int i, int i2) {
+        HorizontalScrollView horizontalScrollView;
+        SparseIntArray sparseIntArray;
+        float f2;
+        if (!this.a.get()) {
+            float f3 = -1.0f;
+            float f4 = -1.0f;
+            int i3 = 0;
+            while (true) {
+                LinearLayout linearLayout = this.b;
+                int childCount = linearLayout.getChildCount();
+                horizontalScrollView = this.d;
+                if (i3 >= childCount) {
+                    break;
                 }
-                return;
+                xd9 xd9Var = (xd9) linearLayout.getChildAt(i3);
+                if (i3 == i) {
+                    f2 = 1.0f - f;
+                } else if (i3 == (i + 1) % this.c) {
+                    f2 = f;
+                } else {
+                    f2 = 0.0f;
+                }
+                xd9Var.setOutlineProgress(f2);
+                if (i3 == i) {
+                    f3 = xd9Var.getX() - ((horizontalScrollView.getWidth() - xd9Var.getWidth()) / 2.0f);
+                }
+                if (i3 == i + 1) {
+                    f4 = xd9Var.getX() - ((horizontalScrollView.getWidth() - xd9Var.getWidth()) / 2.0f);
+                }
+                i3++;
             }
-            if (fna.Y0 > 0 && yv1Var.q1.getKeyboardHeight() < nm.M(20.0f)) {
-                n41 t = new u41(h31.a(yv1Var.getParentActivity()), yv1Var.Na).t(nm.X2(ki6.M0(2131748127, null)), null);
-                yv1Var.G1 = t;
-                t.j = 4000;
-                t.j();
-                fna.Q(fna.Y0 - 1);
+            if (f3 != -1.0f && f4 != -1.0f) {
+                horizontalScrollView.setScrollX((int) sh4.z(f4, f3, f, f3));
             }
-            kf9 kf9Var = this.b;
-            kf9Var.requestLayout();
-            this.c.requestLayout();
-            kf9Var.getAdapter().f();
-            this.d.getSwipeBack().e(this.e[0]);
+            int i4 = this.e.get(i, 0);
+            this.f.getSwipeBack().f(this.g[0], (int) ((sparseIntArray.get(i + 1, 0) * f) + ((1.0f - f) * i4)), false);
+        }
+    }
+
+    @Override
+    public final void c(int i) {
+        if (i == 0) {
+            this.a.set(false);
         }
     }
 }

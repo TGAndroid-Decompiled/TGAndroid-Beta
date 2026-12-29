@@ -2,33 +2,25 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public class nwb extends lwb {
-    public static final int constructor = -2023500831;
-    public int flags;
+public final class nwb extends mub {
+    public int new_value;
+    public int prev_value;
 
     @Override
-    public String getName() {
-        return "chatParticipantsForbidden";
+    public final String getName() {
+        return "channelAdminLogEventActionToggleSlowMode";
     }
 
     @Override
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.chat_id = inputSerializedData.readInt64(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.self_participant = TLRPC.ChatParticipant.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.prev_value = inputSerializedData.readInt32(z);
+        this.new_value = inputSerializedData.readInt32(z);
     }
 
     @Override
-    public void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2023500831);
-        outputSerializedData.writeInt32(this.flags);
-        outputSerializedData.writeInt64(this.chat_id);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.self_participant.serializeToStream(outputSerializedData);
-        }
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1401984889);
+        outputSerializedData.writeInt32(this.prev_value);
+        outputSerializedData.writeInt32(this.new_value);
     }
 }

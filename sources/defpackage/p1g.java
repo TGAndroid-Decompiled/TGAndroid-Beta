@@ -1,38 +1,53 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.RemoteException;
-import java.util.ArrayList;
-public final class p1g extends c3g {
-    public final IBinder h;
-    public final cha n;
+import android.graphics.Canvas;
+import android.graphics.Picture;
+public final class p1g extends q1g {
+    public final Picture e;
+    public boolean f;
 
-    public p1g(cha chaVar, IBinder iBinder) {
-        this.h = iBinder;
-        this.n = chaVar;
+    public p1g(int i, int i2, int i3, int i4) {
+        super(i, i2, i3, i4);
+        this.e = new Picture();
+    }
+
+    @Override
+    public final Canvas a() {
+        this.f = true;
+        return this.e.beginRecording(Math.max(1, this.c - this.a), Math.max(1, this.d - this.b));
     }
 
     @Override
     public final void b() {
-        r1g r1gVar = (r1g) this.n.b;
-        r1gVar.n = (IInterface) r1gVar.i.a(this.h);
-        a3g a3gVar = r1gVar.b;
-        int i = 0;
-        a3gVar.b("linkToDeath", new Object[0]);
-        try {
-            r1gVar.n.asBinder().linkToDeath(r1gVar.k, 0);
-        } catch (RemoteException e) {
-            a3gVar.a(e, "linkToDeath failed", new Object[0]);
+        if (this.f) {
+            d();
         }
-        r1gVar.g = false;
-        ArrayList arrayList = r1gVar.d;
-        int size = arrayList.size();
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((Runnable) obj).run();
+    }
+
+    @Override
+    public final void c(Canvas canvas, float f) {
+        Canvas canvas2;
+        int save;
+        if (!this.f && f > 0.0f) {
+            int i = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
+            int i2 = this.b;
+            int i3 = this.a;
+            if (i < 0) {
+                canvas2 = canvas;
+                save = canvas2.saveLayerAlpha(i3, i2, this.c, this.d, Math.round(f * 255.0f));
+            } else {
+                canvas2 = canvas;
+                save = canvas2.save();
+            }
+            canvas2.translate(i3, i2);
+            canvas2.drawPicture(this.e);
+            canvas2.restoreToCount(save);
         }
-        r1gVar.d.clear();
+    }
+
+    @Override
+    public final void d() {
+        this.e.endRecording();
+        this.f = false;
     }
 }

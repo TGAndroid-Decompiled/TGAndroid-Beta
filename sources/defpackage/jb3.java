@@ -1,20 +1,36 @@
 package defpackage;
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-public final class jb3 extends rma {
-    public final kb3 T2;
+import android.content.DialogInterface;
+public final class jb3 implements DialogInterface.OnClickListener {
+    public final byte a;
+    public final int b;
 
-    public jb3(kb3 kb3Var, Activity activity, String str) {
-        super(activity, null, str, false, null, false, null);
-        this.T2 = kb3Var;
+    public jb3(int i, byte b) {
+        this.a = b;
+        this.b = i;
     }
 
     @Override
-    public final void H0(xo6 xo6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (!z) {
-            return;
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        switch (this.a) {
+            case 0:
+                int i2 = 2 - i;
+                if (i2 == this.b) {
+                    apa.v(-1);
+                    return;
+                } else {
+                    apa.v(i2);
+                    return;
+                }
+            default:
+                int i3 = 2 - i;
+                if (i3 == this.b) {
+                    apa.v(-1);
+                    return;
+                } else {
+                    apa.v(i3);
+                    return;
+                }
         }
-        nm.i3(new yw2(this, xo6Var, i), 250L);
     }
 }

@@ -1,33 +1,29 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 public final class ivd extends TLMethod {
-    public String lang_code;
-    public String lang_pack;
+    public ArrayList<g8c> peers;
+    public String slug;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (-288727837 != i) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
-        }
-        return (oac) TLObject.TLdeserialize("langPackLanguage", tLObject, inputSerializedData, i, z);
+        return y1d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "langpack.getLanguage";
+        return "chatlists.joinChatlistInvite";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1784243458);
-        outputSerializedData.writeString(this.lang_pack);
-        outputSerializedData.writeString(this.lang_code);
+        outputSerializedData.writeInt32(-1498291302);
+        outputSerializedData.writeString(this.slug);
+        Vector.serialize(outputSerializedData, this.peers);
     }
 }

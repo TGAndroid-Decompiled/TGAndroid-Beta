@@ -1,9 +1,8 @@
 package defpackage;
-public abstract class byh {
-    public static String a(String str) {
-        if (!"null".equals(str) && !"".equals(str)) {
-            return str;
-        }
-        return null;
-    }
+
+import android.os.IInterface;
+public interface byh extends IInterface {
+    void t(ubh ubhVar);
+
+    void zze();
 }

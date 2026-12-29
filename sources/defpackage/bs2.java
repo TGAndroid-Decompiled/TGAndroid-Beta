@@ -1,49 +1,82 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashSet;
-import java.util.Set;
 public final class bs2 {
-    public final String a;
-    public final Set b;
-    public final Set c;
-    public final byte d;
-    public final boolean e;
-    public final ps2 f;
-    public final Set g;
+    public String a = null;
+    public final HashSet b;
+    public final HashSet c;
+    public byte d;
+    public boolean e;
+    public qs2 f;
+    public final HashSet g;
 
-    public bs2(String str, Set set, Set set2, int i, int i2, ps2 ps2Var, Set set3) {
-        this.a = str;
-        this.b = DesugarCollections.unmodifiableSet(set);
-        this.c = DesugarCollections.unmodifiableSet(set2);
-        this.d = i;
-        this.e = i2;
-        this.f = ps2Var;
-        this.g = DesugarCollections.unmodifiableSet(set3);
-    }
-
-    public static as2 a(z89 z89Var) {
-        return new as2(z89Var, new z89[0]);
-    }
-
-    public static as2 b(Class cls) {
-        return new as2(cls, new Class[0]);
-    }
-
-    public static bs2 c(Object obj, Class cls, Class... clsArr) {
+    public bs2(Class cls, Class... clsArr) {
         HashSet hashSet = new HashSet();
-        HashSet hashSet2 = new HashSet();
-        HashSet hashSet3 = new HashSet();
-        hashSet.add(z89.a(cls));
+        this.b = hashSet;
+        this.c = new HashSet();
+        this.d = (byte) 0;
+        this.e = false;
+        this.g = new HashSet();
+        hashSet.add(sa9.a(cls));
         for (Class cls2 : clsArr) {
-            hvh.a(cls2, "Null interface");
-            hashSet.add(z89.a(cls2));
+            xyh.a(cls2, "Null interface");
+            this.b.add(sa9.a(cls2));
         }
-        return new bs2(null, new HashSet(hashSet), new HashSet(hashSet2), 0, 0, new zr2(obj, (byte) 0), hashSet3);
     }
 
-    public final String toString() {
-        return "Component<" + Arrays.toString(this.b.toArray()) + ">{" + ((int) this.d) + ", type=" + (this.e ? 1 : 0) + ", deps=" + Arrays.toString(this.c.toArray()) + "}";
+    public final void a(ci3 ci3Var) {
+        if (!this.b.contains(ci3Var.a)) {
+            this.c.add(ci3Var);
+        } else {
+            ej6.j("Components are not allowed to depend on interfaces they themselves provide.");
+        }
+    }
+
+    public final cs2 b() {
+        boolean z;
+        if (this.f != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (z) {
+            String str = this.a;
+            HashSet hashSet = new HashSet(this.b);
+            HashSet hashSet2 = new HashSet(this.c);
+            byte b = this.d;
+            boolean z2 = this.e;
+            return new cs2(str, hashSet, hashSet2, b, z2 ? 1 : 0, this.f, this.g);
+        }
+        rfe.b("Missing required property: factory.");
+        return null;
+    }
+
+    public final void c(int i) {
+        boolean z;
+        if (this.d == 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (z) {
+            this.d = i;
+        } else {
+            rfe.b("Instantiation type has already been set.");
+        }
+    }
+
+    public bs2(sa9 sa9Var, sa9... sa9VarArr) {
+        HashSet hashSet = new HashSet();
+        this.b = hashSet;
+        this.c = new HashSet();
+        this.d = (byte) 0;
+        this.e = false;
+        this.g = new HashSet();
+        hashSet.add(sa9Var);
+        for (sa9 sa9Var2 : sa9VarArr) {
+            xyh.a(sa9Var2, "Null interface");
+        }
+        Collections.addAll(this.b, sa9VarArr);
     }
 }

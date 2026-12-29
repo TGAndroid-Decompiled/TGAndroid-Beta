@@ -41,16 +41,16 @@ public final class y6 implements PopupWindow.OnDismissListener {
                 yv1Var.t9 = null;
                 yv1Var.G0.R = true;
                 yv1Var.F6(false, true, 0.0f);
-                rs1 rs1Var = yv1Var.e0;
-                if (rs1Var != null && rs1Var.getEditField() != null) {
+                ts1 ts1Var = yv1Var.e0;
+                if (ts1Var != null && ts1Var.getEditField() != null) {
                     yv1Var.e0.getEditField().setAllowDrawCursor(true);
                     return;
                 }
                 return;
             case 3:
-                wr1 wr1Var = (wr1) obj;
-                wr1Var.b = null;
-                yv1 yv1Var2 = wr1Var.x;
+                yr1 yr1Var = (yr1) obj;
+                yr1Var.b = null;
+                yv1 yv1Var2 = yr1Var.x;
                 yv1Var2.p9 = null;
                 yv1Var2.u9 = null;
                 yv1Var2.t9 = null;
@@ -60,8 +60,8 @@ public final class y6 implements PopupWindow.OnDismissListener {
                 } else {
                     yv1Var2.q9 = true;
                 }
-                rs1 rs1Var2 = yv1Var2.e0;
-                if (rs1Var2 != null && rs1Var2.getEditField() != null) {
+                ts1 ts1Var2 = yv1Var2.e0;
+                if (ts1Var2 != null && ts1Var2.getEditField() != null) {
                     yv1Var2.e0.getEditField().setAllowDrawCursor(true);
                     return;
                 }
@@ -72,15 +72,15 @@ public final class y6 implements PopupWindow.OnDismissListener {
                 g9Var.a = false;
                 return;
             case 5:
-                ((t56) obj).x1.d();
+                ((u56) obj).x1.d();
                 return;
             case 6:
-                ((y58) obj).o1.d();
+                ((q78) obj).o1.d();
                 return;
             default:
-                psf psfVar = (psf) obj;
-                psfVar.getViewTreeObserver().removeOnGlobalLayoutListener(psfVar.L);
-                psfVar.getViewTreeObserver().removeOnScrollChangedListener(psfVar.M);
+                jwf jwfVar = (jwf) obj;
+                jwfVar.getViewTreeObserver().removeOnGlobalLayoutListener(jwfVar.L);
+                jwfVar.getViewTreeObserver().removeOnScrollChangedListener(jwfVar.M);
                 return;
         }
     }

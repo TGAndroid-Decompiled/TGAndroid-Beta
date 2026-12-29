@@ -1,21 +1,21 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class t2g extends c4 {
-    public static final Parcelable.Creator<t2g> CREATOR = new r37((byte) 25);
+public final class t2g {
     public final String a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int[] e;
+    public final int[] f;
+    public final float[][] g;
+    public u2g h;
 
-    public t2g(String str) {
-        str.getClass();
+    public t2g(String str, int i, int i2, int i3, int[] iArr, int[] iArr2, float[][] fArr) {
         this.a = str;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = wwh.r(parcel, 20293);
-        wwh.l(parcel, 1, this.a);
-        wwh.s(parcel, r);
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = iArr;
+        this.f = iArr2;
+        this.g = fArr;
     }
 }

@@ -1,95 +1,78 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class ji1 {
-    public boolean a;
-    public boolean b;
-    public long c;
-    public boolean d;
-    public boolean e;
-    public int f;
-    public int g;
-    public bhd h;
-    public int i = 0;
-    public long j;
-    public tub k;
-    public boolean l;
-    public boolean m;
+import java.util.HashMap;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class ji1 implements Runnable {
+    public final byte a = 1;
+    public final TLObject b;
+    public final TLRPC.TL_error c;
+    public final ubf d;
 
-    public final void a(bhd bhdVar) {
-        this.h = bhdVar;
-        this.i = 0;
-        this.g = 0;
-        this.d = false;
-        this.a = false;
-        this.e = false;
-        this.c = 0L;
-        if (bhdVar.my_boosts.isEmpty()) {
-            this.b = true;
-        }
-        ArrayList<ngc> arrayList = bhdVar.my_boosts;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            ngc ngcVar = arrayList.get(i);
-            i++;
-            if (this.j == fj3.n(ngcVar.peer)) {
-                this.i++;
-            }
-        }
-        if (this.i > 0) {
-            this.d = true;
-        }
-        ArrayList<ngc> arrayList2 = bhdVar.my_boosts;
-        int size2 = arrayList2.size();
-        int i2 = 0;
-        while (true) {
-            if (i2 >= size2) {
-                break;
-            }
-            ngc ngcVar2 = arrayList2.get(i2);
-            i2++;
-            ngc ngcVar3 = ngcVar2;
-            if (ngcVar3.peer == null) {
-                this.g = ngcVar3.slot;
-                break;
-            }
-        }
-        if (this.g == 0) {
-            ArrayList arrayList3 = new ArrayList();
-            ArrayList<ngc> arrayList4 = bhdVar.my_boosts;
-            int size3 = arrayList4.size();
-            int i3 = 0;
-            while (i3 < size3) {
-                ngc ngcVar4 = arrayList4.get(i3);
-                i3++;
-                ngc ngcVar5 = ngcVar4;
-                cic cicVar = ngcVar5.peer;
-                if (cicVar != null && fj3.n(cicVar) != (-this.k.id)) {
-                    arrayList3.add(ngcVar5);
+    public ji1(h7b h7bVar, TLObject tLObject, TLRPC.TL_error tL_error, ubf ubfVar) {
+        this.b = tLObject;
+        this.c = tL_error;
+        this.d = ubfVar;
+    }
+
+    @Override
+    public final void run() {
+        String str;
+        byte b = this.a;
+        ubf ubfVar = this.d;
+        TLRPC.TL_error tL_error = this.c;
+        TLObject tLObject = this.b;
+        switch (b) {
+            case 0:
+                if (tLObject != null) {
+                    ubfVar.a((ujd) tLObject);
+                    return;
                 }
-            }
-            if (arrayList3.size() == 1 && ((ngc) arrayList3.get(0)).cooldown_until_date == 0) {
-                ngc ngcVar6 = (ngc) arrayList3.get(0);
-                this.c = fj3.n(ngcVar6.peer);
-                this.g = ngcVar6.slot;
-                this.a = true;
-            } else if (arrayList3.size() >= 1) {
-                this.e = true;
-                if (!mp0.k()) {
-                    ngc ngcVar7 = (ngc) arrayList3.get(0);
-                    this.c = fj3.n(ngcVar7.peer);
-                    this.g = ngcVar7.slot;
+                e R = LaunchActivity.R();
+                if (tL_error != null && R != null && "CHANNEL_PRIVATE".equals(tL_error.text)) {
+                    LaunchActivity launchActivity = LaunchActivity.N1;
+                    if (launchActivity == null || !launchActivity.isFinishing()) {
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, R.getResourceProvider(), R.getContext());
+                        String M0 = fj6.M0(2131689472, null);
+                        ze zeVar = alertDialog$Builder.a;
+                        zeVar.V = M0;
+                        HashMap hashMap = new HashMap();
+                        int i = yle.F5;
+                        hashMap.put("info1", Integer.valueOf(yle.v0(null, i, false)));
+                        hashMap.put("info2", Integer.valueOf(yle.v0(null, i, false)));
+                        alertDialog$Builder.l(2131624128, 52, yle.v0(null, i, false), hashMap);
+                        zeVar.a0 = true;
+                        zeVar.V = fj6.M0(2131752258, null);
+                        zeVar.X = fj6.M0(2131752377, null);
+                        h50.v(null, 2131751964, alertDialog$Builder, null);
+                    }
+                } else {
+                    v41.Y().g0(tL_error, false);
                 }
-                this.a = true;
-            } else {
-                this.a = false;
-            }
-        } else {
-            this.a = true;
+                ubfVar.a(null);
+                return;
+            default:
+                if (!(tLObject instanceof uhd)) {
+                    if (tL_error == null) {
+                        str = "NO_PAYMENT_FORM";
+                    } else {
+                        str = tL_error.text;
+                    }
+                    h7b.c(str);
+                    ubfVar.a(null);
+                    return;
+                }
+                ubfVar.a((uhd) tLObject);
+                return;
         }
-        if (this.m) {
-            this.a = false;
-        }
+    }
+
+    public ji1(TLObject tLObject, ubf ubfVar, TLRPC.TL_error tL_error) {
+        this.b = tLObject;
+        this.d = ubfVar;
+        this.c = tL_error;
     }
 }

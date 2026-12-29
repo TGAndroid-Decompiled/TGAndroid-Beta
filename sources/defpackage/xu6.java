@@ -1,14 +1,4 @@
 package defpackage;
-public final class xu6 {
-    public final xa7 a;
-    public final float b;
-    public final int c;
-    public final int d;
-
-    public xu6(xa7 xa7Var) {
-        this.a = xa7Var;
-        this.b = xa7Var.b0;
-        this.c = xa7Var.d0;
-        this.d = xa7Var.i0;
-    }
+public interface xu6 {
+    int a(Object obj);
 }

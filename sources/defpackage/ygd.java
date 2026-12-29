@@ -1,26 +1,29 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
-public final class ygd extends wgd {
+public final class ygd extends xgd {
+    public long hash;
+    public ArrayList<TLRPC.Document> stickers;
+
     @Override
     public final String getName() {
-        return "photos.photosSlice";
+        return "messages.stickers";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.count = inputSerializedData.readInt32(z);
-        this.photos = Vector.deserialize(inputSerializedData, new vce((byte) 3), z);
-        this.users = Vector.deserialize(inputSerializedData, new wbe((byte) 6), z);
+        this.hash = inputSerializedData.readInt64(z);
+        this.stickers = Vector.deserialize(inputSerializedData, new nfe((byte) 10), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(352657236);
-        outputSerializedData.writeInt32(this.count);
-        Vector.serialize(outputSerializedData, this.photos);
-        Vector.serialize(outputSerializedData, this.users);
+        outputSerializedData.writeInt32(816245886);
+        outputSerializedData.writeInt64(this.hash);
+        Vector.serialize(outputSerializedData, this.stickers);
     }
 }

@@ -1,12 +1,26 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-public interface nh2 {
-    void a(qzc qzcVar);
+import java.util.ArrayList;
+public final class nh2 implements fj5 {
+    public final lj5 a;
+    public final vh2 b;
 
-    void b(long j);
+    public nh2(vh2 vh2Var, lj5 lj5Var) {
+        this.b = vh2Var;
+        this.a = lj5Var;
+    }
 
-    void c(long j, TLObject tLObject);
+    @Override
+    public final void e(k2d k2dVar) {
+        this.b.F0(k2dVar.id, null, null, null, "", true, 0, false);
+    }
 
-    void d(long j);
+    @Override
+    public final void h(int i, ArrayList arrayList) {
+        if (this.a.getParentActivity() == null) {
+            return;
+        }
+        vh2 vh2Var = this.b;
+        vh2Var.getMessagesController().l(vh2Var.n, vh2Var, arrayList, i, new px(this, (byte) 6), new c62((byte) 1), null);
+    }
 }

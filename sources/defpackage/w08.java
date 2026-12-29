@@ -1,4 +1,3 @@
 package defpackage;
-public interface w08 {
-    void a();
+public final class w08 extends Exception {
 }

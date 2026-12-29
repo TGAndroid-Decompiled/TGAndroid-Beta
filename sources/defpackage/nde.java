@@ -1,62 +1,52 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.TableLayout;
-import android.widget.TextView;
-public final class nde extends TableLayout {
-    public final wie a;
-    public final pde b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class nde extends TLMethod {
+    private int flags;
+    public boolean forwards_first;
+    public int id;
+    public boolean just_contacts;
+    public int limit;
+    public String offset;
+    public g8c peer;
+    public String q;
+    public boolean reactions_first;
 
-    public nde(pde pdeVar, Context context, wie wieVar) {
-        super(context);
-        this.b = pdeVar;
-        this.a = wieVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return rkd.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        Path path;
-        Path path2;
-        float f;
-        int left;
-        Path path3;
-        pde pdeVar = this.b;
-        RectF rectF = pdeVar.w;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        path = pdeVar.s;
-        path.rewind();
-        path2 = pdeVar.s;
-        path2.addRoundRect(rectF, nm.M(6.0f), nm.M(6.0f), Path.Direction.CW);
-        super.dispatchDraw(canvas);
-        Paint paint = pdeVar.r;
-        paint.setColor(ro2.f(0.1f, aje.u0(aje.X6, this.a), -1));
-        paint.setStrokeWidth(nm.M(1.0f));
-        float height = getHeight();
-        if (pdeVar.H.getVisibility() == 0) {
-            f = 5.0f;
-        } else {
-            f = 4.0f;
+    public final String getName() {
+        return "stories.getStoryViewsList";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2127707223);
+        boolean z = true;
+        int flag = TLObject.setFlag(this.flags, 1, this.just_contacts);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 4, this.reactions_first);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 8, this.forwards_first);
+        this.flags = flag3;
+        if (this.q == null) {
+            z = false;
         }
-        float f2 = height / f;
-        for (int i = 1; i <= 4; i++) {
-            float f3 = f2 * i;
-            canvas.drawLine(0.0f, f3, getWidth(), f3, paint);
+        int flag4 = TLObject.setFlag(flag3, 2, z);
+        this.flags = flag4;
+        outputSerializedData.writeInt32(flag4);
+        this.peer.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.q);
         }
-        boolean z = ki6.a0;
-        TextView textView = pdeVar.e;
-        if (z) {
-            left = textView.getRight();
-        } else {
-            left = textView.getLeft();
-        }
-        float f4 = left;
-        canvas.drawLine(f4, 0.0f, f4, getHeight(), paint);
-        paint.setStrokeWidth(nm.M(2.0f));
-        path3 = pdeVar.s;
-        canvas.drawPath(path3, paint);
+        outputSerializedData.writeInt32(this.id);
+        outputSerializedData.writeString(this.offset);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

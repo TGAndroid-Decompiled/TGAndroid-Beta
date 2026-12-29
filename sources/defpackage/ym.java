@@ -18,8 +18,8 @@ public final class ym {
 
     public static boolean a() {
         if (Thread.currentThread() != Looper.getMainLooper().getThread()) {
-            boolean z = y21.a;
-            tg4.e("EmojiDocumentFetcher", new IllegalStateException("Wrong thread"));
+            boolean z = z21.a;
+            ug4.e("EmojiDocumentFetcher", new IllegalStateException("Wrong thread"));
             return false;
         }
         return true;
@@ -65,7 +65,7 @@ public final class ym {
         }
     }
 
-    public final x7c c(long j) {
+    public final oac c(long j) {
         synchronized (this) {
             HashMap hashMap = this.a;
             if (hashMap == null) {
@@ -75,7 +75,7 @@ public final class ym {
             if (document == null) {
                 return null;
             }
-            return xa7.n1(document);
+            return dc7.n1(document);
         }
     }
 

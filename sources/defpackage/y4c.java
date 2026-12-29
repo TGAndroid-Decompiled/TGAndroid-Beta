@@ -1,32 +1,33 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class y4c extends l4c {
-    private int flags;
-    public boolean keep_original_details;
-    public f7c stargift;
+public abstract class y4c extends TLObject {
+    public long access_hash;
+    public long channel_id;
 
-    @Override
-    public final String getName() {
-        return "inputInvoiceStarGiftUpgrade";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.keep_original_details = TLObject.hasFlag(readInt32, 1);
-        this.stargift = f7c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1300335965);
-        int flag = TLObject.setFlag(this.flags, 1, this.keep_original_details);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.stargift.serializeToStream(outputSerializedData);
+    public static y4c a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        switch (i) {
+            case -1343524562:
+                tLObject = new TLObject();
+                break;
+            case -292807034:
+                tLObject = new TLObject();
+                break;
+            case -212145112:
+                tLObject = new TLObject();
+                break;
+            case 707290417:
+                tLObject = new TLObject();
+                break;
+            case 1536380829:
+                tLObject = new TLObject();
+                break;
+            default:
+                tLObject = null;
+                break;
+        }
+        return (y4c) TLObject.TLdeserialize("InputChannel", tLObject, inputSerializedData, i, z);
     }
 }

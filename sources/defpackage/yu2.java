@@ -1,46 +1,37 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class yu2 implements Runnable {
-    public final byte a;
-    public final w7f b;
-    public final TLObject c;
-    public final TLRPC.TL_error d;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class yu2 extends c4 {
+    public static final Parcelable.Creator<yu2> CREATOR = new mnh((byte) 24);
+    public final tw9 a;
+    public final boolean b;
+    public final boolean c;
+    public final int[] d;
+    public final int e;
+    public final int[] f;
 
-    public yu2(w7f w7fVar, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
-        this.a = b;
-        this.b = w7fVar;
-        this.c = tLObject;
-        this.d = tL_error;
+    public yu2(tw9 tw9Var, boolean z, boolean z2, int[] iArr, int i, int[] iArr2) {
+        this.a = tw9Var;
+        this.b = z;
+        this.c = z2;
+        this.d = iArr;
+        this.e = i;
+        this.f = iArr2;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        Object obj = null;
-        TLRPC.TL_error tL_error = this.d;
-        TLObject tLObject = this.c;
-        w7f w7fVar = this.b;
-        switch (b) {
-            case 0:
-                w7fVar.a(tLObject, tL_error);
-                return;
-            case 1:
-                if (tLObject instanceof egd) {
-                    obj = ((egd) tLObject).status;
-                }
-                w7fVar.a(obj, tL_error);
-                return;
-            case 2:
-                if (tLObject instanceof j8d) {
-                    obj = (j8d) tLObject;
-                }
-                w7fVar.a(obj, tL_error);
-                return;
-            default:
-                w7fVar.a(tLObject, tL_error);
-                return;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = n0i.r(parcel, 20293);
+        n0i.k(parcel, 1, this.a, i);
+        n0i.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        n0i.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        n0i.g(parcel, 4, this.d);
+        n0i.q(parcel, 5, 4);
+        parcel.writeInt(this.e);
+        n0i.g(parcel, 6, this.f);
+        n0i.s(parcel, r);
     }
 }

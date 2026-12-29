@@ -2,5 +2,11 @@ package defpackage;
 
 import org.telegram.tgnet.TLObject;
 public abstract class h6c extends TLObject {
-    public static final int a = 0;
+    public long access_hash;
+    public byte[] file_reference;
+    public long id;
+    public int local_id;
+    public long secret;
+    public String thumb_size;
+    public long volume_id;
 }

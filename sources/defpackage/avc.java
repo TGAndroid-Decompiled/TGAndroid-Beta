@@ -1,29 +1,33 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-public final class avc extends zsc {
-    public int chat_id;
-    public int date;
-    public int max_date;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public abstract class avc extends TLObject {
+    public int accent_color;
+    public nsb base_theme;
+    public int flags;
+    public ArrayList<Integer> message_colors = new ArrayList<>();
+    public boolean message_colors_animated;
+    public int outbox_accent_color;
+    public m4d wallpaper;
 
-    @Override
-    public final String getName() {
-        return "updateEncryptedMessagesRead";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.chat_id = inputSerializedData.readInt32(z);
-        this.max_date = inputSerializedData.readInt32(z);
-        this.date = inputSerializedData.readInt32(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(956179895);
-        outputSerializedData.writeInt32(this.chat_id);
-        outputSerializedData.writeInt32(this.max_date);
-        outputSerializedData.writeInt32(this.date);
+    public static avc TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject avcVar;
+        if (i != -1917524116) {
+            if (i != -1676371894) {
+                if (i != -94849324) {
+                    avcVar = null;
+                } else {
+                    avcVar = new avc();
+                }
+            } else {
+                avcVar = new TLRPC.TL_themeSettings_layer131();
+            }
+        } else {
+            avcVar = new avc();
+        }
+        return (avc) TLObject.TLdeserialize("ThemeSettings", avcVar, inputSerializedData, i, z);
     }
 }

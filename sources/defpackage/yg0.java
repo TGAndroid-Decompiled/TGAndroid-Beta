@@ -4,7 +4,7 @@ import android.graphics.Point;
 import android.os.Parcel;
 import android.os.Parcelable;
 public final class yg0 extends c4 {
-    public static final Parcelable.Creator<yg0> CREATOR = new sbg((byte) 14);
+    public static final Parcelable.Creator<yg0> CREATOR = new mfg((byte) 14);
     public qg0 H;
     public byte[] I;
     public boolean J;
@@ -24,29 +24,29 @@ public final class yg0 extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = wwh.r(parcel, 20293);
+        int r = n0i.r(parcel, 20293);
         int i2 = this.a;
-        wwh.q(parcel, 2, 4);
+        n0i.q(parcel, 2, 4);
         parcel.writeInt(i2);
-        wwh.l(parcel, 3, this.b);
-        wwh.l(parcel, 4, this.c);
+        n0i.l(parcel, 3, this.b);
+        n0i.l(parcel, 4, this.c);
         int i3 = this.d;
-        wwh.q(parcel, 5, 4);
+        n0i.q(parcel, 5, 4);
         parcel.writeInt(i3);
-        wwh.o(parcel, 6, this.e, i);
-        wwh.k(parcel, 7, this.f, i);
-        wwh.k(parcel, 8, this.h, i);
-        wwh.k(parcel, 9, this.n, i);
-        wwh.k(parcel, 10, this.r, i);
-        wwh.k(parcel, 11, this.s, i);
-        wwh.k(parcel, 12, this.w, i);
-        wwh.k(parcel, 13, this.x, i);
-        wwh.k(parcel, 14, this.y, i);
-        wwh.k(parcel, 15, this.H, i);
-        wwh.c(parcel, 16, this.I);
+        n0i.o(parcel, 6, this.e, i);
+        n0i.k(parcel, 7, this.f, i);
+        n0i.k(parcel, 8, this.h, i);
+        n0i.k(parcel, 9, this.n, i);
+        n0i.k(parcel, 10, this.r, i);
+        n0i.k(parcel, 11, this.s, i);
+        n0i.k(parcel, 12, this.w, i);
+        n0i.k(parcel, 13, this.x, i);
+        n0i.k(parcel, 14, this.y, i);
+        n0i.k(parcel, 15, this.H, i);
+        n0i.c(parcel, 16, this.I);
         boolean z = this.J;
-        wwh.q(parcel, 17, 4);
+        n0i.q(parcel, 17, 4);
         parcel.writeInt(z ? 1 : 0);
-        wwh.s(parcel, r);
+        n0i.s(parcel, r);
     }
 }

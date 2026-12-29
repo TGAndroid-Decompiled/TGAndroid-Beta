@@ -1,61 +1,80 @@
 package defpackage;
-public abstract class kz2 extends c2 implements fz2 {
-    public static final jz2 b = new jz2(dm5.b, new iz2((byte) 0));
 
-    public kz2() {
-        super(dm5.b);
-    }
+import android.util.Log;
+import j$.util.DesugarCollections;
+import j$.util.Objects;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Set;
+public final class kz2 implements xw4 {
+    public final byte a;
 
-    public void d(hz2 hz2Var, Runnable runnable) {
-        he3.d.d(hz2Var, runnable);
-    }
-
-    public boolean e(hz2 hz2Var) {
-        return !(this instanceof r3f);
-    }
-
-    public kz2 f(int i) {
-        xqh.a(i);
-        return new hb6(this, i);
+    public kz2(jm5 jm5Var) {
+        this.a = (byte) 2;
     }
 
     @Override
-    public final fz2 get(gz2 gz2Var) {
-        fz2 fz2Var;
-        gz2Var.getClass();
-        if (gz2Var instanceof jz2) {
-            jz2 jz2Var = (jz2) gz2Var;
-            gz2 gz2Var2 = this.a;
-            if ((gz2Var2 != jz2Var && jz2Var.b != gz2Var2) || (fz2Var = (fz2) jz2Var.a.invoke(this)) == null) {
+    public final Object invoke(Object obj) {
+        switch (this.a) {
+            case 0:
+                hz2 hz2Var = (hz2) obj;
+                if (!(hz2Var instanceof mz2)) {
+                    return null;
+                }
+                return (mz2) hz2Var;
+            case 1:
+                wz2 wz2Var = (wz2) obj;
+                wz2Var.getClass();
+                Log.w("FirebaseSessions", "CorruptionException in session configs DataStore", wz2Var);
+                return ll2.e;
+            default:
+                nr7 nr7Var = (nr7) obj;
+                Map a = nr7Var.a();
+                LinkedHashMap linkedHashMap = nr7Var.a;
+                Iterator it = a.entrySet().iterator();
+                long j = 0;
+                while (true) {
+                    if (it.hasNext()) {
+                        Map.Entry entry = (Map.Entry) it.next();
+                        if (entry.getValue() instanceof Set) {
+                            eu8 eu8Var = (eu8) entry.getKey();
+                            String c = jm5.c(System.currentTimeMillis());
+                            if (((Set) entry.getValue()).contains(c)) {
+                                Object[] objArr = {c};
+                                HashSet hashSet = new HashSet(1);
+                                Object obj2 = objArr[0];
+                                Objects.requireNonNull(obj2);
+                                if (hashSet.add(obj2)) {
+                                    nr7Var.c(eu8Var, DesugarCollections.unmodifiableSet(hashSet));
+                                    j++;
+                                } else {
+                                    ej6.i(obj2, "duplicate element: ");
+                                }
+                            } else {
+                                eu8Var.getClass();
+                                nr7Var.b();
+                                linkedHashMap.remove(eu8Var);
+                            }
+                        }
+                    } else {
+                        int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+                        eu8 eu8Var2 = jm5.c;
+                        if (i == 0) {
+                            eu8Var2.getClass();
+                            nr7Var.b();
+                            linkedHashMap.remove(eu8Var2);
+                        } else {
+                            nr7Var.c(eu8Var2, Long.valueOf(j));
+                        }
+                    }
+                }
                 return null;
-            }
-            return fz2Var;
-        } else if (dm5.b != gz2Var) {
-            return null;
-        } else {
-            return this;
         }
     }
 
-    @Override
-    public final hz2 minusKey(gz2 gz2Var) {
-        gz2Var.getClass();
-        if (gz2Var instanceof jz2) {
-            jz2 jz2Var = (jz2) gz2Var;
-            gz2 gz2Var2 = this.a;
-            if (gz2Var2 != jz2Var && jz2Var.b != gz2Var2) {
-                return this;
-            }
-            if (((fz2) jz2Var.a.invoke(this)) == null) {
-                return this;
-            }
-        } else if (dm5.b != gz2Var) {
-            return this;
-        }
-        return z54.a;
-    }
-
-    public String toString() {
-        return getClass().getSimpleName() + '@' + lb3.a(this);
+    public kz2(byte b) {
+        this.a = b;
     }
 }

@@ -1,58 +1,73 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Looper;
-import j$.util.DesugarCollections;
-import java.util.Map;
-public final class an8 {
-    public byte a;
-    public Object b;
-    public Object c;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.widget.ImageView;
+import org.telegram.ui.PhotoViewer;
+public final class an8 extends ImageView {
+    public static final int r = 0;
+    public int a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public yff e;
+    public final i63 f;
+    public ValueAnimator h;
+    public final PhotoViewer n;
 
-    public an8() {
-        this.b = DesugarCollections.synchronizedMap(new wta(0));
-        this.a = (byte) 0;
+    public an8(Context context, PhotoViewer photoViewer) {
+        super(context);
+        this.n = photoViewer;
+        this.a = 0;
+        this.b = false;
+        this.c = false;
+        this.d = false;
+        this.f = i63.i;
+        setAlpha(0.0f);
     }
 
-    public final void a(String str, x96 x96Var) {
-        Map map = (Map) this.b;
-        if (!map.containsKey(str)) {
-            map.put(str, x96Var);
-            if (this.a > 0) {
-                new gh9(Looper.getMainLooper(), (byte) 4).post(new vz1(this, x96Var, str, (byte) 4));
+    public final void a() {
+        PhotoViewer photoViewer = this.n;
+        yff yffVar = photoViewer.J2;
+        if (yffVar != null && yffVar.U() != -9223372036854775807L) {
+            long max = Math.max(0L, photoViewer.J2.U() - photoViewer.J2.S());
+            float max2 = 1.0f - Math.max(Math.min(((float) max) / 250.0f, 1.0f), 0.0f);
+            if (max2 <= 0.0f) {
+                ValueAnimator valueAnimator = this.h;
+                if (valueAnimator != null) {
+                    valueAnimator.cancel();
+                    this.h = null;
+                }
+                setAlpha(0.0f);
                 return;
             }
+            boolean c0 = photoViewer.J2.c0();
+            ValueAnimator valueAnimator2 = this.h;
+            if (c0) {
+                if (valueAnimator2 == null) {
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(max2, 1.0f);
+                    this.h = ofFloat;
+                    ofFloat.addUpdateListener(new na6(this, (byte) 21));
+                    this.h.setDuration(max);
+                    this.h.setInterpolator(this.f);
+                    this.h.start();
+                    setAlpha(max2);
+                    return;
+                }
+                return;
+            }
+            if (valueAnimator2 != null) {
+                valueAnimator2.cancel();
+                this.h = null;
+            }
+            setAlpha(max2);
             return;
         }
-        ji6.l(ss6.q("LifecycleCallback with tag ", str, " already added to this fragment.", new StringBuilder(str.length() + 59)));
-    }
-
-    public final void b(Bundle bundle) {
-        Bundle bundle2;
-        this.a = (byte) 1;
-        this.c = bundle;
-        for (Map.Entry entry : ((Map) this.b).entrySet()) {
-            x96 x96Var = (x96) entry.getValue();
-            if (bundle != null) {
-                bundle2 = bundle.getBundle((String) entry.getKey());
-            } else {
-                bundle2 = null;
-            }
-            x96Var.onCreate(bundle2);
+        ValueAnimator valueAnimator3 = this.h;
+        if (valueAnimator3 != null) {
+            valueAnimator3.cancel();
+            this.h = null;
         }
-    }
-
-    public final void c(Bundle bundle) {
-        if (bundle != null) {
-            for (Map.Entry entry : ((Map) this.b).entrySet()) {
-                Bundle bundle2 = new Bundle();
-                ((x96) entry.getValue()).onSaveInstanceState(bundle2);
-                bundle.putBundle((String) entry.getKey(), bundle2);
-            }
-        }
-    }
-
-    public an8(int i) {
-        this.a = i;
+        setAlpha(0.0f);
     }
 }

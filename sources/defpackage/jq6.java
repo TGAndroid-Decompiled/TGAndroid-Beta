@@ -1,4 +1,4 @@
 package defpackage;
-public interface jq6 {
-    boolean b(kq6 kq6Var, boolean z);
+public abstract class jq6 extends ws2 {
+    public abstract Object u(bx5 bx5Var);
 }

@@ -1,4 +1,3 @@
 package defpackage;
-public interface ii9 {
-    Object a();
+public final class ii9 extends Exception {
 }

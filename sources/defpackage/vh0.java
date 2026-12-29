@@ -24,18 +24,18 @@ public class vh0 {
             byte[] bArr = sh0Var.g;
             if (charValue < bArr.length && bArr[charValue] != -1) {
                 z = false;
-                evh.h(z, "Padding character %s was already in alphabet", ch);
+                wyh.h(z, "Padding character %s was already in alphabet", ch);
                 this.b = ch;
             }
         }
         z = true;
-        evh.h(z, "Padding character %s was already in alphabet", ch);
+        wyh.h(z, "Padding character %s was already in alphabet", ch);
         this.b = ch;
     }
 
     public final void a(int i, int i2, StringBuilder sb, byte[] bArr) {
         boolean z;
-        evh.n(i, i + i2, bArr.length);
+        wyh.n(i, i + i2, bArr.length);
         sh0 sh0Var = this.a;
         int i3 = sh0Var.f;
         int i4 = sh0Var.d;
@@ -45,7 +45,7 @@ public class vh0 {
         } else {
             z = false;
         }
-        evh.f(z);
+        wyh.f(z);
         long j = 0;
         for (int i6 = 0; i6 < i2; i6++) {
             j = (j | (bArr[i + i6] & 255)) << 8;
@@ -66,7 +66,7 @@ public class vh0 {
 
     public void b(StringBuilder sb, byte[] bArr, int i) {
         int i2 = 0;
-        evh.n(0, i, bArr.length);
+        wyh.n(0, i, bArr.length);
         while (i2 < i) {
             sh0 sh0Var = this.a;
             a(i2, Math.min(sh0Var.f, i - i2), sb, bArr);

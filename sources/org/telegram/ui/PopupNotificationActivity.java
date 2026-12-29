@@ -23,13 +23,13 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_keyboard;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public class PopupNotificationActivity extends Activity implements uv7 {
+public class PopupNotificationActivity extends Activity implements ax7 {
     public static final int f0 = 0;
     public LinearLayout H;
-    public nr8 I;
+    public ft8 I;
     public int O;
-    public qzc Q;
-    public tub R;
+    public k2d Q;
+    public bxb R;
     public CharSequence T;
     public org.telegram.ui.ActionBar.a a;
     public ChatActivityEnterView b;
@@ -39,7 +39,7 @@ public class PopupNotificationActivity extends Activity implements uv7 {
     public TextView e;
     public FrameLayout f;
     public TextView h;
-    public sx5 n;
+    public tx5 n;
     public ViewGroup r;
     public ViewGroup s;
     public ViewGroup w;
@@ -49,11 +49,11 @@ public class PopupNotificationActivity extends Activity implements uv7 {
     public final ArrayList K = new ArrayList();
     public final ArrayList L = new ArrayList();
     public VelocityTracker M = null;
-    public final eab[] N = new eab[5];
+    public final xbb[] N = new xbb[5];
     public int P = -1;
     public boolean S = false;
-    public xa7 U = null;
-    public final xa7[] V = new xa7[3];
+    public dc7 U = null;
+    public final dc7[] V = new dc7[3];
     public int W = 0;
     public PowerManager.WakeLock X = null;
     public boolean Y = false;
@@ -108,19 +108,19 @@ public class PopupNotificationActivity extends Activity implements uv7 {
     }
 
     public final void b() {
-        qzc b2;
-        xa7 xa7Var = this.U;
-        if (xa7Var != null) {
-            int i = xa7Var.K1;
+        k2d b2;
+        dc7 dc7Var = this.U;
+        if (dc7Var != null) {
+            int i = dc7Var.K1;
             if (this.R != null) {
-                tub O0 = gj7.w1(i).O0(Long.valueOf(this.R.id));
+                bxb O0 = mk7.w1(i).O0(Long.valueOf(this.R.id));
                 if (O0 != null) {
                     this.R = O0;
                     if (this.c != null) {
                         this.c.g(O0, new sd0(this.R));
                     }
                 }
-            } else if (this.Q != null && (b2 = gj7.w1(i).b2(Long.valueOf(this.Q.id))) != null) {
+            } else if (this.Q != null && (b2 = mk7.w1(i).b2(Long.valueOf(this.Q.id))) != null) {
                 this.Q = b2;
                 if (this.c != null) {
                     this.c.g(b2, new sd0(0, this.Q));
@@ -144,23 +144,23 @@ public class PopupNotificationActivity extends Activity implements uv7 {
     public final void d() {
         FrameLayout frameLayout = this.f;
         if (frameLayout != null) {
-            frameLayout.getViewTreeObserver().addOnPreDrawListener(new pr8(this, (byte) 0));
+            frameLayout.getViewTreeObserver().addOnPreDrawListener(new ht8(this, (byte) 0));
         }
-        sx5 sx5Var = this.n;
-        if (sx5Var != null) {
-            sx5Var.getViewTreeObserver().addOnPreDrawListener(new pr8(this, (byte) 1));
+        tx5 tx5Var = this.n;
+        if (tx5Var != null) {
+            tx5Var.getViewTreeObserver().addOnPreDrawListener(new ht8(this, (byte) 1));
         }
     }
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         TextView textView;
-        kr8 kr8Var;
-        xa7 messageObject;
-        kr8 kr8Var2;
-        xa7 messageObject2;
-        xa7 xa7Var;
-        if (i == yv7.J2) {
+        ct8 ct8Var;
+        dc7 messageObject;
+        ct8 ct8Var2;
+        dc7 messageObject2;
+        dc7 dc7Var;
+        if (i == ex7.J2) {
             if (i2 == this.P) {
                 i();
                 finish();
@@ -169,13 +169,13 @@ public class PopupNotificationActivity extends Activity implements uv7 {
             return;
         }
         int i3 = 0;
-        if (i == yv7.m4) {
+        if (i == ex7.m4) {
             if (!this.d0) {
                 ArrayList arrayList = this.e0;
                 arrayList.clear();
                 for (int i4 = 0; i4 < 4; i4++) {
-                    if (b6f.h(i4).o()) {
-                        arrayList.addAll(xx7.n(i4).w);
+                    if (t9f.h(i4).o()) {
+                        arrayList.addAll(dz7.n(i4).w);
                     }
                 }
                 f();
@@ -183,16 +183,16 @@ public class PopupNotificationActivity extends Activity implements uv7 {
                     for (int i5 = 0; i5 < 3; i5++) {
                         int i6 = (this.W - 1) + i5;
                         if (arrayList.size() == 1 && (i6 < 0 || i6 >= arrayList.size())) {
-                            xa7Var = null;
+                            dc7Var = null;
                         } else {
                             if (i6 == -1) {
                                 i6 = arrayList.size() - 1;
                             } else if (i6 == arrayList.size()) {
                                 i6 = 0;
                             }
-                            xa7Var = (xa7) arrayList.get(i6);
+                            dc7Var = (dc7) arrayList.get(i6);
                         }
-                        if (this.V[i5] != xa7Var) {
+                        if (this.V[i5] != dc7Var) {
                             q(0);
                         }
                     }
@@ -201,7 +201,7 @@ public class PopupNotificationActivity extends Activity implements uv7 {
         } else if (i == 2) {
             if (this.U != null && i2 == this.P) {
                 int intValue = ((Integer) objArr[0]).intValue();
-                int i7 = gj7.A5;
+                int i7 = mk7.A5;
                 if ((intValue & 1) != 0 || (intValue & 4) != 0 || (intValue & 16) != 0 || (intValue & 32) != 0) {
                     r();
                 }
@@ -209,7 +209,7 @@ public class PopupNotificationActivity extends Activity implements uv7 {
                     b();
                 }
                 if ((intValue & 64) != 0) {
-                    CharSequence G1 = gj7.w1(this.U.K1).G1(xa7.E0(this.U.k), 0L, false);
+                    CharSequence G1 = mk7.w1(this.U.K1).G1(dc7.E0(this.U.k), 0L, false);
                     CharSequence charSequence = this.T;
                     if (charSequence != null) {
                         if (G1 != null && charSequence.equals(G1)) {
@@ -221,38 +221,38 @@ public class PopupNotificationActivity extends Activity implements uv7 {
                     r();
                 }
             }
-        } else if (i == yv7.h2) {
+        } else if (i == ex7.h2) {
             Integer num = (Integer) objArr[0];
-            sx5 sx5Var = this.n;
-            if (sx5Var != null) {
-                int childCount = sx5Var.getChildCount();
+            tx5 tx5Var = this.n;
+            if (tx5Var != null) {
+                int childCount = tx5Var.getChildCount();
                 while (i3 < childCount) {
                     View childAt = this.n.getChildAt(i3);
-                    if (((Integer) childAt.getTag()).intValue() == 3 && (messageObject2 = (kr8Var2 = (kr8) childAt.findViewWithTag(300)).getMessageObject()) != null && messageObject2.K1 == i2 && messageObject2.j1() == num.intValue()) {
-                        kr8Var2.u();
+                    if (((Integer) childAt.getTag()).intValue() == 3 && (messageObject2 = (ct8Var2 = (ct8) childAt.findViewWithTag(300)).getMessageObject()) != null && messageObject2.K1 == i2 && messageObject2.j1() == num.intValue()) {
+                        ct8Var2.u();
                         return;
                     }
                     i3++;
                 }
             }
-        } else if (i == yv7.g2) {
+        } else if (i == ex7.g2) {
             Integer num2 = (Integer) objArr[0];
-            sx5 sx5Var2 = this.n;
-            if (sx5Var2 != null) {
-                int childCount2 = sx5Var2.getChildCount();
+            tx5 tx5Var2 = this.n;
+            if (tx5Var2 != null) {
+                int childCount2 = tx5Var2.getChildCount();
                 while (i3 < childCount2) {
                     View childAt2 = this.n.getChildAt(i3);
-                    if (((Integer) childAt2.getTag()).intValue() == 3 && (messageObject = (kr8Var = (kr8) childAt2.findViewWithTag(300)).getMessageObject()) != null && messageObject.K1 == i2 && messageObject.j1() == num2.intValue()) {
-                        kr8Var.v();
+                    if (((Integer) childAt2.getTag()).intValue() == 3 && (messageObject = (ct8Var = (ct8) childAt2.findViewWithTag(300)).getMessageObject()) != null && messageObject.K1 == i2 && messageObject.j1() == num2.intValue()) {
+                        ct8Var.v();
                         return;
                     }
                     i3++;
                 }
             }
-        } else if (i == yv7.r4) {
-            sx5 sx5Var3 = this.n;
-            if (sx5Var3 != null) {
-                int childCount3 = sx5Var3.getChildCount();
+        } else if (i == ex7.r4) {
+            tx5 tx5Var3 = this.n;
+            if (tx5Var3 != null) {
+                int childCount3 = tx5Var3.getChildCount();
                 while (i3 < childCount3) {
                     View childAt3 = this.n.getChildAt(i3);
                     if (((Integer) childAt3.getTag()).intValue() == 1 && (textView = (TextView) childAt3.findViewWithTag(301)) != null) {
@@ -261,7 +261,7 @@ public class PopupNotificationActivity extends Activity implements uv7 {
                     i3++;
                 }
             }
-        } else if (i == yv7.N && i2 == this.P) {
+        } else if (i == ex7.N && i2 == this.P) {
             r();
         }
     }
@@ -281,10 +281,10 @@ public class PopupNotificationActivity extends Activity implements uv7 {
         } else if (i3 == arrayList2.size()) {
             i3 = 0;
         }
-        xa7 xa7Var = (xa7) arrayList2.get(i3);
-        TLRPC.Message message = xa7Var.k;
+        dc7 dc7Var = (dc7) arrayList2.get(i3);
+        TLRPC.Message message = dc7Var.k;
         TLRPC.ReplyMarkup replyMarkup = message.reply_markup;
-        if (xa7.E0(message) == 777000 && (replyMarkup instanceof TLRPC.TL_replyInlineMarkup)) {
+        if (dc7.E0(message) == 777000 && (replyMarkup instanceof TLRPC.TL_replyInlineMarkup)) {
             ArrayList<TL_keyboard.KeyboardInlineButtonRow> arrayList3 = ((TLRPC.TL_replyInlineMarkup) replyMarkup).rows;
             int size = arrayList3.size();
             i2 = 0;
@@ -292,7 +292,7 @@ public class PopupNotificationActivity extends Activity implements uv7 {
                 TL_keyboard.KeyboardInlineButtonRow keyboardInlineButtonRow = arrayList3.get(i5);
                 int size2 = keyboardInlineButtonRow.buttons.size();
                 for (int i6 = 0; i6 < size2; i6++) {
-                    if (njd.c(keyboardInlineButtonRow.buttons.get(i6), TL_keyboard.TL_inlineButtonTypeCallback.class)) {
+                    if (hmd.c(keyboardInlineButtonRow.buttons.get(i6), TL_keyboard.TL_inlineButtonTypeCallback.class)) {
                         i2++;
                     }
                 }
@@ -300,7 +300,7 @@ public class PopupNotificationActivity extends Activity implements uv7 {
         } else {
             i2 = 0;
         }
-        int i7 = xa7Var.K1;
+        int i7 = dc7Var.K1;
         if (i2 > 0 && (replyMarkup instanceof TLRPC.TL_replyInlineMarkup)) {
             ArrayList<TL_keyboard.KeyboardInlineButtonRow> arrayList4 = ((TLRPC.TL_replyInlineMarkup) replyMarkup).rows;
             int size3 = arrayList4.size();
@@ -312,28 +312,28 @@ public class PopupNotificationActivity extends Activity implements uv7 {
                 int i9 = i4;
                 while (i9 < size4) {
                     TL_keyboard.KeyboardInlineButton keyboardInlineButton = keyboardInlineButtonRow2.buttons.get(i9);
-                    if (njd.c(keyboardInlineButton, TL_keyboard.TL_inlineButtonTypeCallback.class)) {
+                    if (hmd.c(keyboardInlineButton, TL_keyboard.TL_inlineButtonTypeCallback.class)) {
                         if (linearLayout2 == null) {
                             linearLayout2 = new LinearLayout(this);
                             linearLayout2.setOrientation(i4);
                             arrayList = arrayList4;
-                            cke.h(aje.X5, null, linearLayout2);
+                            ane.h(yle.X5, null, linearLayout2);
                             linearLayout2.setWeightSum(100.0f);
                             linearLayout2.setTag("b");
-                            linearLayout2.setOnTouchListener(new q52((byte) 17));
+                            linearLayout2.setOnTouchListener(new r52((byte) 17));
                         } else {
                             arrayList = arrayList4;
                         }
                         TextView textView = new TextView(this);
                         textView.setTextSize(1, 16.0f);
-                        cke.X(textView, aje.h6, null);
+                        ane.X(textView, yle.h6, null);
                         textView.setTypeface(nm.o());
                         textView.setText(keyboardInlineButton.text.toUpperCase());
                         textView.setTag(keyboardInlineButton);
                         textView.setGravity(17);
-                        textView.setBackgroundDrawable(aje.L0(true));
-                        linearLayout2.addView(textView, nqh.l(100.0f / i2, -1, -1));
-                        textView.setOnClickListener(new v0(i7, xa7Var));
+                        textView.setBackgroundDrawable(yle.L0(true));
+                        linearLayout2.addView(textView, euh.l(100.0f / i2, -1, -1));
+                        textView.setOnClickListener(new v0(i7, dc7Var));
                     } else {
                         arrayList = arrayList4;
                     }
@@ -375,8 +375,8 @@ public class PopupNotificationActivity extends Activity implements uv7 {
         if ((this.W != 0 || this.b.O0() || this.b0) && this.U != null) {
             int size = arrayList.size();
             for (int i = 0; i < size; i++) {
-                xa7 xa7Var = (xa7) arrayList.get(i);
-                if (xa7Var.K1 == this.U.K1 && xa7.E0(xa7Var.k) == xa7.E0(this.U.k) && xa7Var.j1() == this.U.j1()) {
+                dc7 dc7Var = (dc7) arrayList.get(i);
+                if (dc7Var.K1 == this.U.K1 && dc7.E0(dc7Var.k) == dc7.E0(this.U.k) && dc7Var.j1() == this.U.j1()) {
                     this.W = i;
                     if (this.b0) {
                         if (i == arrayList.size() - 1) {
@@ -390,7 +390,7 @@ public class PopupNotificationActivity extends Activity implements uv7 {
             }
         }
         this.W = 0;
-        this.U = (xa7) arrayList.get(0);
+        this.U = (dc7) arrayList.get(0);
         q(0);
         this.h.setText(String.format("%d/%d", Integer.valueOf(this.W + 1), Integer.valueOf(arrayList.size())));
     }
@@ -409,18 +409,18 @@ public class PopupNotificationActivity extends Activity implements uv7 {
         this.d0 = z;
         this.e0.clear();
         if (this.d0) {
-            int i = b6f.w0;
+            int i = t9f.w0;
             if (intent != null) {
                 i = intent.getIntExtra("currentAccount", i);
             }
-            if (!b6f.q(i)) {
+            if (!t9f.q(i)) {
                 return;
             }
-            this.e0.addAll(xx7.n(i).x);
+            this.e0.addAll(dz7.n(i).x);
         } else {
             for (int i2 = 0; i2 < 4; i2++) {
-                if (b6f.h(i2).o()) {
-                    this.e0.addAll(xx7.n(i2).w);
+                if (t9f.h(i2).o()) {
+                    this.e0.addAll(dz7.n(i2).w);
                 }
             }
         }
@@ -443,14 +443,14 @@ public class PopupNotificationActivity extends Activity implements uv7 {
                 this.e0.clear();
             }
             for (int i = 0; i < 4; i++) {
-                yv7.f(i).n(this, yv7.J2);
-                yv7.f(i).n(this, 2);
-                yv7.f(i).n(this, yv7.g2);
-                yv7.f(i).n(this, yv7.h2);
-                yv7.f(i).n(this, yv7.N);
+                ex7.f(i).n(this, ex7.J2);
+                ex7.f(i).n(this, 2);
+                ex7.f(i).n(this, ex7.g2);
+                ex7.f(i).n(this, ex7.h2);
+                ex7.f(i).n(this, ex7.N);
             }
-            yv7.e().n(this, yv7.m4);
-            yv7.e().n(this, yv7.r4);
+            ex7.e().n(this, ex7.m4);
+            ex7.e().n(this, ex7.r4);
             ChatActivityEnterView chatActivityEnterView = this.b;
             if (chatActivityEnterView != null) {
                 chatActivityEnterView.m1();
@@ -470,12 +470,12 @@ public class PopupNotificationActivity extends Activity implements uv7 {
             return;
         }
         Intent intent = new Intent(org.telegram.messenger.a.b, LaunchActivity.class);
-        long E0 = xa7.E0(this.U.k);
-        if (fj3.B(E0)) {
+        long E0 = dc7.E0(this.U.k);
+        if (gj3.B(E0)) {
             intent.putExtra("encId", (int) (E0 & 4294967295L));
-        } else if (fj3.D(E0)) {
+        } else if (gj3.D(E0)) {
             intent.putExtra("userId", E0);
-        } else if (fj3.y(E0)) {
+        } else if (gj3.y(E0)) {
             intent.putExtra("chatId", -E0);
         }
         intent.putExtra("currentAccount", this.U.K1);
@@ -487,7 +487,7 @@ public class PopupNotificationActivity extends Activity implements uv7 {
     }
 
     public final void l(int i) {
-        xa7 xa7Var;
+        dc7 dc7Var;
         int M = nm.q.x - nm.M(24.0f);
         if (i == 0) {
             n(this.r);
@@ -587,16 +587,16 @@ public class PopupNotificationActivity extends Activity implements uv7 {
             int i5 = (this.W - 1) + i4;
             ArrayList arrayList = this.e0;
             if (arrayList.size() == 1 && (i5 < 0 || i5 >= arrayList.size())) {
-                xa7Var = null;
+                dc7Var = null;
             } else {
                 if (i5 == -1) {
                     i5 = arrayList.size() - 1;
                 } else if (i5 == arrayList.size()) {
                     i5 = 0;
                 }
-                xa7Var = (xa7) arrayList.get(i5);
+                dc7Var = (dc7) arrayList.get(i5);
             }
-            this.V[i4] = xa7Var;
+            this.V[i4] = dc7Var;
         }
     }
 
@@ -624,30 +624,30 @@ public class PopupNotificationActivity extends Activity implements uv7 {
     public final void o(boolean z) {
         if (this.a != null) {
             int i = 0;
-            eab[] eabVarArr = this.N;
+            xbb[] xbbVarArr = this.N;
             if (z) {
                 try {
-                    Integer H1 = gj7.w1(this.U.K1).H1(xa7.E0(this.U.k), 0L);
-                    this.e.setCompoundDrawablesWithIntrinsicBounds(eabVarArr[H1.intValue()], (Drawable) null, (Drawable) null, (Drawable) null);
+                    Integer H1 = mk7.w1(this.U.K1).H1(dc7.E0(this.U.k), 0L);
+                    this.e.setCompoundDrawablesWithIntrinsicBounds(xbbVarArr[H1.intValue()], (Drawable) null, (Drawable) null, (Drawable) null);
                     this.e.setCompoundDrawablePadding(nm.M(4.0f));
-                    while (i < eabVarArr.length) {
+                    while (i < xbbVarArr.length) {
                         if (i == H1.intValue()) {
-                            eabVarArr[i].d();
+                            xbbVarArr[i].d();
                         } else {
-                            eabVarArr[i].e();
+                            xbbVarArr[i].e();
                         }
                         i++;
                     }
                     return;
                 } catch (Exception e) {
-                    tg4.g(e, true);
+                    ug4.g(e, true);
                     return;
                 }
             }
             this.e.setCompoundDrawablesWithIntrinsicBounds((Drawable) null, (Drawable) null, (Drawable) null, (Drawable) null);
             this.e.setCompoundDrawablePadding(0);
-            while (i < eabVarArr.length) {
-                eabVarArr[i].e();
+            while (i < xbbVarArr.length) {
+                xbbVarArr[i].e();
                 i++;
             }
         }
@@ -673,52 +673,52 @@ public class PopupNotificationActivity extends Activity implements uv7 {
     @Override
     public final void onCreate(Bundle bundle) {
         super.onCreate(bundle);
-        aje.Q(this);
-        aje.H(this, false);
+        yle.Q(this);
+        yle.H(this, false);
         Typeface typeface = nm.a;
         for (int i = 0; i < 4; i++) {
-            yv7.f(i).b(this, yv7.J2);
-            yv7.f(i).b(this, 2);
-            yv7.f(i).b(this, yv7.g2);
-            yv7.f(i).b(this, yv7.h2);
-            yv7.f(i).b(this, yv7.N);
+            ex7.f(i).b(this, ex7.J2);
+            ex7.f(i).b(this, 2);
+            ex7.f(i).b(this, ex7.g2);
+            ex7.f(i).b(this, ex7.h2);
+            ex7.f(i).b(this, ex7.N);
         }
-        yv7.e().b(this, yv7.m4);
-        yv7.e().b(this, yv7.r4);
+        ex7.e().b(this, ex7.m4);
+        ex7.e().b(this, ex7.r4);
         this.O = ConnectionsManager.generateClassGuid();
-        this.N[0] = new b3f(false);
-        this.N[1] = new bj2(false);
-        this.N[2] = new hga(false);
-        this.N[3] = new bp8(null, false);
-        this.N[4] = new bv9(false);
-        pa1 pa1Var = new pa1((byte) 7, this, this);
-        setContentView(pa1Var);
-        pa1Var.setBackgroundColor(-1728053248);
+        this.N[0] = new t6f(false);
+        this.N[1] = new cj2(false);
+        this.N[2] = new bia(false);
+        this.N[3] = new tq8(null, false);
+        this.N[4] = new vw9(false);
+        qa1 qa1Var = new qa1((byte) 7, this, this);
+        setContentView(qa1Var);
+        qa1Var.setBackgroundColor(-1728053248);
         RelativeLayout relativeLayout = new RelativeLayout(this);
-        pa1Var.addView(relativeLayout, nqh.c(-1.0f, -1));
-        nr8 nr8Var = new nr8(this, this);
-        this.I = nr8Var;
-        cke.h(aje.X5, null, nr8Var);
-        relativeLayout.addView(this.I, nqh.v(12, -1.0f, 12, 240.0f, 13));
+        qa1Var.addView(relativeLayout, euh.c(-1.0f, -1));
+        ft8 ft8Var = new ft8(this, this);
+        this.I = ft8Var;
+        ane.h(yle.X5, null, ft8Var);
+        relativeLayout.addView(this.I, euh.v(12, -1.0f, 12, 240.0f, 13));
         ChatActivityEnterView chatActivityEnterView = this.b;
         if (chatActivityEnterView != null) {
             chatActivityEnterView.m1();
         }
-        ChatActivityEnterView chatActivityEnterView2 = new ChatActivityEnterView(this, pa1Var, null, false, null);
+        ChatActivityEnterView chatActivityEnterView2 = new ChatActivityEnterView(this, qa1Var, null, false, null);
         this.b = chatActivityEnterView2;
         chatActivityEnterView2.setId(1000);
-        this.I.addView(this.b, nqh.v(0, -1.0f, 0, -2.0f, 12));
-        this.b.setDelegate(new or8(this));
-        sx5 sx5Var = new sx5((byte) 15, this, this);
-        this.n = sx5Var;
-        this.I.addView(sx5Var, 0);
+        this.I.addView(this.b, euh.v(0, -1.0f, 0, -2.0f, 12));
+        this.b.setDelegate(new gt8(this));
+        tx5 tx5Var = new tx5((byte) 15, this, this);
+        this.n = tx5Var;
+        this.I.addView(tx5Var, 0);
         org.telegram.ui.ActionBar.a aVar = new org.telegram.ui.ActionBar.a(this, null);
         this.a = aVar;
         aVar.setOccupyStatusBar(false);
         this.a.setBackButtonImage(2131231278);
-        cke.h(aje.m8, null, this.a);
-        cke.l(this.a, 3, aje.n8, null);
-        cke.l(this.a, 1, aje.p8, null);
+        ane.h(yle.m8, null, this.a);
+        ane.l(this.a, 3, yle.n8, null);
+        ane.l(this.a, 1, yle.p8, null);
         this.I.addView(this.a);
         ViewGroup.LayoutParams layoutParams = this.a.getLayoutParams();
         layoutParams.width = -1;
@@ -726,11 +726,11 @@ public class PopupNotificationActivity extends Activity implements uv7 {
         r7 f = this.a.y().f(2, 0, nm.M(56.0f));
         TextView textView = new TextView(this);
         this.h = textView;
-        int i2 = aje.v8;
-        cke.X(textView, i2, null);
+        int i2 = yle.v8;
+        ane.X(textView, i2, null);
         this.h.setTextSize(1, 14.0f);
         this.h.setGravity(17);
-        f.addView(this.h, nqh.c(-1.0f, 56));
+        f.addView(this.h, euh.c(-1.0f, 56));
         FrameLayout frameLayout = new FrameLayout(this);
         this.f = frameLayout;
         frameLayout.setPadding(nm.M(4.0f), 0, nm.M(4.0f), 0);
@@ -753,7 +753,7 @@ public class PopupNotificationActivity extends Activity implements uv7 {
         this.c.setLayoutParams(layoutParams3);
         TextView textView2 = new TextView(this);
         this.d = textView2;
-        cke.X(textView2, aje.u8, null);
+        ane.X(textView2, yle.u8, null);
         this.d.setTextSize(1, 18.0f);
         this.d.setLines(1);
         this.d.setMaxLines(1);
@@ -773,7 +773,7 @@ public class PopupNotificationActivity extends Activity implements uv7 {
         this.d.setLayoutParams(layoutParams4);
         TextView textView4 = new TextView(this);
         this.e = textView4;
-        cke.X(textView4, i2, null);
+        ane.X(textView4, i2, null);
         this.e.setTextSize(1, 14.0f);
         this.e.setLines(1);
         this.e.setMaxLines(1);
@@ -788,7 +788,7 @@ public class PopupNotificationActivity extends Activity implements uv7 {
         layoutParams5.bottomMargin = nm.M(4.0f);
         layoutParams5.gravity = 80;
         this.e.setLayoutParams(layoutParams5);
-        this.a.setActionBarMenuOnItemClick(new fz5(this, (byte) 26));
+        this.a.setActionBarMenuOnItemClick(new gz5(this, (byte) 27));
         PowerManager.WakeLock newWakeLock = ((PowerManager) org.telegram.messenger.a.b.getSystemService("power")).newWakeLock(268435462, "screen");
         this.X = newWakeLock;
         newWakeLock.setReferenceCounted(false);
@@ -838,12 +838,12 @@ public class PopupNotificationActivity extends Activity implements uv7 {
         super.onRequestPermissionsResult(i, strArr, iArr);
         if (i == 3 && iArr[0] != 0) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this);
-            String M0 = ki6.M0(2131689472, null);
+            String M0 = fj6.M0(2131689472, null);
             ze zeVar = alertDialog$Builder.a;
             zeVar.V = M0;
-            zeVar.X = ki6.M0(2131746876, null);
-            alertDialog$Builder.g(ki6.M0(2131746865, null), new e58(this, (byte) 16));
-            alertDialog$Builder.j(ki6.M0(2131747396, null), null);
+            zeVar.X = fj6.M0(2131746843, null);
+            alertDialog$Builder.g(fj6.M0(2131746832, null), new c18(this, (byte) 20));
+            alertDialog$Builder.j(fj6.M0(2131747363, null), null);
             alertDialog$Builder.o();
         }
     }
@@ -873,7 +873,7 @@ public class PopupNotificationActivity extends Activity implements uv7 {
                 this.W = 0;
                 i = 0;
             }
-            this.U = (xa7) arrayList.get(i);
+            this.U = (dc7) arrayList.get(i);
             q(2);
             this.h.setText(String.format("%d/%d", Integer.valueOf(this.W + 1), Integer.valueOf(arrayList.size())));
         }
@@ -894,35 +894,35 @@ public class PopupNotificationActivity extends Activity implements uv7 {
         }
         this.R = null;
         this.Q = null;
-        long E0 = xa7.E0(this.U.k);
+        long E0 = dc7.E0(this.U.k);
         this.b.S1(this.U.K1, E0);
-        if (fj3.B(E0)) {
-            this.Q = gj7.w1(this.U.K1).b2(Long.valueOf(gj7.w1(this.U.K1).c1(Integer.valueOf((int) (4294967295L & E0))).user_id));
-        } else if (fj3.D(E0)) {
-            this.Q = gj7.w1(this.U.K1).b2(Long.valueOf(E0));
-        } else if (fj3.y(E0)) {
-            this.R = gj7.w1(this.U.K1).O0(Long.valueOf(-E0));
-            if (this.U.C3()) {
-                this.Q = gj7.w1(this.U.K1).b2(Long.valueOf(this.U.k.from_id.user_id));
+        if (gj3.B(E0)) {
+            this.Q = mk7.w1(this.U.K1).b2(Long.valueOf(mk7.w1(this.U.K1).c1(Integer.valueOf((int) (4294967295L & E0))).user_id));
+        } else if (gj3.D(E0)) {
+            this.Q = mk7.w1(this.U.K1).b2(Long.valueOf(E0));
+        } else if (gj3.y(E0)) {
+            this.R = mk7.w1(this.U.K1).O0(Long.valueOf(-E0));
+            if (this.U.D3()) {
+                this.Q = mk7.w1(this.U.K1).b2(Long.valueOf(this.U.k.from_id.user_id));
             }
         }
-        tub tubVar = this.R;
-        if (tubVar != null) {
-            this.d.setText(tubVar.title);
-            qzc qzcVar = this.Q;
+        bxb bxbVar = this.R;
+        if (bxbVar != null) {
+            this.d.setText(bxbVar.title);
+            k2d k2dVar = this.Q;
             TextView textView = this.e;
-            if (qzcVar != null) {
-                textView.setText(n6f.r(qzcVar));
+            if (k2dVar != null) {
+                textView.setText(faf.r(k2dVar));
             } else {
                 textView.setText((CharSequence) null);
             }
             this.d.setCompoundDrawablesWithIntrinsicBounds(0, 0, 0, 0);
             this.d.setCompoundDrawablePadding(0);
         } else {
-            qzc qzcVar2 = this.Q;
-            if (qzcVar2 != null) {
-                this.d.setText(n6f.r(qzcVar2));
-                boolean B = fj3.B(E0);
+            k2d k2dVar2 = this.Q;
+            if (k2dVar2 != null) {
+                this.d.setText(faf.r(k2dVar2));
+                boolean B = gj3.B(E0);
                 TextView textView2 = this.d;
                 if (B) {
                     textView2.setCompoundDrawablesWithIntrinsicBounds(2131231320, 0, 0, 0);
@@ -940,34 +940,34 @@ public class PopupNotificationActivity extends Activity implements uv7 {
     }
 
     public final void r() {
-        xa7 xa7Var;
-        qzc qzcVar;
-        if (this.a != null && (xa7Var = this.U) != null && this.R == null && (qzcVar = this.Q) != null) {
-            long j = qzcVar.id / 1000;
-            if (j != 777 && j != 333 && hx2.r(xa7Var.K1).j0.get(Long.valueOf(this.Q.id)) == null && (hx2.r(this.U.K1).j0.size() != 0 || !hx2.r(this.U.K1).y())) {
+        dc7 dc7Var;
+        k2d k2dVar;
+        if (this.a != null && (dc7Var = this.U) != null && this.R == null && (k2dVar = this.Q) != null) {
+            long j = k2dVar.id / 1000;
+            if (j != 777 && j != 333 && jx2.r(dc7Var.K1).j0.get(Long.valueOf(this.Q.id)) == null && (jx2.r(this.U.K1).j0.size() != 0 || !jx2.r(this.U.K1).y())) {
                 String str = this.Q.phone;
                 if (str != null && str.length() != 0) {
                     TextView textView = this.d;
-                    sf8 g = sf8.g();
+                    kh8 g = kh8.g();
                     textView.setText(g.f("+" + this.Q.phone));
                 } else {
-                    this.d.setText(n6f.r(this.Q));
+                    this.d.setText(faf.r(this.Q));
                 }
             } else {
-                this.d.setText(n6f.r(this.Q));
+                this.d.setText(faf.r(this.Q));
             }
-            qzc qzcVar2 = this.Q;
-            if (qzcVar2 != null) {
-                long j2 = qzcVar2.id;
+            k2d k2dVar2 = this.Q;
+            if (k2dVar2 != null) {
+                long j2 = k2dVar2.id;
                 if (j2 == 489000) {
-                    this.e.setText(ki6.M0(2131743065, null));
+                    this.e.setText(fj6.M0(2131743031, null));
                     return;
                 } else if (j2 == 777000) {
-                    this.e.setText(ki6.M0(2131745117, null));
+                    this.e.setText(fj6.M0(2131745084, null));
                     return;
                 }
             }
-            CharSequence G1 = gj7.w1(this.U.K1).G1(xa7.E0(this.U.k), 0L, false);
+            CharSequence G1 = mk7.w1(this.U.K1).G1(dc7.E0(this.U.k), 0L, false);
             if (G1 != null && G1.length() != 0) {
                 this.T = G1;
                 this.e.setText(G1);
@@ -976,11 +976,11 @@ public class PopupNotificationActivity extends Activity implements uv7 {
             }
             this.T = null;
             o(false);
-            qzc b2 = gj7.w1(this.U.K1).b2(Long.valueOf(this.Q.id));
+            k2d b2 = mk7.w1(this.U.K1).b2(Long.valueOf(this.Q.id));
             if (b2 != null) {
                 this.Q = b2;
             }
-            this.e.setText(ki6.d0(this.U.K1, this.Q, null, null));
+            this.e.setText(fj6.d0(this.U.K1, this.Q, null, null));
         }
     }
 }

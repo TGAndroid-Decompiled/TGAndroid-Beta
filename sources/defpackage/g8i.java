@@ -1,9 +1,15 @@
 package defpackage;
+
+import android.os.StrictMode;
+import java.util.concurrent.Callable;
 public abstract class g8i {
-    public static boolean a(byte b) {
-        if (b > -65) {
-            return true;
+    public static Object a(Callable callable) {
+        StrictMode.ThreadPolicy threadPolicy = StrictMode.getThreadPolicy();
+        try {
+            StrictMode.setThreadPolicy(StrictMode.ThreadPolicy.LAX);
+            return callable.call();
+        } finally {
+            StrictMode.setThreadPolicy(threadPolicy);
         }
-        return false;
     }
 }

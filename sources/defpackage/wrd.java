@@ -5,23 +5,35 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class wrd extends TLMethod {
-    public h2c channel;
-    public boolean enabled;
+    public boolean auto_code_entry;
+    public String first_name;
+    private int flags;
+    public String last_name;
+    public boolean no_joined_notifications;
+    public String phone_code_hash;
+    public String phone_number;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
+        return c8d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "channels.togglePreHistoryHidden";
+        return "auth.signUp";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-356796084);
-        this.channel.serializeToStream(outputSerializedData);
-        outputSerializedData.writeBool(this.enabled);
+        outputSerializedData.writeInt32(-1429752041);
+        int flag = TLObject.setFlag(this.flags, 1, this.no_joined_notifications);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.auto_code_entry);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeString(this.phone_number);
+        outputSerializedData.writeString(this.phone_code_hash);
+        outputSerializedData.writeString(this.first_name);
+        outputSerializedData.writeString(this.last_name);
     }
 }

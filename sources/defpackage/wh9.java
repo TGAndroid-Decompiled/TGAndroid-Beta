@@ -1,18 +1,19 @@
 package defpackage;
 
-import java.util.concurrent.Executor;
-import java.util.concurrent.ExecutorService;
-public final class wh9 implements Executor {
-    public final ExecutorService a;
-    public final ua5 b;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class wh9 extends w1 {
+    public static final Parcelable.Creator<wh9> CREATOR = new v1((byte) 1);
+    public Parcelable c;
 
-    public wh9(ExecutorService executorService, ua5 ua5Var) {
-        this.a = executorService;
-        this.b = ua5Var;
+    public wh9(Parcel parcel, ClassLoader classLoader) {
+        super(parcel, classLoader);
+        this.c = parcel.readParcelable(classLoader == null ? nh9.class.getClassLoader() : classLoader);
     }
 
     @Override
-    public final void execute(Runnable runnable) {
-        this.a.execute(runnable);
+    public final void writeToParcel(Parcel parcel, int i) {
+        super.writeToParcel(parcel, i);
+        parcel.writeParcelable(this.c, 0);
     }
 }

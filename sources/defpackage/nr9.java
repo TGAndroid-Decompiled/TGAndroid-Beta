@@ -1,15 +1,17 @@
 package defpackage;
-public final class nr9 implements Runnable {
-    public final byte a;
-    public final qr9 b;
+public final class nr9 {
+    public final fs9 a;
 
-    public nr9(qr9 qr9Var, byte b) {
-        this.a = b;
-        this.b = qr9Var;
+    public nr9(fs9 fs9Var) {
+        this.a = fs9Var;
     }
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nr9.run():void");
+    public final void a() {
+        fs9 fs9Var = this.a;
+        uq9 uq9Var = fs9Var.U3;
+        if (uq9Var != null) {
+            uq9Var.g();
+        }
+        fs9Var.s3.onContentChanged();
     }
 }

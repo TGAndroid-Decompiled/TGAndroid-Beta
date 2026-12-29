@@ -1,20 +1,23 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-public final class gpf extends dp3 {
-    public final hpf P;
+import android.media.VolumeProvider;
+public final class gpf extends VolumeProvider {
+    public final i24 a;
 
-    public gpf(hpf hpfVar, Context context) {
-        super(context);
-        this.P = hpfVar;
+    public gpf(i24 i24Var, int i, int i2, int i3) {
+        super(i, i2, i3);
+        this.a = i24Var;
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!this.P.y && super.onTouchEvent(motionEvent)) {
-            return true;
-        }
-        return false;
+    public final void onAdjustVolume(int i) {
+        i24 i24Var = this.a;
+        ((n75) ((cl2) i24Var.f).d).a.post(new l75(i24Var, i, (byte) 1));
+    }
+
+    @Override
+    public final void onSetVolumeTo(int i) {
+        i24 i24Var = this.a;
+        ((n75) ((cl2) i24Var.f).d).a.post(new l75(i24Var, i, (byte) 0));
     }
 }

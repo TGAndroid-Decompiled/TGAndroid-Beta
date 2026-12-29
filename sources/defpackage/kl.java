@@ -1,9 +1,9 @@
 package defpackage;
-public final class kl extends c2 implements fz2 {
+public final class kl extends c2 implements hz2 {
     private volatile Object _preHandler;
 
     public kl() {
-        super(gn7.a);
+        super(lo7.a);
         this._preHandler = this;
     }
 

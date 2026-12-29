@@ -27,17 +27,17 @@ public final class ec implements ViewTreeObserver.OnPreDrawListener {
         a aVar;
         Object[] objArr;
         boolean z;
-        kf9 kf9Var;
+        ch9 ch9Var;
         xa xaVar;
         boolean z2;
         f7 f7Var;
         f7 f7Var2;
         f7 f7Var3;
-        oje ojeVar;
-        oje ojeVar2;
-        oje ojeVar3;
+        mme mmeVar;
+        mme mmeVar2;
+        mme mmeVar3;
         byte b = this.a;
-        q62 q62Var = null;
+        r62 r62Var = null;
         boolean z3 = false;
         int i = 0;
         r5 = false;
@@ -73,11 +73,11 @@ public final class ec implements ViewTreeObserver.OnPreDrawListener {
                 int i2 = iArr[1];
                 if (i2 != fcVar.s) {
                     fcVar.s = i2;
-                    vta vtaVar = fcVar.c;
-                    if (vtaVar.d != null && (actionBarPopupWindow$ActionBarPopupWindowLayout = vtaVar.f) != null && actionBarPopupWindow$ActionBarPopupWindowLayout.getParent() == vtaVar && vtaVar.getWidth() != 0) {
-                        vtaVar.onMeasure(View.MeasureSpec.makeMeasureSpec(vtaVar.getWidth(), 1073741824), View.MeasureSpec.makeMeasureSpec(vtaVar.getHeight(), 1073741824));
-                        vtaVar.onLayout(false, vtaVar.getLeft(), vtaVar.getTop(), vtaVar.getRight(), vtaVar.getBottom());
-                        vtaVar.invalidate();
+                    pva pvaVar = fcVar.c;
+                    if (pvaVar.d != null && (actionBarPopupWindow$ActionBarPopupWindowLayout = pvaVar.f) != null && actionBarPopupWindow$ActionBarPopupWindowLayout.getParent() == pvaVar && pvaVar.getWidth() != 0) {
+                        pvaVar.onMeasure(View.MeasureSpec.makeMeasureSpec(pvaVar.getWidth(), 1073741824), View.MeasureSpec.makeMeasureSpec(pvaVar.getHeight(), 1073741824));
+                        pvaVar.onLayout(false, pvaVar.getLeft(), pvaVar.getTop(), pvaVar.getRight(), pvaVar.getBottom());
+                        pvaVar.invalidate();
                     }
                 }
                 return true;
@@ -103,15 +103,15 @@ public final class ec implements ViewTreeObserver.OnPreDrawListener {
                 yeVar.q();
                 return true;
             case 3:
-                aVar = ((e) ((gt1) obj).d).actionBar;
+                aVar = ((e) ((it1) obj).d).actionBar;
                 aVar.invalidate();
                 return true;
             case 4:
                 ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
                 float f2 = ChatActivityEnterView.s9;
-                vx1 vx1Var = chatActivityEnterView.j2;
-                sx1 sx1Var = chatActivityEnterView.i1;
-                if (sx1Var != null && sx1Var.getVisibility() == 0) {
+                wx1 wx1Var = chatActivityEnterView.j2;
+                tx1 tx1Var = chatActivityEnterView.i1;
+                if (tx1Var != null && tx1Var.getVisibility() == 0) {
                     objArr = 1;
                 } else {
                     objArr = null;
@@ -119,8 +119,8 @@ public final class ec implements ViewTreeObserver.OnPreDrawListener {
                 if (objArr == null || chatActivityEnterView.x3) {
                     chatActivityEnterView.q7 = false;
                 }
-                mq3 mq3Var = chatActivityEnterView.m1;
-                if ((mq3Var == null || !mq3Var.o()) && !chatActivityEnterView.q7 && (chatActivityEnterView.x3 || (chatActivityEnterView.n <= 0.0f && (objArr != null || chatActivityEnterView.p7)))) {
+                nq3 nq3Var = chatActivityEnterView.m1;
+                if ((nq3Var == null || !nq3Var.o()) && !chatActivityEnterView.q7 && (chatActivityEnterView.x3 || (chatActivityEnterView.n <= 0.0f && (objArr != null || chatActivityEnterView.p7)))) {
                     z = true;
                 } else {
                     z = false;
@@ -133,8 +133,8 @@ public final class ec implements ViewTreeObserver.OnPreDrawListener {
                 if (chatActivityEnterView.W0()) {
                     float e = chatActivityEnterView.n7.e(!chatActivityEnterView.p7);
                     sn snVar = chatActivityEnterView.m7;
-                    mq3 mq3Var2 = chatActivityEnterView.m1;
-                    if (mq3Var2 != null && mq3Var2.o()) {
+                    nq3 nq3Var2 = chatActivityEnterView.m1;
+                    if (nq3Var2 != null && nq3Var2.o()) {
                         z3 = true;
                     }
                     float e2 = snVar.e(z3);
@@ -145,75 +145,75 @@ public final class ec implements ViewTreeObserver.OnPreDrawListener {
                     tcVar.setScaleX(max2);
                     tcVar.setScaleY(max2);
                     ucVar.setAlpha(max);
-                    if (vx1Var != null && (vx1Var.getAlpha() != max || vx1Var.getScaleX() != max2 || vx1Var.getScaleY() != max2)) {
-                        vx1Var.animate().cancel();
+                    if (wx1Var != null && (wx1Var.getAlpha() != max || wx1Var.getScaleX() != max2 || wx1Var.getScaleY() != max2)) {
+                        wx1Var.animate().cancel();
                         chatActivityEnterView.n2 = max;
-                        vx1Var.setAlpha(max);
-                        vx1Var.setScaleX(max2);
-                        vx1Var.setScaleY(max2);
+                        wx1Var.setAlpha(max);
+                        wx1Var.setScaleX(max2);
+                        wx1Var.setScaleY(max2);
                     }
                 }
                 return true;
             case 5:
-                v22 v22Var = (v22) obj;
-                yz yzVar = v22Var.i3;
-                v22Var.S();
-                if (v22Var.K1 != null) {
-                    if (yzVar.j != v22Var.c4) {
-                        v22Var.t1();
+                w22 w22Var = (w22) obj;
+                yz yzVar = w22Var.i3;
+                w22Var.S();
+                if (w22Var.K1 != null) {
+                    if (yzVar.j != w22Var.c4) {
+                        w22Var.t1();
                     }
-                    v22Var.C(yzVar);
+                    w22Var.C(yzVar);
                 }
-                RectF rectF = v22Var.r4;
-                RectF rectF2 = v22Var.s4;
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = v22Var.s1;
+                RectF rectF = w22Var.r4;
+                RectF rectF2 = w22Var.s4;
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = w22Var.s1;
                 if (chatAttachAlertPhotoLayout != null) {
-                    q62Var = chatAttachAlertPhotoLayout.T;
+                    r62Var = chatAttachAlertPhotoLayout.T;
                 }
-                if (chatAttachAlertPhotoLayout != null && q62Var != null && !v22Var.o1 && yzVar.x && v22Var.K1 == chatAttachAlertPhotoLayout && v22Var.L1 == null && !yzVar.m && !chatAttachAlertPhotoLayout.k1 && chatAttachAlertPhotoLayout.getVisibility() == 0 && chatAttachAlertPhotoLayout.getAlpha() == 1.0f && chatAttachAlertPhotoLayout.getTranslationX() == 0.0f && chatAttachAlertPhotoLayout.getScaleX() == 1.0f && chatAttachAlertPhotoLayout.getScaleY() == 1.0f && q62Var.getVisibility() == 0 && q62Var.getAlpha() == 1.0f && q62Var.getTranslationX() == 0.0f && q62Var.getScaleX() == 1.0f && q62Var.getScaleY() == 1.0f && q62Var.getWidth() > 0 && q62Var.getHeight() > 0 && !q62Var.f1()) {
+                if (chatAttachAlertPhotoLayout != null && r62Var != null && !w22Var.o1 && yzVar.x && w22Var.K1 == chatAttachAlertPhotoLayout && w22Var.L1 == null && !yzVar.m && !chatAttachAlertPhotoLayout.k1 && chatAttachAlertPhotoLayout.getVisibility() == 0 && chatAttachAlertPhotoLayout.getAlpha() == 1.0f && chatAttachAlertPhotoLayout.getTranslationX() == 0.0f && chatAttachAlertPhotoLayout.getScaleX() == 1.0f && chatAttachAlertPhotoLayout.getScaleY() == 1.0f && r62Var.getVisibility() == 0 && r62Var.getAlpha() == 1.0f && r62Var.getTranslationX() == 0.0f && r62Var.getScaleX() == 1.0f && r62Var.getScaleY() == 1.0f && r62Var.getWidth() > 0 && r62Var.getHeight() > 0 && !r62Var.f1()) {
                     z4 = true;
                 }
                 if (z4) {
-                    float x = q62Var.getX() + chatAttachAlertPhotoLayout.getX();
-                    float y = chatAttachAlertPhotoLayout.getY() + q62Var.getY();
-                    rectF2.set(x + 1.0f, yzVar.u + nm.M(24.0f) + 1.0f, (x + q62Var.getWidth()) - 1.0f, (q62Var.getHeight() + y) - 1.0f);
+                    float x = r62Var.getX() + chatAttachAlertPhotoLayout.getX();
+                    float y = chatAttachAlertPhotoLayout.getY() + r62Var.getY();
+                    rectF2.set(x + 1.0f, yzVar.u + nm.M(24.0f) + 1.0f, (x + r62Var.getWidth()) - 1.0f, (r62Var.getHeight() + y) - 1.0f);
                     z4 = !rectF2.isEmpty();
                     f = y;
                 }
-                if (z4 != v22Var.t4 || (z4 && !rectF2.equals(rectF))) {
-                    v22Var.t4 = z4;
+                if (z4 != w22Var.t4 || (z4 && !rectF2.equals(rectF))) {
+                    w22Var.t4 = z4;
                     if (z4) {
                         rectF.set(rectF2);
-                        v22Var.u4 = ((rectF.top - 1.0f) - f) - 1.0f;
+                        w22Var.u4 = ((rectF.top - 1.0f) - f) - 1.0f;
                     } else {
-                        v22Var.u4 = Float.NaN;
+                        w22Var.u4 = Float.NaN;
                     }
-                    v22Var.d.invalidate();
-                    if (q62Var != null) {
-                        q62Var.invalidate();
+                    w22Var.d.invalidate();
+                    if (r62Var != null) {
+                        r62Var.invalidate();
                     }
                 }
                 return true;
             case 6:
-                a62 a62Var = (a62) obj;
-                n52 n52Var = a62Var.d.l2;
-                if (n52Var != null) {
-                    f = n52Var.d;
+                b62 b62Var = (b62) obj;
+                o52 o52Var = b62Var.d.l2;
+                if (o52Var != null) {
+                    f = o52Var.d;
                 }
-                if (f != a62Var.U0) {
-                    a62Var.U0 = f;
-                    a62Var.x0();
+                if (f != b62Var.U0) {
+                    b62Var.U0 = f;
+                    b62Var.x0();
                 }
                 return true;
             case 7:
                 Field field = EditTextBoldCursor.I1;
-                tp4 tp4Var = ((EditTextBoldCursor) obj).c1;
-                if (tp4Var != null) {
-                    tp4Var.c();
+                up4 up4Var = ((EditTextBoldCursor) obj).c1;
+                if (up4Var != null) {
+                    up4Var.c();
                 }
                 return true;
             case 8:
-                ((c16) obj).invalidate();
+                ((d16) obj).invalidate();
                 return true;
             case 9:
                 ProfileActivity profileActivity = (ProfileActivity) obj;
@@ -222,112 +222,115 @@ public final class ec implements ViewTreeObserver.OnPreDrawListener {
                 profileActivity.s4();
                 return true;
             case 10:
-                msa msaVar = (msa) obj;
-                if (msaVar.a && msaVar.b > 0) {
-                    msaVar.f("PRE_DRAW_BEFORE", null, 0, 0, true);
+                fua fuaVar = (fua) obj;
+                if (fuaVar.a && fuaVar.b > 0) {
+                    fuaVar.f("PRE_DRAW_BEFORE", null, 0, 0, true);
                 }
-                msaVar.s();
-                if (msaVar.k0 && (kf9Var = msaVar.I) != null && !kf9Var.g0()) {
-                    float p = msaVar.p();
+                fuaVar.s();
+                if (fuaVar.k0 && (ch9Var = fuaVar.I) != null && !ch9Var.g0()) {
+                    float p = fuaVar.p();
                     if (!Float.isInfinite(p)) {
-                        msaVar.k0 = false;
-                        msaVar.u(msaVar.I, Math.round(p - msaVar.b0));
-                        msaVar.C();
+                        fuaVar.k0 = false;
+                        fuaVar.u(fuaVar.I, Math.round(p - fuaVar.b0));
+                        fuaVar.C();
                     }
                 }
-                if (msaVar.a && msaVar.b > 0) {
-                    msaVar.f("PRE_DRAW_AFTER", null, 0, 0, true);
-                    msaVar.b--;
-                    msaVar.c++;
+                if (fuaVar.a && fuaVar.b > 0) {
+                    fuaVar.f("PRE_DRAW_AFTER", null, 0, 0, true);
+                    fuaVar.b--;
+                    fuaVar.c++;
                 }
                 return true;
             case 11:
-                ((z9b) obj).B0();
+                ((sbb) obj).B0();
                 return true;
             case 12:
-                cof cofVar = (cof) ((i8a) obj).c;
-                if (cofVar.J) {
-                    cofVar.l1();
-                }
+                ((y1f) obj).a();
                 return true;
             case 13:
-                qnf qnfVar = (qnf) obj;
-                cof cofVar2 = qnfVar.e;
-                if (cofVar2.i0 != null && (xaVar = cofVar2.a) != null) {
-                    if (cofVar2.z0 && !xaVar.canScrollVertically(1)) {
+                wrf wrfVar = (wrf) ((daa) obj).c;
+                if (wrfVar.J) {
+                    wrfVar.l1();
+                }
+                return true;
+            case 14:
+                krf krfVar = (krf) obj;
+                wrf wrfVar2 = krfVar.e;
+                if (wrfVar2.i0 != null && (xaVar = wrfVar2.a) != null) {
+                    if (wrfVar2.z0 && !xaVar.canScrollVertically(1)) {
                         z2 = true;
                     } else {
                         z2 = false;
                     }
-                    if (cofVar2.k0 != z2) {
-                        cofVar2.k0 = z2;
-                        cofVar2.i0.animate().cancel();
-                        kd6 kd6Var = cofVar2.i0;
+                    if (wrfVar2.k0 != z2) {
+                        wrfVar2.k0 = z2;
+                        wrfVar2.i0.animate().cancel();
+                        od6 od6Var = wrfVar2.i0;
                         if (z2) {
-                            kd6Var.setVisibility(0);
-                            cofVar2.i0.animate().alpha(1.0f).setDuration(180L).setInterpolator(h63.g).start();
+                            od6Var.setVisibility(0);
+                            wrfVar2.i0.animate().alpha(1.0f).setDuration(180L).setInterpolator(i63.g).start();
                         } else {
-                            kd6Var.setAlpha(0.0f);
-                            cofVar2.i0.setVisibility(4);
+                            od6Var.setAlpha(0.0f);
+                            wrfVar2.i0.setVisibility(4);
                         }
                     }
                 }
-                cofVar2.t1();
-                View m = cofVar2.a.i3.m(cofVar2.h);
+                wrfVar2.t1();
+                View m = wrfVar2.a.i3.m(wrfVar2.h);
                 if (m != null) {
                     f = m.getY();
                     i = m.getHeight();
                 }
-                if (m != qnfVar.a || f != qnfVar.b || i != qnfVar.c) {
-                    qnfVar.a = m;
-                    qnfVar.b = f;
-                    qnfVar.c = i;
-                    cofVar2.m1();
-                }
-                return true;
-            case 14:
-                hqf hqfVar = (hqf) obj;
-                oof oofVar = hqfVar.c;
-                float cardRotationX = oofVar.getCardRotationX();
-                float cardRotationY = oofVar.getCardRotationY();
-                if (cardRotationX != hqfVar.e0 || cardRotationY != hqfVar.f0) {
-                    hqfVar.e0 = cardRotationX;
-                    hqfVar.f0 = cardRotationY;
-                    hqfVar.P.invalidate();
+                if (m != krfVar.a || f != krfVar.b || i != krfVar.c) {
+                    krfVar.a = m;
+                    krfVar.b = f;
+                    krfVar.c = i;
+                    wrfVar2.m1();
                 }
                 return true;
             case 15:
-                nrf nrfVar = (nrf) ((f7) obj).c;
-                f7 f7Var4 = nrfVar.x;
-                if (f7Var4 != null && nrfVar.d0 != null && f7Var4.getHeight() > 0 && nrfVar.d0.getHeight() > 0) {
-                    float currentActionBarHeight = a.getCurrentActionBarHeight() + nrfVar.getSimpleGlassTopInset();
-                    if (nrfVar.w.getVisibility() == 0) {
-                        currentActionBarHeight = Math.max(currentActionBarHeight, (nrfVar.w.getScaleY() * (nrfVar.w.getContentBottom() - nrfVar.w.getPivotY())) + nrfVar.w.getPivotY() + nrfVar.w.getY());
-                    }
-                    float max3 = Math.max(0.0f, Math.min(nrfVar.fragmentView.getHeight() - nrfVar.fragmentView.getPaddingBottom(), nrfVar.d0.getY()) - currentActionBarHeight);
-                    float min = Math.min(1.0f, Math.max(0.0f, max3 - (Math.min(nm.M(12.0f), max3 / 4.0f) * 2.0f)) / nrfVar.x.getHeight());
-                    nrfVar.x.setPivotX(f7Var.getWidth() / 2.0f);
-                    nrfVar.x.setPivotY(f7Var2.getHeight() / 2.0f);
-                    nrfVar.x.setScaleX(min);
-                    nrfVar.x.setScaleY(min);
-                    nrfVar.x.setTranslationY((((max3 / 2.0f) + currentActionBarHeight) - f7Var3.getTop()) - (nrfVar.x.getHeight() / 2.0f));
+                auf aufVar = (auf) obj;
+                isf isfVar = aufVar.c;
+                float cardRotationX = isfVar.getCardRotationX();
+                float cardRotationY = isfVar.getCardRotationY();
+                if (cardRotationX != aufVar.e0 || cardRotationY != aufVar.f0) {
+                    aufVar.e0 = cardRotationX;
+                    aufVar.f0 = cardRotationY;
+                    aufVar.P.invalidate();
                 }
-                if (nrfVar.e0 != null || nrfVar.f0 < 1.0f) {
-                    nrfVar.O0();
+                return true;
+            case 16:
+                gvf gvfVar = (gvf) ((f7) obj).c;
+                f7 f7Var4 = gvfVar.x;
+                if (f7Var4 != null && gvfVar.d0 != null && f7Var4.getHeight() > 0 && gvfVar.d0.getHeight() > 0) {
+                    float currentActionBarHeight = a.getCurrentActionBarHeight() + gvfVar.getSimpleGlassTopInset();
+                    if (gvfVar.w.getVisibility() == 0) {
+                        currentActionBarHeight = Math.max(currentActionBarHeight, (gvfVar.w.getScaleY() * (gvfVar.w.getContentBottom() - gvfVar.w.getPivotY())) + gvfVar.w.getPivotY() + gvfVar.w.getY());
+                    }
+                    float max3 = Math.max(0.0f, Math.min(gvfVar.fragmentView.getHeight() - gvfVar.fragmentView.getPaddingBottom(), gvfVar.d0.getY()) - currentActionBarHeight);
+                    float min = Math.min(1.0f, Math.max(0.0f, max3 - (Math.min(nm.M(12.0f), max3 / 4.0f) * 2.0f)) / gvfVar.x.getHeight());
+                    gvfVar.x.setPivotX(f7Var.getWidth() / 2.0f);
+                    gvfVar.x.setPivotY(f7Var2.getHeight() / 2.0f);
+                    gvfVar.x.setScaleX(min);
+                    gvfVar.x.setScaleY(min);
+                    gvfVar.x.setTranslationY((((max3 / 2.0f) + currentActionBarHeight) - f7Var3.getTop()) - (gvfVar.x.getHeight() / 2.0f));
+                }
+                if (gvfVar.e0 != null || gvfVar.f0 < 1.0f) {
+                    gvfVar.O0();
                 }
                 return true;
             default:
-                dsf dsfVar = (dsf) obj;
-                oje ojeVar4 = dsfVar.n;
-                if (ojeVar4 != null && dsfVar.I != null && ojeVar4.getHeight() > 0 && dsfVar.I.getHeight() > 0) {
-                    float max4 = Math.max(a.getCurrentActionBarHeight() + dsfVar.getSimpleGlassTopInset(), dsfVar.r.getY() + dsfVar.r.getHeight());
-                    float max5 = Math.max(0.0f, Math.min(dsfVar.fragmentView.getHeight() - dsfVar.fragmentView.getPaddingBottom(), dsfVar.I.getY()) - max4);
-                    float min2 = Math.min(1.0f, Math.max(0.0f, max5 - (Math.min(nm.M(12.0f), max5 / 4.0f) * 2.0f)) / dsfVar.n.getHeight());
-                    dsfVar.n.setPivotX(ojeVar.getWidth() / 2.0f);
-                    dsfVar.n.setPivotY(ojeVar2.getHeight() / 2.0f);
-                    dsfVar.n.setScaleX(min2);
-                    dsfVar.n.setScaleY(min2);
-                    dsfVar.n.setTranslationY((((max5 / 2.0f) + max4) - ojeVar3.getTop()) - (dsfVar.n.getHeight() / 2.0f));
+                xvf xvfVar = (xvf) obj;
+                mme mmeVar4 = xvfVar.n;
+                if (mmeVar4 != null && xvfVar.I != null && mmeVar4.getHeight() > 0 && xvfVar.I.getHeight() > 0) {
+                    float max4 = Math.max(a.getCurrentActionBarHeight() + xvfVar.getSimpleGlassTopInset(), xvfVar.r.getY() + xvfVar.r.getHeight());
+                    float max5 = Math.max(0.0f, Math.min(xvfVar.fragmentView.getHeight() - xvfVar.fragmentView.getPaddingBottom(), xvfVar.I.getY()) - max4);
+                    float min2 = Math.min(1.0f, Math.max(0.0f, max5 - (Math.min(nm.M(12.0f), max5 / 4.0f) * 2.0f)) / xvfVar.n.getHeight());
+                    xvfVar.n.setPivotX(mmeVar.getWidth() / 2.0f);
+                    xvfVar.n.setPivotY(mmeVar2.getHeight() / 2.0f);
+                    xvfVar.n.setScaleX(min2);
+                    xvfVar.n.setScaleY(min2);
+                    xvfVar.n.setTranslationY((((max5 / 2.0f) + max4) - mmeVar3.getTop()) - (xvfVar.n.getHeight() / 2.0f));
                 }
                 return true;
         }

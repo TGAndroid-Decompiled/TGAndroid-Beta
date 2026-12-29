@@ -1,48 +1,77 @@
 package defpackage;
-public final class nhg extends teg {
-    public static final nhg r = new nhg(0, new Object[0]);
-    public final transient Object[] h;
-    public final transient int n;
 
-    public nhg(int i, Object[] objArr) {
-        super((byte) 1);
-        this.h = objArr;
-        this.n = i;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class nhg extends c4 {
+    public static final Parcelable.Creator<nhg> CREATOR = new rli((byte) 13);
+    public int a;
+    public final boolean b;
+    public final String c;
+    public final String d;
+    public final byte[] e;
+    public final boolean f;
+
+    public nhg() {
+        this.a = 0;
+        this.b = true;
+        this.c = null;
+        this.d = null;
+        this.e = null;
+        this.f = false;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("MetadataImpl { { eventStatus: '");
+        sb.append(this.a);
+        sb.append("' } { uploadable: '");
+        sb.append(this.b);
+        sb.append("' } ");
+        String str = this.c;
+        if (str != null) {
+            nu8.A("{ completionToken: '", str, "' } ", sb);
+        }
+        String str2 = this.d;
+        if (str2 != null) {
+            nu8.A("{ accountName: '", str2, "' } ", sb);
+        }
+        byte[] bArr = this.e;
+        if (bArr != null) {
+            sb.append("{ ssbContext: [ ");
+            for (byte b : bArr) {
+                sb.append("0x");
+                sb.append(Integer.toHexString(b));
+                sb.append(" ");
+            }
+            sb.append("] } ");
+        }
+        sb.append("{ contextOnly: '");
+        sb.append(this.f);
+        sb.append("' } }");
+        return sb.toString();
     }
 
     @Override
-    public final int c(Object[] objArr) {
-        Object[] objArr2 = this.h;
-        int i = this.n;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = n0i.r(parcel, 20293);
+        int i2 = this.a;
+        n0i.q(parcel, 1, 4);
+        parcel.writeInt(i2);
+        n0i.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        n0i.l(parcel, 3, this.c);
+        n0i.l(parcel, 4, this.d);
+        n0i.c(parcel, 5, this.e);
+        n0i.q(parcel, 6, 4);
+        parcel.writeInt(this.f ? 1 : 0);
+        n0i.s(parcel, r);
     }
 
-    @Override
-    public final int g() {
-        return this.n;
-    }
-
-    @Override
-    public final Object get(int i) {
-        u9i.a(i, this.n);
-        Object obj = this.h[i];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override
-    public final int h() {
-        return 0;
-    }
-
-    @Override
-    public final Object[] k() {
-        return this.h;
-    }
-
-    @Override
-    public final int size() {
-        return this.n;
+    public nhg(int i, boolean z, String str, String str2, byte[] bArr, boolean z2) {
+        this.a = i;
+        this.b = z;
+        this.c = str;
+        this.d = str2;
+        this.e = bArr;
+        this.f = z2;
     }
 }

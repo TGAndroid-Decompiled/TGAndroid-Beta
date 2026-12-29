@@ -13,6 +13,6 @@ public final class rv extends kq {
     public final int i(int i) {
         vv vvVar = this.c;
         ArrayList<TL_iv.PageBlock> arrayList = vvVar.s.items;
-        return ((oa7) vvVar.w.b.get(arrayList.get((arrayList.size() - i) - 1))).i;
+        return ((ub7) vvVar.w.b.get(arrayList.get((arrayList.size() - i) - 1))).i;
     }
 }

@@ -1,22 +1,17 @@
 package defpackage;
+public final class flg implements s08 {
+    public static final flg a = new Object();
 
-import java.util.AbstractMap;
-public final class flg extends dkg {
-    public final llg r;
-
-    public flg(llg llgVar) {
-        super((byte) 4);
-        this.r = llgVar;
+    static {
+        zkg.l(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, new edg(1)), 2)), 3)));
     }
 
     @Override
-    public final Object get(int i) {
-        tlg tlgVar = this.r.s;
-        return new AbstractMap.SimpleImmutableEntry(tlgVar.c.x.get(i), tlgVar.d.get(i));
-    }
-
-    @Override
-    public final int size() {
-        return this.r.s.d.size();
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -34,9 +34,9 @@ public final class v10 implements Function {
             case 0:
                 return Integer.valueOf(Integer.bitCount(((Integer) obj).intValue()));
             case 1:
-                return Long.valueOf(fj3.n((cic) obj));
+                return Long.valueOf(gj3.n((ukc) obj));
             case 2:
-                return Long.valueOf(((xa7) obj).d1());
+                return Long.valueOf(((dc7) obj).d1());
             case 3:
                 lambda$poll$9 = ConferenceCall.lambda$poll$9((ConferenceCall.CallParticipant) obj);
                 return lambda$poll$9;
@@ -53,13 +53,13 @@ public final class v10 implements Function {
             case 5:
                 File file = (File) obj;
                 try {
-                    z13 z13Var = b23.g;
-                    String f = b23.f(file);
-                    z13Var.getClass();
+                    a23 a23Var = c23.g;
+                    String f = c23.f(file);
+                    a23Var.getClass();
                     try {
                         JsonReader jsonReader = new JsonReader(new StringReader(f));
                         try {
-                            ma0 h = z13.h(jsonReader);
+                            ma0 h = a23.h(jsonReader);
                             jsonReader.close();
                             return Optional.of(h);
                         } catch (Throwable th) {
@@ -78,7 +78,7 @@ public final class v10 implements Function {
                     return Optional.empty();
                 }
             case 6:
-                return Integer.valueOf(((xa7) obj).j1());
+                return Integer.valueOf(((dc7) obj).j1());
             case 7:
                 TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) obj;
                 if (channelParticipant == null) {
@@ -86,18 +86,18 @@ public final class v10 implements Function {
                 }
                 return channelParticipant.banned_rights;
             case 8:
-                return Long.valueOf(fj3.n(((d1c) obj).peer));
+                return Long.valueOf(gj3.n(((u3c) obj).peer));
             case 9:
-                return Long.valueOf(fj3.n(((d1c) obj).peer));
+                return Long.valueOf(gj3.n(((u3c) obj).peer));
             case 10:
-                return ((b03) obj).a;
+                return ((d03) obj).a;
             case 11:
                 array = DesugarArrays.stream(((String) obj).split(",")).mapToInt(new tn((byte) 8)).toArray();
                 return array;
             case 12:
                 return String.valueOf((Long) obj);
             case 13:
-                return gj7.Z2((int[]) obj);
+                return mk7.X2((int[]) obj);
             case 14:
                 String str = (String) obj;
                 Pattern pattern = Utilities.a;
@@ -108,9 +108,9 @@ public final class v10 implements Function {
                 }
                 return Long.valueOf(j);
             case 15:
-                return ((b03) obj).a;
+                return ((d03) obj).a;
             default:
-                return ((a0f) obj).b;
+                return ((p3f) obj).b;
         }
     }
 

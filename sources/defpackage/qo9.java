@@ -1,193 +1,227 @@
 package defpackage;
 
-import android.text.SpannableString;
-import android.view.KeyEvent;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.TextUtils;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.StickersActivity;
-public final class qo9 implements v44 {
-    public final xo9 a;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.e;
+public final class qo9 extends d01 {
+    public final int R1;
+    public final ubf S1;
+    public f8f T1;
+    public final FrameLayout U1;
+    public final FrameLayout V1;
+    public final pt9 W1;
+    public final FrameLayout X1;
+    public final qx3 Y1;
+    public final w61 Z1;
+    public boolean a2;
+    public int b2;
+    public qoc c2;
 
-    public qo9(xo9 xo9Var) {
-        this.a = xo9Var;
-    }
+    public qo9(int i, ule uleVar, ubf ubfVar, Context context) {
+        super(context, (e) null, true, false, uleVar);
+        this.R1 = i;
+        this.S1 = ubfVar;
+        int i2 = yle.U6;
+        q0(i2);
+        F(i2);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.U1 = frameLayout;
+        TextView textView = new TextView(context);
+        textView.setText(fj6.M0(2131754013, null));
+        textView.setTextSize(1, 20.0f);
+        textView.setTypeface(nm.o());
+        int i3 = yle.A6;
+        ane.X(textView, i3, uleVar);
+        textView.setGravity(19);
+        frameLayout.addView(textView, euh.d(-1, 56.0f, 51, 22.0f, 6.0f, 56.0f, 0.0f));
+        this.B1 = nm.M(-8.0f);
+        ImageView l = sh4.l(context, 2131231278);
+        l.setScaleType(ImageView.ScaleType.CENTER);
+        ane.s(l, i3, uleVar, PorterDuff.Mode.SRC_IN);
+        u0i.a(l);
+        l.setOnClickListener(new View.OnClickListener(this) {
+            public final qo9 b;
 
-    @Override
-    public final boolean A() {
-        return false;
-    }
-
-    @Override
-    public final long a() {
-        return 0L;
-    }
-
-    @Override
-    public final boolean b() {
-        return false;
-    }
-
-    @Override
-    public final int d() {
-        return 0;
-    }
-
-    @Override
-    public final boolean e() {
-        return false;
-    }
-
-    @Override
-    public final boolean g() {
-        return false;
-    }
-
-    @Override
-    public final void h(int i) {
-        do9 focusedEditTextOrNull;
-        boolean z = false;
-        xo9 xo9Var = this.a;
-        if (i != 0 && (focusedEditTextOrNull = xo9Var.T.getFocusedEditTextOrNull()) != null) {
-            xo9Var.V0 = focusedEditTextOrNull;
-            xo9Var.W0 = Math.max(0, focusedEditTextOrNull.getSelectionEnd());
-        }
-        if (i != 0) {
-            z = true;
-        }
-        xo9Var.G0 = z;
-        xo9Var.j0(z);
-    }
-
-    @Override
-    public final boolean i() {
-        return false;
-    }
-
-    @Override
-    public final boolean j() {
-        do9 B0 = this.a.B0();
-        if (B0 == null || B0.length() == 0) {
-            return false;
-        }
-        B0.dispatchKeyEvent(new KeyEvent(0, 67));
-        return true;
-    }
-
-    @Override
-    public final void k(String str) {
-        xo9 xo9Var = this.a;
-        do9 B0 = xo9Var.B0();
-        if (B0 != null) {
-            int C0 = xo9Var.C0(B0);
-            try {
-                CharSequence m = nz3.m(str, B0.getPaint().getFontMetricsInt(), false, null, 0);
-                B0.setText(B0.getText().insert(C0, m));
-                int length = C0 + m.length();
-                B0.setSelection(length, length);
-                if (B0 == xo9Var.V0) {
-                    xo9Var.W0 = length;
-                }
-            } catch (Exception unused) {
+            {
+                this.b = this;
             }
-        }
-    }
 
-    @Override
-    public final float o() {
-        return 0.0f;
-    }
-
-    @Override
-    public final void r(ArrayList arrayList) {
-        this.a.presentFragment(new StickersActivity(5, arrayList));
-    }
-
-    @Override
-    public final void u() {
-        this.a.presentFragment(new StickersActivity(0, null));
-    }
-
-    @Override
-    public final void v(long j, TLRPC.Document document, String str, boolean z) {
-        nn nnVar;
-        xo9 xo9Var = this.a;
-        do9 B0 = xo9Var.B0();
-        if (B0 != null) {
-            int C0 = xo9Var.C0(B0);
-            try {
-                if (str == null) {
-                    str = "😀";
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                qo9 qo9Var = this.b;
+                switch (b) {
+                    case 0:
+                        qo9Var.dismiss();
+                        return;
+                    default:
+                        qx3 qx3Var = qo9Var.Y1;
+                        if (!qo9Var.a2) {
+                            qoc qocVar = qo9Var.c2;
+                            if (qocVar != null) {
+                                ubf ubfVar2 = qo9Var.S1;
+                                if (ubfVar2 != null) {
+                                    ubfVar2.a(qocVar);
+                                }
+                                qo9Var.dismiss();
+                                return;
+                            }
+                            String trim = qx3Var.d.getText().toString().trim();
+                            if (!TextUtils.isEmpty(trim)) {
+                                qo9Var.a2 = true;
+                                qo9Var.Z1.setLoading(true);
+                                ?? tLMethod = new TLMethod();
+                                ?? tLObject = new TLObject();
+                                tLObject.custom_prompt = trim;
+                                tLMethod.tone = tLObject;
+                                qo9Var.b2 = ConnectionsManager.getInstance(qo9Var.R1).sendRequest(tLMethod, new yj5(qo9Var, (byte) 24));
+                                nm.x1(qx3Var.d);
+                                return;
+                            }
+                            return;
+                        }
+                        return;
                 }
-                SpannableString spannableString = new SpannableString(str);
-                if (document != null) {
-                    nnVar = new nn(document, B0.getPaint().getFontMetricsInt());
-                } else {
-                    nnVar = new nn(j, B0.getPaint().getFontMetricsInt());
-                }
-                nnVar.cacheType = cn.f();
-                spannableString.setSpan(nnVar, 0, spannableString.length(), 33);
-                B0.setText(B0.getText().insert(C0, spannableString));
-                int length = C0 + spannableString.length();
-                B0.setSelection(length, length);
-                if (B0 == xo9Var.V0) {
-                    xo9Var.W0 = length;
-                }
-            } catch (Exception unused) {
             }
+        });
+        frameLayout.addView(l, euh.d(48, 48.0f, 53, 0.0f, 10.0f, 12.0f, 0.0f));
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        this.V1 = frameLayout2;
+        pt9 pt9Var = new pt9(i, uleVar, context);
+        this.W1 = pt9Var;
+        pt9Var.setPadding(nm.M(14.0f), nm.M(12.0f), nm.M(14.0f), nm.M(12.0f));
+        int M = nm.M(12.0f);
+        int i4 = yle.X5;
+        ShapeDrawable Z = yle.Z(M, yle.u0(i4, uleVar));
+        wme M2 = ane.M(i4);
+        pt9Var.setBackground(Z);
+        ane.j(pt9Var, Z, M2, null, uleVar);
+        frameLayout2.addView(pt9Var, euh.c(-2.0f, -1));
+        frameLayout2.setPadding(nm.M(12.0f), nm.M(12.0f), nm.M(12.0f), 0);
+        FrameLayout frameLayout3 = new FrameLayout(context);
+        this.X1 = frameLayout3;
+        qx3 qx3Var = new qx3(context, fj6.M0(2131754011, null), true, false, mk7.w1(i).r4.j0.f(), uleVar);
+        this.Y1 = qx3Var;
+        px3 px3Var = qx3Var.d;
+        px3Var.setImeOptions(6);
+        px3Var.setMaxLines(5);
+        ShapeDrawable Z2 = yle.Z(nm.M(20.0f), yle.u0(i4, uleVar));
+        wme M3 = ane.M(i4);
+        qx3Var.setBackground(Z2);
+        ane.j(qx3Var, Z2, M3, null, uleVar);
+        px3Var.addTextChangedListener(new i25(this, (byte) 16));
+        frameLayout3.addView(qx3Var, euh.c(-2.0f, -1));
+        frameLayout3.setPadding(nm.M(12.0f), 0, nm.M(12.0f), 0);
+        w61 h = mob.h(24, uleVar, context, true);
+        this.Z1 = h;
+        h.i(fj6.M0(2131754012, null), false, true);
+        h.setOnClickListener(new View.OnClickListener(this) {
+            public final qo9 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                qo9 qo9Var = this.b;
+                switch (b) {
+                    case 0:
+                        qo9Var.dismiss();
+                        return;
+                    default:
+                        qx3 qx3Var2 = qo9Var.Y1;
+                        if (!qo9Var.a2) {
+                            qoc qocVar = qo9Var.c2;
+                            if (qocVar != null) {
+                                ubf ubfVar2 = qo9Var.S1;
+                                if (ubfVar2 != null) {
+                                    ubfVar2.a(qocVar);
+                                }
+                                qo9Var.dismiss();
+                                return;
+                            }
+                            String trim = qx3Var2.d.getText().toString().trim();
+                            if (!TextUtils.isEmpty(trim)) {
+                                qo9Var.a2 = true;
+                                qo9Var.Z1.setLoading(true);
+                                ?? tLMethod = new TLMethod();
+                                ?? tLObject = new TLObject();
+                                tLObject.custom_prompt = trim;
+                                tLMethod.tone = tLObject;
+                                qo9Var.b2 = ConnectionsManager.getInstance(qo9Var.R1).sendRequest(tLMethod, new yj5(qo9Var, (byte) 24));
+                                nm.x1(qx3Var2.d);
+                                return;
+                            }
+                            return;
+                        }
+                        return;
+                }
+            }
+        });
+        this.b.addView(h, euh.d(-1, 48.0f, 87, 12.0f, 12.0f, 12.0f, 12.0f));
+        ((ViewGroup.MarginLayoutParams) h.getLayoutParams()).leftMargin += this.v0;
+        ((ViewGroup.MarginLayoutParams) h.getLayoutParams()).rightMargin += this.v0;
+        re3 re3Var = new re3();
+        re3Var.m = false;
+        re3Var.C = false;
+        re3Var.o(i63.h);
+        re3Var.n(350L);
+        this.m1.setItemAnimator(re3Var);
+        ch9 ch9Var = this.m1;
+        int i5 = this.v0;
+        ch9Var.setPadding(i5, 0, i5, nm.M(72.0f));
+        this.m1.setClipToPadding(false);
+        this.T1.O(false);
+        U0();
+    }
+
+    @Override
+    public final bh9 C0(ch9 ch9Var) {
+        f8f f8fVar = new f8f(ch9Var, getContext(), this.R1, 0, true, new ps8(this, (byte) 13), this.K0);
+        this.T1 = f8fVar;
+        return f8fVar;
+    }
+
+    @Override
+    public final CharSequence F0() {
+        return fj6.M0(2131754013, null);
+    }
+
+    public final void U0() {
+        qoc qocVar = this.c2;
+        w61 w61Var = this.Z1;
+        if (qocVar != null) {
+            w61Var.setEnabled(true);
+        } else {
+            w61Var.setEnabled(!TextUtils.isEmpty(this.Y1.d.getText().toString().trim()));
         }
     }
 
     @Override
-    public final boolean y() {
-        return this.a.G0;
+    public final void dismiss() {
+        if (this.b2 != 0) {
+            ConnectionsManager.getInstance(this.R1).cancelRequest(this.b2, true);
+            this.b2 = 0;
+        }
+        nm.x1(this.Y1.d);
+        super.dismiss();
     }
 
     @Override
-    public final void n() {
-    }
-
-    @Override
-    public final void p() {
-    }
-
-    @Override
-    public final void s() {
-    }
-
-    @Override
-    public final void f(g1f g1fVar) {
-    }
-
-    @Override
-    public final void m(rrc rrcVar) {
-    }
-
-    @Override
-    public final void q(int i) {
-    }
-
-    @Override
-    public final void x(long j) {
-    }
-
-    @Override
-    public final void z(rrc rrcVar) {
-    }
-
-    @Override
-    public final void c(Object obj, Object obj2) {
-    }
-
-    @Override
-    public final void l(TLRPC.StickerSet stickerSet, x7c x7cVar, boolean z) {
-    }
-
-    @Override
-    public final void t(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override
-    public final void w(View view, TLRPC.Document document, String str, Object obj, sa7 sa7Var, boolean z, int i) {
+    public final void show() {
+        super.show();
+        nm.i3(new um9(this, (byte) 2), 200L);
     }
 }

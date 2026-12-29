@@ -1,51 +1,59 @@
 package defpackage;
 
-import android.os.AsyncTask;
-import java.util.concurrent.CountDownLatch;
-public final class zvf extends AsyncTask {
-    public static final int f = 0;
-    public final String a;
-    public final CountDownLatch b = new CountDownLatch(1);
-    public final String[] c = new String[2];
-    public String d;
-    public final awf e;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class zvf extends Drawable {
+    public final Paint a = new Paint(1);
+    public final boolean b;
+    public final int c;
 
-    public zvf(awf awfVar, String str) {
-        this.e = awfVar;
-        this.a = str;
+    public zvf(int i, boolean z) {
+        this.b = z;
+        this.c = i;
     }
 
     @Override
-    public final java.lang.Object doInBackground(java.lang.Object[] r25) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zvf.doInBackground(java.lang.Object[]):java.lang.Object");
-    }
-
-    @Override
-    public final void onPostExecute(Object obj) {
-        String[] strArr = (String[]) obj;
-        String str = strArr[0];
-        awf awfVar = this.e;
-        if (str != null) {
-            if (y21.a) {
-                StringBuilder sb = new StringBuilder("start play youtube video ");
-                sb.append(strArr[1]);
-                sb.append(" ");
-                g59.r(strArr[0], sb);
-            }
-            awfVar.x = true;
-            awfVar.y = strArr[0];
-            String str2 = strArr[1];
-            awfVar.H = str2;
-            if (str2.equals("hls")) {
-                awfVar.L = true;
-            }
-            if (awfVar.s) {
-                awfVar.i();
-            }
-            awfVar.j(false, true);
-            awfVar.j0.d(true, true);
-        } else if (!isCancelled()) {
-            awfVar.h();
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        float exactCenterX = bounds.exactCenterX();
+        float exactCenterY = bounds.exactCenterY();
+        float min = Math.min(bounds.width(), bounds.height()) / 2.0f;
+        Paint paint = this.a;
+        paint.setColor(-1);
+        canvas.drawCircle(exactCenterX, exactCenterY, min, paint);
+        paint.setColor(this.c);
+        float f = 0.5927778f * min;
+        float f2 = min * 0.14833334f;
+        canvas.drawRoundRect(exactCenterX - f, exactCenterY - f2, exactCenterX + f, exactCenterY + f2, f2, f2, paint);
+        if (this.b) {
+            canvas.drawRoundRect(exactCenterX - f2, exactCenterY - f, exactCenterX + f2, exactCenterY + f, f2, f2, paint);
         }
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return nm.M(18.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return nm.M(18.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

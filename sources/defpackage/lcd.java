@@ -2,28 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class lcd extends TLObject {
-    public boolean caption;
-    private int flags;
+public final class lcd extends jcd {
+    public int expires;
 
     @Override
     public final String getName() {
-        return "messages.messageEditData";
+        return "help.termsOfServiceUpdateEmpty";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.caption = TLObject.hasFlag(readInt32, 1);
+        this.expires = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(649453030);
-        int flag = TLObject.setFlag(this.flags, 1, this.caption);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(-483352705);
+        outputSerializedData.writeInt32(this.expires);
     }
 }

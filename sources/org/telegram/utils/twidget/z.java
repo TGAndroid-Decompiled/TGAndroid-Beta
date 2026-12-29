@@ -26,13 +26,13 @@ public final class z {
     public boolean K;
     public volatile boolean L;
     public int M;
-    public uyf N;
-    public uyf O;
+    public o2g N;
+    public o2g O;
     public JSONObject P;
     public boolean Q;
-    public lyf R;
+    public f2g R;
     public float[] S;
-    public lyf T;
+    public f2g T;
     public String U;
     public long Z;
     public boolean a0;
@@ -54,7 +54,7 @@ public final class z {
     public final Handler a = new Handler(Looper.getMainLooper());
     public final WidgetSandboxBackend b = new WidgetSandboxBackend(this);
     public final b c = x.w;
-    public volatile xxf d = new xxf(null);
+    public volatile r1g d = new r1g(null);
     public volatile String j = "{}";
     public final long m = System.nanoTime();
     public final AtomicBoolean n = new AtomicBoolean();
@@ -65,12 +65,12 @@ public final class z {
     public final Object s = new Object();
     public final HashMap w = new HashMap();
     public final AtomicBoolean y = new AtomicBoolean();
-    public final syf V = new syf(this, (byte) 0);
-    public final syf W = new syf(this, (byte) 1);
-    public final syf X = new syf(this, (byte) 2);
-    public final c02 Y = new c02(this, (byte) 5);
-    public final syf b0 = new syf(this, (byte) 3);
-    public final syf d0 = new syf(this, (byte) 4);
+    public final m2g V = new m2g(this, (byte) 0);
+    public final m2g W = new m2g(this, (byte) 1);
+    public final m2g X = new m2g(this, (byte) 2);
+    public final d02 Y = new d02(this, (byte) 5);
+    public final m2g b0 = new m2g(this, (byte) 3);
+    public final m2g d0 = new m2g(this, (byte) 4);
 
     public z(Context context, String str, String str2, String str3, String str4) {
         this.e = context.getApplicationContext();
@@ -85,7 +85,7 @@ public final class z {
 
     public static boolean a() {
         for (int i = 0; i < 4; i++) {
-            if (b6f.h(i).o() && gj7.w1(i).r4.I0.f) {
+            if (t9f.h(i).o() && mk7.w1(i).r4.J0.f) {
                 return true;
             }
         }
@@ -109,21 +109,21 @@ public final class z {
                         xVar.w();
                     }
                 } catch (Exception e) {
-                    tg4.g(e, true);
+                    ug4.g(e, true);
                 }
             }
             if (!g0 && ftVar != null) {
                 g0 = true;
-                ftVar.d.add(new tyf(context));
+                ftVar.d.add(new n2g(context));
             }
         }
     }
 
     public final void b(boolean z) {
-        this.a.post(new dc8(this, z, (byte) 26));
+        this.a.post(new f18(this, z, (byte) 28));
     }
 
-    public final void c(wxf wxfVar, vyf[] vyfVarArr, double d, int i, int i2, float f, float f2, int i3, int i4, int i5, bzf bzfVar) {
+    public final void c(q1g q1gVar, p2g[] p2gVarArr, double d, int i, int i2, float f, float f2, int i3, int i4, int i5, v2g v2gVar) {
         Object obj;
         boolean z = this.E;
         if (this.D == 0) {
@@ -140,15 +140,15 @@ public final class z {
             try {
                 try {
                     if (this.A) {
-                        wxfVar.b();
+                        q1gVar.b();
                         return;
                     }
-                    uyf uyfVar = this.O;
-                    if (uyfVar != null) {
-                        uyfVar.a.b();
+                    o2g o2gVar = this.O;
+                    if (o2gVar != null) {
+                        o2gVar.a.b();
                     }
                     try {
-                        this.O = new uyf(wxfVar, vyfVarArr, d, i, i2, f, f2, i3, i4, i5, bzfVar, z, this.G);
+                        this.O = new o2g(q1gVar, p2gVarArr, d, i, i2, f, f2, i3, i4, i5, v2gVar, z, this.G);
                         if (!this.Q) {
                             this.Q = true;
                             this.a.post(this.V);
@@ -243,16 +243,16 @@ public final class z {
                             String str3 = this.f;
                             String str4 = this.H;
                             float f = this.l;
-                            j = bVar.b(context, str3, str4, i / f, f, this.g ? 1 : 0, this.h, this.i, str2, ki6.M0(2131742213, null), this.L, this.b);
+                            j = bVar.b(context, str3, str4, i / f, f, this.g ? 1 : 0, this.h, this.i, str2, fj6.M0(2131742178, null), this.L, this.b);
                             try {
                                 SystemClock.uptimeMillis();
-                                this.a.post(new v00(this, j, i, this.H, str, (byte) 14));
+                                this.a.post(new v00(this, j, i, this.H, str, (byte) 15));
                             } catch (Exception e) {
                                 e = e;
                                 if (j != 0) {
-                                    ryf.a.execute(new vx9(this, j, (byte) 12));
+                                    l2g.a.execute(new xy9(this, j, (byte) 13));
                                 }
-                                this.a.post(new gvf(this, e, (byte) 14));
+                                this.a.post(new jxf(this, e, (byte) 21));
                                 throw e;
                             }
                         }
@@ -264,19 +264,19 @@ public final class z {
                     Trace.endSection();
                 }
             } else {
-                vce.b("Widgets are disabled by the app config");
+                rfe.b("Widgets are disabled by the app config");
             }
         } else {
-            vce.b("Start WidgetSandboxSession off UI");
+            rfe.b("Start WidgetSandboxSession off UI");
         }
     }
 
     public final void i(int i, float f, float f2, int i2, boolean z, boolean z2, int i3, int i4) {
         if (i == 0 && this.L) {
-            xxf xxfVar = this.d;
-            synchronized (xxfVar) {
-                xxfVar.d++;
-                xxfVar.f = SystemClock.elapsedRealtime();
+            r1g r1gVar = this.d;
+            synchronized (r1gVar) {
+                r1gVar.d++;
+                r1gVar.f = SystemClock.elapsedRealtime();
             }
         }
         long j = this.v;

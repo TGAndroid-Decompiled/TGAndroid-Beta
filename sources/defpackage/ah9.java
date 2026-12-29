@@ -1,13 +1,25 @@
 package defpackage;
+public final class ah9 {
+    public static final ah9 a;
+    public static final ah9 b;
+    public static final ah9[] c;
+    ah9 EF0;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class ah9 extends c4 {
-    public static final Parcelable.Creator<ah9> CREATOR = new r37((byte) 14);
+    static {
+        Enum r0 = new Enum("FULL_BACKGROUND", 0);
+        Enum r1 = new Enum("SECTION_COLOR_BACKGROUND", 1);
+        ?? r3 = new Enum("OPTIMIZED_BACKGROUND", 2);
+        a = r3;
+        ?? r5 = new Enum("DRAW_VERTICES", 3);
+        b = r5;
+        c = new ah9[]{r0, r1, r3, r5};
+    }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        wwh.s(parcel, wwh.r(parcel, 20293));
+    public static ah9 valueOf(String str) {
+        return (ah9) Enum.valueOf(ah9.class, str);
+    }
+
+    public static ah9[] values() {
+        return (ah9[]) c.clone();
     }
 }

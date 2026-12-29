@@ -1,107 +1,53 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
-import sun.misc.Unsafe;
-public final class oq7 extends nca implements mq7 {
-    public static final AtomicReferenceFieldUpdater h = AtomicReferenceFieldUpdater.newUpdater(oq7.class, Object.class, "owner$volatile");
-    public static final long i = ny.a.objectFieldOffset(oq7.class.getDeclaredField("owner$volatile"));
-    private volatile Object owner$volatile = zdg.a;
+import androidx.datastore.core.NativeSharedCounter;
+public final class oq7 extends lqb implements lx4 {
+    public final byte a;
+    public final sq7 b;
 
-    public final boolean c() {
-        if (Math.max(ny.a.getIntVolatile(this, nca.e), 0) != 0) {
-            return false;
-        }
-        return true;
+    public oq7(sq7 sq7Var, wy2 wy2Var, byte b) {
+        super(2, wy2Var);
+        this.a = b;
+        this.b = sq7Var;
     }
 
-    public final Object d(uy2 uy2Var) {
-        boolean e = e();
-        j4f j4fVar = j4f.a;
-        if (!e) {
-            lc1 a = ztg.a(dph.a(uy2Var));
-            try {
-                a(new nq7(this, a));
-                Object q = a.q();
-                qz2 qz2Var = qz2.a;
-                if (q != qz2Var) {
-                    q = j4fVar;
-                }
-                if (q == qz2Var) {
-                    return q;
-                }
-            } catch (Throwable th) {
-                a.z();
-                throw th;
-            }
-        }
-        return j4fVar;
-    }
-
-    public final boolean e() {
-        oq7 oq7Var;
-        while (true) {
-            Unsafe unsafe = ny.a;
-            long j = nca.e;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            if (intVolatile > 1) {
-                while (true) {
-                    Unsafe unsafe2 = ny.a;
-                    long j2 = nca.e;
-                    int intVolatile2 = unsafe2.getIntVolatile(this, j2);
-                    if (intVolatile2 > 1) {
-                        oq7 oq7Var2 = this;
-                        oq7Var = oq7Var2;
-                        if (!unsafe2.compareAndSwapInt(oq7Var2, j2, intVolatile2, 1)) {
-                            this = oq7Var;
-                        }
-                    } else {
-                        oq7Var = this;
-                        break;
-                    }
-                }
-            } else {
-                oq7Var = this;
-                if (intVolatile <= 0) {
-                    return false;
-                }
-                if (unsafe.compareAndSwapInt(oq7Var, j, intVolatile, intVolatile - 1)) {
-                    unsafe.putObjectVolatile(oq7Var, i, (Object) null);
-                    return true;
-                }
-            }
-            this = oq7Var;
+    @Override
+    public final wy2 create(Object obj, wy2 wy2Var) {
+        byte b = this.a;
+        sq7 sq7Var = this.b;
+        switch (b) {
+            case 0:
+                return new oq7(sq7Var, wy2Var, (byte) 0);
+            default:
+                return new oq7(sq7Var, wy2Var, (byte) 1);
         }
     }
 
-    public final void f(Object obj) {
-        while (this.c()) {
-            Unsafe unsafe = ny.a;
-            long j = i;
-            Object objectVolatile = unsafe.getObjectVolatile(this, j);
-            lv2 lv2Var = zdg.a;
-            if (objectVolatile != lv2Var) {
-                if (objectVolatile != obj && obj != null) {
-                    throw new IllegalStateException(("This mutex is locked by " + objectVolatile + ", but " + obj + " is expected").toString());
-                }
-                while (true) {
-                    Unsafe unsafe2 = ny.a;
-                    oq7 oq7Var = this;
-                    if (unsafe2.compareAndSwapObject(oq7Var, i, objectVolatile, lv2Var)) {
-                        oq7Var.b();
-                        return;
-                    } else if (unsafe2.getObjectVolatile(oq7Var, j) != objectVolatile) {
-                        this = oq7Var;
-                        break;
-                    } else {
-                        this = oq7Var;
-                    }
-                }
-            }
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        a8f a8fVar = a8f.a;
+        rz2 rz2Var = (rz2) obj;
+        wy2 wy2Var = (wy2) obj2;
+        switch (b) {
+            case 0:
+                return ((oq7) create(rz2Var, wy2Var)).invokeSuspend(a8fVar);
+            default:
+                return ((oq7) create(rz2Var, wy2Var)).invokeSuspend(a8fVar);
         }
-        vce.b("This mutex is not locked");
     }
 
-    public final String toString() {
-        return "Mutex@" + lb3.a(this) + "[isLocked=" + c() + ",owner=" + ny.a.getObjectVolatile(this, i) + ']';
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        NativeSharedCounter nativeSharedCounter = bpa.b;
+        sq7 sq7Var = this.b;
+        wzh.b(obj);
+        switch (b) {
+            case 0:
+                return new Integer(nativeSharedCounter.nativeGetCounterValue(((bpa) sq7Var.i.getValue()).a));
+            default:
+                return new Integer(nativeSharedCounter.nativeIncrementAndGetCounterValue(((bpa) sq7Var.i.getValue()).a));
+        }
     }
 }

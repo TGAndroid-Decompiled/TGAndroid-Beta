@@ -1,31 +1,40 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-public final class bc6 extends rma {
-    public final fc6 T2;
+import android.view.View;
+public final class bc6 implements View.OnClickListener {
+    public final byte a;
+    public final jc6 b;
 
-    public bc6(fc6 fc6Var, Context context, String str, String str2, wie wieVar) {
-        super(context, null, str, false, str2, false, wieVar);
-        this.T2 = fc6Var;
+    public bc6(jc6 jc6Var, byte b) {
+        this.a = b;
+        this.b = jc6Var;
     }
 
     @Override
-    public final void H0(xo6 xo6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        String a0;
-        if (!z) {
-            return;
+    public final void onClick(View view) {
+        byte b = this.a;
+        jc6 jc6Var = this.b;
+        switch (b) {
+            case 0:
+                m8 m8Var = jc6Var.s;
+                if (m8Var != null) {
+                    m8Var.d(true);
+                }
+                jc6Var.r.c();
+                return;
+            case 1:
+                jc6Var.g();
+                return;
+            case 2:
+                m8 m8Var2 = jc6Var.s;
+                if (m8Var2 != null) {
+                    m8Var2.d(true);
+                }
+                jc6Var.d();
+                return;
+            default:
+                jc6Var.r.i();
+                return;
         }
-        if (xo6Var != null && xo6Var.m() == 1) {
-            long j = ((yxb) xo6Var.n(0)).id;
-            if (j != 0 && j != b6f.h(this.a).e()) {
-                a0 = ki6.a0(null, null, 2131748826, gj7.w1(this.a).E1(j, true));
-            } else {
-                a0 = ki6.M0(2131748827, null);
-            }
-        } else {
-            a0 = ki6.a0(null, null, 2131748829, ki6.G(i, "Chats", new Object[0]));
-        }
-        this.T2.f(nm.X2(a0));
     }
 }

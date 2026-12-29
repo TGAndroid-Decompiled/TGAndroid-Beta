@@ -8,7 +8,7 @@ import com.google.android.gms.tasks.OnSuccessListener;
 import java.util.Calendar;
 import java.util.ConcurrentModificationException;
 import org.telegram.messenger.SmsReceiver;
-public final class sh implements sy7, re, uy7, bh3, f05, OnSuccessListener, OnFailureListener {
+public final class sh implements yz7, re, a08, ch3, g05, OnSuccessListener, OnFailureListener {
     public final byte a;
 
     public static OnBackInvokedDispatcher a(Object obj) {
@@ -28,28 +28,28 @@ public final class sh implements sy7, re, uy7, bh3, f05, OnSuccessListener, OnFa
         int i2;
         switch (this.a) {
             case 0:
-                return ki6.G(i + 1, "Minutes", new Object[0]);
+                return fj6.G(i + 1, "Minutes", new Object[0]);
             case 1:
-                return ki6.M0(2131747473, null);
+                return fj6.M0(2131747440, null);
             case 2:
                 if (i == 0) {
-                    return ki6.M0(2131748170, null);
+                    return fj6.M0(2131748137, null);
                 }
                 Calendar calendar = Calendar.getInstance();
                 int i3 = calendar.get(1);
                 calendar.add(6, i);
                 long timeInMillis = calendar.getTimeInMillis();
                 if (calendar.get(1) == i3) {
-                    return ki6.D0().z0().format(timeInMillis) + ", " + ki6.D0().v0().format(timeInMillis);
+                    return fj6.D0().z0().format(timeInMillis) + ", " + fj6.D0().v0().format(timeInMillis);
                 }
-                return ki6.D0().x0().format(timeInMillis);
+                return fj6.D0().x0().format(timeInMillis);
             case 3:
                 return String.format("%02d", Integer.valueOf(i));
             case 4:
                 return String.format("%02d", Integer.valueOf(i));
             case 5:
                 if (i == 0) {
-                    return ki6.M0(2131748170, null);
+                    return fj6.M0(2131748137, null);
                 }
                 Calendar calendar2 = Calendar.getInstance();
                 int i4 = calendar2.get(1);
@@ -57,17 +57,17 @@ public final class sh implements sy7, re, uy7, bh3, f05, OnSuccessListener, OnFa
                 long timeInMillis2 = calendar2.getTimeInMillis();
                 if (calendar2.get(1) == i4) {
                     if (i < 7) {
-                        return ki6.D0().z0().format(timeInMillis2) + ", " + ki6.D0().v0().format(timeInMillis2);
+                        return fj6.D0().z0().format(timeInMillis2) + ", " + fj6.D0().v0().format(timeInMillis2);
                     }
-                    return ki6.D0().v0().format(timeInMillis2);
+                    return fj6.D0().v0().format(timeInMillis2);
                 }
-                return ki6.D0().x0().format(timeInMillis2);
+                return fj6.D0().x0().format(timeInMillis2);
             case 6:
                 return String.format("%02d", Integer.valueOf(i));
             case 7:
                 return String.format("%02d", Integer.valueOf(i));
             case 8:
-                boolean z = ki6.c0;
+                boolean z = fj6.c0;
                 int i5 = 12;
                 if (z) {
                     i2 = 24;
@@ -80,32 +80,32 @@ public final class sh implements sy7, re, uy7, bh3, f05, OnSuccessListener, OnFa
                 }
                 String format = String.format("%02d", Integer.valueOf(i5));
                 if (i >= 24) {
-                    return ki6.a0(null, null, 2131752690, format);
+                    return fj6.a0(null, null, 2131752690, format);
                 }
                 return format;
             case 9:
                 return String.format("%02d", Integer.valueOf(i));
             case 10:
                 if (i == 0) {
-                    return ki6.M0(2131744917, null);
+                    return fj6.M0(2131744884, null);
                 }
                 if (i >= 1 && i < 16) {
-                    return ki6.c0(i);
+                    return fj6.c0(i);
                 }
                 if (i == 16) {
-                    return ki6.c0(30);
+                    return fj6.c0(30);
                 }
                 if (i == 17) {
-                    return ki6.c0(60);
+                    return fj6.c0(60);
                 }
                 if (i == 18) {
-                    return ki6.c0(3600);
+                    return fj6.c0(3600);
                 }
                 if (i == 19) {
-                    return ki6.c0(86400);
+                    return fj6.c0(86400);
                 }
                 if (i == 20) {
-                    return ki6.c0(604800);
+                    return fj6.c0(604800);
                 }
                 return "";
             case 11:
@@ -116,29 +116,29 @@ public final class sh implements sy7, re, uy7, bh3, f05, OnSuccessListener, OnFa
             case 13:
                 switch (i) {
                     case 0:
-                        return ki6.M0(2131748728, null);
+                        return fj6.M0(2131748728, null);
                     case 1:
-                        return ki6.M0(2131750752, null);
+                        return fj6.M0(2131750752, null);
                     case 2:
-                        return ki6.M0(2131748322, null);
+                        return fj6.M0(2131748289, null);
                     case 3:
-                        return ki6.M0(2131754126, null);
+                        return fj6.M0(2131754126, null);
                     case 4:
-                        return ki6.M0(2131748301, null);
+                        return fj6.M0(2131748268, null);
                     case 5:
-                        return ki6.M0(2131748706, null);
+                        return fj6.M0(2131748706, null);
                     case 6:
-                        return ki6.M0(2131748708, null);
+                        return fj6.M0(2131748708, null);
                     case 7:
-                        return ki6.M0(2131753849, null);
+                        return fj6.M0(2131753849, null);
                     case 8:
-                        return ki6.M0(2131745121, null);
+                        return fj6.M0(2131745088, null);
                     case 9:
-                        return ki6.M0(2131747395, null);
+                        return fj6.M0(2131747362, null);
                     case 10:
-                        return ki6.M0(2131747400, null);
+                        return fj6.M0(2131747367, null);
                     default:
-                        return ki6.M0(2131751528, null);
+                        return fj6.M0(2131751528, null);
                 }
             case 14:
                 return String.format("%02d", Integer.valueOf(i));
@@ -150,11 +150,11 @@ public final class sh implements sy7, re, uy7, bh3, f05, OnSuccessListener, OnFa
     }
 
     @Override
-    public final void g(n59 n59Var) {
+    public final void g(f79 f79Var) {
         if (Log.isLoggable("FirebaseCrashlytics", 3)) {
             Log.d("FirebaseCrashlytics", "AnalyticsConnector now available.", null);
         }
-        n59Var.get().getClass();
+        f79Var.get().getClass();
         throw new ClassCastException();
     }
 
@@ -177,8 +177,8 @@ public final class sh implements sy7, re, uy7, bh3, f05, OnSuccessListener, OnFa
     @Override
     public final void onSuccess(Object obj) {
         Void r1 = (Void) obj;
-        boolean z = y21.a;
-        tg4.b("sms listener registered");
+        boolean z = z21.a;
+        ug4.b("sms listener registered");
     }
 
     @Override
@@ -198,6 +198,6 @@ public final class sh implements sy7, re, uy7, bh3, f05, OnSuccessListener, OnFa
     }
 
     @Override
-    public final void f(wy7 wy7Var, int i) {
+    public final void f(c08 c08Var, int i) {
     }
 }

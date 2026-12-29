@@ -5,27 +5,23 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class z9e extends TLMethod {
-    private int flags;
-    public boolean future;
-    public boolean past;
+    public w9c stargift;
+    public g8c to_id;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
+        return y1d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "stories.activateStealthMode";
+        return "payments.transferStarGift";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1471926630);
-        int flag = TLObject.setFlag(this.flags, 1, this.past);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.future);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeInt32(2132285290);
+        this.stargift.serializeToStream(outputSerializedData);
+        this.to_id.serializeToStream(outputSerializedData);
     }
 }

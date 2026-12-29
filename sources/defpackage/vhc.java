@@ -1,19 +1,26 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-public abstract class vhc extends TLObject {
-    public static vhc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -732254058) {
-            if (i != 982592842) {
-                tLObject = null;
-            } else {
-                tLObject = new TLObject();
-            }
-        } else {
-            tLObject = new TLObject();
-        }
-        return (vhc) TLObject.TLdeserialize("PasswordKdfAlgo", tLObject, inputSerializedData, i, z);
+import org.telegram.tgnet.OutputSerializedData;
+public final class vhc extends aec {
+    public String data;
+    public String text;
+
+    @Override
+    public final String getName() {
+        return "messageActionWebViewDataSentMe";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.text = inputSerializedData.readString(z);
+        this.data = inputSerializedData.readString(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1205698681);
+        outputSerializedData.writeString(this.text);
+        outputSerializedData.writeString(this.data);
     }
 }

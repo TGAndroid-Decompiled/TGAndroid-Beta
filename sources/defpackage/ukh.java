@@ -1,46 +1,121 @@
 package defpackage;
-public abstract class ukh {
-    public static we4 a(long j, int i, long j2, float f, float f2, float f3, float f4, ve4 ve4Var) {
-        float f5 = f4 - f3;
-        float max = Math.max(f, f3);
-        float min = Math.min(f2, f4);
-        if (f5 > 0.0f && max < min) {
-            float f6 = f2 - f;
-            if (min - max >= Math.min(f6, f5) / 2.0f) {
-                return new we4(j, i, j2, max - f, min - f, f6, f5, ve4Var);
-            }
-            return null;
-        }
-        return null;
+
+import sun.misc.Unsafe;
+public final class ukh extends z8f {
+    public final byte b;
+
+    public ukh(Unsafe unsafe, byte b) {
+        super(unsafe);
+        this.b = b;
     }
 
-    public static String b(String str, boolean z) {
-        String str2;
-        if (str != null) {
-            if (str.indexOf(58) <= 0) {
-                str2 = "";
-            } else {
-                str2 = str.substring(0, str.indexOf(58)).toLowerCase();
-            }
-            String lowerCase = str.toLowerCase();
-            if (!str.startsWith("@") && !str2.equals("tg")) {
-                if (!str2.equals("http") && !str2.equals("https") && !str2.equals("tonsite")) {
-                    return null;
-                }
-                String str3 = lowerCase.substring(str2.length() + 1).replaceFirst("^//", "").split("[/?#:]", 2)[0];
-                if (!str3.equals("telegra.ph") && !str3.equals("te.legra.ph") && !str3.equals("graph.org")) {
-                    if (!str3.equals("telegram.org") || !lowerCase.matches(".*telegram\\.org/(faq|privacy|blog).*")) {
-                        if (!z) {
-                            return "external";
-                        }
-                        return "in_app";
-                    }
-                    return "iv";
-                }
-                return "iv";
-            }
-            return "in_app";
+    @Override
+    public final double k(Object obj, long j) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
+            case 0:
+                return Double.longBitsToDouble(unsafe.getLong(obj, j));
+            default:
+                return Double.longBitsToDouble(unsafe.getLong(obj, j));
         }
-        return null;
+    }
+
+    @Override
+    public final float p(Object obj, long j) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
+            case 0:
+                return Float.intBitsToFloat(unsafe.getInt(obj, j));
+            default:
+                return Float.intBitsToFloat(unsafe.getInt(obj, j));
+        }
+    }
+
+    @Override
+    public final void s(Object obj, long j, boolean z) {
+        switch (this.b) {
+            case 0:
+                if (ilh.g) {
+                    ilh.c(obj, j, z ? (byte) 1 : (byte) 0);
+                    return;
+                } else {
+                    ilh.d(obj, j, z ? (byte) 1 : (byte) 0);
+                    return;
+                }
+            default:
+                if (ilh.g) {
+                    ilh.c(obj, j, z ? (byte) 1 : (byte) 0);
+                    return;
+                } else {
+                    ilh.d(obj, j, z ? (byte) 1 : (byte) 0);
+                    return;
+                }
+        }
+    }
+
+    @Override
+    public final void u(Object obj, long j, byte b) {
+        switch (this.b) {
+            case 0:
+                if (ilh.g) {
+                    ilh.c(obj, j, b);
+                    return;
+                } else {
+                    ilh.d(obj, j, b);
+                    return;
+                }
+            default:
+                if (ilh.g) {
+                    ilh.c(obj, j, b);
+                    return;
+                } else {
+                    ilh.d(obj, j, b);
+                    return;
+                }
+        }
+    }
+
+    @Override
+    public final void v(Object obj, long j, double d) {
+        switch (this.b) {
+            case 0:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                return;
+            default:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                return;
+        }
+    }
+
+    @Override
+    public final void w(Object obj, long j, float f) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
+            case 0:
+                unsafe.putInt(obj, j, Float.floatToIntBits(f));
+                return;
+            default:
+                unsafe.putInt(obj, j, Float.floatToIntBits(f));
+                return;
+        }
+    }
+
+    @Override
+    public final boolean x(Object obj, long j) {
+        switch (this.b) {
+            case 0:
+                if (ilh.g) {
+                    return ilh.j(obj, j);
+                }
+                return ilh.k(obj, j);
+            default:
+                if (ilh.g) {
+                    return ilh.j(obj, j);
+                }
+                return ilh.k(obj, j);
+        }
     }
 }

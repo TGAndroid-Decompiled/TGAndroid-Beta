@@ -1,5 +1,5 @@
 package defpackage;
-public abstract class pbg {
-    private static boolean zzey = false;
-    protected int zzex;
+
+import java.util.RandomAccess;
+public final class pbg extends m3 implements RandomAccess {
 }

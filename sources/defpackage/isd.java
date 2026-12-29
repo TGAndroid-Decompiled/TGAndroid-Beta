@@ -5,33 +5,33 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class isd extends TLMethod {
-    public v2c chatlist;
-    public ArrayList<p5c> peers = new ArrayList<>();
-    public String title;
+    public sbc bot;
+    public String lang_code;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
         TLObject tLObject;
-        if (283567014 != i) {
+        if (212278628 != i) {
             tLObject = null;
         } else {
-            tLObject = new TLObject();
+            ?? tLObject2 = new TLObject();
+            tLObject2.media = new ArrayList<>();
+            tLObject2.lang_codes = new ArrayList<>();
+            tLObject = tLObject2;
         }
-        return (x6d) TLObject.TLdeserialize("chatlists.exportedChatlistInvite", tLObject, inputSerializedData, i, z);
+        return (c9d) TLObject.TLdeserialize("bots.previewInfo", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "chatlists.exportChatlistInvite";
+        return "bots.getPreviewInfo";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2072885362);
-        this.chatlist.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.title);
-        Vector.serialize(outputSerializedData, this.peers);
+        outputSerializedData.writeInt32(1111143341);
+        this.bot.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.lang_code);
     }
 }

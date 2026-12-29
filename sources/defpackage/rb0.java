@@ -2,23 +2,23 @@ package defpackage;
 public final class rb0 {
     public final Integer a;
     public final Object b;
-    public final dv8 c;
+    public final ww8 c;
     public final lc0 d;
 
-    public rb0(Integer num, Object obj, dv8 dv8Var, lc0 lc0Var) {
+    public rb0(Integer num, Object obj, ww8 ww8Var, lc0 lc0Var) {
         this.a = num;
         if (obj != null) {
             this.b = obj;
-            this.c = dv8Var;
+            this.c = ww8Var;
             this.d = lc0Var;
             return;
         }
-        i1g.h("Null payload");
+        i3g.j("Null payload");
         throw null;
     }
 
     public static rb0 a(Object obj) {
-        return new rb0(null, obj, dv8.a, null);
+        return new rb0(null, obj, ww8.a, null);
     }
 
     public final boolean equals(Object obj) {

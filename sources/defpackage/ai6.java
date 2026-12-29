@@ -1,34 +1,37 @@
 package defpackage;
 
-import android.content.SharedPreferences;
+import org.telegram.ui.LocalTranslate.LocalTranslate;
 public final class ai6 implements Runnable {
     public final byte a;
-    public final ki6 b;
+    public final fi6 b;
     public final String c;
-    public final g66 d;
 
-    public ai6(ki6 ki6Var, String str, g66 g66Var, byte b) {
+    public ai6(fi6 fi6Var, String str, byte b) {
         this.a = b;
-        this.b = ki6Var;
+        this.b = fi6Var;
         this.c = str;
-        this.d = g66Var;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        g66 g66Var = this.d;
-        String str = this.c;
-        ki6 ki6Var = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                nm.h3(new ai6(ki6Var, str, g66Var, (byte) 1));
+                fi6 fi6Var = this.b;
+                String str = this.c;
+                int i = LocalTranslate.a;
+                if (!fi6Var.f) {
+                    fi6Var.e.b(str);
+                    return;
+                }
                 return;
             default:
-                SharedPreferences.Editor edit = gj7.g1().edit();
-                edit.putBoolean("langpack_patched" + str, true).apply();
-                g66Var.run();
-                ki6Var.Q = false;
+                fi6 fi6Var2 = this.b;
+                String str2 = this.c;
+                int i2 = LocalTranslate.a;
+                if (!fi6Var2.f) {
+                    fi6Var2.e.a(str2);
+                    return;
+                }
                 return;
         }
     }

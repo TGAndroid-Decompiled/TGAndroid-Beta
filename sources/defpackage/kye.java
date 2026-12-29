@@ -1,86 +1,46 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.SharedPreferences;
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.e;
-public final class kye implements View.OnClickListener {
-    public final byte a;
-    public final Object b;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class kye extends Drawable {
+    public final Paint a = new Paint(1);
+    public final RectF b = new RectF();
+    public final int c;
+    public final rye d;
 
-    public kye(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public kye(rye ryeVar, int i) {
+        this.d = ryeVar;
+        this.c = i;
     }
 
     @Override
-    public final void onClick(View view) {
-        int i;
-        float f;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((yye) obj).dismiss();
-                return;
-            case 1:
-                yv1 yv1Var = ((ct1) obj).H;
-                if (!yv1Var.getMessagesController().o4.p(yv1Var.a())) {
-                    i = ((e) yv1Var).currentAccount;
-                    SharedPreferences.Editor edit = gj7.w1(i).c4.edit();
-                    edit.putInt("dialog_show_translate_count" + yv1Var.a(), 14).commit();
-                    yv1Var.showDialog(new lt8((e) yv1Var, 13, false));
-                } else {
-                    i0f i0fVar = yv1Var.getMessagesController().o4;
-                    long a = yv1Var.a();
-                    i0fVar.M(a, !i0fVar.C(a));
-                }
-                yv1Var.Sd(true);
-                return;
-            case 2:
-                ((a5f) obj).dismiss();
-                return;
-            case 3:
-                e21.w((Activity) obj, "https://fragment.com/", false);
-                return;
-            case 4:
-                ((zmf) obj).dismiss();
-                return;
-            case 5:
-                hpf hpfVar = (hpf) obj;
-                if (!hpfVar.y && hpfVar.r && !hpfVar.h.b()) {
-                    hpfVar.h.setProgress(0.0f);
-                    hpfVar.h.d();
-                    return;
-                }
-                return;
-            case 6:
-                xqf xqfVar = (xqf) obj;
-                xqfVar.b(!xqfVar.H);
-                return;
-            case 7:
-                irf irfVar = ((mrf) obj).c;
-                irfVar.requestFocus();
-                nm.J3(irfVar);
-                return;
-            case 8:
-                ((kmf) obj).run();
-                return;
-            default:
-                wa7 wa7Var = (wa7) obj;
-                ni2 ni2Var = (ni2) wa7Var.b;
-                ni2Var.c(!ni2Var.b(), true);
-                ((TextView) wa7Var.d).setEnabled(((ni2) wa7Var.b).b());
-                ViewPropertyAnimator animate = ((TextView) wa7Var.d).animate();
-                if (((ni2) wa7Var.b).b()) {
-                    f = 1.0f;
-                } else {
-                    f = 0.5f;
-                }
-                animate.alpha(f).start();
-                return;
-        }
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        RectF rectF = this.b;
+        rectF.set(bounds);
+        float f = this.c;
+        rectF.inset(f, f);
+        float height = rectF.height() / 2.0f;
+        int u0 = yle.u0(yle.I5, this.d.e);
+        Paint paint = this.a;
+        paint.setColor(u0);
+        canvas.drawRoundRect(rectF, height, height, paint);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

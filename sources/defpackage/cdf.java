@@ -1,9 +1,8 @@
 package defpackage;
-public final class cdf extends Exception {
-    public final dt4 a;
-
-    public cdf(Throwable th, dt4 dt4Var) {
-        super(th);
-        this.a = dt4Var;
-    }
+public final class cdf {
+    public final float[] a = new float[20];
+    public final long[] b = new long[20];
+    public float c = 0.0f;
+    public int d = 0;
+    public int e = 0;
 }

@@ -1,39 +1,33 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.widget.ImageView;
-public final class vb8 extends xb8 {
-    public int K;
-    public final uc8 L;
-
-    public vb8(uc8 uc8Var, Context context, wie wieVar) {
-        super(context, wieVar);
-        this.L = uc8Var;
-        this.K = 0;
+import java.util.ArrayList;
+import java.util.regex.Pattern;
+public abstract class vb8 {
+    static {
+        Pattern.compile("(....|\\.\\.)(\\[(.*)\\])?");
     }
 
-    @Override
-    public final void a() {
-        uc8 uc8Var = this.L;
-        if (uc8Var.getParentActivity() != null) {
-            nm.p3(uc8Var.getParentActivity(), uc8Var.isLightStatusBar());
-        }
-        int actionBarButtonColor = getActionBarButtonColor();
-        if (this.K != actionBarButtonColor) {
-            ImageView imageView = uc8Var.N;
-            if (imageView != null) {
-                this.K = actionBarButtonColor;
-                imageView.setColorFilter(new PorterDuffColorFilter(actionBarButtonColor, PorterDuff.Mode.SRC_IN));
-            }
-            ImageView imageView2 = uc8Var.O;
-            if (imageView2 != null) {
-                this.K = actionBarButtonColor;
-                imageView2.setColorFilter(new PorterDuffColorFilter(actionBarButtonColor, PorterDuff.Mode.SRC_IN));
+    public static String a(g01 g01Var, String str) {
+        ox2 parent = g01Var.getParent();
+        ArrayList arrayList = ((yi0) parent).b;
+        int size = arrayList.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            g01 g01Var2 = (g01) obj;
+            if (g01Var2.getType().equals(g01Var.getType())) {
+                if (g01Var2 == g01Var) {
+                    break;
+                }
+                i++;
             }
         }
-        uc8Var.S0();
-        uc8Var.L0();
+        String concat = String.format("/%s[%d]", g01Var.getType(), Integer.valueOf(i)).concat(str);
+        if (parent instanceof g01) {
+            return a((g01) parent, concat);
+        }
+        return concat;
     }
 }

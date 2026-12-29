@@ -1,21 +1,15 @@
 package defpackage;
-public final class kr4 extends vy2 {
-    public Object a;
-    public int b;
-    public final dy3 c;
-    public dy3 d;
-    public fr4 e;
-    public j0a f;
+public final class kr4 implements fr4 {
+    public final j75 a;
+    public final y93 b;
 
-    public kr4(dy3 dy3Var, uy2 uy2Var) {
-        super(uy2Var);
-        this.c = dy3Var;
+    public kr4(j75 j75Var, y93 y93Var) {
+        this.a = j75Var;
+        this.b = y93Var;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.b |= Integer.MIN_VALUE;
-        return this.c.f(null, this);
+    public final java.lang.Object f(defpackage.gr4 r9, defpackage.wy2 r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kr4.f(gr4, wy2):java.lang.Object");
     }
 }

@@ -3,7 +3,7 @@ package org.telegram.ui.Components;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import java.util.ArrayList;
-public final class k extends za4 {
+public final class k extends ab4 {
     public final l o;
 
     public k(l lVar, l lVar2) {
@@ -51,7 +51,7 @@ public final class k extends za4 {
             } else {
                 i3 = 2131754926;
             }
-            v4Var.o(ki6.M0(i3, null));
+            v4Var.o(fj6.M0(i3, null));
         } else if (i == 4) {
             Rect rect2 = chatActivityEnterView.L4;
             RectF rectF2 = lVar.O;
@@ -62,7 +62,7 @@ public final class k extends za4 {
             } else {
                 i2 = 2131754931;
             }
-            v4Var.o(ki6.M0(i2, null));
+            v4Var.o(fj6.M0(i2, null));
         }
     }
 }

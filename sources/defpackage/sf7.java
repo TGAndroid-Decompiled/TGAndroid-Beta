@@ -1,88 +1,81 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
 import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class sf7 implements RequestDelegate {
-    public final byte a = 1;
-    public final long b;
-    public final int c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
+public final class sf7 implements nbf {
+    public final byte a;
+    public final mk7 b;
 
-    public sf7(gj7 gj7Var, qzc qzcVar, long j, d8f d8fVar, int i) {
-        this.d = gj7Var;
-        this.e = qzcVar;
-        this.b = j;
-        this.f = d8fVar;
-        this.c = i;
+    public sf7(mk7 mk7Var, byte b) {
+        this.a = b;
+        this.b = mk7Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
+        int i = 0;
+        mk7 mk7Var = this.b;
         switch (b) {
             case 0:
-                gj7 gj7Var = (gj7) obj3;
-                qzc qzcVar = (qzc) obj2;
-                d8f d8fVar = (d8f) obj;
-                ConcurrentHashMap concurrentHashMap = gj7Var.o1;
-                if (tL_error == null) {
-                    vid vidVar = (vid) tLObject;
-                    rzc rzcVar = vidVar.full_user;
-                    int size = vidVar.users.size();
-                    int i = 0;
-                    while (true) {
-                        if (i < size) {
-                            qzc qzcVar2 = vidVar.users.get(i);
-                            if (qzcVar2 != null) {
-                                long j = qzcVar2.id;
-                                if (j == qzcVar.id && qzcVar2.bot && !qzcVar2.min) {
-                                    Integer num = (Integer) concurrentHashMap.get(Long.valueOf(j));
-                                    if (num == null || qzcVar2.bot_info_version > num.intValue()) {
-                                        concurrentHashMap.put(Long.valueOf(qzcVar2.id), Integer.valueOf(qzcVar2.bot_info_version));
-                                    }
-                                }
-                            }
-                            i++;
-                        }
-                    }
-                    gj7Var.q4(vidVar.users, false);
-                    gj7Var.j4(vidVar.chats, false);
-                    rzc rzcVar2 = vidVar.full_user;
-                    rzcVar2.user = gj7Var.b2(Long.valueOf(rzcVar2.id));
-                    gj7Var.getMessagesStorage().q2(rzcVar, false);
-                    gj7Var.S1().p0(this.b, rzcVar.stories);
-                    sg2 e = sg2.e(gj7Var.currentAccount);
-                    rzc rzcVar3 = vidVar.full_user;
-                    e.p(rzcVar3.id, rzcVar3.wallpaper);
-                    if (d8fVar != null) {
-                        d8fVar.a(rzcVar);
-                    }
-                    nm.h3(new qv6(gj7Var, rzcVar, qzcVar, this.c, (byte) 1));
+                Long l = (Long) obj;
+                nm.h3(new yf7(mk7Var, (p7d) obj2, (byte) 0));
+                return;
+            case 1:
+                o7d o7dVar = (o7d) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                if (o7dVar instanceof p7d) {
+                    mk7Var.j5((p7d) o7dVar);
                     return;
                 }
-                nm.h3(new zd7(gj7Var, qzcVar, (byte) 0));
+                return;
+            case 2:
+                y1d y1dVar = (y1d) obj;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                if (y1dVar != null) {
+                    mk7Var.d4(y1dVar, false);
+                }
+                nm.h3(new ze7(mk7Var, (byte) 29));
+                return;
+            case 3:
+                y1d y1dVar2 = (y1d) obj;
+                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
+                if (y1dVar2 != null) {
+                    mk7Var.d4(y1dVar2, false);
+                }
+                nm.h3(new ei7(mk7Var, (byte) 1));
+                return;
+            case 4:
+                o7d o7dVar2 = (o7d) obj;
+                TLRPC.TL_error tL_error4 = (TLRPC.TL_error) obj2;
+                if (o7dVar2 instanceof p7d) {
+                    mk7Var.j5((p7d) o7dVar2);
+                    return;
+                }
+                return;
+            case 5:
+                ded dedVar = (ded) obj;
+                TLRPC.TL_error tL_error5 = (TLRPC.TL_error) obj2;
+                if (dedVar != null) {
+                    mk7Var.u5 = dedVar;
+                }
+                ArrayList arrayList = mk7Var.t5;
+                int size = arrayList.size();
+                while (i < size) {
+                    Object obj3 = arrayList.get(i);
+                    i++;
+                    ((ubf) obj3).a(Boolean.valueOf(mk7Var.u5 instanceof eed));
+                }
+                mk7Var.t5 = null;
                 return;
             default:
-                g19 g19Var = (g19) obj3;
-                g19Var.getClass();
-                nm.h3(new tf(g19Var, tLObject, (xl7) obj2, this.b, this.c, (ArrayList) obj));
+                y1d y1dVar3 = (y1d) obj;
+                TLRPC.TL_error tL_error6 = (TLRPC.TL_error) obj2;
+                if (y1dVar3 != null) {
+                    mk7Var.d4(y1dVar3, false);
+                    return;
+                }
                 return;
         }
-    }
-
-    public sf7(g19 g19Var, xl7 xl7Var, long j, int i, ArrayList arrayList) {
-        this.d = g19Var;
-        this.e = xl7Var;
-        this.b = j;
-        this.c = i;
-        this.f = arrayList;
     }
 }

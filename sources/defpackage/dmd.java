@@ -1,27 +1,29 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class dmd extends TLMethod {
-    public long secure_secret_id;
-    public m7c value;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return fnc.a(inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.Vector;
+public final class dmd extends TLObject {
+    public ArrayList<kvc> requests;
+    public lvc session;
 
     @Override
     public final String getName() {
-        return "account.saveSecureValue";
+        return "wallet.tonConnectPending";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.session = lvc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.requests = Vector.deserialize(inputSerializedData, new akd((byte) 9), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1986010339);
-        this.value.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt64(this.secure_secret_id);
+        outputSerializedData.writeInt32(-2050952924);
+        this.session.serializeToStream(outputSerializedData);
+        Vector.serialize(outputSerializedData, this.requests);
     }
 }

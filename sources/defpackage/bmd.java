@@ -2,40 +2,29 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class bmd extends TLMethod {
-    public h3c after_id;
-    private int flags;
-    public h3c id;
-    public boolean unsave;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
-    }
+public final class bmd extends TLObject {
+    public byte[] body;
+    public String destination;
+    public long value;
 
     @Override
     public final String getName() {
-        return "account.saveMusic";
+        return "walletStakingPrepared";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.destination = inputSerializedData.readString(z);
+        this.value = inputSerializedData.readInt64(z);
+        this.body = inputSerializedData.readByteArray(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1301859671);
-        boolean z = true;
-        int flag = TLObject.setFlag(this.flags, 1, this.unsave);
-        this.flags = flag;
-        if (this.after_id == null) {
-            z = false;
-        }
-        int flag2 = TLObject.setFlag(flag, 2, z);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        this.id.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.after_id.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(1050820527);
+        outputSerializedData.writeString(this.destination);
+        outputSerializedData.writeInt64(this.value);
+        outputSerializedData.writeByteArray(this.body);
     }
 }

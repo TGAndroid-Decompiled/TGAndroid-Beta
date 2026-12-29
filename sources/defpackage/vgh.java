@@ -1,55 +1,17 @@
 package defpackage;
+public final class vgh implements s08 {
+    public static final vgh a = new Object();
 
-import java.util.Arrays;
-public final class vgh extends thh {
-    public final long a;
-
-    public vgh(long j) {
-        this.a = j;
+    static {
+        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)), 11)));
     }
 
     @Override
-    public final int compareTo(Object obj) {
-        thh thhVar = (thh) obj;
-        if (zza() != thhVar.zza()) {
-            return zza() - thhVar.zza();
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
         }
-        int i = (Math.abs(this.a) > Math.abs(((vgh) thhVar).a) ? 1 : (Math.abs(this.a) == Math.abs(((vgh) thhVar).a) ? 0 : -1));
-        if (i < 0) {
-            return -1;
-        }
-        if (i > 0) {
-            return 1;
-        }
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && vgh.class == obj.getClass() && this.a == ((vgh) obj).a) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(zza()), Long.valueOf(this.a)});
-    }
-
-    public final String toString() {
-        return Long.toString(this.a);
-    }
-
-    @Override
-    public final int zza() {
-        byte b;
-        if (this.a >= 0) {
-            b = 0;
-        } else {
-            b = 32;
-        }
-        return thh.c(b);
+        throw new ClassCastException();
     }
 }

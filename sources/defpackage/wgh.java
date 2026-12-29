@@ -1,6 +1,20 @@
 package defpackage;
-public abstract class wgh {
-    public static defpackage.ps4 a(android.content.Context r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wgh.a(android.content.Context):ps4");
-    }
+public interface wgh {
+    void a(Object obj, ovf ovfVar);
+
+    void b(Object obj, byte[] bArr, int i, int i2, qt6 qt6Var);
+
+    boolean c(a8h a8hVar, a8h a8hVar2);
+
+    int d(a8h a8hVar);
+
+    boolean e(Object obj);
+
+    int f(a8h a8hVar);
+
+    a8h zze();
+
+    void zzf(Object obj);
+
+    void zzg(Object obj, Object obj2);
 }

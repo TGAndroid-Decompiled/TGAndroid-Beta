@@ -1,19 +1,29 @@
 package defpackage;
-public final class sl3 extends tb6 {
-    public final ym3 I;
-    public final tl3 J;
 
-    public sl3(tl3 tl3Var, ym3 ym3Var) {
-        this.J = tl3Var;
-        this.I = ym3Var;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+public final class sl3 extends sn0 {
+    @Override
+    public final int I1() {
+        return nm.M(48.0f);
     }
 
     @Override
-    public final int Q0() {
-        ym3 ym3Var = this.I;
-        if (ym3Var.s == 0 && this.J.d0.F3() && ym3Var.w == 2) {
-            return 1;
-        }
-        return 0;
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
     }
 }

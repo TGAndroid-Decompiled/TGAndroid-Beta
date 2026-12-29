@@ -1,24 +1,20 @@
 package defpackage;
+public final class sqh {
+    public final Long a;
+    public final jqh b;
+    public final iph c;
+    public final Integer d;
+    public final Integer e;
+    public final Integer f;
+    public final Integer g;
 
-import java.util.List;
-public abstract class sqh {
-    public static void a(nmb nmbVar, int i, nv2 nv2Var) {
-        long G = nmbVar.G(i);
-        List S = nmbVar.S(G);
-        if (!S.isEmpty()) {
-            if (i != nmbVar.n0() - 1) {
-                long G2 = nmbVar.G(i + 1) - nmbVar.G(i);
-                if (G2 > 0) {
-                    nv2Var.accept(new m63(G, G2, S));
-                    return;
-                }
-                return;
-            }
-            vce.a();
-        }
-    }
-
-    public static void b(defpackage.nmb r12, defpackage.wmb r13, defpackage.nv2 r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sqh.b(nmb, wmb, nv2):void");
+    public sqh(bi4 bi4Var) {
+        this.a = (Long) bi4Var.a;
+        this.b = (jqh) bi4Var.b;
+        this.c = (iph) bi4Var.c;
+        this.d = (Integer) bi4Var.d;
+        this.e = (Integer) bi4Var.e;
+        this.f = (Integer) bi4Var.f;
+        this.g = (Integer) bi4Var.h;
     }
 }

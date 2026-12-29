@@ -1,151 +1,57 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.NoSuchElementException;
-public final class d71 implements Iterator {
-    public final byte a = 2;
-    public int b = 0;
-    public final int c;
-    public final Object d;
-
-    public d71(ifg ifgVar) {
-        this.d = ifgVar;
-        this.c = ifgVar.size();
-    }
-
-    @Override
-    public final boolean hasNext() {
-        switch (this.a) {
-            case 0:
-                if (this.b < this.c) {
-                    return true;
-                }
-                return false;
-            case 1:
-                if (this.b < this.c) {
-                    return true;
-                }
-                return false;
-            case 2:
-                if (this.b < this.c) {
-                    return true;
-                }
-                return false;
-            case 3:
-                if (this.b < this.c) {
-                    return true;
-                }
-                return false;
-            case 4:
-                if (this.b < this.c) {
-                    return true;
-                }
-                return false;
-            default:
-                if (this.b < this.c) {
-                    return true;
-                }
-                return false;
+import java.io.InputStream;
+import java.util.ArrayDeque;
+import java.util.Arrays;
+public abstract class d71 {
+    public static byte[] a(ArrayDeque arrayDeque, int i) {
+        if (arrayDeque.isEmpty()) {
+            return new byte[0];
         }
-    }
-
-    @Override
-    public final Object next() {
-        byte b = this.a;
-        int i = this.c;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                int i2 = this.b;
-                if (i2 < i) {
-                    this.b = i2 + 1;
-                    return Byte.valueOf(((g71) obj).m(i2));
-                }
-                ua5.n();
-                return null;
-            case 1:
-                try {
-                    int i3 = this.b;
-                    this.b = i3 + 1;
-                    return Byte.valueOf(((ifg) obj).h(i3));
-                } catch (IndexOutOfBoundsException e) {
-                    throw new NoSuchElementException(e.getMessage());
-                }
-            case 2:
-                int i4 = this.b;
-                if (i4 < i) {
-                    this.b = i4 + 1;
-                    return Byte.valueOf(((dxg) obj).g(i4));
-                }
-                ua5.n();
-                return null;
-            case 3:
-                int i5 = this.b;
-                if (i5 < i) {
-                    this.b = i5 + 1;
-                    return Byte.valueOf(((rch) obj).g(i5));
-                }
-                ua5.n();
-                return null;
-            case 4:
-                int i6 = this.b;
-                if (i6 < i) {
-                    this.b = i6 + 1;
-                    return Byte.valueOf(((tkh) obj).k(i6));
-                }
-                ua5.n();
-                return null;
-            default:
-                int i7 = this.b;
-                if (i7 < i) {
-                    this.b = i7 + 1;
-                    return Byte.valueOf(((xfi) obj).g(i7));
-                }
-                ua5.n();
-                return null;
+        byte[] bArr = (byte[]) arrayDeque.remove();
+        if (bArr.length == i) {
+            return bArr;
         }
-    }
-
-    @Override
-    public final void remove() {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            case 3:
-                throw new UnsupportedOperationException();
-            case 4:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
+        int length = i - bArr.length;
+        byte[] copyOf = Arrays.copyOf(bArr, i);
+        while (length > 0) {
+            byte[] bArr2 = (byte[]) arrayDeque.remove();
+            int min = Math.min(length, bArr2.length);
+            System.arraycopy(bArr2, 0, copyOf, i - length, min);
+            length -= min;
         }
+        return copyOf;
     }
 
-    public d71(dxg dxgVar) {
-        this.d = dxgVar;
-        this.c = dxgVar.h();
-    }
-
-    public d71(rch rchVar) {
-        this.d = rchVar;
-        this.c = rchVar.k();
-    }
-
-    public d71(xfi xfiVar) {
-        this.d = xfiVar;
-        this.c = xfiVar.h();
-    }
-
-    public d71(tkh tkhVar) {
-        this.d = tkhVar;
-        this.c = tkhVar.g();
-    }
-
-    public d71(g71 g71Var) {
-        this.d = g71Var;
-        this.c = g71Var.size();
+    public static byte[] b(InputStream inputStream) {
+        int i;
+        inputStream.getClass();
+        ArrayDeque arrayDeque = new ArrayDeque(20);
+        int i2 = 128;
+        int i3 = 0;
+        while (i3 < 2147483639) {
+            int min = Math.min(i2, 2147483639 - i3);
+            byte[] bArr = new byte[min];
+            arrayDeque.add(bArr);
+            int i4 = 0;
+            while (i4 < min) {
+                int read = inputStream.read(bArr, i4, min - i4);
+                if (read == -1) {
+                    return a(arrayDeque, i3);
+                }
+                i4 += read;
+                i3 += read;
+            }
+            if (i2 < 4096) {
+                i = 4;
+            } else {
+                i = 2;
+            }
+            i2 = xsh.e(i2 * i);
+        }
+        if (inputStream.read() == -1) {
+            return a(arrayDeque, 2147483639);
+        }
+        throw new OutOfMemoryError("input is too large to fit in a byte array");
     }
 }

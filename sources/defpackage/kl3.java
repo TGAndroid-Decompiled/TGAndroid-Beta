@@ -1,269 +1,73 @@
 package defpackage;
 
-import android.graphics.Point;
-import android.view.View;
+import android.app.Activity;
+import android.text.TextUtils;
+import android.view.MotionEvent;
 import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stories;
-public final class kl3 implements yz1, bf9 {
-    public final zm3 a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class kl3 extends ChatActivityEnterView {
+    public final an3 A9;
 
-    public kl3(zm3 zm3Var) {
-        this.a = zm3Var;
+    public kl3(an3 an3Var, Activity activity, tm3 tm3Var) {
+        super(activity, tm3Var, null, false, null);
+        this.A9 = an3Var;
     }
 
     @Override
-    public final pv1 D() {
-        return null;
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        int i;
+        if (motionEvent.getAction() == 0) {
+            an3 an3Var = this.A9;
+            Activity parentActivity = an3Var.getParentActivity();
+            i = ((e) an3Var).classGuid;
+            nm.a3(parentActivity, i);
+        }
+        return super.dispatchTouchEvent(motionEvent);
     }
 
     @Override
-    public final boolean I0() {
-        return false;
+    public final int getMessagesCount() {
+        CharSequence fieldText;
+        an3 an3Var = this.A9;
+        int i = an3Var.X0;
+        kl3 kl3Var = an3Var.G1;
+        if (kl3Var == null) {
+            fieldText = "";
+        } else {
+            fieldText = kl3Var.getFieldText();
+        }
+        return Math.max(1, i + (!TextUtils.isEmpty(fieldText) ? 1 : 0));
     }
 
     @Override
-    public final boolean M() {
-        return true;
-    }
-
-    @Override
-    public final boolean d() {
-        return false;
-    }
-
-    @Override
-    public final boolean mo11e(float f, float f2, int i, View view) {
-        boolean z = view instanceof t39;
-        zm3 zm3Var = this.a;
-        if (z) {
-            t39 t39Var = (t39) view;
-            if (t39Var.r0) {
-                zm3Var.q5(t39Var.getDialogId(), view);
-                return true;
+    public final long getStarsPrice() {
+        an3 an3Var = this.A9;
+        ArrayList arrayList = an3Var.N2;
+        if (arrayList == null) {
+            return 0L;
+        }
+        int size = arrayList.size();
+        int i = 0;
+        long j = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            long longValue = ((Long) obj).longValue();
+            long Q1 = an3Var.getMessagesController().Q1(longValue);
+            if (Q1 <= 0 && longValue > 0) {
+                Q1 = gj3.j(an3Var.getMessagesController().R2(longValue));
             }
+            j += Q1;
         }
-        hm3 hm3Var = zm3Var.G0;
-        sc8 sc8Var = hm3Var.e0;
-        return zm3Var.L4(view, i, f, hm3Var.h0);
+        return j;
     }
 
     @Override
-    public final int f() {
-        return 0;
-    }
-
-    @Override
-    public final cic g() {
-        return null;
-    }
-
-    @Override
-    public final int g0() {
-        return 0;
-    }
-
-    @Override
-    public final void j() {
-        Point point = nm.q;
-        if (point.x > point.y) {
-            this.a.finishPreviewFragment();
-        }
-    }
-
-    @Override
-    public final TL_stories.StoryItem j0() {
-        return null;
-    }
-
-    @Override
-    public final boolean l0(long j) {
-        return false;
-    }
-
-    @Override
-    public final void o(CharSequence charSequence, boolean z, int i, int i2, long j) {
-        zm3 zm3Var = this.a;
-        ArrayList arrayList = zm3Var.N2;
-        if (zm3Var.H2 != null && !arrayList.isEmpty()) {
-            ArrayList arrayList2 = new ArrayList();
-            for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                arrayList2.add(wl7.a(((Long) zm3Var.N2.get(i3)).longValue(), 0L));
-            }
-            zm3Var.H2.t(zm3Var, arrayList2, charSequence, false, z, i, i2, null);
-        }
-    }
-
-    @Override
-    public final boolean o0() {
-        return false;
-    }
-
-    @Override
-    public final void p(float f) {
-        Point point = nm.q;
-        if (point.x > point.y) {
-            this.a.movePreviewFragment(f);
-        }
-    }
-
-    @Override
-    public final void p0(CharSequence charSequence, boolean z, boolean z2) {
-        zm3 zm3Var = this.a;
-        nm.i3(new nk3(zm3Var, (byte) 18), 100L);
-        ana anaVar = zm3Var.L2;
-        if (anaVar != null) {
-            if (z) {
-                if (anaVar.h) {
-                    anaVar.e(charSequence, true);
-                    return;
-                }
-                return;
-            }
-            zg3 zg3Var = zm3Var.M2;
-            if (zg3Var != null) {
-                nm.r(zg3Var);
-            }
-            zg3 zg3Var2 = new zg3(this, charSequence, (byte) 5);
-            zm3Var.M2 = zg3Var2;
-            nm.i3(zg3Var2, 1000L);
-        }
-    }
-
-    @Override
-    public final o6d q() {
-        return null;
-    }
-
-    @Override
-    public final boolean u0() {
-        return false;
-    }
-
-    @Override
-    public final void A0() {
-    }
-
-    @Override
-    public final void B() {
-    }
-
-    @Override
-    public final void B0() {
-    }
-
-    @Override
-    public final void G() {
-    }
-
-    @Override
-    public final void J0() {
-    }
-
-    @Override
-    public final void K0() {
-    }
-
-    @Override
-    public final void N0() {
-    }
-
-    @Override
-    public final void Q0() {
-    }
-
-    @Override
-    public final void S() {
-    }
-
-    @Override
-    public final void U() {
-    }
-
-    @Override
-    public final void V() {
-    }
-
-    @Override
-    public final void a() {
-    }
-
-    @Override
-    public final void b() {
-    }
-
-    @Override
-    public final void h() {
-    }
-
-    @Override
-    public final void l() {
-    }
-
-    @Override
-    public final void l1() {
-    }
-
-    @Override
-    public final void m() {
-    }
-
-    @Override
-    public final void q0() {
-    }
-
-    @Override
-    public final void r1() {
-    }
-
-    @Override
-    public final void u1() {
-    }
-
-    @Override
-    public final void x() {
-    }
-
-    @Override
-    public final void z0() {
-    }
-
-    @Override
-    public final void F0(CharSequence charSequence) {
-    }
-
-    @Override
-    public final void O0(int i) {
-    }
-
-    @Override
-    public final void R0(boolean z) {
-    }
-
-    @Override
-    public final void a0(int i) {
-    }
-
-    @Override
-    public final void i(float f) {
-    }
-
-    @Override
-    public final void k(boolean z) {
-    }
-
-    @Override
-    public final void y(boolean z) {
-    }
-
-    @Override
-    public final void v(float f, int i) {
-    }
-
-    @Override
-    public final void D0(View view, CharSequence charSequence, boolean z) {
-    }
-
-    @Override
-    public final void h1(int i, int i2, int i3, long j, long j2, boolean z) {
+    public final void l1(float f) {
+        an3 an3Var = this.A9;
+        an3Var.D1.setInputBubbleHeight(f);
+        an3Var.V2();
+        an3Var.W2();
     }
 }

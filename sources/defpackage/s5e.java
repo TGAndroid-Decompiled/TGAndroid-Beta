@@ -1,39 +1,46 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class s5e extends TLMethod {
-    public p5c boost_peer;
+    public NativeByteBuffer data;
+    public b6c file;
     private int flags;
+    public a6c peer;
+    public long random_id;
+    public boolean silent;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserialize(inputSerializedData, i, z, new dhd((byte) 24));
+        return ogd.a(inputSerializedData, i, z);
+    }
+
+    @Override
+    public final void freeResources() {
+        NativeByteBuffer nativeByteBuffer;
+        if (!this.disableFree && (nativeByteBuffer = this.data) != null) {
+            nativeByteBuffer.reuse();
+            this.data = null;
+        }
     }
 
     @Override
     public final String getName() {
-        return "payments.getPremiumGiftCodeOptions";
+        return "messages.sendEncryptedFile";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(660060756);
-        int i = this.flags;
-        if (this.boost_peer != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 1, z);
+        outputSerializedData.writeInt32(1431914525);
+        int flag = TLObject.setFlag(this.flags, 1, this.silent);
         this.flags = flag;
         outputSerializedData.writeInt32(flag);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.boost_peer.serializeToStream(outputSerializedData);
-        }
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.random_id);
+        outputSerializedData.writeByteBuffer(this.data);
+        this.file.serializeToStream(outputSerializedData);
     }
 }

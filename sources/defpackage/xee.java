@@ -1,18 +1,27 @@
 package defpackage;
-public final class xee {
-    public xh9 a;
-    public boolean b;
-    public sc4[] c;
-    public char d;
 
-    public final t4g a() {
-        boolean z;
-        if (this.a != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        dvh.a("execute parameter required", z);
-        return new t4g(this, this.c, this.b, this.d);
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class xee extends TLMethod {
+    public ArrayList<String> id;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return fmd.a(inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "wallet.getTransactionsByIDs";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-2128811338);
+        Vector.serializeString(outputSerializedData, this.id);
     }
 }

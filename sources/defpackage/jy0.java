@@ -6,8 +6,8 @@ import android.view.View;
 public final class jy0 extends vq0 {
     public final ny0 s;
 
-    public jy0(ny0 ny0Var, Context context, wie wieVar) {
-        super(context, wieVar);
+    public jy0(ny0 ny0Var, Context context, ule uleVar) {
+        super(context, uleVar);
         this.s = ny0Var;
     }
 

@@ -1,5 +1,5 @@
 package defpackage;
-public final class nx0 implements n32, f05, re {
+public final class nx0 implements o32, g05, re {
     public final ny0 a;
 
     public nx0(ny0 ny0Var) {

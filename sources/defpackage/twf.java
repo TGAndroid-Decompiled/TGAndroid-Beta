@@ -1,43 +1,13 @@
 package defpackage;
 
-import android.content.pm.PackageInfo;
-import android.os.Build;
-import java.lang.reflect.InvocationTargetException;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public final class twf extends qp {
-    public final Pattern d;
+import android.graphics.Matrix;
+import android.graphics.RectF;
+public final class twf {
+    public final RectF a;
+    public final Matrix b;
 
-    public twf() {
-        super("ALGORITHMIC_DARKENING", "ALGORITHMIC_DARKENING");
-        this.d = Pattern.compile("\\A\\d+");
-    }
-
-    @Override
-    public final boolean b() {
-        int i;
-        PackageInfo packageInfo;
-        boolean b = super.b();
-        if (b && (i = Build.VERSION.SDK_INT) < 29) {
-            boolean z = swf.a;
-            if (i >= 26) {
-                packageInfo = hx5.c();
-            } else {
-                try {
-                    packageInfo = swf.b();
-                } catch (ClassNotFoundException | IllegalAccessException | NoSuchMethodException | InvocationTargetException unused) {
-                    packageInfo = null;
-                }
-            }
-            if (packageInfo == null) {
-                return false;
-            }
-            Matcher matcher = this.d.matcher(packageInfo.versionName);
-            if (!matcher.find() || Integer.parseInt(packageInfo.versionName.substring(matcher.start(), matcher.end())) < 105) {
-                return false;
-            }
-            return true;
-        }
-        return b;
+    public twf(RectF rectF, Matrix matrix) {
+        this.a = rectF;
+        this.b = matrix;
     }
 }

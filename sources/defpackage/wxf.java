@@ -1,31 +1,27 @@
 package defpackage;
 
-import android.graphics.Canvas;
-public abstract class wxf {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
+import java.util.Comparator;
+public final class wxf implements Comparator {
+    public final byte a;
 
-    public wxf(int i, int i2, int i3, int i4) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-    }
-
-    public abstract Canvas a();
-
-    public abstract void b();
-
-    public abstract void c(Canvas canvas, float f);
-
-    public abstract void d();
-
-    public boolean e() {
-        return true;
-    }
-
-    public void f() {
+    @Override
+    public final int compare(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                int i = (t9f.h(((Integer) obj).intValue()).c0 > t9f.h(((Integer) obj2).intValue()).c0 ? 1 : (t9f.h(((Integer) obj).intValue()).c0 == t9f.h(((Integer) obj2).intValue()).c0 ? 0 : -1));
+                if (i > 0) {
+                    return 1;
+                }
+                if (i < 0) {
+                    return -1;
+                }
+                return 0;
+            case 1:
+                return Integer.compare(((a1g) obj).a.b, ((a1g) obj2).a.b);
+            case 2:
+                return Long.compare(((z0g) obj).b, ((z0g) obj2).b);
+            default:
+                return Long.compare(((w1g) obj2).A, ((w1g) obj).A);
+        }
     }
 }

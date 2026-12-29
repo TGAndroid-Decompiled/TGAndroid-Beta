@@ -1,50 +1,13 @@
 package defpackage;
+public final class ra4 {
+    public final a0f a;
+    public final int[] b;
 
-import java.util.List;
-public interface ra4 {
-    boolean a(int i, long j);
-
-    void b(long j, long j2, long j3, List list, bt6[] bt6VarArr);
-
-    wwe c();
-
-    int d();
-
-    int e(dt4 dt4Var);
-
-    void enable();
-
-    void f();
-
-    boolean g(long j, lj2 lj2Var, List list);
-
-    void h(boolean z);
-
-    dt4 i(int i);
-
-    int j(int i);
-
-    int k(long j, List list);
-
-    void l();
-
-    int length();
-
-    int m();
-
-    dt4 n();
-
-    int o();
-
-    boolean p(int i, long j);
-
-    void q(float f);
-
-    Object r();
-
-    void s();
-
-    void t();
-
-    int u(int i);
+    public ra4(a0f a0fVar, int... iArr) {
+        if (iArr.length == 0) {
+            tgg.e("ETSDefinition", "Empty tracks are not allowed", new IllegalArgumentException());
+        }
+        this.a = a0fVar;
+        this.b = iArr;
+    }
 }

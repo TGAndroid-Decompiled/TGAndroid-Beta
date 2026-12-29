@@ -1,50 +1,64 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.ui.PhotoViewer;
-public final class bj8 implements Runnable {
-    public final PhotoViewer a;
-    public final View b;
-    public final ek8 c;
-    public final float d;
-    public final float e;
-    public final AnimatorSet f;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Shader;
+public final class bj8 extends ch9 {
+    public final Paint i3;
+    public final Paint j3;
+    public boolean k3;
+    public boolean l3;
+    public final sn m3;
+    public final sn n3;
 
-    public bj8(PhotoViewer photoViewer, View view, ek8 ek8Var, float f, float f2, AnimatorSet animatorSet) {
-        this.a = photoViewer;
-        this.b = view;
-        this.c = ek8Var;
-        this.d = f;
-        this.e = f2;
-        this.f = animatorSet;
+    public bj8(Context context) {
+        super(context, null);
+        Paint paint = new Paint(1);
+        this.i3 = paint;
+        Paint paint2 = new Paint(1);
+        this.j3 = paint2;
+        this.m3 = new sn(this);
+        this.n3 = new sn(this);
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        paint.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, nm.M(8.0f), new int[]{-16777216, 0}, new float[]{0.0f, 1.0f}, tileMode));
+        paint2.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, nm.M(8.0f), new int[]{0, -16777216}, new float[]{0.0f, 1.0f}, tileMode));
     }
 
     @Override
-    public final void run() {
-        Drawable[] drawableArr = PhotoViewer.i9;
-        View view = this.b;
-        ek8 ek8Var = this.c;
-        view.setOutlineProvider(ek8Var);
-        view.setClipToOutline(true);
-        PhotoViewer photoViewer = this.a;
-        photoViewer.A3.setOutlineProvider(ek8Var);
-        photoViewer.A3.setClipToOutline(true);
-        il8 il8Var = photoViewer.I2;
-        if (il8Var != null) {
-            il8Var.setOutlineProvider(ek8Var);
-            photoViewer.I2.setClipToOutline(true);
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        super.dispatchDraw(canvas);
+        float f2 = 1.0f;
+        if (this.k3) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
         }
-        photoViewer.A3.setTranslationY(this.d);
-        float f = this.e;
-        view.setTranslationY(f);
-        il8 il8Var2 = photoViewer.I2;
-        if (il8Var2 != null) {
-            il8Var2.setTranslationY(f);
+        Paint paint = this.i3;
+        paint.setAlpha((int) (this.m3.f(false, f) * 255.0f));
+        canvas.drawRect(0.0f, 0.0f, getWidth(), nm.M(8.0f), paint);
+        if (!this.l3) {
+            f2 = 0.0f;
         }
-        photoViewer.a6 = 0.0f;
-        photoViewer.i0.invalidate();
-        this.f.start();
+        Paint paint2 = this.j3;
+        paint2.setAlpha((int) (this.n3.f(false, f2) * 255.0f));
+        canvas.save();
+        canvas.translate(0.0f, getHeight() - nm.M(8.0f));
+        canvas.drawRect(0.0f, 0.0f, getWidth(), nm.M(8.0f), paint2);
+        canvas.restore();
+    }
+
+    @Override
+    public final void q0(int i) {
+        boolean canScrollVertically = canScrollVertically(-1);
+        boolean canScrollVertically2 = canScrollVertically(1);
+        if (canScrollVertically == this.k3 && canScrollVertically2 == this.l3) {
+            return;
+        }
+        this.k3 = canScrollVertically;
+        this.l3 = canScrollVertically2;
+        invalidate();
     }
 }

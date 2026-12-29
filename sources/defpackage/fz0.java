@@ -7,10 +7,10 @@ import org.telegram.ui.ActionBar.e;
 public abstract class fz0 extends d01 {
     public final LinearLayout R1;
     public FrameLayout S1;
-    public v61 T1;
+    public w61 T1;
 
-    public fz0(Context context, wie wieVar) {
-        super(context, (e) null, false, false, wieVar);
+    public fz0(Context context, ule uleVar) {
+        super(context, (e) null, false, false, uleVar);
         LinearLayout linearLayout = new LinearLayout(context);
         this.R1 = linearLayout;
         linearLayout.setOrientation(1);

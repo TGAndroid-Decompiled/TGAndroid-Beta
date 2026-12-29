@@ -2,22 +2,22 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class z8 extends w87 {
+public final class z8 extends ca7 {
     public final byte l = 0;
     public final c9 m;
 
-    public z8(c9 c9Var, Context context, fmb fmbVar, View view) {
-        super(context, fmbVar, view, false, 2130968608, 0);
+    public z8(c9 c9Var, Context context, nob nobVar, View view) {
+        super(context, nobVar, view, false, 2130968608, 0);
         this.m = c9Var;
-        if ((fmbVar.A.x & 32) != 32) {
+        if ((nobVar.A.x & 32) != 32) {
             View view2 = c9Var.r;
             this.e = view2 == null ? (View) c9Var.n : view2;
         }
-        yu9 yu9Var = c9Var.Q;
-        this.h = yu9Var;
-        t87 t87Var = this.i;
-        if (t87Var != null) {
-            t87Var.h(yu9Var);
+        sw9 sw9Var = c9Var.Q;
+        this.h = sw9Var;
+        z97 z97Var = this.i;
+        if (z97Var != null) {
+            z97Var.h(sw9Var);
         }
     }
 
@@ -31,9 +31,9 @@ public final class z8 extends w87 {
                 super.c();
                 return;
             default:
-                j87 j87Var = c9Var.c;
-                if (j87Var != null) {
-                    j87Var.c(true);
+                p97 p97Var = c9Var.c;
+                if (p97Var != null) {
+                    p97Var.c(true);
                 }
                 c9Var.M = null;
                 super.c();
@@ -41,15 +41,15 @@ public final class z8 extends w87 {
         }
     }
 
-    public z8(c9 c9Var, Context context, j87 j87Var, View view) {
-        super(context, j87Var, view, true, 2130968608, 0);
+    public z8(c9 c9Var, Context context, p97 p97Var, View view) {
+        super(context, p97Var, view, true, 2130968608, 0);
         this.m = c9Var;
         this.f = 8388613;
-        yu9 yu9Var = c9Var.Q;
-        this.h = yu9Var;
-        t87 t87Var = this.i;
-        if (t87Var != null) {
-            t87Var.h(yu9Var);
+        sw9 sw9Var = c9Var.Q;
+        this.h = sw9Var;
+        z97 z97Var = this.i;
+        if (z97Var != null) {
+            z97Var.h(sw9Var);
         }
     }
 }

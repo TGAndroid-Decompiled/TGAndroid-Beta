@@ -1,24 +1,8 @@
 package defpackage;
+public class bpb extends xb3 {
+    public long r;
 
-import android.os.Message;
-import java.util.ArrayList;
-public final class bpb {
-    public Message a;
-
-    public final void a() {
-        this.a = null;
-        ArrayList arrayList = cpb.b;
-        synchronized (arrayList) {
-            if (arrayList.size() < 50) {
-                arrayList.add(this);
-            }
-        }
-    }
-
-    public final void b() {
-        Message message = this.a;
-        message.getClass();
-        message.sendToTarget();
-        a();
+    public bpb() {
+        super(1, 0);
     }
 }

@@ -1,40 +1,26 @@
 package defpackage;
-public final class rai extends vgi {
-    private static final rai zzb;
-    private int zzd;
-    private boolean zze;
-    private boolean zzf;
-    private boolean zzg;
-    private boolean zzh;
-    private int zzi;
-    private int zzj;
-    private boolean zzk;
 
-    static {
-        ?? vgiVar = new vgi();
-        zzb = vgiVar;
-        vgi.e(rai.class, vgiVar);
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
+import java.util.ArrayList;
+public final class rai extends c4 implements do9 {
+    public static final Parcelable.Creator<rai> CREATOR = new w5i((byte) 12);
+    public Status a;
+    public ArrayList b;
+    public String[] c;
+
+    @Override
+    public final Status a() {
+        return this.a;
     }
 
     @Override
-    public final Object h(int i, vgi vgiVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new ugi(zzb);
-                }
-                return new vgi();
-            }
-            q7i q7iVar = q7i.w;
-            return new sii(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0000\u0000\u0001ဇ\u0000\u0002ဇ\u0001\u0003ဇ\u0002\u0004ဇ\u0003\u0005᠌\u0004\u0006᠌\u0005\u0007ဇ\u0006", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi", q7iVar, "zzj", q7iVar, "zzk"});
-        }
-        return (byte) 1;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = n0i.r(parcel, 20293);
+        n0i.k(parcel, 1, this.a, i);
+        n0i.p(parcel, 2, this.b);
+        n0i.m(parcel, 3, this.c);
+        n0i.s(parcel, r);
     }
 }

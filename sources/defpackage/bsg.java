@@ -1,25 +1,17 @@
 package defpackage;
+public final class bsg implements s08 {
+    public static final bsg a = new Object();
 
-import java.util.LinkedHashMap;
-public final class bsg {
-    public static org a(Object obj, Object obj2) {
-        org orgVar = (org) obj;
-        org orgVar2 = (org) obj2;
-        if (!orgVar2.isEmpty()) {
-            if (!orgVar.a) {
-                if (orgVar.isEmpty()) {
-                    orgVar = new org();
-                } else {
-                    ?? linkedHashMap = new LinkedHashMap(orgVar);
-                    linkedHashMap.a = true;
-                    orgVar = linkedHashMap;
-                }
-            }
-            orgVar.b();
-            if (!orgVar2.isEmpty()) {
-                orgVar.putAll(orgVar2);
-            }
+    static {
+        zkg.l(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, new icg(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            t08 t08Var = (t08) obj2;
+            throw null;
         }
-        return orgVar;
+        throw new ClassCastException();
     }
 }

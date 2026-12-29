@@ -19,20 +19,20 @@ public final class ux extends FrameLayout {
         TextView textView = new TextView(activity);
         this.a = textView;
         if (z) {
-            i = 2131746482;
+            i = 2131746449;
         } else {
-            i = 2131746483;
+            i = 2131746450;
         }
-        rh4.u(12.0f, i, 1, textView, null);
+        sh4.u(12.0f, i, 1, textView, null);
         textView.setGravity(17);
         textView.setPadding(nm.M(18.0f), 0, nm.M(18.0f), 0);
-        addView(textView, nqh.d(-1, 34.0f, 51, 0.0f, 10.0f, 0.0f, 0.0f));
+        addView(textView, euh.d(-1, 34.0f, 51, 0.0f, 10.0f, 0.0f, 0.0f));
         TextView textView2 = new TextView(activity);
         this.b = textView2;
         textView2.setTextSize(1, 12.0f);
         textView2.setGravity(19);
         textView2.setPadding(nm.M(18.0f), 0, nm.M(18.0f), 0);
-        addView(textView2, nqh.d(-1, 34.0f, 51, 0.0f, 10.0f, 0.0f, 0.0f));
+        addView(textView2, euh.d(-1, 34.0f, 51, 0.0f, 10.0f, 0.0f, 0.0f));
     }
 
     @Override

@@ -1,73 +1,39 @@
 package defpackage;
 
-import sun.misc.Unsafe;
-public final class hme extends l26 {
-    public static final long h = ny.a.objectFieldOffset(hme.class.getDeclaredField("_state$volatile"));
-    private volatile int _state$volatile;
-    public final Thread e = Thread.currentThread();
-    public ts3 f;
+import android.content.Intent;
+import org.telegram.ui.ThemeActivity;
+public final class hme implements ng9, re {
+    public final byte a;
+    public final ThemeActivity b;
 
-    public static void n(int i) {
-        throw new IllegalStateException(("Illegal state " + i).toString());
+    public hme(ThemeActivity themeActivity, byte b) {
+        this.a = b;
+        this.b = themeActivity;
     }
 
     @Override
-    public final boolean k() {
-        return true;
+    public final int run() {
+        return this.b.I0();
     }
 
     @Override
-    public final void l(Throwable th) {
-        while (true) {
-            Unsafe unsafe = ny.a;
-            long j = h;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            if (intVolatile != 0) {
-                if (intVolatile != 1 && intVolatile != 2 && intVolatile != 3) {
-                    n(intVolatile);
-                    throw null;
-                }
+    public final void u(ze zeVar, int i) {
+        byte b = this.a;
+        ThemeActivity themeActivity = this.b;
+        switch (b) {
+            case 1:
+                qk.T(themeActivity, 0, null, null);
                 return;
-            }
-            hme hmeVar = this;
-            if (unsafe.compareAndSwapInt(hmeVar, h, intVolatile, 2)) {
-                hmeVar.e.interrupt();
-                unsafe.putIntVolatile(hmeVar, j, 3);
-                return;
-            }
-            this = hmeVar;
-        }
-    }
-
-    public final void m() {
-        hme hmeVar;
-        while (true) {
-            Unsafe unsafe = ny.a;
-            long j = h;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            if (intVolatile != 0) {
-                if (intVolatile != 2) {
-                    if (intVolatile == 3) {
-                        Thread.interrupted();
+            default:
+                if (themeActivity.getParentActivity() != null) {
+                    try {
+                        themeActivity.getParentActivity().startActivity(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"));
                         return;
-                    } else {
-                        n(intVolatile);
-                        throw null;
-                    }
-                }
-                hmeVar = this;
-            } else {
-                hmeVar = this;
-                if (unsafe.compareAndSwapInt(hmeVar, j, intVolatile, 1)) {
-                    ts3 ts3Var = hmeVar.f;
-                    if (ts3Var != null) {
-                        ts3Var.dispose();
+                    } catch (Exception unused) {
                         return;
                     }
-                    return;
                 }
-            }
-            this = hmeVar;
+                return;
         }
     }
 }
